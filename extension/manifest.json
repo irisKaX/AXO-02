@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "AXO · Page Inspector",
+  "version": "1.0.0",
+  "description": "Lokální kontrola obsahu stránky v pěti oblastech.",
+  "permissions": ["activeTab", "scripting"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_title": "Analyzovat stránku v AXO"}
+}
