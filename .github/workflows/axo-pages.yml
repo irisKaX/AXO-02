@@ -1,0 +1,48 @@
+name: AXO prototype on GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - prototypes/AXO-prototyp-17.html
+      - .github/workflows/axo-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: axo-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare only the standalone prototype
+        run: |
+          file=prototypes/AXO-prototyp-17.html
+          test -s "$file" && test ! -L "$file" || exit 1
+          mkdir -p "$RUNNER_TEMP/site/prototypes"
+          cp "$file" "$RUNNER_TEMP/site/index.html"
+          cp "$file" "$RUNNER_TEMP/site/$file"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
