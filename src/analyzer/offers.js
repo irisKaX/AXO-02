@@ -74,6 +74,14 @@ function conditions(text) {
     /\b(?:bez (?:balíčku |tarifu )?|mimo |(?:ne|nikoli) v )o2 spolu\b/g,
     " ",
   );
+  // An unsupported negation must not become positive just because the
+  // brand occurs later in the phrase.
+  if (
+    /(?:^|\s)(?:bez|mimo|kromě|nikoli|neplatí|není|nevyužívá|ne)(?: [^,;.!? ]+){0,5} o2 spolu\b/u.test(
+      positive,
+    )
+  )
+    return conflict;
   const bundle = /\bo2 spolu\b/.test(positive);
   const single = text !== positive || /samostatně|bez balíčku/.test(text);
   const fresh = /pro nové zákazníky/.test(text);
@@ -92,6 +100,7 @@ function mode(values) {
 function period(text) {
   const first = /(?:^|\s)(první|prvních \d+|první \d+|1\.) měsíc(?:ů|e)?(?!\p{L})/u.exec(text);
   if (first) return "intro:" + (first[1].match(/\d+/)?.[0] ?? "1") + "M";
+  if (/prvn\p{L}* [\p{L}\d]+ (?:měsíc|týdn|rok|dn)/u.test(text)) return conflict;
   if (/měsíčně|za měsíc|\/\s*měsíc/.test(text)) return "billing:1M";
   if (/ročně|za rok|\/\s*rok/.test(text)) return "billing:1Y";
   return null;
@@ -121,6 +130,8 @@ function htmlLabel(ctx, row, key, read) {
     (r) =>
       typeof r.value === "string" &&
       fold(r.value) === fold(text) &&
+      (!r.areas?.priceBox || r.areas.priceBox === row.offer.boxId) &&
+      (!r.areas?.product || r.areas.product === row.offer.cardId) &&
       /^(visible|additionalTexts):/.test(r.occurrenceId) &&
       ctx.visibility(r) === "eligible",
   );
@@ -265,6 +276,7 @@ function htmlRecord(ctx, row, oldPrices) {
       sourceId: row.occurrenceId,
       boxId: offer.boxId,
       previousId: offer.previousId,
+      headingId: offer.headingId,
       cardId: offer.cardId,
       ...(row.table ? { table: row.table, tableAxis: row.tableAxis } : {}),
       mode: mode(values),
@@ -334,7 +346,9 @@ function structuredRecord(ctx, offer, byId) {
         ),
     ) ||
     links.some((r) => !byId.has(r.to)) ||
-    [values.conditions, values.role].some((v) => ["ambiguous", "masked"].includes(v.state)) ||
+    [values.conditions, values.role, values.period].some((v) =>
+      ["ambiguous", "masked"].includes(v.state),
+    ) ||
     get("priceSpecification").length > 0 ||
     specs.some((s) => !s.kind.endsWith("PriceSpecification")) ||
     texts.some((e) => ctx.masked(e.value) || notSellingPrice.test(fold(e.value)));

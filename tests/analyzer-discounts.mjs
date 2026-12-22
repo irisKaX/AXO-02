@@ -149,3 +149,35 @@ test("an empty old-price and a text-only benefit are not numeric sources", () =>
   assert.equal(amounts.length, 2);
   assert.ok(amounts.every((r) => r.status === "PASS" && r.actual.normalized !== "0"));
 });
+test("weak or contradictory box, negation or period evidence cannot justify a mismatch", () => {
+  for (const edit of [
+    (o, s, v) => {
+      v[2].value = "Bez využití O₂ Spolu";
+      s[2].offer.label = s[3].offer.label = v[2].value;
+    },
+    (o, s, v) => {
+      v[2].value = "Neplatí pro O₂ Spolu";
+      s[2].offer.label = s[3].offer.label = v[2].value;
+    },
+    (o) => {
+      for (const r of o) r.name = r.name.replace("na první měsíc", "na prvních šest měsíců");
+    },
+    (o, s, v) => {
+      for (const x of s) {
+        const label = v[x.offer.boxId === "single" ? 2 : 0];
+        x.offer.labelId = label.nodeId;
+        x.offer.label = label.value;
+      }
+    },
+  ]) {
+    const { amounts } = run((o, s, v) => {
+      edit(o, s, v);
+      o[3].price = "777";
+      o[1].price = "777";
+    });
+    assert.ok(
+      !amounts.some((x) => x.context.resolution === "paired-discounts" || x.status === "FAIL"),
+      String(edit),
+    );
+  }
+});

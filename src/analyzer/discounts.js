@@ -86,6 +86,7 @@ export function discountPairs(ctx, html, structured) {
     if (
       used.has(row) ||
       period.state === "ambiguous" ||
+      (promo && (period.state !== "present" || row.values.period.state !== "present")) ||
       (period.normalized && row.values.period.normalized !== period.normalized)
     )
       return null;
