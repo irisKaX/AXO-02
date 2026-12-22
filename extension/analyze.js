@@ -1,58 +1,160 @@
 function offers(root) {
-  const result=[]
-  function walk(obj,path,parent={},key='') {
-    if(!obj||typeof obj!=='object') return
-    if(Array.isArray(obj)) return obj.forEach((v,i)=>walk(v,path+'['+i+']',parent,key))
-    const types=[obj['@type']].flat().join(' ')
-    const name=obj.name??parent.name, description=obj.description??parent.description
-    if(/(?:^|[\s/:#])(?:Aggregate)?Offer(?:$|\s)/i.test(types)||key==='offers'||obj.price!=null||obj.lowPrice!=null) {
-      const price=obj.price??obj.lowPrice??obj.priceSpecification?.price
-      result.push({path,name,description,price,highPrice:obj.highPrice,currency:obj.priceCurrency??obj.priceSpecification?.priceCurrency})
+  const result = [];
+  function walk(obj, path, parent = {}, key = "") {
+    if (!obj || typeof obj !== "object") return;
+    if (Array.isArray(obj))
+      return obj.forEach((v, i) => walk(v, path + "[" + i + "]", parent, key));
+    const types = [obj["@type"]].flat().join(" ");
+    const name = obj.name ?? parent.name,
+      description = obj.description ?? parent.description;
+    if (
+      /(?:^|[\s/:#])(?:Aggregate)?Offer(?:$|\s)/i.test(types) ||
+      key === "offers" ||
+      (obj.price != null && key !== "priceSpecification") ||
+      obj.lowPrice != null
+    ) {
+      const price = obj.price ?? obj.lowPrice ?? obj.priceSpecification?.price;
+      result.push({
+        path,
+        name,
+        description,
+        price,
+        highPrice: obj.highPrice,
+        currency: obj.priceCurrency ?? obj.priceSpecification?.priceCurrency,
+      });
     }
-    for(const [k,v] of Object.entries(obj)) walk(v,path+'.'+k,{name,description},k)
+    for (const [k, v] of Object.entries(obj))
+      walk(v, path + "." + k, { name, description }, k);
   }
-  walk(root,'$')
-  return result
+  walk(root, "$");
+  return result;
 }
 function structured(block) {
   try {
-    const obj=block.kind==='JSON-LD'?JSON.parse(block.raw):{'@type':block.type,...block.fields}
-    return {...block,offers:offers(obj)}
-  } catch {return {...block,warning:block.raw.trim()?'Nečitelné JSON-LD':'Prázdný blok',offers:[]}}
+    const obj =
+      block.kind === "JSON-LD"
+        ? JSON.parse(block.raw)
+        : { "@type": block.type, ...block.fields };
+    const values = offers(obj).map((offer) =>
+      Object.fromEntries(
+        Object.entries(offer).map(([k, v]) => [
+          k,
+          v && typeof v === "object" ? JSON.stringify(v) : v,
+        ]),
+      ),
+    );
+    return { ...block, offers: values };
+  } catch {
+    return {
+      ...block,
+      warning: block.raw.trim() ? "Nečitelné JSON-LD" : "Prázdný blok",
+      offers: [],
+    };
+  }
 }
-function link(item,base) {
-  const {url,raw,action,anchor}=item
-  if(!raw.trim()) return {...item,kind:'Prázdný odkaz'}
-  if(!url) return {...item,kind:'Nečitelná URL'}
-  const u=new URL(url)
-  const kind=anchor?'Kotva':u.protocol==='tel:'?'Telefon':u.protocol==='mailto:'?'E-mail':
-    action||!/^https?:$/.test(u.protocol)?'Akce':u.origin===new URL(base).origin?'Interní':'Externí'
-  u.hash=''
-  const safe=['Interní','Externí'].includes(kind)&&!item.private&&!u.search&&!u.username&&!u.password&&
-    !/logout|signout|odhl[aá]|delete|remove|unsubscribe|cancel|checkout|cart|basket|k[oó]š|buy|order|confirm|activate|reset|submit|add-to|purchase/i.test(decodeURIPath(u.pathname))
-  return {...item,kind,target:safe?u.href:null}
+function link(item, base) {
+  const { url, raw, action, anchor } = item;
+  if (!raw.trim()) return { ...item, kind: "Prázdný odkaz" };
+  if (!url) return { ...item, kind: "Nečitelná URL" };
+  if (!URL.canParse(url)) return { ...item, kind: "Nečitelná URL" };
+  const u = new URL(url);
+  const kind = anchor
+    ? "Kotva"
+    : u.protocol === "tel:"
+      ? "Telefon"
+      : u.protocol === "mailto:"
+        ? "E-mail"
+        : action || !/^https?:$/.test(u.protocol)
+          ? "Akce"
+          : u.origin === new URL(base).origin
+            ? "Interní"
+            : "Externí";
+  u.hash = "";
+  const safe =
+    ["Interní", "Externí"].includes(kind) &&
+    !item.private &&
+    !u.search &&
+    !u.username &&
+    !u.password &&
+    !/logout|signout|odhl[aá]|delete|remove|unsubscribe|cancel|checkout|cart|basket|k[oó]š|buy|order|confirm|activate|reset|submit|add-to|purchase/i.test(
+      decodeURIPath(u.pathname),
+    );
+  return { ...item, kind, target: safe ? u.href : null };
 }
 function decodeURIPath(path) {
-  try {return decodeURIComponent(path)} catch {return 'cancel'}
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return "cancel";
+  }
 }
 function picture(item) {
-  const ext=item.url.split(/[?#]/)[0].match(/\.([a-z0-9]{2,5})$/i)?.[1]
-  const mime=item.url.match(/^data:image\/([\w+-]+)/i)?.[1]
-  const format=(item.kind==='SVG'?'SVG':mime||ext||'Neověřeno').toUpperCase().replace(/^JPEG$/,'JPG')
-  const method=item.kind==='SVG'?'element':mime?'data MIME':ext?'odhad z URL':'bez typu'
-  const alt=item.alt===undefined?'Alt se nepoužívá':item.alt===null?'Chybí alt':item.alt.trim()?'Alt: '+item.alt:'Prázdný alt – zkontrolovat'
-  return {...item,format,method,altStatus:alt,flag:['JPG','PNG'].includes(format)||item.alt!==undefined&&!item.alt?.trim()}
+  const ext = item.url.split(/[?#]/)[0].match(/\.([a-z0-9]{2,5})$/i)?.[1];
+  const mime = item.url.match(/^data:image\/([\w+-]+)/i)?.[1];
+  const format = (item.kind === "SVG" ? "SVG" : mime || ext || "Neověřeno")
+    .toUpperCase()
+    .replace(/^JPEG$/, "JPG");
+  const method =
+    item.kind === "SVG"
+      ? "element"
+      : mime
+        ? "data MIME"
+        : ext
+          ? "odhad z URL"
+          : "bez typu";
+  const alt =
+    item.alt === undefined
+      ? "Alt se nepoužívá"
+      : item.alt === null
+        ? "Chybí alt"
+        : item.alt.trim()
+          ? "Alt: " + item.alt
+          : "Prázdný alt – zkontrolovat";
+  return {
+    ...item,
+    format,
+    method,
+    altStatus: alt,
+    flag:
+      ["JPG", "PNG"].includes(format) ||
+      (item.alt !== undefined && !item.alt?.trim()),
+  };
 }
 export function analyze(data) {
-  const meta=['title','description'].flatMap(key=>{
-    const rows=data.meta.filter(x=>x.key===key)
-    if(!rows.length) return [{key,warning:'Chybí'}]
-    return rows.map(row=>({...row,warning:[row.value==null?'Chybí content':!row.value.trim()?'Prázdné':'',
-      rows.length>1?'Více výskytů':'',rows.filter(r=>r.value===row.value).length>1?'Duplicita':''].filter(Boolean).join(' · ')}))
-  })
-  const headings=data.headings.map((row,i)=>({...row,warning:i&&row.level>data.headings[i-1].level+1?'Přeskočená úroveň':''}))
-  const links=data.links.map(x=>link(x,data.url))
-  return {...data,meta,headings,missing:!headings.some(x=>x.level===1),links,
-    unique:new Set(links.map(x=>x.url).filter(Boolean)).size,
-    blocks:data.blocks.map(structured),images:data.images.map(picture)}
+  const meta = ["title", "description"].flatMap((key) => {
+    const rows = data.meta.filter((x) => x.key === key);
+    if (!rows.length) return [{ key, warning: "Chybí" }];
+    return rows.map((row) => ({
+      ...row,
+      warning: [
+        row.value == null
+          ? "Chybí content"
+          : !row.value.trim()
+            ? "Prázdné"
+            : "",
+        rows.length > 1 ? "Více výskytů" : "",
+        rows.filter((r) => r.value === row.value).length > 1 ? "Duplicita" : "",
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    }));
+  });
+  const headings = data.headings.map((row, i) => ({
+    ...row,
+    warning:
+      i && row.level > data.headings[i - 1].level + 1
+        ? "Přeskočená úroveň"
+        : "",
+  }));
+  const links = data.links.map((x) => link(x, data.url));
+  return {
+    ...data,
+    meta,
+    headings,
+    missing: !headings.some((x) => x.level === 1),
+    links,
+    unique: new Set(links.map((x) => x.url).filter(Boolean)).size,
+    blocks: data.blocks.map(structured),
+    images: data.images.map(picture),
+  };
 }
