@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - prototypes/AXO-prototyp-17.html
+      - prototypes/AXO-prototyp-27.html
       - .github/workflows/axo-pages.yml
   workflow_dispatch:
 
@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - name: Prepare only the standalone prototype
         run: |
-          file=prototypes/AXO-prototyp-17.html
+          file=prototypes/AXO-prototyp-27.html
           test -s "$file" && test ! -L "$file" || exit 1
           mkdir -p "$RUNNER_TEMP/site/prototypes"
           cp "$file" "$RUNNER_TEMP/site/index.html"
