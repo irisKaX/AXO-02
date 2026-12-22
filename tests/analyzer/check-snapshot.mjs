@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { checkValidity } from "../../src/analyzer/validity.js";
+import { reReview } from "./re-review.mjs";
 import { analyze } from "../../src/analyzer/index.js";
 import { context } from "../../src/analyzer/report.js";
 import { editorial } from "../../src/analyzer/editorial.js";
@@ -176,6 +177,17 @@ if (name.startsWith("HBO")) {
   }
   assert.equal(expectedPaths.size, 0);
 
+  // Same-input regression check against the immediately preceding core.
+  const audit = name === "HBO-closed" && raw.snapshot.viewport.width === 1048;
+  if (process.env.AXO_REVIEW_MODULE) {
+    const baseline = await import(pathToFileURL(process.env.AXO_REVIEW_MODULE));
+    const before = baseline.analyze(input);
+    assert.equal(before.analyzerVersion, "1.0.1");
+    assert.deepEqual(offerSummary(before), offerSummary(report));
+    assert.deepEqual(before.totals, report.totals);
+    if (audit) reReview(input, block.occurrenceId, baseline.analyze, true);
+  }
+  if (audit) reReview(input, block.occurrenceId, analyze);
   // Optional comparison with an exported, trusted baseline module. Both
   // implementations see this exact same in-memory 1.1.2 transport.
   if (process.env.AXO_BASELINE_MODULE) {
