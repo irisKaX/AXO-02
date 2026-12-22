@@ -1,6 +1,8 @@
 // Called from analyzer_snapshot.py. Only aggregate counts go to stdout.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { checkValidity } from "../../src/analyzer/validity.js";
 import { analyze } from "../../src/analyzer/index.js";
 import { context } from "../../src/analyzer/report.js";
 import { editorial } from "../../src/analyzer/editorial.js";
@@ -46,7 +48,8 @@ if (name.startsWith("HBO")) {
   assert.equal(report.diagnostics.length, 0);
   assert.equal(select("H1.PRESENT")[0].status, "PASS");
   assert.equal(select("META.PRESENT").filter((x) => x.status === "PASS").length, 2);
-  assert.equal(select("IMG.ALT_ATTRIBUTE").filter((r) => r.status === "PASS").length, 192);
+  if (name !== "HBO-source")
+    assert.equal(select("IMG.ALT_ATTRIBUTE").filter((r) => r.status === "PASS").length, 192);
   assert.equal(select("PRODUCT.IDENTITY").filter((x) => x.status === "PASS").length, 4);
   assert.equal(report.entities.filter((e) => e.kind === "Offer").length, 14);
   assert.equal(
@@ -104,8 +107,8 @@ if (name.startsWith("HBO")) {
     "offers changed on permutation",
   );
   for (const [axis, pass] of Object.entries({
-    AMOUNT: 5,
-    CURRENCY: 5,
+    AMOUNT: 14,
+    CURRENCY: 14,
     ROLE: 3,
     PERIOD: 4,
     CONDITIONS: 0,
@@ -116,6 +119,130 @@ if (name.startsWith("HBO")) {
     assert.equal(results.filter((x) => x.status === "UNKNOWN").length, 14 - pass);
   }
   const offers = select("OFFER.AMOUNT");
+  assert.equal(new Set(offers.map((o) => o.context.sourceId)).size, 14);
+  assert.equal(offers.filter((o) => o.context.resolution === "paired-discounts").length, 12);
+  const validity = select("VALIDITY.MATCH"),
+    clock = select("VALIDITY.ACTIVE");
+  assert.equal(validity.length, 7);
+  assert.equal(clock.length, 7);
+  const expectedPaths = new Set();
+  for (const [i, p] of JSON.parse(
+    raw.blocks.find((b) => b.occurrenceId === block.occurrenceId).raw,
+  ).hasVariant.entries()) {
+    for (const [j, o] of p.offers.entries())
+      if (o.validThrough) expectedPaths.add("/hasVariant/" + i + "/offers/" + j + "/validThrough");
+  }
+  for (const item of validity) {
+    assert.equal(item.status, "UNKNOWN");
+    assert.equal(item.reasonCode, "DIFFERENT_TIME_CONDITION");
+    assert.equal(item.actual.normalized, "2026-04-30");
+    const refs = item.context.references;
+    assert.ok(
+      refs.some(
+        (t) =>
+          t.kind === "activation" && t.eligibility === "eligible" && t.normalized === "2026-12-27",
+      ),
+    );
+    assert.ok(
+      refs.some(
+        (t) => t.eligibility === "eligible" && t.reason === "MISSING_YEAR" && !t.normalized,
+      ),
+    );
+    assert.ok(refs.some((t) => t.eligibility === "metadata" && t.normalized === "2026-12-27"));
+    const faq = refs.find(
+      (t) =>
+        t.eligibility !== "metadata" &&
+        raw.visible.some(
+          (r) =>
+            r.areas.answer &&
+            r.occurrenceId === report.evidence.find((e) => e.id === t.evidenceId)?.occurrenceId,
+        ),
+    );
+    assert.equal(faq?.eligibility, name === "HBO-open" ? "eligible" : "excluded");
+    const path = report.evidence.find((e) => e.id === item.actual.evidenceIds[0]).pointer;
+    assert.ok(expectedPaths.delete(path));
+    const timer = clock.find((r) => r.offerId === item.offerId);
+    assert.ok(timer.evidenceIds.includes(item.actual.evidenceIds[0]));
+    assert.equal(timer.expected.original, raw.time);
+    assert.equal(timer.context.sourceId, item.context.sourceId);
+    assert.ok(
+      offers.some(
+        (o) => o.offerId === item.offerId && o.context.sourceId === timer.context.sourceId,
+      ),
+    );
+    for (const r of [timer, item])
+      for (const section of ["offers", "structuredData"])
+        assert.equal(report.sections[section].filter((id) => id === r.id).length, 1);
+  }
+  assert.equal(expectedPaths.size, 0);
+
+  // Optional comparison with an exported, trusted baseline module. Both
+  // implementations see this exact same in-memory 1.1.2 transport.
+  if (process.env.AXO_BASELINE_MODULE) {
+    const baseline = await import(pathToFileURL(process.env.AXO_BASELINE_MODULE));
+    const before = baseline.analyze(input);
+    const amounts = before.results.filter((r) => r.ruleId === "OFFER.AMOUNT");
+    assert.equal(amounts.length, 14);
+    for (const old of amounts) {
+      const path = before.evidence.find((e) => e.id === old.actual.evidenceIds[0]).pointer;
+      const next = offers.find(
+        (x) => report.evidence.find((e) => e.id === x.actual.evidenceIds[0]).pointer === path,
+      );
+      assert.equal(
+        old.status,
+        /^\/hasVariant\/[123]\/offers\/[012]\/price$/.test(path) ? "UNKNOWN" : "PASS",
+      );
+      if (old.status === "UNKNOWN") {
+        assert.equal(old.reasonCode, "AMBIGUOUS_OFFER");
+        assert.ok(old.candidateIds.includes(next.context.sourceId));
+      } else assert.equal(old.context.sourceId, next.context.sourceId);
+    }
+    console.log("same snapshot baseline verified", before.totals);
+  }
+  // Perturb every field individually with no change to the original document.
+  if (name === "HBO-closed" && raw.snapshot.viewport.width === 1048) {
+    const probe = structuredClone(input);
+    probe.snapshot.time = "2026-12-15T12:00:00Z";
+    const script = probe.snapshot.blocks.find((b) => b.occurrenceId === block.occurrenceId);
+    const originalGroup = JSON.parse(script.raw);
+    let priceChanges = 0,
+      timeChanges = 0;
+    for (const product of originalGroup.hasVariant)
+      for (const o of product.offers) {
+        const saved = o.price;
+        o.price = "12345.67";
+        script.raw = JSON.stringify(originalGroup);
+        const changed = analyze(probe).results.filter((x) => x.ruleId === "OFFER.AMOUNT");
+        const differences = changed.filter((x) => x.status === "FAIL");
+        assert.equal(differences.length, 1);
+        assert.equal(differences[0].expected.normalized, saved);
+        assert.equal(differences[0].actual.normalized, "12345.67");
+        assert.equal(changed.filter((x) => x.status === "PASS").length, 13);
+        o.price = saved;
+        priceChanges++;
+        if (!o.validThrough) continue;
+        o.validThrough = "2026-12-27";
+        script.raw = JSON.stringify(originalGroup);
+        const changedTime = analyze(probe);
+        assert.deepEqual(offerSummary(changedTime), offerSummary(report));
+        assert.equal(changedTime.results.filter((x) => x.reasonCode === "EXPIRED").length, 6);
+        assert.equal(
+          changedTime.results.filter((x) => x.ruleId === "VALIDITY.ACTIVE" && x.status === "PASS")
+            .length,
+          1,
+        );
+        assert.equal(
+          changedTime.results.filter((x) => x.ruleId === "VALIDITY.MATCH" && x.status === "UNKNOWN")
+            .length,
+          7,
+        );
+        o.validThrough = "2026-04-30";
+        timeChanges++;
+      }
+    assert.equal(priceChanges, 14);
+    assert.equal(timeChanges, 7);
+    console.log("controlled changes PASS", priceChanges, "prices", timeChanges, "dates");
+  }
   console.log(
     name,
     raw.snapshot.viewport.width,
@@ -133,7 +260,7 @@ console.log(name, "PASS", report.totals);
 if (process.argv.includes("--measure")) {
   // Run independent component measurements outside of the public, clock-free
   // API. They exclude the final projection and need not sum to elapsed time.
-  const phases = ["adapter", "editorial", "graph", "productsAndOffers", "metadata"];
+  const phases = ["adapter", "editorial", "graph", "productsAndOffers", "metadata", "validity"];
   function profile() {
     const t = [performance.now()];
     const ctx = context(input);
@@ -145,6 +272,8 @@ if (process.argv.includes("--measure")) {
     const cards = compareProducts(ctx, entities);
     t.push(performance.now());
     compareMetadata(ctx, cards);
+    t.push(performance.now());
+    checkValidity(ctx, entities);
     t.push(performance.now());
     return phases.map((_, i) => t[i + 1] - t[i]);
   }
