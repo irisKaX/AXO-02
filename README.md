@@ -1,11 +1,11 @@
-# AXO · Page Inspector 1.1.1
+# AXO · Page Inspector 1.1.2
 
-Lokální rozšíření Chrome Manifest V3 pro kontrolu metadat, strukturovaných dat, nadpisů, odkazů a obrázků. Verze 1.1 doplňuje původ hodnot, vztahy a stav prvků podle [Issue #2](https://github.com/irisKaX/AXO-02/issues/2). [Výsledky testů a omezení](REVIEW-1.1.1.md) · [Výchozí stav 1.1.0](REVIEW-1.1.0.md)
+Lokální rozšíření Chrome Manifest V3 pro kontrolu metadat, strukturovaných dat, nadpisů, odkazů a obrázků. Verze 1.1 doplňuje původ hodnot, vztahy a stav prvků podle [Issue #2](https://github.com/irisKaX/AXO-02/issues/2). [Výsledky testů a omezení](REVIEW-1.1.2.md) · [Verze 1.1.1](REVIEW-1.1.1.md) · [Výchozí stav 1.1.0](REVIEW-1.1.0.md)
 
 ## Instalace a praktické ověření
 
-1. Stáhněte [AXO-1.1.1.zip](AXO-1.1.1.zip) a rozbalte ho do vlastní složky. Pro srovnání s verzí 1.1.0 ponechte obě složky oddělené a zapněte vždy jen jednu verzi.
-2. V Chromu otevřete `chrome://extensions`, zapněte režim pro vývojáře a přes **Načíst rozbalené** vyberte složku s manifest.json. Při vývoji lze přímo vybrat `extension/`. Zkontrolujte verzi 1.1.1.
+1. Stáhněte [AXO-1.1.2.zip](AXO-1.1.2.zip) a rozbalte ho do vlastní složky. Pro srovnání se starší verzí ponechte obě složky oddělené a zapněte vždy jen jednu verzi.
+2. V Chromu otevřete `chrome://extensions`, zapněte režim pro vývojáře a přes **Načíst rozbalené** vyberte složku s manifest.json. Při vývoji lze přímo vybrat `extension/`. Zkontrolujte verzi 1.1.2.
 3. Na veřejné stránce po načtení klikněte na ikonu AXO. Inspector se otevře v nové kartě. Původní kartu ponechte otevřenou. Sekce používají stejný snímek. Tlačítko **Nová analýza** zopakuje sběr z původní karty. Po změně domény spusťte AXO ikonou přímo na cílové stránce.
 4. V sekci **Strukturovaná data** rozbalte **Texty a ceny**, **Původ cen** a **Odpovědi**. Hodnota `priceRefs[].sourceId` ukazuje na `occurrenceId` v původu cen. U položky je vidět nadpis, identita karty, cenový box, režim a zdroj. Po rozbalení FAQ v cílové kartě vyčkejte na konec animace a proveďte novou analýzu.
 5. U odkazu nebo obrázku otevřete **Zdroj a umístění**. Identifikátory prvků jsou dohledatelné v **Snímek a identita prvků**. U obrázků porovnejte deklaraci s currentSrc a dostupností. Výběr prohlížečem ještě nepotvrzuje stažení.
@@ -14,7 +14,7 @@ Lokální rozšíření Chrome Manifest V3 pro kontrolu metadat, strukturovanýc
 
 Používejte pouze na veřejných stránkách bez přihlášení. **Přihlášené zóny, účty, soukromé dokumenty a platební stránky nejsou ověřený kontext.** Collector nečte cookies, storage, síťové hlavičky ani hodnoty formulářových polí. Při průchodu vynechává editovatelný a označený soukromý obsah včetně slotů v otevřených shadow roots. Čte jen hlavní dokument. Uzavřené kořeny nelze standardním DOM procházet ani spolehlivě zjistit, jak uvnitř používají veřejný text.
 
-Rozpoznané citlivé údaje před opuštěním izolovaného prostředí nahrazuje značka ⟦AXO-skryto⟧ nebo se vynechá celý rizikový zdroj. Detekce nezaručuje anonymizaci volného textu, nestandardních zápisů, binárních dat a neoznačených tajemství. Snímek zůstává v paměti. Sběr sám nevytváří síťové požadavky.
+Rozpoznané citlivé údaje před opuštěním izolovaného prostředí nahrazuje značka ⟦AXO-skryto⟧ nebo se vynechá celý rizikový zdroj. Skrývá se jen rozpoznaná část, okolní text zůstává. Názvy polí se posuzují po slovech (`x-api-key`, `userPassword`), IBAN a číslo karty podle kontrolních číslic. Běžná slova jako `code` nebo `key` v souvislém textu rozhodují až spolu s podobou hodnoty. Heslo v sousední buňce tabulky nebo telefon rozdělený do více prvků se nahradí značkou v místě výskytu. Počet takových míst je v `redaction.omitted`, u nadřazeného uzlu v `nodes[].omitted`. Detekce nezaručuje anonymizaci volného textu, nestandardních zápisů, binárních dat a neoznačených tajemství. Snímek zůstává v paměti. Sběr sám nevytváří síťové požadavky.
 
 Povinná oprávnění jsou `activeTab` a `scripting`. Volitelná kontrola HEAD i žádosti o oprávnění jsou omezeny na HTTP a HTTPS na přesném hostu `www.o2.cz` se standardním portem. Spouští se jen na tomto hostu. Ostatní cíle zůstávají v inventuře. Až čtyři souběžné HEAD používají limit 8 sekund na řetězec, bez cookies a referreru. Dotazy, rozpoznané akce a redigované adresy se vynechávají. Chrome může oprávnění uchovat. Každý čitelný cíl přesměrování musí projít stejnou kontrolou. Když Chrome skryje Location, AXO přesměrování nenásleduje a vrátí „Neověřeno“.
 
@@ -27,7 +27,7 @@ Povinná oprávnění jsou `activeTab` a `scripting`. Volitelná kontrola HEAD i
 | Umístění | `areas` obsahuje souběžné oblasti a odkazy na jejich uzly, včetně panelů menu, tarifu a FAQ. Základ tvoří sémantické značky a role, doplněné o rozpoznané komponenty O₂. |
 | Stav | `visibility` odděluje CSS skrytí, sbalení, ořez předkem, průnik s oknem, aria-hidden a inert. Uvádí důvody a neznámé stavy. Neověřuje překrytí jinými vrstvami. |
 | Texty | `visible` drží původní množinu kandidátů, tedy i obsah, který projde checkVisibility uvnitř oříznutého bloku. Posuzujte zároveň `visibility`, `containsCollapsed` a vazby `aggregates`. `hiddenTexts` uchovává další kandidáty mimo tento výběr. Samostatná kolekce `additionalTexts` ve výstupu Collectoru zachovává další texty včetně dlouhých odstavců, buněk, tlačítek a přímých fragmentů. `containsHidden` upozorňuje na převzatý skrytý obsah. Samostatnou sekci pro tato data Inspector nemá. |
-| Ceny | `priceSources` eviduje zdroj, znění, měnu, pozici a kontext. `priceRefs` propojí vlastní i převzaté výskyty, v nejednoznačném případě uvede kandidáty. `offer.role` je vodítko podle značek a okolních hodnot. Úsporu značí `savings`, rozsah má i `endAmount`. `table` dokládá řádek a sloupec, `contextStatus` uvádí nejednoznačnost. Platnost akce se nevyhodnocuje. |
+| Ceny | `priceSources` eviduje zdroj, znění, měnu, pozici a kontext. `priceRefs` propojí vlastní i převzaté výskyty, v nejednoznačném případě uvede kandidáty. `offer.role` je vodítko podle značek a okolních hodnot. Úsporu značí `savings`, rozsah má i `endAmount`. `table` dokládá řádek a sloupec. `contextStatus: known` znamená nalezený nadpis nebo oba popisky tabulky, ne ověřený produkt. Název produktu je v `offer.name` jen s doloženou kartou, jinak je prázdný a `offer.nameStatus` je `unknown`. Podnadpisy typu „Cena“ se jako název nepoužijí. `amountStatus: ambiguous` a `alternatives` označují částku, kterou lze číst dvěma způsoby (`iPhone 15 490 Kč`, `Internet 500 – 499 Kč`). Platnost akce se nevyhodnocuje. |
 | Značky | Platné JSON-LD se zpracovává jako datové typy. Při neplatném JSON se uchová umístění a diagnostika `invalid-json-omitted` s prázdným raw. Opakované klíče mají diagnostiku `duplicate-json-keys` a hodnotu podle JSON.parse. Microdata a RDFa mají `evidence` s atributem hodnoty, textem a vazbou na další scope. `fields` je omezený přehled pro Inspector. |
 | Odkazy | `labelSource` a `labels` dokládají zdroj popisku. `addressId` je náhodně prefixovaný pořadový identifikátor přesné absolutní adresy před maskováním. Slouží pro počítání v jediném snímku. Mezi snímky ho neporovnávejte. |
 | Obrázky | `nodeId`, `sourceNodeId`, `pictureId`, `variant`, `pseudo` a `svg.uses` popisují vazby. `selected` značí pozorování currentSrc. `matchesCurrentSrc` označuje shodu adresy, nikoli důkaz konkrétní zvolené deklarace. `availability` rozlišuje loaded, failed, pending, inline a unknown. Bez dalšího stahování nelze ověřit každou alternativu. |
@@ -42,6 +42,7 @@ Použité prostředí zahrnovalo Node 24, Python 3.12, Playwright 1.62 a systém
 npm ci --ignore-scripts
 npm run build
 npm test
+python tests/context.py
 python tests/collector.py
 python tests/security.py
 python tests/dom.py
@@ -60,4 +61,4 @@ Upravujte zdroje v `src/collector/`. esbuild generuje samostatný soubor `extens
 - `python tests/live.py` zkouší čtyři veřejné stránky O₂ při 1048 px / DPR 2 a 390 px / DPR 1. Prohlížeč je offline, požadavky GET obsluhuje samostatný klient s kontrolou každého cíle. Dostupná je jen část zdrojů stránky. Výstup uvádí počty a stav bez obsahu stránky.
 - `python tests/benchmark.py --runs 3 --private /cesta/k/soukromym/podkladum` přidá k měření i stejný archivovaný DOM se styly.
 
-[Ukázky z veřejného syntetického testu](evidence/1.1.1/) · [Původní audit](https://github.com/irisKaX/AXO-02/issues/1#issuecomment-7950176018)
+[Ukázky z veřejného syntetického testu](evidence/1.1.2/) · [Původní audit](https://github.com/irisKaX/AXO-02/issues/1#issuecomment-7950176018)

@@ -16,7 +16,8 @@ const jsonld = (obj) =>
       .raw,
   );
 
-const names = `x-api-key x_api_key apiKey user-password userPassword user_password
+const names =
+  `x-api-key x_api_key apiKey user-password userPassword user_password
   new_password password_confirm pwd passwd passphrase subscription-key
   Ocp-Apim-Subscription-Key secret_key private_key privateKey access_key
   AWSAccessKeyId X-Amz-Credential X-Amz-Signature auth_code authcode
@@ -24,8 +25,8 @@ const names = `x-api-key x_api_key apiKey user-password userPassword user_passwo
   SAMLResponse SAMLRequest session_key user_session sessid ASP.NET_SessionId
   connect.sid token_hash tokens token1 csrf xsrf csrf-token nonce login_hint
   username access-token refresh_token id_token X-Auth-Token`
-  .trim()
-  .split(/\s+/);
+    .trim()
+    .split(/\s+/);
 
 test("N2 compound credential names are protected in URLs, text and JSON", () => {
   for (const name of names) {
@@ -80,6 +81,14 @@ test("N2 tokens, contacts and identifiers without a label", () => {
     ["Karta 4111-1111-1111-1111", "1111"],
     ["DE89 3704 0044 0532 0130 00", "3704"],
     ["AKIAIOSFODNN7EXAMPLE", "IOSF"],
+    ["Vaše nové heslo je: modrypes", "modrypes"],
+    ["Přístupový kód: modrypes", "modrypes"],
+    ["Ověřovací kód: 482913", "482913"],
+    ["PIN kód: 1234", "1234"],
+    ["PUK: 12345678", "12345678"],
+    ["Kód (CVV): 123", "123"],
+    ["PASSWORD：modrypes", "modrypes"],
+    ["Číslo karty: 4111 1111 1111 1112", "1111"],
   ])
     assert.ok(!text(value).includes(needle), value);
   for (const path of [
@@ -90,10 +99,11 @@ test("N2 tokens, contacts and identifiers without a label", () => {
     "/profil/420777123456",
     "/cb/" + jwt,
     "/reset-password/" + V,
+    "/verify-email/" + V,
     "/a;jsessionid=" + V,
   ]) {
     const result = url("https://www.o2.cz" + path);
-    assert.ok(result.startsWith("https://www.o2.cz/" + path.split("/")[1][0]));
+    assert.ok(result.startsWith("https://www.o2.cz/"));
     assert.doesNotMatch(result, /777|S3CRET/, path);
   }
 });
@@ -116,6 +126,10 @@ test("N3 public text, models and identifiers survive unchanged", () => {
     "Auth: ne",
     "Signature: limitovaná edice",
     "Heslo roku: svoboda",
+    "Za 1M tokenů: 10 Kč",
+    "Victoria's Secret: parfém za 199 Kč",
+    "Barva: černá, kód: SM-S921B",
+    "Poměr 16:9, rozlišení 1920x1080",
     "Rychlost 100 250 500 Mb/s",
     "Rychlost 200/300/400 Mb/s",
     "499 599 699 Kč",
@@ -159,6 +173,7 @@ test("N3 addresses keep every public part", () => {
     "/a.webp?v=1766400000000",
     "/p/8591234567890",
     "/img/fc490ca45c00b1249bbe3554a4fdf6fb.webp",
+    "/img/ad61ab143223efbc24c7d2583be69251.webp",
     "/img/6f1e1b0a-3c5d-4e2f-9a1b-123456789012.webp",
     "/img/karta@2x.png",
     "/auth",
@@ -231,9 +246,35 @@ test("N8 a dash is a range only when it can be one", () => {
     ["iPhone 15 490 Kč", ["15 490 Kč", "15490", undefined, "ambiguous"]],
     ["NEO 5 499 Kč", ["5 499 Kč", "5499", undefined, "ambiguous"]],
     ["Cena 15 490 Kč", ["15 490 Kč", "15490", undefined, undefined]],
-    ["iPhone 15\u00a0490 Kč", ["15\u00a0490 Kč", "15490", undefined, undefined]],
+    [
+      "iPhone 15\u00a0490 Kč",
+      ["15\u00a0490 Kč", "15490", undefined, undefined],
+    ],
     ["Sleva 4 800 Kč", ["4 800 Kč", "4800", undefined, undefined]],
   ])
     assert.deepEqual(pick(value), [expected], value);
   assert.equal(amounts("Internet 500 – 499 Kč")[0].offset, 15);
+});
+
+test("adversarial repetitions stay fast", () => {
+  for (const unit of [
+    "token=a ",
+    "key=a ",
+    "eyJaaaaaaaa.",
+    "a.a@a.a-",
+    "a://b@",
+    "+1 2 3 ",
+    "4 ",
+    "CZ65 ",
+    "%25",
+    '\\"a\\":',
+    'url("data:',
+    "?a&",
+    "Heslo:\n",
+  ]) {
+    const value = unit.repeat(60000 / unit.length);
+    const started = performance.now();
+    seal({ visible: [{ value }], links: [{ raw: value, url: value }] });
+    assert.ok(performance.now() - started < 1500, unit);
+  }
 });

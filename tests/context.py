@@ -80,6 +80,7 @@ class Context(unittest.TestCase):
             "<p><span>777</span> <span>123</span> <span>456</span></p>",
             "<p>Volejte <b>777</b><i>123</i><b>456</b> ihned</p>",
             "<p><a href=/k>777 <span>123</span></a> <span>456</span></p>",
+            "<p><span>+420 777</span><br><span>123 456</span></p>",
             "<p><span>jan</span>@<span>example.cz</span></p>",
             "<div>Volejte <output>777 123 456</output></div>",
         ]:
@@ -90,7 +91,11 @@ class Context(unittest.TestCase):
                     self.assertFalse(any(part in v for v in values), part)
                 self.assertTrue(any("Komfort" in v for v in values))
         self.assertEqual(
-            len(self.scan("<p><b>499 Kč</b> <b>599 Kč</b> <b>699 Kč</b></p>")["priceSources"]),
+            len(
+                self.scan("<p><b>499 Kč</b> <b>599 Kč</b> <b>699 Kč</b></p>")[
+                    "priceSources"
+                ]
+            ),
             3,
         )
 
@@ -101,9 +106,11 @@ class Context(unittest.TestCase):
             ("<p>Mobile: <a href=/tarify>Tarify</a> <a href=/b>B</a></p>", 2),
             ("<p>Phone: <a href=/s>Samsung <img src=/s.jpg alt=S></a></p>", 1),
             (
-                "<div itemscope itemtype=https://schema.org/Store><b itemprop=name>O2</b>"
-                "<a itemprop=telephone href=tel:+420800020202>800 02 02 02</a>"
-                "<span itemprop=email><a href=mailto:a@o2.cz>a@o2.cz</a></span></div>",
+                (
+                    "<div itemscope itemtype=https://schema.org/Store><b itemprop=name>O2</b>"
+                    "<a itemprop=telephone href=tel:+420800020202>800 02 02 02</a>"
+                    "<span itemprop=email><a href=mailto:a@o2.cz>a@o2.cz</a></span></div>"
+                ),
                 2,
             ),
         ]:
@@ -131,9 +138,18 @@ class Context(unittest.TestCase):
         for body, name in [
             ("<h3>Komfort</h3><p>popis</p><h4>Cena</h4><p>199 Kč</p>", "Komfort"),
             ("<h3>Komfort</h3><h4>Cena</h4><p>199 Kč</p>", "Komfort"),
-            ("<h3>Komfort</h3><h4>Obsah</h4><p>TV</p><h4>Cena</h4><p>199 Kč</p>", "Komfort"),
-            ("<h3>Komfort</h3><section><h4>Cena měsíčně</h4><p>199 Kč</p></section>", "Komfort"),
-            ("<h3>Komfort</h3><div><h4>Co získáte</h4></div><div><p>199 Kč</p></div>", "Komfort"),
+            (
+                "<h3>Komfort</h3><h4>Obsah</h4><p>TV</p><h4>Cena</h4><p>199 Kč</p>",
+                "Komfort",
+            ),
+            (
+                "<h3>Komfort</h3><section><h4>Cena měsíčně</h4><p>199 Kč</p></section>",
+                "Komfort",
+            ),
+            (
+                "<h3>Komfort</h3><div><h4>Co získáte</h4></div><div><p>199 Kč</p></div>",
+                "Komfort",
+            ),
             ("<h3>Komfort</h3><h4>199 Kč</h4>", "Komfort"),
             ("<h4>Cena</h4><p>199 Kč</p>", ""),
             ("<h2>Komfort</h2><h3>Zábava</h3><p>199 Kč</p>", ""),
@@ -211,7 +227,10 @@ class Context(unittest.TestCase):
                     times.append(min(self.measure(page) for _ in range(3)))
                     data = scan()
                     page.context.close()
-                    self.assertEqual(data["priceSources"][-1]["contextStatus"], "known" if build is table else "unknown")
+                    self.assertEqual(
+                        data["priceSources"][-1]["contextStatus"],
+                        "known" if build is table else "unknown",
+                    )
                 # Four times the rows: linear is 4, quadratic 16. Leave noise room.
                 self.assertLess(times[1] / times[0], 9, times)
 

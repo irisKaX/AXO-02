@@ -60,14 +60,14 @@ def fixture(route):
     return route.fulfill(body="<h1>Second page</h1>", content_type="text/html")
 
 
-screenshots = Path("evidence/1.1.1")
+screenshots = Path("evidence/1.1.2")
 screenshots.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
     native = "--native" in sys.argv
     if native:
         root = Path(folder).resolve()
         ext = root / "ext"
-        with ZipFile("AXO-1.1.1.zip") as archive:
+        with ZipFile("AXO-1.1.2.zip") as archive:
             archive.extractall(ext)
         ctx = pw.chromium.launch_persistent_context(
             root / "profile",

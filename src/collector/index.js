@@ -8,7 +8,7 @@ import { textEvidence } from "./prices.js";
 
 function collect() {
   const data = {
-    version: "1.1.1",
+    version: "1.1.2",
     url: location.href,
     time: new Date().toISOString(),
     source: "Živý DOM",
@@ -68,7 +68,7 @@ function collect() {
     }
   }
   evidence.resolve();
-  const sealed = guard.seal(data);
+  const sealed = guard.seal(data, index.omitted);
   index.markChanges(sealed);
   return compact(sealed);
 }

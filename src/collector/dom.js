@@ -1,4 +1,11 @@
-import { sensitive } from "./privacy.js";
+import {
+  classify,
+  classifyLabel,
+  labelBefore,
+  marker,
+  personalSpans,
+  secretValue,
+} from "./privacy.js";
 
 export const skip =
   "input,textarea,select,option,[contenteditable]:not([contenteditable=false]),[data-private]";
@@ -32,25 +39,34 @@ export function closest(el, selector) {
 // subtree. Cache affected ancestors during indexing, before any text reads.
 const withPrivate = new WeakSet();
 const privateRoots = new WeakSet();
+// Recognized credentials and contacts are different from form fields and
+// data-private: show a marker in their place, so that the omission is explicit.
+const masked = new WeakSet();
+const withMasked = new WeakSet();
 const nonText = "script,style,noscript,template";
 // Keep credential boundaries local: inline markup may separate a label from
 // its value, but an independent paragraph/card is not part of that value.
 const inline =
   "span,strong,b,em,i,label,code,kbd,samp,a,small,u,s,ins,del,mark,sub,sup,abbr,data";
-function credentialLabel(text) {
-  if (!/[:=]/.test(text)) return false;
-  const label = text.match(
-    /(?:^|[^\w.-])([\w.-]{1,80})["']?\s*[:=]\s*["']?(?:(?:basic|bearer)\s*)?$/i,
-  );
-  return Boolean(label && sensitive(label[1]));
+// A label at the end of a text node, with its value in the next inline node.
+function pendingLabel(text) {
+  const end = text.match(/[:=]\s*["']?(?:(?:basic|bearer)\s*)?$/i);
+  const label = end && labelBefore(text, end.index);
+  return label && ["strong", "weak"].includes(label.kind) ? label : null;
 }
-function sensitiveProperty(el) {
-  const properties = [attr(el, "itemprop"), attr(el, "property")];
-  return properties.some(
-    (value) =>
-      value &&
-      value.split(/\s+/).some((name) => sensitive(name.split(/[/:#]/).pop())),
+const isSecret = (label, text) =>
+  label.kind === "strong" || secretValue(text, label.name);
+function propertyKind(el) {
+  const kinds = [attr(el, "itemprop"), attr(el, "property")].flatMap((value) =>
+    (value || "")
+      .split(/\s+/)
+      .map((name) => classify(name.split(/[/:#]/).pop())),
   );
+  return kinds.includes("strong") || kinds.includes("weak")
+    ? "secret"
+    : kinds.includes("contact")
+      ? "contact"
+      : "";
 }
 function omit(el) {
   privateRoots.add(el);
@@ -60,6 +76,12 @@ function excludeAggregate(el) {
   for (let n = parent(el); n && !withPrivate.has(n); n = parent(n))
     withPrivate.add(n);
 }
+function mark(node) {
+  privateRoots.add(node);
+  masked.add(node);
+  for (let n = parent(node); n && !withMasked.has(n); n = parent(n))
+    withMasked.add(n);
+}
 export function isPrivate(node) {
   if (privateRoots.has(node)) return true;
   const el = read(node, "nodeType") === Node.TEXT_NODE ? parent(node) : node;
@@ -67,7 +89,15 @@ export function isPrivate(node) {
     if (privateRoots.has(n) || matches(n, skip)) return true;
   return false;
 }
-export const hasPrivate = (el) => withPrivate.has(el);
+export const isMasked = (node) => masked.has(node);
+export const hasPrivate = (el) => withPrivate.has(el) || withMasked.has(el);
+// Leaf wording can be rebuilt from public nodes and markers without innerText.
+export function readableMask(el) {
+  if (withPrivate.has(el) || !withMasked.has(el)) return false;
+  for (const child of Element.prototype.querySelectorAll.call(el, "*"))
+    if (!matches(child, inline + ",br,output,img,svg,svg *")) return false;
+  return true;
+}
 export function content(el) {
   if (!el || isPrivate(el)) return "";
   if (
@@ -77,6 +107,7 @@ export function content(el) {
     return read(el, "textContent");
   // Only public text nodes, including when a bare text node has its own slot.
   function text(n) {
+    if (masked.has(n)) return marker;
     if (read(n, "nodeType") === Node.TEXT_NODE)
       return isPrivate(n) ? "" : n.data;
     if (
@@ -87,7 +118,9 @@ export function content(el) {
       return "";
     return Array.from(read(n, "childNodes"), text).join("");
   }
-  return text(el);
+  return text(el).replace(/(?:⟦AXO-skryto⟧\s*){2,}/g, (run) =>
+    /\s$/.test(run) ? marker + " " : marker,
+  );
 }
 export function heading(el) {
   return (
@@ -105,6 +138,129 @@ export function uniqueId(el, key) {
     "#" + CSS.escape(key),
   );
   return found.length === 1 && !isPrivate(found[0]) ? found[0] : null;
+}
+
+const cells =
+  "td,th,[role=cell],[role=gridcell],[role=rowheader],[role=columnheader]";
+const next = (el) => read(el, "nextElementSibling");
+// Read a short cell without form values. A longer text is not a label.
+function labelOf(el) {
+  const children = read(el, "childElementCount");
+  if (children > 3) return null;
+  const source = children ? content(el) : read(el, "textContent");
+  if (source.length > 200) return null;
+  const text = source.replace(/\s+/g, " ").trim();
+  const name = text.replace(/[\s:=*]+$/, "");
+  if (!name || name.length > 60 || name.split(" ").length > 3) return null;
+  const kind = classifyLabel(name);
+  return kind === "strong" || kind === "weak"
+    ? { kind, name, colon: name !== text && /[:=]/.test(text) }
+    : null;
+}
+const price = /^[\d\s.,]+(?:Kč|CZK|€|EUR)?$/i;
+function isPairedSecret(label, el) {
+  const value = content(el).trim();
+  if (!value) return false;
+  if (label.kind === "weak") return secretValue(value, label.name);
+  // Token quantities and explanatory sentences are public product data.
+  if (/token/i.test(label.name) && price.test(value)) return false;
+  return value.split(/\s+/).length <= 5;
+}
+
+// Label and value in separate table cells, dt/dd, label or adjacent blocks.
+function pairedValue(el, maskContents) {
+  // Only a cell, dt, label or a childless element can be a separate label.
+  const leaf = !read(el, "childElementCount");
+  if (leaf && !read(el, "firstChild")) return;
+  const cell = matches(el, cells);
+  if (!cell && !leaf && !matches(el, "dt,label")) return;
+  const label = labelOf(el);
+  if (!label) return;
+  const check = (target) => {
+    if (target && !isPrivate(target) && isPairedSecret(label, target))
+      maskContents(target);
+  };
+  if (cell) {
+    const beside = next(el);
+    if (
+      beside &&
+      matches(beside, cells) &&
+      !matches(beside, "th,[role=columnheader]") &&
+      !labelOf(beside)
+    )
+      return check(beside);
+    // A column header: protect the same position in the following rows.
+    const position = [...read(parent(el), "children")].indexOf(el);
+    const table = closest(el, "table,[role=table],[role=grid]");
+    if (!table) return;
+    let after = false;
+    for (const row of Element.prototype.querySelectorAll.call(
+      table,
+      "tr,[role=row]",
+    )) {
+      if (after) check(read(row, "children")[position]);
+      else after = row === parent(el);
+    }
+  } else if (matches(el, "dt")) {
+    for (let n = next(el); n && matches(n, "dd"); n = next(n)) check(n);
+  } else if (matches(el, "label") || label.colon) {
+    let owner = el;
+    for (let i = 0; i < 3 && !next(owner); i++) {
+      const wrapper = parent(owner);
+      if (!wrapper || read(wrapper, "childElementCount") !== 1) return;
+      owner = wrapper;
+    }
+    const target = next(owner);
+    // "Heslo:" can also be the heading of an explanatory paragraph.
+    if (target && !matches(target, skip) && !/\s/.test(content(target).trim()))
+      check(target);
+  }
+}
+
+// 777 <b>123</b> 456: each node is harmless, their inline sequence is not.
+function splitContact(el, mask) {
+  if (!read(el, "childElementCount") || matches(el, inline)) return;
+  let run = [],
+    size = 0;
+  function flush() {
+    if (run.length > 1) {
+      const text = run.map(({ data }) => data).join("");
+      if (/@|\d[^\d]*\d/.test(text))
+        for (const [start, end] of personalSpans(text)) {
+          const hit = run.filter(
+            ({ from, data }) =>
+              from < end && from + data.length > start && data.trim(),
+          );
+          if (hit.length > 1) for (const { node } of hit) mask(node);
+        }
+    }
+    run = [];
+    size = 0;
+  }
+  function visit(root) {
+    for (const node of read(root, "childNodes")) {
+      const type = read(node, "nodeType");
+      // The block itself is public. Avoid climbing its ancestors for each node.
+      if (
+        privateRoots.has(node) ||
+        (type === Node.ELEMENT_NODE && matches(node, skip)) ||
+        (read(node, "assignedSlot") && isPrivate(node))
+      )
+        flush();
+      else if (type === Node.TEXT_NODE) {
+        run.push({ node, data: node.data, from: size });
+        size += node.data.length;
+      } else if (type === Node.ELEMENT_NODE) {
+        if (matches(node, inline)) visit(node);
+        else if (matches(node, "br")) {
+          run.push({ node: null, data: " ", from: size });
+          size++;
+        } else flush();
+      }
+    }
+  }
+  visit(el);
+  flush();
 }
 
 const regions = [
@@ -223,34 +379,50 @@ export function indexDOM(data) {
     controlled = new Map();
   const id = (el) => byElement.get(el)?.nodeId ?? null;
   const nodes = (data.nodes = {});
-  function register(root, prefix, parentId) {
+  let omitted = 0;
+  function mask(node, parentId) {
+    if (masked.has(node)) return;
+    mark(node);
+    omitted++;
+    const owner = nodes[parentId];
+    if (owner) owner.omitted = (owner.omitted ?? 0) + 1;
+  }
+  const nonEmpty = (el) => read(el, "textContent").trim();
+  function maskContents(el) {
+    for (const child of read(el, "childNodes"))
+      if (nonEmpty(child)) mask(child, id(el));
+  }
+  function register(root, prefix, parentId, contact = false) {
     let i = 0,
-      pending = false;
+      pending = null;
     for (const el of read(root, "childNodes")) {
       const type = read(el, "nodeType");
       if (type === Node.TEXT_NODE) {
         if (el.assignedSlot && isPrivate(el.assignedSlot)) continue;
-        if (pending) omit(el);
-        else if (credentialLabel(el.data)) pending = true;
+        const value = el.data.trim();
+        if (!value) continue;
+        if (contact) mask(el, parentId);
+        else if (pending && isSecret(pending, value)) mask(el, parentId);
+        else pending = pendingLabel(el.data);
         continue;
       }
       if (type !== Node.ELEMENT_NODE) continue;
       const slot = read(el, "assignedSlot");
       const tag = read(el, "localName");
       const path = prefix + " > " + tag + ":nth-child(" + ++i + ")";
-      if (pending && matches(el, inline)) {
+      if (matches(el, skip) || (slot && isPrivate(slot))) {
         omit(el);
         continue;
       }
-      pending = false;
+      const property = propertyKind(el);
       if (
-        matches(el, skip) ||
-        sensitiveProperty(el) ||
-        (slot && isPrivate(slot))
+        property === "secret" ||
+        (pending && matches(el, inline) && isSecret(pending, nonEmpty(el)))
       ) {
-        omit(el);
+        mask(el, parentId);
         continue;
       }
+      pending = null;
       // CSS can make script/style source participate in an ancestor's innerText.
       // Keep markup extraction (especially JSON-LD) independent of text evidence.
       if (matches(el, nonText)) {
@@ -276,12 +448,31 @@ export function indexDOM(data) {
         expanded: attr(el, "aria-expanded"),
       };
       const shadow = read(el, "shadowRoot");
-      if (shadow) register(shadow, path + " › shadow", nodeId);
-      pending = register(el, path, nodeId) && matches(el, inline);
+      const personal = contact || property === "contact";
+      if (shadow) register(shadow, path + " › shadow", nodeId, personal);
+      const label = register(el, path, nodeId, personal);
+      pending = matches(el, inline) ? label : null;
     }
     return pending;
   }
   register(document, "", null);
+  for (const { el } of entries) {
+    if (!omitted || !isPrivate(el)) {
+      pairedValue(el, maskContents);
+      splitContact(el, (node) => mask(node, id(parent(node))));
+    }
+  }
+  if (omitted) {
+    // A masked cell may already have registered descendants.
+    let kept = 0;
+    for (const entry of entries) {
+      if (isPrivate(entry.el)) {
+        byElement.delete(entry.el);
+        delete nodes[entry.nodeId];
+      } else entries[kept++] = entry;
+    }
+    entries.length = kept;
+  }
 
   for (const { el, nodeId } of entries) {
     const node = nodes[nodeId];
@@ -317,6 +508,7 @@ export function indexDOM(data) {
     id,
     locationFor,
     controlled,
+    omitted,
     markChanges: (sealed) => markChanges(sealed, entries, handles.history),
   };
 }

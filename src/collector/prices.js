@@ -4,11 +4,14 @@ import {
   content,
   hasPrivate,
   headingSelector,
+  isMasked,
   isPrivate,
   matches,
   parent,
   read,
+  readableMask,
 } from "./dom.js";
+import { marker } from "./privacy.js";
 
 const candidates =
   'h1,h2,h3,h4,h5,h6,p,span,strong,li,article,section,[class*="price" i],[class*="card" i],div';
@@ -29,6 +32,9 @@ const cost = new RegExp(
   String.raw`(?<![\p{L}\p{N}_])(?:([+−-]?)(${unit})[ \u00a0\u202f]*)?([+−-]?${number})(?:\s*[-–—]\s*([+−-]?${number}))?(?:\s*(${unit})(?!\p{L}))?`,
   "giu",
 );
+// Words before an amount that do not belong to a product name (iPhone 15 490 Kč).
+const priceWords =
+  /^(?:od|do|za|z|ze|na|o|a|i|cena|ceny|cenu|ceně|celkem|jen|pouze|nyní|teď|už|jenom|sleva|slevu|slevou|ušetříte|ušetřete|úspora|až|bonus|odměna|odměnu|kredit|hodnota|hodnotě|místo|původně|běžně|měsíčně|ročně|from|to|for|only|price|now|save|was)$/iu;
 
 function normalize(raw) {
   return raw
@@ -39,24 +45,179 @@ function normalize(raw) {
 
 export function amounts(text) {
   const result = [];
+  if (!/\d/.test(text) || !/Kč|CZK|€|EUR|korun/i.test(text)) return result;
   for (const match of text.matchAll(cost)) {
     const [raw, sign, prefix, start, end, suffix] = match;
     if (!prefix && !suffix) continue;
     const currency = /^(€|EUR)$/i.test(prefix || suffix) ? "EUR" : "CZK";
-    result.push({
+    const item = {
       raw,
       amount: normalize((sign || "") + start),
       currency,
       offset: match.index,
-      ...(end ? { kind: "range", endAmount: normalize(end) } : {}),
-    });
+    };
+    const word = text
+      .slice(Math.max(0, match.index - 40), match.index)
+      .match(/([\p{L}\p{N}+-]+)[ \u00a0]+$/u)?.[1];
+    const named = Boolean(word && !prefix && !priceWords.test(word));
+    let doubt = null;
+    if (end) {
+      const low = normalize(start),
+        high = normalize(end);
+      const year = /^(?:19|20)\d\d$/.test(start) && /\s/.test(raw);
+      if (suffix && (Number(high) <= Number(low) || year)) {
+        // "Internet 500 – 499 Kč" and "2026 – 499 Kč" have a separator.
+        const at = match.index + raw.lastIndexOf(end);
+        item.raw = text.slice(at, match.index + raw.length);
+        item.offset = at;
+        item.amount = high;
+        doubt = low;
+      } else {
+        item.kind = "range";
+        item.endAmount = high;
+        // "Internet 100 - 299 Kč" may name a 100 Mb/s service.
+        if (named && new RegExp("\\s[-–—]\\s").test(raw)) doubt = high;
+      }
+    } else if (named) {
+      // An ordinary space can separate "iPhone 15" from "490 Kč".
+      const parts = start.match(/^[+−-]?\d{1,2} (\d{3}.*)$/);
+      if (parts && !/^\p{Ll}+$/u.test(word)) doubt = normalize(parts[1]);
+    }
+    if (doubt !== null) {
+      item.amountStatus = "ambiguous";
+      item.alternatives = [doubt];
+    }
+    result.push(item);
   }
   return result;
 }
 
 // Never infer a product from the first heading of a multi-product block.
 // A single heading or an unbroken sibling group supplies evidence.
+// "Cena", "Obsah" or a bare amount describes part of a product, not its name.
+const partName =
+  /^(?:cen[ay]|cenik|cena (?:za|mesicne|celkem|sluzby|tarifu|bez|s|vcetne) ?.*|kolik (?:to )?stoji|mesicne|mesicni (?:cena|platba)|jednorazove|platba|popis|obsah|parametry|specifikace|detaily?|podrobnosti|informace|vyhody|benefity|bonusy?|sleva|akce|nabidka|co (?:ziskate|obsahuje|je v cene|dostanete)|v cene|vase cena|pric(?:e|es|ing)|description|details|overview|features|benefits|specifications|what.?s included)$/;
+const level = (h) => Number(read(h, "localName")[1]);
+function isPart(h) {
+  const text = content(h);
+  const found = amounts(text);
+  let rest = text;
+  for (const m of found) rest = rest.replace(m.raw, "");
+  rest = rest
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z\d.]+/g, " ")
+    .trim();
+  return (
+    partName.test(rest) ||
+    (found.length > 0 && /^(?:od|do|za|jen|mesicne|mesic|rocne)?$/.test(rest))
+  );
+}
+// Climb from a subheading to the preceding higher heading in the same card.
+// An intervening block with such a heading is another product: give up.
+function titleAbove(h) {
+  const card = closest(h, cards);
+  const limit = card || closest(h, scopes);
+  let rank = level(h);
+  for (let node = h; node && node !== limit; node = parent(node)) {
+    for (
+      let prev = read(node, "previousElementSibling");
+      prev;
+      prev = read(prev, "previousElementSibling")
+    ) {
+      if (matches(prev, headingSelector)) {
+        if (level(prev) >= rank) continue;
+        if (isPrivate(prev)) return null;
+        if (!isPart(prev)) return prev;
+        rank = level(prev);
+        continue;
+      }
+      const inner = Array.from(
+        Element.prototype.querySelectorAll.call(prev, headingSelector),
+      ).filter((x) => level(x) < rank);
+      if (inner.length > 1 || (inner.length && prev !== firstChild(node)))
+        return null;
+      // A card header can wrap its single title.
+      if (inner.length) return isPrivate(inner[0]) ? null : inner[0];
+    }
+  }
+  return null;
+}
+const firstChild = (node) => read(parent(node), "firstElementChild");
+
 function headingFor(el, headings) {
+  if (!headings.has("resolved")) headings.set("resolved", new Map());
+  const resolved = headings.get("resolved");
+  const h = nearestHeading(el, headings);
+  if (!h || !matches(h, headingSelector)) return h;
+  if (!resolved.has(h)) resolved.set(h, isPart(h) ? titleAbove(h) : h);
+  const title = resolved.get(h);
+  if (title !== h) return title;
+  // In an explicit product card, an unknown single subheading (h2 + h3) could
+  // name either the product or its section. Several of them are products.
+  const card = closest(el, cards);
+  if (
+    !card ||
+    matches(card, "article") ||
+    matches(el, headingSelector) ||
+    !Node.prototype.contains.call(card, h)
+  )
+    return h;
+  if (!headings.has(card))
+    headings.set(
+      card,
+      Array.from(
+        Element.prototype.querySelectorAll.call(card, headingSelector),
+      ).filter((x) => !isPrivate(x)),
+    );
+  if (!headings.has("names")) headings.set("names", new Map());
+  const cached = headings.get("names");
+  if (!cached.has(card))
+    cached.set(
+      card,
+      headings.get(card).filter((x) => !isPart(x)),
+    );
+  const names = cached.get(card);
+  const peers = names.filter((x) => level(x) === level(h));
+  return peers.length === 1 && names.some((x) => level(x) < level(h))
+    ? null
+    : h;
+}
+
+// Remember the last heading before each child, so siblings are read only once.
+function headingsBefore(container, headings) {
+  if (!headings.has("siblings")) headings.set("siblings", new Map());
+  const siblings = headings.get("siblings");
+  if (!siblings.has(container)) {
+    const result = new Map();
+    let last;
+    for (const child of read(container, "children")) {
+      result.set(child, last);
+      if (matches(child, headingSelector)) {
+        const before = read(child, "previousElementSibling");
+        last =
+          isPrivate(child) ||
+          (before && matches(before, headingSelector) && !isPart(child))
+            ? null
+            : child;
+      } else if (Element.prototype.querySelector.call(child, headingSelector)) {
+        last = wrappedHeading(child);
+      }
+    }
+    siblings.set(container, result);
+  }
+  return siblings.get(container);
+}
+// A wrapper that contains only a descriptive subheading continues its card.
+function wrappedHeading(el) {
+  const inner = Element.prototype.querySelectorAll.call(el, headingSelector);
+  return inner.length === 1 && !isPrivate(inner[0]) && isPart(inner[0])
+    ? inner[0]
+    : null;
+}
+
+function nearestHeading(el, headings) {
   if (matches(el, headingSelector)) return el;
   const block = closest(el, scopes);
   if (!block) return null;
@@ -84,20 +245,9 @@ function headingFor(el, headings) {
     return null;
   }
   for (let node = el; node && node !== block; node = parent(node)) {
-    for (
-      let prev = read(node, "previousElementSibling");
-      prev;
-      prev = read(prev, "previousElementSibling")
-    ) {
-      if (matches(prev, headingSelector)) {
-        const before = read(prev, "previousElementSibling");
-        if (isPrivate(prev) || (before && matches(before, headingSelector)))
-          return null;
-        return prev;
-      }
-      if (Element.prototype.querySelector.call(prev, headingSelector))
-        return null;
-    }
+    // undefined: no heading so far. null: heading cannot be assigned.
+    const found = headingsBefore(parent(node), headings).get(node);
+    if (found !== undefined) return found;
   }
   return null;
 }
@@ -108,7 +258,11 @@ function tableContexts(index) {
   const tables = new Map();
   function grid(table) {
     const cells = new Map();
-    const labels = [];
+    // Index labels by row and column: do not compare every cell with every label.
+    const labels = { rows: [], columns: [] };
+    const store = (index, from, size, value) => {
+      for (let i = from; i < from + size; i++) (index[i] ??= []).push(value);
+    };
     const rows = [
       ...Element.prototype.querySelectorAll.call(table, 'tr,[role="row"]'),
     ].filter((row) => closest(row, tableSelector) === table);
@@ -131,8 +285,13 @@ function tableContexts(index) {
             x === 0 ||
             y === 0 ||
             closest(cell, "thead")
-          )
-            labels.push([cell, position]);
+          ) {
+            store(labels.rows, y, Math.min(height, rows.length - y), [
+              cell,
+              position,
+            ]);
+            store(labels.columns, x, width, [cell, position]);
+          }
         }
         for (let i = 0; i < width; ++i) occupied[x++] = y + height;
       }
@@ -150,35 +309,34 @@ function tableContexts(index) {
     const headers = attr(cell, "headers")?.trim().split(/\s+/);
     const rows = [],
       columns = [];
-    for (const [candidate, p] of labels) {
+    const usable = (candidate) =>
+      candidate !== cell &&
+      (!headers || headers.includes(attr(candidate, "id")));
+    const scopeOf = (candidate) =>
+      attr(candidate, "scope") || attr(candidate, "role");
+    const isHeader = (candidate) =>
+      matches(candidate, "th,[role=rowheader],[role=columnheader]");
+    for (const [candidate, p] of labels.rows[pos.y] ?? []) {
       if (
-        candidate === cell ||
-        (headers && !headers.includes(attr(candidate, "id")))
-      )
-        continue;
-      const scope = attr(candidate, "scope") || attr(candidate, "role");
-      const header = matches(
-        candidate,
-        "th,[role=rowheader],[role=columnheader]",
-      );
-      const firstRow = p.y === 0 || closest(candidate, "thead");
-      if (
-        p.y <= pos.y &&
-        p.y + p.height > pos.y &&
+        usable(candidate) &&
         p.x < pos.x &&
-        (header || p.x === 0) &&
-        !["col", "columnheader"].includes(scope)
+        (isHeader(candidate) || p.x === 0) &&
+        !["col", "columnheader"].includes(scopeOf(candidate))
       )
         rows.push(candidate);
-      if (
-        p.x < pos.x + pos.width &&
-        p.x + p.width > pos.x &&
-        p.y < pos.y &&
-        (header || firstRow) &&
-        !["row", "rowheader"].includes(scope)
-      )
-        columns.push(candidate);
     }
+    for (let x = pos.x; x < pos.x + pos.width; x++)
+      for (const [candidate, p] of labels.columns[x] ?? []) {
+        // Two labels are already ambiguous. The list is in row order.
+        if (p.y >= pos.y || columns.length > 1) break;
+        if (
+          usable(candidate) &&
+          !columns.includes(candidate) &&
+          (isHeader(candidate) || p.y === 0 || closest(candidate, "thead")) &&
+          !["row", "rowheader"].includes(scopeOf(candidate))
+        )
+          columns.push(candidate);
+      }
     const label = (options) => {
       if (options.length !== 1) return null;
       const name = content(options[0]).trim();
@@ -212,8 +370,75 @@ function cardFor(el, title) {
   return null;
 }
 
-function priceBox(el, index, name, savings) {
-  const card = cardFor(el, name);
+const question =
+  '.d3-faq__question,details,[itemtype$="/Question"],[itemtype$="/FAQPage"],.d3-faq,.faq';
+const savingWord = String.raw`(?:ušetř[ií]te|ušetřete|úspora|savings?|save|slev[ay])`;
+const savingBefore = new RegExp(
+  "(?:^|[^\\p{L}])" +
+    savingWord +
+    String.raw`\s*(?:až|celkem|navíc|o|up to)?\s*:?\s*$`,
+  "iu",
+);
+const savingAfter = new RegExp("^\\s*(?:" + savingWord + ")(?!\\p{L})", "iu");
+// Read a neighbouring label inside the same small price block. Stop at another
+// amount: it may own that label.
+function isSaving(el, node, text, match) {
+  const before = text.slice(0, match.offset),
+    after = text.slice(match.offset + match.raw.length);
+  if (
+    savingBefore.test(before) ||
+    (savingAfter.test(after) && !amounts(after.slice(0, 60)).length)
+  )
+    return true;
+  function neighbour(direction, own) {
+    if (own.trim()) return "";
+    let from = node === el ? null : node;
+    for (let n = el, i = 0; n && i < 3; i++) {
+      for (
+        let side = read(from ?? n, direction);
+        from && side;
+        side = read(side, direction)
+      ) {
+        const type = read(side, "nodeType");
+        const value =
+          type === Node.TEXT_NODE
+            ? isPrivate(side)
+              ? ""
+              : side.data
+            : type === Node.ELEMENT_NODE &&
+                !matches(side, "script,style,noscript,template")
+              ? content(side)
+              : "";
+        if (!value.trim()) continue;
+        if (value.length > 60 || amounts(value).length) return "";
+        // "399 Kč · úspora · 100 Kč": the label belongs to the second amount.
+        const beyond =
+          direction === "nextSibling" && read(side, "nextElementSibling");
+        return beyond && amounts(content(beyond)).length ? "" : value;
+      }
+      if (matches(n, scopes + ",.price-box,li,td,th,p")) return "";
+      from = n;
+      n = parent(n);
+    }
+    return "";
+  }
+  return (
+    savingBefore.test(neighbour("previousSibling", before)) ||
+    savingAfter.test(neighbour("nextSibling", after))
+  );
+}
+
+function priceBox(el, index, title, savings) {
+  // A question or a section heading is context, not evidence of a product.
+  const found = cardFor(el, title);
+  const asked =
+    title &&
+    (/\?\s*$/.test(content(title)) ||
+      (closest(el, question) &&
+        (!found ||
+          Node.prototype.contains.call(found, closest(el, question)))));
+  const card = asked ? null : found;
+  const name = card ? title : null;
   const box = closest(
     el,
     '.d3-tariff__price-comparison__box,.price-box,[itemtype$="/Offer"]',
@@ -241,6 +466,7 @@ function priceBox(el, index, name, savings) {
     cardDomId: card ? attr(card, "id") : null,
     headingId: index.id(name),
     name: content(name).trim(),
+    nameStatus: content(name).trim() ? "known" : "unknown",
     boxId: index.id(box),
     label: content(label).trim(),
     labelId: index.id(label),
@@ -272,9 +498,10 @@ export function textEvidence(data, index) {
   data.additionalTexts = [];
 
   function extract(text, guard) {
-    const found = amounts(text);
     // Never derive a free-standing number (which would lose its sensitive label).
-    return found.length && guard.unsafeText(text) ? [] : found;
+    return amounts(text).filter((m) =>
+      guard.isPublic(text, m.offset, m.raw.length),
+    );
   }
 
   function record(ctx, via, match, text, node, textIndex = null) {
@@ -284,15 +511,7 @@ export function textEvidence(data, index) {
     const context = table
       ? [table.row, table.column].filter(Boolean).join(" · ")
       : content(heading).trim();
-    const previous = read(el, "previousSibling");
-    const prefix =
-      previous?.nodeType === Node.TEXT_NODE && !isPrivate(previous)
-        ? previous.data
-        : "";
-    const savings =
-      /(?:ušetříte|úspora|ušetřete|savings?|save)\s*:?\s*$/iu.test(
-        prefix + text.slice(0, match.offset),
-      );
+    const savings = isSaving(el, node, text, match);
     const source = add("priceSources", {
       ...match,
       via,
@@ -338,6 +557,7 @@ export function textEvidence(data, index) {
       return;
     const direct = [];
     read(el, "childNodes").forEach((node, i) => {
+      if (isMasked(node)) return direct.push([marker, i]);
       if (
         node.nodeType !== Node.TEXT_NODE ||
         isPrivate(node) ||
@@ -353,10 +573,11 @@ export function textEvidence(data, index) {
     // of an ancestor containing private content, even through a slot.
     const legacy = matches(el, candidates);
     const extra = matches(el, "td,th,button,[role=button],[role=cell],p,li");
-    if ((legacy || extra) && !hasPrivate(el)) {
+    const partial = hasPrivate(el) && readableMask(el);
+    if ((legacy || extra) && (!hasPrivate(el) || partial)) {
       const checked = layout.inspect(el).check;
       const value = (
-        checked
+        checked && !partial
           ? (read(el, "innerText") ?? read(el, "textContent"))
           : content(el)
       ).trim();
@@ -369,7 +590,12 @@ export function textEvidence(data, index) {
             ? "visible"
             : "hiddenTexts"
           : "additionalTexts";
-        textRow(ctx, group, value, checked ? "innerText" : "textContent");
+        textRow(
+          ctx,
+          group,
+          value,
+          checked && !partial ? "innerText" : "textContent",
+        );
         return;
       }
     }
