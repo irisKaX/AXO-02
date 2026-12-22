@@ -1,3 +1,4 @@
+import { ownershipIndex } from "./ownership.js";
 import { htmlCards, tableCards, append } from "./html.js";
 import { compareProperties, scalar } from "./properties.js";
 import { compareOffers } from "./offers.js";
@@ -16,7 +17,7 @@ function aliases(name, pageTitle) {
     : [key];
 }
 
-function identity(ctx, p, candidates, paired, bySku) {
+function identity(ctx, p, candidates, paired, bySku, conflict) {
   const card = paired ? candidates[0] : null;
   const evidenceIds = [
     ...p.evidenceIds,
@@ -61,14 +62,18 @@ function identity(ctx, p, candidates, paired, bySku) {
     sections: ["structuredData", "offers"],
     reasonCode: card
       ? "IDENTITY_MATCH"
-      : candidates.length
-        ? "AMBIGUOUS_PRODUCT"
-        : "MISSING_HTML_PRODUCT",
+      : conflict
+        ? "PRODUCT_IDENTITY_CONFLICT"
+        : candidates.length
+          ? "AMBIGUOUS_PRODUCT"
+          : "MISSING_HTML_PRODUCT",
     explanation: card
       ? "Produkt má jednoznačný protějšek v obsahu stránky."
-      : candidates.length
-        ? "Nabídku nelze spolehlivě přiřadit k jedné variantě."
-        : "Chybí doložený HTML protějšek produktu.",
+      : conflict
+        ? "SKU a název produktu nedokládají stejnou variantu v HTML."
+        : candidates.length
+          ? "Nabídku nelze spolehlivě přiřadit k jedné variantě."
+          : "Chybí doložený HTML protějšek produktu.",
   });
   if (card) {
     ctx.report.relations.push({
@@ -90,7 +95,7 @@ export function compareProducts(ctx, entities) {
   for (const e of entities)
     for (const edge of e.relations) {
       if (edge.property === "hasVariant") append(parents, edge.to, e);
-      if (edge.property === "offers") append(owners, edge.to, e);
+      if (edge.property === "offers") append(owners, edge.to, { product: e, edge });
     }
   const cards = htmlCards(ctx),
     byName = new Map(),
@@ -123,7 +128,8 @@ export function compareProducts(ctx, entities) {
       append(bySku, card.sku, card);
     }
   }
-  const matches = new Map(),
+  const productKeys = new Map(),
+    matches = new Map(),
     used = new Map(),
     identified = new Set(),
     conflicts = new Set();
@@ -131,19 +137,26 @@ export function compareProducts(ctx, entities) {
     if (!["Product", "Service"].includes(p.kind)) continue;
     const name = scalar(p, "name");
     const keys = typeof name === "string" && !ctx.masked(name) ? aliases(name, title) : [];
+    productKeys.set(p, keys);
     const sku = scalar(p, "sku");
     const hasSku = typeof sku === "string" && sku.trim() && !ctx.masked(sku);
     const explicit = hasSku ? bySku.get(sku.trim()) : null;
-    const truncated = explicit
-      ? explicit.length > 64
-      : keys.some((k) => (byName.get(k)?.length ?? 0) > 64);
+    const truncated =
+      (explicit?.length ?? 0) > 64 || keys.some((k) => (byName.get(k)?.length ?? 0) > 64);
     if (truncated) {
       ctx.diagnostic("LIMIT_REACHED", "blocks", p.evidenceIds[0]);
       matches.set(p, []);
       continue;
     }
-    const options = new Set(explicit ?? keys.flatMap((k) => byName.get(k) ?? []));
-    const active = [...options].filter((c) => c.eligibility !== "excluded");
+    const visible = (c) => c.eligibility !== "excluded";
+    const named = new Set(keys.flatMap((k) => byName.get(k) ?? []).filter(visible));
+    const active = explicit ? explicit.filter(visible) : [...named];
+    // An alternative marketing name can coexist with a unique SKU. A name
+    // identifying a different visible card is contradictory evidence.
+    if (explicit && active.length && named.size && !active.some((c) => named.has(c))) {
+      conflicts.add(p);
+      active.push(...named);
+    }
     if (active.length > 64) {
       ctx.diagnostic("LIMIT_REACHED", "blocks", p.evidenceIds[0]);
       matches.set(p, []);
@@ -155,6 +168,7 @@ export function compareProducts(ctx, entities) {
     matches.set(p, active);
     for (const c of active) used.set(c, (used.get(c) ?? 0) + 1);
   }
+  const paired = new Map();
   for (const [p, options] of matches) {
     const same =
       options.length === 1 &&
@@ -163,7 +177,7 @@ export function compareProducts(ctx, entities) {
       ctx.complete("headings") &&
       !p.uncertain &&
       !conflicts.has(p);
-    const card = identity(ctx, p, options, same, identified.has(p));
+    const card = identity(ctx, p, options, same, identified.has(p), conflicts.has(p));
     if (!card) {
       // A single candidate with incomplete evidence can still explain why a
       // requested comparison is unknown. Do not select among alternatives.
@@ -171,6 +185,10 @@ export function compareProducts(ctx, entities) {
         compareProperties(ctx, { ...p, uncertain: true }, options[0], byId, [], shared);
       continue;
     }
+    paired.set(card, p);
+  }
+  const ownership = owners.size ? ownershipIndex(ctx, cards, productKeys, paired, owners) : null;
+  for (const [card, p] of paired) {
     const groups = parents.get(p.id) ?? [];
     compareProperties(ctx, p, card, byId, groups, shared);
     const offers = [];
@@ -179,7 +197,7 @@ export function compareProducts(ctx, entities) {
       if (edge.property !== "offers" || !["Offer", "AggregateOffer"].includes(o?.kind)) continue;
       offers.push({
         ...o,
-        uncertain: o.uncertain || owners.get(o.id)?.length > 1,
+        ownership: ownership(p, card, o),
         evidenceIds: [...o.evidenceIds, ...(edge.evidenceIds ?? [edge.evidenceId])],
       });
     }

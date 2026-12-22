@@ -56,6 +56,55 @@ function record(ctx, card, fact, rows, original) {
   append(card.values, fact.key, { value, eligibility });
 }
 
+// A short qualifier may be outside the element containing both the
+// number and its noun. Index the whole phrase before reading the leaves,
+// independently of which collection or order supplied those occurrences.
+function scopedFragments(ctx, rows) {
+  const proofs = new Map();
+  for (const parent of rows) {
+    if (
+      !parent.aggregates?.length ||
+      parent.aggregates.length > 4 ||
+      parent.value.length > 400 ||
+      !usableArea(parent) ||
+      !/\d/u.test(parent.value)
+    )
+      continue;
+    const children = parent.aggregates.map((id) => ctx.byOccurrence.get(id));
+    if (
+      children.some(
+        (x) =>
+          typeof x?.value !== "string" ||
+          !["visible", "hiddenTexts", "additionalTexts"].includes(groupOf(x)) ||
+          !usableArea(x) ||
+          x.aggregates?.length ||
+          ctx.raw.nodes[x.nodeId]?.parentId !== parent.nodeId ||
+          x.areas.product !== parent.areas.product ||
+          x.headingId !== parent.headingId,
+      )
+    )
+      continue;
+    // Digits in resolution, age or duration qualifiers are not separate
+    // measurements. Require the number itself or a number with a unit.
+    const anchors = children.filter(
+      (x) =>
+        /^\d+(?:[,.]\d+)?$/u.test(clean(x.value)) || /\d.*(?:kanál|stanic|[mg]b)/isu.test(x.value),
+    );
+    if (anchors.length !== 1) continue;
+    const anchor = anchors[0];
+    if (children.length === 2 && /^\d+(?:[,.]\d+)?$/u.test(clean(anchor.value))) continue;
+    if (
+      !/\d.*(?:kanál|stanic|[mg]b)/isu.test(parent.value) ||
+      clean(anchor.value) === clean(parent.value) ||
+      !clean(parent.value).includes(clean(anchor.value))
+    )
+      continue;
+    const facts = quantities(parent.value).filter((x) => /^(?:channels|speed|data)\./u.test(x.key));
+    if (facts.length === 1) proofs.set(anchor, { fact: facts[0], rows: [parent, ...children] });
+  }
+  return proofs;
+}
+
 // Pair only direct, unambiguous label/value siblings. Aggregation order is
 // reversed by Collector and is not DOM order. Longer concatenations can
 // include other subtotals or even invisible text.
@@ -120,7 +169,7 @@ function readText(ctx, card, row) {
     if (value) record(ctx, card, value, [row], label[2]);
     if (value && !hint.startsWith("property:")) return;
   }
-  for (const fact of quantities(row.value, hint)) {
+  for (const fact of quantities(row.value, hint, card.name)) {
     if (fact.key === "price" || fact.key === "speed.unknown") continue;
     record(ctx, card, fact, [row], row.value);
   }
@@ -163,19 +212,22 @@ export function htmlCards(ctx) {
     const group = byCard.get(nodeId);
     return group?.length === 1 && !headingId ? group[0] : null;
   }
-  for (const group of ["visible", "hiddenTexts", "additionalTexts"])
-    for (const row of raw[group]) {
-      if (!usableArea(row)) continue;
-      const card = lookup(row.areas.product, row.headingId);
-      if (!card) continue;
-      if (!row.areas.product) {
-        let node = row.nodeId;
-        for (let depth = 0; node && node !== card.nodeId && depth < 64; depth++)
-          node = raw.nodes[node]?.parentId;
-        if (node !== card.nodeId) continue;
-      }
-      readText(ctx, card, row);
+  const rows = [...raw.visible, ...raw.hiddenTexts, ...raw.additionalTexts];
+  const fragments = scopedFragments(ctx, rows);
+  for (const row of rows) {
+    if (!usableArea(row)) continue;
+    const card = lookup(row.areas.product, row.headingId);
+    if (!card) continue;
+    if (!row.areas.product) {
+      let node = row.nodeId;
+      for (let depth = 0; node && node !== card.nodeId && depth < 64; depth++)
+        node = raw.nodes[node]?.parentId;
+      if (node !== card.nodeId) continue;
     }
+    const proof = fragments.get(row);
+    if (proof) record(ctx, card, proof.fact, proof.rows, proof.rows[0].value);
+    else readText(ctx, card, row);
+  }
   for (const p of raw.priceSources) {
     const { cardId, headingId, name, nameStatus } = p.offer;
     if (!usableArea(p) || !cardId || nameStatus !== "known" || !headingId) continue;

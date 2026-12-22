@@ -1,4 +1,6 @@
 import { discountPairs } from "./discounts.js";
+import { conflict } from "./comparison.js";
+import { mergePeriods, period, periodRelation } from "./periods.js";
 import { clean as fold, decimal } from "./values.js";
 
 // Inputs are already scoped to a single paired product. Price, currency, DOM
@@ -59,7 +61,6 @@ function range(low, high) {
   );
 }
 
-const conflict = Symbol("conflicting labels");
 function role(text) {
   const promo = /akční cena|zvýhodněná cena|\b(?:promotionalprice|saleprice)\b/.test(text);
   const regular =
@@ -97,14 +98,6 @@ function mode(values) {
     ?.split("+")
     .find((x) => x === "standalone" || x === "o2-spolu");
 }
-function period(text) {
-  const first = /(?:^|\s)(první|prvních \d+|první \d+|1\.) měsíc(?:ů|e)?(?!\p{L})/u.exec(text);
-  if (first) return "intro:" + (first[1].match(/\d+/)?.[0] ?? "1") + "M";
-  if (/prvn\p{L}* [\p{L}\d]+ (?:měsíc|týdn|rok|dn)/u.test(text)) return conflict;
-  if (/měsíčně|za měsíc|\/\s*měsíc/.test(text)) return "billing:1M";
-  if (/ročně|za rok|\/\s*rok/.test(text)) return "billing:1Y";
-  return null;
-}
 function labels(ctx, entries, read, ids) {
   const relevant = entries.filter(
     (e) => typeof e.value === "string" && (ctx.masked(e.value) || read(fold(e.value))),
@@ -119,12 +112,34 @@ function labels(ctx, entries, read, ids) {
     ids,
   );
 }
+function timeClaim(ctx, entries, initial) {
+  if (!["present", "absent"].includes(initial.state)) return initial;
+  const parts = present(initial) ? [initial.normalized] : [];
+  const source = present(initial) ? [initial.original] : [];
+  const ids = [...initial.evidenceIds];
+  for (const entry of entries) {
+    if (typeof entry.value !== "string") continue;
+    if (ctx.masked(entry.value)) return value("masked", [...ids, entry.evidenceId], entry.value);
+    const reading = period(fold(entry.value));
+    if (reading) {
+      parts.push(reading);
+      source.push(entry.value);
+      ids.push(entry.evidenceId);
+    }
+  }
+  if (!parts.length) return initial;
+  const normalized = mergePeriods(parts);
+  const original = source.length === 1 ? source[0] : source;
+  return normalized === conflict
+    ? value("ambiguous", ids, original)
+    : value("present", ids, original, normalized);
+}
 function htmlLabel(ctx, row, key, read) {
   const text = row.offer[key],
     node = row.offer[key + "Id"];
   const field = row.tableAxis && text ? "table." + row.tableAxis : "offer." + key;
   const ev = [ctx.evidence("priceSources", row, { field, excerpt: text })];
-  if (!text) return value("absent", ev);
+  if (!text) return value(node ? "empty" : "absent", ev);
   if (ctx.masked(text)) return value("masked", ev, text);
   const source = (ctx.byNode.get(node) ?? []).find(
     (r) =>
@@ -178,7 +193,18 @@ function nearbyText(ctx, row) {
 }
 const notSellingPrice =
   /odměn|bonus|kredit|úspor|ušetř|příplat|doplatek|doplněk|doplňku|poplatek za aktivaci|smluvní pokut|(?:^|\s)(?:od|až|do) [€+−\d-]/u;
-export function unsafePriceContext(ctx, row, texts = nearbyText(ctx, row)) {
+// The metadata route only supports an unconditional, single price. Test
+// the same temporal grammar on both sides, including wrapper text.
+export function plainPriceContext(ctx, row, metadata) {
+  const texts = nearbyText(ctx, row);
+  return (
+    !unsafePriceContext(ctx, row, texts) &&
+    !period(metadata) &&
+    !texts.some((t) => period(fold(t.value)))
+  );
+}
+
+function unsafePriceContext(ctx, row, texts) {
   if (
     ctx.masked(row.raw) ||
     ctx.masked(row.offer.label) ||
@@ -190,7 +216,7 @@ export function unsafePriceContext(ctx, row, texts = nearbyText(ctx, row)) {
     return true;
   return texts.some((t) => ctx.masked(t.value) || notSellingPrice.test(fold(t.value)));
 }
-function htmlRecord(ctx, row, oldPrices) {
+function htmlRecord(ctx, row, oldPrices, shared) {
   const { offer } = row;
   const evidence = (field, excerpt) => ctx.evidence("priceSources", row, { field, excerpt });
   const amountId = evidence("amount", row.raw);
@@ -245,16 +271,23 @@ function htmlRecord(ctx, row, oldPrices) {
         excerpt: t.value,
       }),
     }));
-  for (const [key, read] of [
-    ["conditions", conditions],
-    ["period", period],
-  ]) {
-    if (values[key].state === "absent" && entries.length)
-      values[key] = labels(ctx, entries, read, values[key].evidenceIds);
+  if (values.conditions.state === "absent" && entries.length)
+    values.conditions = labels(ctx, entries, conditions, values.conditions.evidenceIds);
+  // A verified label may carry both a mode and a time restriction.
+  if (present(values.conditions) && offer.label) {
+    const label = values.conditions;
+    values.period = timeClaim(
+      ctx,
+      [{ value: offer.label, evidenceId: label.evidenceIds.at(-1) }],
+      values.period,
+    );
   }
-  // A shared introductory legend does not assign that duration to a struck price.
-  if (regular && values.period.normalized?.startsWith("intro:"))
-    values.period = value("unavailable", values.period.evidenceIds, offer.period);
+  // Only ignore the common legend for the base price. Keep any local
+  // billing term on that price and keep the shared evidence for inspection.
+  const promoLegend =
+    regular && shared.has(row) && !/^billing:[^+]+$/.test(values.period.normalized);
+  if (promoLegend) values.period = value("absent", values.period.evidenceIds);
+  values.period = timeClaim(ctx, entries, values.period);
   let eligibility = ctx.visibility(row);
   if (
     eligibility === "eligible" &&
@@ -284,6 +317,7 @@ function htmlRecord(ctx, row, oldPrices) {
       role: offer.role,
       basis: offer.basis,
       period: offer.period,
+      ...(promoLegend ? { sharedPromotionPeriod: true } : {}),
       raw: row.raw,
       alternatives: row.alternatives,
     },
@@ -295,6 +329,7 @@ function structuredRecord(ctx, offer, byId) {
   const specs = distinct(links.map((r) => byId.get(r.to)));
   const entities = [offer, ...specs];
   const ids = distinct([
+    ...(offer.ownership?.evidenceIds ?? []),
     ...links.flatMap((r) => r.evidenceIds ?? [r.evidenceId]),
     ...entities.flatMap((e) => e.evidenceIds),
   ]);
@@ -309,8 +344,9 @@ function structuredRecord(ctx, offer, byId) {
     currency: read("priceCurrency", currency),
     role: labels(ctx, [...get("priceType"), ...texts], role, ids),
     conditions: labels(ctx, texts, conditions, ids),
-    period: labels(ctx, texts, period, ids),
+    period: timeClaim(ctx, texts, value("absent", [])),
   };
+  if (!values.period.evidenceIds.length) values.period.evidenceIds = ids;
   const time = {};
   for (const key of [
     "billingDuration",
@@ -327,17 +363,10 @@ function structuredRecord(ctx, offer, byId) {
     ];
     if (entries.length) time[key] = entries;
   }
-  // Keep validity, contract duration and reference quantities independently.
-  // They cannot substitute for "na první měsíc".
-  if (!present(values.period) && Object.keys(time).length && values.period.state === "absent")
-    values.period = value(
-      "unavailable",
-      Object.values(time)
-        .flat()
-        .map((e) => e.evidenceId),
-      time,
-    );
+  // Keep dates and contractual fields in context, never as a substitute
+  // for the stated benefit or billing interval.
   const uncertain =
+    (offer.ownership && offer.ownership.state !== "present") ||
     entities.some(
       (e) =>
         e.uncertain ||
@@ -346,9 +375,7 @@ function structuredRecord(ctx, offer, byId) {
         ),
     ) ||
     links.some((r) => !byId.has(r.to)) ||
-    [values.conditions, values.role, values.period].some((v) =>
-      ["ambiguous", "masked"].includes(v.state),
-    ) ||
+    [values.conditions, values.role].some((v) => ["ambiguous", "masked"].includes(v.state)) ||
     get("priceSpecification").length > 0 ||
     specs.some((s) => !s.kind.endsWith("PriceSpecification")) ||
     texts.some((e) => ctx.masked(e.value) || notSellingPrice.test(fold(e.value)));
@@ -370,7 +397,12 @@ function structuredRecord(ctx, offer, byId) {
     eligibility: uncertain ? "unknown" : "eligible",
     aggregate,
     ids,
-    context: { offerId: offer.id, specificationIds: specs.map((s) => s.id), time },
+    context: {
+      offerId: offer.id,
+      specificationIds: specs.map((s) => s.id),
+      time,
+      ownership: offer.ownership,
+    },
   };
 }
 
@@ -405,9 +437,31 @@ function candidateIndex(records) {
   };
 }
 
+// Price comparison starts with evidence independent of time. Keep unreadable
+// alternatives in contention, but only equal terms can confirm a pairing.
+function monetaryCandidates(record, lookup) {
+  const options = lookup(record, "period");
+  const compatible = options.filter(
+    (candidate) => periodRelation(record.values.period, candidate.values.period) !== "different",
+  );
+  return compatible.length ? compatible : options;
+}
+
 function verdict(ctx, key, html, sd, actual, paired, complete) {
   const expected = html?.values[key];
   const unknown = (reason, code = "UNCERTAIN_OFFER") => ["UNKNOWN", code, reason];
+  const ownership = sd?.context.ownership;
+  if (ownership && ownership.state !== "present") {
+    return ownership.state === "conflict"
+      ? unknown(
+          "Označení nabídky odkazuje na jiný produkt než její deklarovaná vazba a karta v HTML.",
+          "OFFER_IDENTITY_CONFLICT",
+        )
+      : unknown(
+          "Nelze ověřit, zda nabídka patří ke stejnému produktu jako karta v HTML.",
+          "AMBIGUOUS_OFFER_IDENTITY",
+        );
+  }
   if (html?.savings) return ["NOT_APPLICABLE", "SAVINGS", "Úspora není prodejní cena."];
   if (!complete)
     return unknown("Část podkladů k nabídce chybí nebo je nečitelná.", "INCOMPLETE_SCOPE");
@@ -419,6 +473,16 @@ function verdict(ctx, key, html, sd, actual, paired, complete) {
     return unknown("Není jisté, zda jde o další nabídku bez protějšku.", "AMBIGUOUS_OFFER");
   }
   if (!html) return unknown("V HTML nelze určit jednu odpovídající cenu.", "AMBIGUOUS_OFFER");
+  if (["amount", "currency"].includes(key)) {
+    const time = periodRelation(html.values.period, sd.values.period);
+    if (time !== "equal")
+      return time === "different"
+        ? unknown("Cena v HTML a v deklaraci se vztahuje k jinému období.", "OFFER_PERIOD_CONFLICT")
+        : unknown(
+            "Na obou stranách není doloženo stejné období pro porovnání ceny.",
+            time === "missing" ? "MISSING_OFFER_PERIOD" : "UNCERTAIN_OFFER_PERIOD",
+          );
+  }
   if (!paired) return unknown("Bez jednoznačné vazby na stejnou nabídku nelze hodnoty porovnat.");
   if (!present(expected))
     return unknown("HTML nedokládá jednoznačnou hodnotu.", "UNAVAILABLE_HTML");
@@ -455,7 +519,7 @@ function verdict(ctx, key, html, sd, actual, paired, complete) {
     if (typeof expected.normalized !== typeof actual.normalized)
       return unknown("Rozsah a jednotlivou cenu nelze přímo porovnat.");
   }
-  if (key === "period" && expected.normalized.split(":")[0] !== actual.normalized.split(":")[0])
+  if (key === "period" && periodRelation(expected, actual) === "uncertain")
     return unknown("Časové údaje vyjadřují různé druhy období.");
   if (key === "conditions") {
     const shape = (v) =>
@@ -506,7 +570,21 @@ export function compareOffers(ctx, product, offers, sources, byId) {
       ctx.visibility(r) === "eligible"
     )
       oldPrices.set(r.nodeId, oldPrices.has(r.nodeId) ? null : r);
-  const html = sources.map((s) => htmlRecord(ctx, s, oldPrices));
+  const shared = new Set();
+  for (const { offer } of sources) {
+    const old = oldPrices.get(offer.previousId);
+    if (
+      old &&
+      offer.role === "promotional" &&
+      offer.basis === "emphasis-with-old-price" &&
+      offer.boxId &&
+      offer.boxId === old.offer.boxId &&
+      offer.periodId &&
+      offer.periodId === old.offer.periodId
+    )
+      shared.add(old);
+  }
+  const html = sources.map((s) => htmlRecord(ctx, s, oldPrices, shared));
   const structured = [...new Map(offers.map((o) => [o.id, o])).values()].map((o) =>
     structuredRecord(ctx, o, byId),
   );
@@ -592,12 +670,17 @@ export function compareOffers(ctx, product, offers, sources, byId) {
     for (const sd of structured) {
       // Only amount/currency may use this joint proof. Do not compare the
       // inferred mode or role against its own source.
-      const linked = ["amount", "currency"].includes(key) && pairs?.matches.get(sd);
-      const matched = linked ? [linked] : findHTML(sd, key);
+      const monetary = ["amount", "currency"].includes(key);
+      const linked = monetary && pairs?.matches.get(sd);
+      const lookup = (r, index) => (monetary ? monetaryCandidates(r, index) : index(r, key));
+      const matched = linked ? [linked] : lookup(sd, findHTML);
       const h = matched[0];
       const unique =
-        matched.length === 1 && h.eligibility === "eligible" && sd.eligibility === "eligible";
-      const reverse = linked ? [sd] : unique ? findSD(h, key) : [];
+        matched.length === 1 &&
+        h.eligibility === "eligible" &&
+        sd.eligibility === "eligible" &&
+        (!monetary || periodRelation(h.values.period, sd.values.period) === "equal");
+      const reverse = !unique ? [] : linked ? [sd] : lookup(h, findSD);
       const candidates = matched.length ? matched : prices;
       if (key === "amount") {
         for (const candidate of candidates) covered.add(candidate);

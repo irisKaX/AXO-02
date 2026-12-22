@@ -1,3 +1,4 @@
+import { compareAxis } from "./comparison.js";
 import { append } from "./html.js";
 import { clean, propertyKey, quantities, typedValue, channelReadings } from "./values.js";
 
@@ -8,11 +9,12 @@ export function scalar(entity, key) {
 
 function sourceValues(ctx, entity, byId) {
   const values = new Map();
+  const subject = scalar(entity, "name");
   function add(key, label, original, fact, evidenceIds, uncertain = false) {
     if (!key) return;
     const state = ctx.masked(original)
       ? "masked"
-      : uncertain
+      : uncertain || fact?.qualifier === "ambiguous"
         ? "ambiguous"
         : original == null
           ? "absent"
@@ -69,7 +71,7 @@ function sourceValues(ctx, entity, byId) {
     ];
     for (const reading of readings.length ? readings : [{}]) {
       const evidenceIds = [...refs, ...(reading.evidenceId ? [reading.evidenceId] : [])];
-      const counts = channelReadings(key, reading.value);
+      const counts = channelReadings(key, reading.value, subject, unit);
       if (counts.length) {
         for (const count of counts)
           add(count.key, label, reading.value, count, evidenceIds, unsafe);
@@ -83,9 +85,8 @@ function sourceValues(ctx, entity, byId) {
     if (["name", "@id", "@type", "additionalProperty", "sku"].includes(label)) continue;
     for (const { value, evidenceId } of fields) {
       if (label === "description" && typeof value === "string" && entity.kind !== "ProductGroup") {
-        for (const fact of quantities(value)) {
-          if (fact.key !== "price" && fact.key !== "speed.unknown")
-            add(fact.key, label, value, fact, [evidenceId]);
+        for (const fact of quantities(value, undefined, subject)) {
+          if (fact.key !== "price") add(fact.key, label, value, fact, [evidenceId]);
         }
       } else {
         const key = propertyKey(label);
@@ -104,6 +105,31 @@ function unique(values) {
   if (new Set(values.map(signature)).size > 1 || new Set(values.map((x) => x.state)).size > 1)
     return { state: "ambiguous", evidenceIds };
   return { ...values[0], evidenceIds };
+}
+
+// The property key has already scoped the lookup. Compare units and
+// qualifiers separately from the numbers they qualify.
+function semanticAxis(value) {
+  return {
+    state: value.qualifier === "ambiguous" ? "ambiguous" : value.state,
+    normalized: value.qualifier == null ? null : JSON.stringify([value.unit, value.qualifier]),
+  };
+}
+
+// Keep a bounded sample of related HTML observations as context, never as
+// the expected value. E.g. an HD subtotal is not an alternative total.
+function relatedScopes(card, family, key) {
+  const scopes = [];
+  for (const [propertyKey, rows] of card.values) {
+    if (propertyKey === key || !propertyKey.startsWith(family)) continue;
+    for (const { eligibility, value } of rows) {
+      if (eligibility === "excluded") continue;
+      const { normalized, unit, qualifier, evidenceIds } = value;
+      scopes.push({ propertyKey, eligibility, normalized, unit, qualifier, evidenceIds });
+      if (scopes.length === 8) return scopes;
+    }
+  }
+  return scopes;
 }
 
 export function compareFact(
@@ -131,12 +157,23 @@ export function compareFact(
     };
   const missing = actual.state === "absent" || actual.state === "empty";
   const meta = ruleId === "META.MATCH";
+  const family = /^(channels|speed|data)\./u.exec(key)?.[0];
+  const semantics = compareAxis(semanticAxis(reference), semanticAxis(actual));
+  const htmlScopes =
+    family && reference.state === "absent" && card ? relatedScopes(card, family, key) : [];
   let status = "UNKNOWN",
     reasonCode = "INSUFFICIENT_EVIDENCE",
     explanation = "Pro stejný produkt a kontext není dostatek srovnatelných údajů.";
   if (partial || !card || card.eligibility !== "eligible") {
     explanation = "Propojení produktu nebo úplnost podkladů nelze ověřit.";
     reasonCode = "UNVERIFIED_CONTEXT";
+  } else if (
+    htmlScopes.length ||
+    (family && (key.endsWith(".unknown") || actual.qualifier === "ambiguous"))
+  ) {
+    explanation =
+      "Údaje popisují odlišné nebo nejasně vymezené části nabídky. Pro porovnání chybí protějšek stejného významu.";
+    reasonCode = "UNVERIFIED_SCOPE";
   } else if (reference.state !== "present") {
     reasonCode =
       reference.state === "ambiguous"
@@ -152,14 +189,10 @@ export function compareFact(
         : reference.state === "absent"
           ? "Ve viditelném obsahu chybí protějšek."
           : "Zdroj v HTML je skrytý nebo jeho viditelnost není doložena.";
-  } else if (
-    key.startsWith("channels.") &&
-    actual.state === "present" &&
-    reference.qualifier !== actual.qualifier
-  ) {
-    reasonCode = "CHANNEL_QUALIFIER_MISMATCH";
+  } else if (family && semantics === "different") {
+    reasonCode = "DIFFERENT_MEASUREMENT";
     explanation =
-      "Počty kanálů mají odlišné nebo nejasné vymezení. Přesný počet nelze porovnat s mezí.";
+      "Údaje se liší jednotkou nebo významem čísla. Přesnou hodnotu nelze srovnávat s mezí.";
   } else if (ctx.sharedText(reference.evidenceIds, actual.evidenceIds)) {
     reasonCode = "SHARED_TEXT_SOURCE";
     explanation = "Deklarace i HTML vycházejí ze stejného textového uzlu.";
@@ -170,13 +203,10 @@ export function compareFact(
       ? "Ve strukturovaných datech chybí požadovaná vlastnost."
       : "Ve strukturovaných datech chybí nepovinná vlastnost.";
   } else if (
-    actual.state === "present" &&
-    reference.unit === actual.unit &&
+    semantics === "equal" &&
     (!key.startsWith("property:") ||
       reference.normalized === actual.normalized ||
-      (decimalField(reference.original) && decimalField(actual.original))) &&
-    reference.qualifier === actual.qualifier &&
-    actual.qualifier !== "ambiguous"
+      (decimalField(reference.original) && decimalField(actual.original)))
   ) {
     const match = reference.normalized === actual.normalized;
     status = match ? "PASS" : "FAIL";
@@ -196,6 +226,7 @@ export function compareFact(
     ...reference.evidenceIds,
     ...actual.evidenceIds,
     ...extraEvidence,
+    ...htmlScopes.flatMap((item) => item.evidenceIds),
   ];
   if (reference.state === "absent") evidenceIds.push(ctx.evidence("visible", null, { field: key }));
   ctx.result({
@@ -211,6 +242,7 @@ export function compareFact(
     context: {
       productName: card?.name ?? scalar(product ?? { fields: {} }, "name"),
       cardId: card?.nodeId,
+      ...(htmlScopes.length ? { htmlScopes } : {}),
       ...context,
     },
     expected: reference,

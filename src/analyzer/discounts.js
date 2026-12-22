@@ -1,4 +1,5 @@
 import { clean } from "./values.js";
+import { periodRelation } from "./periods.js";
 
 // Some Offer names describe the original price by its *tier* inside the
 // discount clause. Never use the amount in that clause, in the campaign's
@@ -85,9 +86,8 @@ export function discountPairs(ctx, html, structured) {
     const row = boxes.get(mode).get(role);
     if (
       used.has(row) ||
-      period.state === "ambiguous" ||
-      (promo && (period.state !== "present" || row.values.period.state !== "present")) ||
-      (period.normalized && row.values.period.normalized !== period.normalized)
+      (promo && period.state !== "present") ||
+      periodRelation(row.values.period, period) !== "equal"
     )
       return null;
     used.add(row);

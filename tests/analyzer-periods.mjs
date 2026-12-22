@@ -13,9 +13,10 @@ function check({ name = "Komfort + HBO Max", plans, reverse = false, reverseHTML
   for (const [i, plan] of plans.entries()) {
     const { html, sd, amount = 199, price = 199, base = 399, hidden = false, extra = {} } = plan;
     const boxId = "box" + i;
+    const label = plan.label ?? "Samostatně";
     const periodId = html ? "period" + i : null;
     const scope = { ...areas, priceBox: boxId };
-    visible.push({ nodeId: "label" + i, value: "Samostatně", areas: scope });
+    visible.push({ nodeId: "label" + i, value: label, areas: scope });
     if (html) visible.push({ nodeId: periodId, value: html, areas: scope, visibility: { hidden } });
     const source = (role, n, basis) => {
       const nodeId = role + i;
@@ -37,7 +38,7 @@ function check({ name = "Komfort + HBO Max", plans, reverse = false, reverseHTML
           role,
           basis,
           previousId: base ? "regular" + i : null,
-          label: "Samostatně",
+          label,
           labelId: "label" + i,
           period: html,
           periodId,
@@ -220,4 +221,127 @@ test("duration separates equal-priced alternatives even after reordering, withou
       assert.ok(!partial.some((r) => r.status === "FAIL"));
       assert.ok(partial.some((r) => r.status === "UNKNOWN"));
     }
+});
+
+test("monthly billing does not conceal incompatible duration or create an introductory period", () => {
+  for (const [html, sd, periodStatus] of [
+    ["měsíčně po dobu prvních dvou měsíců", "měsíčně na první dva měsíce", "PASS"],
+    ["měsíčně na první rok", "za měsíc na první měsíc", "FAIL"],
+    ["na první rok měsíčně", "měsíčně na prvních dvanáct měsíců", "PASS"],
+    ["na první rok měsíčně", "na první rok ročně", "FAIL"],
+    ["na první dva týdny", "na prvních 14 dnů", "PASS"],
+    ["na první měsíc", "na prvních 30 dní", "UNKNOWN"],
+    ["měsíčně na první rok", "měsíčně", "UNKNOWN"],
+    ["na první měsíc", "až na první měsíc", "UNKNOWN"],
+    ["na první měsíc", "od prvního měsíce", "UNKNOWN"],
+    ["na první měsíc", "po dobu prvních měsíců", "UNKNOWN"],
+  ]) {
+    const { current, period } = check({ name: family, plans: [{ html, sd, base: null }] });
+    assert.equal(period.status, periodStatus, html + " / " + sd);
+    assert.equal(current.status, periodStatus === "PASS" ? "PASS" : "UNKNOWN");
+  }
+});
+
+test("period evidence in another declared field can substantiate or contradict a title", () => {
+  const plan = { html: first, sd: first, amount: 199, price: 203 };
+  const match = check({
+    plans: [{ ...plan, sd: undefined, extra: { description: "Výhodná cena na 1. měsíc" } }],
+  });
+  assert.equal(match.current.status, "FAIL");
+  assert.ok(
+    match.result.evidence.some(
+      (e) => match.current.evidenceIds.includes(e.id) && e.pointer === "/offers/1/description",
+    ),
+  );
+  const conflict = check({
+    plans: [{ ...plan, extra: { description: "Zvýhodnění na první rok" } }],
+  });
+  assert.equal(conflict.current.status, "UNKNOWN");
+  assert.equal(conflict.period.actual.state, "ambiguous");
+  assert.equal(conflict.regular.status, "PASS");
+});
+
+test("duration in a verified mode label is evidence, including disagreement with another HTML note", () => {
+  for (const [html, sd, periodStatus, priceStatus] of [
+    [undefined, first, "FAIL", "UNKNOWN"],
+    [first, first, "UNKNOWN", "UNKNOWN"],
+    [undefined, "na první rok", "PASS", "FAIL"],
+    [undefined, undefined, "UNKNOWN", "UNKNOWN"],
+  ]) {
+    const { current, period } = check({
+      name: family,
+      plans: [{ base: null, html, sd, price: 203, label: "Samostatně na první rok" }],
+    });
+    assert.equal(period.status, periodStatus);
+    assert.equal(current.status, priceStatus);
+  }
+});
+test("metadata cannot compare a plain price with a time-limited or recurring price", () => {
+  for (const [html, meta, expected] of [
+    ["", "", "FAIL"],
+    ["", "na první rok", "UNKNOWN"],
+    ["", "ročně", "UNKNOWN"],
+    ["na prvních sedm dní", "", "UNKNOWN"],
+  ]) {
+    const areas = { product: "card" };
+    const row = {
+      nodeId: "text",
+      areas,
+      headingId: "heading",
+      value: "199 Kč " + html,
+      priceRefs: [{ sourceId: "priceSources:1", relation: "own" }],
+    };
+    const data = snapshot({
+      nodes: { card: { tag: "article", parentId: "body" } },
+      visible: [row],
+      headings: [{ nodeId: "heading", level: 1, text: family, areas }],
+      meta: [{ key: "description", value: family + " 203 Kč " + meta }],
+      priceSources: [
+        {
+          nodeId: "text",
+          via: "textNode",
+          areas,
+          amount: "199",
+          raw: "199 Kč",
+          currency: "CZK",
+          offer: {
+            cardId: "card",
+            headingId: "heading",
+            name: family,
+            nameStatus: "known",
+            role: "unknown",
+          },
+        },
+      ],
+    });
+    const report = analyze({ inputVersion: "1.0", snapshot: data });
+    assert.equal(
+      report.results.find((r) => r.ruleId === "META.MATCH")?.status,
+      expected,
+      html + meta,
+    );
+  }
+});
+test("a recognized temporal prefix is not a complete duration", () => {
+  for (const term of [
+    "na první měsíc a půl",
+    "na první měsíc až dva",
+    "na první měsíc nebo déle",
+    "nikoliv na první měsíc",
+    "po uplynutí prvního měsíce",
+    "na první měsíce",
+    "na první měsíc a čtvrt",
+    "na první měsíc s možností prodloužení",
+  ]) {
+    for (const [html, sd] of [
+      [first, term],
+      [term, first],
+    ])
+      for (const price of [199, 249]) {
+        const { current, regular, period } = check({ plans: [{ html, sd, price }] });
+        assert.equal(current.status, "UNKNOWN", term);
+        assert.equal(period.status, "UNKNOWN", term);
+        assert.equal(regular.status, "PASS", term);
+      }
+  }
 });

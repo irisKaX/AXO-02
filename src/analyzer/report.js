@@ -130,7 +130,7 @@ function validRow(group, r) {
 export function context(request) {
   const report = {
     outputVersion: "1.0",
-    analyzerVersion: "1.0.1",
+    analyzerVersion: "1.0.2",
     rulesetVersion: "1.0",
     policyVersion: "1.0",
     collectorVersion: null,

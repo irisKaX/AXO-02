@@ -250,3 +250,132 @@ test("a name conflict blocks page validity matching, while the independent clock
   assert.equal(result.results.find((r) => r.ruleId === "VALIDITY.MATCH").status, "UNKNOWN");
   assert.equal(result.results.find((r) => r.ruleId === "VALIDITY.ACTIVE").reasonCode, "EXPIRED");
 });
+
+test("commercial clauses do not swallow an explicit variant or a model number", () => {
+  for (const name of [
+    "Akční cena pro tarif Linka 50 – první měsíc",
+    "Tarif: Linka 50 – Akční cena",
+    "Síť – Linka 50 – Akční cena",
+    "Linka 50 (běžná cena)",
+    "Linka 50 samostatně",
+  ]) {
+    const { forName } = run(([p]) => (p.offers[0].name = name));
+    conflict(forName("Linka 5")[0]);
+  }
+  for (const name of ["Linka 50 – Akční cena", "Tarif Neznámý – Akční cena"]) {
+    const { forName } = run(([p]) => (p.offers[0].name = name), { names: ["Linka 5"] });
+    assert.equal(forName("Linka 5")[0].status, "UNKNOWN");
+  }
+});
+test("distinguish a full product from the shortened heading of its bundle", () => {
+  const names = ["Klasik", "Klasik + TV"];
+  const { forName } = run(
+    ([p, q]) => {
+      p.offers[0].name = "Klasik – běžná cena";
+      q.offers[0].name = "Klasik – běžná cena";
+    },
+    { names },
+  );
+  assert.equal(forName("Klasik")[0].status, "PASS");
+  assert.equal(forName("Klasik + TV")[0].status, "UNKNOWN");
+});
+test("repeating a SKU cannot increase certainty, missing or conflicting codes are distinct", () => {
+  for (const sku of ["A0", ["A0", "A0"]]) {
+    const { forName } = run(([p]) => {
+      p.sku = sku;
+      p.offers[0].sku = "other";
+    });
+    conflict(forName("Linka 5")[0]);
+  }
+  const { forName } = run(([p]) => {
+    delete p.sku;
+    p.offers[0].sku = ["A", "B"];
+  });
+  assert.equal(forName("Linka 5")[0].status, "UNKNOWN");
+});
+test("explicit variants include declared alternative names, but never names of price specifications", () => {
+  const alias = "Cestovní sada";
+  const { forName } = run(([p, q, r]) => {
+    q.alternateName = alias;
+    p.offers[0].name = alias + " – standardní cena";
+    r.offers[0].priceSpecification = { "@type": "PriceSpecification", name: "Linka 5" };
+  });
+  conflict(forName("Linka 5")[0]);
+  assert.equal(forName("Linka 50 Pro")[0].status, "PASS");
+});
+
+test("failed joint proof preserves a separately identifiable offer on the same card", () => {
+  for (const reverse of [true, false]) {
+    for (const index of [0, 1, 2]) {
+      for (const price of [300, 499]) {
+        const { forName } = run(
+          ([p, q]) => {
+            p.offers[index].name = q.offers[index].name;
+            p.offers[3].price = price;
+          },
+          { reverse, joint: true },
+        );
+        const rows = forName("Linka 5");
+        assert.equal(rows.filter((r) => r.reasonCode === "OFFER_IDENTITY_CONFLICT").length, 1);
+        assert.equal(rows.filter((r) => r.status !== "UNKNOWN").length, 1);
+        const independent = rows.find(
+          (r) => r.context.sourceId === "priceSources:" + (reverse ? 9 : 4),
+        );
+        assert.equal(independent?.context.resolution, "explicit-context");
+        assert.equal(independent.status, price === 300 ? "PASS" : "FAIL");
+      }
+    }
+  }
+});
+test("an explicit SKU for a different visible variant cannot overrule the matching name", () => {
+  for (const reverse of [true, false]) {
+    const { result } = run(
+      (variants, visible) => {
+        variants.splice(1, 1);
+        visible.push({
+          nodeId: "sku",
+          value: "SKU: A0",
+          headingId: "heading1",
+          areas: { product: "card1" },
+        });
+      },
+      { reverse },
+    );
+    const owner = result.entities.find((e) => e.fields?.sku?.[0]?.value === "A0");
+    const identity = result.results.find(
+      (r) => r.ruleId === "PRODUCT.IDENTITY" && r.productId === owner.id,
+    );
+    assert.equal(identity.status, "UNKNOWN");
+    assert.equal(identity.reasonCode, "PRODUCT_IDENTITY_CONFLICT");
+    const proof = result.evidence.filter((e) => identity.evidenceIds.includes(e.id));
+    for (const text of ["SKU: A0", "Linka 5", "Linka 50", "Síť tarif Linka 5"])
+      assert.ok(
+        proof.some((e) => e.excerpt === text),
+        text,
+      );
+    assert.ok(
+      !result.results.some(
+        (r) => r.productId === owner.id && r.ruleId === "OFFER.AMOUNT" && r.status !== "UNKNOWN",
+      ),
+    );
+  }
+});
+test("model names in scoped offer titles remain distinct from beneficiaries and price clauses", () => {
+  for (const name of [
+    "Akční cena pro Linka 50",
+    "Cena pro tarif Linka 50 na první měsíc",
+    "Linka 50 pro nové zákazníky",
+    "Linka 50 (samostatně)",
+  ]) {
+    const { forName } = run(([p]) => (p.offers[0].name = name));
+    conflict(forName("Linka 5")[0]);
+  }
+  for (const name of [
+    "Akční cena pro nové zákazníky",
+    "Síť Linka 5 pro nové zákazníky",
+    "Cena samostatně",
+  ]) {
+    const { forName } = run(([p]) => (p.offers[0].name = name));
+    assert.equal(forName("Linka 5")[0].context.ownership.state, "present", name);
+  }
+});

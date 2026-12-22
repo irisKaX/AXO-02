@@ -1,6 +1,6 @@
-import { unsafePriceContext } from "./offers.js";
+import { plainPriceContext } from "./offers.js";
 import { inHead } from "./editorial.js";
-import { clean, nameKey, quantities, decimal } from "./values.js";
+import { clean, nameKey, productKey, quantities, decimal } from "./values.js";
 import { compareFact } from "./properties.js";
 
 // Index by the first token. Test whole tokens, so Plan 5 cannot match
@@ -48,7 +48,7 @@ function priceReference(ctx, card, text) {
     p.amountStatus ||
     p.endAmount ||
     decimal(p.amount) === null ||
-    unsafePriceContext(ctx, p) ||
+    !plainPriceContext(ctx, p, text) ||
     p.offer.role !== "unknown" ||
     p.offer.period ||
     p.offer.label ||
@@ -71,8 +71,15 @@ export function compareMetadata(ctx, cards) {
     if (inHead(ctx.raw, row) !== true) continue;
     const unavailable =
       ctx.masked(row.value) || (row.key === "title" && ctx.raw.nodes[row.nodeId].omitted);
-    const facts = unavailable ? [] : quantities(row.value);
     const evidenceIds = [ctx.evidence("meta", row, { field: "value", excerpt: row.value })];
+    const card =
+      !unavailable && row.value && row.value.length <= 4096
+        ? lookup(row.value, evidenceIds[0])
+        : null;
+    const fullName = productKey(card?.product?.fields.name?.[0]?.value);
+    const subject =
+      fullName && card && clean(row.value).startsWith(fullName + " ") ? fullName : card?.name;
+    const facts = unavailable ? [] : quantities(row.value, undefined, subject);
     if (!facts.length) {
       const uncertain = unavailable || row.value?.length > 4096;
       ctx.result({
@@ -99,7 +106,6 @@ export function compareMetadata(ctx, cards) {
       row.value,
     );
     const dated = /(?:19|20)\d{2}\b(?!\s*(?:[mg]b|kanál|kč|czk|eur))/iu.test(row.value);
-    const card = lookup(row.value, evidenceIds[0]);
     const seen = new Set();
     for (const fact of facts) {
       const key = fact.key;
@@ -123,7 +129,7 @@ export function compareMetadata(ctx, cards) {
         value: actual,
         sourceKind: "metadata",
         context,
-        eligibility: card ? "eligible" : "unknown",
+        eligibility: card && actual.state === "present" ? "eligible" : "unknown",
         evidenceIds,
       });
       compareFact(ctx, {
