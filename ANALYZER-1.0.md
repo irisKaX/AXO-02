@@ -3,6 +3,8 @@
 Samostatné synchronní jádro pro [schválené zadání](https://github.com/irisKaX/AXO-02/issues/4#issuecomment-7957986924) a [akceptační sadu](https://github.com/irisKaX/AXO-02/issues/4#issuecomment-7957592486).
 Výchozí [Collector 1.1.2](https://github.com/irisKaX/AXO-02/tree/50071564433da9672383527525a92081609f3201) zůstává jediným zdrojem dat. Tato změna nezapojuje jádro do rozšíření. Dosavadní Inspector, HTTP kontroly, oprávnění a sestavení zůstávají beze změny.
 
+Aktuální opravy, postup nezávislého ověření a měření shrnuje [druhé review](#druhé-review-a-analyzer-102).
+
 ## Volání
 
 ```js
@@ -40,7 +42,7 @@ Vše kromě `inputVersion` a `snapshot` je volitelné. Verze pravidel a politiky
 
 ## Jak číst report
 
-- `outputVersion` je `1.0`, `analyzerVersion` je `1.0.1`. Report uvádí verze Collectoru, pravidel a politiky, nastavení, přijatá měření, rozsah snímku a diagnostiku. `UNSUPPORTED_INPUT` znamená konec bez věcných závěrů. Poškození jednotlivého záznamu nebo etapy omezí závěry v dotčené oblasti.
+- `outputVersion` je `1.0`, `analyzerVersion` je `1.0.2`. Report uvádí verze Collectoru, pravidel a politiky, nastavení, přijatá měření, rozsah snímku a diagnostiku. `UNSUPPORTED_INPUT` znamená konec bez věcných závěrů. Poškození jednotlivého záznamu nebo etapy omezí závěry v dotčené oblasti.
 - `coverage` uvádí počty řádků podle použitelnosti jako **viditelná HTML reference**. Skrytý prvek v hlavičce může být platným metadatem. Inventuru původních řádků, odkazů a obrázkových variant dál poskytuje vstupní snímek.
 - `entities` a `relations` popisují deklarace a propojení s kartami. `claims` obsahují odvozená tvrzení, původ a použitelnost. `evidence` ukazuje na výskyt, uzel, pole a podle druhu dat na JSON Pointer nebo index v `blocks[].evidence`. Pro absenci se eviduje kontrolovaný rozsah. Zkrácený výřez má nejvýše 240 jednotek UTF-16.
 - `results` obsahuje jeden záznam na výsledek pravidla. `sections` odkazují na jeho ID, součet `totals` počítá každé ID jednou. Žádné skóre ani automatické zásahy. `status` popisuje splnění podmínky, `severity` důležitost a `basis` původ pravidla. `FAIL` s úrovní `info` nebo `warning` je u délky redakční doporučení. Závažné chyby lze filtrovat přes `status === "FAIL" && severity === "error"`.
@@ -84,9 +86,9 @@ První tři příkazy nepotřebují archiv. Poslední použije místní adresá�
 
 `--measure` spouští 3 zahřívací a 20 měřených běhů na stejném vstupu. Čas celého jádra nezahrnuje sběr, serializaci ani UI. Dílčí mediány jsou měřeny samostatně bez finální projekce, jejich součet se může lišit. Rozdíl obsazení haldy po vynuceném GC nezměří špičku ani sám nevyloučí únik paměti. Před integrací ověřit náklady přenosu a případného Web Workeru přímo v rozšíření.
 
-## Rozšíření kontraktu po review
+## Rozšíření kontraktu od verze 1.0.1
 
-`analyzerVersion: "1.0.1"` označuje revizi samotného jádra v tomto PR. Vstup, report, politika a pravidla zachovávají rozhraní 1.0. Rozšíření přidává typy výsledků, důvodů a kontext bez změny rozšíření pro Chrome.
+`analyzerVersion: "1.0.1"` označuje první opravu samotného jádra v tomto PR. Vstup, report, politika a pravidla zachovávají rozhraní 1.0. Rozšíření přidává typy výsledků, důvodů a kontext bez změny rozšíření pro Chrome.
 
 - [Kanály](src/analyzer/values.js) odlišují `channels.total`, `channels.hd`, `channels.4k`, `channels.children` a `channels.sports`. Meze mají vlastní kvalifikátor, např. `at-least`. Věta s celkem a podmnožinou může poskytnout více tvrzení se stejným důkazem.
 - [Nabídky](src/analyzer/offers.js) zachovávají jednotlivé hodnoty a důkazy. `context.paired` vyjadřuje doloženou dvojici pro danou dimenzi. `context.resolution` uvádí `explicit-context`, [`paired-discounts`](src/analyzer/discounts.js) nebo `unresolved`. Společná vazba slev se používá pouze pro částku a měnu. `context.mode` označuje režim HTML zdroje, `context.previousId` doložený původní uzel. Chybějící nepokrytá nabídka se vykáže jednou u částky.
@@ -116,7 +118,66 @@ AXO_BASELINE_MODULE="$baseline/src/analyzer/index.js" python -B tests/analyzer_s
 
 Syntetické scénáře jsou v [párování](tests/analyzer-pairing.mjs), [slevách](tests/analyzer-discounts.mjs), [kanálech](tests/analyzer-channels.mjs), [datech](tests/analyzer-dates.mjs) a [platnosti](tests/analyzer-validity.mjs). Adresy a ručně potvrzené hodnoty patří výhradně do testů a dokumentace.
 
-## Výsledky po opravách z PR #5
+## Druhé review a Analyzer 1.0.2
+
+[Zadání](https://github.com/irisKaX/AXO-02/pull/5#pullrequestreview-6465136236) vychází z [2524745](https://github.com/irisKaX/AXO-02/commit/2524745). [První commit](https://github.com/irisKaX/AXO-02/commit/54bfb33) přidal pouze testy nad `analyze()`. Na původním jádře prošlo 156 dosavadních testů a 3 nové kontroly, 42 nových testů selhalo. [Oprava](https://github.com/irisKaX/AXO-02/commit/ecc02ed) ponechává graf, lokální zdroje, pravidla a veřejný kontrakt. Nové členy kontextu lze při čtení staršího reportu vynechat.
+
+### Co musí být doloženo před porovnáním
+
+Původní index kandidátů dokázal najít podobnou nabídku. Chyběl samostatný krok pro vyřazení významově neslučitelných údajů. [compareAxis](src/analyzer/comparison.js) rozlišuje shodnou a odlišnou normalizovanou dimenzi, chybějící a neprůkazný údaj. Zdroje drží původní stavy, hodnoty a odkazy. Teprve podle významu dané osy se rozhoduje, co lze porovnat.
+
+1. **Vlastník.** [Produkty](src/analyzer/products.js) nejprve určí vztahy všech viditelných karet k entitám. [Index identity](src/analyzer/ownership.js) ověří deklarované vazby `offers` a `itemOffered`, vlastní `Offer.name`, názvy variant včetně doložených zkratek a `alternateName`, přesné SKU a nadpisy. Úplný název má přednost před zkrácenou verzí balíčku. Obecný popisek sám nedokazuje jiný produkt. Názvy cenových specifikací, cena, pořadí ani shodné prefixy čtyř nabídek nedokazují vlastníka. Konflikt názvu a SKU na úrovni karty má důvod `PRODUCT_IDENTITY_CONFLICT`. Protikladná nabídka dostává `OFFER_IDENTITY_CONFLICT`, nerozhodnutelná `AMBIGUOUS_OFFER_IDENTITY`. V `context.ownership` jsou označení karty a nabídek, při potížích také důvody a konkurenční identity. V obou cestách párování zůstává `paired=false`, bez přepojení na konkurenta. Pokud se rozpadne společný důkaz čtyř slev, je stále možné prokázat jinou nabídku samostatně.
+2. **Čas.** [Rozbor období](src/analyzer/periods.js) pracuje s číselným i slovním zápisem v češtině, odlišuje úvodní období, prostou délku a frekvenci účtování. Zachová více různých os i jejich vzájemné rozpory. Týden odpovídá sedmi dnům, rok dvanácti kalendářním měsícům. Přesný měsíc nelze bez kalendářní kotvy převést na pevný počet dnů. [Párování](src/analyzer/offers.js) ověřuje časovou podmínku pro částku i měnu v obou směrech včetně [slev](src/analyzer/discounts.js). Dvě nabídky bez časového omezení lze porovnat podle ostatních důkazů. Jednostranný údaj, nečitelnost a rozdíl mají samostatné důvody `MISSING_OFFER_PERIOD`, `UNCERTAIN_OFFER_PERIOD` a `OFFER_PERIOD_CONFLICT`. Pro `OFFER.PERIOD` se samotné období z výběru vynechá. Doložený rozpor může být FAIL i při UNKNOWN částce. Sdílenou poznámku o výhodě nepřipisujeme přeškrtnuté ceně, pokud obě ceny prokazatelně sdílejí box, vazbu na starou cenu a ID poznámky. Původní text zůstává v kontextu. Závazek, aktivace a platnost neposkytují délku výhody. Platnost vůči času snímku lze posoudit i bez HTML shody.
+3. **Veličina.** [Lokální rozbor](src/analyzer/scopes.js) vyhodnocuje zvlášť každé číslo s jednotkou a okolními slovy v HTML, metadatech i deklaracích. Rozlišuje celek, vymezenou podmnožinu, směr přenosu, domácí a roamingová data, přírůstek, úbytek, mez a interval. Pro jednoduchý interval celých čísel se společnou jednotkou je `qualifier=range` a normalizovaná hodnota obsahuje obě meze. Neznámé omezení ani přírůstek bez základu neprokazují celkovou hodnotu. Pokud protějšek stejného významu chybí, `context.htmlScopes` může uvést až osm souvisejících pozorování s odkazy. Samostatnou podmnožinu lze testovat proti stejné podmnožině.
+
+### Důkazy a rozsah testů
+
+| Změna vstupu | 1.0.1 | 1.0.2 |
+| --- | --- | --- |
+| [Jiný vlastník](tests/analyzer-ownership.mjs) při zachování čtyř cen, pak výměna dvou sad | 4 falešné PASS, při výměně 8 falešných FAIL | 4 a 8 UNKNOWN s konfliktem identity. Dalších 10 a 6 částek zůstalo PASS. |
+| [První rok nebo šest měsíců](tests/analyzer-periods.mjs) proti prvnímu měsíci | 199/199 PASS, 199/249 FAIL, období UNKNOWN | V obou případech částka UNKNOWN, období FAIL. Ostatních 13 cen zůstalo PASS. |
+| [Pět omezení počtu](tests/analyzer-scopes.mjs) × dvě čísla × dva směry × čtyři zdroje | 40 falešných PASS a 40 falešných FAIL | 80 UNKNOWN u nesrovnatelných tvrzení. Celek 110/110 je PASS, 110/108 i 150/140 vždy jeden správně orientovaný FAIL. |
+
+Matice 80 porovnání a příklady s modemy, přípojkami, daty v EU, limity, směry rychlosti a více obdobími jsou syntetické. [Archivní kontroly](tests/analyzer/re-review.mjs) mění kopie výsledku skutečného sběru pouze v paměti. Dvě změny identity, čtyři změny období a deset změn vlastnosti probíhají na archivním DOM 1048/2 se zavřeným FAQ. Samostatně běží původních 14 změn cen a 7 změn termínu.
+
+Pro ověření proti 1.0.1 použij následující příkazy. `AXO_BASELINE_MODULE` pro starší 1.0.0 lze přidat současně. Obě volitelné cesty smějí vést jen na vlastní důvěryhodné lokální exporty.
+
+```sh
+review=$(mktemp -d)
+git archive 2524745c0ec1d97d56dd1780794bfd37aea06679 src/analyzer package.json | tar -x -C "$review"
+AXO_REVIEW_MODULE="$review/src/analyzer/index.js" python -B tests/analyzer_snapshot.py \
+  --archive "$HBO_DIRECTORY" --source "$SOURCE_HTML" --measure
+```
+
+### Ověření a výkon 1.0.2
+
+- **227/227 testů Node.js 24.22.3** včetně původních 156 a nových 24 pro identitu, 22 pro období a 25 pro vlastnosti. Sada 40 testů období, dat a platnosti prošla v každém z pásem Europe/Prague, America/Los_Angeles, Asia/Kathmandu a Pacific/Kiritimati. Prettier a `git diff --check` prošly.
+- **6/6 offline průchodů** přes původní Collector 1.1.2 v Chromium 156.0.8078.79. Zdrojové HTML a archivní DOM se zavřeným i otevřeným FAQ, vždy 1048 CSS px při DPR 2 a 390 při DPR 1. Nezávislé čtení kampaně ověřilo shodné podklady. Ve všech konfiguracích jsou souhrny a pět cenových dimenzí proti 1.0.1 stejné. Proti původní 1.0.0 zůstává posun z 5 na 14 potvrzených částek i měn ze 14. Celky 69, 110, 106 a 156 mají PASS. Obrácení pořadí nezměnilo vazby. Změna 110 na 108 vytvořila právě jeden odpovídající FAIL.
+- Na DOM 1048/2 zůstalo **704 PASS, 9 FAIL, 44 UNKNOWN a 234 NOT_APPLICABLE**. Z toho 0 FAIL úrovně error. Sedm varování EXPIRED vůči času offline sběru je odděleno od sedmi UNKNOWN při porovnání dubnové platnosti s prosincovou aktivací. Zbylé dva FAIL jsou délka popisu a skok H2 → H4. Role ceny 3 PASS, období 4 PASS, podmínky 0 PASS ze 14. U každé ze 14 změn ceny se změnila právě jedna částka, u každé ze 7 změn termínu jeden výsledek platnosti při zachování cen. Prošlo všech 16 nových zásahů do kopií snímku.
+- Původní sady `collector`, `security`, `dom`, `prices`, `images`, `live_guard`, `context`, `hbo` a `run.py` prošly nad odděleným exportem nezměněného rozšíření. Živé načtení čtyř stránek ve dvou velikostech selhalo i při druhém pokusu, 0/8, `URLError`. Živý web zůstává neověřený.
+
+Střídavé měření spustilo obě verze nad totožným vstupem v jednom procesu. Pro každou verzi 4 zahřívací a 20 měřených běhů se střídáním pořadí. Všechny časy jsou v ms. Sloupec haldy pochází ze samostatného běhu nové verze se 3 zahřívacími a 20 měřenými průchody.
+
+| Vstup | Medián 1.0.1 | Medián 1.0.2 | p95 1.0.1 | p95 1.0.2 | Změna po GC v KiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| HBO, DOM 1048/2, zavřeno | 18,23 | 18,61 | 27,57 | 24,52 | +48 |
+| 1 000 HTML karet | 45,59 | 53,17 | 59,70 | 65,67 | +84 |
+| 8 dlouhých zdrojů obrázků | 0,16 | 0,12 | 0,28 | 0,21 | +11 |
+| Tabulka 200 produktů | 30,25 | 27,81 | 39,34 | 35,59 | −3 834 |
+| Tabulka 800 produktů | 133,47 | 136,07 | 182,05 | 154,96 | +27 |
+
+Největší naměřené zpomalení bylo u tisíce karet, o 7,58 ms (16,6 %). Při růstu tabulky z 200 na 800 produktů vzrostl medián nové verze 4,89×, pod předběžnou hranicí 8×. Worker v Chromiu vrátil shodný report při 3 a 800 řádcích. Pro 800 řádků měl medián jádra 193,40 ms a celého volání 334,75 ms. Časy kolísají podle zatížení hostitele. Samotné měření po GC nevypovídá o špičce alokací.
+
+
+### Zdroje a meze
+
+- [Schema.org 30.1](https://github.com/schemaorg/schemaorg/blob/5f2d8cdec99b7329459ef6584e94b6a840f88471/data/releases/30.1/schemaorg-current-https.ttl#L20294-L20318) popisuje varianty a obrácené vazby. [Název](https://schema.org/name) popisuje samotnou entitu. Povinná rovnost jmen produktu a nabídky z něj neplyne. [Fakturace](https://github.com/schemaorg/schemaorg/blob/5f2d8cdec99b7329459ef6584e94b6a840f88471/data/releases/30.1/schemaorg-current-https.ttl#L9694-L9724) a [porovnání délek](https://tc39.es/proposal-temporal/#sec-temporal.duration.compare) pomáhají odlišit časové osy.
+- [OpenRefine](https://github.com/OpenRefine/OpenRefine/blob/bde8a36dc188f7846aeafc2910969e7d0fbc8e7c/modules/core/src/main/java/com/google/refine/model/Recon.java#L105-L146) odděluje záznam kandidátů od rozhodnutí. [Splink](https://github.com/moj-analytical-services/splink/blob/d07960fe9a7e94f08ddb5cdb389ad210de9307ed/docs/topic_guides/blocking/blocking_rules.md#L25-L37) odděluje předvýběr od hodnocení dvojic. Využit je princip oddělení kroků. Jádro nepotřebuje Java, Python, skórování ani vzdálenou službu. [chrono-node 2.10.3](https://github.com/wanasit/chrono/blob/v2.10.3/src/index.ts#L1-L42) nemá český jazykový profil a sám neurčí obchodní význam období. Zůstávají lokální moduly JS v mezích [MV3 CSP](https://developer.chrome.com/docs/extensions/reference/manifest/content-security-policy).
+- Názvy kampaní mohou být libovolné. Bez rozpoznatelného protikladu zůstává určující explicitní vazba. Volný jazyk, neznámé zkratky, složené podmínky, složité rozsahy a změny bez doloženého základu vyžadují ruční posouzení. Rozbor názvu nabídky má limit 512 jednotek UTF-16, časového textu 4 096. Přímé dělené HTML se zkoumá do čtyř potomků a 400 jednotek ve společném výskytu. Vzdálené nebo vnořené omezení může zůstat nerozpoznané.
+- [Collector 1.1.2](src/collector/prices.js#L432-L475) čte první popisek v boxu a první právní poznámku ve vybraném kontejneru. `periodId` identifikuje uzel, ne příslušnost poznámky k určité roli nebo kampani. [Agregace textu](src/collector/prices.js#L610-L624) odkazuje na výskyty v opačném průchodu, bez přesných rozpětí dětí v textu. Příští kontrakt by mohl přidat seznam viditelných poznámek s ID zdroje, boxu a cenových uzlů, doložené explicitní odkazy a rozsahy textových fragmentů v rodiči. Ponechat maskování, význam vyhodnotit až v Analyzeru. Tyto tři reprodukce šlo opravit nad současným snímkem.
+
+
+## Výsledky prvního review verze 1.0.1
 
 [Nezávislé review](https://github.com/irisKaX/AXO-02/pull/5#pullrequestreview-6464251819) a [doplněné zadání](https://github.com/irisKaX/AXO-02/pull/5#issuecomment-7959313642) vycházejí z [0bb679a](https://github.com/irisKaX/AXO-02/commit/0bb679a51b63dbaf1f816607d3cca5f001e73013). Nejprve jsem uložil [samotné regresní testy](https://github.com/irisKaX/AXO-02/commit/3c33d94) nad původním jádrem. Selhalo 28 z 30 nových testů. Původních 100 testů tyto případy neodhalilo.
 

@@ -320,3 +320,29 @@ if (process.argv.includes("--measure")) {
     Math.round((process.memoryUsage().heapUsed - heap) / 1024),
   );
 }
+
+// Separate runs on a shared host can be noisy. Alternate the order of the
+// two trusted modules over the same in-memory input and exclude warm-up.
+if (process.argv.includes("--measure") && process.env.AXO_REVIEW_MODULE) {
+  const { analyze: previous } = await import(pathToFileURL(process.env.AXO_REVIEW_MODULE));
+  const versions = [previous, analyze];
+  const samples = [[], []];
+  const before = previous(input);
+  assert.equal(before.analyzerVersion, "1.0.1");
+  assert.deepEqual(before.totals, report.totals);
+  global.gc();
+  for (let i = 0; i < 24; i++) {
+    for (const index of i % 2 ? [1, 0] : [0, 1]) {
+      const start = performance.now();
+      versions[index](input);
+      const time = performance.now() - start;
+      if (i >= 4) samples[index].push(time);
+    }
+  }
+  const metrics = samples.map((list) => {
+    list.sort((a, b) => a - b);
+    return { median: ((list[9] + list[10]) / 2).toFixed(2), p95: list[18].toFixed(2) };
+  });
+  assert.equal(JSON.stringify(raw), original, "benchmark input changed");
+  console.log(name, "alternating ms", JSON.stringify({ before: metrics[0], after: metrics[1] }));
+}
