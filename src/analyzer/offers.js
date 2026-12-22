@@ -67,8 +67,14 @@ function role(text) {
   return promo ? "promotional" : regular ? "regular" : null;
 }
 function conditions(text) {
-  const bundle = /\bo2 spolu\b/.test(text);
-  const single = /samostatně|bez balíčku/.test(text);
+  // Consume a negated occurrence before looking for positive mentions. If
+  // both occur in one fragment, neither price mode can be inferred from it.
+  const positive = text.replace(
+    /\b(?:bez (?:balíčku |tarifu )?|mimo |(?:ne|nikoli) v )o2 spolu\b/g,
+    " ",
+  );
+  const bundle = /\bo2 spolu\b/.test(positive);
+  const single = text !== positive || /samostatně|bez balíčku/.test(text);
   const fresh = /pro nové zákazníky/.test(text);
   const existing = /pro stávající zákazníky/.test(text);
   if ((single && bundle) || (fresh && existing)) return conflict;
@@ -76,6 +82,11 @@ function conditions(text) {
   if (single || bundle) parts.push(single ? "standalone" : "o2-spolu");
   if (fresh || existing) parts.push(fresh ? "new" : "existing");
   return parts.join("+") || null;
+}
+function mode(values) {
+  return values.conditions.normalized
+    ?.split("+")
+    .find((x) => x === "standalone" || x === "o2-spolu");
 }
 function period(text) {
   const first = /(?:^|\s)(první|prvních \d+|první \d+|1\.) měsíc(?:ů|e)?(?!\p{L})/u.exec(text);
@@ -250,6 +261,7 @@ function htmlRecord(ctx, row, oldPrices) {
       boxId: offer.boxId,
       cardId: offer.cardId,
       ...(row.table ? { table: row.table, tableAxis: row.tableAxis } : {}),
+      mode: mode(values),
       label: offer.label,
       role: offer.role,
       basis: offer.basis,
@@ -361,17 +373,19 @@ function candidateIndex(records) {
   };
 }
 
-function verdict(ctx, key, html, sd, paired, complete) {
-  const expected = html?.values[key],
-    actual = sd?.values[key];
+function verdict(ctx, key, html, sd, actual, paired, complete) {
+  const expected = html?.values[key];
   const unknown = (reason, code = "UNCERTAIN_OFFER") => ["UNKNOWN", code, reason];
   if (html?.savings) return ["NOT_APPLICABLE", "SAVINGS", "Úspora není prodejní cena."];
   if (!complete)
     return unknown("Část podkladů k nabídce chybí nebo je nečitelná.", "INCOMPLETE_SCOPE");
-  if (!sd)
-    return ctx.complete("blocks")
-      ? unknown("Ve strukturovaných datech chybí protějšek nabídky.", "MISSING_OFFER")
-      : unknown("Protějšek nabídky nelze v neúplných datech ověřit.", "INCOMPLETE_SCOPE");
+  if (!sd) {
+    if (actual.state === "absent")
+      return unknown("Ve strukturovaných datech chybí protějšek nabídky.", "MISSING_OFFER");
+    if (!["blocks", "visible", "additionalTexts"].every(ctx.complete))
+      return unknown("Protějšek nabídky nelze v neúplných datech ověřit.", "INCOMPLETE_SCOPE");
+    return unknown("Není jisté, zda jde o další nabídku bez protějšku.", "AMBIGUOUS_OFFER");
+  }
   if (!html) return unknown("V HTML nelze určit jednu odpovídající cenu.", "AMBIGUOUS_OFFER");
   if (!paired) return unknown("Bez jednoznačné vazby na stejnou nabídku nelze hodnoty porovnat.");
   if (!present(expected))
@@ -485,7 +499,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         evidenceIds: v.evidenceIds,
       });
   }
-  function emit(key, sd, matched, reverse = []) {
+  function emit(key, sd, matched, reverse = [], missing = false) {
     const paired = reverse.length === 1 && reverse[0] === sd;
     const h = matched.length === 1 ? matched[0] : null;
     const expected =
@@ -499,8 +513,12 @@ export function compareOffers(ctx, product, offers, sources, byId) {
       );
     const actual =
       sd?.values[key] ??
-      value(ctx.complete("blocks") ? "absent" : "unavailable", product.evidenceIds);
-    const [status, reasonCode, explanation] = verdict(ctx, key, h, sd, paired, complete);
+      value(missing ? "absent" : "unavailable", [
+        ...product.evidenceIds,
+        ctx.evidence("blocks", null, { field: "offers" }),
+        ...structured.flatMap((r) => r.values.conditions.evidenceIds),
+      ]);
+    const [status, reasonCode, explanation] = verdict(ctx, key, h, sd, actual, paired, complete);
     ctx.result({
       ruleId: "OFFER." + key.toUpperCase(),
       status,
@@ -520,12 +538,15 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         ...expected.evidenceIds,
         ...actual.evidenceIds,
       ]),
-      candidateIds: paired ? [] : [...matched, ...reverse.filter((r) => r !== sd)].map((m) => m.id),
+      candidateIds:
+        paired || !sd ? [] : [...matched, ...reverse.filter((r) => r !== sd)].map((m) => m.id),
       reasonCode,
       explanation,
       sections: ["offers", "structuredData"],
     });
   }
+  const covered = new Set();
+  let allPaired = true;
   for (const key of Object.keys(dimensions)) {
     for (const sd of structured) {
       const matched = findHTML(sd, key);
@@ -533,8 +554,36 @@ export function compareOffers(ctx, product, offers, sources, byId) {
       const unique =
         matched.length === 1 && h.eligibility === "eligible" && sd.eligibility === "eligible";
       const reverse = unique ? findSD(h, key) : [];
-      emit(key, sd, matched.length ? matched : prices, reverse);
+      const candidates = matched.length ? matched : prices;
+      if (key === "amount") {
+        for (const candidate of candidates) covered.add(candidate);
+        allPaired &&= reverse.length === 1 && reverse[0] === sd;
+      }
+      emit(key, sd, candidates, reverse);
     }
-    for (const h of html) if (h.savings || !structured.length) emit(key, null, [h]);
+    for (const h of html) if (h.savings) emit(key, null, [h]);
+  }
+  // One finding for an unmatched selling price, not five repetitions of the
+  // same missing offer. Every candidate in an ambiguous match is already
+  // represented above. Missing labels cannot establish another offer.
+  const exhaustive =
+    complete && allPaired && ["blocks", "visible", "additionalTexts"].every(ctx.complete);
+  for (const h of prices) {
+    if (covered.has(h)) continue;
+    const distinctContext = structured.every(
+      (sd) =>
+        (mode(h.values) && mode(sd.values) && mode(h.values) !== mode(sd.values)) ||
+        (present(h.values.role) &&
+          present(sd.values.role) &&
+          h.values.role.normalized !== sd.values.role.normalized),
+    );
+    const missing =
+      exhaustive &&
+      distinctContext &&
+      h.eligibility === "eligible" &&
+      present(h.values.amount) &&
+      present(h.values.currency) &&
+      findHTML(h, "amount").length === 1;
+    emit("amount", null, [h], [], missing);
   }
 }
