@@ -1,0 +1,14 @@
+{
+  "name": "axo-page-inspector",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "postcss-value-parser": "4.2.0"
+  }
+}

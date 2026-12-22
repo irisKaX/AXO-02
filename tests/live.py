@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 urls=sys.argv[1:] or [
     'https://www.o2.cz/osobni/oneplay',
-    'https://www.o2.cz/osobni/oneplay/hbo-max',
+    'https://www.o2.cz/osobni/oneplay/hbo-a-max',
     'https://www.o2.cz/osobni/internet',
     'https://www.o2.cz/osobni/volani/mobilni-tarify',
 ]

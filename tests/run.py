@@ -40,6 +40,8 @@ class Site(BaseHTTPRequestHandler):
 
 server = ThreadingHTTPServer(('127.0.0.1',0),Site)
 Thread(target=server.serve_forever,daemon=True).start()
+screenshots=Path('evidence/1.1.0')
+screenshots.mkdir(exist_ok=True)
 base = 'http://127.0.0.1:'+str(server.server_port)
 with tempfile.TemporaryDirectory(dir='.') as folder, sync_playwright() as pw:
     native = '--native' in sys.argv
@@ -77,15 +79,15 @@ with tempfile.TemporaryDirectory(dir='.') as folder, sync_playwright() as pw:
     expect(ui.locator('#status')).to_contain_text('Hotovo')
     def view(name, file):
         ui.locator('nav button').filter(has_text=name).click()
-        ui.screenshot(path=f'evidence/{file}.png',full_page=True)
+        ui.screenshot(path=screenshots/f'{file}.png',full_page=True)
         return ui.locator('section').inner_text()
     meta=view('Metadata','metadata')
     assert meta.count('Duplicita')==2 and 'Prázdné' in meta
     blocks=view('Strukturovaná','offers')
     for s in ['Nečitelné','Komfort · 199 CZK','Internet · 399 CZK','Mobilní tarif · 499 CZK']:
         assert s in blocks,blocks
-    ui.locator('summary').first.click()
-    expect(ui.locator('pre').first).to_contain_text('199 Kč')
+    ui.locator('section summary').first.click()
+    expect(ui.locator('section pre').first).to_contain_text('199 Kč')
     heads=view('Nadpisy','headings')
     assert heads.count('Přeskočená')==1 and 'Chybí H1' in heads and 'Shadow' in heads
     links=view('Odkazy','links')
@@ -94,7 +96,7 @@ with tempfile.TemporaryDirectory(dir='.') as folder, sync_playwright() as pw:
     expect(ui.locator('section')).to_contain_text('404')
     expect(ui.locator('section')).to_contain_text('Přesměrováno → 200')
     assert sorted(hits)==['/missing','/ok','/ok','/redirect'],hits
-    ui.screenshot(path='evidence/links.png',full_page=True)
+    ui.screenshot(path=screenshots/'links.png',full_page=True)
     imgs=view('Obrázky','images')
     for s in ['Chybí alt','Prázdný alt','Alt: Karta','SVG','CSS','JPG','PNG','picture srcset','1 × 1']:
         assert s in imgs,imgs

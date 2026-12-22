@@ -1,0 +1,71 @@
+import { indexDOM, content, heading, closest } from "./dom.js";
+import { visibility } from "./visibility.js";
+import { privacy } from "./privacy.js";
+import { markup, link } from "./markup.js";
+import { images } from "./images.js";
+import { textEvidence } from "./prices.js";
+
+function collect() {
+  const data = {
+    version: "1.1.0",
+    url: location.href,
+    time: new Date().toISOString(),
+    source: "Živý DOM",
+    meta: [],
+    blocks: [],
+    headings: [],
+    links: [],
+    images: [],
+    visible: [],
+    hiddenTexts: [],
+    priceSources: [],
+    answers: [],
+    errors: [],
+    frames: 0,
+  };
+  const guard = privacy();
+  const index = indexDOM(data);
+  const layout = visibility(index);
+  const evidence = textEvidence(data, index);
+  for (const entry of index.entries) {
+    const { el, nodeId, path } = entry;
+    const add = (group, values) => {
+      const row = {
+        ...values,
+        occurrenceId: group + ":" + (data[group].length + 1),
+        nodeId,
+        path,
+        areas: index.locationFor(el),
+        visibility: layout.inspect(el),
+      };
+      data[group].push(row);
+      return row;
+    };
+    if (el.matches("iframe,frame")) data.frames++;
+    if (el.matches('.d3-faq__question__content,[itemtype$="/Answer"]')) {
+      const h = heading(
+        closest(el, '.d3-faq__question,[itemtype$="/Question"]'),
+      );
+      const inner = el.querySelector(
+        ":scope > .d3-faq__question__content__inner",
+      );
+      add("answers", {
+        question: content(h).trim(),
+        headingId: index.id(h),
+        contentId: index.id(inner),
+        contentVisibility: index.id(inner) ? layout.inspect(inner) : null,
+      });
+    }
+    const ctx = { ...entry, index, add, layout, privacy: guard };
+    for (const task of [markup, link, images, evidence.collect]) {
+      try {
+        task(ctx);
+      } catch (e) {
+        data.errors.push({ nodeId, path, stage: task.name, message: e.name });
+      }
+    }
+  }
+  evidence.resolve();
+  return guard.seal(data);
+}
+export default collect();

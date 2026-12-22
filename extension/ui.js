@@ -45,8 +45,25 @@ function render(session) {
   }
   put(panel, "h1", tabs[active]);
   if (active === "headings" && d.missing) put(panel, "b", "Chyba · Chybí H1");
-  if (active === "blocks")
-    detail(panel, "Viditelné texty a ceny · " + d.visible.length, d.visible);
+  if (active === "blocks") {
+    const collapsed = d.visible.filter((t) => t.visibility?.collapsed).length;
+    detail(
+      panel,
+      "Texty a ceny · " +
+        d.visible.length +
+        " (z toho ve sbaleném obsahu " +
+        collapsed +
+        ")",
+      d.visible,
+    );
+    detail(panel, "Původ cen · " + d.priceSources.length, d.priceSources);
+    detail(
+      panel,
+      "Další skryté texty · " + d.hiddenTexts.length,
+      d.hiddenTexts,
+    );
+    detail(panel, "Odpovědi · " + d.answers.length, d.answers);
+  }
   if (active === "images")
     put(
       panel,
@@ -160,16 +177,32 @@ function render(session) {
           "h2",
           row.kind +
             " · " +
-            (row.selected
-              ? "vybraný zdroj"
-              : row.kind === "CSS"
-                ? "pozadí"
-                : "deklarovaný zdroj") +
+            (row.kind === "SVG"
+              ? "vložený prvek"
+              : row.selected
+                ? "vybraný zdroj"
+                : row.kind === "CSS"
+                  ? "pozadí"
+                  : "deklarovaný zdroj") +
             " " +
             row.descriptor,
         );
         put(card, "p", row.url.slice(0, 320));
         put(card, "p", row.altStatus);
+        const availability = {
+          loaded: "načteno",
+          failed: "načtení selhalo",
+          pending: "čeká na načtení",
+          unknown: "dostupnost neověřena",
+          inline: "vložené SVG",
+        };
+        put(
+          card,
+          "small",
+          [row.pseudo, row.variant?.media, availability[row.availability]]
+            .filter(Boolean)
+            .join(" · "),
+        );
         put(
           card,
           "small",
@@ -217,6 +250,13 @@ async function scan() {
         d.frames,
     );
     if (d.errors.length) detail(status, "Chyby sběru", d.errors);
+    if (d.redaction.applied)
+      put(status, "small", "Citlivé hodnoty označeny " + d.redaction.marker);
+    detail(status, "Snímek a identita prvků", {
+      version: d.version,
+      ...d.snapshot,
+      nodes: d.nodes,
+    });
     render(session);
   } catch {
     if (current === session)

@@ -29,12 +29,22 @@ function offers(root) {
   walk(root, "$");
   return result;
 }
-function structured(block) {
+function structured(block, scopes) {
   try {
     const obj =
       block.kind === "JSON-LD"
         ? JSON.parse(block.raw)
         : { "@type": block.type, ...block.fields };
+    const parent = scopes.get(block.parentScopeId);
+    if (
+      block.kind === "Microdata" &&
+      parent &&
+      block.property?.split(/\s+/).includes("offers") &&
+      /Product\b/.test(parent.type)
+    ) {
+      obj.name ??= parent.fields.name;
+      obj.description ??= parent.fields.description;
+    }
     const values = offers(obj).map((offer) =>
       Object.fromEntries(
         Object.entries(offer).map(([k, v]) => [
@@ -66,9 +76,11 @@ function link(item, base) {
         ? "E-mail"
         : action || !/^https?:$/.test(u.protocol)
           ? "Akce"
-          : u.origin === new URL(base).origin
-            ? "Interní"
-            : "Externí";
+          : !URL.canParse(base)
+            ? "Neověřeno"
+            : u.origin === new URL(base).origin
+              ? "Interní"
+              : "Externí";
   u.hash = "";
   const safe =
     ["Interní", "Externí"].includes(kind) &&
@@ -146,6 +158,11 @@ export function analyze(data) {
         ? "Přeskočená úroveň"
         : "",
   }));
+  const scopes = new Map(
+    data.blocks
+      .filter((b) => b.scopeId && b.kind === "Microdata")
+      .map((b) => [b.scopeId, b]),
+  );
   const links = data.links.map((x) => link(x, data.url));
   return {
     ...data,
@@ -153,8 +170,9 @@ export function analyze(data) {
     headings,
     missing: !headings.some((x) => x.level === 1),
     links,
-    unique: new Set(links.map((x) => x.url).filter(Boolean)).size,
-    blocks: data.blocks.map(structured),
+    unique: new Set(links.map((x) => x.addressId ?? x.url).filter(Boolean))
+      .size,
+    blocks: data.blocks.map((b) => structured(b, scopes)),
     images: data.images.map(picture),
   };
 }
