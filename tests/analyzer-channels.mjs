@@ -24,7 +24,7 @@ function compare(html, text, source, label = "Počet kanálů") {
           {
             ...scope,
             nodeId: "total",
-            value: html.join("\n"),
+            value: html[2] ?? html.join("\n"),
             aggregates: ["visible:3", "visible:2"],
           },
           { ...scope, nodeId: "number", value: html[0] },
@@ -186,8 +186,34 @@ test("Unresolved subsets and bounds cannot establish exact channel counts", () =
     "minimálně 25 kanálů",
     "25+ kanálů",
     "25 kanálů a více",
+    "≥25 kanálů",
+    "25 sportovních kanálů v HD",
+    "25 kanálů v HD pro děti",
+    "V HD: 25 kanálů",
   ]) {
     for (const source of sources)
       unknown(compare(total(25), phrase, source), phrase + " / " + source);
+  }
+});
+
+test("Split leaves cannot erase a bound or a subset stated by the aggregate", () => {
+  for (const source of sources)
+    for (const parent of ["alespoň 110 televizních kanálů", "110 televizních kanálů v HD"]) {
+      unknown(
+        compare(["110", "Televizních kanálů", parent], total(110), source),
+        source + " " + parent,
+      );
+    }
+});
+test("A labelled sentence can contain both a total and a changed subset", () => {
+  for (const source of sources) {
+    const rows = compare(
+      "Počet kanálů: 110 kanálů, z toho 30 kanálů pro děti",
+      "110 kanálů, z toho 25 dětských kanálů",
+      source,
+    );
+    check(rows, "channels.total", 110, 110, source);
+    check(rows, "channels.children", 30, 25, source);
+    assert.equal(rows.filter((row) => row.status === "FAIL").length, 1);
   }
 });

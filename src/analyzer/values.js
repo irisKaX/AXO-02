@@ -25,18 +25,39 @@ export function decimal(value) {
   return (match[1] && match[1] !== "+" && number !== "0" ? "-" : "") + number;
 }
 
+// Bind scope to the particular count, not to the whole sentence. "110
+// kanálů, z toho 25 v HD" must not lend "HD" to the 110. A combination
+// such as children's HD channels supplies neither standalone subtotal.
+function channelScope(modifier, suffix, prefix = "", hint) {
+  const scopes = new Set();
+  if (hint?.startsWith("channels.") && hint !== "channels.total") scopes.add(hint);
+  if (modifier?.startsWith("sport")) scopes.add("channels.sports");
+  if (modifier?.startsWith("dětsk")) scopes.add("channels.children");
+  if (modifier === "hd" || modifier === "4k") scopes.add("channels." + modifier);
+
+  const before = /(?:^|\s)(?:(?:ve? )?(hd|4k)|pro děti)\s*:?\s*$/u.exec(prefix);
+  if (before) scopes.add(before[1] ? "channels." + before[1] : "channels.children");
+  const after = suffix.trimStart();
+  const format = /^(?:ve? )?(?:(?:rozlišení|formátu|kvalitě) )?(hd|4k)\b/u.exec(after);
+  if (format) {
+    if (/^ (?:pro |ve? )/u.test(after.slice(format[0].length))) return "channels.unknown";
+    scopes.add("channels." + format[1]);
+  } else if (/^pro děti(?!\p{L})/u.test(after)) {
+    if (/^pro děti ve? /u.test(after)) return "channels.unknown";
+    scopes.add("channels.children");
+  } else if (/^(?:ve? |pro |z toho v|sportovní|dětsk)/u.test(after)) return "channels.unknown";
+  if (scopes.size > 1 || (!scopes.size && /(?:z toho|z nich|včetně)\s*$/u.test(prefix)))
+    return "channels.unknown";
+  return scopes.values().next().value ?? "channels.total";
+}
+
 export function propertyKey(name) {
   const label = clean(name).replace(/:$/u, "").trim();
-  if (/kanál|stanic/u.test(label)) {
-    if (/sport/u.test(label)) return "channels.sports";
-    if (/\bhd\b/u.test(label)) return "channels.hd";
-    if (
-      /^(?:celkový )?(?:počet )?(?:(?:televizních|televizní|tv) )?(?:kanálů|kanály|stanic|stanice)$/u.test(
-        label,
-      )
-    )
-      return "channels.total";
-  }
+  const channel =
+    /^(?:celkový )?(?:počet )?(?:(sportovní(?:ch)?|dětských|dětské|hd|4k) )?(?:(?:televizních|televizní|tv) )?(?:kanálů|kanály|stanic|stanice)( .*)?$/u.exec(
+      label,
+    );
+  if (channel) return channelScope(channel[1], channel[2] ?? "");
   if (/(?:download|stahování)/u.test(label)) return "speed.down";
   if (/(?:upload|odesílání|nahrávání)/u.test(label)) return "speed.up";
   if (/^(?:objem |limit )?(?:dat|data|mobilní data)(?: v (?:čr|eu|roamingu))?$/u.test(label))
@@ -50,14 +71,8 @@ function retainBytes(value) {
   return String(value ?? "").replace(/([mMgG])B(?:\/s|ps)\b/gu, "$1byte/s");
 }
 const numeric =
-  /((?:až|od|do|více než|nejméně|přes|maximálně|minimálně)\s+)?(\d+(?:[.,]\d+)?)\s*(?:(sportovní(?:ch)?|hd|tv|televizní(?:ch)?)\s*)?(kanál(?:ů|y)?|stanic(?:e)?|mb\/s|gb\/s|mbit\/s|gbit\/s|mbyte\/s|gbyte\/s|mbps|gbps|gb|mb|kč|czk|eur|€)(?![\p{L}\d])/giu;
-function dimension(word, variant, phrase, hint) {
-  if (/kanál|stanic/u.test(word))
-    return variant?.startsWith("sport")
-      ? "channels.sports"
-      : variant === "hd"
-        ? "channels.hd"
-        : "channels.total";
+  /((?:až|od|do|více než|nejméně|přes|maximálně|minimálně|alespoň|aspoň)\s+)?(\d+(?:[.,]\d+)?)(?:\+?\s*(?:(sportovní(?:ch)?|dětských|dětské|hd|(?<!\d)4k)\s*)?(?:(?:tv|televizní(?:ch)?)\s*)?(kanál(?:ů|y)?|stanic(?:e)?)|\s*(mb\/s|gb\/s|mbit\/s|gbit\/s|mbyte\/s|gbyte\/s|mbps|gbps|gb|mb|kč|czk|eur|€))(?![\p{L}\d])/giu;
+function dimension(word, phrase, hint) {
   if (/\/s|bps/u.test(word)) {
     if (/upload|odesílání|nahrávání/u.test(phrase)) return "speed.up";
     if (/download|stahování/u.test(phrase)) return "speed.down";
@@ -121,18 +136,42 @@ export function quantities(text, hint) {
     const before = input.slice(Math.max(0, match.index - 45), match.index);
     const after = input.slice(match.index + match[0].length, match.index + match[0].length + 35);
     const phrase = before.split(/[,;.!?]/u).at(-1) + " " + after.split(/[,;.!?]/u)[0];
-    const key = dimension(match[4], match[3], phrase, hint);
-    let qualifier = match[1]?.trim() ?? "exact";
+    const [, bound, amount, modifier, channel, unit] = match;
+    const key = channel
+      ? channelScope(modifier, after, before, hint)
+      : dimension(unit, phrase, hint);
+    let qualifier = bound?.trim() ?? "exact";
+    if (channel) {
+      if (
+        ["alespoň", "aspoň", "minimálně", "nejméně"].includes(qualifier) ||
+        /(?:^|\s)(?:min\.|minimum|≥)\s*$/u.test(before) ||
+        /^\s+a (?:více|víc)(?!\p{L})/u.test(after)
+      )
+        qualifier = "at-least";
+      if (
+        match[0].includes("+") ||
+        key === "channels.unknown" ||
+        /(?:[><≤]|cca\.?|zhruba|přibližně|kolem|téměř)\s*$/u.test(before)
+      )
+        qualifier = "ambiguous";
+    }
     if (
       out[0]?.key === "activation.interval" ||
       /původně|dříve|v minulosti/u.test(input) ||
-      /\d\s*[-–—]\s*$|\d\s+$|[\p{L}\d.,]$/u.test(before) ||
-      (key === "channels.total" && /^\s+(?:ve\s+)?(?:hd|sportovní)/u.test(after))
+      /\d\s*[-–—]\s*$|\d\s+$|[\p{L}\d.,]$/u.test(before)
     )
       qualifier = "ambiguous";
-    out.push({ key, normalized: decimal(match[2]), unit: unitKey(match[4]), qualifier });
+    out.push({ key, normalized: decimal(amount), unit: unitKey(channel ?? unit), qualifier });
   }
   return out;
+}
+
+// A labelled channel field can state a total and one or more subtotals.
+// Keep all of them with the same source evidence, even if the field's label
+// itself says only "Počet kanálů".
+export function channelReadings(key, value) {
+  if (!key?.startsWith("channels.")) return [];
+  return quantities(value, key).filter((fact) => fact.key.startsWith("channels."));
 }
 
 export function typedValue(key, value, unit) {
@@ -143,7 +182,12 @@ export function typedValue(key, value, unit) {
   if (key.startsWith("channels."))
     return normalized == null
       ? null
-      : { key, normalized, unit: unit ? unitKey(unit) : "count", qualifier: "exact" };
+      : {
+          key,
+          normalized,
+          unit: unit ? unitKey(unit) : "count",
+          qualifier: key === "channels.unknown" ? "ambiguous" : "exact",
+        };
   if (key.startsWith("speed.") || key.startsWith("data."))
     return normalized === null || !unit
       ? null

@@ -1,4 +1,4 @@
-import { clean, nameKey, propertyKey, quantities, typedValue } from "./values.js";
+import { clean, nameKey, propertyKey, quantities, typedValue, channelReadings } from "./values.js";
 
 export function append(map, key, value) {
   if (!map.has(key)) map.set(key, []);
@@ -80,7 +80,20 @@ function readText(ctx, card, row) {
     const key = propertyKey(label.value);
     if (!key || !key.startsWith("channels.")) return;
     const value = typedValue(key, numeric[0].value);
-    if (value) record(ctx, card, value, children, numeric[0].value);
+    if (!value) return;
+    // A bare text node on the parent ("alespoň", "v HD") is not a third
+    // child occurrence. Preserve its qualifier and require the parent proof.
+    const compact = (text) => clean(text).replaceAll(" ", "");
+    const number = compact(numeric[0].value),
+      unit = compact(label.value);
+    const combined = compact(row.value);
+    if (combined === number + unit || combined === unit + number)
+      record(ctx, card, value, children, numeric[0].value);
+    else {
+      const counts = channelReadings(key, row.value);
+      if (counts.length === 1 && counts[0].normalized === value.normalized)
+        record(ctx, card, counts[0], [...children, row], row.value);
+    }
     return;
   }
   if (row.value.length > 1500 || row.nodeId === card.headingId) return;
@@ -98,6 +111,11 @@ function readText(ctx, card, row) {
     return;
   }
   if (hint) {
+    const counts = channelReadings(hint, label[2]);
+    if (counts.length) {
+      for (const count of counts) record(ctx, card, count, [row], label[2]);
+      return;
+    }
     const value = typedValue(hint, label[2]);
     if (value) record(ctx, card, value, [row], label[2]);
     if (value && !hint.startsWith("property:")) return;

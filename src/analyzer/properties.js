@@ -1,5 +1,5 @@
 import { append } from "./html.js";
-import { clean, propertyKey, quantities, typedValue } from "./values.js";
+import { clean, propertyKey, quantities, typedValue, channelReadings } from "./values.js";
 
 export function scalar(entity, key) {
   const values = entity.fields[key] ?? [];
@@ -67,15 +67,15 @@ function sourceValues(ctx, entity, byId) {
         (pv.fields[k] ?? []).map((x) => x.evidenceId),
       ),
     ];
-    for (const reading of readings.length ? readings : [{}])
-      add(
-        key,
-        label,
-        reading.value,
-        typedValue(key, reading.value, unit),
-        [...refs, ...(reading.evidenceId ? [reading.evidenceId] : [])],
-        unsafe,
-      );
+    for (const reading of readings.length ? readings : [{}]) {
+      const evidenceIds = [...refs, ...(reading.evidenceId ? [reading.evidenceId] : [])];
+      const counts = channelReadings(key, reading.value);
+      if (counts.length) {
+        for (const count of counts)
+          add(count.key, label, reading.value, count, evidenceIds, unsafe);
+      } else
+        add(key, label, reading.value, typedValue(key, reading.value, unit), evidenceIds, unsafe);
+    }
   }
   // Direct schema.org fields remain distinct from the inventory of labels.
   // Only test a scalar against HTML explicitly labelled with the same property.
@@ -152,6 +152,14 @@ export function compareFact(
         : reference.state === "absent"
           ? "Ve viditelném obsahu chybí protějšek."
           : "Zdroj v HTML je skrytý nebo jeho viditelnost není doložena.";
+  } else if (
+    key.startsWith("channels.") &&
+    actual.state === "present" &&
+    reference.qualifier !== actual.qualifier
+  ) {
+    reasonCode = "CHANNEL_QUALIFIER_MISMATCH";
+    explanation =
+      "Počty kanálů mají odlišné nebo nejasné vymezení. Přesný počet nelze porovnat s mezí.";
   } else if (ctx.sharedText(reference.evidenceIds, actual.evidenceIds)) {
     reasonCode = "SHARED_TEXT_SOURCE";
     explanation = "Deklarace i HTML vycházejí ze stejného textového uzlu.";
