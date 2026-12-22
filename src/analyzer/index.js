@@ -1,3 +1,4 @@
+import { checkValidity } from "./validity.js";
 import { context } from "./report.js";
 import { editorial } from "./editorial.js";
 import { graph } from "./graph.js";
@@ -28,5 +29,6 @@ export function analyze(request) {
   }
   const cards = compareProducts(ctx, entities);
   compareMetadata(ctx, cards);
+  checkValidity(ctx, entities);
   return ctx.report;
 }

@@ -1,3 +1,4 @@
+import { parseCzechDate } from "./dates.js";
 // Conservative Czech vocabulary. A property key represents a dimension,
 // not a particular tariff. Unknown labels can still be paired literally.
 export function clean(value) {
@@ -96,18 +97,9 @@ function unitKey(word) {
 // Activation, contract length and Offer validity are separate dimensions.
 // Only compare full endpoints written by the source, without borrowing a
 // month/year from another clause or looking at today's date.
-const months =
-  "ledna února března dubna května června července srpna září října listopadu prosince".split(" ");
 function date(text) {
-  const match = /^(\d{1,2})\.\s*(?:(\d{1,2})\.|(\p{L}+)\s)\s*((?:19|20)\d{2})$/u.exec(text);
-  if (!match) return null;
-  const month = Number(match[2] ?? months.indexOf(match[3]) + 1);
-  const day = Number(match[1]),
-    year = Number(match[4]);
-  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
-  const days = [0, 31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  if (month < 1 || month > 12 || day < 1 || day > days[month]) return null;
-  return [year, String(month).padStart(2, "0"), String(day).padStart(2, "0")].join("-");
+  const parsed = parseCzechDate(text);
+  return parsed?.day ? parsed.normalized : null;
 }
 function activation(input) {
   if (!/aktivac[ei] (?:od|v období od) /u.test(input)) return [];
