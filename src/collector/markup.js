@@ -1,4 +1,13 @@
-import { closest, content, skip, uniqueId } from "./dom.js";
+import {
+  closest,
+  content,
+  skip,
+  uniqueId,
+  matches,
+  read,
+  attr,
+  hasAttr,
+} from "./dom.js";
 import { sensitive } from "./privacy.js";
 
 function propertyValue(el, kind) {
@@ -6,7 +15,7 @@ function propertyValue(el, kind) {
   const key =
     kind === "RDFa"
       ? ["content", "resource", "href", "src", "datetime"].find((k) =>
-          el.hasAttribute(k),
+          hasAttr(el, k),
         )
       : {
           meta: "content",
@@ -24,9 +33,8 @@ function propertyValue(el, kind) {
           data: "value",
           meter: "value",
           time: "datetime",
-        }[el.localName];
-  if (key && el.hasAttribute(key))
-    return { value: el.getAttribute(key), via: key };
+        }[read(el, "localName")];
+  if (key && hasAttr(el, key)) return { value: attr(el, key), via: key };
   return { value: content(el).trim(), via: "textContent" };
 }
 const fieldsToShow = new Set([
@@ -63,8 +71,8 @@ const sourceAttrs = new Set([
 function attributes(el, privateProperty) {
   // Serialize only provenance attributes, never handlers, nonces, arbitrary
   // data-* attributes or form controls. DOM serialization preserves escaping.
-  const copy = document.createElement("span");
-  for (const { name, value } of el.attributes) {
+  const copy = Document.prototype.createElement.call(document, "span");
+  for (const { name, value } of read(el, "attributes")) {
     if (
       sourceAttrs.has(name) &&
       !(privateProperty && ["content", "href", "src"].includes(name))
@@ -72,54 +80,63 @@ function attributes(el, privateProperty) {
       copy.setAttribute(name, value);
   }
   return copy.outerHTML
-    .replace(/^<span/, "<" + el.localName)
+    .replace(/^<span/, "<" + read(el, "localName"))
     .replace(/<\/span>$/, "");
 }
 
 export function markup({ el, add, index, privacy }) {
   if (
-    el.localName === "title" &&
+    read(el, "localName") === "title" &&
     el.namespaceURI === "http://www.w3.org/1999/xhtml"
   )
-    add("meta", { key: "title", value: el.textContent });
-  if (el.matches('meta[name="description" i]'))
-    add("meta", { key: "description", value: el.getAttribute("content") });
+    add("meta", { key: "title", value: content(el) });
+  if (matches(el, 'meta[name="description" i]'))
+    add("meta", { key: "description", value: attr(el, "content") });
   if (
-    el.localName === "script" &&
-    (el.getAttribute("type") || "").split(";")[0].trim().toLowerCase() ===
+    read(el, "localName") === "script" &&
+    (attr(el, "type") || "").split(";")[0].trim().toLowerCase() ===
       "application/ld+json"
   )
-    add("blocks", { kind: "JSON-LD", raw: el.textContent });
-  if (/^h[1-6]$/.test(el.localName))
-    add("headings", { level: +el.localName[1], text: content(el).trim() });
+    add("blocks", { kind: "JSON-LD", raw: content(el) });
+  if (/^h[1-6]$/.test(read(el, "localName")))
+    add("headings", {
+      level: +read(el, "localName")[1],
+      text: content(el).trim(),
+    });
 
   for (const { kind, scope, prop, type } of vocabularies) {
-    const isScope = el.hasAttribute(scope);
-    if (!isScope && !(el.hasAttribute(prop) && !el.closest("[" + scope + "]")))
+    const isScope = hasAttr(el, scope);
+    if (
+      !isScope &&
+      !(
+        hasAttr(el, prop) &&
+        !Element.prototype.closest.call(el, "[" + scope + "]")
+      )
+    )
       continue;
     const evidence = [],
       fields = {};
     const roots = [el];
     if (isScope && kind === "Microdata") {
-      for (const token of (el.getAttribute("itemref") || "").split(/\s+/)) {
+      for (const token of (attr(el, "itemref") || "").split(/\s+/)) {
         const root = uniqueId(el, token);
         if (root) roots.push(root);
       }
     }
     const seen = new Set();
     function visit(node) {
-      if (seen.has(node) || !index.id(node) || node.matches(skip)) return;
+      if (seen.has(node) || !index.id(node) || matches(node, skip)) return;
       seen.add(node);
-      const childScope = node !== el && node.hasAttribute(scope);
+      const childScope = node !== el && hasAttr(node, scope);
       if (node !== el || !isScope) {
-        for (const property of (node.getAttribute(prop) || "")
+        for (const property of (attr(node, prop) || "")
           .split(/\s+/)
           .filter(Boolean)) {
           const key = property.split(/[/:#]/).pop();
           const source = index.byElement.get(node);
           const base = {
             property,
-            element: node.localName,
+            element: read(node, "localName"),
             nodeId: source.nodeId,
             path: source.path,
           };
@@ -145,28 +162,30 @@ export function markup({ el, add, index, privacy }) {
         }
       }
       if (!childScope && isScope)
-        for (const child of node.children) visit(child);
+        for (const child of read(node, "children")) visit(child);
     }
     for (const root of roots) visit(root);
     add("blocks", {
       kind,
       fields,
       evidence,
-      type: el.getAttribute(type),
+      type: attr(el, type),
       raw: attributes(
         el,
         evidence.some((e) => sensitive(e.property.split(/[/:#]/).pop())),
       ),
-      parentScopeId: index.id(el.parentElement?.closest("[" + scope + "]")),
-      property: el.getAttribute(prop),
+      parentScopeId: index.id(
+        closest(read(el, "parentElement"), "[" + scope + "]"),
+      ),
+      property: attr(el, prop),
       scopeId: isScope ? index.id(el) : null,
     });
   }
 }
 
 export function link({ el, index, add, privacy }) {
-  if (!el.matches("a[href],area[href],a[xlink\\:href]")) return;
-  const raw = el.getAttribute("href") ?? el.getAttribute("xlink:href");
+  if (!matches(el, "a[href],area[href],a[xlink\\:href]")) return;
+  const raw = attr(el, "href") ?? attr(el, "xlink:href");
   let url;
   try {
     url = new URL(raw, el.baseURI);
@@ -179,16 +198,16 @@ export function link({ el, index, add, privacy }) {
       labels.push({ via, text: text.trim(), nodeId: index.id(node) });
   }
   label("textContent", content(el));
-  for (const ref of (el.getAttribute("aria-labelledby") || "").split(/\s+/)) {
+  for (const ref of (attr(el, "aria-labelledby") || "").split(/\s+/)) {
     const source = uniqueId(el, ref);
     if (source) label("aria-labelledby", content(source), source);
   }
-  label("aria-label", el.getAttribute("aria-label"));
-  if (el.localName === "area") label("alt", el.getAttribute("alt"));
+  label("aria-label", attr(el, "aria-label"));
+  if (read(el, "localName") === "area") label("alt", attr(el, "alt"));
   for (const img of el.querySelectorAll("img[alt]")) {
-    if (!closest(img, skip)) label("img.alt", img.getAttribute("alt"), img);
+    if (index.id(img)) label("img.alt", img.getAttribute("alt"), img);
   }
-  label("title", el.getAttribute("title"));
+  label("title", attr(el, "title"));
   const labelSource = labels[0]?.via ?? "none";
   const text = labels
     .filter((l) => l.via === labelSource)
@@ -201,14 +220,14 @@ export function link({ el, index, add, privacy }) {
     raw,
     url: url?.href ?? "",
     addressId: privacy.addressId(url?.href),
-    rel: el.getAttribute("rel"),
-    targetAttribute: el.getAttribute("target"),
+    rel: attr(el, "rel"),
+    targetAttribute: attr(el, "target"),
     anchor:
       raw.trim().startsWith("#") ||
       !!(url?.hash && url.href.split("#")[0] === location.href.split("#")[0]),
     action:
-      el.hasAttribute("download") ||
-      el.hasAttribute("onclick") ||
-      el.getAttribute("role") === "button",
+      hasAttr(el, "download") ||
+      hasAttr(el, "onclick") ||
+      attr(el, "role") === "button",
   });
 }

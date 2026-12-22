@@ -1,3 +1,4 @@
+import { allowedHost, eligible } from "./http.js";
 function offers(root) {
   const result = [];
   function walk(obj, path, parent = {}, key = "") {
@@ -57,7 +58,10 @@ function structured(block, scopes) {
   } catch {
     return {
       ...block,
-      warning: block.raw.trim() ? "Nečitelné JSON-LD" : "Prázdný blok",
+      warning:
+        block.diagnostic || block.raw.trim()
+          ? "Nečitelné JSON-LD"
+          : "Prázdný blok",
       offers: [],
     };
   }
@@ -85,21 +89,23 @@ function link(item, base) {
   const safe =
     ["Interní", "Externí"].includes(kind) &&
     !item.private &&
-    !u.search &&
-    !u.username &&
-    !u.password &&
-    !/logout|signout|odhl[aá]|delete|remove|unsubscribe|cancel|checkout|cart|basket|k[oó]š|buy|order|confirm|activate|reset|submit|add-to|purchase/i.test(
-      decodeURIPath(u.pathname),
-    );
+    allowedHost(new URL(base)) &&
+    eligible(u);
   return { ...item, kind, target: safe ? u.href : null };
 }
-function decodeURIPath(path) {
-  try {
-    return decodeURIComponent(path);
-  } catch {
-    return "cancel";
+
+function restoreImage(row, values) {
+  if (!values) return row;
+  const image = { ...row };
+  for (const key of ["src", "url", "declared"]) {
+    const ref = row[key + "Ref"];
+    if (Number.isInteger(ref)) image[key] = values[ref];
   }
+  if (Number.isInteger(row.variant?.rawRef))
+    image.variant = { ...row.variant, raw: values[row.variant.rawRef] };
+  return image;
 }
+
 function picture(item) {
   const ext = item.url.split(/[?#]/)[0].match(/\.([a-z0-9]{2,5})$/i)?.[1];
   const mime = item.url.match(/^data:image\/([\w+-]+)/i)?.[1];
@@ -132,7 +138,27 @@ function picture(item) {
       (item.alt !== undefined && !item.alt?.trim()),
   };
 }
+// Restore omitted transport defaults before passing records to the Inspector.
+function restoreDefaults(data) {
+  for (const node of Object.values(data.nodes ?? {})) {
+    node.domId ??= null;
+    node.role ??= null;
+    node.controls ??= null;
+    node.expanded ??= null;
+  }
+  for (const rows of Object.values(data)) {
+    if (!Array.isArray(rows)) continue;
+    for (const { visibility } of rows) {
+      if (!visibility) continue;
+      visibility.clippers ??= [];
+      visibility.disclosures ??= [];
+      visibility.hiddenReasons ??= [];
+    }
+  }
+}
+
 export function analyze(data) {
+  restoreDefaults(data);
   const meta = ["title", "description"].flatMap((key) => {
     const rows = data.meta.filter((x) => x.key === key);
     if (!rows.length) return [{ key, warning: "Chybí" }];
@@ -173,6 +199,8 @@ export function analyze(data) {
     unique: new Set(links.map((x) => x.addressId ?? x.url).filter(Boolean))
       .size,
     blocks: data.blocks.map((b) => structured(b, scopes)),
-    images: data.images.map(picture),
+    images: data.images.map((row) =>
+      picture(restoreImage(row, data.imageValues)),
+    ),
   };
 }

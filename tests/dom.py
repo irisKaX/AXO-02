@@ -1,4 +1,5 @@
 """DOM behavior for N2/N6/N9/N11. All fixtures and tokens are synthetic."""
+
 import json
 import shutil
 import unittest
@@ -12,7 +13,9 @@ class DOM(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.playwright = sync_playwright().start()
-        cls.browser = cls.playwright.chromium.launch(executable_path=shutil.which("chromium"))
+        cls.browser = cls.playwright.chromium.launch(
+            executable_path=shutil.which("chromium")
+        )
 
     @classmethod
     def tearDownClass(cls):
@@ -51,7 +54,58 @@ class DOM(unittest.TestCase):
             payload = json.dumps(result, ensure_ascii=False)
             self.assertTrue("Public" in payload and "Outside" in payload)
             self.assertTrue("PRIVATE_" not in payload, "Private slotted text escaped")
-            self.assertFalse(any(x["amount"] in ("991", "992", "993", "994", "995") for x in result["priceSources"]))
+            self.assertFalse(
+                any(
+                    x["amount"] in ("991", "992", "993", "994", "995")
+                    for x in result["priceSources"]
+                )
+            )
+
+    def test_n2_private_fields(self):
+        page = self.fixture("""
+          <article itemscope>
+            <h2 itemprop="name" id="heading">Public
+              <span itemprop="user_token">PRIVATE_MICRO 991 Kč</span>
+            </h2>
+            <div property="schema:name schema:password">
+              <a href="/PRIVATE_LINK">PRIVATE_RDFA</a>
+              <p>992 Kč</p>
+            </div>
+            <a href="/detail" aria-labelledby="heading">Detail</a>
+            <div>Visible text
+              <script style="display:block" type="text/plain">PRIVATE_SCRIPT 993 Kč</script>
+              <style style="display:block">/* PRIVATE_CSS 994 Kč */</style>
+            </div>
+            <script style="display:block" type="application/ld+json">{"@type":"Offer","price":"199"}</script>
+          </article>""")
+        data = collector.run_in_isolation(page)()
+        for result in (data, collector.analyze(data)):
+            payload = json.dumps(result, ensure_ascii=False)
+            self.assertTrue("Public" in payload and "Visible text" in payload)
+            self.assertTrue("PRIVATE_" not in payload)
+            self.assertFalse(result["priceSources"])
+            self.assertEqual(len(result["links"]), 1)
+            raw = next(
+                block["raw"] for block in result["blocks"] if block["kind"] == "JSON-LD"
+            )
+            self.assertEqual(json.loads(raw)["price"], "199")
+
+    def test_n2_split_credentials(self):
+        page = self.fixture("""
+          <article>
+            <p>Heslo: <strong id="secret">9876 Kč</strong></p>
+            <p>Authorization: Basic <span>PRIVATE_BASIC</span></p>
+            <h2><b>user_token:</b> <span>PRIVATE_TOKEN</span></h2>
+            <section><i>password =</i> PRIVATE_PLAIN</section>
+            <a href="/detail" aria-labelledby="secret">Detail</a>
+            <p>Komfort <strong>199 Kč</strong></p>
+          </article>""")
+        data = collector.run_in_isolation(page)()
+        for result in (data, collector.analyze(data)):
+            payload = json.dumps(result, ensure_ascii=False)
+            self.assertTrue("Komfort" in payload and "199" in payload)
+            self.assertFalse("9876" in payload or "PRIVATE_" in payload)
+            self.assertEqual([x["amount"] for x in result["priceSources"]], ["199"])
 
     def test_n6_hit_test(self):
         page = self.fixture("""
@@ -98,8 +152,18 @@ class DOM(unittest.TestCase):
     def test_n9_named_fields(self):
         # Bound JS execution *inside* the renderer so a traversal loop cannot hang CI.
         for key in [
-            "children", "parentElement", "assignedSlot", "getRootNode", "shadowRoot", "matches",
-            "getAttribute", "childNodes", "attributes", "classList", "hasAttribute", "querySelector",
+            "children",
+            "parentElement",
+            "assignedSlot",
+            "getRootNode",
+            "shadowRoot",
+            "matches",
+            "getAttribute",
+            "childNodes",
+            "attributes",
+            "classList",
+            "hasAttribute",
+            "querySelector",
         ]:
             with self.subTest(key=key):
                 page = self.fixture(f"""
@@ -107,15 +171,25 @@ class DOM(unittest.TestCase):
                   <a href="/link">Info</a><p>199 Kč</p></form><h1>After</h1>""")
                 cdp = page.context.new_cdp_session(page)
                 frame = cdp.send("Page.getFrameTree")["frameTree"]["frame"]["id"]
-                world = cdp.send("Page.createIsolatedWorld", {"frameId": frame, "worldName": "axo-test"})
-                result = cdp.send("Runtime.evaluate", {
-                    "expression": collector.script,
-                    "contextId": world["executionContextId"],
-                    "timeout": 1500,
-                    "returnByValue": True,
-                })
+                world = cdp.send(
+                    "Page.createIsolatedWorld",
+                    {"frameId": frame, "worldName": "axo-test"},
+                )
+                result = cdp.send(
+                    "Runtime.evaluate",
+                    {
+                        "expression": collector.script,
+                        "contextId": world["executionContextId"],
+                        "timeout": 1500,
+                        "returnByValue": True,
+                    },
+                )
                 if "exceptionDetails" in result:
-                    self.fail(result["exceptionDetails"]["exception"]["description"].splitlines()[0])
+                    self.fail(
+                        result["exceptionDetails"]["exception"][
+                            "description"
+                        ].splitlines()[0]
+                    )
                 data = result["result"]["value"]
                 self.assertFalse(data["errors"])
                 self.assertTrue("PRIVATE_VALUE" not in json.dumps(data))
@@ -138,12 +212,18 @@ class DOM(unittest.TestCase):
         changed = scan()
         unchanged = scan()
         card_id = next(k for k, v in first["nodes"].items() if v["tag"] == "article")
-        for node in [card_id, first["headings"][0]["nodeId"], first["links"][0]["nodeId"]]:
+        for node in [
+            card_id,
+            first["headings"][0]["nodeId"],
+            first["links"][0]["nodeId"],
+        ]:
             self.assertIsNone(first["nodes"][node]["contentChanged"])
             self.assertIs(same["nodes"][node]["contentChanged"], False)
             self.assertIs(changed["nodes"][node]["contentChanged"], True)
             self.assertIs(unchanged["nodes"][node]["contentChanged"], False)
-        self.assertIs(changed["nodes"][first["headings"][1]["nodeId"]]["contentChanged"], False)
+        self.assertIs(
+            changed["nodes"][first["headings"][1]["nodeId"]]["contentChanged"], False
+        )
         self.assertEqual(first["snapshot"]["identity"]["addressId"], "snapshot")
 
 

@@ -20,6 +20,8 @@ INPUTS = {
 }
 CSS = {"index.scss", "edb.scss", "style.css", "style(1).css"}
 BASE = ZipFile("AXO-1.0.0.zip").read("collect.js").decode()
+with ZipFile("AXO-1.1.0.zip") as previous_zip:
+    PREVIOUS = previous_zip.read("collect.js").decode()
 CURRENT = Path("extension/collect.js").read_text()
 assert (
     hashlib.sha256(BASE.encode()).hexdigest()
@@ -230,12 +232,27 @@ def check_images(page, data):
           e.srcset.split(',').map(d=>[e.localName,e.getAttribute('media'),d.trim().split(/\\s+/)[0]]))
       })),
       uses:[...document.querySelectorAll('svg use')].map(e=>e.getAttribute('href')||e.getAttribute('xlink:href')),
+      masks:[...document.querySelectorAll('*')].flatMap(el=>{
+        const css = getComputedStyle(el, '::before').maskImage;
+        // These frozen masks each contain a single serialized inline SVG URL.
+        // Parse the quoted token independently, including escaped SVG quotes.
+        return css.startsWith('url("') ? [JSON.parse(css.slice(4,-1))] : [];
+      }),
       css:[...document.querySelectorAll('*')].flatMap(el=>['::before','::after'].flatMap(pseudo=>{
         const s=getComputedStyle(el,pseudo);
         return s.content==='none'?[]:[...s.backgroundImage.matchAll(/url\\("([^"]+)"\\)/g)].map(m=>m[1]);
       }))
     })""")
-    pseudo = [r for r in rows if r["pseudo"]]
+    masks = [r for r in rows if r["attribute"] == "mask-image"]
+    assert len(masks) == len({r["nodeId"] for r in masks}) == 3
+    assert [r["url"] for r in masks] == ref["masks"]
+    assert all(
+        r["pseudo"] == "::before"
+        and r["availability"] == "unknown"
+        and not r["selected"]
+        for r in masks
+    )
+    pseudo = [r for r in rows if r["pseudo"] and r["attribute"] == "background-image"]
     assert [r["url"] for r in pseudo] == ref["css"]
     assert all(
         r["pseudo"] == "::before" and r["availability"] == "unknown" for r in pseudo
@@ -273,7 +290,7 @@ def check_images(page, data):
             assert (r["availability"] == "loaded") == (
                 r["url"] == expected["current"] and expected["loaded"]
             )
-    return len(pseudo)
+    return len(pseudo) + len(masks)
 
 
 def inspector(page, data):
@@ -298,7 +315,7 @@ def inspector(page, data):
     )
     ui.goto("https://inspector.invalid/index.html#42")
     ui.wait_for_function("document.querySelectorAll('nav button').length===5")
-    for i, total in enumerate([2, 11, 81, 190, 385]):
+    for i, total in enumerate([2, 11, 81, 190, 388]):
         ui.locator("nav button").nth(i).click()
         section = ui.locator("section")
         assert section.locator("article").count() == total
@@ -319,15 +336,19 @@ def inspector(page, data):
         elif i == 3:
             assert "190 výskytů · 98" in text and "Bez textu" not in text
         elif i == 4:
-            assert text.count("::before") == 3
+            assert text.count("::before") == 6
     assert not errors
     context.close()
     print("Inspector PASS (mock bridge): metadata, blocks, headings, links, images")
 
 
 def check(page, name, width, dpr, opened, old):
+    previous = snapshot(page, PREVIOUS)
     data = snapshot(page)
-    assert data["errors"] == []
+    assert previous["errors"] == data["errors"] == []
+    assert_preserved(previous, data)
+    assert len(data["images"]) == len(previous["images"]) + 3
+    assert len(data["additionalTexts"]) == 19
     assert data["snapshot"]["viewport"] == {"width": width, "height": 900, "dpr": dpr}
     assert_preserved(old, data)
     extra = check_images(page, data)
@@ -375,6 +396,10 @@ def check(page, name, width, dpr, opened, old):
     print(
         "new",
         counts(data),
+        "1.1.0",
+        counts(previous),
+        "additional",
+        len(data["additionalTexts"]),
         "extra hidden",
         len(data["hiddenTexts"]),
         "prices",

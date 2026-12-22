@@ -1,4 +1,37 @@
-import { parent } from "./dom.js";
+import { attr, hasAttr, matches, parent, read } from "./dom.js";
+
+// CSS 2 §11.1.1: overflow does not clip a descendant whose containing
+// block is the viewport or a more distant ancestor. A transformed ancestor
+// can establish a containing block even for a fixed-position descendant.
+function establishesBlock(s, position) {
+  return (
+    (position === "absolute" && s.position !== "static") ||
+    [
+      s.transform,
+      s.filter,
+      s.backdropFilter,
+      s.perspective,
+      s.translate,
+      s.scale,
+      s.rotate,
+    ].some((value) => value && value !== "none") ||
+    /(?:layout|paint|strict|content)/.test(s.contain) ||
+    /(?:transform|filter|perspective|translate|scale|rotate|contain)/.test(
+      s.willChange,
+    ) ||
+    s.contentVisibility === "auto"
+  );
+}
+
+function rendered(el) {
+  return (
+    Element.prototype.checkVisibility?.call(el, {
+      checkOpacity: true,
+      checkVisibilityCSS: true,
+      contentVisibilityAuto: true,
+    }) ?? null
+  );
+}
 
 // Keep independent axes: an element may be off-screen AND in a collapsed
 // region. ARIA and inert do not by themselves establish CSS visibility.
@@ -11,7 +44,8 @@ export function visibility(index) {
     return styles.get(el);
   };
   const rect = (el) => {
-    if (!boxes.has(el)) boxes.set(el, el.getBoundingClientRect());
+    if (!boxes.has(el))
+      boxes.set(el, Element.prototype.getBoundingClientRect.call(el));
     return boxes.get(el);
   };
   const clips = (v) => ["hidden", "clip", "auto", "scroll"].includes(v);
@@ -25,7 +59,8 @@ export function visibility(index) {
     const reasons = [],
       clippers = [],
       disclosures = [];
-    let ariaHidden = false,
+    let escaping = null,
+      ariaHidden = false,
       inert = false,
       complexClip = false,
       zeroClip = false;
@@ -34,32 +69,39 @@ export function visibility(index) {
       reasons.push("visibility");
     for (let n = el; n; n = parent(n)) {
       const s = style(n);
-      ariaHidden ||= n.getAttribute("aria-hidden") === "true";
-      inert ||= n.hasAttribute("inert");
+      ariaHidden ||= attr(n, "aria-hidden") === "true";
+      inert ||= hasAttr(n, "inert");
       if (s.display === "none") reasons.push("display:none");
-      if (s.opacity === "0") reasons.push("opacity:0");
-      if (s.contentVisibility === "hidden" && n !== el)
-        reasons.push("content-visibility:hidden");
-      if (s.clipPath !== "none" || s.clip !== "auto") complexClip = true;
       const nodeId = index.id(n);
-      // A zero-size clipping ancestor hides even descendants with large boxes.
-      if (
+      const box = s.display !== "contents" && s.display !== "none";
+      if (box && escaping && establishesBlock(s, escaping)) escaping = null;
+      const canClip =
+        box &&
+        !escaping &&
+        s.display !== "inline" &&
         n !== document.body &&
         n !== document.documentElement &&
-        ((clips(s.overflowY) && n.clientHeight === 0) ||
-          (clips(s.overflowX) && n.clientWidth === 0)) &&
-        s.display !== "inline" &&
-        s.display !== "none" &&
-        n.getClientRects().length
+        (clips(s.overflowY) || clips(s.overflowX)) &&
+        Element.prototype.getClientRects.call(n).length > 0;
+      if (box) {
+        if (s.opacity === "0") reasons.push("opacity:0");
+        if (s.contentVisibility === "hidden" && n !== el)
+          reasons.push("content-visibility:hidden");
+        if (s.clipPath !== "none" || s.clip !== "auto") complexClip = true;
+        if (!escaping && ["fixed", "absolute"].includes(s.position))
+          escaping = s.position;
+      }
+      if (
+        canClip &&
+        ((clips(s.overflowY) && read(n, "clientHeight") === 0) ||
+          (clips(s.overflowX) && read(n, "clientWidth") === 0))
       ) {
         zeroClip = true;
         clippers.push(nodeId);
       }
-      if (n.matches(".d3-faq__question__content")) {
-        const aria = n.getAttribute("aria-hidden");
-        const open = n.parentElement?.classList.contains(
-          "d3-faq__question--open",
-        );
+      if (matches(n, ".d3-faq__question__content")) {
+        const aria = attr(n, "aria-hidden");
+        const open = parent(n) && matches(parent(n), ".d3-faq__question--open");
         disclosures.push({
           nodeId,
           via: "faq",
@@ -74,43 +116,39 @@ export function visibility(index) {
         });
       }
       if (
-        n.localName === "details" &&
+        read(n, "localName") === "details" &&
         n !== el &&
         !n.querySelector(":scope > summary")?.contains(el)
       )
         disclosures.push({ nodeId, via: "details", collapsed: !n.open });
-      for (const control of index.controlled.get(n) || [])
+      for (const control of index.controlled.get(n) || []) {
+        // A hidden mobile toggle can target the desktop navigation, too.
+        if (rendered(control.el) === false) continue;
         disclosures.push({
           nodeId,
           via: "aria-controls",
           controlId: control.nodeId,
           collapsed: !control.expanded,
         });
-      if (n === el || n === document.documentElement || n === document.body)
-        continue;
-      if (!clips(s.overflowX) && !clips(s.overflowY)) continue;
+      }
+      if (n === el || !canClip) continue;
       const r = rect(n);
-      const x = r.left + n.clientLeft,
-        y = r.top + n.clientTop;
+      const x = r.left + read(n, "clientLeft"),
+        y = r.top + read(n, "clientTop");
       const oldWidth = right - left,
         oldHeight = bottom - top;
       if (clips(s.overflowX)) {
         left = Math.max(left, x);
-        right = Math.min(right, x + n.clientWidth);
+        right = Math.min(right, x + read(n, "clientWidth"));
       }
       if (clips(s.overflowY)) {
         top = Math.max(top, y);
-        bottom = Math.min(bottom, y + n.clientHeight);
+        bottom = Math.min(bottom, y + read(n, "clientHeight"));
       }
       if (right - left < oldWidth || bottom - top < oldHeight)
         clippers.push(nodeId);
     }
-    const check =
-      el.checkVisibility?.({
-        checkOpacity: true,
-        checkVisibilityCSS: true,
-        contentVisibilityAuto: true,
-      }) ?? null;
+    const check = rendered(el);
     const hasBox = b.width > 0 && b.height > 0;
     const viewport = hasBox
       ? b.right > 0 &&

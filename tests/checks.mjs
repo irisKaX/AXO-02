@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { analyze } from "../extension/analyze.js";
 import { verify } from "../extension/http.js";
 const base = {
-  url: "https://example.org/",
+  url: "https://www.o2.cz/",
   meta: [],
   blocks: [],
   links: [],
@@ -28,14 +28,14 @@ test("untrusted, external, and action URLs", () => {
   const links = [
     "https://other.example/",
     "javascript:void(0)",
-    "https://example.org/%6Cogout",
-    "https://example.org/?action=delete",
-    "https://example.org/doc",
+    "https://www.o2.cz/%6Cogout",
+    "https://www.o2.cz/?action=delete",
+    "https://www.o2.cz/doc",
   ].map((url) => ({ url, raw: url }));
   const d = analyze({ ...base, links });
   assert.deepEqual(
     d.links.map((x) => x.target),
-    [links[0].url, null, null, null, links[4].url],
+    [null, null, null, null, links[4].url],
   );
   assert.equal(d.links[0].kind, "Externí");
 });
@@ -52,12 +52,19 @@ test("bounded requests, deduplication, timeout and blocked status", async (t) =>
     return { status: 403 };
   });
   const results = [];
-  await verify([1, 2, 3, 4, 5, 5], new AbortController().signal, (_, r) =>
-    results.push(r),
+  await verify(
+    [1, 2, 3, 4, 5, 5].map((i) => base.url + i),
+    new AbortController().signal,
+    (_, r) => results.push(r),
   );
   assert.equal(peak, 4);
   assert.deepEqual(results, Array(5).fill("Neověřeno · 403"));
-  await verify([6], new AbortController().signal, (_, r) => results.push(r), 1);
+  await verify(
+    [base.url + "6"],
+    new AbortController().signal,
+    (_, r) => results.push(r),
+    1,
+  );
   assert.match(results.at(-1), /timeout/);
 });
 test("activation opens the inspector for the clicked tab", async () => {

@@ -33,17 +33,28 @@ class Prices(unittest.TestCase):
                 for row in data["visible"]:
                     if "600" in row["value"]:
                         self.assertTrue(row["containsHidden"])
-                        self.assertEqual(row["priceRefs"][0]["sourceId"], prices[0]["occurrenceId"])
+                        self.assertEqual(
+                            row["priceRefs"][0]["sourceId"], prices[0]["occurrenceId"]
+                        )
                         self.assertEqual(row["priceRefs"][0]["relation"], "descendant")
 
     def test_n5_sibling_headings(self):
-        d = self.scan("<section><h3>Komfort</h3><p>199 Kč</p><h3>Maximum</h3><p>799 Kč</p></section>")
-        self.assertEqual([x["context"] for x in d["priceSources"]], ["Komfort", "Maximum"])
+        d = self.scan(
+            "<section><h3>Komfort</h3><p>199 Kč</p><h3>Maximum</h3><p>799 Kč</p></section>"
+        )
+        self.assertEqual(
+            [x["context"] for x in d["priceSources"]], ["Komfort", "Maximum"]
+        )
         combined = next(row for row in d["visible"] if len(row["priceRefs"]) == 2)
         self.assertIsNone(combined["headingId"])
 
     def test_n5_product_cards(self):
-        for tag, css in [("div", "tile"), ("li", "plan"), ("div", "ProductCard")]:
+        for tag, css in [
+            ("div", "tile"),
+            ("li", "plan"),
+            ("div", "ProductCard"),
+            ("div", "layout-item"),
+        ]:
             with self.subTest(css=css):
                 cards = "".join(
                     f'<{tag} class="{css}"><h3>{name}</h3><p>{price} Kč</p></{tag}>'
@@ -112,8 +123,10 @@ class Prices(unittest.TestCase):
         for text, raw, amount, unit in cases:
             with self.subTest(text=text):
                 prices = self.scan(f"<p>{text}</p>")["priceSources"]
-                self.assertEqual([(x["raw"], x["amount"], x["currency"]) for x in prices],
-                                 [(raw, amount, unit)])
+                self.assertEqual(
+                    [(x["raw"], x["amount"], x["currency"]) for x in prices],
+                    [(raw, amount, unit)],
+                )
                 self.assertEqual(prices[0]["offset"], text.index(raw))
 
     def test_n8_range(self):
@@ -127,8 +140,28 @@ class Prices(unittest.TestCase):
             '<div class="price-box"><s>499 Kč</s><strong>399 Kč</strong>'
             "<strong>Ušetříte 100 Kč</strong></div>"
         )["priceSources"]
-        self.assertEqual([x["offer"]["role"] for x in prices],
-                         ["regular", "promotional", "savings"])
+        self.assertEqual(
+            [x["offer"]["role"] for x in prices], ["regular", "promotional", "savings"]
+        )
+
+    def test_n8_savings_split(self):
+        prices = self.scan(
+            '<div class="price-box"><s>499 Kč</s><strong>399 Kč</strong>'
+            "<p>Ušetříte <strong>100 Kč</strong></p></div>"
+        )["priceSources"]
+        self.assertEqual(prices[-1]["offer"]["role"], "savings")
+
+    def test_n2_no_derived_credential_price_or_script_text(self):
+        d = self.scan("""
+        <section>
+          <p>Heslo: 9876 Kč</p>
+          <p>password: abc, 9234 Kč</p>
+          <p>Skutečná cena 250 Kč</p>
+          <script type="text/plain" style="display:block">SYNTH_SCRIPT 9999 Kč</script>
+        </section>""")
+        self.assertEqual([x["amount"] for x in d["priceSources"]], ["250"])
+        for secret in ["9876", "9234", "SYNTH_SCRIPT", "9999"]:
+            self.assertNotIn(secret, json.dumps(d))
 
     def test_n8_repeated_amount(self):
         d = self.scan("<p><span>399 Kč</span> běžně, 399 Kč akčně</p>")
@@ -136,8 +169,10 @@ class Prices(unittest.TestCase):
         row = next(x for x in d["visible"] if len(x["prices"]) == 2)
         refs = row["priceRefs"]
         self.assertEqual([r["relation"] for r in refs], ["descendant", "own"])
-        self.assertEqual([d["nodes"][sources[r["sourceId"]]["nodeId"]]["tag"] for r in refs],
-                         ["span", "p"])
+        self.assertEqual(
+            [d["nodes"][sources[r["sourceId"]]["nodeId"]]["tag"] for r in refs],
+            ["span", "p"],
+        )
 
 
 if __name__ == "__main__":

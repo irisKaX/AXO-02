@@ -470,27 +470,328 @@ var snapshot = (() => {
     default: () => index_default
   });
 
+  // src/collector/compact.js
+  function compact(data) {
+    for (const node of Object.values(data.nodes)) {
+      for (const key of ["domId", "role", "controls", "expanded"])
+        if (node[key] === null) delete node[key];
+    }
+    const seen = /* @__PURE__ */ new WeakSet();
+    for (const rows of Object.values(data)) {
+      if (!Array.isArray(rows)) continue;
+      for (const row of rows) {
+        const v = row.visibility;
+        if (!v || seen.has(v)) continue;
+        seen.add(v);
+        for (const key of ["clippers", "disclosures", "hiddenReasons"])
+          if (!v[key].length) delete v[key];
+      }
+    }
+    return data;
+  }
+
+  // src/collector/privacy.js
+  var marker = "⟦AXO-skryto⟧";
+  var identifier = /^(?:sku|gtin\d*|productID|identifier|price|highPrice|lowPrice|mpn|isbn|assetId|id)$/i;
+  var field = /^(?:auth(?:orization)?|password|passwd|heslo|secret|clientsecret|apikey|key|session(?:id)?|code|email|telephone|phone|mobile|sid|phpsessid|jsessionid|jwt|sig|signature|xamzsignature|xgoogsignature|iban|cardnumber|rodnecislo|birthnumber|cookie|setcookie)$/i;
+  function sensitive(key) {
+    const name = key.normalize("NFKC").replace(/\[[^\]]*\]/g, "").replace(/[._\s-]/g, "");
+    return field.test(name) || /token(?:id|value)?$/i.test(name) || /(?:^|[.[])(?:token|password|secret|jwt|sid|access_token)\b/i.test(key);
+  }
+  var assignment = /(?:^|[^\w])([\w.-]{1,80}(?:\[[^\]]{0,80}\])?)["']?\s*[:=]\s*["']?([^\n\r]*)/gi;
+  var authorization = /\b(?:Basic|Bearer)\s+[^\s,;"'<>]+/i;
+  var protectedPath = /(?:^|\/)(?:reset(?:[-_]?password)?|password[-_]?reset|recover(?:y)?|confirm|activate|verify|invite|magic[-_]?link|[^/?#]*token|session|secret|auth)(?:[/:=;]|$)/i;
+  var email = /[\w.+-]{1,64}@[\w.-]+\.[a-z]{2,}/gi;
+  var phone = /(?<![\p{L}\d])(?:(?:\+|00)(?:420|421)[ ./\u00a0\u202f-]?|(?:420|421)(?=\d{9}))?(?:\d{3}[ ./\u00a0\u202f-]?\d{3}[ ./\u00a0\u202f-]?\d{3}|\d{3}([ ./\u00a0\u202f-])\d{2}\1\d{2}\1\d{2})(?!\d)/gu;
+  var bank = /\b[A-Z]{2}\d{2}(?:[ \u00a0\u202f]?[A-Z0-9]){11,30}\b/gi;
+  var card = /(?<!\d)(?:\d[ \u00a0\u202f-]?){12,18}\d(?!\d)/g;
+  var birth = /\b\d{6}\s*\/\s*\d{3,4}\b/g;
+  var urlLike = /^(?:https?:\/\/|(?:\.{0,2}\/|[?#])\S|(?:tel|sms|mailto):)/i;
+  var contact = /(?:\b(?:tel|sms|mailto):|\bwa\.me\/)/i;
+  var currency = /^\s*(?:Kč|CZK|€|EUR|korun)/i;
+  function decode(value) {
+    for (let i = 0; i < 4 && /%[\da-f]{2}/i.test(value); i++) {
+      value = value.replace(/(?:%[\da-f]{2})+/gi, (part) => {
+        try {
+          return decodeURIComponent(part);
+        } catch {
+          return part;
+        }
+      });
+    }
+    return value.replace(
+      /\\u([\da-f]{4})/gi,
+      (_, hex) => String.fromCharCode(parseInt(hex, 16))
+    ).replace(/\\+(?=["'\/])/g, "");
+  }
+  function personal(text, identifiers = false) {
+    let result = text.replace(email, marker).replace(birth, marker).replace(bank, marker).replace(card, marker);
+    if (!identifiers)
+      result = result.replace(phone, (value, sep, pos, full) => {
+        const before = full.slice(Math.max(0, pos - 32), pos);
+        const after = full.slice(pos + value.length);
+        if (currency.test(after) || /(?:\b(?:sku|id|ean|asset|isbn|gtin|model)\s*[:#-]?|Kč|CZK|€|EUR)\s*$/i.test(
+          before
+        ) || /^\.(?:jpg|jpeg|png|gif|webp|svg|avif)\b/i.test(after))
+          return value;
+        return marker;
+      });
+    return result;
+  }
+  function labelled(plain, remember) {
+    if (authorization.test(plain)) return true;
+    if (!/[:=]/.test(plain)) return false;
+    for (const match of plain.matchAll(assignment)) {
+      if (sensitive(match[1])) {
+        remember(match[2], match[1]);
+        return true;
+      }
+      if (match[2] && /[:=]/.test(match[2]) && /(?:token|passw|heslo|secret|jwt|auth|session|sid|sig|key|code|email|phone|cookie)["'\][\w.-]*\s*[:=]/i.test(
+        match[2]
+      ))
+        return true;
+    }
+    return false;
+  }
+  function sanitizeURL(input, remember) {
+    let url;
+    try {
+      url = new URL(input, "https://unused.invalid/");
+    } catch {
+      return marker;
+    }
+    if (/^(?:tel|sms|mailto):$/i.test(url.protocol)) return url.protocol + marker;
+    if (!/^https?:$/.test(url.protocol)) return marker;
+    const path = decode(url.pathname);
+    const unsafe = (value) => /%[\da-f]{2}/i.test(value) || contact.test(value) || protectedPath.test(value) || labelled(value, remember) || personal(value) !== value;
+    const origin = url.origin === "https://unused.invalid" ? "" : url.origin;
+    if (url.username || url.password || url.hostname === "wa.me" || protectedPath.test(path) || /%[\da-f]{2}/i.test(path) || personal(path, true) !== path || labelled(path, remember))
+      return origin + "/" + marker;
+    const hash = input.indexOf("#"), before = hash < 0 ? input : input.slice(0, hash);
+    const q = before.indexOf("?");
+    let output = q < 0 ? before : before.slice(0, q);
+    if (q >= 0) {
+      const pairs = before.slice(q + 1).split("&").map((raw) => {
+        const item = new URLSearchParams(raw).entries().next().value;
+        if (!item) return raw;
+        const name = decode(item[0]), value = decode(item[1]);
+        if (/[=:&?#%/]/.test(name) || personal(name) !== name) return marker;
+        if (sensitive(name)) {
+          remember(value, name);
+          return raw.split("=")[0] + "=" + marker;
+        }
+        if (identifier.test(name) && /^\d+$/.test(value)) return raw;
+        if (unsafe(value)) return raw.split("=")[0] + "=" + marker;
+        return raw;
+      });
+      output += "?" + pairs.join("&");
+    }
+    if (hash >= 0) {
+      const fragment = input.slice(hash + 1);
+      output += "#" + (unsafe(decode(fragment)) ? marker : fragment);
+    }
+    return output;
+  }
+  function privacy() {
+    const aliases = /* @__PURE__ */ new Map(), secrets = /* @__PURE__ */ new Set();
+    const scope = Array.from(
+      crypto.getRandomValues(new Uint8Array(12)),
+      (n) => String.fromCharCode(97 + n % 26)
+    ).join("");
+    let applied = false;
+    function addressId(address) {
+      if (!address) return null;
+      if (!aliases.has(address))
+        aliases.set(address, scope + "-u" + (aliases.size + 1));
+      return aliases.get(address);
+    }
+    function remember(value, key = "") {
+      applied = true;
+      if (typeof value === "string" && value.length >= 6 && value.length <= 2048 && !value.includes(marker) && !/\s/.test(value) && (/[_,;]/.test(value) || value.length >= 12 && /[a-z]/i.test(value) && /\d/.test(value)) && (!/^(?:code|key|sku|phone|telephone|email)$/i.test(key) || /[,;]/.test(value)))
+        secrets.add(value);
+      return marker;
+    }
+    function seal(data) {
+      const cache = /* @__PURE__ */ new Map(), json = /* @__PURE__ */ new Map(), visited = /* @__PURE__ */ new WeakSet();
+      function clean(text, id = false) {
+        if (!text || !/[\d@:=?%\\/]/.test(text) && !authorization.test(text))
+          return text;
+        if (id && /^[-+\d\s.,]+$/.test(text)) return text;
+        if (!id && cache.has(text)) return cache.get(text);
+        let value = text;
+        if (urlLike.test(text) && !/[\r\n]/.test(text))
+          value = sanitizeURL(text, remember);
+        else {
+          const plain = decode(text);
+          if (labelled(plain, remember) || contact.test(plain) || protectedPath.test(plain) || plain !== text && personal(plain, id) !== plain)
+            value = marker;
+          else value = personal(text, id || /data:image\//i.test(text));
+        }
+        if (!id) cache.set(text, value);
+        return value;
+      }
+      const identifierNodes = /* @__PURE__ */ new Set();
+      for (const block of data.blocks) {
+        for (const e of block.evidence ?? []) {
+          if (identifier.test(e.property.split(/[/:#]/).pop()))
+            identifierNodes.add(e.nodeId);
+        }
+        if (block.kind !== "JSON-LD") continue;
+        try {
+          let properties = 0, redacted = false;
+          const obj = JSON.parse(block.raw, (key, v) => {
+            if (v && typeof v === "object" && !Array.isArray(v))
+              properties += Object.keys(v).length;
+            if (sensitive(key)) {
+              redacted = true;
+              return remember(v, key);
+            }
+            if (typeof v !== "string") return v;
+            const safe = clean(v, identifier.test(key));
+            redacted ||= safe !== v;
+            return safe;
+          });
+          const keys = block.raw.match(/"(?:\\.|[^"\\])*"\s*:/g)?.length ?? 0;
+          json.set(block, { obj, redacted, duplicate: keys !== properties });
+        } catch {
+          block.raw = "";
+          block.diagnostic = "invalid-json-omitted";
+          applied = true;
+        }
+      }
+      const pending = [];
+      function walk(obj) {
+        if (visited.has(obj)) return;
+        visited.add(obj);
+        for (const [key, val] of Object.entries(obj)) {
+          if (typeof val === "string") {
+            if (key === "raw" && json.has(obj)) continue;
+            if (key === "nodeId" || key === "addressId" || key === "occurrenceId" || key === "state")
+              continue;
+            const numeric = (key === "amount" || key === "endAmount") && obj.currency || (key === "text" || key === "value") && identifierNodes.has(obj.nodeId);
+            const safe = clean(val, Boolean(numeric));
+            if (safe !== val) {
+              obj[key] = safe;
+              applied = true;
+            }
+            if (safe.length >= 6) pending.push([obj, key]);
+          } else if (val && typeof val === "object") walk(val);
+        }
+      }
+      walk(data);
+      function copies(text) {
+        for (const secret of secrets) if (text.includes(secret)) return marker;
+        return text;
+      }
+      for (const [block, { obj, redacted, duplicate }] of json) {
+        let changed = duplicate || redacted;
+        if (duplicate) block.diagnostic = "duplicate-json-keys";
+        const sanitized = JSON.stringify(obj, (_, v) => {
+          if (typeof v !== "string") return v;
+          const safe = copies(v);
+          if (safe !== v) changed = true;
+          return safe;
+        });
+        if (changed) {
+          block.raw = sanitized;
+          applied ||= sanitized.includes(marker);
+        }
+      }
+      if (secrets.size)
+        for (const [obj, key] of pending) obj[key] = copies(obj[key]);
+      for (const row of data.links)
+        row.private = row.raw.includes(marker) || row.url.includes(marker);
+      data.redaction = { marker, applied, scope: "snapshot" };
+      return data;
+    }
+    function unsafeText(text) {
+      return labelled(decode(text), remember);
+    }
+    return { seal, addressId, remember, unsafeText };
+  }
+
   // src/collector/dom.js
   var skip = "input,textarea,select,option,[contenteditable]:not([contenteditable=false]),[data-private]";
   var headingSelector = "h1,h2,h3,h4,h5,h6";
-  var parent = (el) => el.assignedSlot || el.parentElement || el.getRootNode().host || null;
+  function read(el, key) {
+    if (el instanceof HTMLFormElement)
+      return Reflect.get(HTMLElement.prototype, key, el);
+    if (el instanceof Document) return Reflect.get(Document.prototype, key, el);
+    return el[key];
+  }
+  var matches = (el, selector) => Element.prototype.matches.call(el, selector);
+  var attr = (el, key) => Element.prototype.getAttribute.call(el, key);
+  var hasAttr = (el, key) => Element.prototype.hasAttribute.call(el, key);
+  var rootOf = (el) => Node.prototype.getRootNode.call(el);
+  function parent(el) {
+    const ancestor = read(el, "assignedSlot") || read(el, "parentElement");
+    if (ancestor) return ancestor;
+    const root = rootOf(el);
+    return root instanceof ShadowRoot ? root.host : null;
+  }
   function closest(el, selector) {
-    for (let n = el; n; n = parent(n)) if (n.matches(selector)) return n;
+    for (let n = el; n; n = parent(n)) if (matches(n, selector)) return n;
     return null;
   }
+  var withPrivate = /* @__PURE__ */ new WeakSet();
+  var privateRoots = /* @__PURE__ */ new WeakSet();
+  var nonText = "script,style,noscript,template";
+  var inline = "span,strong,b,em,i,label,code,kbd,samp,a,small,u,s,ins,del,mark,sub,sup,abbr,data";
+  function credentialLabel(text) {
+    if (!/[:=]/.test(text)) return false;
+    const label = text.match(
+      /(?:^|[^\w.-])([\w.-]{1,80})["']?\s*[:=]\s*["']?(?:(?:basic|bearer)\s*)?$/i
+    );
+    return Boolean(label && sensitive(label[1]));
+  }
+  function sensitiveProperty(el) {
+    const properties = [attr(el, "itemprop"), attr(el, "property")];
+    return properties.some(
+      (value) => value && value.split(/\s+/).some((name) => sensitive(name.split(/[/:#]/).pop()))
+    );
+  }
+  function omit(el) {
+    privateRoots.add(el);
+    excludeAggregate(el);
+  }
+  function excludeAggregate(el) {
+    for (let n = parent(el); n && !withPrivate.has(n); n = parent(n))
+      withPrivate.add(n);
+  }
+  function isPrivate(node) {
+    if (privateRoots.has(node)) return true;
+    const el = read(node, "nodeType") === Node.TEXT_NODE ? parent(node) : node;
+    for (let n = el; n; n = parent(n))
+      if (privateRoots.has(n) || matches(n, skip)) return true;
+    return false;
+  }
+  var hasPrivate = (el) => withPrivate.has(el);
   function content(el) {
-    if (!el || closest(el, skip)) return "";
-    if (!el.querySelector(skip + ",script,style")) return el.textContent;
-    const text = (n) => n.nodeType === 3 ? n.data : n.nodeType !== 1 || n.matches(skip + ",script,style") ? "" : Array.from(n.childNodes, text).join("");
+    if (!el || isPrivate(el)) return "";
+    if (!hasPrivate(el) && !Element.prototype.querySelector.call(el, skip + "," + nonText))
+      return read(el, "textContent");
+    function text(n) {
+      if (read(n, "nodeType") === Node.TEXT_NODE)
+        return isPrivate(n) ? "" : n.data;
+      if (read(n, "nodeType") !== Node.ELEMENT_NODE || matches(n, nonText) || isPrivate(n))
+        return "";
+      return Array.from(read(n, "childNodes"), text).join("");
+    }
     return text(el);
   }
   function heading(el) {
-    return el && [...el.querySelectorAll(headingSelector)].find((x) => !closest(x, skip));
+    return el && [...Element.prototype.querySelectorAll.call(el, headingSelector)].find(
+      (x) => !isPrivate(x)
+    );
   }
   function uniqueId(el, key) {
     if (!key) return null;
-    const found = el.getRootNode().querySelectorAll("#" + CSS.escape(key));
-    return found.length === 1 && !closest(found[0], skip) ? found[0] : null;
+    const root = rootOf(el);
+    const found = read(root, "querySelectorAll").call(
+      root,
+      "#" + CSS.escape(key)
+    );
+    return found.length === 1 && !isPrivate(found[0]) ? found[0] : null;
   }
   var regions = [
     ["header", "header,[role=banner]"],
@@ -511,7 +812,10 @@ var snapshot = (() => {
     ["faq", ".d3-faq,.faq,[itemtype$='/FAQPage']"],
     ["question", ".d3-faq__question,details,[itemtype$='/Question']"],
     ["answer", ".d3-faq__question__content,[itemtype$='/Answer']"],
-    ["product", ".d3-tariff,[itemtype$='/Product'],.product,.product-card"],
+    [
+      "product",
+      ".d3-tariff,[itemtype$='/Product'],.product,.product-card,.plan,.ProductCard"
+    ],
     [
       "priceBox",
       ".d3-tariff__price-comparison__box,.price-box,[itemtype$='/Offer']"
@@ -523,6 +827,47 @@ var snapshot = (() => {
       (b) => String.fromCharCode(97 + b % 26)
     ).join("");
   }
+  function signal(previous = 0, value) {
+    if (!value) return previous;
+    let hash = Math.imul(previous ^ value.length, 16777619);
+    for (let i = 0; i < value.length; i++)
+      hash = Math.imul(hash ^ value.charCodeAt(i), 16777619);
+    return hash;
+  }
+  function markChanges(data, entries, history) {
+    const hashes = /* @__PURE__ */ new Map();
+    function add(id, value) {
+      if (value) hashes.set(id, signal(hashes.get(id), value));
+    }
+    for (const rows of [
+      data.meta,
+      data.visible,
+      data.hiddenTexts,
+      data.additionalTexts,
+      data.headings,
+      data.links,
+      data.blocks,
+      data.priceSources
+    ])
+      for (const row of rows) {
+        add(row.nodeId, row.text ?? row.value ?? row.raw);
+        if (row.url) add(row.nodeId, row.url);
+      }
+    for (const image of data.images) {
+      add(image.nodeId, image.alt);
+      add(image.nodeId, image.url || data.imageValues?.[image.urlRef]);
+    }
+    for (let i = entries.length - 1; i >= 0; --i) {
+      const { el, nodeId } = entries[i];
+      const node = data.nodes[nodeId];
+      const hash = hashes.get(nodeId);
+      if (hash !== void 0 && node.parentId) add(node.parentId, String(hash));
+      if (hash === void 0 && !history.has(el)) continue;
+      node.contentChanged = history.has(el) ? hash !== history.get(el) : null;
+      if (hash === void 0) history.delete(el);
+      else history.set(el, hash);
+    }
+  }
   function indexDOM(data) {
     const key = /* @__PURE__ */ Symbol.for("axo.collector.1.1.handles");
     const handles = globalThis[key] ??= {
@@ -530,28 +875,54 @@ var snapshot = (() => {
       ids: /* @__PURE__ */ new WeakMap(),
       next: 0
     };
+    handles.history ??= /* @__PURE__ */ new WeakMap();
     data.snapshot = {
       id: randomId(),
       documentId: handles.doc,
       identity: {
         sameNode: "same documentId and nodeId only",
+        addressId: "snapshot",
+        occurrenceId: "snapshot",
+        contentChanged: "sealed content hint vs last observation of this node; null or absent if unknown",
         replacement: "unknown",
         acrossDocuments: "unknown"
       },
       viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio },
       scroll: { x: scrollX, y: scrollY },
-      readyState: document.readyState,
+      readyState: read(document, "readyState"),
       frames: "top-only"
     };
     const entries = [], byElement = /* @__PURE__ */ new Map(), controlled = /* @__PURE__ */ new Map();
     const id = (el) => byElement.get(el)?.nodeId ?? null;
     const nodes = data.nodes = {};
     function register(root, prefix, parentId) {
-      let i = 0;
-      for (const el of root.children) {
-        const path = prefix + " > " + el.localName + ":nth-child(" + ++i + ")";
-        if (el.matches(skip) || el.assignedSlot && closest(el.assignedSlot, skip))
+      let i = 0, pending = false;
+      for (const el of read(root, "childNodes")) {
+        const type = read(el, "nodeType");
+        if (type === Node.TEXT_NODE) {
+          if (el.assignedSlot && isPrivate(el.assignedSlot)) continue;
+          if (pending) omit(el);
+          else if (credentialLabel(el.data)) pending = true;
           continue;
+        }
+        if (type !== Node.ELEMENT_NODE) continue;
+        const slot = read(el, "assignedSlot");
+        const tag = read(el, "localName");
+        const path = prefix + " > " + tag + ":nth-child(" + ++i + ")";
+        if (pending && matches(el, inline)) {
+          omit(el);
+          continue;
+        }
+        pending = false;
+        if (matches(el, skip) || sensitiveProperty(el) || slot && isPrivate(slot)) {
+          omit(el);
+          continue;
+        }
+        if (matches(el, nonText)) {
+          const structured = tag === "script" && /^\s*application\/ld\+json\s*(?:;|$)/i.test(attr(el, "type") || "");
+          if (!structured) privateRoots.add(el);
+          if (getComputedStyle(el).display !== "none") excludeAggregate(el);
+        }
         if (!handles.ids.has(el))
           handles.ids.set(el, handles.doc + "-n" + ++handles.next);
         const nodeId = handles.ids.get(el);
@@ -559,29 +930,32 @@ var snapshot = (() => {
         entries.push(entry);
         byElement.set(el, entry);
         nodes[nodeId] = {
-          tag: el.localName,
+          tag,
           parentId,
-          domId: el.getAttribute("id") || null,
-          role: el.getAttribute("role"),
-          classes: (el.getAttribute("class") || "").split(/\s+/).filter(Boolean),
-          controls: el.getAttribute("aria-controls"),
-          expanded: el.getAttribute("aria-expanded")
+          domId: attr(el, "id") || null,
+          role: attr(el, "role"),
+          classes: (attr(el, "class") || "").split(/\s+/).filter(Boolean),
+          controls: attr(el, "aria-controls"),
+          expanded: attr(el, "aria-expanded")
         };
-        if (el.shadowRoot) register(el.shadowRoot, path + " › shadow", nodeId);
-        register(el, path, nodeId);
+        const shadow = read(el, "shadowRoot");
+        if (shadow) register(shadow, path + " › shadow", nodeId);
+        pending = register(el, path, nodeId) && matches(el, inline);
       }
+      return pending;
     }
     register(document, "", null);
     for (const { el, nodeId } of entries) {
       const node = nodes[nodeId];
       if (node.domId) node.idUnique = uniqueId(el, node.domId) === el;
-      if (el.assignedSlot) node.slotId = id(el.assignedSlot);
+      const slot = read(el, "assignedSlot");
+      if (slot) node.slotId = id(slot);
       if (node.controls && ["true", "false"].includes(node.expanded)) {
         for (const token of node.controls.trim().split(/\s+/)) {
           const target = uniqueId(el, token);
           if (!target) continue;
           if (!controlled.has(target)) controlled.set(target, []);
-          controlled.get(target).push({ nodeId, expanded: node.expanded === "true" });
+          controlled.get(target).push({ el, nodeId, expanded: node.expanded === "true" });
         }
       }
     }
@@ -591,15 +965,42 @@ var snapshot = (() => {
       if (!areas.has(el)) {
         const result = { ...locationFor(parent(el)) };
         for (const [name, selector] of regions)
-          if (el.matches(selector)) result[name] = id(el);
+          if (matches(el, selector)) result[name] = id(el);
         areas.set(el, result);
       }
       return areas.get(el);
     }
-    return { entries, byElement, id, locationFor, controlled };
+    return {
+      entries,
+      byElement,
+      id,
+      locationFor,
+      controlled,
+      markChanges: (sealed) => markChanges(sealed, entries, handles.history)
+    };
   }
 
   // src/collector/visibility.js
+  function establishesBlock(s, position) {
+    return position === "absolute" && s.position !== "static" || [
+      s.transform,
+      s.filter,
+      s.backdropFilter,
+      s.perspective,
+      s.translate,
+      s.scale,
+      s.rotate
+    ].some((value) => value && value !== "none") || /(?:layout|paint|strict|content)/.test(s.contain) || /(?:transform|filter|perspective|translate|scale|rotate|contain)/.test(
+      s.willChange
+    ) || s.contentVisibility === "auto";
+  }
+  function rendered(el) {
+    return Element.prototype.checkVisibility?.call(el, {
+      checkOpacity: true,
+      checkVisibilityCSS: true,
+      contentVisibilityAuto: true
+    }) ?? null;
+  }
   function visibility(index) {
     const styles = /* @__PURE__ */ new Map(), boxes = /* @__PURE__ */ new Map(), states = /* @__PURE__ */ new Map();
     const style = (el) => {
@@ -607,7 +1008,8 @@ var snapshot = (() => {
       return styles.get(el);
     };
     const rect = (el) => {
-      if (!boxes.has(el)) boxes.set(el, el.getBoundingClientRect());
+      if (!boxes.has(el))
+        boxes.set(el, Element.prototype.getBoundingClientRect.call(el));
       return boxes.get(el);
     };
     const clips = (v) => ["hidden", "clip", "auto", "scroll"].includes(v);
@@ -616,66 +1018,67 @@ var snapshot = (() => {
       const b = rect(el);
       let left = b.left, right = b.right, top = b.top, bottom = b.bottom;
       const reasons = [], clippers = [], disclosures = [];
-      let ariaHidden = false, inert = false, complexClip = false, zeroClip = false;
+      let escaping = null, ariaHidden = false, inert = false, complexClip = false, zeroClip = false;
       const css = style(el);
       if (["hidden", "collapse"].includes(css.visibility))
         reasons.push("visibility");
       for (let n = el; n; n = parent(n)) {
         const s = style(n);
-        ariaHidden ||= n.getAttribute("aria-hidden") === "true";
-        inert ||= n.hasAttribute("inert");
+        ariaHidden ||= attr(n, "aria-hidden") === "true";
+        inert ||= hasAttr(n, "inert");
         if (s.display === "none") reasons.push("display:none");
-        if (s.opacity === "0") reasons.push("opacity:0");
-        if (s.contentVisibility === "hidden" && n !== el)
-          reasons.push("content-visibility:hidden");
-        if (s.clipPath !== "none" || s.clip !== "auto") complexClip = true;
         const nodeId = index.id(n);
-        if (n !== document.body && n !== document.documentElement && (clips(s.overflowY) && n.clientHeight === 0 || clips(s.overflowX) && n.clientWidth === 0) && s.display !== "inline" && s.display !== "none" && n.getClientRects().length) {
+        const box = s.display !== "contents" && s.display !== "none";
+        if (box && escaping && establishesBlock(s, escaping)) escaping = null;
+        const canClip = box && !escaping && s.display !== "inline" && n !== document.body && n !== document.documentElement && (clips(s.overflowY) || clips(s.overflowX)) && Element.prototype.getClientRects.call(n).length > 0;
+        if (box) {
+          if (s.opacity === "0") reasons.push("opacity:0");
+          if (s.contentVisibility === "hidden" && n !== el)
+            reasons.push("content-visibility:hidden");
+          if (s.clipPath !== "none" || s.clip !== "auto") complexClip = true;
+          if (!escaping && ["fixed", "absolute"].includes(s.position))
+            escaping = s.position;
+        }
+        if (canClip && (clips(s.overflowY) && read(n, "clientHeight") === 0 || clips(s.overflowX) && read(n, "clientWidth") === 0)) {
           zeroClip = true;
           clippers.push(nodeId);
         }
-        if (n.matches(".d3-faq__question__content")) {
-          const aria = n.getAttribute("aria-hidden");
-          const open = n.parentElement?.classList.contains(
-            "d3-faq__question--open"
-          );
+        if (matches(n, ".d3-faq__question__content")) {
+          const aria = attr(n, "aria-hidden");
+          const open = parent(n) && matches(parent(n), ".d3-faq__question--open");
           disclosures.push({
             nodeId,
             via: "faq",
             collapsed: aria === "true" && open ? null : aria === "true" ? true : aria === "false" || open ? false : null
           });
         }
-        if (n.localName === "details" && n !== el && !n.querySelector(":scope > summary")?.contains(el))
+        if (read(n, "localName") === "details" && n !== el && !n.querySelector(":scope > summary")?.contains(el))
           disclosures.push({ nodeId, via: "details", collapsed: !n.open });
-        for (const control of index.controlled.get(n) || [])
+        for (const control of index.controlled.get(n) || []) {
+          if (rendered(control.el) === false) continue;
           disclosures.push({
             nodeId,
             via: "aria-controls",
             controlId: control.nodeId,
             collapsed: !control.expanded
           });
-        if (n === el || n === document.documentElement || n === document.body)
-          continue;
-        if (!clips(s.overflowX) && !clips(s.overflowY)) continue;
+        }
+        if (n === el || !canClip) continue;
         const r = rect(n);
-        const x = r.left + n.clientLeft, y = r.top + n.clientTop;
+        const x = r.left + read(n, "clientLeft"), y = r.top + read(n, "clientTop");
         const oldWidth = right - left, oldHeight = bottom - top;
         if (clips(s.overflowX)) {
           left = Math.max(left, x);
-          right = Math.min(right, x + n.clientWidth);
+          right = Math.min(right, x + read(n, "clientWidth"));
         }
         if (clips(s.overflowY)) {
           top = Math.max(top, y);
-          bottom = Math.min(bottom, y + n.clientHeight);
+          bottom = Math.min(bottom, y + read(n, "clientHeight"));
         }
         if (right - left < oldWidth || bottom - top < oldHeight)
           clippers.push(nodeId);
       }
-      const check = el.checkVisibility?.({
-        checkOpacity: true,
-        checkVisibilityCSS: true,
-        contentVisibilityAuto: true
-      }) ?? null;
+      const check = rendered(el);
       const hasBox = b.width > 0 && b.height > 0;
       const viewport = hasBox ? b.right > 0 && b.bottom > 0 && b.left < innerWidth && b.top < innerHeight : null;
       const clip = zeroClip ? "full" : !hasBox ? "unknown" : right <= left || bottom <= top ? "full" : complexClip ? "unknown" : clippers.length ? "partial" : "none";
@@ -708,117 +1111,10 @@ var snapshot = (() => {
     return { inspect, style, rect };
   }
 
-  // src/collector/privacy.js
-  var marker = "⟦AXO-skryto⟧";
-  var fieldName = /(?:(?:access|refresh|id|auth|api|csrf|session|bearer)[-_ ]?)?token|api[-_ ]?key|key|password|passwd|secret|client[-_ ]?secret|auth(?:orization)?|signature|session(?:[-_ ]?id)?|code|email|telephone|phone/;
-  var field = new RegExp("^(" + fieldName.source + ")$", "i");
-  var sensitive = (key) => field.test(key);
-  var parameter = new RegExp(
-    "([?&#](?:" + fieldName.source + String.raw`)=)([^\s"'&#<>⟦]+)`,
-    "gi"
-  );
-  var assignment = new RegExp(
-    String.raw`((?:^|[^\w])(?:` + fieldName.source + String.raw`)["']?\s*[:=]\s*["']?(?:bearer\s+)?)([^\s"'&#,;<>}\]⟦]+)`,
-    "gi"
-  );
-  var bearer = /(\bbearer\s+)([^\s"'&#,;<>}\]⟦]+)/gi;
-  var phone = /(?<!\d)(?:(?:\+|00)?420[ .\u00a0-]?)?\d{3}[ .\u00a0-]?\d{3}[ .\u00a0-]?\d{3}(?!\d)/g;
-  var email = /[\w.+-]{1,64}@[\w.-]+\.[a-z]+/gi;
-  function decoded(s) {
-    for (let i = 0; i < 2 && /%[0-9a-f]{2}/i.test(s); i++) {
-      s = s.replace(/(?:%[0-9a-f]{2})+/gi, (part) => {
-        try {
-          return decodeURIComponent(part);
-        } catch {
-          return part;
-        }
-      });
-    }
-    return s;
-  }
-  function privacy() {
-    const aliases = /* @__PURE__ */ new Map(), secrets = /* @__PURE__ */ new Set();
-    let applied = false;
-    function addressId(address) {
-      if (!address) return null;
-      if (!aliases.has(address)) aliases.set(address, "u" + (aliases.size + 1));
-      return aliases.get(address);
-    }
-    function remember(value) {
-      applied = true;
-      if (typeof value === "string" && value.length >= 6 && !value.includes(marker))
-        secrets.add(value);
-      return marker;
-    }
-    function discover(value) {
-      if (typeof value === "string") {
-        const plain = decoded(value);
-        for (const rule of [parameter, assignment, bearer]) {
-          for (const m of plain.matchAll(rule)) remember(m[2]);
-        }
-      } else if (value && typeof value === "object") {
-        for (const child of Object.values(value)) discover(child);
-      }
-    }
-    function scrub(s) {
-      let value = s.replace(/(https?:\/\/)[^/\s"'<>]+@/gi, "$1" + marker + "@").replace(parameter, "$1" + marker).replace(assignment, "$1" + marker).replace(bearer, "$1" + marker).replace(/(\btel:)[+()\d. -]+/gi, "$1" + marker).replace(phone, marker).replace(email, marker);
-      for (const secret of secrets)
-        if (value.includes(secret)) value = value.replaceAll(secret, marker);
-      return value;
-    }
-    function clean(s) {
-      let value = scrub(s);
-      const plain = decoded(value);
-      if (plain !== value && scrub(plain) !== plain) value = marker;
-      if (value !== s) applied = true;
-      return value;
-    }
-    function seal(data) {
-      const json = /* @__PURE__ */ new Map();
-      for (const block of data.blocks) {
-        if (block.kind !== "JSON-LD") continue;
-        try {
-          const obj = JSON.parse(
-            block.raw,
-            (key, v) => sensitive(key) ? remember(v) : v
-          );
-          json.set(block, obj);
-          discover(obj);
-        } catch {
-        }
-      }
-      discover(data);
-      const visited = /* @__PURE__ */ new WeakSet();
-      function sanitize(obj) {
-        if (visited.has(obj)) return;
-        visited.add(obj);
-        for (const [key, val] of Object.entries(obj)) {
-          if (typeof val === "string") {
-            if (key === "raw" && json.has(obj)) {
-              const sanitized = JSON.stringify(json.get(obj), (_, v) => {
-                if (typeof v === "string") return clean(v);
-                if (typeof v === "number" && clean(String(v)) !== String(v))
-                  return marker;
-                return v;
-              });
-              obj.raw = sanitized.includes(marker) || clean(val) !== val ? clean(sanitized) : val;
-            } else obj[key] = clean(val);
-          } else if (val && typeof val === "object") sanitize(val);
-        }
-      }
-      sanitize(data);
-      for (const row of data.links)
-        row.private = row.raw.includes(marker) || row.url.includes(marker);
-      data.redaction = { marker, applied, scope: "snapshot" };
-      return data;
-    }
-    return { seal, addressId, remember };
-  }
-
   // src/collector/markup.js
   function propertyValue(el, kind) {
     const key = kind === "RDFa" ? ["content", "resource", "href", "src", "datetime"].find(
-      (k) => el.hasAttribute(k)
+      (k) => hasAttr(el, k)
     ) : {
       meta: "content",
       audio: "src",
@@ -835,9 +1131,8 @@ var snapshot = (() => {
       data: "value",
       meter: "value",
       time: "datetime"
-    }[el.localName];
-    if (key && el.hasAttribute(key))
-      return { value: el.getAttribute(key), via: key };
+    }[read(el, "localName")];
+    if (key && hasAttr(el, key)) return { value: attr(el, key), via: key };
     return { value: content(el).trim(), via: "textContent" };
   }
   var fieldsToShow = /* @__PURE__ */ new Set([
@@ -872,34 +1167,37 @@ var snapshot = (() => {
     "src"
   ]);
   function attributes(el, privateProperty) {
-    const copy = document.createElement("span");
-    for (const { name, value } of el.attributes) {
+    const copy = Document.prototype.createElement.call(document, "span");
+    for (const { name, value } of read(el, "attributes")) {
       if (sourceAttrs.has(name) && !(privateProperty && ["content", "href", "src"].includes(name)))
         copy.setAttribute(name, value);
     }
-    return copy.outerHTML.replace(/^<span/, "<" + el.localName).replace(/<\/span>$/, "");
+    return copy.outerHTML.replace(/^<span/, "<" + read(el, "localName")).replace(/<\/span>$/, "");
   }
   function markup({ el, add, index, privacy: privacy2 }) {
-    if (el.localName === "title" && el.namespaceURI === "http://www.w3.org/1999/xhtml")
-      add("meta", { key: "title", value: el.textContent });
-    if (el.matches('meta[name="description" i]'))
-      add("meta", { key: "description", value: el.getAttribute("content") });
-    if (el.localName === "script" && (el.getAttribute("type") || "").split(";")[0].trim().toLowerCase() === "application/ld+json")
-      add("blocks", { kind: "JSON-LD", raw: el.textContent });
-    if (/^h[1-6]$/.test(el.localName))
-      add("headings", { level: +el.localName[1], text: content(el).trim() });
+    if (read(el, "localName") === "title" && el.namespaceURI === "http://www.w3.org/1999/xhtml")
+      add("meta", { key: "title", value: content(el) });
+    if (matches(el, 'meta[name="description" i]'))
+      add("meta", { key: "description", value: attr(el, "content") });
+    if (read(el, "localName") === "script" && (attr(el, "type") || "").split(";")[0].trim().toLowerCase() === "application/ld+json")
+      add("blocks", { kind: "JSON-LD", raw: content(el) });
+    if (/^h[1-6]$/.test(read(el, "localName")))
+      add("headings", {
+        level: +read(el, "localName")[1],
+        text: content(el).trim()
+      });
     for (const { kind, scope, prop, type } of vocabularies) {
       let visit = function(node) {
-        if (seen.has(node) || !index.id(node) || node.matches(skip)) return;
+        if (seen.has(node) || !index.id(node) || matches(node, skip)) return;
         seen.add(node);
-        const childScope = node !== el && node.hasAttribute(scope);
+        const childScope = node !== el && hasAttr(node, scope);
         if (node !== el || !isScope) {
-          for (const property of (node.getAttribute(prop) || "").split(/\s+/).filter(Boolean)) {
+          for (const property of (attr(node, prop) || "").split(/\s+/).filter(Boolean)) {
             const key = property.split(/[/:#]/).pop();
             const source = index.byElement.get(node);
             const base = {
               property,
-              element: node.localName,
+              element: read(node, "localName"),
               nodeId: source.nodeId,
               path: source.path
             };
@@ -922,15 +1220,15 @@ var snapshot = (() => {
           }
         }
         if (!childScope && isScope)
-          for (const child of node.children) visit(child);
+          for (const child of read(node, "children")) visit(child);
       };
-      const isScope = el.hasAttribute(scope);
-      if (!isScope && !(el.hasAttribute(prop) && !el.closest("[" + scope + "]")))
+      const isScope = hasAttr(el, scope);
+      if (!isScope && !(hasAttr(el, prop) && !Element.prototype.closest.call(el, "[" + scope + "]")))
         continue;
       const evidence = [], fields = {};
       const roots = [el];
       if (isScope && kind === "Microdata") {
-        for (const token of (el.getAttribute("itemref") || "").split(/\s+/)) {
+        for (const token of (attr(el, "itemref") || "").split(/\s+/)) {
           const root = uniqueId(el, token);
           if (root) roots.push(root);
         }
@@ -941,20 +1239,22 @@ var snapshot = (() => {
         kind,
         fields,
         evidence,
-        type: el.getAttribute(type),
+        type: attr(el, type),
         raw: attributes(
           el,
           evidence.some((e) => sensitive(e.property.split(/[/:#]/).pop()))
         ),
-        parentScopeId: index.id(el.parentElement?.closest("[" + scope + "]")),
-        property: el.getAttribute(prop),
+        parentScopeId: index.id(
+          closest(read(el, "parentElement"), "[" + scope + "]")
+        ),
+        property: attr(el, prop),
         scopeId: isScope ? index.id(el) : null
       });
     }
   }
   function link({ el, index, add, privacy: privacy2 }) {
-    if (!el.matches("a[href],area[href],a[xlink\\:href]")) return;
-    const raw = el.getAttribute("href") ?? el.getAttribute("xlink:href");
+    if (!matches(el, "a[href],area[href],a[xlink\\:href]")) return;
+    const raw = attr(el, "href") ?? attr(el, "xlink:href");
     let url;
     try {
       url = new URL(raw, el.baseURI);
@@ -966,16 +1266,16 @@ var snapshot = (() => {
         labels.push({ via, text: text2.trim(), nodeId: index.id(node) });
     }
     label("textContent", content(el));
-    for (const ref of (el.getAttribute("aria-labelledby") || "").split(/\s+/)) {
+    for (const ref of (attr(el, "aria-labelledby") || "").split(/\s+/)) {
       const source = uniqueId(el, ref);
       if (source) label("aria-labelledby", content(source), source);
     }
-    label("aria-label", el.getAttribute("aria-label"));
-    if (el.localName === "area") label("alt", el.getAttribute("alt"));
+    label("aria-label", attr(el, "aria-label"));
+    if (read(el, "localName") === "area") label("alt", attr(el, "alt"));
     for (const img of el.querySelectorAll("img[alt]")) {
-      if (!closest(img, skip)) label("img.alt", img.getAttribute("alt"), img);
+      if (index.id(img)) label("img.alt", img.getAttribute("alt"), img);
     }
-    label("title", el.getAttribute("title"));
+    label("title", attr(el, "title"));
     const labelSource = labels[0]?.via ?? "none";
     const text = labels.filter((l) => l.via === labelSource).map((l) => l.text).join(" ");
     add("links", {
@@ -985,10 +1285,10 @@ var snapshot = (() => {
       raw,
       url: url?.href ?? "",
       addressId: privacy2.addressId(url?.href),
-      rel: el.getAttribute("rel"),
-      targetAttribute: el.getAttribute("target"),
+      rel: attr(el, "rel"),
+      targetAttribute: attr(el, "target"),
       anchor: raw.trim().startsWith("#") || !!(url?.hash && url.href.split("#")[0] === location.href.split("#")[0]),
-      action: el.hasAttribute("download") || el.hasAttribute("onclick") || el.getAttribute("role") === "button"
+      action: hasAttr(el, "download") || hasAttr(el, "onclick") || attr(el, "role") === "button"
     });
   }
 
@@ -1007,12 +1307,21 @@ var snapshot = (() => {
       }
     }
   }
-  function backgrounds(css, emit) {
-    if (!css || css === "none") return;
+  function cssURL(token) {
+    return token.replace(
+      /\\(?:([0-9a-f]{1,6})[\t\n\f\r ]?|([^\n\r\f]))/gi,
+      (_, hex, char) => {
+        if (!hex) return char;
+        const code = parseInt(hex, 16);
+        return code && code <= 1114111 && !(code >= 55296 && code <= 57343) ? String.fromCodePoint(code) : "�";
+      }
+    );
+  }
+  function cssImages(css, emit) {
+    if (!css || !/url\(|image-set\(/i.test(css)) return;
     function walk(nodes, set = false) {
       for (const [i, n] of nodes.entries()) {
-        if (n.type !== "function") continue;
-        if (n.value === "url") {
+        if (n.type === "function" && n.value.toLowerCase() === "url" || set && n.type === "string") {
           let descriptor = "";
           if (set) {
             const tail = [];
@@ -1020,13 +1329,30 @@ var snapshot = (() => {
               tail.push(nodes[j]);
             descriptor = import_postcss_value_parser.default.stringify(tail).trim();
           }
-          emit(n.nodes[0]?.value ?? "", descriptor, set);
-        } else {
-          walk(n.nodes, set || n.value.endsWith("image-set"));
+          emit(
+            cssURL(n.type === "string" ? n.value : n.nodes[0]?.value ?? ""),
+            descriptor,
+            set
+          );
+        } else if (n.type === "function") {
+          walk(n.nodes, n.value.toLowerCase().endsWith("image-set"));
         }
       }
     }
     walk((0, import_postcss_value_parser.default)(css).nodes);
+  }
+  var dictionaries = /* @__PURE__ */ new WeakMap();
+  function share(data, record, field2) {
+    const value = record?.[field2];
+    if (!value || value.length < 4096) return;
+    if (!dictionaries.has(data)) dictionaries.set(data, /* @__PURE__ */ new Map());
+    const refs = dictionaries.get(data);
+    if (!refs.has(value)) {
+      const values = data.imageValues ??= [];
+      refs.set(value, values.push(value) - 1);
+    }
+    record[field2 + "Ref"] = refs.get(value);
+    record[field2] = "";
   }
   function svgEvidence(el, index) {
     const uses = [];
@@ -1047,21 +1373,22 @@ var snapshot = (() => {
       symbols: [...el.querySelectorAll("symbol[id]")].filter((s) => index.id(s)).map((s) => ({ id: s.id, nodeId: index.id(s) }))
     };
   }
-  function images({ el, add, index, privacy: privacy2, layout }) {
-    const img = el.localName === "img";
+  function images({ el, add, index, privacy: privacy2, layout, data }) {
+    const tag = read(el, "localName");
+    const img = tag === "img";
     function image(kind, src, options = {}) {
       const {
         node = el,
-        attr = null,
+        attr: attr2 = null,
         descriptor = "",
         pseudo = null,
         variant = null,
         svg = null
       } = options;
-      const isImg = img && kind !== "CSS";
+      const isImg = img && kind !== "CSS" && kind !== "data-bg";
       let url = "";
       try {
-        if (src) url = new URL(src, node.baseURI).href;
+        if (src) url = new URL(src, read(node, "baseURI")).href;
       } catch {
       }
       const selected = kind === "currentSrc";
@@ -1069,7 +1396,7 @@ var snapshot = (() => {
       const loaded = current && el.complete && el.naturalWidth > 0;
       const availability = kind === "SVG" ? "inline" : !current ? "unknown" : loaded ? "loaded" : el.complete ? "failed" : "pending";
       const b = layout.rect(el);
-      add("images", {
+      const record = {
         kind,
         src,
         url,
@@ -1078,7 +1405,7 @@ var snapshot = (() => {
         descriptor,
         sourceNodeId: index.id(node),
         sourcePath: index.byElement.get(node).path,
-        attribute: attr,
+        attribute: attr2,
         pseudo,
         variant,
         svg,
@@ -1093,7 +1420,10 @@ var snapshot = (() => {
         } : {},
         natural: loaded ? [el.naturalWidth, el.naturalHeight] : null,
         size: [Math.round(b.width), Math.round(b.height)]
-      });
+      };
+      for (const key of ["src", "url", "declared"]) share(data, record, key);
+      share(data, variant, "raw");
+      add("images", record);
     }
     if (img) {
       if (el.currentSrc)
@@ -1129,63 +1459,228 @@ var snapshot = (() => {
       }
       if (!el.currentSrc && !el.hasAttribute("src")) image("img", "");
     }
-    if (el.localName === "svg") image("SVG", "", { svg: svgEvidence(el, index) });
-    if (el.localName === "image" && el.href)
+    if (tag === "svg") image("SVG", "", { svg: svgEvidence(el, index) });
+    if (tag === "image" && el.href)
       image("SVG image", el.href.baseVal, {
         attr: el.hasAttribute("href") ? "href" : "xlink:href"
       });
+    if (tag === "video" && el.hasAttribute("poster"))
+      image("video poster", el.getAttribute("poster"), { attr: "poster" });
+    if (tag === "object" && el.hasAttribute("data")) {
+      const type = el.getAttribute("type")?.trim();
+      const src = el.getAttribute("data");
+      const imageLike = type ? /^image\//i.test(type) : /^data:image\/|\.(?:apng|avif|bmp|gif|ico|jpe?g|jxl|png|svgz?|tiff?|webp)$/i.test(
+        src.split(/[?#]/, 1)[0].trim()
+      );
+      if (imageLike)
+        image("object", src, { attr: "data", variant: { type: type || null } });
+    }
+    function declaration(attr2, raw, pseudo = null) {
+      cssImages(
+        raw,
+        (src, descriptor, imageSet) => image(attr2 === "data-bg" ? "data-bg" : "CSS", src, {
+          attr: attr2,
+          pseudo,
+          descriptor,
+          // Generated text can contain unrelated attribute values. Keep only the
+          // image token from content, not the surrounding generated strings.
+          variant: attr2 === "content" ? { imageSet } : { imageSet, raw }
+        })
+      );
+    }
+    const bg = attr(el, "data-bg");
+    if (bg) {
+      if (/^\s*(url|(?:-webkit-)?image-set|[a-z-]+-gradient)\(/i.test(bg))
+        declaration("data-bg", bg);
+      else if (bg.trim() && bg !== "none")
+        image("data-bg", bg, { attr: "data-bg" });
+    }
     for (const pseudo of [null, "::before", "::after"]) {
       const style = pseudo ? getComputedStyle(el, pseudo) : layout.style(el);
       if (pseudo && ["none", "normal"].includes(style.content)) continue;
-      const raw = style.backgroundImage;
-      backgrounds(
-        raw,
-        (src, descriptor, imageSet) => image("CSS", src, {
-          attr: "background-image",
-          pseudo,
-          descriptor,
-          variant: { imageSet, raw }
-        })
-      );
+      declaration("background-image", style.backgroundImage, pseudo);
+      declaration("mask-image", style.maskImage ?? style.webkitMaskImage, pseudo);
+      declaration("content", style.content, pseudo);
+      declaration("border-image-source", style.borderImageSource, pseudo);
+      if (style.display.includes("list-item") || !pseudo && tag === "li") {
+        declaration("list-style-image", style.listStyleImage, pseudo);
+        if (!pseudo)
+          declaration(
+            "content",
+            getComputedStyle(el, "::marker").content,
+            "::marker"
+          );
+      }
     }
   }
 
   // src/collector/prices.js
   var candidates2 = 'h1,h2,h3,h4,h5,h6,p,span,strong,li,article,section,[class*="price" i],[class*="card" i],div';
-  var scopes = '.d3-tariff,.d3-tariffs,.d3-faq__question,.d3-faq,article,section,[itemtype$="/Product"],.product,.product-card,.card,details';
-  var cost = /(?<!\d)(?:\d{1,3}(?:[. \u00a0\u202f]\d{3})+|\d+)(?:[.,]\d{1,2}|,[-–])?\s*(?:Kč|CZK|€|EUR)/giu;
+  var cards = '.d3-tariff,.product-card,.product,.ProductCard,.plan,.tile,.card,[itemtype$="/Product"],article';
+  var scopes = cards + ",.d3-tariffs__top,.d3-tariffs,.d3-faq__question,.d3-faq,section,details";
+  var tableSelector = 'table,[role="table"],[role="grid"]';
+  var cellSelector = 'th,td,[role="cell"],[role="rowheader"],[role="columnheader"]';
+  var number = String.raw`(?:\d{1,3}(?:[. \u00a0\u202f]\d{3})+|\d+)(?:[.,]\d{1,2}|,[-–])?`;
+  var unit = String.raw`(?:Kč|CZK|€|EUR|korun(?:y|a)?)`;
+  var cost = new RegExp(
+    String.raw`(?<![\p{L}\p{N}_])(?:([+−-]?)(${unit})[ \u00a0\u202f]*)?([+−-]?${number})(?:\s*[-–—]\s*([+−-]?${number}))?(?:\s*(${unit})(?!\p{L}))?`,
+    "giu"
+  );
+  function normalize(raw) {
+    return raw.replace(/\s|,[-–]|\.(?=\d{3}(?!\d))/g, "").replace(",", ".").replace("−", "-");
+  }
   function amounts(text) {
-    return Array.from(text.matchAll(cost), (m) => {
-      const raw = m[0];
-      const currency = /(Kč|CZK)$/i.test(raw) ? "CZK" : "EUR";
-      const amount = raw.replace(/(Kč|CZK|€|EUR)$/i, "").replace(/\s|,[-–]|\.(?=\d{3}(?!\d))/g, "").replace(",", ".");
-      return { raw, amount, currency, offset: m.index };
-    });
+    const result = [];
+    for (const match of text.matchAll(cost)) {
+      const [raw, sign, prefix, start, end, suffix] = match;
+      if (!prefix && !suffix) continue;
+      const currency2 = /^(€|EUR)$/i.test(prefix || suffix) ? "EUR" : "CZK";
+      result.push({
+        raw,
+        amount: normalize((sign || "") + start),
+        currency: currency2,
+        offset: match.index,
+        ...end ? { kind: "range", endAmount: normalize(end) } : {}
+      });
+    }
+    return result;
   }
-  function headingFor(el) {
+  function headingFor(el, headings) {
+    if (matches(el, headingSelector)) return el;
     const block = closest(el, scopes);
-    if (block) return heading(block) || block.querySelector(":scope > summary");
-    return el.matches(headingSelector) ? el : heading(closest(el, '[class*="card" i]'));
+    if (!block) return null;
+    if (!headings.has(block)) {
+      const nodes = Element.prototype.querySelectorAll.call(
+        block,
+        headingSelector
+      );
+      headings.set(
+        block,
+        Array.from(nodes).filter((h) => !isPrivate(h))
+      );
+    }
+    const titles = headings.get(block);
+    if (!titles.length)
+      return Element.prototype.querySelector.call(block, ":scope > summary");
+    if (titles.length === 1) {
+      const title = titles[0];
+      const location2 = Node.prototype.compareDocumentPosition.call(el, title);
+      if (location2 & (Node.DOCUMENT_POSITION_PRECEDING | Node.DOCUMENT_POSITION_CONTAINED_BY))
+        return title;
+      return null;
+    }
+    for (let node = el; node && node !== block; node = parent(node)) {
+      for (let prev = read(node, "previousElementSibling"); prev; prev = read(prev, "previousElementSibling")) {
+        if (matches(prev, headingSelector)) {
+          const before = read(prev, "previousElementSibling");
+          if (isPrivate(prev) || before && matches(before, headingSelector))
+            return null;
+          return prev;
+        }
+        if (Element.prototype.querySelector.call(prev, headingSelector))
+          return null;
+      }
+    }
+    return null;
   }
-  function priceBox(el, index) {
-    const card = closest(
-      el,
-      '.d3-tariff,.product-card,.product,[itemtype$="/Product"],article'
-    );
+  function tableContexts(index) {
+    const tables = /* @__PURE__ */ new Map();
+    function grid(table) {
+      const cells = /* @__PURE__ */ new Map();
+      const labels = [];
+      const rows = [
+        ...Element.prototype.querySelectorAll.call(table, 'tr,[role="row"]')
+      ].filter((row) => closest(row, tableSelector) === table);
+      const occupied = [];
+      rows.forEach((row, y) => {
+        let x = 0;
+        for (const cell of Element.prototype.querySelectorAll.call(
+          row,
+          cellSelector
+        )) {
+          if (closest(cell, 'tr,[role="row"]') !== row) continue;
+          while (occupied[x] > y) x++;
+          const width = cell.colSpan || 1;
+          const height = cell.rowSpan === 0 ? rows.length - y : cell.rowSpan || 1;
+          if (index.id(cell)) {
+            const position = { x, y, width, height };
+            cells.set(cell, position);
+            if (matches(cell, "th,[role=rowheader],[role=columnheader]") || x === 0 || y === 0 || closest(cell, "thead"))
+              labels.push([cell, position]);
+          }
+          for (let i = 0; i < width; ++i) occupied[x++] = y + height;
+        }
+      });
+      return { cells, labels };
+    }
+    return (el) => {
+      const cell = closest(el, cellSelector);
+      const table = cell && closest(cell, tableSelector);
+      if (!table) return null;
+      if (!tables.has(table)) tables.set(table, grid(table));
+      const { cells, labels } = tables.get(table);
+      const pos = cells.get(cell);
+      if (!pos) return null;
+      const headers = attr(cell, "headers")?.trim().split(/\s+/);
+      const rows = [], columns = [];
+      for (const [candidate, p] of labels) {
+        if (candidate === cell || headers && !headers.includes(attr(candidate, "id")))
+          continue;
+        const scope = attr(candidate, "scope") || attr(candidate, "role");
+        const header = matches(
+          candidate,
+          "th,[role=rowheader],[role=columnheader]"
+        );
+        const firstRow = p.y === 0 || closest(candidate, "thead");
+        if (p.y <= pos.y && p.y + p.height > pos.y && p.x < pos.x && (header || p.x === 0) && !["col", "columnheader"].includes(scope))
+          rows.push(candidate);
+        if (p.x < pos.x + pos.width && p.x + p.width > pos.x && p.y < pos.y && (header || firstRow) && !["row", "rowheader"].includes(scope))
+          columns.push(candidate);
+      }
+      const label = (options) => {
+        if (options.length !== 1) return null;
+        const name = content(options[0]).trim();
+        return name && !amounts(name).length ? options[0] : null;
+      };
+      const row = label(rows), column = label(columns);
+      return {
+        tableId: index.id(table),
+        cellId: index.id(cell),
+        row: content(row).trim(),
+        rowId: index.id(row),
+        column: content(column).trim(),
+        columnId: index.id(column)
+      };
+    };
+  }
+  function cardFor(el, title) {
+    const block = title && closest(el, cards);
+    if (!block || !matches(block, "article")) return block;
+    if (block.querySelectorAll(headingSelector).length === 1) return block;
+    for (let n = parent(el); n && n !== block; n = parent(n)) {
+      if (Node.prototype.contains.call(n, title) && Element.prototype.querySelectorAll.call(n, headingSelector).length === 1)
+        return n;
+    }
+    return null;
+  }
+  function priceBox(el, index, name, savings) {
+    const card2 = cardFor(el, name);
     const box = closest(
       el,
       '.d3-tariff__price-comparison__box,.price-box,[itemtype$="/Offer"]'
     );
-    const name = heading(card), old = closest(el, "s,del,.old-price");
-    const label = box?.querySelector(":scope > .d3-text,.price-label");
-    const period = closest(box, ".d3-tariff__price-container")?.querySelector(
+    const old = closest(el, "s,del,.old-price");
+    const label = box && Element.prototype.querySelector.call(box, ":scope > .d3-text,.price-label");
+    const container = closest(box, ".d3-tariff__price-container");
+    const period = container && Element.prototype.querySelector.call(
+      container,
       ".d3-tariff__price-comparison__legal"
     );
-    const previous = box?.querySelector("s,del,.old-price");
+    const previous = box && Element.prototype.querySelector.call(box, "s,del,.old-price");
     const paired = previous && content(previous).trim() && closest(el, "strong,ins,.sale-price");
     return {
-      cardId: index.id(card),
-      cardDomId: card?.id || null,
+      cardId: index.id(card2),
+      cardDomId: card2 ? attr(card2, "id") : null,
       headingId: index.id(name),
       name: content(name).trim(),
       boxId: index.id(box),
@@ -1193,84 +1688,127 @@ var snapshot = (() => {
       labelId: index.id(label),
       period: content(period).trim(),
       periodId: index.id(period),
-      role: old ? "regular" : paired ? "promotional" : "unknown",
-      basis: old ? "struck/old-price" : paired ? "emphasis-with-old-price" : null,
+      role: savings ? "savings" : old ? "regular" : paired ? "promotional" : "unknown",
+      basis: savings ? "savings-label" : old ? "struck/old-price" : paired ? "emphasis-with-old-price" : null,
       previousId: index.id(previous)
     };
   }
   function textEvidence(data, index) {
     const rows = [], sources = /* @__PURE__ */ new Map();
-    function record(ctx, via, match, textIndex = null) {
+    const tableFor = tableContexts(index);
+    const headings = /* @__PURE__ */ new Map();
+    data.additionalTexts = [];
+    function extract(text, guard) {
+      const found = amounts(text);
+      return found.length && guard.unsafeText(text) ? [] : found;
+    }
+    function record(ctx, via, match, text, node, textIndex = null) {
       const { el, add } = ctx;
+      const table = tableFor(el);
+      const heading2 = table ? null : headingFor(el, headings);
+      const context = table ? [table.row, table.column].filter(Boolean).join(" · ") : content(heading2).trim();
+      const previous = read(el, "previousSibling");
+      const prefix = previous?.nodeType === Node.TEXT_NODE && !isPrivate(previous) ? previous.data : "";
+      const savings = /(?:ušetříte|úspora|ušetřete|savings?|save)\s*:?\s*$/iu.test(
+        prefix + text.slice(0, match.offset)
+      );
       const source = add("priceSources", {
         ...match,
         via,
         textIndex,
-        offer: priceBox(el, index),
-        context: content(headingFor(el)).trim()
+        offer: priceBox(el, index, heading2, savings),
+        context,
+        contextStatus: (table ? table.rowId && table.columnId : context) ? "known" : "unknown",
+        ...table ? { table } : {}
       });
-      for (let n = el; n; n = n.parentElement) {
+      const occurrence = { source, node };
+      for (let n = el; n; n = parent(n)) {
         if (!sources.has(n)) sources.set(n, []);
-        sources.get(n).push(source);
+        sources.get(n).push(occurrence);
       }
       return source;
     }
-    function collect2(ctx) {
-      const { el, add, layout } = ctx;
-      if (el.matches("script,style,noscript,template,title") || closest(el, "head"))
-        return;
-      el.childNodes.forEach((node, i) => {
-        if (node.nodeType === 3)
-          for (const m of amounts(node.data)) record(ctx, "textNode", m, i);
-      });
-      if (!el.matches(candidates2) || el.querySelector(skip)) return;
-      const checked = layout.inspect(el).check;
-      const value = (checked ? el.innerText ?? el.textContent : content(el)).trim();
-      if (!value || value.length > 500 && !el.matches('article,[class*="card" i]'))
-        return;
-      const h = headingFor(el);
-      const matches = amounts(value);
-      const row = add(checked ? "visible" : "hiddenTexts", {
+    function textRow(ctx, group, value, via, textIndex = null) {
+      const { el, add } = ctx;
+      const h = headingFor(el, headings);
+      const matches2 = extract(value, ctx.privacy);
+      const row = add(group, {
         value,
-        via: checked ? "innerText" : "textContent",
+        via,
+        ...textIndex !== null ? { textIndex } : {},
         context: content(h).trim(),
         headingId: index.id(h),
-        prices: matches.map((m) => m.raw),
+        prices: matches2.map((m) => m.raw),
         priceRefs: [],
         aggregates: [],
         containsCollapsed: false
       });
-      rows.push({ row, ctx, matches });
+      rows.push({ row, ctx, matches: matches2 });
+    }
+    function collect2(ctx) {
+      const { el, layout } = ctx;
+      if (matches(el, "script,style,noscript,template,title") || closest(el, "head"))
+        return;
+      const direct = [];
+      read(el, "childNodes").forEach((node, i) => {
+        if (node.nodeType !== Node.TEXT_NODE || isPrivate(node) || !node.data.trim())
+          return;
+        direct.push([node.data, i]);
+        for (const m of extract(node.data, ctx.privacy))
+          record(ctx, "textNode", m, node.data, node, i);
+      });
+      const legacy = matches(el, candidates2);
+      const extra = matches(el, "td,th,button,[role=button],[role=cell],p,li");
+      if ((legacy || extra) && !hasPrivate(el)) {
+        const checked = layout.inspect(el).check;
+        const value = (checked ? read(el, "innerText") ?? read(el, "textContent") : content(el)).trim();
+        const original = legacy && (value.length <= 500 || matches(el, 'article,[class*="card" i]'));
+        if (value && (original || extra)) {
+          const group = original ? checked ? "visible" : "hiddenTexts" : "additionalTexts";
+          textRow(ctx, group, value, checked ? "innerText" : "textContent");
+          return;
+        }
+      }
+      if (matches(el, "a[href]") && !hasPrivate(el)) return;
+      for (const [value, i] of direct)
+        textRow(ctx, "additionalTexts", value, "textNode", i);
     }
     function resolve() {
       const byElement = new Map(rows.map(({ ctx, row }) => [ctx.el, row]));
-      for (const { row, ctx, matches } of rows.reverse()) {
+      for (const { row, ctx, matches: matches2 } of rows.reverse()) {
         const { el } = ctx;
         const ancestor = parent(el);
         for (let n = ancestor; n; n = parent(n)) {
           const container = byElement.get(n);
-          if (!container) continue;
+          if (!container || container.via === "textNode") continue;
           container.aggregates.push(row.occurrenceId);
           container.containsCollapsed ||= row.visibility.collapsed === true || row.containsCollapsed;
+          if (row.visibility.hidden || row.containsHidden)
+            container.containsHidden = true;
           break;
         }
         const used = /* @__PURE__ */ new Set();
-        for (const m of matches) {
-          const same = (x) => x.amount === m.amount && x.currency === m.currency;
+        for (const m of matches2) {
+          const same = (x) => x.amount === m.amount && x.currency === m.currency && x.endAmount === m.endAmount;
           const options = (sources.get(el) || []).filter(
-            (s) => same(s) && (row.via === "textContent" || s.visibility.check !== false)
+            ({ source: s }) => same(s) && (row.via !== "textNode" || s.nodeId === row.nodeId && s.textIndex === row.textIndex)
           );
-          const ambiguous = options.length > 0 && options.length !== matches.filter(same).length;
-          let source = options.find((s) => !used.has(s));
-          if (!source && !ambiguous) source = record(ctx, row.via, m);
+          options.sort(
+            (a, b) => a.node === b.node ? a.source.offset - b.source.offset : Node.prototype.compareDocumentPosition.call(a.node, b.node) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+          );
+          const ambiguous = options.length > 0 && options.length !== matches2.filter(same).length;
+          let source = options.find(({ source: s }) => !used.has(s))?.source;
+          if (!source && !ambiguous && !row.containsHidden)
+            source = record(ctx, row.via, m, row.value, el);
           if (source) used.add(source);
           row.priceRefs.push({
             ...m,
-            sourceId: ambiguous ? null : source.occurrenceId,
-            relation: ambiguous ? "unknown" : source.nodeId === row.nodeId ? "own" : "descendant",
-            ...ambiguous ? { candidates: options.map((s) => s.occurrenceId) } : {}
+            sourceId: ambiguous || !source ? null : source.occurrenceId,
+            relation: ambiguous || !source ? "unknown" : source.nodeId === row.nodeId ? "own" : "descendant",
+            ...ambiguous ? { candidates: options.map(({ source: s }) => s.occurrenceId) } : {}
           });
           if (source?.visibility.collapsed === true) row.containsCollapsed = true;
+          if (source?.visibility.hidden) row.containsHidden = true;
         }
       }
     }
@@ -1280,7 +1818,7 @@ var snapshot = (() => {
   // src/collector/index.js
   function collect() {
     const data = {
-      version: "1.1.0",
+      version: "1.1.1",
       url: location.href,
       time: (/* @__PURE__ */ new Date()).toISOString(),
       source: "Živý DOM",
@@ -1314,12 +1852,13 @@ var snapshot = (() => {
         data[group].push(row);
         return row;
       };
-      if (el.matches("iframe,frame")) data.frames++;
-      if (el.matches('.d3-faq__question__content,[itemtype$="/Answer"]')) {
+      if (matches(el, "iframe,frame")) data.frames++;
+      if (matches(el, '.d3-faq__question__content,[itemtype$="/Answer"]')) {
         const h = heading(
           closest(el, '.d3-faq__question,[itemtype$="/Question"]')
         );
-        const inner = el.querySelector(
+        const inner = Element.prototype.querySelector.call(
+          el,
           ":scope > .d3-faq__question__content__inner"
         );
         add("answers", {
@@ -1329,7 +1868,7 @@ var snapshot = (() => {
           contentVisibility: index.id(inner) ? layout.inspect(inner) : null
         });
       }
-      const ctx = { ...entry, index, add, layout, privacy: guard };
+      const ctx = { ...entry, data, index, add, layout, privacy: guard };
       for (const task of [markup, link, images, evidence.collect]) {
         try {
           task(ctx);
@@ -1339,7 +1878,9 @@ var snapshot = (() => {
       }
     }
     evidence.resolve();
-    return guard.seal(data);
+    const sealed = guard.seal(data);
+    index.markChanges(sealed);
+    return compact(sealed);
   }
   var index_default = collect();
   return __toCommonJS(index_exports);

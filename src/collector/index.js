@@ -1,4 +1,5 @@
-import { indexDOM, content, heading, closest } from "./dom.js";
+import { compact } from "./compact.js";
+import { indexDOM, content, heading, closest, matches } from "./dom.js";
 import { visibility } from "./visibility.js";
 import { privacy } from "./privacy.js";
 import { markup, link } from "./markup.js";
@@ -7,7 +8,7 @@ import { textEvidence } from "./prices.js";
 
 function collect() {
   const data = {
-    version: "1.1.0",
+    version: "1.1.1",
     url: location.href,
     time: new Date().toISOString(),
     source: "Živý DOM",
@@ -41,12 +42,13 @@ function collect() {
       data[group].push(row);
       return row;
     };
-    if (el.matches("iframe,frame")) data.frames++;
-    if (el.matches('.d3-faq__question__content,[itemtype$="/Answer"]')) {
+    if (matches(el, "iframe,frame")) data.frames++;
+    if (matches(el, '.d3-faq__question__content,[itemtype$="/Answer"]')) {
       const h = heading(
         closest(el, '.d3-faq__question,[itemtype$="/Question"]'),
       );
-      const inner = el.querySelector(
+      const inner = Element.prototype.querySelector.call(
+        el,
         ":scope > .d3-faq__question__content__inner",
       );
       add("answers", {
@@ -56,7 +58,7 @@ function collect() {
         contentVisibility: index.id(inner) ? layout.inspect(inner) : null,
       });
     }
-    const ctx = { ...entry, index, add, layout, privacy: guard };
+    const ctx = { ...entry, data, index, add, layout, privacy: guard };
     for (const task of [markup, link, images, evidence.collect]) {
       try {
         task(ctx);
@@ -66,6 +68,8 @@ function collect() {
     }
   }
   evidence.resolve();
-  return guard.seal(data);
+  const sealed = guard.seal(data);
+  index.markChanges(sealed);
+  return compact(sealed);
 }
 export default collect();

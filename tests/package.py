@@ -20,7 +20,10 @@ manifest = json.loads((root / "manifest.json").read_text())
 assert manifest["version"] == json.loads(Path("package.json").read_text())["version"]
 assert manifest["manifest_version"] == 3
 assert set(manifest["permissions"]) == {"activeTab", "scripting"}
-assert set(manifest["optional_host_permissions"]) == {"http://*/*", "https://*/*"}
+assert set(manifest["optional_host_permissions"]) == {
+    "http://www.o2.cz/*",
+    "https://www.o2.cz/*",
+}
 assert {p.name for p in root.iterdir()} == set(files)
 dest = Path(f"AXO-{manifest['version']}.zip")
 with ZipFile(dest, "w") as archive:
