@@ -1,3 +1,4 @@
+import { discountPairs } from "./discounts.js";
 import { clean as fold, decimal } from "./values.js";
 
 // Inputs are already scoped to a single paired product. Price, currency, DOM
@@ -201,7 +202,10 @@ function htmlRecord(ctx, row, oldPrices) {
     offer.boxId &&
     old?.offer.boxId === offer.boxId;
   if (promo)
-    roleIds.push(ctx.evidence("priceSources", old, { field: "offer.role", excerpt: old.raw }));
+    roleIds.push(
+      evidence("offer.previousId", offer.previousId),
+      ctx.evidence("priceSources", old, { field: "offer.role", excerpt: old.raw }),
+    );
   const regular = offer.role === "regular" && offer.basis === "struck/old-price";
   const savings = offer.role === "savings";
   const roleState =
@@ -252,6 +256,7 @@ function htmlRecord(ctx, row, oldPrices) {
     eligibility = "unknown";
   return {
     id: row.occurrenceId,
+    nodeId: row.nodeId,
     values,
     eligibility,
     savings,
@@ -259,6 +264,7 @@ function htmlRecord(ctx, row, oldPrices) {
     context: {
       sourceId: row.occurrenceId,
       boxId: offer.boxId,
+      previousId: offer.previousId,
       cardId: offer.cardId,
       ...(row.table ? { table: row.table, tableAxis: row.tableAxis } : {}),
       mode: mode(values),
@@ -334,6 +340,18 @@ function structuredRecord(ctx, offer, byId) {
     texts.some((e) => ctx.masked(e.value) || notSellingPrice.test(fold(e.value)));
   return {
     id: offer.id,
+    names: get("name"),
+    otherTerms:
+      get("description").length > 0 ||
+      specs.length > 0 ||
+      [
+        "eligibleCustomerType",
+        "eligibleRegion",
+        "eligibleQuantity",
+        "eligibleTransactionVolume",
+        "businessFunction",
+        "addOn",
+      ].some((k) => get(k).length || offer.relations.some((r) => r.property === k)),
     values,
     eligibility: uncertain ? "unknown" : "eligible",
     aggregate,
@@ -479,6 +497,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
     structuredRecord(ctx, o, byId),
   );
   const prices = html.filter((h) => !h.savings && h.eligibility !== "excluded");
+  const pairs = discountPairs(ctx, prices, structured);
   const findHTML = candidateIndex(prices),
     findSD = candidateIndex(structured);
   const complete = !product.uncertain && ctx.complete("priceSources");
@@ -501,6 +520,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   }
   function emit(key, sd, matched, reverse = [], missing = false) {
     const paired = reverse.length === 1 && reverse[0] === sd;
+    const linked = pairs?.matches.has(sd) && ["amount", "currency"].includes(key);
     const h = matched.length === 1 ? matched[0] : null;
     const expected =
       h?.values[key] ??
@@ -530,10 +550,17 @@ export function compareOffers(ctx, product, offers, sources, byId) {
       propertyKey: dimensions[key][0],
       expected,
       actual,
-      context: { productName: product.fields.name?.[0]?.value, ...h?.context, ...sd?.context },
+      context: {
+        productName: product.fields.name?.[0]?.value,
+        ...h?.context,
+        ...sd?.context,
+        paired,
+        resolution: linked ? "paired-discounts" : paired ? "explicit-context" : "unresolved",
+      },
       evidenceIds: distinct([
         ...product.evidenceIds,
         ...(sd?.ids ?? []),
+        ...(linked ? pairs.evidenceIds : []),
         ...matched.flatMap((m) => m.ids),
         ...expected.evidenceIds,
         ...actual.evidenceIds,
@@ -549,11 +576,14 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   let allPaired = true;
   for (const key of Object.keys(dimensions)) {
     for (const sd of structured) {
-      const matched = findHTML(sd, key);
+      // Only amount/currency may use this joint proof. Do not compare the
+      // inferred mode or role against its own source.
+      const linked = ["amount", "currency"].includes(key) && pairs?.matches.get(sd);
+      const matched = linked ? [linked] : findHTML(sd, key);
       const h = matched[0];
       const unique =
         matched.length === 1 && h.eligibility === "eligible" && sd.eligibility === "eligible";
-      const reverse = unique ? findSD(h, key) : [];
+      const reverse = linked ? [sd] : unique ? findSD(h, key) : [];
       const candidates = matched.length ? matched : prices;
       if (key === "amount") {
         for (const candidate of candidates) covered.add(candidate);
