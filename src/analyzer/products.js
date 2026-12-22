@@ -1,0 +1,249 @@
+import { ownershipIndex } from "./ownership.js";
+import { htmlCards, tableCards, append } from "./html.js";
+import { compareProperties, scalar } from "./properties.js";
+import { compareOffers } from "./offers.js";
+import { clean, nameKey } from "./values.js";
+
+function aliases(name, pageTitle) {
+  const key = nameKey(name);
+  // Accept "Family tarif X" as X only when the family is independently
+  // named by the page. A different suffix or number stays significant.
+  const parts = key.split(" tarif ");
+  return parts.length === 2 &&
+    parts[0] &&
+    parts[1] &&
+    (" " + pageTitle.replace(/[^\p{L}\d ]/gu, " ") + " ").includes(" " + parts[0] + " ")
+    ? [key, parts[1]]
+    : [key];
+}
+
+function identity(ctx, p, candidates, paired, bySku, conflict) {
+  const card = paired ? candidates[0] : null;
+  const evidenceIds = [
+    ...p.evidenceIds,
+    ...[...(p.fields.name ?? []), ...(p.fields.sku ?? [])].map((x) => x.evidenceId),
+    ...candidates.flatMap((c) => c.evidenceIds),
+  ];
+  const name = scalar(p, "name");
+  const actual = {
+    state: name ? "present" : "absent",
+    original: name,
+    sku: scalar(p, "sku"),
+    evidenceIds: p.evidenceIds,
+  };
+  const expected = card
+    ? {
+        state: "present",
+        original: card.name,
+        sku: bySku ? card.sku : undefined,
+        evidenceIds: card.evidenceIds,
+      }
+    : {
+        state: candidates.length
+          ? "ambiguous"
+          : ctx.complete("headings")
+            ? "absent"
+            : "unavailable",
+      };
+  if (!candidates.length) evidenceIds.push(ctx.evidence("headings", null, { field: "product" }));
+  ctx.result({
+    ruleId: "PRODUCT.IDENTITY",
+    status: card ? "PASS" : "UNKNOWN",
+    subjectId: p.id,
+    productId: p.id,
+    propertyKey: "identity",
+    basis: "consistency",
+    severity: "info",
+    context: { productName: name, cardId: card?.nodeId },
+    expected,
+    actual,
+    evidenceIds,
+    candidateIds: candidates.map((c) => c.id),
+    sections: ["structuredData", "offers"],
+    reasonCode: card
+      ? "IDENTITY_MATCH"
+      : conflict
+        ? "PRODUCT_IDENTITY_CONFLICT"
+        : candidates.length
+          ? "AMBIGUOUS_PRODUCT"
+          : "MISSING_HTML_PRODUCT",
+    explanation: card
+      ? "Produkt má jednoznačný protějšek v obsahu stránky."
+      : conflict
+        ? "SKU a název produktu nedokládají stejnou variantu v HTML."
+        : candidates.length
+          ? "Nabídku nelze spolehlivě přiřadit k jedné variantě."
+          : "Chybí doložený HTML protějšek produktu.",
+  });
+  if (card) {
+    ctx.report.relations.push({
+      from: card.id,
+      to: p.id,
+      relation: "sameProduct",
+      resolution: bySku ? "explicit-sku" : "name-and-scope",
+      evidenceIds,
+    });
+    card.product = p;
+  }
+  return card;
+}
+
+export function compareProducts(ctx, entities) {
+  const byId = new Map(entities.map((e) => [e.id, e]));
+  const parents = new Map(),
+    owners = new Map();
+  for (const e of entities)
+    for (const edge of e.relations) {
+      if (edge.property === "hasVariant") append(parents, edge.to, e);
+      if (edge.property === "offers") append(owners, edge.to, { product: e, edge });
+    }
+  const cards = htmlCards(ctx),
+    byName = new Map(),
+    bySku = new Map(),
+    shared = new Map();
+  const title = clean(
+    ctx.raw.headings
+      .filter((h) => h.level === 1 && ctx.visibility(h) === "eligible")
+      .map((h) => h.text)
+      .join(" "),
+  );
+  const names = new Set(
+    entities
+      .filter((e) => ["Product", "Service"].includes(e.kind))
+      .flatMap((e) => aliases(scalar(e, "name"), title))
+      .filter(Boolean),
+  );
+  if (names.size) cards.push(...tableCards(ctx, names));
+  for (const card of cards) {
+    ctx.report.entities.push({
+      id: card.id,
+      kind: "HtmlProduct",
+      nodeId: card.nodeId,
+      name: card.name,
+      evidenceIds: card.evidenceIds,
+    });
+    append(byName, card.key, card);
+    if (card.skus?.size === 1) {
+      card.sku = card.skus.values().next().value;
+      append(bySku, card.sku, card);
+    }
+  }
+  const productKeys = new Map(),
+    matches = new Map(),
+    used = new Map(),
+    identified = new Set(),
+    conflicts = new Set();
+  for (const p of entities) {
+    if (!["Product", "Service"].includes(p.kind)) continue;
+    const name = scalar(p, "name");
+    const keys = typeof name === "string" && !ctx.masked(name) ? aliases(name, title) : [];
+    productKeys.set(p, keys);
+    const sku = scalar(p, "sku");
+    const hasSku = typeof sku === "string" && sku.trim() && !ctx.masked(sku);
+    const explicit = hasSku ? bySku.get(sku.trim()) : null;
+    const truncated =
+      (explicit?.length ?? 0) > 64 || keys.some((k) => (byName.get(k)?.length ?? 0) > 64);
+    if (truncated) {
+      ctx.diagnostic("LIMIT_REACHED", "blocks", p.evidenceIds[0]);
+      matches.set(p, []);
+      continue;
+    }
+    const visible = (c) => c.eligibility !== "excluded";
+    const named = new Set(keys.flatMap((k) => byName.get(k) ?? []).filter(visible));
+    const active = explicit ? explicit.filter(visible) : [...named];
+    // An alternative marketing name can coexist with a unique SKU. A name
+    // identifying a different visible card is contradictory evidence.
+    if (explicit && active.length && named.size && !active.some((c) => named.has(c))) {
+      conflicts.add(p);
+      active.push(...named);
+    }
+    if (active.length > 64) {
+      ctx.diagnostic("LIMIT_REACHED", "blocks", p.evidenceIds[0]);
+      matches.set(p, []);
+      continue;
+    }
+    if (explicit) identified.add(p);
+    else if (p.fields.sku && active.some((c) => c.skus?.size && (!hasSku || c.sku !== sku.trim())))
+      conflicts.add(p);
+    matches.set(p, active);
+    for (const c of active) used.set(c, (used.get(c) ?? 0) + 1);
+  }
+  const paired = new Map();
+  for (const [p, options] of matches) {
+    const same =
+      options.length === 1 &&
+      used.get(options[0]) === 1 &&
+      options[0].eligibility === "eligible" &&
+      ctx.complete("headings") &&
+      !p.uncertain &&
+      !conflicts.has(p);
+    const card = identity(ctx, p, options, same, identified.has(p), conflicts.has(p));
+    if (!card) {
+      // A single candidate with incomplete evidence can still explain why a
+      // requested comparison is unknown. Do not select among alternatives.
+      if (options.length === 1 && used.get(options[0]) === 1)
+        compareProperties(ctx, { ...p, uncertain: true }, options[0], byId, [], shared);
+      continue;
+    }
+    paired.set(card, p);
+  }
+  const ownership = owners.size ? ownershipIndex(ctx, cards, productKeys, paired, owners) : null;
+  for (const [card, p] of paired) {
+    const groups = parents.get(p.id) ?? [];
+    compareProperties(ctx, p, card, byId, groups, shared);
+    const offers = [];
+    for (const edge of p.relations) {
+      const o = byId.get(edge.to);
+      if (edge.property !== "offers" || !["Offer", "AggregateOffer"].includes(o?.kind)) continue;
+      offers.push({
+        ...o,
+        ownership: ownership(p, card, o),
+        evidenceIds: [...o.evidenceIds, ...(edge.evidenceIds ?? [edge.evidenceId])],
+      });
+    }
+    if (offers.length || card.prices.length)
+      compareOffers(
+        ctx,
+        {
+          ...p,
+          evidenceIds: [
+            ...p.evidenceIds,
+            ...card.evidenceIds,
+            ...(p.fields.name ?? []).map((x) => x.evidenceId),
+          ],
+        },
+        offers,
+        card.prices,
+        byId,
+      );
+  }
+  // Never claim that every HTML card must have a schema.org declaration.
+  for (const card of cards) {
+    if (
+      used.has(card) ||
+      card.eligibility !== "eligible" ||
+      (!card.prices.length && !card.values.size)
+    )
+      continue;
+    const complete = ctx.complete("blocks") && !matches.size;
+    ctx.result({
+      ruleId: "PRODUCT.IDENTITY",
+      status: complete ? "NOT_APPLICABLE" : "UNKNOWN",
+      subjectId: card.id,
+      productId: card.id,
+      propertyKey: "identity",
+      basis: "consistency",
+      severity: "info",
+      context: { productName: card.name, cardId: card.nodeId },
+      expected: { state: "present", original: card.name, evidenceIds: card.evidenceIds },
+      actual: { state: complete ? "absent" : "unavailable" },
+      evidenceIds: [...card.evidenceIds, ctx.evidence("blocks", null, { field: "Product" })],
+      sections: ["structuredData", "offers"],
+      reasonCode: complete ? "MISSING_OPTIONAL_PRODUCT" : "NO_CONFIRMED_COUNTERPART",
+      explanation: complete
+        ? "Ve strukturovaných datech chybí nepovinná deklarace produktu."
+        : "Pro kartu nelze potvrdit protějšek ve strukturovaných datech.",
+    });
+  }
+  return cards;
+}

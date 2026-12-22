@@ -1,0 +1,716 @@
+import { discountPairs } from "./discounts.js";
+import { conflict } from "./comparison.js";
+import { mergePeriods, period, periodRelation } from "./periods.js";
+import { clean as fold, decimal } from "./values.js";
+
+// Inputs are already scoped to a single paired product. Price, currency, DOM
+// position and declaration order never participate in identity resolution.
+const dimensions = {
+  amount: ["price", "Částka"],
+  currency: ["priceCurrency", "Měna"],
+  role: ["priceType", "Role ceny"],
+  period: ["period", "Období"],
+  conditions: ["conditions", "Podmínky"],
+};
+const distinct = (values) => [...new Set(values.filter(Boolean))];
+const value = (state, evidenceIds, original = null, normalized = null) => ({
+  state,
+  original,
+  normalized,
+  evidenceIds: distinct(evidenceIds),
+});
+const present = (v) => v.state === "present";
+
+// Money stays decimal. An ambiguous thousands separator is not silently stripped.
+function money(x) {
+  if (typeof x !== "string" && !Number.isSafeInteger(x)) return null;
+  const s = fold(x).replace(/,[-–]$/, "");
+  if (s.includes(" ") && !/^[+−-]?\d{1,3}(?: \d{3})+(?:[.,]\d+)?$/.test(s)) return null;
+  return decimal(s.replaceAll(" ", ""));
+}
+function currency(x) {
+  if (typeof x !== "string") return null;
+  const code = x.trim().toUpperCase();
+  if (code === "KČ") return "CZK";
+  if (code === "€") return "EUR";
+  return /^[A-Z]{3}$/.test(code) ? code : null;
+}
+function scalar(ctx, entries, convert, fallback) {
+  if (!entries.length) return value("absent", fallback);
+  const ids = entries.map((e) => e.evidenceId);
+  const values = entries.map((e) => e.value);
+  const original = values.length === 1 ? values[0] : values;
+  if (values.some(ctx.masked)) return value("masked", ids, original);
+  if (values.every((x) => x == null || !fold(x))) return value("empty", ids, original);
+  const vals = [...new Set(values.map(convert))];
+  if (vals.length !== 1 || vals[0] == null) return value("ambiguous", ids, original);
+  return value("present", ids, original, vals[0]);
+}
+function range(low, high) {
+  const ok = present(low) && present(high);
+  const state = ok
+    ? "present"
+    : [low.state, high.state].includes("masked")
+      ? "masked"
+      : "ambiguous";
+  return value(
+    state,
+    [...low.evidenceIds, ...high.evidenceIds],
+    { low: low.original, high: high.original },
+    ok ? { low: low.normalized, high: high.normalized } : null,
+  );
+}
+
+function role(text) {
+  const promo = /akční cena|zvýhodněná cena|\b(?:promotionalprice|saleprice)\b/.test(text);
+  const regular =
+    /běžná cena|standardní cena|původní cena|\b(?:strikethroughprice|regularprice)\b/.test(text);
+  if (promo && regular) return conflict;
+  return promo ? "promotional" : regular ? "regular" : null;
+}
+function conditions(text) {
+  // Consume a negated occurrence before looking for positive mentions. If
+  // both occur in one fragment, neither price mode can be inferred from it.
+  const positive = text.replace(
+    /\b(?:bez (?:balíčku |tarifu )?|mimo |(?:ne|nikoli) v )o2 spolu\b/g,
+    " ",
+  );
+  // An unsupported negation must not become positive just because the
+  // brand occurs later in the phrase.
+  if (
+    /(?:^|\s)(?:bez|mimo|kromě|nikoli|neplatí|není|nevyužívá|ne)(?: [^,;.!? ]+){0,5} o2 spolu\b/u.test(
+      positive,
+    )
+  )
+    return conflict;
+  const bundle = /\bo2 spolu\b/.test(positive);
+  const single = text !== positive || /samostatně|bez balíčku/.test(text);
+  const fresh = /pro nové zákazníky/.test(text);
+  const existing = /pro stávající zákazníky/.test(text);
+  if ((single && bundle) || (fresh && existing)) return conflict;
+  const parts = [];
+  if (single || bundle) parts.push(single ? "standalone" : "o2-spolu");
+  if (fresh || existing) parts.push(fresh ? "new" : "existing");
+  return parts.join("+") || null;
+}
+function mode(values) {
+  return values.conditions.normalized
+    ?.split("+")
+    .find((x) => x === "standalone" || x === "o2-spolu");
+}
+function labels(ctx, entries, read, ids) {
+  const relevant = entries.filter(
+    (e) => typeof e.value === "string" && (ctx.masked(e.value) || read(fold(e.value))),
+  );
+  return scalar(
+    ctx,
+    relevant,
+    (x) => {
+      const parsed = read(fold(x));
+      return parsed === conflict ? null : parsed;
+    },
+    ids,
+  );
+}
+function timeClaim(ctx, entries, initial) {
+  if (!["present", "absent"].includes(initial.state)) return initial;
+  const parts = present(initial) ? [initial.normalized] : [];
+  const source = present(initial) ? [initial.original] : [];
+  const ids = [...initial.evidenceIds];
+  for (const entry of entries) {
+    if (typeof entry.value !== "string") continue;
+    if (ctx.masked(entry.value)) return value("masked", [...ids, entry.evidenceId], entry.value);
+    const reading = period(fold(entry.value));
+    if (reading) {
+      parts.push(reading);
+      source.push(entry.value);
+      ids.push(entry.evidenceId);
+    }
+  }
+  if (!parts.length) return initial;
+  const normalized = mergePeriods(parts);
+  const original = source.length === 1 ? source[0] : source;
+  return normalized === conflict
+    ? value("ambiguous", ids, original)
+    : value("present", ids, original, normalized);
+}
+function htmlLabel(ctx, row, key, read) {
+  const text = row.offer[key],
+    node = row.offer[key + "Id"];
+  const field = row.tableAxis && text ? "table." + row.tableAxis : "offer." + key;
+  const ev = [ctx.evidence("priceSources", row, { field, excerpt: text })];
+  if (!text) return value(node ? "empty" : "absent", ev);
+  if (ctx.masked(text)) return value("masked", ev, text);
+  const source = (ctx.byNode.get(node) ?? []).find(
+    (r) =>
+      typeof r.value === "string" &&
+      fold(r.value) === fold(text) &&
+      (!r.areas?.priceBox || r.areas.priceBox === row.offer.boxId) &&
+      (!r.areas?.product || r.areas.product === row.offer.cardId) &&
+      /^(visible|additionalTexts):/.test(r.occurrenceId) &&
+      ctx.visibility(r) === "eligible",
+  );
+  if (!source) return value("unavailable", ev, text);
+  ev.push(
+    ctx.evidence(source.occurrenceId.split(":")[0], source, {
+      field: "value",
+      excerpt: source.value,
+    }),
+  );
+  const normalized = read(fold(text));
+  return normalized && normalized !== conflict
+    ? value("present", ev, text, normalized)
+    : value("ambiguous", ev, text);
+}
+
+// "Od <strong>199 Kč</strong>" needs its wrapper. Accept a short parent
+// fragment only if it references this one price and no other price.
+function nearbyText(ctx, row) {
+  const texts = [];
+  let node = row.nodeId;
+  for (let depth = 0; node && depth < 3; depth++) {
+    for (const text of ctx.byNode.get(node) ?? []) {
+      if (typeof text.value !== "string" || !text.priceRefs?.length) continue;
+      if (
+        depth &&
+        (text.priceRefs.length !== 1 ||
+          text.value.length > 240 ||
+          ctx.visibility(text) !== "eligible")
+      )
+        continue;
+      const relation = depth ? "descendant" : "own";
+      if (
+        text.priceRefs.some(
+          (ref) => ref?.sourceId === row.occurrenceId && ref.relation === relation,
+        )
+      )
+        texts.push(text);
+    }
+    if (node === row.offer.cardId) break;
+    node = ctx.raw.nodes[node]?.parentId;
+  }
+  return texts;
+}
+const notSellingPrice =
+  /odměn|bonus|kredit|úspor|ušetř|příplat|doplatek|doplněk|doplňku|poplatek za aktivaci|smluvní pokut|(?:^|\s)(?:od|až|do) [€+−\d-]/u;
+// The metadata route only supports an unconditional, single price. Test
+// the same temporal grammar on both sides, including wrapper text.
+export function plainPriceContext(ctx, row, metadata) {
+  const texts = nearbyText(ctx, row);
+  return (
+    !unsafePriceContext(ctx, row, texts) &&
+    !period(metadata) &&
+    !texts.some((t) => period(fold(t.value)))
+  );
+}
+
+function unsafePriceContext(ctx, row, texts) {
+  if (
+    ctx.masked(row.raw) ||
+    ctx.masked(row.offer.label) ||
+    notSellingPrice.test(fold(row.offer.label))
+  )
+    return true;
+  const rows = ctx.byNode.get(row.nodeId) ?? [];
+  if (row.via !== "textNode" && rows.some((t) => t.containsHidden || t.containsCollapsed))
+    return true;
+  return texts.some((t) => ctx.masked(t.value) || notSellingPrice.test(fold(t.value)));
+}
+function htmlRecord(ctx, row, oldPrices, shared) {
+  const { offer } = row;
+  const evidence = (field, excerpt) => ctx.evidence("priceSources", row, { field, excerpt });
+  const amountId = evidence("amount", row.raw);
+  const number = (field) =>
+    scalar(
+      ctx,
+      [{ value: row[field], evidenceId: field === "amount" ? amountId : evidence(field, row.raw) }],
+      money,
+      [],
+    );
+  let amount = number("amount");
+  if (row.kind === "range") amount = range(amount, number("endAmount"));
+  if (ctx.masked(row.raw) || row.amountStatus === "ambiguous")
+    amount = value(ctx.masked(row.raw) ? "masked" : "ambiguous", [amountId], row.raw);
+  const roleIds = [evidence("offer.role", offer.role), evidence("offer.basis", offer.basis)];
+  const old = oldPrices.get(offer.previousId);
+  const promo =
+    offer.role === "promotional" &&
+    offer.basis === "emphasis-with-old-price" &&
+    offer.boxId &&
+    old?.offer.boxId === offer.boxId;
+  if (promo)
+    roleIds.push(
+      evidence("offer.previousId", offer.previousId),
+      ctx.evidence("priceSources", old, { field: "offer.role", excerpt: old.raw }),
+    );
+  const regular = offer.role === "regular" && offer.basis === "struck/old-price";
+  const savings = offer.role === "savings";
+  const roleState =
+    promo || regular || savings ? "present" : offer.role === "unknown" ? "absent" : "unavailable";
+  const values = {
+    amount,
+    currency: scalar(
+      ctx,
+      [{ value: row.currency, evidenceId: evidence("currency", row.currency) }],
+      currency,
+      [],
+    ),
+    role: value(roleState, roleIds, offer.role, roleState === "present" ? offer.role : null),
+    conditions: htmlLabel(ctx, row, "label", conditions),
+    period: htmlLabel(ctx, row, "period", period),
+  };
+  const nearby = nearbyText(ctx, row);
+  const entries = nearby
+    .filter(
+      (t) => t.priceRefs.length === 1 && t.value.length <= 240 && ctx.visibility(t) === "eligible",
+    )
+    .map((t) => ({
+      value: t.value,
+      evidenceId: ctx.evidence(t.occurrenceId.split(":")[0], t, {
+        field: "value",
+        excerpt: t.value,
+      }),
+    }));
+  if (values.conditions.state === "absent" && entries.length)
+    values.conditions = labels(ctx, entries, conditions, values.conditions.evidenceIds);
+  // A verified label may carry both a mode and a time restriction.
+  if (present(values.conditions) && offer.label) {
+    const label = values.conditions;
+    values.period = timeClaim(
+      ctx,
+      [{ value: offer.label, evidenceId: label.evidenceIds.at(-1) }],
+      values.period,
+    );
+  }
+  // Only ignore the common legend for the base price. Keep any local
+  // billing term on that price and keep the shared evidence for inspection.
+  const promoLegend =
+    regular && shared.has(row) && !/^billing:[^+]+$/.test(values.period.normalized);
+  if (promoLegend) values.period = value("absent", values.period.evidenceIds);
+  values.period = timeClaim(ctx, entries, values.period);
+  let eligibility = ctx.visibility(row);
+  if (
+    eligibility === "eligible" &&
+    (unsafePriceContext(ctx, row, nearby) ||
+      roleState === "unavailable" ||
+      ["unavailable", "masked", "ambiguous"].includes(values.conditions.state) ||
+      ctx.masked(offer.name) ||
+      offer.nameStatus !== "known")
+  )
+    eligibility = "unknown";
+  return {
+    id: row.occurrenceId,
+    nodeId: row.nodeId,
+    values,
+    eligibility,
+    savings,
+    ids: entries.map((e) => e.evidenceId),
+    context: {
+      sourceId: row.occurrenceId,
+      boxId: offer.boxId,
+      previousId: offer.previousId,
+      headingId: offer.headingId,
+      cardId: offer.cardId,
+      ...(row.table ? { table: row.table, tableAxis: row.tableAxis } : {}),
+      mode: mode(values),
+      label: offer.label,
+      role: offer.role,
+      basis: offer.basis,
+      period: offer.period,
+      ...(promoLegend ? { sharedPromotionPeriod: true } : {}),
+      raw: row.raw,
+      alternatives: row.alternatives,
+    },
+  };
+}
+
+function structuredRecord(ctx, offer, byId) {
+  const links = offer.relations.filter((r) => r.property === "priceSpecification");
+  const specs = distinct(links.map((r) => byId.get(r.to)));
+  const entities = [offer, ...specs];
+  const ids = distinct([
+    ...(offer.ownership?.evidenceIds ?? []),
+    ...links.flatMap((r) => r.evidenceIds ?? [r.evidenceId]),
+    ...entities.flatMap((e) => e.evidenceIds),
+  ]);
+  const get = (key) => entities.flatMap((e) => e.fields[key] ?? []);
+  const read = (key, convert) => scalar(ctx, get(key), convert, ids);
+  const texts = ["name", "description"].flatMap(get);
+  const aggregate = offer.kind === "AggregateOffer";
+  const values = {
+    amount: aggregate
+      ? range(read("lowPrice", money), read("highPrice", money))
+      : read("price", money),
+    currency: read("priceCurrency", currency),
+    role: labels(ctx, [...get("priceType"), ...texts], role, ids),
+    conditions: labels(ctx, texts, conditions, ids),
+    period: timeClaim(ctx, texts, value("absent", [])),
+  };
+  if (!values.period.evidenceIds.length) values.period.evidenceIds = ids;
+  const time = {};
+  for (const key of [
+    "billingDuration",
+    "billingStart",
+    "referenceQuantity",
+    "validFrom",
+    "validThrough",
+    "priceValidUntil",
+  ]) {
+    const references = entities.flatMap((e) => e.relations.filter((r) => r.property === key));
+    const entries = [
+      ...get(key),
+      ...references.map((r) => ({ value: r.to, evidenceId: r.evidenceId })),
+    ];
+    if (entries.length) time[key] = entries;
+  }
+  // Keep dates and contractual fields in context, never as a substitute
+  // for the stated benefit or billing interval.
+  const uncertain =
+    (offer.ownership && offer.ownership.state !== "present") ||
+    entities.some(
+      (e) =>
+        e.uncertain ||
+        e.relations.some((r) =>
+          ["price", "priceCurrency", "lowPrice", "highPrice"].includes(r.property),
+        ),
+    ) ||
+    links.some((r) => !byId.has(r.to)) ||
+    [values.conditions, values.role].some((v) => ["ambiguous", "masked"].includes(v.state)) ||
+    get("priceSpecification").length > 0 ||
+    specs.some((s) => !s.kind.endsWith("PriceSpecification")) ||
+    texts.some((e) => ctx.masked(e.value) || notSellingPrice.test(fold(e.value)));
+  return {
+    id: offer.id,
+    names: get("name"),
+    otherTerms:
+      get("description").length > 0 ||
+      specs.length > 0 ||
+      [
+        "eligibleCustomerType",
+        "eligibleRegion",
+        "eligibleQuantity",
+        "eligibleTransactionVolume",
+        "businessFunction",
+        "addOn",
+      ].some((k) => get(k).length || offer.relations.some((r) => r.property === k)),
+    values,
+    eligibility: uncertain ? "unknown" : "eligible",
+    aggregate,
+    ids,
+    context: {
+      offerId: offer.id,
+      specificationIds: specs.map((s) => s.id),
+      time,
+      ownership: offer.ownership,
+    },
+  };
+}
+
+// Both sides must select a unique counterpart. A positive label can distinguish
+// the declared bundle from an unlabeled offer. Absence of the label can never
+// identify the standalone price by elimination.
+const axes = ["role", "conditions", "period"];
+function candidateIndex(records) {
+  // Eight projections of three semantic axes. A wildcard (*) omits an axis
+  // from identity. A missing label (?) is a weaker, never contrary, match.
+  const index = new Map();
+  for (const r of records) {
+    let keys = [""];
+    for (const axis of axes) {
+      const current = r.values[axis].normalized ?? "?";
+      keys = keys.flatMap((k) => [k + "/*", k + "/" + current]);
+    }
+    for (const key of keys) {
+      if (!index.has(key)) index.set(key, []);
+      index.get(key).push(r);
+    }
+  }
+  return (record, except) => {
+    let keys = [""];
+    for (const axis of axes) {
+      if (axis === except || !present(record.values[axis])) keys = keys.map((k) => k + "/*");
+      else keys = keys.flatMap((k) => [k + "/" + record.values[axis].normalized, k + "/?"]);
+    }
+    // Prefer a complete explicit signature. If only partial signatures
+    // exist, keep all compatible candidates. Do not rank missing fields.
+    return index.get(keys[0]) ?? keys.slice(1).flatMap((k) => index.get(k) ?? []);
+  };
+}
+
+// Price comparison starts with evidence independent of time. Keep unreadable
+// alternatives in contention, but only equal terms can confirm a pairing.
+function monetaryCandidates(record, lookup) {
+  const options = lookup(record, "period");
+  const compatible = options.filter(
+    (candidate) => periodRelation(record.values.period, candidate.values.period) !== "different",
+  );
+  return compatible.length ? compatible : options;
+}
+
+function verdict(ctx, key, html, sd, actual, paired, complete) {
+  const expected = html?.values[key];
+  const unknown = (reason, code = "UNCERTAIN_OFFER") => ["UNKNOWN", code, reason];
+  const ownership = sd?.context.ownership;
+  if (ownership && ownership.state !== "present") {
+    return ownership.state === "conflict"
+      ? unknown(
+          "Označení nabídky odkazuje na jiný produkt než její deklarovaná vazba a karta v HTML.",
+          "OFFER_IDENTITY_CONFLICT",
+        )
+      : unknown(
+          "Nelze ověřit, zda nabídka patří ke stejnému produktu jako karta v HTML.",
+          "AMBIGUOUS_OFFER_IDENTITY",
+        );
+  }
+  if (html?.savings) return ["NOT_APPLICABLE", "SAVINGS", "Úspora není prodejní cena."];
+  if (!complete)
+    return unknown("Část podkladů k nabídce chybí nebo je nečitelná.", "INCOMPLETE_SCOPE");
+  if (!sd) {
+    if (actual.state === "absent")
+      return unknown("Ve strukturovaných datech chybí protějšek nabídky.", "MISSING_OFFER");
+    if (!["blocks", "visible", "additionalTexts"].every(ctx.complete))
+      return unknown("Protějšek nabídky nelze v neúplných datech ověřit.", "INCOMPLETE_SCOPE");
+    return unknown("Není jisté, zda jde o další nabídku bez protějšku.", "AMBIGUOUS_OFFER");
+  }
+  if (!html) return unknown("V HTML nelze určit jednu odpovídající cenu.", "AMBIGUOUS_OFFER");
+  if (["amount", "currency"].includes(key)) {
+    const time = periodRelation(html.values.period, sd.values.period);
+    if (time !== "equal")
+      return time === "different"
+        ? unknown("Cena v HTML a v deklaraci se vztahuje k jinému období.", "OFFER_PERIOD_CONFLICT")
+        : unknown(
+            "Na obou stranách není doloženo stejné období pro porovnání ceny.",
+            time === "missing" ? "MISSING_OFFER_PERIOD" : "UNCERTAIN_OFFER_PERIOD",
+          );
+  }
+  if (!paired) return unknown("Bez jednoznačné vazby na stejnou nabídku nelze hodnoty porovnat.");
+  if (!present(expected))
+    return unknown("HTML nedokládá jednoznačnou hodnotu.", "UNAVAILABLE_HTML");
+  if (ctx.sharedText(expected.evidenceIds, actual.evidenceIds))
+    return unknown("Deklarace i HTML vycházejí ze stejného textového uzlu.", "SHARED_TEXT_SOURCE");
+  const [field, title] = dimensions[key];
+  if (
+    ["absent", "empty"].includes(actual.state) &&
+    !sd.aggregate &&
+    ["amount", "currency"].includes(key)
+  ) {
+    if (!ctx.complete("blocks"))
+      return unknown("Úplnost deklarace nelze ověřit.", "INCOMPLETE_SCOPE");
+    return ctx.policy.requiredOfferFields.includes(field)
+      ? [
+          "FAIL",
+          "REQUIRED_FIELD_MISSING",
+          "Ve strukturovaných datech chybí požadovaný údaj „" + field + "“.",
+        ]
+      : [
+          "NOT_APPLICABLE",
+          "OPTIONAL_FIELD_MISSING",
+          "Pravidla nevyžadují chybějící údaj „" + field + "“.",
+        ];
+  }
+  if (!present(actual))
+    return unknown(
+      "Údaj ve strukturovaných datech chybí nebo není jednoznačný.",
+      "UNAVAILABLE_DECLARATION",
+    );
+  if (key === "amount") {
+    if (!present(html.values.currency) || !present(sd.values.currency))
+      return unknown("Není doložena měna na obou stranách.");
+    if (typeof expected.normalized !== typeof actual.normalized)
+      return unknown("Rozsah a jednotlivou cenu nelze přímo porovnat.");
+  }
+  if (key === "period" && periodRelation(expected, actual) === "uncertain")
+    return unknown("Časové údaje vyjadřují různé druhy období.");
+  if (key === "conditions") {
+    const shape = (v) =>
+      v.normalized
+        .split("+")
+        .map((x) => (["new", "existing"].includes(x) ? "customer" : "mode"))
+        .join("+");
+    if (shape(expected) !== shape(actual))
+      return unknown("Na každé straně jsou doloženy jiné druhy podmínek.");
+  }
+  const same = JSON.stringify(expected.normalized) === JSON.stringify(actual.normalized);
+  return same
+    ? ["PASS", "OFFER_MATCH", title + " odpovídá HTML."]
+    : [
+        "FAIL",
+        "OFFER_MISMATCH",
+        title + " ve strukturovaných datech se liší od HTML. Ověřte aktuálnost údaje.",
+      ];
+}
+
+export function compareOffers(ctx, product, offers, sources, byId) {
+  // A bounded local comparison also limits fan-out of repeated evidence in
+  // the report. Never compare a truncated subset as if it were complete.
+  if (sources.length > 64 || offers.length > 64) {
+    ctx.diagnostic("LIMIT_REACHED", "offers", product.evidenceIds[0]);
+    for (const [key, [propertyKey]] of Object.entries(dimensions))
+      ctx.result({
+        ruleId: "OFFER." + key.toUpperCase(),
+        status: "UNKNOWN",
+        basis: "consistency",
+        severity: "info",
+        reasonCode: "LIMIT_REACHED",
+        explanation: "Počet kandidátů u produktu překračuje limit porovnání.",
+        subjectId: product.id,
+        productId: product.id,
+        propertyKey,
+        context: { sources: sources.length, offers: offers.length },
+        evidenceIds: product.evidenceIds,
+        sections: ["offers", "structuredData"],
+      });
+    return;
+  }
+  const oldPrices = new Map();
+  for (const r of sources)
+    if (
+      r.offer.role === "regular" &&
+      r.offer.basis === "struck/old-price" &&
+      ctx.visibility(r) === "eligible"
+    )
+      oldPrices.set(r.nodeId, oldPrices.has(r.nodeId) ? null : r);
+  const shared = new Set();
+  for (const { offer } of sources) {
+    const old = oldPrices.get(offer.previousId);
+    if (
+      old &&
+      offer.role === "promotional" &&
+      offer.basis === "emphasis-with-old-price" &&
+      offer.boxId &&
+      offer.boxId === old.offer.boxId &&
+      offer.periodId &&
+      offer.periodId === old.offer.periodId
+    )
+      shared.add(old);
+  }
+  const html = sources.map((s) => htmlRecord(ctx, s, oldPrices, shared));
+  const structured = [...new Map(offers.map((o) => [o.id, o])).values()].map((o) =>
+    structuredRecord(ctx, o, byId),
+  );
+  const prices = html.filter((h) => !h.savings && h.eligibility !== "excluded");
+  const pairs = discountPairs(ctx, prices, structured);
+  const findHTML = candidateIndex(prices),
+    findSD = candidateIndex(structured);
+  const complete = !product.uncertain && ctx.complete("priceSources");
+  for (const record of [...html, ...structured]) {
+    record.ids = distinct([
+      ...(record.ids ?? []),
+      ...Object.values(record.values).flatMap((v) => v.evidenceIds),
+    ]);
+    for (const [key, v] of Object.entries(record.values))
+      ctx.claim({
+        subjectId: record.context.offerId ?? product.id,
+        sourceKind: record.context.offerId ? "structured" : "html",
+        propertyKey: dimensions[key][0],
+        value: v,
+        context: record.context,
+        eligibility:
+          record.eligibility === "eligible" && !present(v) ? "unknown" : record.eligibility,
+        evidenceIds: v.evidenceIds,
+      });
+  }
+  function emit(key, sd, matched, reverse = [], missing = false) {
+    const paired = reverse.length === 1 && reverse[0] === sd;
+    const linked = pairs?.matches.has(sd) && ["amount", "currency"].includes(key);
+    const h = matched.length === 1 ? matched[0] : null;
+    const expected =
+      h?.values[key] ??
+      value(
+        matched.length > 1 ? "ambiguous" : html.length || !complete ? "unavailable" : "absent",
+        html.length
+          ? (matched.length ? matched : html).flatMap((m) => m.values[key].evidenceIds)
+          : [ctx.evidence("priceSources", null, { field: dimensions[key][0] })],
+        matched.length ? matched.map((m) => m.values[key].original) : null,
+      );
+    const actual =
+      sd?.values[key] ??
+      value(missing ? "absent" : "unavailable", [
+        ...product.evidenceIds,
+        ctx.evidence("blocks", null, { field: "offers" }),
+        ...structured.flatMap((r) => r.values.conditions.evidenceIds),
+      ]);
+    const [status, reasonCode, explanation] = verdict(ctx, key, h, sd, actual, paired, complete);
+    ctx.result({
+      ruleId: "OFFER." + key.toUpperCase(),
+      status,
+      severity: status === "FAIL" ? "error" : "info",
+      basis: reasonCode.endsWith("_FIELD_MISSING") ? "axo" : "consistency",
+      subjectId: sd?.id ?? product.id,
+      productId: product.id,
+      offerId: sd?.id,
+      propertyKey: dimensions[key][0],
+      expected,
+      actual,
+      context: {
+        productName: product.fields.name?.[0]?.value,
+        ...h?.context,
+        ...sd?.context,
+        paired,
+        resolution: linked ? "paired-discounts" : paired ? "explicit-context" : "unresolved",
+      },
+      evidenceIds: distinct([
+        ...product.evidenceIds,
+        ...(sd?.ids ?? []),
+        ...(linked ? pairs.evidenceIds : []),
+        ...matched.flatMap((m) => m.ids),
+        ...expected.evidenceIds,
+        ...actual.evidenceIds,
+      ]),
+      candidateIds:
+        paired || !sd ? [] : [...matched, ...reverse.filter((r) => r !== sd)].map((m) => m.id),
+      reasonCode,
+      explanation,
+      sections: ["offers", "structuredData"],
+    });
+  }
+  const covered = new Set();
+  let allPaired = true;
+  for (const key of Object.keys(dimensions)) {
+    for (const sd of structured) {
+      // Only amount/currency may use this joint proof. Do not compare the
+      // inferred mode or role against its own source.
+      const monetary = ["amount", "currency"].includes(key);
+      const linked = monetary && pairs?.matches.get(sd);
+      const lookup = (r, index) => (monetary ? monetaryCandidates(r, index) : index(r, key));
+      const matched = linked ? [linked] : lookup(sd, findHTML);
+      const h = matched[0];
+      const unique =
+        matched.length === 1 &&
+        h.eligibility === "eligible" &&
+        sd.eligibility === "eligible" &&
+        (!monetary || periodRelation(h.values.period, sd.values.period) === "equal");
+      const reverse = !unique ? [] : linked ? [sd] : lookup(h, findSD);
+      const candidates = matched.length ? matched : prices;
+      if (key === "amount") {
+        for (const candidate of candidates) covered.add(candidate);
+        allPaired &&= reverse.length === 1 && reverse[0] === sd;
+      }
+      emit(key, sd, candidates, reverse);
+    }
+    for (const h of html) if (h.savings) emit(key, null, [h]);
+  }
+  // One finding for an unmatched selling price, not five repetitions of the
+  // same missing offer. Every candidate in an ambiguous match is already
+  // represented above. Missing labels cannot establish another offer.
+  const exhaustive =
+    complete && allPaired && ["blocks", "visible", "additionalTexts"].every(ctx.complete);
+  for (const h of prices) {
+    if (covered.has(h)) continue;
+    const distinctContext = structured.every(
+      (sd) =>
+        (mode(h.values) && mode(sd.values) && mode(h.values) !== mode(sd.values)) ||
+        (present(h.values.role) &&
+          present(sd.values.role) &&
+          h.values.role.normalized !== sd.values.role.normalized),
+    );
+    const missing =
+      exhaustive &&
+      distinctContext &&
+      h.eligibility === "eligible" &&
+      present(h.values.amount) &&
+      present(h.values.currency) &&
+      findHTML(h, "amount").length === 1;
+    emit("amount", null, [h], [], missing);
+  }
+}
