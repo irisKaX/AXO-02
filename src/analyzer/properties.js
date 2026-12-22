@@ -1,0 +1,269 @@
+import { append } from "./html.js";
+import { clean, propertyKey, quantities, typedValue } from "./values.js";
+
+export function scalar(entity, key) {
+  const values = entity.fields[key] ?? [];
+  return new Set(values.map((x) => x.value)).size === 1 ? values[0].value : undefined;
+}
+
+function sourceValues(ctx, entity, byId) {
+  const values = new Map();
+  function add(key, label, original, fact, evidenceIds, uncertain = false) {
+    if (!key) return;
+    const state = ctx.masked(original)
+      ? "masked"
+      : uncertain
+        ? "ambiguous"
+        : original == null
+          ? "absent"
+          : clean(original) === ""
+            ? "empty"
+            : !fact
+              ? "unavailable"
+              : "present";
+    const value = {
+      state,
+      original,
+      normalized: fact?.normalized,
+      unit: fact?.unit,
+      qualifier: fact?.qualifier,
+      evidenceIds,
+    };
+    ctx.claim({
+      subjectId: entity.id,
+      propertyKey: key,
+      originalLabel: label,
+      value,
+      context: { kind: entity.kind },
+      evidenceIds,
+      eligibility: state === "present" ? "eligible" : "unknown",
+      sourceKind: "structured",
+    });
+    append(values, key, value);
+  }
+  for (const edge of entity.relations) {
+    if (edge.property !== "additionalProperty") continue;
+    const pv = byId.get(edge.to);
+    if (!pv) continue;
+    const label = scalar(pv, "name") ?? scalar(pv, "propertyID");
+    if (!label || ctx.masked(label)) {
+      ctx.diagnostic("UNAVAILABLE_PROPERTY_LABEL", "blocks", edge.evidenceId);
+      continue;
+    }
+    const key = propertyKey(label);
+    const unit = scalar(pv, "unitText") ?? scalar(pv, "unitCode");
+    const readings = pv.fields.value ?? [];
+    const unsafe =
+      pv.uncertain ||
+      pv.relations.some((e) => e.property === "value") ||
+      !!pv.fields.minValue ||
+      !!pv.fields.maxValue ||
+      pv.fields.unitText?.length > 1 ||
+      pv.fields.unitCode?.length > 1;
+    const refs = [
+      edge.evidenceId,
+      ...pv.evidenceIds,
+      ...["name", "propertyID", "unitText", "unitCode"].flatMap((k) =>
+        (pv.fields[k] ?? []).map((x) => x.evidenceId),
+      ),
+    ];
+    for (const reading of readings.length ? readings : [{}])
+      add(
+        key,
+        label,
+        reading.value,
+        typedValue(key, reading.value, unit),
+        [...refs, ...(reading.evidenceId ? [reading.evidenceId] : [])],
+        unsafe,
+      );
+  }
+  // Direct schema.org fields remain distinct from the inventory of labels.
+  // Only test a scalar against HTML explicitly labelled with the same property.
+  for (const [label, fields] of Object.entries(entity.fields)) {
+    if (["name", "@id", "@type", "additionalProperty", "sku"].includes(label)) continue;
+    for (const { value, evidenceId } of fields) {
+      if (label === "description" && typeof value === "string" && entity.kind !== "ProductGroup") {
+        for (const fact of quantities(value)) {
+          if (fact.key !== "price" && fact.key !== "speed.unknown")
+            add(fact.key, label, value, fact, [evidenceId]);
+        }
+      } else {
+        const key = propertyKey(label);
+        if (key) add(key, label, value, typedValue(key, value), [evidenceId]);
+      }
+    }
+  }
+  return values;
+}
+
+const decimalField = (value) => /^[-+]?\d+(?:[.,]\d+)?$/u.test(clean(value));
+const signature = (v) => JSON.stringify([v.normalized, v.unit, v.qualifier]);
+function unique(values) {
+  if (!values.length) return null;
+  const evidenceIds = values.flatMap((x) => x.evidenceIds);
+  if (new Set(values.map(signature)).size > 1 || new Set(values.map((x) => x.state)).size > 1)
+    return { state: "ambiguous", evidenceIds };
+  return { ...values[0], evidenceIds };
+}
+
+export function compareFact(
+  ctx,
+  {
+    ruleId,
+    key,
+    card,
+    product,
+    subjectId,
+    actual,
+    context = {},
+    extraEvidence = [],
+    required = false,
+    expected,
+    partial = false,
+  },
+) {
+  const html = card?.values.get(key) ?? [];
+  const eligible = html.filter((x) => x.eligibility === "eligible").map((x) => x.value);
+  const reference = expected ??
+    unique(eligible) ?? {
+      state: html.length ? "unavailable" : "absent",
+      evidenceIds: html.flatMap((x) => x.value.evidenceIds),
+    };
+  const missing = actual.state === "absent" || actual.state === "empty";
+  const meta = ruleId === "META.MATCH";
+  let status = "UNKNOWN",
+    reasonCode = "INSUFFICIENT_EVIDENCE",
+    explanation = "Pro stejný produkt a kontext není dostatek srovnatelných údajů.";
+  if (partial || !card || card.eligibility !== "eligible") {
+    explanation = "Propojení produktu nebo úplnost podkladů nelze ověřit.";
+    reasonCode = "UNVERIFIED_CONTEXT";
+  } else if (reference.state !== "present") {
+    reasonCode =
+      reference.state === "ambiguous"
+        ? "CONFLICTING_HTML"
+        : reference.state === "absent"
+          ? "MISSING_HTML"
+          : "UNAVAILABLE_HTML";
+    if (reference.state === "ambiguous")
+      ctx.diagnostic("CONFLICTING_HTML", "comparison", reference.evidenceIds[0]);
+    explanation =
+      reference.state === "ambiguous"
+        ? "Viditelné hodnoty si odporují."
+        : reference.state === "absent"
+          ? "Ve viditelném obsahu chybí protějšek."
+          : "Zdroj v HTML je skrytý nebo jeho viditelnost není doložena.";
+  } else if (ctx.sharedText(reference.evidenceIds, actual.evidenceIds)) {
+    reasonCode = "SHARED_TEXT_SOURCE";
+    explanation = "Deklarace i HTML vycházejí ze stejného textového uzlu.";
+  } else if (missing) {
+    status = required ? "FAIL" : "NOT_APPLICABLE";
+    reasonCode = required ? "MISSING_REQUIRED_PROPERTY" : "MISSING_OPTIONAL_PROPERTY";
+    explanation = required
+      ? "Ve strukturovaných datech chybí požadovaná vlastnost."
+      : "Ve strukturovaných datech chybí nepovinná vlastnost.";
+  } else if (
+    actual.state === "present" &&
+    reference.unit === actual.unit &&
+    (!key.startsWith("property:") ||
+      reference.normalized === actual.normalized ||
+      (decimalField(reference.original) && decimalField(actual.original))) &&
+    reference.qualifier === actual.qualifier &&
+    actual.qualifier !== "ambiguous"
+  ) {
+    const match = reference.normalized === actual.normalized;
+    status = match ? "PASS" : "FAIL";
+    reasonCode = match ? "VALUE_MATCH" : "VALUE_MISMATCH";
+    explanation = match
+      ? "Hodnota se shoduje s viditelným obsahem."
+      : (meta ? "Údaj v metadatech" : "Údaj ve strukturovaných datech") +
+        " se liší od viditelného obsahu. Očekáváno " +
+        reference.normalized +
+        ", nalezeno " +
+        actual.normalized +
+        ".";
+  }
+  const evidenceIds = [
+    ...(product?.evidenceIds ?? []),
+    ...(card?.evidenceIds ?? []),
+    ...reference.evidenceIds,
+    ...actual.evidenceIds,
+    ...extraEvidence,
+  ];
+  if (reference.state === "absent") evidenceIds.push(ctx.evidence("visible", null, { field: key }));
+  ctx.result({
+    ruleId,
+    status,
+    reasonCode,
+    explanation,
+    severity: status === "FAIL" ? "error" : "info",
+    basis: "consistency",
+    subjectId,
+    productId: product?.id ?? card?.id,
+    propertyKey: key,
+    context: {
+      productName: card?.name ?? scalar(product ?? { fields: {} }, "name"),
+      cardId: card?.nodeId,
+      ...context,
+    },
+    expected: reference,
+    actual,
+    evidenceIds,
+    sections: meta ? ["metadata"] : ["structuredData", "offers"],
+  });
+}
+
+export function compareProperties(ctx, product, card, byId, parents, shared) {
+  const values = sourceValues(ctx, product, byId);
+  // A group is evidence of a shared attribute only if the variant does
+  // not declare a different value and the attribute is not a variation.
+  if (parents.length === 1 && !parents[0].uncertain) {
+    const group = parents[0];
+    if (!shared.has(group)) {
+      const varied = new Set(
+        (group.fields.variesBy ?? []).map((x) => propertyKey(String(x.value).split("/").pop())),
+      );
+      shared.set(group, { varied, common: sourceValues(ctx, group, byId) });
+    }
+    const { varied, common } = shared.get(group);
+    for (const key of card.values.keys()) {
+      if (
+        !common.has(key) ||
+        varied.has(key) ||
+        varied.has("property:additionalproperty") ||
+        key.startsWith("property:")
+      )
+        continue;
+      const items = common.get(key);
+      if (values.has(key)) {
+        if (signature(items[0]) !== signature(values.get(key)[0]))
+          ctx.diagnostic("GROUP_CONFLICT", "blocks", items[0].evidenceIds[0]);
+        continue;
+      }
+      values.set(key, items);
+    }
+  }
+  for (const key of new Set([
+    ...values.keys(),
+    ...card.values.keys(),
+    ...ctx.policy.requiredProperties,
+  ])) {
+    const required = ctx.policy.requiredProperties.includes(key);
+    if (key.startsWith("property:") && !card.values.has(key) && !required) continue;
+    const actual = unique(values.get(key) ?? []) ?? {
+      state: "absent",
+      evidenceIds: [ctx.evidence("blocks", null, { field: key })],
+    };
+    const missing = ["empty", "absent"].includes(actual.state);
+    const textsComplete = ["visible", "hiddenTexts", "additionalTexts"].every(ctx.complete);
+    compareFact(ctx, {
+      ruleId: "PROPERTY.MATCH",
+      key,
+      card,
+      product,
+      subjectId: product.id,
+      actual,
+      required,
+      partial: product.uncertain || !textsComplete || (missing && !ctx.complete("blocks")),
+    });
+  }
+}

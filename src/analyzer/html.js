@@ -1,0 +1,248 @@
+import { clean, nameKey, propertyKey, quantities, typedValue } from "./values.js";
+
+export function append(map, key, value) {
+  if (!map.has(key)) map.set(key, []);
+  map.get(key).push(value);
+}
+
+function usableArea(row) {
+  const { header, footer, menu, navigation, megamenu, dialog, faq, product, search } = row.areas;
+  return !(
+    header ||
+    footer ||
+    menu ||
+    navigation ||
+    megamenu ||
+    dialog ||
+    search ||
+    (faq && !product)
+  );
+}
+
+const groupOf = (row) => row.occurrenceId.split(":")[0];
+function rowState(ctx, row) {
+  if (groupOf(row) === "hiddenTexts") return "excluded";
+  if (ctx.masked(row.value) || ctx.raw.nodes[row.nodeId].omitted) return "unknown";
+  return ctx.visibility(row);
+}
+
+function record(ctx, card, fact, rows, original) {
+  const flags = rows.map((r) => rowState(ctx, r));
+  const eligibility = flags.includes("excluded")
+    ? "excluded"
+    : flags.includes("unknown") || fact.qualifier === "ambiguous"
+      ? "unknown"
+      : "eligible";
+  const evidenceIds = rows.map((row) =>
+    ctx.evidence(groupOf(row), row, { field: "value", excerpt: row.value }),
+  );
+  const value = {
+    state: eligibility === "eligible" ? "present" : "unavailable",
+    original,
+    normalized: fact.normalized,
+    unit: fact.unit,
+    qualifier: fact.qualifier,
+    evidenceIds,
+  };
+  ctx.claim({
+    subjectId: card.id,
+    propertyKey: fact.key,
+    value,
+    context: { cardId: card.nodeId },
+    evidenceIds,
+    eligibility,
+    sourceKind: "html",
+  });
+  append(card.values, fact.key, { value, eligibility });
+}
+
+// Pair only direct, unambiguous label/value siblings. Aggregation order is
+// reversed by Collector and is not DOM order. Longer concatenations can
+// include other subtotals or even invisible text.
+function readText(ctx, card, row) {
+  if (row.aggregates?.length) {
+    if (row.aggregates.length !== 2) return;
+    const children = row.aggregates.map((id) => ctx.byOccurrence.get(id));
+    if (
+      children.some(
+        (x) =>
+          typeof x?.value !== "string" ||
+          x.aggregates?.length ||
+          ctx.raw.nodes[x.nodeId]?.parentId !== row.nodeId ||
+          x.areas.product !== row.areas.product ||
+          x.headingId !== row.headingId,
+      )
+    )
+      return;
+    const numeric = children.filter((x) => /^\d+(?:[,.]\d+)?$/u.test(clean(x.value)));
+    if (numeric.length !== 1) return;
+    const label = children.find((x) => x !== numeric[0]);
+    const key = propertyKey(label.value);
+    if (!key || !key.startsWith("channels.")) return;
+    const value = typedValue(key, numeric[0].value);
+    if (value) record(ctx, card, value, children, numeric[0].value);
+    return;
+  }
+  if (row.value.length > 1500 || row.nodeId === card.headingId) return;
+  const label = /^([^:\n]{1,72})\s*:\s*([^:\n]{1,200})$/u.exec(row.value);
+  const hint = label && propertyKey(label[1]);
+  if (hint === "property:sku") {
+    // Only an explicit SKU label in the card establishes the namespace.
+    // Preserve case and leading zeros. Never infer SKU from DOM IDs.
+    if (rowState(ctx, row) === "eligible") {
+      const code = label[2].trim();
+      const proof = ctx.evidence(groupOf(row), row, { field: "value", excerpt: row.value });
+      card.evidenceIds.push(proof);
+      (card.skus ??= new Set()).add(code);
+    }
+    return;
+  }
+  if (hint) {
+    const value = typedValue(hint, label[2]);
+    if (value) record(ctx, card, value, [row], label[2]);
+    if (value && !hint.startsWith("property:")) return;
+  }
+  for (const fact of quantities(row.value, hint)) {
+    if (fact.key === "price" || fact.key === "speed.unknown") continue;
+    record(ctx, card, fact, [row], row.value);
+  }
+}
+
+// Card identity comes from a heading and its own area (or the explicit price
+// card reference). Never infer it from prices or a neighbouring heading.
+export function htmlCards(ctx) {
+  const { raw } = ctx;
+  const cards = [],
+    byHeading = new Map(),
+    byCard = new Map(),
+    priceHeadings = new Map();
+  for (const p of raw.priceSources)
+    if (p.offer.headingId && p.offer.cardId) priceHeadings.set(p.offer.headingId, p.offer.cardId);
+  for (const h of raw.headings) {
+    const nodeId = h.areas.product ?? priceHeadings.get(h.nodeId);
+    if (!nodeId || !raw.nodes[nodeId] || !usableArea(h) || !clean(h.text) || ctx.masked(h.text))
+      continue;
+    const id = "html:" + h.nodeId;
+    const evidenceIds = [ctx.evidence("headings", h, { field: "text", excerpt: h.text })];
+    const card = {
+      id,
+      nodeId,
+      headingId: h.nodeId,
+      name: h.text,
+      key: nameKey(h.text),
+      evidenceIds,
+      eligibility: ctx.visibility(h),
+      values: new Map(),
+      prices: [],
+    };
+    cards.push(card);
+    byHeading.set(h.nodeId, card);
+    append(byCard, nodeId, card);
+  }
+  function lookup(nodeId, headingId) {
+    const card = byHeading.get(headingId);
+    if (card) return !nodeId || card.nodeId === nodeId ? card : null;
+    const group = byCard.get(nodeId);
+    return group?.length === 1 && !headingId ? group[0] : null;
+  }
+  for (const group of ["visible", "hiddenTexts", "additionalTexts"])
+    for (const row of raw[group]) {
+      if (!usableArea(row)) continue;
+      const card = lookup(row.areas.product, row.headingId);
+      if (!card) continue;
+      if (!row.areas.product) {
+        let node = row.nodeId;
+        for (let depth = 0; node && node !== card.nodeId && depth < 64; depth++)
+          node = raw.nodes[node]?.parentId;
+        if (node !== card.nodeId) continue;
+      }
+      readText(ctx, card, row);
+    }
+  for (const p of raw.priceSources) {
+    const { cardId, headingId, name, nameStatus } = p.offer;
+    if (!usableArea(p) || !cardId || nameStatus !== "known" || !headingId) continue;
+    const card = lookup(cardId, headingId);
+    if (card && nameKey(name) === card.key) card.prices.push(p);
+  }
+  return cards;
+}
+
+// A table source has no offer.name in Collector 1.1.2. Only an independently
+// visible pair of headers can identify its product and the other price axis.
+export function tableCards(ctx, names) {
+  const found = new Map();
+  function belongsTo(nodeId, tableId) {
+    for (let i = 0; nodeId && i < 64; i++) {
+      const n = ctx.raw.nodes[nodeId];
+      if (!n) return false;
+      if (n.tag === "table" || n.role === "table" || n.role === "grid") return nodeId === tableId;
+      nodeId = n.parentId;
+    }
+    return false;
+  }
+  function header(table, axis) {
+    const id = table[axis + "Id"];
+    if (!id || !belongsTo(id, table.tableId)) return null;
+    return (ctx.byNode.get(id) ?? []).find(
+      (r) =>
+        typeof r.value === "string" &&
+        clean(r.value) === clean(table[axis]) &&
+        rowState(ctx, r) === "eligible",
+    );
+  }
+  for (const p of ctx.raw.priceSources) {
+    const t = p.table;
+    if (
+      !t ||
+      !usableArea(p) ||
+      p.contextStatus !== "known" ||
+      !t.tableId ||
+      t.rowId === t.columnId ||
+      !belongsTo(t.cellId, t.tableId) ||
+      !belongsTo(p.nodeId, t.tableId)
+    )
+      continue;
+    const row = header(t, "row"),
+      col = header(t, "column");
+    if (!row || !col) continue;
+    const productRow = names.has(nameKey(row.value));
+    if (productRow === names.has(nameKey(col.value))) continue;
+    const subject = productRow ? row : col,
+      label = productRow ? col : row;
+    const axis = productRow ? "column" : "row";
+    const text = clean(label.value);
+    const period = /^(?:cena )?(?:měsíčně|ročně|za měsíc|za rok)$/u.test(text);
+    const mode = /^(?:cena )?(?:samostatně|v o2 spolu|o2 spolu)$/u.test(text);
+    if (!period && !mode && !/^(?:cena|price)$/u.test(text)) continue;
+    if (!found.has(subject.nodeId)) {
+      found.set(subject.nodeId, {
+        id: "table:" + subject.nodeId,
+        nodeId: subject.nodeId,
+        name: subject.value,
+        key: nameKey(subject.value),
+        eligibility: "eligible",
+        prices: [],
+        values: new Map(),
+        evidenceIds: [
+          ctx.evidence(groupOf(subject), subject, { field: "value", excerpt: subject.value }),
+        ],
+      });
+    }
+    const card = found.get(subject.nodeId);
+    card.evidenceIds.push(
+      ctx.evidence(groupOf(label), label, { field: "value", excerpt: label.value }),
+    );
+    card.prices.push({
+      ...p,
+      tableAxis: axis,
+      offer: {
+        ...p.offer,
+        name: subject.value,
+        nameStatus: "known",
+        ...(period ? { period: label.value, periodId: label.nodeId } : {}),
+        ...(mode ? { label: label.value, labelId: label.nodeId } : {}),
+      },
+    });
+  }
+  return [...found.values()];
+}
