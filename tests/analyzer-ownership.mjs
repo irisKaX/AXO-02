@@ -1,0 +1,252 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { analyze } from "../src/analyzer/index.js";
+import { snapshot } from "./analyzer/fixture.mjs";
+
+// Deliberately overlapping names, shared numeric prices, distinct entity IDs.
+// Build the HTML side independently of all changes to the declaration.
+function run(
+  edit,
+  { names = ["Linka 5", "Linka 50", "Linka 50 Pro"], reverse = false, joint = false } = {},
+) {
+  const headings = [{ level: 1, text: "Připojení Síť" }],
+    visible = [],
+    priceSources = [],
+    nodes = {};
+  const variants = names.map((name, i) => {
+    const cardId = "card" + i,
+      headingId = "heading" + i;
+    nodes[cardId] = { tag: "article", parentId: "body" };
+    headings.push({ level: 2, text: name, nodeId: headingId, areas: { product: cardId } });
+    const offers = [];
+    function add(box, role, amount, label, title) {
+      const boxId = cardId + box,
+        areas = { product: cardId, priceBox: boxId };
+      const term = {
+        label,
+        labelId: "label" + boxId,
+        period: "na první měsíc",
+        periodId: "period" + boxId,
+      };
+      if (role === "regular")
+        visible.push(
+          { nodeId: term.labelId, areas, value: label },
+          { nodeId: term.periodId, areas, value: term.period },
+        );
+      priceSources.push({
+        nodeId: role + boxId,
+        areas,
+        raw: amount + " Kč",
+        amount: String(amount),
+        currency: "CZK",
+        via: "textNode",
+        contextStatus: "known",
+        offer: {
+          cardId,
+          headingId,
+          boxId,
+          name,
+          nameStatus: "known",
+          role,
+          ...(joint ? term : {}),
+          ...(role === "regular"
+            ? { basis: "struck/old-price" }
+            : role === "promotional"
+              ? { basis: "emphasis-with-old-price", previousId: "regular" + boxId }
+              : {}),
+        },
+      });
+      offers.push({
+        "@type": "Offer",
+        name: "Síť " + name + " – " + title,
+        price: amount,
+        priceCurrency: "CZK",
+      });
+    }
+    if (joint) {
+      for (const [box, label, regular, mode] of [
+        ["a", "Samostatně", "Běžná cena", ""],
+        ["b", "V O₂ Spolu", "Cena v balíčku O₂ Spolu", "O₂ Spolu "],
+      ]) {
+        add(box, "regular", 450 + i, label, regular);
+        add(
+          box,
+          "promotional",
+          300 + i,
+          label,
+          "Akční cena na první měsíc (sleva z běžné ceny " + mode + "500 Kč)",
+        );
+      }
+    } else add("x", "unknown", 210, null, "Akční cena");
+    return { "@type": "Product", "@id": "#p" + i, name: "Síť tarif " + name, sku: "A" + i, offers };
+  });
+  edit(variants, visible, headings);
+  if (reverse) {
+    for (const v of variants) v.offers.reverse();
+    variants.reverse();
+    headings.reverse();
+    priceSources.reverse();
+    visible.reverse();
+  }
+  const doc = { "@context": "https://schema.org", "@type": "ProductGroup", hasVariant: variants };
+  const data = snapshot({
+    visible,
+    headings,
+    priceSources,
+    nodes,
+    blocks: [{ kind: "JSON-LD", raw: JSON.stringify(doc) }],
+  });
+  const result = analyze({ inputVersion: "1.0", snapshot: data });
+  const amounts = result.results.filter((r) => r.ruleId === "OFFER.AMOUNT");
+  const forName = (name) => amounts.filter((r) => r.context.productName === "Síť tarif " + name);
+  return { result, amounts, forName };
+}
+
+const conflict = (r) => {
+  assert.equal(r.status, "UNKNOWN");
+  assert.equal(r.context.paired, false);
+  assert.equal(r.reasonCode, "OFFER_IDENTITY_CONFLICT");
+};
+for (const reverse of [false, true]) {
+  for (const price of [210, 211])
+    test(
+      "one foreign variant in ordinary pairing, price " + price + ", reversed " + reverse,
+      () => {
+        const { forName, result } = run(
+          ([p]) => Object.assign(p.offers[0], { name: "Síť Linka 50 Pro – Akční cena", price }),
+          { reverse },
+        );
+        const [item] = forName("Linka 5");
+        conflict(item);
+        assert.equal(item.expected.normalized, "210");
+        assert.equal(item.actual.normalized, String(price));
+        const refs = result.evidence.filter((e) => item.evidenceIds.includes(e.id));
+        for (const text of [
+          "Linka 5",
+          "Síť tarif Linka 5",
+          "Síť tarif Linka 50 Pro",
+          "Síť Linka 50 Pro – Akční cena",
+        ])
+          assert.ok(
+            refs.some((e) => e.excerpt === text),
+            text,
+          );
+        assert.ok(refs.some((e) => e.pointer?.endsWith("/offers/0")));
+        assert.equal(forName("Linka 50")[0].status, "PASS");
+        assert.equal(forName("Linka 50 Pro")[0].status, "PASS");
+        assert.equal(
+          result.results.find((r) => r.ruleId === "OFFER.CURRENCY" && r.offerId === item.offerId)
+            .status,
+          "UNKNOWN",
+        );
+      },
+    );
+  for (const mode of ["rename", "swap", "one"])
+    test("joint discounts reject " + mode + " of variants, reversed " + reverse, () => {
+      const names = [
+        "Extra Zábava + HBO Max",
+        "Extra Sport + HBO Max",
+        "Extra Sport Plus + HBO Max",
+      ];
+      const { forName, amounts } = run(
+        ([p, q]) => {
+          if (mode === "swap") [p.offers, q.offers] = [q.offers, p.offers];
+          else
+            for (const o of mode === "one" ? p.offers.slice(3) : p.offers)
+              o.name = o.name.replace("Extra Zábava +", "Extra Sport s");
+        },
+        { names, reverse, joint: true },
+      );
+      const affected = amounts.filter((x) => x.reasonCode === "OFFER_IDENTITY_CONFLICT");
+      assert.equal(affected.length, mode === "swap" ? 8 : mode === "one" ? 1 : 4);
+      affected.forEach(conflict);
+      assert.ok(!amounts.some((x) => x.status === "FAIL"));
+      assert.equal(forName(names[2]).filter((x) => x.status === "PASS").length, 4);
+      if (mode !== "swap")
+        assert.equal(forName(names[1]).filter((x) => x.status === "PASS").length, 4);
+    });
+}
+test("a private offer label, a legitimate short name and a generic role are not conflicting owners", () => {
+  for (const name of [
+    "Akční cena",
+    "Jarní nabídka – Akční cena",
+    "Linka 50 Pro",
+    "Síť tarif Linka 50 Pro",
+    "Linka 50 Pro – Akční cena",
+    undefined,
+  ]) {
+    for (const price of [210, 242]) {
+      const { forName } = run(([, , p]) => Object.assign(p.offers[0], { name, price }));
+      assert.equal(forName("Linka 50 Pro")[0].status, price === 210 ? "PASS" : "FAIL", name);
+    }
+  }
+});
+test("variant names are complete token sequences, not number prefixes or campaign text", () => {
+  const names = ["Modem 5", "Modem 5 Plus", "Modem 50"];
+  for (const name of [
+    "Modem 5 Plus",
+    "Akční cena – Modem 5 Plus",
+    "Modem 5 Plus: běžná cena",
+    "Tarif Modem 5 Plus akční cena",
+  ]) {
+    const { forName } = run(([p]) => (p.offers[0].name = name), { names });
+    conflict(forName(names[0])[0]);
+    assert.equal(forName(names[1])[0].status, "PASS");
+  }
+  assert.equal(
+    run(([p]) => (p.offers[0].name = "Modem 5 – Akční cena s doplňkem Modem 50"), {
+      names,
+    }).forName(names[0])[0].status,
+    "PASS",
+  );
+});
+test("multiple names or two explicit owners cannot prove one offer by order or amount", () => {
+  for (const reverse of [false, true]) {
+    const names = ["Linka 5", "Linka 50"];
+    if (reverse) names.reverse();
+    conflict(run(([p]) => (p.offers[0].name = names)).forName("Linka 5")[0]);
+    const { amounts } = run(([p]) => (p.offers[0].itemOffered = { "@id": "#p1" }), { reverse });
+    assert.ok(
+      amounts
+        .filter(
+          (a) =>
+            a.actual.normalized === "210" && a.context.productName !== "Síť tarif Linka 50 Pro",
+        )
+        .every((a) => a.status !== "FAIL"),
+    );
+    const shared = amounts.filter((a) => a.reasonCode === "OFFER_IDENTITY_CONFLICT");
+    assert.equal(shared.length, 2);
+    shared.forEach(conflict);
+  }
+});
+test("a competing heading alone still blocks a conflict after removal of its declaration", () => {
+  const { forName } = run((variants) => {
+    variants[0].offers[0].name = "Linka 50 – Akční cena";
+    variants.splice(1, 1);
+  });
+  conflict(forName("Linka 5")[0]);
+});
+test("a missing discriminating suffix is ambiguous for an incomplete shared name", () => {
+  const { forName } = run(([p]) => (p.offers[0].name = "Optika – Akční cena"), {
+    names: ["Optika Plus", "Optika Start"],
+  });
+  assert.equal(forName("Optika Plus")[0].status, "UNKNOWN");
+  assert.equal(forName("Optika Plus")[0].reasonCode, "AMBIGUOUS_OFFER_IDENTITY");
+});
+test("an explicit competing SKU is a veto, not an instruction to reassign an offer", () => {
+  const { forName } = run(([p]) => (p.offers[0].sku = "A1"));
+  conflict(forName("Linka 5")[0]);
+  assert.equal(forName("Linka 50")[0].status, "PASS");
+});
+test("a name conflict blocks page validity matching, while the independent clock still works", () => {
+  const { result } = run(([p], visible) => {
+    Object.assign(p.offers[0], { name: "Linka 50", validThrough: "2025-11-18" });
+    visible.push({
+      value: "Nabídka platí do 18. 11. 2025",
+      areas: { product: "card0", priceBox: "card0x" },
+      headingId: "heading0",
+    });
+  });
+  assert.equal(result.results.find((r) => r.ruleId === "VALIDITY.MATCH").status, "UNKNOWN");
+  assert.equal(result.results.find((r) => r.ruleId === "VALIDITY.ACTIVE").reasonCode, "EXPIRED");
+});
