@@ -142,6 +142,36 @@ function reading(text) {
   return value && value !== conflict ? value : null;
 }
 
+// A tax note tells two amounts of one offer apart and changes no other word.
+function taxOf(...texts) {
+  for (const text of texts) {
+    const t = clean(text);
+    const without = /bez dph/u.test(t),
+      included = /(?:^|\s)(?:s|vč\.?|včetně) dph/u.test(t);
+    if (without !== included) return without ? "without" : "included";
+  }
+  return null;
+}
+
+// "teď 1 Kč, pak 162 Kč měsíčně" under "Splátky": a first payment and its rate.
+function inInstalments(ctx, row) {
+  let node = row.nodeId;
+  for (let i = 0; node && i < 7; i++) {
+    for (const r of ctx.byNode.get(node) ?? []) {
+      const refs = (r.priceRefs ?? []).filter((x) => Number.isInteger(x?.offset));
+      const at = refs.find((x) => x.sourceId === row.occurrenceId)?.offset;
+      if (typeof r.value !== "string" || at === undefined) continue;
+      // Back to the last amount but one: "Splátky: teď 1 Kč, pak 162 Kč".
+      const past = refs.filter((x) => x.offset < at).sort((a, b) => b.offset - a.offset)[1];
+      const from = Math.max(at - 200, past ? past.offset + (past.raw?.length ?? 0) : 0);
+      if (/splát/u.test(clean(r.value.slice(from, at)))) return true;
+    }
+    node = ctx.raw.nodes[node]?.parentId;
+  }
+  return false;
+}
+const unitRow = /^(?:sms|mms|volání|hovory?|minut\p{L}*|příchozí|odchozí)(?!\p{L})/u;
+
 function describe(ctx, row, words, table) {
   const { offer } = row;
   const line = clean(`${words.before} # ${words.after}`);
@@ -158,7 +188,14 @@ function describe(ctx, row, words, table) {
   if (offer.role === "savings" || saving.test(near.replace(/před o2 spolu slevou/gu, "")))
     role = "savings";
   else if (offer.role === "regular" && offer.basis === "struck/old-price") role = "previous";
-  else if (usage.test(line.replace(" #", "")) || usage.test(line.split("#")[0])) role = "usage";
+  else if (
+    usage.test(line.replace(" #", "")) ||
+    usage.test(line.split("#")[0]) ||
+    unitRow.test(clean(table?.product))
+  )
+    role = "usage";
+  else if (/(?:^|\s)(?:teď|nyní|dnes|pak|potom|poté)$/u.test(before) && inInstalments(ctx, row))
+    role = /(?:teď|nyní|dnes)$/u.test(before) ? "one-time" : "instalment";
   else if (later.test(line)) role = "following";
   else if (instalment.test(line) || instalment.test(line.split("#")[0].trim())) role = "instalment";
   else if (once.test(every)) role = "one-time";
@@ -186,23 +223,26 @@ function periodOf(ctx, row, words) {
 }
 
 function variantOf(ctx, row, words, table) {
+  const tax = taxOf(words.after, words.before, row.offer.label, table?.variant, words.below);
   const options = [
     table?.variant,
     row.offer.label,
     words.after,
     words.before,
-    words.above,
-    words.below,
+    // A label of its own box leaves nothing to the neighbours.
+    ...(row.offer.label ? [] : [words.above, words.below]),
   ];
   for (const text of options) {
     if (!text || ctx.masked(text) || text.length > 60) continue;
     const mode = modeOf(text);
-    if (mode) return { state: "present", text, mode };
+    if (mode) return { state: "present", text, mode, tax };
   }
   const text = table?.variant || row.offer.label;
   return text && !ctx.masked(text) && !reading(text)
-    ? { state: "present", text, mode: null }
-    : { state: "absent", text: null, mode: null };
+    ? { state: "present", text, mode: null, tax }
+    : tax
+      ? { state: "present", text: tax === "without" ? "bez DPH" : "s DPH", mode: null, tax }
+      : { state: "absent", text: null, mode: null, tax };
 }
 
 // Row and column header of a table cell. The column that speaks about prices
@@ -254,10 +294,40 @@ function besideStruck(ctx, item, previous) {
   return false;
 }
 
+// Offers without a heading of their own. "U tarifu Rychlý drát je cena…" says
+// the name itself. A box that opens with the closing words of the only H1
+// ("Tarif 14 GB Bronzový" and "Bronzový je vhodný…") is the offer of the page.
+const ofOffer =
+  /(?:^|[^\p{L}])u (?:tarifu|služby|balíčku|licence) (.{2,60}?) (?:je|činí|stojí|zaplatíte|platíte)(?!\p{L})/iu;
+function pageTitle(ctx) {
+  const titles = ctx.raw.headings.filter((h) => Number(h.level) === 1);
+  if (titles.length !== 1 || ctx.masked(titles[0].text)) return null;
+  const words = clean(titles[0].text).split(" ");
+  return words.length > 1 ? { heading: titles[0], words } : null;
+}
+function namedByPage(ctx, row, title) {
+  if (!title) return null;
+  let node = row.nodeId;
+  for (let i = 0; node && i < 14; i++) {
+    for (const r of ctx.byNode.get(node) ?? []) {
+      if (typeof r.value !== "string") continue;
+      if (r.priceRefs?.length !== 1) return r.priceRefs?.length > 1 ? null : undefined;
+      const start = clean(r.value.slice(0, 200)).split(" ");
+      for (let size = title.words.length; size > 1; size--) {
+        const tail = title.words.slice(-size);
+        if (tail.every((w, k) => w === start[k])) return title.heading;
+      }
+    }
+    node = ctx.raw.nodes[node]?.parentId;
+  }
+  return null;
+}
+
 export function observePrices(ctx) {
   const width = ctx.raw.snapshot.viewport?.width;
   const coverage = { shown: 0, notShown: {}, outsideContent: 0 };
   const list = [];
+  const pageName = pageTitle(ctx);
   for (const row of ctx.raw.priceSources) {
     if (outsideContent.some((area) => row.areas[area])) {
       coverage.outsideContent++;
@@ -273,12 +343,23 @@ export function observePrices(ctx) {
     const table = tableOf(row);
     const block = offer.block;
     const carded = !!offer.cardId && offer.nameStatus === "known" && !!offer.headingId;
-    const kind = table ? "table" : carded ? "card" : block ? "block" : "text";
+    const byPage = table || carded || block ? null : namedByPage(ctx, row, pageName);
+    const kind = table ? "table" : carded ? "card" : block || byPage ? "block" : "text";
     const words = wording(ctx, row, table ? row.table.cellId : (offer.cardId ?? block?.id));
     const { role: said, from, others } = describe(ctx, row, words, table);
     const title = headline(ctx, row, carded ? offer.headingId : block?.headingId);
     const role = said === "mention" && title ? "current" : said;
-    const name = table ? table.product : (title ?? (carded ? offer.name : (block?.name ?? null)));
+    // "MMS za 5,60 Kč" in a text about calls is a price of the MMS.
+    const unit =
+      role === "usage" && !table && !carded
+        ? /^(.*\p{L}.*?)\s+(?:je )?za\s*$/iu.exec(words.before)?.[1]
+        : null;
+    const stated = kind === "text" ? ofOffer.exec(words.before)?.[1] : null;
+    const name = table
+      ? table.product
+      : (unit ??
+        title ??
+        (carded ? offer.name : (block?.name ?? byPage?.text ?? stated?.trim() ?? null)));
     const amount = decimal(String(row.amount).replace(/\s/gu, ""));
     const item = {
       id: "v" + (list.length + 1),
@@ -290,7 +371,9 @@ export function observePrices(ctx) {
       product: {
         name,
         cardId: offer.cardId ?? block?.id ?? row.table?.tableId ?? null,
-        headingId: table ? (table.nodeId ?? null) : (offer.headingId ?? block?.headingId ?? null),
+        headingId: table
+          ? (table.nodeId ?? null)
+          : (offer.headingId ?? block?.headingId ?? byPage?.nodeId ?? null),
       },
       variant: variantOf(ctx, row, words, table),
       amount,
@@ -329,7 +412,11 @@ export function observePrices(ctx) {
   }
   const struck = list.filter((x) => x.role === "previous");
   for (const item of list)
-    if (item.role === "current" && item.kind === "block" && besideStruck(ctx, item, struck))
+    if (
+      item.role === "current" &&
+      ["card", "block"].includes(item.kind) &&
+      besideStruck(ctx, item, struck)
+    )
       item.role = "promotional";
   // Where one offer is paid in instalments, its other monthly amount is one too
   // ("pro naše zákazníky"). A sum of savings is not an offer.
@@ -351,6 +438,7 @@ export function observePrices(ctx) {
     const key = JSON.stringify([
       item.product.headingId ?? item.product.name,
       item.variant.text && clean(item.variant.text),
+      item.variant.tax,
       item.period.normalized,
       item.boxId && item.role === "promotional" ? item.boxId : null,
     ]);

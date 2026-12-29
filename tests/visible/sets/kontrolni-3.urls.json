@@ -1,0 +1,23 @@
+{
+ "set": "kontrolni-3",
+ "frozen": "2026-12-29",
+ "rule": "Dosud nepoužité stránky pro závěrečné měření po druhém kole oprav, vybrané podle URL a počtu „Kč“ v HTML. Pravidla se zmrazila tímto commitem. Očekávání se přepíše ze snímků obrazovky před spuštěním AXO.",
+ "urls": [
+  "https://www.o2.cz/osobni/oneplay/vsechny-kanaly",
+  "https://www.o2.cz/osobni/oneplay/extra-zabava",
+  "https://www.o2.cz/osobni/oneplay/sportovni-souteze",
+  "https://www.o2.cz/osobni/volani/tarif-a-mobil-pro-mlade",
+  "https://www.o2.cz/osobni/volani/data-pro-chytra-zarizeni",
+  "https://www.o2.cz/osobni/volani/mobilni-tarify/tarif-15-mbs",
+  "https://www.o2.cz/osobni/volani/rodinne-tarify",
+  "https://www.o2.cz/osobni/volani/pruvodce/nejlepsi-cloud-uloziste-srovnani",
+  "https://www.o2.cz/osobni/internet/wifi-na-cesty",
+  "https://www.o2.cz/osobni/internet/pevna-ip-adresa-pro-internet-na-doma",
+  "https://www.o2.cz/osobni/internet/bonding",
+  "https://www.o2.cz/osobni/internet/internet-na-chatu",
+  "https://www.o2.cz/osobni/smart-box",
+  "https://www.o2.cz/podnikatele-a-firmy/internet/internet-business",
+  "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365/enterprise",
+  "https://www.o2.cz/podnikatele-a-firmy/telefony-a-zarizeni/o2-hw-flexi"
+ ]
+}

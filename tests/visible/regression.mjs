@@ -272,6 +272,40 @@ test("a monthly fee without a price block is a price", async () => {
   assert.deepEqual(current(report).map((x) => [x[0], x[3]]), [["Brána Extra", 7]]);
 });
 
+// -------------------------------- found by the second control pages of #11
+test("two tax notes tell two amounts of one card apart", async () => {
+  const report = await open(page(family, card("Podnik", `<p><strong>2 310 Kč</strong> / měsíc bez DPH</p><p>2 795 Kč / měsíc s DPH</p>`)));
+  assert.deepEqual(report.visiblePrices.map((v) => [v.status, v.variant.tax, Number(v.amount)]), [["READ", "without", 2310], ["READ", "included", 2795]]);
+});
+test("the label of a neighbouring box is not borrowed", async () => {
+  const report = await open(page(family, card("Podnik", prices(box("431 Kč", "v balíčku O₂ Spolu"), box("517 Kč", "bez DPH")))));
+  assert.equal(only(report, 431).variant.mode, "o2-spolu");
+  assert.deepEqual([only(report, 517).status, only(report, 517).variant.mode, only(report, 517).variant.tax], ["READ", null, "without"]);
+});
+test("a first payment and its rate are not the price of a device", async () => {
+  const phone = card("Telefon Alfa", `<p>Cena telefonu</p><p><s>7 530 Kč</s></p><p>5 640 Kč</p><p>Splátky bez navýšení</p><p>teď 2 Kč</p><p>pak 157 Kč měsíčně</p>`);
+  const report = await open(page(family, phone));
+  assert.deepEqual([2, 157].map((a) => only(report, a).role), ["one-time", "instalment"]);
+  assert.equal(only(report, 7530).role, "previous");
+  assert.ok(!current(report).some((x) => x[3] === 2 || x[3] === 157));
+  // Without instalments "nyní" only introduces today's price.
+  assert.deepEqual(current(await open(page(family, card("Základ", `<div class="d3-tariff__price-container">nyní <strong>217 Kč</strong></div>`)))).map((x) => x[3]), [217]);
+});
+test("rates of calls and messages in a table are not tariff prices", async () => {
+  const report = await open(page(family, `<table><tr><th>Položka</th><th>Cena</th></tr><tr><td>SMS</td><td>13 Kč</td></tr><tr><td>Volání - odchozí</td><td>67 Kč</td></tr></table>`));
+  assert.deepEqual(report.visiblePrices.map((v) => v.role), ["usage", "usage"]);
+});
+test("a box that opens with the closing words of the only H1 is the offer of the page", async () => {
+  const offer = (name) => `<div><div><p><b>${name}</b> je vhodný pro každého.</p></div><div><b>683 Kč</b> / měsíc</div></div>`;
+  assert.deepEqual(current(await open(page("Tarif 13 GB Kinovka Rudá", offer("Kinovka Rudá")))).map((x) => [x[0], x[3]]), [["Tarif 13 GB Kinovka Rudá", 683]]);
+  assert.deepEqual(current(await open(page("Tarif 13 GB Kinovka Rudá", offer("Kinovka Modrá")))), []);
+});
+test("a sentence can name the tariff of a following price", async () => {
+  const report = await open(page(family, "<p>U tarifu Rychlý drát 900 je cena od 7. měsíce 893 Kč. Více v ceníku.</p>"));
+  const item = only(report, 893);
+  assert.deepEqual([item.product.name, item.role, item.current], ["Rychlý drát 900", "following", false]);
+});
+
 // ----------------------------- four static counters of #9, now with a motion
 const animate = (tab, from, to) =>
   tab.evaluate(
