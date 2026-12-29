@@ -306,6 +306,21 @@ test("a sentence can name the tariff of a following price", async () => {
   assert.deepEqual([item.product.name, item.role, item.current], ["Rychlý drát 900", "following", false]);
 });
 
+test("the first box of a detail page is sold under its only H1", async () => {
+  const box = '<div><p>Popis služby.</p><div><div><b>413 Kč</b><p>Když nemáte tarif od O₂</p></div><div><b>367 Kč</b><p>V balíčku O₂ Spolu</p></div></div></div>';
+  const names = async (title, body) => current(await open(page(title, body))).map((x) => [x[0], x[3]]);
+  assert.deepEqual(await names("Kinovka Velká Zábava", box), [["Kinovka Velká Zábava", 413], ["Kinovka Velká Zábava", 367]]);
+  assert.deepEqual(await names("Srovnejte a vyberte Kinovku", box), [], "an appeal names nothing");
+  assert.deepEqual(await names("Kolik stojí Kinovka Velká?", box), [], "neither does a question");
+  assert.ok((await names("Kinovka Velká Zábava", `<h2>Časté dotazy</h2>${box}`)).every((x) => x[0] !== "Kinovka Velká Zábava"));
+});
+test("a price tag stays a price when its line adds what it pays for", async () => {
+  const report = await open(page(family, '<div class="card" id="c"><h3>Síť na cesty</h3><p>Router místo <s>1 813 Kč</s></p><p>100 GB dat měsíčně s maximální rychlostí dat</p><p>jednorázově 917 Kč za router +</p><p><b>353 Kč</b> / měsíc za datovou SIM</p><a href="#">Objednat</a></div>'));
+  assert.deepEqual([only(report, 353).current, only(report, 353).period.normalized], [true, "billing:1M"]);
+  assert.deepEqual([only(report, 917).role, only(report, 917).current], ["one-time", false]);
+  assert.equal(only(report, 1813).period.normalized, null, "the data come monthly, not the price");
+});
+
 // ----------------------------- four static counters of #9, now with a motion
 const animate = (tab, from, to) =>
   tab.evaluate(

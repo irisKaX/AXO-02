@@ -54,7 +54,7 @@ const priced = (text) => new RegExp(money.source, "iu").test(text);
 // The words around one amount: its own line and, when the line holds nothing
 // but amounts, the nearest lines above and below within the same offer.
 function wording(ctx, row, limit, nearest = false) {
-  const found = { before: "", after: "", above: "", below: "", rows: [] };
+  const found = { before: "", after: "", above: "", below: "", near: [], rows: [] };
   let node = row.nodeId;
   for (let depth = 0; node && depth < 7; depth++) {
     for (const text of ctx.byNode.get(node) ?? []) {
@@ -80,10 +80,12 @@ function wording(ctx, row, limit, nearest = false) {
       const tail = above.split(money).at(-1) ?? "";
       if (!found.above && lettered(tail)) {
         found.above = tail.trim();
+        found.near.push(found.above);
         found.rows.push(text);
       }
       if (!found.below && lettered(below) && !priced(below)) {
         found.below = below.trim();
+        found.near.push(found.below);
         found.rows.push(text);
       }
     }
@@ -213,7 +215,8 @@ function periodOf(ctx, row, words) {
     [words.after, "line"],
     [words.before, "line"],
     [row.offer.label, "offer.label"],
-    [words.below, "below"],
+    // "100 GB dat měsíčně" below an amount says how often the data come.
+    [foreign(words.below).length ? null : words.below, "below"],
   ];
   for (const [text, via] of options) {
     const normalized = text && !ctx.masked(text) ? reading(text) : null;
@@ -229,8 +232,9 @@ function variantOf(ctx, row, words, table) {
     row.offer.label,
     words.after,
     words.before,
-    // A label of its own box leaves nothing to the neighbours.
-    ...(row.offer.label ? [] : [words.above, words.below]),
+    // A label of its own box leaves nothing to the neighbours. The line that
+    // shares the smaller box comes first.
+    ...(row.offer.label ? [] : words.near),
   ];
   for (const text of options) {
     if (!text || ctx.masked(text) || text.length > 60) continue;
@@ -312,7 +316,9 @@ function namedByPage(ctx, row, title) {
     for (const r of ctx.byNode.get(node) ?? []) {
       if (typeof r.value !== "string") continue;
       if (r.priceRefs?.length !== 1) return r.priceRefs?.length > 1 ? null : undefined;
-      const start = clean(r.value.slice(0, 200)).split(" ");
+      const start = clean(r.value.slice(0, 200))
+        .replace(/^(?:tarif|služba|balíček) /u, "")
+        .split(" ");
       for (let size = title.words.length; size > 1; size--) {
         const tail = title.words.slice(-size);
         if (tail.every((w, k) => w === start[k])) return title.heading;
@@ -321,6 +327,24 @@ function namedByPage(ctx, row, title) {
     node = ctx.raw.nodes[node]?.parentId;
   }
   return null;
+}
+
+// The first box of a detail page often has no heading of its own: the only H1
+// is the last heading before the price and names what the page sells. An
+// appeal ("Srovnejte a vyberte") or a question names nothing.
+const orderOf = (nodeId) => Number(/-n(\d+)$/u.exec(nodeId ?? "")?.[1] ?? NaN);
+function underTitle(ctx, row, title, pointed) {
+  if (!title || !pointed) return null;
+  const { heading, words } = title;
+  const at = orderOf(row.nodeId),
+    top = orderOf(heading.nodeId);
+  if (!(top < at) || heading.text.includes("?") || words.some((w) => /^\p{L}{3,}te$/u.test(w)))
+    return null;
+  const between = ctx.raw.headings.some((h) => {
+    const n = orderOf(h.nodeId);
+    return !Number.isFinite(n) || (n > top && n < at);
+  });
+  return between ? null : heading;
 }
 
 export function observePrices(ctx) {
@@ -343,10 +367,19 @@ export function observePrices(ctx) {
     const table = tableOf(row);
     const block = offer.block;
     const carded = !!offer.cardId && offer.nameStatus === "known" && !!offer.headingId;
-    const byPage = table || carded || block ? null : namedByPage(ctx, row, pageName);
-    const kind = table ? "table" : carded ? "card" : block || byPage ? "block" : "text";
     const words = wording(ctx, row, table ? row.table.cellId : (offer.cardId ?? block?.id));
-    const { role: said, from, others } = describe(ctx, row, words, table);
+    const { role: spoken, from, others } = describe(ctx, row, words, table);
+    // "349 Kč / měsíc za datovou SIM": an amount that opens its line and has its
+    // period behind a slash is a price tag, whatever the rest of the line adds.
+    const tag = !lettered(words.before) && /^\/\s*\p{L}/u.test(words.after);
+    const said = spoken === "mention" && carded && tag ? "current" : spoken;
+    const variant = variantOf(ctx, row, words, table);
+    const pointed = priceRoles.has(said) && !lettered(words.before) && !!variant.mode;
+    const byPage =
+      table || carded || block
+        ? null
+        : (namedByPage(ctx, row, pageName) ?? underTitle(ctx, row, pageName, pointed));
+    const kind = table ? "table" : carded ? "card" : block || byPage ? "block" : "text";
     const title = headline(ctx, row, carded ? offer.headingId : block?.headingId);
     const role = said === "mention" && title ? "current" : said;
     // "MMS za 5,60 Kč" in a text about calls is a price of the MMS.
@@ -375,7 +408,7 @@ export function observePrices(ctx) {
           ? (table.nodeId ?? null)
           : (offer.headingId ?? block?.headingId ?? byPage?.nodeId ?? null),
       },
-      variant: variantOf(ctx, row, words, table),
+      variant,
       amount,
       ...(row.kind === "range" ? { endAmount: decimal(row.endAmount) } : {}),
       currency: row.currency,
@@ -407,7 +440,8 @@ export function observePrices(ctx) {
       item.status = "UNASSIGNED";
       item.reasonCode = name ? "MASKED_PRODUCT" : "MISSING_PRODUCT_NAME";
     }
-    if (others.length && role === "mention") item.subject = others.slice(0, 12).join(" ");
+    if (others.length && ["mention", "one-time", "usage"].includes(role))
+      item.subject = others.slice(0, 12).join(" ");
     list.push(item);
   }
   const struck = list.filter((x) => x.role === "previous");
