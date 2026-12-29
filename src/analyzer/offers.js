@@ -1,8 +1,11 @@
 import { applicability } from "./validity.js";
 import { discountPairs } from "./discounts.js";
+import { slotPairs } from "./slots.js";
+import { compareBasis } from "./basis.js";
 import { conflict } from "./comparison.js";
 import { mergePeriods, period, periodRelation } from "./periods.js";
-import { clean as fold, decimal } from "./values.js";
+import { clean as fold, decimal, nameKey } from "./values.js";
+const clean = fold;
 
 // Inputs are already scoped to a single paired product. Price, currency, DOM
 // position and declaration order never participate in identity resolution.
@@ -86,7 +89,7 @@ function conditions(text) {
     return conflict;
   if (
     /\bo2 spolu\b/u.test(positive) &&
-    (!/(?:^| )(?:v (?:rámci )?(?:balíčku )?|s (?:balíčkem )?|pro |ceny )o2 spolu\b/u.test(
+    (!/(?:^| )(?:v (?:rámci )?(?:balíčku )?|s (?:balíčkem )?|pro |ceny |zvýhodněná cena (?:na prvních \d{1,2} měsíců |od \d{1,2}\. měsíce )?)o2 spolu\b/u.test(
       positive,
     ) ||
       /(?:^| )(?:ne\p{L}+|i mimo|volitelně|mimo balíček|lze|také|případně|můžete|možnost)(?: |$)/u.test(
@@ -206,7 +209,7 @@ function nearbyText(ctx, row) {
   return texts;
 }
 const notSellingPrice =
-  /odměn|bonus|kredit|úspor|ušetř|příplat|doplatek|doplněk|doplňku|poplatek za aktivaci|smluvní pokut|(?:^|\s)(?:od|až|do) (?![1-9]\d{0,2}\. měsíce)[€+−\d-]/u;
+  /odměn|bonus|kredit|úspor|ušetř|příplat|doplatek|doplněk|doplňku|poplatek za aktivaci|smluvní pokut|(?:^|\s)(?:od|až|do) (?![1-9]\d{0,2}\. měsíce|\d{1,2}\. ?\d{1,2}\. ?\d{4}(?!\d))[€+−\d-]/u;
 // The metadata route only supports an unconditional, single price. Test
 // the same temporal grammar on both sides, including wrapper text.
 export function plainPriceContext(ctx, row, metadata) {
@@ -230,7 +233,23 @@ function unsafePriceContext(ctx, row, texts) {
     return true;
   return texts.some((t) => ctx.masked(t.value) || notSellingPrice.test(fold(t.value)));
 }
-function htmlRecord(ctx, row, oldPrices, shared) {
+const besideOld = new Set(["emphasis-with-old-price", "beside-old-price"]);
+// "/ 30 dní" follows both amounts of a box. Without the slash the note limits
+// the discount only.
+const rate = (row) => /^\//u.test(row.offer.period ?? "");
+// Amounts inside a sentence of the card ("SMS za 2 Kč") when the card has
+// a price box of its own.
+function incidental(ctx, row, nearby, boxed) {
+  if (!boxed || row.offer.boxId || row.tableAxis || row.offer.role !== "unknown") return false;
+  const words = nearby
+    .filter((t) => ctx.visibility(t) === "eligible" && t.priceRefs.length === 1)
+    .map((t) => clean(t.value).replace(clean(row.raw), " "));
+  return (
+    words.some((text) => /\p{L}{2,}/u.test(text)) &&
+    !words.some((text) => /(?:^|[^\p{L}])(?:cen[auy]|samostatně|spolu)(?!\p{L})/u.test(text))
+  );
+}
+function htmlRecord(ctx, row, oldPrices, shared, boxed) {
   const { offer } = row;
   const evidence = (field, excerpt) => ctx.evidence("priceSources", row, { field, excerpt });
   const amountId = evidence("amount", row.raw);
@@ -249,7 +268,7 @@ function htmlRecord(ctx, row, oldPrices, shared) {
   const old = oldPrices.get(offer.previousId);
   const promo =
     offer.role === "promotional" &&
-    offer.basis === "emphasis-with-old-price" &&
+    besideOld.has(offer.basis) &&
     offer.boxId &&
     old?.offer.boxId === offer.boxId;
   if (promo)
@@ -275,12 +294,13 @@ function htmlRecord(ctx, row, oldPrices, shared) {
   };
   const nearby = nearbyText(ctx, row);
   const auxiliary =
+    incidental(ctx, row, nearby, boxed) ||
     nearby.some(
       (t) =>
         t.priceRefs.length === 1 &&
         ctx.visibility(t) === "eligible" &&
         !ctx.masked(t.value) &&
-        /(?:za (?:sms|minutu)|přednabitý kredit|kredit (?:ve výši|v hodnotě)|(?:poukaz|voucher) za|měsíčně zpět)/u.test(
+        /(?:za (?:sms|minutu)|při použití|přednabitý kredit|kredit (?:ve výši|v hodnotě)|(?:poukaz|voucher) za|měsíčně zpět)/u.test(
           fold(t.value),
         ),
     ) && !/(?:poukaz|voucher|kredit)/u.test(fold(offer.name));
@@ -309,7 +329,7 @@ function htmlRecord(ctx, row, oldPrices, shared) {
   // Only ignore the common legend for the base price. Keep any local
   // billing term on that price and keep the shared evidence for inspection.
   const promoLegend =
-    regular && shared.has(row) && !/^billing:[^+]+$/.test(values.period.normalized);
+    regular && shared.has(row) && !rate(row) && !/^billing:[^+]+$/.test(values.period.normalized);
   if (promoLegend) values.period = value("absent", values.period.evidenceIds);
   // The number of refs in aggregate text depends on whitespace between
   // inline elements. An aggregate cannot restore the promotion on its base.
@@ -349,6 +369,7 @@ function htmlRecord(ctx, row, oldPrices, shared) {
       basis: offer.basis,
       period: offer.period,
       ...(promoLegend ? { sharedPromotionPeriod: true } : {}),
+      ...(rate(row) && shared.has(row) ? { sharedRate: true } : {}),
       raw: row.raw,
       alternatives: row.alternatives,
     },
@@ -366,7 +387,19 @@ function structuredRecord(ctx, offer, byId) {
   ]);
   const get = (key) => entities.flatMap((e) => e.fields[key] ?? []);
   const read = (key, convert) => scalar(ctx, get(key), convert, ids);
-  const texts = ["name", "description"].flatMap(get);
+  // "Data Pas 3 dny – běžná cena na 3 dny": the verified subject of the name is
+  // not a statement about the price.
+  const subjects = offer.ownership?.state === "present" ? offer.ownership.subjects : [];
+  const texts = [
+    ...get("name").map((e) => {
+      if (typeof e.value !== "string") return e;
+      const cut = /\s+[–—-]\s+/u.exec(e.value);
+      return cut && subjects?.includes(clean(e.value.slice(0, cut.index)))
+        ? { ...e, value: e.value.slice(cut.index + cut[0].length) }
+        : e;
+    }),
+    ...get("description"),
+  ];
   const aggregate = offer.kind === "AggregateOffer";
   const values = {
     amount: aggregate
@@ -521,7 +554,9 @@ function modePairs(ctx, html, sd) {
     )
       return;
   }
-  return { matches, evidenceIds: pairEvidence(html, sd), modePair: true };
+  // Both sides name the bundle themselves. The ordinary price stays unproven.
+  const proven = new Map([[declared, new Set(["conditions"])]]);
+  return { matches, proven, evidenceIds: pairEvidence(html, sd), modePair: true };
 }
 function candidateIndex(records) {
   // Eight projections of three semantic axes. A wildcard (*) omits an axis
@@ -657,6 +692,40 @@ function verdict(ctx, key, html, sd, actual, paired, complete, phase) {
       ];
 }
 
+// "Komfort – 199 Kč / měsíčně" elsewhere on the page states the rate of the
+// amount that the card shows without one. The sentence must name this product
+// and this HTML price in full, and be readable at the time of the snapshot.
+function statedRate(ctx, h, sd, names) {
+  const term = sd.values.period.normalized;
+  if (
+    h.values.period.state !== "absent" ||
+    !/^billing:[^+]+$/u.test(term) ||
+    !present(h.values.amount) ||
+    !present(h.values.currency) ||
+    mode(h.values) === "o2-spolu" ||
+    !["visible", "additionalTexts"].every(ctx.complete)
+  )
+    return null;
+  const proofs = [];
+  for (const row of ctx.proofs.text) {
+    if (row.value.length > 160 || row.areas.product || ctx.visibility(row) !== "eligible") continue;
+    const found =
+      /^(.{1,80}?)(?: [–—-] |: )([\d ]+(?:[.,]\d+)?) ?(kč|czk|€|eur) ?\/? ?(denně|týdně|měsíčně|ročně)$/u.exec(
+        fold(row.value),
+      );
+    if (!found || ctx.masked(row.value) || !names.has(nameKey(found[1]))) continue;
+    const same =
+      money(found[2]) === h.values.amount.normalized &&
+      currency(found[3]) === h.values.currency.normalized &&
+      period(found[4]) === term;
+    if (!same) return null;
+    proofs.push(
+      ctx.evidence(row.occurrenceId.split(":")[0], row, { field: "value", excerpt: row.value }),
+    );
+  }
+  return proofs.length ? proofs : null;
+}
+
 export function compareOffers(ctx, product, offers, sources, byId) {
   // A bounded local comparison also limits fan-out of repeated evidence in
   // the report. Never compare a truncated subset as if it were complete.
@@ -693,7 +762,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
     if (
       old &&
       offer.role === "promotional" &&
-      offer.basis === "emphasis-with-old-price" &&
+      besideOld.has(offer.basis) &&
       offer.boxId &&
       offer.boxId === old.offer.boxId &&
       offer.periodId &&
@@ -701,7 +770,10 @@ export function compareOffers(ctx, product, offers, sources, byId) {
     )
       shared.add(old);
   }
-  const html = sources.map((s) => htmlRecord(ctx, s, oldPrices, shared));
+  const boxed = sources.some(
+    (r) => r.offer.boxId && r.offer.role !== "savings" && ctx.visibility(r) === "eligible",
+  );
+  const html = sources.map((s) => htmlRecord(ctx, s, oldPrices, shared, boxed));
   const structured = [...new Map(offers.map((o) => [o.id, o])).values()].map((o) =>
     structuredRecord(ctx, o, byId),
   );
@@ -720,8 +792,20 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   const active = structured.filter((r) => !inactive.has(r));
   const pairs =
     discountPairs(ctx, prices, active) ??
+    slotPairs(ctx, prices, active) ??
     modePairs(ctx, prices, active) ??
     phasePairs(ctx, prices, active);
+  const names = new Set(
+    [product.fields.name?.[0]?.value, ...sources.map((s) => s.offer.name)]
+      .filter((x) => typeof x === "string" && !ctx.masked(x))
+      .map(nameKey),
+  );
+  const rates = new Map();
+  for (const sd of active) {
+    if (prices.length !== 1 || active.length !== 1) break;
+    const ids = statedRate(ctx, prices[0], sd, names);
+    if (ids) rates.set(sd, ids);
+  }
   const findHTML = candidateIndex(prices),
     findSD = candidateIndex(active);
   const complete = !product.uncertain && ctx.complete("priceSources");
@@ -744,7 +828,9 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   }
   function emit(key, sd, matched, reverse = [], missing = false) {
     const paired = reverse.length === 1 && reverse[0] === sd;
-    const linked = pairs?.matches.has(sd) && ["amount", "currency"].includes(key);
+    const linked =
+      pairs?.matches.has(sd) &&
+      (["amount", "currency"].includes(key) || pairs.proven?.get(sd)?.has(key));
     const h = matched.length === 1 ? matched[0] : null;
     const expected =
       h?.values[key] ??
@@ -762,7 +848,9 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         ctx.evidence("blocks", null, { field: "offers" }),
         ...structured.flatMap((r) => r.values.conditions.evidenceIds),
       ]);
-    const phase = pairs?.phase && pairs.matches.has(sd);
+    // A phase is not a commercial role: "zvýhodněná cena od 7. měsíce" is struck.
+    const phase =
+      (pairs?.phase || pairs?.resolution === "price-phases") && pairs.matches.has(sd);
     const [status, reasonCode, explanation] =
       phase && key === "role"
         ? [
@@ -772,7 +860,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
           ]
         : inactive.has(sd)
           ? ["UNKNOWN", "INACTIVE_OFFER", "Platnost této nabídky nezahrnuje okamžik snímku."]
-          : verdict(ctx, key, h, sd, actual, paired, complete, linked && pairs.phase);
+          : verdict(ctx, key, h, sd, actual, paired, complete, (linked && (pairs.phase || pairs.timed?.has(sd))) || rates.has(sd));
     ctx.result({
       ruleId: "OFFER." + key.toUpperCase(),
       status,
@@ -790,7 +878,9 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         ...sd?.context,
         paired,
         resolution: linked
-          ? pairs.phase
+          ? pairs.resolution
+            ? pairs.resolution
+            : pairs.phase
             ? "consecutive-discount-inference"
             : pairs.modePair
               ? "paired-modes"
@@ -803,6 +893,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         ...product.evidenceIds,
         ...(sd?.ids ?? []),
         ...(linked ? pairs.evidenceIds : []),
+        ...(rates.get(sd) ?? []),
         ...matched.flatMap((m) => m.ids),
         ...expected.evidenceIds,
         ...actual.evidenceIds,
@@ -821,7 +912,9 @@ export function compareOffers(ctx, product, offers, sources, byId) {
       // Only amount/currency may use this joint proof. Do not compare the
       // inferred mode or role against its own source.
       const monetary = ["amount", "currency"].includes(key);
-      const linked = monetary && pairs?.matches.get(sd);
+      // A group also shows that both sides state the same phase, mode or role.
+      const proven = pairs?.proven?.get(sd)?.has(key);
+      const linked = (monetary || proven) && pairs?.matches.get(sd);
       const lookup = (r, index) => (monetary ? monetaryCandidates(r, index) : index(r, key));
       // Do not display evidence from a different phase when checking
       // an axis that was itself required to establish the assignment.
@@ -833,7 +926,8 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         h.eligibility === "eligible" &&
         sd.eligibility === "eligible" &&
         (!monetary ||
-          (linked && pairs.phase) ||
+          (linked && (pairs.phase || pairs.timed?.has(sd))) ||
+          rates.has(sd) ||
           periodRelation(h.values.period, sd.values.period) === "equal");
       const reverse = !unique || (inferred && !monetary) ? [] : linked ? [sd] : lookup(h, findSD);
       const candidates = matched.length ? matched : prices;
@@ -845,6 +939,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
     }
     for (const h of html) if (h.savings || h.auxiliary) emit(key, null, [h]);
   }
+  compareBasis(ctx, { product, prices, structured, pairs, findHTML, mode, emit: ctx.result });
   // One finding for an unmatched selling price, not five repetitions of the
   // same missing offer. Every candidate in an ambiguous match is already
   // represented above. Missing labels cannot establish another offer.

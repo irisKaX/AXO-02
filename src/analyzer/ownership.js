@@ -1,9 +1,12 @@
 import { compareAxis } from "./comparison.js";
-import { clean, productKey as key } from "./values.js";
+import { omittedWords } from "./identity.js";
+import { clean, productKey } from "./values.js";
 
 // Offer.name names an offer, not necessarily its product. Use product
 // labels only as consistency checks on an independently established edge.
 // Keep digits, word boundaries, bundle components and model suffixes intact.
+// "100 GB dat" and "100 GB" name the same volume.
+const key = (name) => productKey(name).replace(/(?<=\d (?:gb|mb)) dat(?= |$)/gu, "");
 const axis = (normalized) => (normalized ? { state: "present", normalized } : null);
 const priceLabel =
   /(?:^|[ (])(?:(?:akční|běžná|původní|standardní|zvýhodněná|měsíční|roční) )?cena(?:[ )]|$)/u;
@@ -73,7 +76,7 @@ export function ownershipIndex(ctx, cards, productKeys, paired, owners) {
     if (product) cardsByProduct.set(product, card);
     register(
       { id: product?.id ?? card.id, name: card.name, evidenceIds: card.evidenceIds },
-      [card.key],
+      [card.key, ...(card.labels ?? [])],
       card.sku,
     );
   }
@@ -99,6 +102,32 @@ export function ownershipIndex(ctx, cards, productKeys, paired, owners) {
     );
   }
 
+  // An offer can call its product by a shorter name, or by the family and the
+  // heading of its card. The name must fit this product and no other one.
+  const known = [...productKeys.keys()]
+    .map((p) => ({ p, name: p.fields.name?.[0]?.value, card: cardsByProduct.get(p) }))
+    .filter((x) => typeof x.name === "string" && x.name.length <= 512 && !ctx.masked(x.name));
+  const partialNames = new Map();
+  function fits({ name, card }, label) {
+    const full = key(name);
+    if (/\d/u.test(label) && omittedWords(label, full)) return true;
+    const heading = card && key(card.name);
+    if (!heading || !heading.includes(" ") || !label.endsWith(" " + heading)) return false;
+    const family = label.slice(0, -heading.length - 1);
+    return full.startsWith(family + " ");
+  }
+  function shortName(label) {
+    if (known.length > 64) return null;
+    if (!partialNames.has(label)) {
+      const owners = known.filter((x) => fits(x, label));
+      const foreign = cards.some(
+        (c) => c.eligibility === "eligible" && !paired.has(c) && key(c.name) === label,
+      );
+      partialNames.set(label, owners.length === 1 && !foreign ? owners[0].p : null);
+    }
+    return partialNames.get(label);
+  }
+
   return function ownership(p, card, offer) {
     const names = offer.fields.name ?? [],
       codes = offer.fields.sku ?? [],
@@ -106,6 +135,7 @@ export function ownershipIndex(ctx, cards, productKeys, paired, owners) {
     const proof = new Set();
     const competing = new Map();
     const problems = new Set();
+    const subjectsOf = new Set();
     let state = "present";
     function reject(reason, conflict = false) {
       problems.add(reason);
@@ -154,6 +184,7 @@ export function ownershipIndex(ctx, cards, productKeys, paired, owners) {
           break;
         }
       }
+      const spoken = clean(value).split(/ [–—-] /u)[0];
       let matched = false,
         partial = explicit;
       for (const label of labels) {
@@ -168,6 +199,12 @@ export function ownershipIndex(ctx, cards, productKeys, paired, owners) {
         if (known) {
           check(known, "name");
           matched = true;
+          if (label === key(spoken)) subjectsOf.add(spoken);
+          continue;
+        }
+        if (shortName(title) === p) {
+          matched = true;
+          if (label === key(spoken)) subjectsOf.add(spoken);
           continue;
         }
         if (stems.get(label.split(" ")[0])?.has(p.id)) partial = true;
@@ -187,6 +224,7 @@ export function ownershipIndex(ctx, cards, productKeys, paired, owners) {
     return {
       state,
       cardName: card.name,
+      subjects: [...subjectsOf],
       offerNames: names.slice(0, 64).map((row) => row.value),
       ...(problems.size
         ? {

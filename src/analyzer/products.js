@@ -2,6 +2,7 @@ import { ownershipIndex } from "./ownership.js";
 import { htmlCards, tableCards, append } from "./html.js";
 import { compareProperties, scalar } from "./properties.js";
 import { compareOffers } from "./offers.js";
+import { shortenedNames } from "./identity.js";
 import { clean, nameKey } from "./values.js";
 
 function aliases(name, pageTitle) {
@@ -101,6 +102,30 @@ function identity(ctx, p, candidates, paired, bySku, conflict) {
   return card;
 }
 
+// A card can carry its product name in a line of its own next to the heading:
+// "Neomezená data a volání" with "Datamanie NEO", "6 GB dat" with
+// "Tarif NEO+ Modrý". It is a name only as a whole and only if it is single.
+function subtitles(ctx, card) {
+  const parent = ctx.raw.nodes[card.headingId]?.parentId;
+  const rows = (ctx.proofs.byCard.get(card.nodeId) ?? []).filter(
+    (r) =>
+      r.headingId === card.headingId &&
+      r.nodeId !== card.headingId &&
+      typeof r.value === "string" &&
+      r.value.length <= 80 &&
+      !r.aggregates?.length &&
+      !r.priceRefs?.length &&
+      ctx.visibility(r) === "eligible" &&
+      !ctx.masked(r.value),
+  );
+  const tariff = /^\d+(?:[,.]\d+)? (?:[mg]b|mb\/s)\b/u.test(card.key)
+    ? rows.filter((r) => /^tarif /u.test(clean(r.value)))
+    : [];
+  if (tariff.length) return tariff.length === 1 ? tariff : [];
+  const beside = rows.filter((r) => parent && ctx.raw.nodes[r.nodeId]?.parentId === parent);
+  return beside.length === 1 ? beside : [];
+}
+
 export function compareProducts(ctx, entities) {
   const byId = new Map(entities.map((e) => [e.id, e]));
   const parents = new Map(),
@@ -144,26 +169,17 @@ export function compareProducts(ctx, entities) {
       evidenceIds: card.evidenceIds,
     });
     append(byName, card.key, card);
-    // A quantity heading may have a separate, explicit tariff subtitle.
-    if (/^\d+(?:[,.]\d+)? (?:[mg]b|mb\/s)\b/u.test(card.key)) {
-      const labels = (ctx.proofs.byCard.get(card.nodeId) ?? []).filter(
-        (r) =>
-          r.headingId === card.headingId &&
-          !r.aggregates?.length &&
-          /^tarif /u.test(clean(r.value)) &&
-          ctx.visibility(r) === "eligible" &&
-          !ctx.masked(r.value),
+    for (const label of subtitles(ctx, card)) {
+      const key = nameKey(label.value);
+      if (key === card.key) continue;
+      card.evidenceIds.push(
+        ctx.evidence(label.occurrenceId.split(":")[0], label, {
+          field: "value",
+          excerpt: label.value,
+        }),
       );
-      if (labels.length === 1) {
-        const label = labels[0];
-        card.evidenceIds.push(
-          ctx.evidence(label.occurrenceId.split(":")[0], label, {
-            field: "value",
-            excerpt: label.value,
-          }),
-        );
-        append(byName, nameKey(label.value), card);
-      }
+      (card.labels ??= []).push(label.value);
+      append(byName, key, card);
     }
     if (card.skus?.size === 1) {
       card.sku = card.skus.values().next().value;
@@ -209,6 +225,21 @@ export function compareProducts(ctx, entities) {
       conflicts.add(p);
     matches.set(p, active);
     for (const c of active) used.set(c, (used.get(c) ?? 0) + 1);
+  }
+  // Names that do not agree word for word: see identity.js. A product with any
+  // exact, ambiguous or conflicting candidate keeps that result.
+  const products = [...matches.keys()];
+  const shortened = shortenedNames(
+    ctx,
+    products.filter((p) => !p.uncertain),
+    cards.filter((c) => c.eligibility !== "excluded"),
+    (p) => scalar(p, "name"),
+    byId,
+  );
+  for (const [p, card] of shortened) {
+    if (matches.get(p).length || used.has(card) || p.fields.sku?.length || card.skus?.size) continue;
+    matches.set(p, [card]);
+    used.set(card, 1);
   }
   const paired = new Map();
   for (const [p, options] of matches) {

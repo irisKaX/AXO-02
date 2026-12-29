@@ -540,6 +540,48 @@ function isSaving(el, node, text, match) {
   );
 }
 
+// Prices outside a known comparison component: the smallest facts that a
+// reader sees as one price are the amount, an optional struck price beside it
+// and an optional time note. Any other word or a second current price means a
+// wider block, whose parts cannot be assigned to this amount.
+const struck = "s,del,.old-price";
+const timeUnit = String.raw`(?:den|dny|dnů|dní|týden|týdny|týdnů|měsíc|měsíce|měsíců|rok|roky|let)`;
+const timeNote = new RegExp(
+  String.raw`^(?:(?:\/ ?)?(?:(?:na|za) )?(?:prvn(?:í|ích) )?(?:\d{1,3} )?${timeUnit}|denně|týdně|měsíčně|ročně)$`,
+  "iu",
+);
+function priceBlock(el, card) {
+  let found = null;
+  for (let n = parent(el), i = 0; n && n !== card && i < 4; n = parent(n), i++) {
+    if (isPrivate(n)) break;
+    const text = flat(content(n));
+    if (text.length > 120) break;
+    const prices = amounts(text);
+    const old = [...Element.prototype.querySelectorAll.call(n, struck)].filter(
+      (x) => !isPrivate(x) && amounts(content(x)).length,
+    );
+    if (
+      old.length > 1 ||
+      prices.length !== old.length + 1 ||
+      prices.some((m) => m.kind === "range" || m.amountStatus)
+    )
+      break;
+    let rest = text;
+    for (const m of prices) rest = rest.replace(m.raw, " ");
+    rest = rest.replace(/\s+/g, " ").trim();
+    if (rest && !timeNote.test(rest)) break;
+    const note =
+      rest &&
+      [...Element.prototype.querySelectorAll.call(n, "*")].find(
+        (x) => !read(x, "firstElementChild") && content(x).replace(/\s+/g, " ").trim() === rest,
+      );
+    // A time note without an element of its own has no separate evidence.
+    if (rest && !note) break;
+    found = { box: n, old: old[0] ?? null, note: note || null };
+  }
+  return found?.old || found?.note ? found : null;
+}
+
 function priceBox(el, index, title, savings, headings) {
   // A question or a section heading is context, not evidence of a product.
   const found = cardFor(el, title);
@@ -572,7 +614,8 @@ function priceBox(el, index, title, savings, headings) {
     el,
     '.d3-tariff__price-comparison__box,.price-box,[itemtype$="/Offer"]',
   );
-  const old = closest(el, "s,del,.old-price");
+  const old = closest(el, struck);
+  const block = !box && !savings && card ? priceBlock(old ?? el, card) : null;
   const label =
     box &&
     Element.prototype.querySelector.call(box, ":scope > .d3-text,.price-label");
@@ -584,23 +627,24 @@ function priceBox(el, index, title, savings, headings) {
       ".d3-tariff__price-comparison__legal",
     );
   const previous =
-    box && Element.prototype.querySelector.call(box, "s,del,.old-price");
+    block?.old ??
+    (box && Element.prototype.querySelector.call(box, struck));
   // Record the markup basis. Do not compare offers or assert commercial validity.
   const paired =
     previous &&
     content(previous).trim() &&
-    closest(el, "strong,ins,.sale-price");
+    (block || closest(el, "strong,ins,.sale-price"));
   return {
     cardId: index.id(card),
     cardDomId: card ? attr(card, "id") : null,
     headingId: index.id(name),
     name: content(name).trim(),
     nameStatus: content(name).trim() ? "known" : "unknown",
-    boxId: index.id(box),
+    boxId: index.id(box ?? block?.box),
     label: content(label).trim(),
     labelId: index.id(label),
-    period: content(period).trim(),
-    periodId: index.id(period),
+    period: content(period ?? block?.note).trim(),
+    periodId: index.id(period ?? block?.note),
     role: savings
       ? "savings"
       : old
@@ -613,7 +657,9 @@ function priceBox(el, index, title, savings, headings) {
       : old
         ? "struck/old-price"
         : paired
-          ? "emphasis-with-old-price"
+          ? block
+            ? "beside-old-price"
+            : "emphasis-with-old-price"
           : null,
     previousId: index.id(previous),
   };

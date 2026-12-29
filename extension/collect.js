@@ -2751,6 +2751,36 @@ var snapshot = (() => {
     }
     return savingBefore.test(neighbour("previousSibling", before)) || savingAfter.test(neighbour("nextSibling", after));
   }
+  var struck = "s,del,.old-price";
+  var timeUnit = String.raw`(?:den|dny|dnů|dní|týden|týdny|týdnů|měsíc|měsíce|měsíců|rok|roky|let)`;
+  var timeNote = new RegExp(
+    String.raw`^(?:(?:\/ ?)?(?:(?:na|za) )?(?:prvn(?:í|ích) )?(?:\d{1,3} )?${timeUnit}|denně|týdně|měsíčně|ročně)$`,
+    "iu"
+  );
+  function priceBlock(el, card2) {
+    let found = null;
+    for (let n = parent(el), i = 0; n && n !== card2 && i < 4; n = parent(n), i++) {
+      if (isPrivate(n)) break;
+      const text = flat(content(n));
+      if (text.length > 120) break;
+      const prices = amounts(text);
+      const old = [...Element.prototype.querySelectorAll.call(n, struck)].filter(
+        (x) => !isPrivate(x) && amounts(content(x)).length
+      );
+      if (old.length > 1 || prices.length !== old.length + 1 || prices.some((m) => m.kind === "range" || m.amountStatus))
+        break;
+      let rest = text;
+      for (const m of prices) rest = rest.replace(m.raw, " ");
+      rest = rest.replace(/\s+/g, " ").trim();
+      if (rest && !timeNote.test(rest)) break;
+      const note = rest && [...Element.prototype.querySelectorAll.call(n, "*")].find(
+        (x) => !read(x, "firstElementChild") && content(x).replace(/\s+/g, " ").trim() === rest
+      );
+      if (rest && !note) break;
+      found = { box: n, old: old[0] ?? null, note: note || null };
+    }
+    return found?.old || found?.note ? found : null;
+  }
   function priceBox(el, index, title, savings, headings) {
     const found = cardFor(el, title);
     const asked = title && (/\?\s*$/.test(content(title)) || closest(el, question) && (!found || Node.prototype.contains.call(found, closest(el, question))));
@@ -2769,28 +2799,29 @@ var snapshot = (() => {
       el,
       '.d3-tariff__price-comparison__box,.price-box,[itemtype$="/Offer"]'
     );
-    const old = closest(el, "s,del,.old-price");
+    const old = closest(el, struck);
+    const block = !box && !savings && card2 ? priceBlock(old ?? el, card2) : null;
     const label = box && Element.prototype.querySelector.call(box, ":scope > .d3-text,.price-label");
     const container = closest(box, ".d3-tariff__price-container");
     const period = container && Element.prototype.querySelector.call(
       container,
       ".d3-tariff__price-comparison__legal"
     );
-    const previous = box && Element.prototype.querySelector.call(box, "s,del,.old-price");
-    const paired = previous && content(previous).trim() && closest(el, "strong,ins,.sale-price");
+    const previous = block?.old ?? (box && Element.prototype.querySelector.call(box, struck));
+    const paired = previous && content(previous).trim() && (block || closest(el, "strong,ins,.sale-price"));
     return {
       cardId: index.id(card2),
       cardDomId: card2 ? attr(card2, "id") : null,
       headingId: index.id(name),
       name: content(name).trim(),
       nameStatus: content(name).trim() ? "known" : "unknown",
-      boxId: index.id(box),
+      boxId: index.id(box ?? block?.box),
       label: content(label).trim(),
       labelId: index.id(label),
-      period: content(period).trim(),
-      periodId: index.id(period),
+      period: content(period ?? block?.note).trim(),
+      periodId: index.id(period ?? block?.note),
       role: savings ? "savings" : old ? "regular" : paired ? "promotional" : "unknown",
-      basis: savings ? "savings-label" : old ? "struck/old-price" : paired ? "emphasis-with-old-price" : null,
+      basis: savings ? "savings-label" : old ? "struck/old-price" : paired ? block ? "beside-old-price" : "emphasis-with-old-price" : null,
       previousId: index.id(previous)
     };
   }
@@ -3076,7 +3107,7 @@ var snapshot = (() => {
   // src/collector/index.js
   function collect() {
     const data = {
-      version: "1.1.4",
+      version: "1.1.5",
       url: location.href,
       time: (/* @__PURE__ */ new Date()).toISOString(),
       source: "Živý DOM",

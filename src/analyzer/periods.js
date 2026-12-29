@@ -114,6 +114,9 @@ function completeDuration(tokens, end) {
   if (!next || frequency(next) || /^[;:!?)]$/.test(next)) return true;
   if (next === "(") return /^(?:sleva|cena|zvýhodnění)$/u.test(tokens[end + 2]);
   if (next === ",") return !/^(?:a|nebo|až|nejméně|nejvýše)$/u.test(tokens[end + 2]);
+  // "… na prvních 6 měsíců v balíčku O2 Spolu" adds a mode, not a condition.
+  if (next === "v") return /^(?:balíčku|rámci|o)$/u.test(tokens[end + 2]);
+  if (next === "o") return tokens[end + 2] === "2";
   if (next === "za") return number(tokens[end + 2]) >= 0 || !!unit(tokens[end + 2]);
   return /^(?:zdarma|samostatně|pro|při|platí|odměna|včetně)$/u.test(next);
 }
@@ -206,6 +209,12 @@ export function period(text) {
     const n = number(prev);
     if (n === 0 || qualified(tokens, i)) return conflict;
     const before = n > 0 ? tokens[i - 2] : prev;
+    // "/ 30 dní" is the rate of a price that lasts thirty days.
+    if (before === "/" && n > 1) {
+      if (!completeDuration(tokens, i)) return conflict;
+      result.push("duration:" + duration(n, u));
+      continue;
+    }
     if (["za", "/"].includes(before) && n <= 1) {
       result.push("billing:1" + u);
       continue;

@@ -33,6 +33,7 @@ const OFFER_RULES = {
   period: "OFFER.PERIOD",
   conditions: "OFFER.CONDITIONS",
   role: "OFFER.ROLE",
+  basis: "OFFER.BASIS",
 };
 // Reference property names to Analyzer keys. An absent entry means that the
 // Analyzer has no rule for the property. That is reported, not hidden.
@@ -315,6 +316,8 @@ function inspect(claim, product, snapshot, report, answer, hit) {
         return /bez /i.test(t) ? "standalone" : /O[₂2] Spolu/i.test(t) ? "o2-spolu" : null;
       if (claim.kind === "role")
         return /akční|zvýhodně/i.test(t) ? "promotional" : /běžn/i.test(t) ? "regular" : null;
+      const next = /(?:^| )od (\d+)\. měs/i.exec(t);
+      if (next) return "from:" + next[1] + "M";
       const m = /prvních (\d+) měs/i.exec(t);
       return m ? "intro:" + m[1] + "M" : /první měs/i.test(t) ? "intro:1M" : null;
     };
@@ -324,7 +327,14 @@ function inspect(claim, product, snapshot, report, answer, hit) {
       sources.length > 0 &&
       actual.length > 0 &&
       snapshot.priceSources.some((p) => owns(p) && hit.context.sourceId === p.occurrenceId) &&
-      [html?.text, sd?.text].every((t, i) => !value(t) || value(t) === [x, y][i].normalized);
+      [html?.text, sd?.text].every((t, i) => {
+        let v = value(t);
+        // The struck price beside "sleva na prvních 6 měsíců" is the price from
+        // the seventh month. The page states that phase only by the first one.
+        const first = !i && /^intro:(\d+)M$/.exec(v ?? "");
+        if (first && value(sd?.text) === "from:" + (Number(first[1]) + 1) + "M") v = value(sd.text);
+        return !v || v === [x, y][i].normalized;
+      });
   }
   return { kept, invalid: !valid };
 }
