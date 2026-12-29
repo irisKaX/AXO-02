@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test tests/*.mjs"
+    "test": "node --test tests/*.mjs",
+    "check:analyzer": "npm test && node --test tests/reference/selftest.mjs tests/reference/regression.mjs && node tests/reference/check.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
