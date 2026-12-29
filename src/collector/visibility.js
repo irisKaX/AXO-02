@@ -48,7 +48,44 @@ export function visibility(index) {
       boxes.set(el, Element.prototype.getBoundingClientRect.call(el));
     return boxes.get(el);
   };
+  // A stack of slides shows only its top one. Compare peers of one kind, their
+  // stacking order says which of them the visitor sees.
+  function coveredByPeer(n, x, y) {
+    const own = style(n),
+      box = parent(n);
+    if (own.zIndex === "auto" || !box) return false;
+    const kind = attr(n, "class")?.trim().split(/\s+/)[0];
+    const peers = read(box, "children");
+    if (!kind || peers.length > 64) return false;
+    let after = false;
+    for (const peer of peers) {
+      if (peer === n) {
+        after = true;
+        continue;
+      }
+      if (attr(peer, "class")?.trim().split(/\s+/)[0] !== kind) continue;
+      const s = style(peer);
+      const above = Number(s.zIndex) - Number(own.zIndex);
+      if (!(above > 0 || (above === 0 && after))) continue;
+      if (s.display === "none" || s.visibility !== "visible" || Number(s.opacity) < 0.9) continue;
+      const r = rect(peer);
+      if (x > r.left && x < r.right && y > r.top && y < r.bottom) return true;
+    }
+    return false;
+  }
   const clips = (v) => ["hidden", "clip", "auto", "scroll"].includes(v);
+  function wordsInside(el, left, top, right, bottom) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const r = range.getBoundingClientRect();
+    return (
+      r.width > 0 &&
+      r.left >= left - 1 &&
+      r.right <= right + 1 &&
+      r.top >= top - 1 &&
+      r.bottom <= bottom + 1
+    );
+  }
   function inspect(el) {
     if (states.has(el)) return states.get(el);
     const b = rect(el);
@@ -63,12 +100,14 @@ export function visibility(index) {
       ariaHidden = false,
       inert = false,
       complexClip = false,
+      covered = false,
       zeroClip = false;
     const css = style(el);
     if (["hidden", "collapse"].includes(css.visibility))
       reasons.push("visibility");
     for (let n = el; n; n = parent(n)) {
       const s = style(n);
+      if (s.zIndex !== "auto") covered ||= coveredByPeer(n, b.left + b.width / 2, b.top + b.height / 2);
       ariaHidden ||= attr(n, "aria-hidden") === "true";
       inert ||= hasAttr(n, "inert");
       if (s.display === "none") reasons.push("display:none");
@@ -180,7 +219,7 @@ export function visibility(index) {
           ? false
           : null;
     const hidden = reasons.length > 0;
-    // Only classify geometry. No claim about occlusion by other layers.
+    // Only classify geometry. Other layers are judged for stacked peers alone.
     const state = collapsed
       ? "collapsed"
       : hidden
@@ -209,7 +248,11 @@ export function visibility(index) {
       viewport,
       ariaHidden,
       inert,
-      occlusion: "unknown",
+      occlusion: covered ? "covered" : "unknown",
+      // The padding of a cell can be cut while its words are whole.
+      ...(clip === "partial" && read(el, "textContent").length < 60
+        ? { textClip: wordsInside(el, left, top, right, bottom) ? "none" : "partial" }
+        : {}),
       rect: [b.x, b.y, b.width, b.height].map(Math.round),
     };
     states.set(el, result);

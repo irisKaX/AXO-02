@@ -18,11 +18,13 @@ function shown(row, width) {
   if (v.hidden !== false) return "HIDDEN";
   if (v.collapsed || v.disclosures.some((d) => d?.collapsed !== false)) return "COLLAPSED";
   if (v.check !== true || v.ariaHidden || v.inert) return "HIDDEN";
-  if (v.clip === "full" || v.clip === "partial") return "CLIPPED";
-  if (v.clip !== "none" || !Array.isArray(v.rect)) return "UNVERIFIED_VISIBILITY";
+  if (v.occlusion === "covered") return "COVERED";
+  const whole = v.clip === "partial" && v.textClip === "none";
+  if (v.clip === "full" || (v.clip === "partial" && !whole)) return "CLIPPED";
+  if ((v.clip !== "none" && !whole) || !Array.isArray(v.rect)) return "UNVERIFIED_VISIBILITY";
   const [x, , w, h] = v.rect;
   if (!(w > 0 && h > 0)) return "HIDDEN";
-  if (Number.isFinite(width) && (x < -1 || x + w > width + 1)) return "OUTSIDE_VIEWPORT";
+  if (!whole && Number.isFinite(width) && (x < -1 || x + w > width + 1)) return "OUTSIDE_VIEWPORT";
   return null;
 }
 
@@ -113,7 +115,7 @@ const priceWords = new Set(
     "první prvních prvním po dobu dph vč včetně samostatně balíčku balíčkem rámci o2 spolu tarif tarifu tarifem tarify " +
     "potom poté pak následně splátka splátky splátek akontace jednorázově jednorázová pronájmu pronájem pronájmy " +
     "licence licenci zařízení teď nyní dnes zaplatíte platíte celkem naše pro nové stávající zákazníky zákazníka " +
-    "před po slevou slevě sleva platí při závazku závazkem kus ks máte nemáte když"
+    "před po slevou slevě sleva platí při závazku závazkem kus ks máte nemáte když paušál paušálu platby měsíční roční denní"
   ).split(" "),
 );
 function foreign(text) {
@@ -122,9 +124,12 @@ function foreign(text) {
     .filter((w) => w && !/^\d+$/u.test(w) && !priceWords.has(w));
 }
 
+const invitation =
+  /^(?:chci|objedn|koupit|kupte|vybrat|vyber|sestav|poříd|zjist|zobraz|přej[ií]t|přejděte|více|spočít|pokračov|mám zájem)/u;
 function modeOf(text) {
   const t = clean(text);
-  if (!t) return null;
+  // "Chci O2 Spolu balíček" is an invitation, not a condition of the price.
+  if (!t || invitation.test(t)) return null;
   if (/samostatně|bez (?:\p{L}+ ){0,2}o2 spolu|(?:když )?nemáte tarif|před o2 spolu/u.test(t))
     return "standalone";
   if (bundleWords.test(t) || /(?:když )?máte tarif/u.test(t)) return "o2-spolu";
@@ -144,7 +149,10 @@ function describe(ctx, row, words, table) {
   const lead = clean(words.before) || clean(words.above);
   const label = clean(table?.variant ?? offer.label);
   const near = [line, label].join(" | ");
-  const every = [near, clean(words.above)].join(" | ");
+  // A line with words of its own does not borrow those of the line above.
+  const every = lettered(words.before + words.after)
+    ? near
+    : [near, clean(words.above)].join(" | ");
   const others = foreign(line);
   let role = "current";
   if (offer.role === "savings" || saving.test(near.replace(/před o2 spolu slevou/gu, "")))
@@ -212,6 +220,40 @@ function tableOf(row) {
 
 const priceRoles = new Set(["current", "promotional"]);
 
+// "Ochranná fólie na míru jen za 149 Kč": a heading that names a thing and its
+// price in one breath. An appeal ("Pořiďte si…") or a starting price is none.
+const named = /^(?=.*\p{L})(.+?)\s*(?:[–—:,-]\s*)?(?:(?:jen|pouze) )?(?:za|[–—:-])\s*$/iu;
+function headline(ctx, row, headingId) {
+  let node = row.nodeId;
+  for (let i = 0; node && node !== headingId && i < 5; i++) node = ctx.raw.nodes[node]?.parentId;
+  if (!node || node !== headingId) return null;
+  const texts = (ctx.byNode.get(node) ?? []).filter((r) => typeof r.value === "string");
+  const text = texts.find((r) => r.priceRefs?.length === 1);
+  const ref = text?.priceRefs[0];
+  if (ref?.sourceId !== row.occurrenceId || !Number.isInteger(ref.offset)) return null;
+  const rest = text.value.slice(ref.offset + (ref.raw?.length ?? 0));
+  const before = text.value.slice(0, ref.offset);
+  const name = named.exec(before)?.[1];
+  if (!name || lettered(rest) || lowest.test(clean(before)) || /^\p{L}+te(?!\p{L})/u.test(name))
+    return null;
+  return name;
+}
+
+// "<s>599 Kč</s> 399 Kč" on one line of a block: the second one is reduced.
+function besideStruck(ctx, item, previous) {
+  let node = item.nodeId;
+  for (let i = 0; node && i < 4; i++) {
+    for (const r of ctx.byNode.get(node) ?? []) {
+      const ids = new Set(r.priceRefs?.map((x) => x?.sourceId));
+      if (ids.size === 2 && ids.has(item.sourceId) && previous.some((p) => ids.has(p.sourceId)))
+        return true;
+      if (ids.size > 2) return false;
+    }
+    node = ctx.raw.nodes[node]?.parentId;
+  }
+  return false;
+}
+
 export function observePrices(ctx) {
   const width = ctx.raw.snapshot.viewport?.width;
   const coverage = { shown: 0, notShown: {}, outsideContent: 0 };
@@ -233,8 +275,10 @@ export function observePrices(ctx) {
     const carded = !!offer.cardId && offer.nameStatus === "known" && !!offer.headingId;
     const kind = table ? "table" : carded ? "card" : block ? "block" : "text";
     const words = wording(ctx, row, table ? row.table.cellId : (offer.cardId ?? block?.id));
-    const { role, from, others } = describe(ctx, row, words, table);
-    const name = table ? table.product : carded ? offer.name : (block?.name ?? null);
+    const { role: said, from, others } = describe(ctx, row, words, table);
+    const title = headline(ctx, row, carded ? offer.headingId : block?.headingId);
+    const role = said === "mention" && title ? "current" : said;
+    const name = table ? table.product : (title ?? (carded ? offer.name : (block?.name ?? null)));
     const amount = decimal(String(row.amount).replace(/\s/gu, ""));
     const item = {
       id: "v" + (list.length + 1),
@@ -282,6 +326,23 @@ export function observePrices(ctx) {
     }
     if (others.length && role === "mention") item.subject = others.slice(0, 12).join(" ");
     list.push(item);
+  }
+  const struck = list.filter((x) => x.role === "previous");
+  for (const item of list)
+    if (item.role === "current" && item.kind === "block" && besideStruck(ctx, item, struck))
+      item.role = "promotional";
+  // Where one offer is paid in instalments, its other monthly amount is one too
+  // ("pro naše zákazníky"). A sum of savings is not an offer.
+  const parts = new Set(
+    list.filter((x) => x.role === "instalment" && x.product.cardId).map((x) => x.product.cardId),
+  );
+  for (const item of list) {
+    if (!item.current) continue;
+    if (parts.has(item.product.cardId) && item.period.normalized === "billing:1M")
+      item.role = "instalment";
+    else if (saving.test(clean(item.product.name))) item.role = "mention";
+    else continue;
+    item.current = false;
   }
   // Several current prices of one product need words that tell them apart.
   const groups = new Map();

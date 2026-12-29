@@ -226,6 +226,52 @@ test("contradictory validity keeps the card price and reports both sources", asy
   assert.equal(conflict?.status, "UNKNOWN");
 });
 
+// --------------------------------- found by the first control pages of #11
+const block = (title, body) => `<div class="item"><div><h3>${title}</h3>${body}</div></div>`;
+test("only the top one of stacked slides is shown", async () => {
+  const slide = (z, name, amount) =>
+    `<div class="slide" style="position:absolute;top:${8 - z}px;left:0;width:300px;height:200px;background:#fff;z-index:${z}">${card(name, prices(box(`${amount} Kč`, "samostatně")))}</div>`;
+  const stack = (a, b) => page(family, `<div style="position:relative;height:260px">${slide(a, "Základ", 217)}${slide(b, "Rodina", 431)}</div>`);
+  assert.deepEqual(current(await open(stack(2, 1))).map((x) => x[3]), [217]);
+  assert.deepEqual(current(await open(stack(1, 2))).map((x) => x[3]), [431]);
+  // Peers side by side do not cover each other.
+  const beside = stack(2, 1).replace("left:0;width:300px;height:200px;background:#fff;z-index:1", "left:400px;width:300px;height:200px;z-index:1");
+  assert.deepEqual(current(await open(beside)).map((x) => x[3]), [217, 431]);
+});
+test("a cell whose padding is cut is shown, a cell whose words are cut is not", async () => {
+  const table = (width) => page(family, `<div style="overflow-x:scroll;width:${width}px"><table style="border-spacing:0"><tr><th style="width:120px;min-width:120px;padding:0">Tarif</th><th style="padding:0 80px 0 0;min-width:120px">Samostatně</th></tr><tr><th>Základ</th><td>217 Kč</td></tr></table></div>`);
+  assert.deepEqual(current(await open(table(220))).map((x) => x[3]), [217]);
+  assert.deepEqual(current(await open(table(130))), []);
+});
+test("an invitation to a bundle is not a condition of the price", async () => {
+  const report = await open(page(family, card("Dvojbalení", `<div class="d3-tariff__price-container"><strong>od 617 Kč</strong></div><a href="/x">Chci O₂ Spolu balíček</a>`)));
+  assert.equal(only(report, 617).variant.mode, null);
+});
+test("instalments, a deposit and an outright price of one device keep their roles", async () => {
+  const report = await open(page(family, block("Televize 40", `<p>9 170 Kč / plná cena</p><p>8 230 Kč / akční cena</p><p>141 Kč / splátka po dobu 60 měsíců</p><p>pro naše 113 Kč měsíčně</p><p>1 000 Kč / akontace</p>`)));
+  assert.deepEqual([141, 113, 1000].map((a) => only(report, a).role), ["instalment", "instalment", "one-time"]);
+  assert.equal(only(report, 8230).role, "promotional");
+  assert.deepEqual(current(report).map((x) => x[3]), [8230]);
+});
+test("a summary of savings offers nothing", async () => {
+  const report = await open(page(family, block("Měsíční úspora s balíčkem", "<p>Rodina</p><p>431 Kč</p>")));
+  assert.deepEqual(current(report), []);
+});
+test("a reduced price beside a struck one in a plain block is promotional", async () => {
+  const report = await open(page(family, block("Rychlý drát", "<p><s>610 Kč</s> <b>410 Kč</b> / měsíc</p>")));
+  assert.deepEqual(current(report).map((x) => x.slice(2, 4)), [["promotional", 410]]);
+});
+test("a heading can name a thing with its price, an appeal cannot", async () => {
+  const text = "<p>Vyrobíme ji na počkání.</p>";
+  assert.deepEqual(current(await open(page(family, card("Obal na míru jen za 163 Kč", text)))).map((x) => [x[0], x[3]]), [["Obal na míru", 163]]);
+  for (const title of ["Pořiďte si obal za 163 Kč", "Obaly už od 163 Kč"])
+    assert.deepEqual(current(await open(page(family, card(title, text)))), []);
+});
+test("a monthly fee without a price block is a price", async () => {
+  const report = await open(page(family, card("Brána Extra", "<p>Bez volných zpráv</p><p>měsíční paušál za 7 Kč bez DPH</p>")));
+  assert.deepEqual(current(report).map((x) => [x[0], x[3]]), [["Brána Extra", 7]]);
+});
+
 // ----------------------------- four static counters of #9, now with a motion
 const animate = (tab, from, to) =>
   tab.evaluate(
