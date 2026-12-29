@@ -272,6 +272,73 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
       .sd-card, #pg-detail, .hd-counts, .im-card, .im-stats button) { outline: 1px solid CanvasText; }
 }
 </style>
+<style id="axo-metadata">
+.md.ov{grid-template-columns:21% minmax(0,1fr);grid-template-rows:minmax(0,1fr);--md-blue:#075bed;--md-rule:#e3e3ea;--md-dim:#56565f}
+.md .ovmain{display:block;min-width:0;min-height:0}
+.md aside{min-height:0;overflow:auto}
+.md-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;gap:1.2em;font-size:clamp(14px,calc(12 * var(--u)),17px);line-height:1.45;color:#1d1d2b}
+.md-panel{padding:1.35em;background:white;box-shadow:var(--axo-card-shadow);border-radius:calc(11 * var(--u));min-width:0}
+.md-grid h2{display:flex;align-items:center;gap:.6em;margin:0;font-size:1.09em;font-weight:650;line-height:1.3}
+.md-grid h2 svg{color:var(--md-blue);font-size:1.08em}
+.md-field + .md-field{border-top:1px solid var(--md-rule);padding-top:1.5em;margin-top:1.5em}
+.md-field{--meter:var(--md-blue)}
+.md-field.short{--meter:#ae6200}
+.md-field.long{--meter:#cc1745}
+.md-value{display:flex;justify-content:space-between;align-items:flex-start;gap:.7em;margin:.92em 0 1.15em}
+.md-value p{color:inherit;margin:0;font-size:1.08em;overflow-wrap:anywhere}
+.md-field:first-child .md-value p{font-weight:600}
+.md-copy{position:relative;display:grid;place-items:center;flex:none;padding:0;width:2.1em;height:2.1em;margin:-.3em -.24em 0 0;color:#52525b;border:0;background:transparent;font-size:1.05em}
+.md-copy:hover,.md-copy:focus-visible{color:#6032d9;background:#f3efff}
+.md-feedback:not(:empty){position:absolute;bottom:calc(100% + 4px);right:0;color:white;background:#292638;border-radius:6px;padding:.42em .72em;font-size:13px;white-space:nowrap;pointer-events:none}
+.md-count,.md-scale,.md-robots div{display:flex;align-items:baseline;justify-content:space-between;gap:.5em}
+.md-count,.md-scale,.md-robots dt{color:var(--md-dim);font-size:.94em}
+.md-count strong{margin-left:.35em;font-size:1.8em;line-height:1.1;color:var(--meter)}
+.md-count b{font-weight:600;text-align:right;color:var(--meter)}
+.md-track{position:relative;height:.56em;margin:.68em 0 .58em;border-radius:1em;background:repeating-linear-gradient(120deg,#fff8 0 3px,transparent 3px 7px),color-mix(in srgb,var(--meter) 32%,white)}
+.md-bar{background:var(--meter);height:100%;width:var(--value);border-radius:inherit}
+.md-track::before,.md-track::after{content:"";position:absolute;top:50%;transform:translate(-50%,-50%)}
+.md-track::before{left:var(--min);height:1em;width:2px;background:#242538}
+.md-track::after{left:var(--value);height:.94em;width:.94em;background:white;border:.19em solid var(--meter);border-radius:50%}
+.md-scale{position:relative;line-height:1.3}
+.md-scale span:nth-child(2){position:absolute;left:var(--min);transform:translateX(-50%);white-space:nowrap}
+.md-right{display:grid;gap:1.2em;min-width:0}
+.md-right h2{font-size:1.02em}
+.md-serp h2{padding-bottom:.92em;border-bottom:1px solid var(--md-rule)}
+.md-source{display:flex;align-items:center;gap:.72em;margin:1.05em 0 .75em;line-height:1.35}
+.md-source svg{font-size:1.75em;color:#505058}
+.md-source small{display:block;margin-top:.18em;color:#55565d;font-size:.88em;overflow-wrap:anywhere}
+.md-result{text-wrap:balance;color:#1a0dab;font-size:1.35em;line-height:1.28;margin:0 0 .4em;overflow-wrap:anywhere}
+.md-snippet{margin:0;font-size:.92em;line-height:1.44;color:#45464c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.md-robots{margin:.75em 0 0}
+.md-robots div{padding:.62em 0}
+.md-robots div+div{border-top:1px solid var(--md-rule)}
+.md-robots div:last-child{padding-bottom:0}
+.md-robots dd{text-align:right;margin:0;font-size:.91em;font-weight:500}
+.md-robots code{color:#5532b8;font:500 .98em ui-monospace,Menlo,monospace}
+@media(max-width:1100px){
+  .md-grid{gap:1em;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .md-panel{padding:1.1em}
+  .md .ovhead p{font-size:14px}
+}
+@media(max-width:900px){
+  .md.ov{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .md.ov aside{display:flex;align-items:center;overflow-x:auto;border-bottom:1px solid var(--md-rule);padding:6px 12px;gap:4px}
+  .md.ov aside button{width:auto;white-space:nowrap;font-size:13px;height:32px}
+  .md.ov aside h3,.md.ov aside label,.md .ovdate{display:none}
+  .md.ov .ovmain{padding:18px 14px}
+  .md .ovhead h1{font-size:26px}
+}
+@media(max-width:720px){
+  .md-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:775px) and (min-width:721px){
+  .md-right{gap:1em}
+  .md-right .md-panel{padding-block:1.04em}
+  .md-robots div{padding-block:.52em}
+  .md-robots div:last-child{padding-bottom:0}
+}
+.md-field:last-child .md-scale span:nth-child(2){left:min(var(--min),100% - 6.7em)}
+</style>
 <style id="axo-links">
 /* Page Inspector – Odkazy */
 .lk.ov{--violet:#7047eb;--ink:#26252e;--muted:#676774;--line:#e7e7ed;grid-template-columns:21% minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
@@ -868,7 +935,77 @@ let demoPrice='Akční cena',demoOffer='Samostatně';const socialBrandPaths={"Fa
 let pgSelected=0;
 function pgSelect(i){pgSelected=i;document.querySelectorAll('.pg-node').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)});const n=tariffs[i],channels=[69,108,104,156][i];const groups=[['Identita produktu',[['Název (name)','Oneplay tarif '+n],['Typ','Product'],['Popis (description)','Tarif '+n+' zahrnuje televizní kanály a videotéku Oneplay.'],['Typ tarifu',i===0?'Základní tarif internetové televize Oneplay.':'Tarif internetové televize Oneplay.']]],['Obsah a služby',[['Počet kanálů',channels+' televizních kanálů'],['Sportovní obsah',i===0?'Součástí jsou základní sportovní kanály.':''],['Videotéka Oneplay','Videotéka originální tvorby Oneplay.'],['Zpětné přehrávání','Pořady lze sledovat až 7 dní zpětně.']]],['Sledování a dostupnost',[['Sledování na zařízeních','Televize, mobil, tablet i počítač.'],['Rodinné sledování','Po aktivaci doplňku lze sledovat na více zařízeních současně.'],['Dostupnost','V České republice s internetovým připojením.'],['Změna tarifu','Tarif lze změnit nebo zrušit v aplikaci Moje O2.']]]];document.querySelector('#pg-detail').innerHTML=`<div class="pg-detailhead"><div><small>VLASTNOSTI PRODUKTU</small><h3>${n}</h3></div><span>Product</span></div>${groups.map(([g,rows])=>`<div class="pg-group"><h4>${g}</h4>${rows.filter(r=>r[1]).map(([k,v])=>`<div class="pg-row"><span>${k}</span><div>${v}${k==='Počet kanálů'?`<small class="${i===1?'red':'green'}">${i===1?'! Na webu 110 kanálů':'<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg> Shoda s webem'}</small>`:''}</div></div>`).join('')}</div>`).join('')}`;}
 function structuredScreen(){section='Strukturovaná data';const old=app.querySelector('.sd-screen .ovmain')?.scrollTop||0;const seg=(label,values,current,key)=>`<div><label>${label}</label><div class="price-seg">${values.map(x=>`<button class="${x===current?'selected':''}" aria-pressed="${x===current}" onclick="${key}='${x}';structuredScreen()">${x}</button>`).join('')}</div></div>`;const data=tariffs.map((name,i)=>{const p=prices[i]+(sdPrice==='Běžná cena'?50:0)-(sdOffer==='O2 Spolu'?50:0);return {name,p,q:i===3?null:p+(i===2?50:0),rows:[['TV kanály',[69,110,104,156][i],[69,108,104,156][i]],['Počet zařízení',i===3?3:1,i===3?3:1],['Platnost nabídky','31. 12.','31. 12.']]}});const schema={'@context':'https://schema.org','@type':'ProductGroup',name:'Oneplay',productGroupID:'oneplay',brand:{'@type':'Brand',name:'O2'},hasVariant:data.map(x=>({'@type':'Product',name:x.name,...(x.q===null?{}:{offers:{'@type':'Offer',price:x.q,priceCurrency:'CZK'}})}))};const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');app.innerHTML=`<div class="layout ov sd-screen"><!-- shared navigation -->${sideNav(section)}<div class="ovmain"><div class="ovhead"><div><h1>Strukturovaná data</h1><p>Porovnej informace o produktech a nabídkách<br>s údaji ve strukturovaných datech.</p></div><div class="ovdate"><small>Analyzováno</small>22. 12. 2026, 13:34</div></div><div class="price-filters">${seg('Typ nabídky',['Samostatně','O2 Spolu'],sdOffer,'sdOffer')}${seg('Typ ceny',['Běžná cena','Akční cena'],sdPrice,'sdPrice')}</div><div class="sd-grid">${data.map(({name,p,q,rows})=>{let c=q===null?'orange':q!==p?'red':'green';let issue=rows.find(r=>r[1]!==r[2]);return `<article class="sd-card"><div class="sd-cardhead"><h2>${name}</h2><small>Product / Offer</small></div><div class="sd-pair"><div><small>Na stránce</small><b>${p} Kč</b><div class="${c}">${q===null?'! Chybí cena':p===q?'<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg> Shoda ceny':'! Nesoulad ceny'}</div></div><div><small>Strukturovaná data</small><b class="${q===null?'missing':q!==p?'red':''}">${q===null?'Nenalezeno':q+' Kč'}</b></div></div><table><thead><tr><th>Parametr</th><th>Web</th><th>Data</th><th></th></tr></thead><tbody>${rows.map(([k,a,b])=>`<tr><td>${k}</td><td>${a}</td><td class="${a!==b?'red':''}">${b}</td><td class="${a===b?'green':'red'}">${a===b?'<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>':'<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>'}</td></tr>`).join('')}</tbody></table><div class="sd-result ${c!=='green'?c:issue?'red':'green'}">${q===null?'! Chybí cena ve strukturovaných datech':p!==q?'! Nesoulad ceny – rozdíl '+Math.abs(q-p)+' Kč':issue?'<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg> Nesoulad v počtu TV kanálů':'<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg> Všechny porovnané údaje se shodují'}</div></article>`}).join('')}</div><section class="sd-section pg-section"><div class="pg-heading"><div><h2>ProductGroup</h2><p>Oneplay <span>·</span> O2 <span>·</span> 4 varianty <span>·</span> ID: oneplay</p></div><span class="green"><svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg> 4/4 propojeno</span></div><div class="pg-root">Oneplay <small>ProductGroup</small></div><div class="pg-tree">${tariffs.map((n,i)=>`<button class="pg-node ${i===pgSelected?'on':''}" aria-pressed="${i===pgSelected}" onclick="pgSelect(${i})"><b>${n}</b><small><svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg> Propojeno</small></button>`).join('')}</div><div id="pg-detail"></div></section><section class="sd-section sd-types"><h2>Další strukturovaná data</h2><p>FAQPage, BreadcrumbList a další nalezené typy.</p><details><summary>FAQPage</summary><p>Otázky a odpovědi</p></details><details><summary>BreadcrumbList</summary><p>O2 › Oneplay</p></details><details><summary>JSON-LD · ProductGroup</summary><pre>${esc(JSON.stringify(schema,null,2))}</pre></details></section></div></div>`;pgSelect(pgSelected);app.querySelector('.sd-screen .ovmain').scrollTop=old;}
-function metadataScreen(){const card=(n,sub,value,min,max,end)=>{let len=Array.from(value).length,ok=len>=min&&len<=max,color=ok?'#00864a':len>max?'#e50038':'#b87800';return `<article class="meta-card"><div class="meta-top"><h2>${n}</h2><strong style="color:${color}">${ok?'Optimální délka':len>max?'Příliš dlouhý text':'Příliš krátký text'}</strong></div><div class="meta-muted">${sub}</div><div class="meta-value">${value}</div><div class="meta-top"><span class="meta-muted">Počet znaků</span><strong style="color:${color}">${len} znaků</strong></div><div class="meta-track"><div class="meta-fill" style="width:${Math.min(100,len/end*100)}%;background:${color}"></div><i class="meta-tick" style="left:${min/end*100}%"></i><i class="meta-tick" style="left:${max/end*100}%"></i></div><div class="meta-scale"><span style="left:0;transform:none">0</span><span style="left:${min/end*100}%">Min. ${min}</span><span style="left:${max/end*100}%">Opt. max. ${max}</span><span style="right:0;transform:none">${end}</span></div></article>`};app.innerHTML=`<div class="layout ov meta-screen">${sideNav('Metadata')}<div class="ovmain"><div class="ovhead"><div><h1>Metadata</h1><p>Zkontroluj titulek a popis stránky pro vyhledávače.</p></div><div class="ovdate"><small>Analyzováno</small>22. 12. 2026, 13:34</div></div>${card('Title','Titulek stránky',metaTitle,30,60,80)}${card('Meta description','Popis stránky pro vyhledávače',metaDescription,120,160,200)}<p class="meta-muted">Doporučené rozsahy délky.</p></div></div>`;
+function metadataScreen(){
+  const icons = {
+    title:'<path d="M4 7V4h16v3M12 4v16m-4 0h8"/>',
+    description:'<path d="M4 5h16M4 12h11M4 19h16"/>',
+    copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/>',
+    search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+    globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a16 16 0 0 1 0 20 16 16 0 0 1 0-20Z"/>',
+    robots:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4H8M2 14h2m16 0h2M9 13v2m6-2v2"/>'
+  };
+  const icon = key => `<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`;
+  const field = (name, value, min, max) => {
+    const count = Array.from(value).length;
+    const state = count < min ? 'short' : count > max ? 'long' : '';
+    const status = state === 'short' ? 'Příliš krátký text' : state === 'long' ? 'Příliš dlouhý text' : 'V rozmezí';
+    return `<section class="md-field ${state}" style="--min:${100*min/max}%;--value:${Math.min(100,100*count/max)}%">
+      <h2>${icon(name.toLowerCase())}${name}</h2>
+      <div class="md-value"><p>${value}</p>
+        <button class="md-copy" aria-label="Kopírovat ${name}" title="Kopírovat ${name}">${icon('copy')}<span class="md-feedback" role="status"></span></button>
+      </div>
+      <div class="md-count"><span>Počet znaků <strong>${count}</strong></span><b>${status}</b></div>
+      <div class="md-track" aria-hidden="true"><div class="md-bar"></div></div>
+      <div class="md-scale"><span>0</span><span>min. ${min}</span><span>max. ${max}</span></div>
+    </section>`;
+  };
+  app.innerHTML = `<div class="layout ov md">${sideNav('Metadata')}
+    <div class="ovmain">
+      <div class="ovhead">
+        <div><h1>Metadata</h1><p>Zkontroluj titulek, popis a náhled stránky ve vyhledávání.</p></div>
+        <div class="ovdate"><small>Analyzováno</small>22. 12. 2026, 13:34</div>
+      </div>
+      <div class="md-grid">
+        <div class="md-panel">
+          ${field('Title',metaTitle,30,60)}
+          ${field('Description',metaDescription,120,160)}
+        </div>
+        <div class="md-right">
+          <section class="md-panel md-serp">
+            <h2>${icon('search')}Orientační SERP náhled</h2>
+            <div class="md-source">${icon('globe')}<div>o2.cz<small>https://www.o2.cz › osobni › oneplay</small></div></div>
+            <p class="md-result">${metaTitle}</p>
+            <p class="md-snippet">${metaDescription}</p>
+          </section>
+          <section class="md-panel">
+            <h2>${icon('robots')}Robots</h2>
+            <dl class="md-robots">
+              <div><dt>Indexace</dt><dd><code>index · výchozí</code></dd></div>
+              <div><dt>Sledování odkazů</dt><dd><code>follow · výchozí</code></dd></div>
+              <div><dt>Meta robots</dt><dd>nenalezeno</dd></div>
+              <div><dt>X-Robots-Tag</dt><dd>nezjištěno</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  app.querySelectorAll('.md-copy').forEach(button => {
+    const feedback = button.querySelector('.md-feedback');
+    let timeout;
+    button.onclick = async () => {
+      const value = button.previousElementSibling;
+      try {
+        await navigator.clipboard.writeText(value.textContent);
+        feedback.textContent = 'Zkopírováno';
+      } catch {
+        window.getSelection().selectAllChildren(value);
+        feedback.textContent = 'Zkopíruj výběr ručně';
+      }
+      clearTimeout(timeout);
+      timeout = setTimeout(() => feedback.textContent = '', 2000);
+    };
+  });
 }
 function socialScreen(){
   app.innerHTML=`<div class="layout ov meta-screen social-screen">${sideNav('OG Social')}
