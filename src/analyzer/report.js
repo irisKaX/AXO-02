@@ -29,6 +29,7 @@ const strings = (list, fallback = []) =>
 const formats = new Map([
   ["1.1.2", "1.0"],
   ["1.1.3", "1.0"],
+  ["1.1.4", "1.0"],
 ]);
 function supported(request) {
   const d = request?.snapshot;
