@@ -5,6 +5,7 @@ import {evaluate} from './lib/evaluate.mjs'
 import assert from 'node:assert/strict'
 import {test,after} from 'node:test'
 const b=await launch(),c=await loadCollector("git:5007156"),a=await loadAnalyzer(".")
+const ref=(await loadPages(new URL("./pages/",import.meta.url))).find(x=>x.page==="hbo-max");
 after(()=>b.close())
 async function capture(html,collector=c,v="desktop"){
  const o=await openFixture(b,v,html,"/osobni/test")
@@ -65,7 +66,6 @@ test("standalone and bundle survive equal amounts and reversed declarations",asy
 })
 import {loadPages} from "./lib/reference.mjs"
 const edit=(s,f)=>{let r=structuredClone(s),block=r.blocks.find(x=>x.kind==='JSON-LD'),data=JSON.parse(block.raw);f(data.hasVariant);block.raw=JSON.stringify(data);return r};
-const ref=(await loadPages(new URL('./pages/',import.meta.url))).find(x=>x.page==='hbo-max');
 for(const gap of [""," "]){
 const campaign=true
  let markup='',products=[];
@@ -96,3 +96,12 @@ for(let i=0;i<products.length;i++)for(let j=0;j<products[i].offers.length;j++){
 }
 })
 }
+test("two phases require consecutive terms and independent source roles",async()=>{
+ const item=sample("n5-price-after-discount")
+ const s=await capture(item.html)
+ assert.equal(amounts(s).filter(x=>x.status==="PASS").length,2)
+ const changed=edit(s,v=>v[0].offers[1].price="600")
+ assert.equal(amounts(changed).filter(x=>x.status==="FAIL").length,1)
+ const gap=edit(s,v=>v[0].offers[1].name="Maxi – běžná cena od 9. měsíce")
+ assert.ok(!amounts(gap).some(x=>x.status==="PASS"&&x.actual.normalized==="599"))
+})
