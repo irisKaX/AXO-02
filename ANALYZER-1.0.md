@@ -1,9 +1,9 @@
 # AXO Analyzer 1.0
 
 Samostatné synchronní jádro pro [schválené zadání](https://github.com/irisKaX/AXO-02/issues/4#issuecomment-7957986924) a [akceptační sadu](https://github.com/irisKaX/AXO-02/issues/4#issuecomment-7957592486).
-Výchozí [Collector 1.1.2](https://github.com/irisKaX/AXO-02/tree/50071564433da9672383527525a92081609f3201) zůstává jediným zdrojem dat. Tato změna nezapojuje jádro do rozšíření. Dosavadní Inspector, HTTP kontroly, oprávnění a sestavení zůstávají beze změny.
+Výchozí [Collector 1.1.2](https://github.com/irisKaX/AXO-02/tree/50071564433da9672383527525a92081609f3201) a kompatibilní 1.1.3 jsou podporované zdroje snímků. Tato změna nezapojuje jádro do rozšíření. Dosavadní Inspector, HTTP kontroly, oprávnění a sestavení zůstávají beze změny.
 
-Aktuální opravy, postup nezávislého ověření a měření shrnuje [druhé review](#druhé-review-a-analyzer-102).
+Aktuální [kandidát 1.0.3 a podmínky jeho převzetí](ANALYZER-1.0.3.md) navazují na [druhé review](#druhé-review-a-analyzer-102).
 
 ## Volání
 
@@ -42,7 +42,7 @@ Vše kromě `inputVersion` a `snapshot` je volitelné. Verze pravidel a politiky
 
 ## Jak číst report
 
-- `outputVersion` je `1.0`, `analyzerVersion` je `1.0.2`. Report uvádí verze Collectoru, pravidel a politiky, nastavení, přijatá měření, rozsah snímku a diagnostiku. `UNSUPPORTED_INPUT` znamená konec bez věcných závěrů. Poškození jednotlivého záznamu nebo etapy omezí závěry v dotčené oblasti.
+- `outputVersion` je `1.0`, `analyzerVersion` je `1.0.3`. Report uvádí verze Collectoru, pravidel a politiky, nastavení, přijatá měření, rozsah snímku a diagnostiku. `UNSUPPORTED_INPUT` znamená konec bez věcných závěrů. Poškození jednotlivého záznamu nebo etapy omezí závěry v dotčené oblasti.
 - `coverage` uvádí počty řádků podle použitelnosti jako **viditelná HTML reference**. Skrytý prvek v hlavičce může být platným metadatem. Inventuru původních řádků, odkazů a obrázkových variant dál poskytuje vstupní snímek.
 - `entities` a `relations` popisují deklarace a propojení s kartami. `claims` obsahují odvozená tvrzení, původ a použitelnost. `evidence` ukazuje na výskyt, uzel, pole a podle druhu dat na JSON Pointer nebo index v `blocks[].evidence`. Pro absenci se eviduje kontrolovaný rozsah. Zkrácený výřez má nejvýše 240 jednotek UTF-16.
 - `results` obsahuje jeden záznam na výsledek pravidla. `sections` odkazují na jeho ID, součet `totals` počítá každé ID jednou. Žádné skóre ani automatické zásahy. `status` popisuje splnění podmínky, `severity` důležitost a `basis` původ pravidla. `FAIL` s úrovní `info` nebo `warning` je u délky redakční doporučení. Závažné chyby lze filtrovat přes `status === "FAIL" && severity === "error"`.
