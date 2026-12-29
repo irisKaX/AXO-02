@@ -1,6 +1,25 @@
 import { attr, hasAttr, matches, parent, read } from "./dom.js";
 import { alphaOf, occlusion } from "./occlusion.js";
 
+// Letters without a colour of their own can still be painted: by an outline, by
+// a shadow, or by the background of the text or of an ancestor cut to its shape
+// (O2 writes its highlighted prices as a gradient this way).
+function otherInk(el, css) {
+  if (parseFloat(css.webkitTextStrokeWidth) > 0 && alphaOf(css.webkitTextStrokeColor) >= 0.05)
+    return true;
+  if (css.textShadow && css.textShadow !== "none") return true;
+  for (let n = el; n; n = parent(n)) {
+    if (read(n, "nodeType") !== 1) continue;
+    const s = n === el ? css : getComputedStyle(n);
+    if (
+      /\btext\b/.test(s.webkitBackgroundClip || s.backgroundClip) &&
+      (s.backgroundImage !== "none" || alphaOf(s.backgroundColor) >= 0.05)
+    )
+      return true;
+  }
+  return false;
+}
+
 // CSS 2 §11.1.1: overflow does not clip a descendant whose containing
 // block is the viewport or a more distant ancestor. A transformed ancestor
 // can establish a containing block even for a fixed-position descendant.
@@ -166,7 +185,8 @@ export function visibility(index) {
     }
     if (alpha < 0.05 && !reasons.includes("opacity:0")) reasons.push("opacity");
     // Text painted with no ink: a transparent colour or no size.
-    if (alphaOf(css.webkitTextFillColor || css.color) < 0.05) reasons.push("transparent-text");
+    if (alphaOf(css.webkitTextFillColor || css.color) < 0.05 && !otherInk(el, css))
+      reasons.push("transparent-text");
     if (parseFloat(css.fontSize) < 1) reasons.push("font-size:0");
     const check = rendered(el);
     const hasBox = b.width > 0 && b.height > 0;

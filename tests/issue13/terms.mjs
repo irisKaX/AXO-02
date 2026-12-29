@@ -128,6 +128,17 @@ test("05 a heading that explains something is no product", async () => {
   const { report } = await read(page(`<article><h2>Jak platit</h2><p>317 Kč měsíčně</p></article>`));
   assert.ok(!report.visiblePrices.some((v) => v.product.name === "Jak platit" && v.status === "READ"));
 });
+test("04 a number of messages in the name of a tariff is no unit", async () => {
+  const { report } = await read(page(`<div class="d3-tariff"><h3>Machine 120 SMS</h3><p>69 Kč měsíčně</p></div>`, data(["Machine 120 SMS", 69])));
+  assert.deepEqual(verdicts(report), [[69, "structured", "PASS", 69]]);
+});
+test("05 the contents of a tariff named by its card title stay its price", async () => {
+  const card = (title) => `<div class="d3-tariff"><h3>${title}</h3><p>499 Kč měsíčně</p></div>`;
+  for (const [title, product] of [["Co získáte v tarifu pro seniory", "Co získáte v tarifu pro seniory"], ["Co je potřeba k objednávce", null]]) {
+    const { report } = await read(page(card(title)));
+    assert.deepEqual(report.visiblePrices.map((v) => v.product.name), [product]);
+  }
+});
 test("05 both ends of a range in words", async () => {
   const { snapshot } = await read(page(card(box("317 až 480 Kč"))));
   assert.deepEqual(snapshot.priceSources.map((s) => [s.kind, s.amount, s.endAmount]), [["range", "317", "480"]]);

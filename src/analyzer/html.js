@@ -309,12 +309,14 @@ export function tableCards(ctx, names) {
   for (const p of ctx.raw.priceSources) {
     const t = p.table;
     if (!t?.tableId) continue;
-    const col = header(t, "column");
-    if (!col) continue;
     const g = groups.get(t.tableId) ?? { dates: new Set(), proofs: new Set() };
     groups.set(t.tableId, g);
+    // What kind of table it is does not depend on how far it is scrolled: on a
+    // phone the column of savings waits beside the screen.
+    if (/^úspor/u.test(clean(t.column))) g.savings = true;
+    const col = header(t, "column");
+    if (!col) continue;
     const label = clean(col.value);
-    if (/^úspor/u.test(label)) g.savings = true;
     if (/cena od /u.test(label)) {
       const date = parseCzechDate(label.split("cena od ")[1]);
       g.dates.add(date?.normalized);

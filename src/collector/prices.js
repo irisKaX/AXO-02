@@ -231,10 +231,12 @@ const sectionName =
   /(?:^|[^a-z])(?:plat(?:b[aeuy]|eb|ebni\w*)|splat\w+|doruc\w+|doprav\w*|dodan\w+|dodac\w+|postovn\w+|poplat\w+|kauc\w+|instalac\w+|aktivac\w+|zrizen\w+|vracen\w+|reklamac\w+|zaruk\w+|podmin\w+|moznost\w*|zpusob\w*|servis\w*|faktur\w+|payments?|deliver\w+|shipping|terms|conditions|fees?|installation|activation|returns?|warranty)(?:[^a-z]|$)/;
 // "Jak platit", "Proč zrovna my": an explanation, not something for sale.
 const explaining = /^\s*(?:jak|proc|kde|kdy|kdo|kolik|co|how|why|where|when|what)\s/;
+// "Co získáte v tarifu pro seniory" is the title of a card and names its tariff.
+const contents = /^\s*co (?:ziska|dostane|obsahuje|zahrnuje|najde)\w*\s.*\b(?:tarif|balic|sluzb|predplatn|program)\w*\s+\S/;
 const plain = (text) => text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
 function isSection(h) {
   const text = plain(content(h));
-  return sectionName.test(text) || explaining.test(text);
+  return sectionName.test(text) || (explaining.test(text) && !contents.test(text));
 }
 
 // Which headings of a block name an offer? Collect evidence for all of them at
@@ -791,7 +793,10 @@ function priceBox(el, index, title, savings, headings, crossed) {
   // A subordinate title needs independent evidence: its own price subheading
   // or its place among the offers of a group. See offerTitles.
   let name = card ? title : null;
-  if (name && explaining.test(plain(content(name)))) name = null;
+  if (name) {
+    const text = plain(content(name));
+    if (explaining.test(text) && !contents.test(text)) name = null;
+  }
   // The only heading of a card needs no comparison with others.
   if (
     name &&

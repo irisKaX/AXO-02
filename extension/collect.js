@@ -2315,6 +2315,18 @@ var snapshot = (() => {
   }
 
   // src/collector/visibility.js
+  function otherInk(el, css) {
+    if (parseFloat(css.webkitTextStrokeWidth) > 0 && alphaOf(css.webkitTextStrokeColor) >= 0.05)
+      return true;
+    if (css.textShadow && css.textShadow !== "none") return true;
+    for (let n = el; n; n = parent(n)) {
+      if (read(n, "nodeType") !== 1) continue;
+      const s2 = n === el ? css : getComputedStyle(n);
+      if (/\btext\b/.test(s2.webkitBackgroundClip || s2.backgroundClip) && (s2.backgroundImage !== "none" || alphaOf(s2.backgroundColor) >= 0.05))
+        return true;
+    }
+    return false;
+  }
   function establishesBlock(s2, position) {
     return position === "absolute" && s2.position !== "static" || [
       s2.transform,
@@ -2421,7 +2433,8 @@ var snapshot = (() => {
           clippers.push(nodeId);
       }
       if (alpha < 0.05 && !reasons.includes("opacity:0")) reasons.push("opacity");
-      if (alphaOf(css.webkitTextFillColor || css.color) < 0.05) reasons.push("transparent-text");
+      if (alphaOf(css.webkitTextFillColor || css.color) < 0.05 && !otherInk(el, css))
+        reasons.push("transparent-text");
       if (parseFloat(css.fontSize) < 1) reasons.push("font-size:0");
       const check = rendered(el);
       const hasBox = b.width > 0 && b.height > 0;
@@ -3024,10 +3037,11 @@ var snapshot = (() => {
   var firstChild = (node) => read(parent(node), "firstElementChild");
   var sectionName = /(?:^|[^a-z])(?:plat(?:b[aeuy]|eb|ebni\w*)|splat\w+|doruc\w+|doprav\w*|dodan\w+|dodac\w+|postovn\w+|poplat\w+|kauc\w+|instalac\w+|aktivac\w+|zrizen\w+|vracen\w+|reklamac\w+|zaruk\w+|podmin\w+|moznost\w*|zpusob\w*|servis\w*|faktur\w+|payments?|deliver\w+|shipping|terms|conditions|fees?|installation|activation|returns?|warranty)(?:[^a-z]|$)/;
   var explaining = /^\s*(?:jak|proc|kde|kdy|kdo|kolik|co|how|why|where|when|what)\s/;
+  var contents = /^\s*co (?:ziska|dostane|obsahuje|zahrnuje|najde)\w*\s.*\b(?:tarif|balic|sluzb|predplatn|program)\w*\s+\S/;
   var plain = (text) => text.normalize("NFKD").replace(new RegExp("\\p{M}", "gu"), "").toLowerCase();
   function isSection(h) {
     const text = plain(content(h));
-    return sectionName.test(text) || explaining.test(text);
+    return sectionName.test(text) || explaining.test(text) && !contents.test(text);
   }
   function offerTitles(block, headings) {
     if (!headings.has("offers")) headings.set("offers", /* @__PURE__ */ new WeakMap());
@@ -3426,7 +3440,10 @@ var snapshot = (() => {
     const asked = title && (/\?\s*$/.test(content(title)) || closest(el, question) && (!found || Node.prototype.contains.call(found, closest(el, question))));
     let card2 = asked ? null : found;
     let name = card2 ? title : null;
-    if (name && explaining.test(plain(content(name)))) name = null;
+    if (name) {
+      const text = plain(content(name));
+      if (explaining.test(text) && !contents.test(text)) name = null;
+    }
     if (name && headings.get(card2)?.length !== 1 && matches(name, headingSelector)) {
       const evidence = offerTitles(card2, headings).get(name);
       if (evidence?.section) name = null;

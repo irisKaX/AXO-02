@@ -35,6 +35,10 @@ const COVERED = {
 const SEEN = {
   "an empty transparent layer on top": `<div style="position:relative">${tariff(J, 317)}<div style="position:absolute;inset:0;z-index:5"></div></div>${tariff(O, 489)}`,
   "a transparent slide on top": `<div style="position:relative">${tariff(J, 317, 'style="z-index:1;position:relative"', "slide")}<div class="slide" style="position:absolute;inset:0;z-index:5;background:transparent"></div></div>${tariff(O, 489)}`,
+  // The highlighted prices of O2: a transparent colour over a clipped gradient.
+  "gradient ink": tariff(J, '<span style="background:linear-gradient(90deg,#faff40,#d7aa28);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">317</span>') + tariff(O, 489),
+  "gradient ink of the box": `<div style="background:linear-gradient(90deg,#faff40,#d7aa28);-webkit-background-clip:text;background-clip:text;color:transparent">${tariff(J, 317)}</div>${tariff(O, 489)}`,
+  "outlined letters": tariff(J, '<span style="color:transparent;-webkit-text-stroke:1px #000">317</span>') + tariff(O, 489),
   "aria-hidden": tariff(J, "<span aria-hidden=true>317</span>") + tariff(O, 489),
   "aria-hidden card": tariff(J, 317, "aria-hidden=true") + tariff(O, 489),
   "a background below": `<div style="position:relative"><div style="position:absolute;inset:0;background:#eee"></div><div style="position:relative">${tariff(J, 317)}</div></div>${tariff(O, 489)}`,

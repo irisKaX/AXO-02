@@ -848,7 +848,8 @@ function stateResult(ctx, item, group) {
 }
 
 // Every contradiction of a visible price in one place, whatever source it comes
-// from. Counted by results, so that a repeated statement is counted once.
+// from. Counted by offers, so that neither a repeated statement nor a repeated
+// price adds a contradiction.
 function summarize(ctx) {
   const { visiblePrices: list, results } = ctx.report;
   const byId = new Map(results.map((r) => [r.id, r]));
@@ -860,13 +861,26 @@ function summarize(ctx) {
           .map((c) => c.resultId),
       ),
     ].filter((id) => byId.has(id));
-  const contradictions = list
-    .map((item) => ({ visibleId: item.id, resultIds: pick(item, "FAIL") }))
+  // An offer shown in a card and again in a table is one offer.
+  const offers = new Map();
+  for (const x of list) {
+    const key = JSON.stringify(
+      x.product.name
+        ? [clean(x.product.name), x.variant.mode, x.variant.tax, x.role, x.amount, x.currency, x.unit]
+        : x.id,
+    );
+    offers.set(key, [...(offers.get(key) ?? []), x]);
+  }
+  const contradictions = [...offers.values()]
+    .map((same) => ({
+      visibleIds: same.map((x) => x.id),
+      resultIds: [...new Set(same.flatMap((x) => pick(x, "FAIL")))],
+    }))
     .filter((x) => x.resultIds.length);
   const count = (source) =>
-    contradictions
-      .flatMap((x) => x.resultIds)
-      .filter((id) => (byId.get(id).ruleId === "PRICE.STATED") === (source === "faq")).length;
+    contradictions.filter((x) =>
+      x.resultIds.some((id) => (byId.get(id).ruleId === "PRICE.STATED") === (source === "faq")),
+    ).length;
   const current = list.filter((x) => x.current);
   ctx.report.priceSummary = {
     version: "1.0",
@@ -973,7 +987,7 @@ function compareAll(ctx, cards) {
         ...(status === "FAIL" ? gap(item, decimal(s.row.amount), s.row.currency) : {}),
       };
       item.comparisons.push(comparison);
-      const key = JSON.stringify([sum(s), status, reasonCode, s.limits, s.unit, s.tax, s.period?.normalized]);
+      const key = JSON.stringify([sum(s), status, reasonCode, s.limits]);
       findings.set(key, [...(findings.get(key) ?? []), comparison]);
     }
     for (const group of findings.values()) {

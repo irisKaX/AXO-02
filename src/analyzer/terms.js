@@ -6,9 +6,11 @@ import { periodRelation } from "./periods.js";
 // about the same thing: the same service, unit, tax basis, billing and day.
 // Each caller first proves that the two belong to one product and variant.
 
+// A bare "SMS" is the unit only as the head of a row. "Tarif 120 SMS" and
+// "volání a SMS" say what the offer contains.
 const units = [
-  ["sms", /(?:za|\/|1|jedn\p{L}+) ?(?:sms|zpráv\p{L}*)(?!\p{L})|(?:^|\s)sms(?:\s|$)/u],
-  ["mms", /(?:za|\/|1|jedn\p{L}+) ?mms(?!\p{L})|(?:^|\s)mms(?:\s|$)/u],
+  ["sms", /(?:za|\/|1|jedn\p{L}+) ?(?:sms|zpráv\p{L}*)(?!\p{L})|^(?:cena |odchozí |příchozí )?sms(?:\s|$)/u],
+  ["mms", /(?:za|\/|1|jedn\p{L}+) ?mms(?!\p{L})|^(?:cena |odchozí |příchozí )?mms(?:\s|$)/u],
   ["min", /(?:za|\/) ?(?:1 ?)?min(?:ut\p{L}*|\.)?(?!\p{L})/u],
   ["GB", /(?:za|\/) ?(?:1 ?|každý (?:další )?|další )?gb(?!\p{L})/u],
   ["MB", /(?:za|\/) ?(?:1 ?|každý (?:další )?|další )?mb(?!\p{L})/u],

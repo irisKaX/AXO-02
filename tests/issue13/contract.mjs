@@ -86,7 +86,7 @@ test("09 one contradiction of the FAQ is one result, counted and traceable", asy
   assert.equal(found.context.visibleId, item.id);
   assert.deepEqual(item.comparisons.filter((c) => c.source === "faq").map((c) => c.resultId), [found.id]);
   for (const id of found.evidenceIds) assert.ok(report.evidence.some((e) => e.id === id));
-  assert.deepEqual(report.priceSummary, { version: "1.0", visible: 1, current: 1, read: 1, compared: 1, confirmed: 0, contradicted: 1, contradictions: [{ visibleId: item.id, resultIds: [found.id] }], bySource: { structured: 0, faq: 1 } });
+  assert.deepEqual(report.priceSummary, { version: "1.0", visible: 1, current: 1, read: 1, compared: 1, confirmed: 0, contradicted: 1, contradictions: [{ visibleIds: [item.id], resultIds: [found.id] }], bySource: { structured: 0, faq: 1 } });
 });
 test("09 two independent sources are two contradictions of one price", async () => {
   const { report } = await read(page(mon + say("327 Kč měsíčně"), data(["Jantar", 327])));
@@ -101,6 +101,12 @@ test("09 a repeated statement is one finding with all its evidence", async () =>
   assert.equal(more.length, 0);
   assert.equal(found.context.statements.length, 3);
   assert.equal(report.priceSummary.bySource.faq, 1);
+});
+test("09 an offer shown in a card and in a table is contradicted once", async () => {
+  const { report } = await read(page(mon + table + say("327 Kč měsíčně")));
+  assert.equal(report.visiblePrices.filter((v) => v.status === "READ").length, 2);
+  const [one, ...more] = report.priceSummary.contradictions;
+  assert.deepEqual([more.length, one.visibleIds.length, report.priceSummary.contradicted, report.priceSummary.bySource.faq], [0, 2, 1, 1]);
 });
 test("09 statements that disagree with each other are no contradiction of the card", async () => {
   const { report } = await read(page(mon + say("327 Kč měsíčně", "337 Kč měsíčně")));
