@@ -149,6 +149,41 @@ function emit(ctx, base, rule, propertyKey, reasonCode, expected, actual, contex
   });
 }
 
+// The name of an offer and its own validThrough state the same end twice.
+function checkName(ctx, base, scope, offer) {
+  const { end } = scope.bounds;
+  const limit = parseDate(end.normalized);
+  const names = offer.fields.name ?? [];
+  if (!limit?.day || names.length !== 1 || offer.uncertain || ctx.masked(names[0].value)) return;
+  const stated = [
+    ...String(names[0].value).matchAll(/\bdo\s+(\d{1,2}\.\s*\d{1,2}\.\s*\d{4})(?!\d)/giu),
+  ].map((m) => parseCzechDate(m[1])?.normalized);
+  if (stated.length !== 1 || !stated[0]) return;
+  const same = stated[0] === end.normalized;
+  ctx.result({
+    ...base,
+    ruleId: "VALIDITY.TEXT",
+    propertyKey: "validThrough",
+    status: same ? "PASS" : "FAIL",
+    severity: same ? "info" : "error",
+    basis: "consistency",
+    reasonCode: same ? "DATE_MATCH" : "DATE_MISMATCH",
+    explanation: same
+      ? "Konec akce v názvu nabídky odpovídá její deklarované platnosti."
+      : "Konec akce v názvu nabídky odporuje její vlastní deklarované platnosti.",
+    expected: {
+      state: "present",
+      original: names[0].value,
+      normalized: stated[0],
+      evidenceIds: [names[0].evidenceId],
+    },
+    actual: end,
+    context: { ...base.context, kind: scope.kind },
+    sections: ["offers", "structuredData"],
+    evidenceIds: [...base.evidenceIds, names[0].evidenceId, ...scope.evidenceIds],
+  });
+}
+
 function checkClock(ctx, base, scope) {
   const { bounds, kind, keys } = scope;
   const original = ctx.raw.time;
@@ -336,6 +371,7 @@ export function checkValidity(ctx, entities) {
     for (const scope of scopes) {
       if (scope.bounds.start.state !== "absent" || scope.bounds.end.state !== "absent")
         checkClock(ctx, base, scope);
+      if (scope.kind === "offer") checkName(ctx, base, scope, offer);
       for (const edge of ["start", "end"]) {
         const relevant = refs.local.filter(
           (t) => t.kind === scope.kind && t.edge === edge && t.eligibility === "eligible",

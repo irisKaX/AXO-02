@@ -139,7 +139,8 @@ function readDetails(ctx, card, row) {
 // A heading such as "10 GB dat" names the card and states its volume.
 function readHeading(ctx, card, row) {
   for (const fact of quantities(row.value.replace(/^neomezeně s /iu, "rychlost ")))
-    if (["data.domestic", "speed.nominal"].includes(fact.key)) record(ctx, card, fact, [row], row.value);
+    if (["data.domestic", "speed.nominal"].includes(fact.key))
+      record(ctx, card, fact, [row], row.value);
 }
 
 // Pair only direct, unambiguous label/value siblings. Aggregation order is
@@ -266,6 +267,7 @@ export function htmlCards(ctx) {
     const proof = fragments.get(row);
     if (row.nodeId === card.headingId && !row.aggregates?.length) readHeading(ctx, card, row);
     else readDetails(ctx, card, row);
+    if (proof?.fact.key === "speed.unknown") continue;
     if (proof) record(ctx, card, proof.fact, proof.rows, proof.rows[0].value);
     else readText(ctx, card, row);
   }

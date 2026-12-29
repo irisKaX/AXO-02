@@ -51,7 +51,11 @@ export function evidenceIndex(ctx) {
       for (let depth = 0; id && id !== row.areas.product && depth < 64; depth++) {
         const node = ctx.raw.nodes[id];
         if (!node) break;
-        if (Array.isArray(node.classes) && node.classes.includes("d3-show--number") && node.counter !== "settled")
+        if (
+          Array.isArray(node.classes) &&
+          node.classes.includes("d3-show--number") &&
+          node.counter !== "settled"
+        )
           return { reason: "UNSETTLED_COUNTER", row };
         for (const sibling of ctx.byNode.get(id) ?? []) {
           const parent = qualifiers.get(sibling);

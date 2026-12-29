@@ -126,6 +126,13 @@ function answers(claim, product, snapshot, report, index) {
   const offer = unique(
     (index.offers.get(declared?.id) ?? []).filter((o) => index.nameOf(o) === flat(claim.sd?.offer)),
   );
+  if (claim.kind === "validity-text")
+    return {
+      hits: results.filter((r) => r.ruleId === "VALIDITY.TEXT" && offer && r.offerId === offer.id),
+      supported: true,
+      declared,
+      offer,
+    };
   if (claim.kind === "validity")
     return {
       hits: results.filter((r) => r.ruleId === "VALIDITY.ACTIVE" && offer && r.offerId === offer.id),

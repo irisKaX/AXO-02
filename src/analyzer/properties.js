@@ -1,5 +1,6 @@
 import { compareAxis } from "./comparison.js";
 import { append } from "./html.js";
+import { unverifiableScope } from "./scopes.js";
 import { details } from "./details.js";
 import { clean, propertyKey, quantities, typedValue, channelReadings } from "./values.js";
 
@@ -295,12 +296,39 @@ export function compareProperties(ctx, product, card, byId, parents, shared) {
       values.set(key, items);
     }
   }
+  // "obsahuje 1 GB dat …" in a description repeats the value of a labelled
+  // property. Once that property is confirmed, the looser wording adds nothing.
+  const confirmed = (key) => {
+    if (!key.endsWith(".unknown")) return false;
+    const family = key.split(".")[0] + ".";
+    const known = [...values].filter(
+      ([k]) => k !== key && k.startsWith(family) && !unverifiableScope(k),
+    );
+    return values.get(key)?.every(
+      (v) =>
+        v.normalized != null &&
+        known.some(([k, rows]) => {
+          const html = unique(
+            (card.values.get(k) ?? [])
+              .filter((x) => x.eligibility === "eligible")
+              .map((x) => x.value),
+          );
+          const own = unique(rows);
+          return (
+            own?.state === "present" &&
+            html?.state === "present" &&
+            [own, html].every((x) => x.normalized === v.normalized && x.unit === v.unit)
+          );
+        }),
+    );
+  };
   for (const key of new Set([
     ...values.keys(),
     ...card.values.keys(),
     ...ctx.policy.requiredProperties,
   ])) {
     const required = ctx.policy.requiredProperties.includes(key);
+    if (confirmed(key)) continue;
     if (key.startsWith("property:") && !card.values.has(key) && !required) continue;
     const actual = unique(values.get(key) ?? []) ?? {
       state: "absent",

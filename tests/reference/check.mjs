@@ -10,11 +10,14 @@ import { CASES } from "./cases.mjs";
 
 const current = await loadAnalyzer(".");
 const original = await loadAnalyzer("git:0745cf2418ae9b0798190bdc8e7e9548221633e1");
-const builds = await Promise.all(
-  ["50071564433da9672383527525a92081609f3201", "45f025125c061d5dd826544187ee02f8784afd77"].map(
-    (sha) => loadCollector("git:" + sha),
-  ),
-);
+const builds = await Promise.all([
+  ...[
+    "50071564433da9672383527525a92081609f3201",
+    "45f025125c061d5dd826544187ee02f8784afd77",
+    "2de9a48e0197b460651b05bdfe51813edd84adef",
+  ].map((sha) => loadCollector("git:" + sha)),
+  loadCollector("."),
+]);
 const matrix = [
   { name: "baseline", collector: builds[0], analyzer: original },
   ...builds.map((collector) => ({ name: collector.version, collector, analyzer: current })),

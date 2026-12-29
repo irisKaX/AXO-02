@@ -22,7 +22,10 @@ const vocabulary = {
   data: [
     ["data.domestic", /^(?:v čr|v česku|domácích)$/u],
     ["data.roaming", /^(?:v eu|v roamingu|roaming)$/u],
-    ["data.full-speed", /^(?:s )?nejvyšší (?:možnou |dostupnou )?rychlostí(?: pro datový roaming)?$/u],
+    [
+      "data.full-speed",
+      /^(?:s )?nejvyšší (?:možnou |dostupnou )?rychlostí(?: pro datový roaming)?$/u,
+    ],
   ],
   speed: [
     ["speed.down", /^(?:download|stahování)$/u],
@@ -70,7 +73,10 @@ function classify(family, before, modifier, after, hint) {
         (word) =>
           word &&
           !neutral.has(word) &&
-          !(family === "data" && ["množství", "mobilní", "mobilních", "data", "dat", "objem"].includes(word)) &&
+          !(
+            family === "data" &&
+            ["množství", "mobilní", "mobilních", "data", "dat", "objem"].includes(word)
+          ) &&
           !(family === "speed" && word === "rychlost"),
       );
     if (!words.length) continue;
@@ -124,7 +130,11 @@ function adjacentSpeed(before, after) {
       before,
     );
   if (!label) return null;
-  if (!/^[ ,.;]*(?:(?:a )?(?:rychlost )?(?:stahování|download|nahrávání|odesílání|upload)(?: je)?:? (?:až )?\d.*)?$/u.test(after))
+  if (
+    !/^[ ,.;]*(?:(?:a )?(?:rychlost )?(?:stahování|download|nahrávání|odesílání|upload)(?: je)?:? (?:až )?\d.*)?$/u.test(
+      after,
+    )
+  )
     return null;
   return /^(?:stahování|download)$/u.test(label[1]) ? "speed.down" : "speed.up";
 }
@@ -152,7 +162,8 @@ export function measurementScope(family, input, match, hint, prefixLength = 0) {
   }
   // "10 GB dat na 30 dní" and "1 GB dat na den" are different allowances.
   const every =
-    family === "data" && /^\s*(?:mobilních )?(?:dat|data) na (?:(\d{1,3}) )?(?:den|dny|dní)\s*$/u.exec(after);
+    family === "data" &&
+    /^\s*(?:mobilních )?(?:dat|data) na (?:(\d{1,3}) )?(?:den|dny|dní)\s*$/u.exec(after);
   if (every) {
     after = "";
     if (qualifier === "exact") qualifier = "per:" + (every[1] ?? 1) + "D";
@@ -160,12 +171,13 @@ export function measurementScope(family, input, match, hint, prefixLength = 0) {
   if (family === "data") {
     after = after.replace(/ s možností navýšení\s*$/u, "");
     // "Prvních 5 GB nejvyšší dostupnou rychlostí"
-    if (vocabulary.data.at(-1)[1].test(after.trim())) before = before.replace(/prvn(?:í|ích)\s*$/u, "");
+    if (vocabulary.data.at(-1)[1].test(after.trim()))
+      before = before.replace(/prvn(?:í|ích)\s*$/u, "");
   }
   const key =
     (family === "speed" && adjacentSpeed(before, after)) ||
     (family === "speed" &&
-      /^[ ,]*(?:a (?!v|od|do|po|při|jen|pouze|až)[^\d]*)?$/u.test(after) &&
+      /^[ ,]*(?:a (?!v|od|do|po|při|jen|pouze|až)(?!.*\d ?[kmg]b).*)?$/u.test(after) &&
       (/(?:^|[ ,])rychlost $/u.test(before) || (hint === "speed.nominal" && !before.trim())) &&
       "speed.nominal") ||
     classify(family, before, modifier, after, hint);

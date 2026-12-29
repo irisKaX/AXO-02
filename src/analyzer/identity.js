@@ -91,8 +91,7 @@ export function shortenedNames(ctx, products, cards, nameOf, byId) {
       if (!omitted) continue;
       const proven = omitted.every(
         (word) =>
-          (common(word) && witness(word, context)) ||
-          (outside?.includes(word) && !rivals.length),
+          (common(word) && witness(word, context)) || (outside?.includes(word) && !rivals.length),
       );
       if (!candidates.has(p)) candidates.set(p, []);
       candidates.get(p).push({ card, proven });

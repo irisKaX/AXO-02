@@ -94,7 +94,8 @@ export function details(text, label) {
   const parts = statements(text);
   for (const part of parts) read(part);
   // "Cena za SMS" with the value "1,90 Kč".
-  if (label && !facts.length && parts.length === 1) read(clean(label).replace(/:$/u, "") + " " + parts[0]);
+  if (label && !facts.length && parts.length === 1)
+    read(clean(label).replace(/:$/u, "") + " " + parts[0]);
   if (/původně|dříve|v minulosti/u.test(clean(text))) return [];
   return facts;
 }

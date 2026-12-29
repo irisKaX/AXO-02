@@ -237,7 +237,8 @@ export function compareProducts(ctx, entities) {
     byId,
   );
   for (const [p, card] of shortened) {
-    if (matches.get(p).length || used.has(card) || p.fields.sku?.length || card.skus?.size) continue;
+    if (matches.get(p).length || used.has(card) || p.fields.sku?.length || card.skus?.size)
+      continue;
     matches.set(p, [card]);
     used.set(card, 1);
   }

@@ -295,7 +295,7 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
   const nearby = nearbyText(ctx, row);
   const auxiliary =
     incidental(ctx, row, nearby, boxed) ||
-    nearby.some(
+    (nearby.some(
       (t) =>
         t.priceRefs.length === 1 &&
         ctx.visibility(t) === "eligible" &&
@@ -303,7 +303,8 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
         /(?:za (?:sms|minutu)|při použití|přednabitý kredit|kredit (?:ve výši|v hodnotě)|(?:poukaz|voucher) za|měsíčně zpět)/u.test(
           fold(t.value),
         ),
-    ) && !/(?:poukaz|voucher|kredit)/u.test(fold(offer.name));
+    ) &&
+      !/(?:poukaz|voucher|kredit)/u.test(fold(offer.name)));
   const entries = nearby
     .filter(
       (t) => t.priceRefs.length === 1 && t.value.length <= 240 && ctx.visibility(t) === "eligible",
@@ -704,7 +705,7 @@ function statedRate(ctx, h, sd, names) {
     /(?:^| )běžná cena na měsíc$/u.test(fold(sd.names[0].value));
   const term = monthly ? "billing:1M" : sd.values.period.normalized;
   if (
-    h.values.period.state !== "absent" ||
+    !["absent", "empty"].includes(h.values.period.state) ||
     !/^billing:[^+]+$/u.test(term) ||
     !present(h.values.amount) ||
     !present(h.values.currency) ||
@@ -855,8 +856,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         ...structured.flatMap((r) => r.values.conditions.evidenceIds),
       ]);
     // A phase is not a commercial role: "zvýhodněná cena od 7. měsíce" is struck.
-    const phase =
-      (pairs?.phase || pairs?.resolution === "price-phases") && pairs.matches.has(sd);
+    const phase = (pairs?.phase || pairs?.resolution === "price-phases") && pairs.matches.has(sd);
     const [status, reasonCode, explanation] =
       phase && key === "role"
         ? [
@@ -866,7 +866,16 @@ export function compareOffers(ctx, product, offers, sources, byId) {
           ]
         : inactive.has(sd)
           ? ["UNKNOWN", "INACTIVE_OFFER", "Platnost této nabídky nezahrnuje okamžik snímku."]
-          : verdict(ctx, key, h, sd, actual, paired, complete, (linked && (pairs.phase || pairs.timed?.has(sd))) || rates.has(sd));
+          : verdict(
+              ctx,
+              key,
+              h,
+              sd,
+              actual,
+              paired,
+              complete,
+              (linked && (pairs.phase || pairs.timed?.has(sd))) || rates.has(sd),
+            );
     ctx.result({
       ruleId: "OFFER." + key.toUpperCase(),
       status,
@@ -887,10 +896,10 @@ export function compareOffers(ctx, product, offers, sources, byId) {
           ? pairs.resolution
             ? pairs.resolution
             : pairs.phase
-            ? "consecutive-discount-inference"
-            : pairs.modePair
-              ? "paired-modes"
-              : "paired-discounts"
+              ? "consecutive-discount-inference"
+              : pairs.modePair
+                ? "paired-modes"
+                : "paired-discounts"
           : paired
             ? "explicit-context"
             : "unresolved",

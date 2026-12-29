@@ -65,6 +65,75 @@ function priceReference(ctx, card, text) {
   };
 }
 
+// "Oneplay od 199 Kč, až 156 kanálů" describes the whole offer of the page.
+// The limit is known only if every declared product has its card and every one
+// of those cards shows a readable value.
+function pageLimit(ctx, cards, fact, text) {
+  const products = ctx.report.results.filter(
+    (r) => r.ruleId === "PRODUCT.IDENTITY" && r.actual?.state === "present",
+  );
+  const named = products.filter((r) => r.context.productName);
+  if (named.length < 2 || named.some((r) => r.status !== "PASS") || !ctx.complete("blocks")) return;
+  const paired = cards.filter((c) => c.product);
+  if (paired.length !== named.length) return;
+  let rows;
+  if (fact.key === "price" && fact.qualifier === "od") {
+    const clause = text
+      .split(/[.!?✓✔|;]+ /u)
+      .filter((x) => /(?:^| )od [\d ]+(?:kč|czk|€|eur)/u.test(x));
+    if (
+      clause.length !== 1 ||
+      /(?:sleva|ušetř|spolu|akční|příplat|doplněk|zdarma)/iu.test(clause[0])
+    )
+      return;
+    rows = ctx.report.results.filter(
+      (r) => r.ruleId === "OFFER.AMOUNT" && r.offerId && r.reasonCode !== "INACTIVE_OFFER",
+    );
+    if (named.some((p) => !rows.some((r) => r.productId === p.productId))) return;
+    if (rows.some((r) => r.candidateIds.length > 1)) return;
+    const currencies = new Set(
+      ctx.report.results
+        .filter((r) => r.ruleId === "OFFER.CURRENCY" && r.offerId)
+        .map((r) => r.expected?.normalized),
+    );
+    if (currencies.size !== 1 || !currencies.has(fact.unit)) return;
+    rows = rows.map((r) => r.expected);
+  } else if (fact.key === "channels.total" && fact.qualifier === "až") {
+    rows = paired.map((c) => {
+      const own = c.values.get("channels.total") ?? [];
+      const values = own.filter((x) => x.eligibility === "eligible").map((x) => x.value);
+      return new Set(values.map((v) => v.normalized)).size === 1 ? values[0] : null;
+    });
+  } else return;
+  if (
+    !rows.length ||
+    rows.some(
+      (r) =>
+        r?.state !== "present" ||
+        typeof r.normalized !== "string" ||
+        !/^\d+(?:\.\d+)?$/u.test(r.normalized),
+    )
+  )
+    return;
+  const best = rows.reduce((a, b) =>
+    (
+      fact.key === "price"
+        ? Number(b.normalized) < Number(a.normalized)
+        : Number(b.normalized) > Number(a.normalized)
+    )
+      ? b
+      : a,
+  );
+  return {
+    state: "present",
+    original: best.original,
+    normalized: best.normalized,
+    unit: fact.unit,
+    qualifier: fact.qualifier,
+    evidenceIds: [...new Set(rows.flatMap((r) => r.evidenceIds))].slice(0, 64),
+  };
+}
+
 export function compareMetadata(ctx, cards) {
   const lookup = cardLookup(ctx, cards);
   for (const row of ctx.raw.meta) {
@@ -80,6 +149,13 @@ export function compareMetadata(ctx, cards) {
     const subject =
       fullName && card && clean(row.value).startsWith(fullName + " ") ? fullName : card?.name;
     const facts = unavailable ? [] : quantities(row.value, undefined, subject);
+    // "Oneplay – až 156 TV kanálů, …": a complete statement between separators.
+    const most =
+      !card &&
+      /(?:^|[–—|] )až (\d{1,4}) (?:tv |televizních )?kanálů(?:,| [–—|]|$)/u.exec(clean(row.value));
+    const channel = facts.filter((f) => f.key === "channels.unknown");
+    if (most && channel.length === 1 && channel[0].normalized === most[1])
+      Object.assign(channel[0], { key: "channels.total", qualifier: "až" });
     if (!facts.length) {
       const uncertain = unavailable || row.value?.length > 4096;
       ctx.result({
@@ -120,8 +196,9 @@ export function compareMetadata(ctx, cards) {
         original: row.value,
         evidenceIds,
       };
+      const limit = card ? undefined : pageLimit(ctx, cards, fact, clean(row.value));
       const expected =
-        key === "price" && card ? priceReference(ctx, card, clean(row.value)) : undefined;
+        key === "price" && card ? priceReference(ctx, card, clean(row.value)) : limit;
       const context = { metadataKey: row.key };
       ctx.claim({
         subjectId: row.occurrenceId,
@@ -137,12 +214,14 @@ export function compareMetadata(ctx, cards) {
         key,
         subjectId: row.occurrenceId,
         product: card?.product,
-        card,
+        card: limit
+          ? { eligibility: "eligible", values: new Map(), evidenceIds: [], name: undefined }
+          : card,
         expected,
         actual,
         context,
         partial:
-          !scoped ||
+          (!scoped && !limit) ||
           (dated && key !== "activation.interval") ||
           !ctx.complete("visible") ||
           !ctx.complete("additionalTexts") ||
