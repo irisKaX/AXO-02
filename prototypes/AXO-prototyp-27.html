@@ -343,16 +343,38 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 </style>
 <style id="axo-social">
 .og-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
-.og-tags{margin:0}
-.og-tags>div+div{border-top:1px solid var(--md-rule);padding-top:1.15em;margin-top:1.15em}
-.og-tags dt{font:600 .94em/1.35 ui-monospace,Menlo,monospace;color:var(--md-blue)}
-.og-tags dd{margin:.5em 0 0;overflow-wrap:anywhere}
-.og-tags>div:first-child dd{font-weight:600;font-size:1.09em}
-.og-tags img{width:7.8em;height:auto;border-radius:.45em}
-.og-tags dd:has(img){display:flex;align-items:center;gap:1em}
-.og-tags small{display:block;color:var(--md-dim);margin-top:.25em}
+.og-grid .md-panel{padding-block:1.15em}
+.og-grid h2,.og-label,.og-file,.og-note{display:flex;align-items:center;gap:.65em}
+.og-grid h2{padding-bottom:.9em;border-bottom:1px solid var(--md-rule);font-size:1.14em}
+.og-grid svg:not(.social-tabs svg,#social-body svg){width:1.25em;height:1.25em;flex:none}
+.og-grid h2 svg,.og-note svg{color:#6941dd}
+.og-grid h2 small,.og-label small,.og-file small{color:#626271;font:400 .9em/1.35 Arial,sans-serif}
+.og-grid h2 small{margin-left:auto;font-size:.76em;text-align:right}
+.og-field{padding:.87em 0}
+.og-field+.og-field{border-top:1px solid var(--md-rule)}
+.og-field:last-of-type{padding-bottom:0}
+.og-label{gap:.3em;margin-bottom:.4em;flex-wrap:wrap}
+.og-label code{font:600 .92em ui-monospace,Menlo,monospace;color:#5541ad;margin-right:auto}
+.og-label small{margin-right:.45em}
+.og-value{overflow-wrap:anywhere;line-height:1.5}
+.og-field:first-of-type .og-value{font-size:1.16em;font-weight:650;line-height:1.35}
+.og-field:last-of-type .og-value{font-size:.96em;color:#3a3b4b}
+.og-grid .og-action{display:grid;place-items:center;width:2em;height:2em;font-size:inherit;color:#575864;border:0;background:#f4f4f8;border-radius:8px;padding:0;cursor:pointer}
+.og-grid .og-action:hover,.og-grid .og-action:focus-visible{color:#5931d2;background:#ede7ff}
+.og-file{gap:1em;font-weight:600}
+.og-file small{display:block;margin-top:.3em}
+.og-file button{padding:0;border:0;background:none;cursor:zoom-in;font-size:inherit;flex:none}
+.og-file img{display:block;width:8em;height:auto;border-radius:8px}
+.og-feedback:not(:empty){position:fixed;bottom:12%;left:50%;transform:translateX(-50%);z-index:1000;border-radius:10px;padding:.65em 1em;color:white;background:#242036;box-shadow:var(--axo-card-shadow)}
+.og-stage{display:grid;align-items:center;min-height:clamp(245px,23vw,380px);padding:1em;background:#f6f6fb;border:1px solid #ebebf3;border-radius:12px}
+.og-stage #social-body{min-width:0;width:100%}
+.og-stage .og-li{background:white}
+.og-stage .og-ig-card{background:white;box-shadow:0 2px 10px #26234d12}
+.og-note{color:#525264;margin-top:1.05em;font-size:.93em}
+@media(prefers-reduced-motion:no-preference){#social-body>div{animation:og-enter .2s ease-out}@keyframes og-enter{from{opacity:.5;transform:translateY(4px)}}}
+@media(max-width:1100px){.og-stage{padding:.6em}.og-file img{width:6.5em}.og-label small{font-size:.82em}.og-field{padding:.7em 0}}
 .og-preview{overflow-anchor:none}
-.social-tabs{display:flex;align-items:center;justify-content:center;gap:clamp(15px,1.55vw,28px);padding:.85em 0 1.4em}
+.social-tabs{display:flex;align-items:center;justify-content:center;gap:clamp(15px,1.55vw,28px);padding:1.7em 0 1.15em}
 .social-tabs button{display:grid;place-items:center;flex:none;width:clamp(36px,3vw,48px);height:auto;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--brand);color:white;cursor:pointer;position:relative;overflow:visible}
 .social-tabs button[aria-selected=true]::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:-14px;width:7px;height:7px;border-radius:50%;background:#7047eb}
 .social-tabs button:focus-visible{outline:none}
@@ -1085,6 +1107,32 @@ function socialScreen(){
   const networks = {Facebook:'#0866ff', Instagram:'#d62976', LinkedIn:'#0a66c2', X:'#000', WhatsApp:'#25d366'};
   const tags = {title:metaTitle, description:metaDescription, image:'oneplay.webp', url};
   const image = '<img src="'+socialArt+'" alt="Oneplay" width="1200" height="630">';
+  const paths={
+    copy:'M9 9h12v12H9z M5 15H3V3h12v2',
+    open:'M14 4h6v6m0-6L10 14m0-10H4v16h16v-6',
+    save:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+    code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+    eye:'M2 12Q12 -4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+    info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v.5'
+  };
+  const icon = key=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
+  const action = (name,label,key='copy')=>`<button type="button" class="og-action" data-action="${name}" aria-label="${label}" title="${label}">${icon(key)}</button>`;
+  const field = (name,label)=>{
+    const count=Array.from(tags[name]).length;
+    return `<section class="og-field"><div class="og-label"><code>og:${name}</code>
+      ${name==='url'?'':`<small>${count} ${count===1?'znak':count>=2&&count<=4?'znaky':'znaků'}</small>`}
+      ${action(name,'Kopírovat '+label)}</div><div class="og-value">${tags[name]}</div></section>`;
+  };
+  const left=`<article class="md-panel og-tags">
+    <h2>${icon('code')}Open Graph</h2>
+    ${field('title','titulek')}${field('description','popis')}
+    <section class="og-field"><div class="og-label"><code>og:image</code>
+      ${action('open','Otevřít obrázek v plné velikosti','open')}${action('save','Stáhnout obrázek','save')}${action('image','Kopírovat obrázek')}</div>
+      <div class="og-file"><button type="button" data-action="open" title="Otevřít v plné velikosti">${image}</button><div>${tags.image}<small>1200 × 630 px · WebP</small></div></div>
+    </section>
+    ${field('url','URL')}
+    <div class="og-feedback" role="status"></div>
+  </article>`;
   const previews = {
     Facebook: `<div class="og-fb">${image}<div><small>${domain}</small><strong>${metaTitle}</strong><span>${metaDescription}</span></div></div>`,
     Instagram: `<div class="og-ig" aria-label="Soukromá zpráva"><div class="og-ig-link">${url}</div><div class="og-ig-card">${image}<div><strong>${metaTitle}</strong><small>${domain}</small></div></div></div>`,
@@ -1100,23 +1148,74 @@ function socialScreen(){
         <div class="ovdate"><small>Analyzováno</small>22. 12. 2026, 13:34</div>
       </div>
       <div class="md-grid og-grid">
-        <dl class="md-panel og-tags">${Object.entries(tags).map(([name,value])=>`
-          <div><dt>og:${name}</dt><dd>${name==='image'?`${image}<div>${value}<small>1200 × 630 px</small></div>`:value}</dd></div>`).join('')}
-        </dl>
+        ${left}
         <section class="md-panel og-preview" aria-label="Náhled sdílení">
+          <h2>${icon("eye")}Náhled sdílení<small id="og-kind"></small></h2>
           <div class="social-tabs" role="tablist" aria-label="Sociální síť">
             ${Object.entries(networks).map(([name,color])=>`
               <button type="button" role="tab" id="og-${name}" aria-label="${name}" title="${name==='Instagram'?'Instagram · soukromá zpráva':name}" aria-controls="social-body" style="--brand:${color}">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="${socialBrandPaths[name]}"/></svg>
               </button>`).join('')}
           </div>
-          <div id="social-body" role="tabpanel" tabindex="0"></div>
+          <div class="og-stage"><div id="social-body" role="tabpanel" tabindex="0"></div></div>
+          <div class="og-note">${icon("info")}<span aria-live="polite"></span></div>
         </section>
       </div>
     </div>
   </div>`;
   const tabs = Array.from(app.querySelectorAll('.social-tabs button'));
   const panel = app.querySelector('#social-body');
+  const feedback=app.querySelector('.og-feedback');
+  let timer;
+  function notify(message){
+    clearTimeout(timer);
+    feedback.textContent=message;
+    timer=setTimeout(()=>feedback.textContent='',2100);
+  }
+  const original=()=>fetch(socialArt).then(response=>response.blob());
+  function png(){
+    const canvas=document.createElement('canvas');
+    const img=app.querySelector('.og-file img');
+    canvas.width=img.naturalWidth;
+    canvas.height=img.naturalHeight;
+    canvas.getContext('2d').drawImage(img,0,0);
+    return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject()));
+  }
+  app.querySelectorAll('.og-tags [data-action]').forEach(button=>{
+    button.onclick=async()=>{
+      const key=button.dataset.action;
+      try{
+        if(key==='save'||key==='open'){
+          const link=document.createElement('a');
+          link.href=URL.createObjectURL(await original());
+          if(key==='save')link.download=tags.image;
+          else {link.target='_blank';link.rel='noopener';}
+          link.click();
+          setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+          return;
+        }
+        if(key==='image')await navigator.clipboard.write([new ClipboardItem({'image/png':png()})]);
+        else await navigator.clipboard.writeText(tags[key]);
+        notify({title:'Titulek zkopírován',description:'Popis zkopírován',url:'URL zkopírována',image:'Obrázek zkopírován'}[key]);
+      }catch{
+        const value=button.closest('.og-field').querySelector('.og-value');
+        if(value)window.getSelection().selectAllChildren(value);
+        notify(value?'Zkopíruj výběr ručně':key==='image'?'Kopírování se nezdařilo. Zkus obrázek stáhnout.':'Obrázek se nepodařilo načíst.');
+      }
+    };
+  });
+  const note=app.querySelector('.og-note span');
+  function measure(){
+    const clipped=el=>el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1;
+    const desc=panel.querySelector('span');
+    const titleShort=clipped(panel.querySelector('strong'));
+    note.textContent=titleShort&&desc&&clipped(desc)?'V náhledu se zkracuje titulek i popis.':
+      titleShort?'Titulek se zkracuje.'+(desc?'':' Popis se nezobrazuje.'):
+      !desc?'V tomto náhledu se zobrazuje jen titulek bez popisu.':
+      clipped(desc)?'Titulek se vejde celý. Popis se zkracuje.':'Titulek i popis se vejdou celé.';
+  }
+  const observer=new ResizeObserver(()=>{if(panel.isConnected)measure();else observer.disconnect()});
+  observer.observe(panel);
   function select(tab){
     socialPlatform = tab.getAttribute('aria-label');
     tabs.forEach(button=>{
@@ -1125,6 +1224,8 @@ function socialScreen(){
     });
     panel.setAttribute('aria-labelledby',tab.id);
     panel.innerHTML = previews[socialPlatform];
+    app.querySelector("#og-kind").textContent=["Instagram","WhatsApp"].includes(socialPlatform)?"Soukromá zpráva":"Příspěvek";
+    measure();
   }
   tabs.forEach((tab,i)=>{
     tab.onclick = ()=>select(tab);
