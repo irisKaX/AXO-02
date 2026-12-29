@@ -582,6 +582,35 @@ function priceBlock(el, card) {
   return found?.old || found?.note ? found : null;
 }
 
+// Offers outside the known card classes. The smallest block with a heading names
+// the amount if that heading is single, precedes it and describes no question,
+// section or part. Kept apart from offer.name: it is weaker evidence.
+function headedBlock(el) {
+  if (closest(el, question)) return null;
+  for (let n = parent(el), i = 0; n && i < 12; n = parent(n), i++) {
+    if (matches(n, "main,body,html,table") || isPrivate(n)) return null;
+    const found = Element.prototype.querySelectorAll.call(n, headingSelector);
+    if (!found.length) continue;
+    const [title] = found;
+    if (
+      found.length > 1 ||
+      level(title) === 1 ||
+      isPrivate(title) ||
+      isPart(title) ||
+      isSection(title) ||
+      /\?\s*$/.test(content(title)) ||
+      !content(title).trim() ||
+      !(
+        Node.prototype.compareDocumentPosition.call(el, title) &
+        (Node.DOCUMENT_POSITION_PRECEDING | Node.DOCUMENT_POSITION_CONTAINS)
+      )
+    )
+      return null;
+    return { box: n, title };
+  }
+  return null;
+}
+
 function priceBox(el, index, title, savings, headings) {
   // A question or a section heading is context, not evidence of a product.
   const found = cardFor(el, title);
@@ -634,6 +663,8 @@ function priceBox(el, index, title, savings, headings) {
     previous &&
     content(previous).trim() &&
     (block || closest(el, "strong,ins,.sale-price"));
+  const own = content(name).trim();
+  const headed = own ? null : headedBlock(el);
   return {
     cardId: index.id(card),
     cardDomId: card ? attr(card, "id") : null,
@@ -662,6 +693,15 @@ function priceBox(el, index, title, savings, headings) {
             : "emphasis-with-old-price"
           : null,
     previousId: index.id(previous),
+    ...(headed
+      ? {
+          block: {
+            id: index.id(headed.box),
+            headingId: index.id(headed.title),
+            name: content(headed.title).trim(),
+          },
+        }
+      : {}),
   };
 }
 

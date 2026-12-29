@@ -31,6 +31,7 @@ const formats = new Map([
   ["1.1.3", "1.0"],
   ["1.1.4", "1.0"],
   ["1.1.5", "1.0"],
+  ["1.1.6", "1.0"],
 ]);
 function supported(request) {
   const d = request?.snapshot;
@@ -138,7 +139,7 @@ function validRow(group, r) {
 export function context(request) {
   const report = {
     outputVersion: "1.0",
-    analyzerVersion: "1.0.4",
+    analyzerVersion: "1.1.0",
     rulesetVersion: "1.0",
     policyVersion: "1.0",
     collectorVersion: null,
@@ -151,6 +152,8 @@ export function context(request) {
     claims: [],
     evidence: [],
     results: [],
+    visiblePrices: [],
+    visibleCoverage: {},
     sections: {},
     totals: { PASS: 0, FAIL: 0, UNKNOWN: 0, NOT_APPLICABLE: 0 },
   };

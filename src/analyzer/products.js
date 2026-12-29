@@ -2,7 +2,7 @@ import { ownershipIndex } from "./ownership.js";
 import { htmlCards, tableCards, append } from "./html.js";
 import { compareProperties, scalar } from "./properties.js";
 import { compareOffers } from "./offers.js";
-import { shortenedNames } from "./identity.js";
+import { composedNames, shortenedNames } from "./identity.js";
 import { clean, nameKey } from "./values.js";
 
 function aliases(name, pageTitle) {
@@ -123,7 +123,24 @@ function subtitles(ctx, card) {
     : [];
   if (tariff.length) return tariff.length === 1 ? tariff : [];
   const beside = rows.filter((r) => parent && ctx.raw.nodes[r.nodeId]?.parentId === parent);
-  return beside.length === 1 ? beside : [];
+  if (beside.length) return beside.length === 1 ? beside : [];
+  // The name can also open the line in bold or as a link: "<b>Family Bronze</b>
+  // is suitable for…".
+  const lines = (ctx.proofs.byCard.get(card.nodeId) ?? []).filter(
+    (r) =>
+      parent &&
+      r.nodeId !== card.headingId &&
+      ctx.raw.nodes[r.nodeId]?.parentId === parent &&
+      r.aggregates?.length &&
+      ctx.visibility(r) === "eligible",
+  );
+  if (lines.length !== 1 || lines[0].aggregates.length !== 1) return [];
+  const opening = rows.find((r) => r.occurrenceId === lines[0].aggregates[0]);
+  return opening &&
+    ["strong", "b", "a"].includes(ctx.raw.nodes[opening.nodeId]?.tag) &&
+    clean(lines[0].value).startsWith(clean(opening.value))
+    ? [opening]
+    : [];
 }
 
 export function compareProducts(ctx, entities) {
@@ -241,6 +258,19 @@ export function compareProducts(ctx, entities) {
       continue;
     matches.set(p, [card]);
     used.set(card, 1);
+  }
+  const composed = composedNames(
+    ctx,
+    products.filter((p) => !p.uncertain && !matches.get(p).length && !p.fields.sku?.length),
+    cards.filter((c) => c.eligibility !== "excluded" && !used.has(c) && !c.skus?.size),
+    (p) => scalar(p, "name"),
+  );
+  for (const [p, { card, label }] of composed) {
+    matches.set(p, [card]);
+    used.set(card, 1);
+    // An offer may name the same product by the whole line and heading.
+    if (label) card.labels.push(label + " " + card.name);
+    else card.labels = [...(card.labels ?? []), scalar(p, "name")];
   }
   const paired = new Map();
   for (const [p, options] of matches) {

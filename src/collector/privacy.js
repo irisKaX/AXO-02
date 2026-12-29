@@ -9,9 +9,11 @@ import {
   classify as classifyName,
   classifyLabel,
   embedded as disclosed,
+  publicStatement,
   publicValue,
   secretValue,
   separateLine,
+  statedLength,
 } from "./labels.js";
 
 export const marker = "⟦AXO-skryto⟧";
@@ -304,8 +306,37 @@ function labelSpans(text, remember, mode = "string") {
       continue;
     hide(at, at + word.length, "heslo");
   }
+  // "Heslo je slunce", "Heslo – slunce": letters alone say nothing, so the label
+  // decides and only known statements about passwords stay readable.
+  if (passwordWord.test(text))
+    for (const m of text.matchAll(joined)) {
+      const at = m.index + m[0].length;
+      const label = labelBefore(text, m.index);
+      if (!label?.kind) continue;
+      const rest = text.slice(at);
+      const dash = !/\p{L}/u.test(m[0]);
+      if (label.kind !== "strong") {
+        // "PIN – 1234", "PIN - 1234 Kč".
+        const value = rest.match(/^[^\s"'\\<>&]*/)[0].replace(/[.,;:!?)]+$/, "");
+        if (dash && value && secretValue(value, label.name) && !quantity.test(rest.slice(value.length)))
+          hide(at, at + value.length, label.name);
+        continue;
+      }
+      const length = statedLength(rest);
+      const value = rest.slice(0, length);
+      if (!value.trim() || value.includes(marker)) continue;
+      if (publicStatement(value) || publicValue(label.phrase, value)) {
+        for (const [a, b] of disclosed(value)) hide(at + a, at + b, label.name);
+        continue;
+      }
+      hide(at, at + length, label.name);
+    }
   return spans;
 }
+const passwordWord = /hesl|passw|passphrase|passcode|k[oó]d|code|token|pin|puk/i;
+// A verb, or a dash that has a space on at least one side.
+const joined =
+  /\s+(?:je|zní|is)\s+(?=[^\s:=])|[ \u00a0]+[-\u2010-\u2015][ \u00a0]*(?=[^\s\d-]|\d)|[-\u2010-\u2015][ \u00a0]+(?=\S)/giu;
 const stated =
   /(?<!\p{L})(?:hesl[oa]|password|passcode|pin|puk|(?:přístupov|ověřovac|bezpečnostn|aktivačn)\p{L}+ kód)(?:[ \u00a0][\p{L}\d-]{1,20}){0,5}?[ \u00a0](?:je|zní|is)[ \u00a0]+["'„“]?([^\s"'“”„,;<>]+)/giu;
 
@@ -578,7 +609,7 @@ function redactText(text, remember, identifiers, mode) {
 const urlLike =
   /^(?:https?:\/\/|(?:\.{0,2}\/|[?#])\S|(?:tel|sms|mailto|callto|skype|viber|whatsapp):\S)/i;
 const candidate =
-  /[@:=：＝?%\\/\d]|bearer|basic|eyJ|AKIA|ASIA|gh[pousr]_|xox|AIza/i;
+  /[@:=：＝?%\\/\d]|bearer|basic|eyJ|AKIA|ASIA|gh[pousr]_|xox|AIza|hesl|passw|passphrase|passcode|k[oó]d|code|token/i;
 
 export function privacy() {
   const aliases = new Map(),

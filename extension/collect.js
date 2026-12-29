@@ -586,6 +586,7 @@ var snapshot = (() => {
     return result;
   }
   var complement = new RegExp("^((?:\\p{L}+ ){0,2}\\p{L}+) (?:k|ke|do|od|na|pro|for|to) \\S", "iu");
+  var ownerWord = /^(?:wi-?fi|site|router\w*|modem\w*|uct\w+|sluzb\w+|zakaznik\w*|uzivatel\w*|administrator\w*|admin|vase|moje|o2|account|network|user|for|the)$/;
   function classifyLabel(text) {
     const name = text.trim().replace(/[\s?]+$/, "");
     const all = name.split(/\s+/);
@@ -595,6 +596,11 @@ var snapshot = (() => {
     if (last === "strong") return last;
     if (words.length > 1 && classify(words.join("")) === "strong" && !strongName.test(words[0].toLowerCase()))
       return "strong";
+    if (last !== "strong" && all.length > 1 && all.length < 7) {
+      const at = all.findIndex((w) => classify(w) === "strong");
+      if (at >= 0 && all.slice(at + 1).every((w, i, rest) => ownerWord.test(fold(w)) && rest.length < 4))
+        return "strong";
+    }
     const noun = all.length > 2 && all.join(" ").match(complement);
     if (noun && classifyLabel(noun[1]) === "strong") return "strong";
     return last || (/^p(?:in|uk) k[oó]d$/i.test(words.join(" ")) ? "weak" : "");
@@ -681,6 +687,20 @@ var snapshot = (() => {
   }
   function separateLine(line) {
     return new RegExp("^[^:：]{1,60}\\p{L}[:：]\\s", "u").test(line.trim()) || cost.test(line) && new RegExp("\\p{L}{3,}", "u").test(line.replace(new RegExp("Kč|CZK|EUR|korun\\p{L}*", "giu"), "")) || explains(line);
+  }
+  var aboutPassword = /^(?:ne)?(?:povinn|nutn|treba|potreb|mozn|platn|dulezit|duvern|citliv|uveden|zaslan|odeslan|poslan|doruc|soucast|stejn|jin[eya]$|ruzn|dlouh|krat[ks]|siln|slab|bezpecn|spravn|spatn|chybn|nastav|zmenen|vygenerov|generov|vytvoren|vytistn|napsan|nalepen|ulozen|chranen|sifrov|zablokov|blokov|vyprsel|expirov|aktivn|dostupn|k dispozici|jednoraz|docasn|vychoz|prednastav|vyzadov|pozadov|volit|case|osobn|tajn|unikatn|jedinecn|slozit|jednoduch|snadn|prazdn|zakazan|povolen|zapomenut|ztracen|prozrazen|obnoven|zadan|zadav|pouzit|pouziv|spojen|svazan|\d+-?(?:mist|znak|cifern))|^(?:jen|pouze|vzdy|uz|jiz|jeste|take|zde|tady|tam|nyni|ted|co|jak|proc|kde|kdy|kdo|kolik|nutno|v|ve|na|u|k|ke|pro|pod|od|do|s|se|z|ze|o|to|ten|tvoren\w*|slozen\w*|min|max|minimalne|maximalne|alespon|nejmene|aspon|az|vice|prilis|velmi|dostatecne|not|required|valid|invalid|in|on|the|a|an|sent|case|too|incorrect|wrong|correct|optional|needed|used|expired|protected|zmena|zmenit|zmente|obnova|obnovit|obnoveni|nastaveni|nastavit|reset|resetovani|zapomneli|pravidla|pozadavky|bezpecnost|napoveda|navod|informace)$/;
+  function publicStatement(text) {
+    const words = fold(text.trim().replace(/^["'„“]+/, "")).split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
+    return !words.length || aboutPassword.test(words[0]) || explains(text);
+  }
+  function statedLength(text) {
+    const quoted = text.match(/^(["'„“])([^"'“”„\n]+)/);
+    if (quoted) return quoted[0].length;
+    const stop = text.search(/[\r\n<>;,|]|[.!?](?=\s|$)|\s+(?:a|ale|nebo|and|or|but)\s/u);
+    const clause = stop < 0 ? text : text.slice(0, stop);
+    if (!cost.test(clause)) return clause.trimEnd().length;
+    const next2 = clause.search(new RegExp("\\s+(?=\\p{Lu}|\\d|(?:tarif|cena|za|od|jen|pouze)(?!\\p{L}))", "u"));
+    return next2 < 0 ? clause.trimEnd().length : next2;
   }
 
   // src/collector/privacy.js
@@ -896,8 +916,32 @@ var snapshot = (() => {
         continue;
       hide(at, at + word.length, "heslo");
     }
+    if (passwordWord.test(text))
+      for (const m of text.matchAll(joined)) {
+        const at = m.index + m[0].length;
+        const label = labelBefore(text, m.index);
+        if (!label?.kind) continue;
+        const rest = text.slice(at);
+        const dash = !new RegExp("\\p{L}", "u").test(m[0]);
+        if (label.kind !== "strong") {
+          const value2 = rest.match(/^[^\s"'\\<>&]*/)[0].replace(/[.,;:!?)]+$/, "");
+          if (dash && value2 && secretValue(value2, label.name) && !quantity.test(rest.slice(value2.length)))
+            hide(at, at + value2.length, label.name);
+          continue;
+        }
+        const length = statedLength(rest);
+        const value = rest.slice(0, length);
+        if (!value.trim() || value.includes(marker)) continue;
+        if (publicStatement(value) || publicValue(label.phrase, value)) {
+          for (const [a, b] of embedded(value)) hide(at + a, at + b, label.name);
+          continue;
+        }
+        hide(at, at + length, label.name);
+      }
     return spans;
   }
+  var passwordWord = /hesl|passw|passphrase|passcode|k[oó]d|code|token|pin|puk/i;
+  var joined = /\s+(?:je|zní|is)\s+(?=[^\s:=])|[ \u00a0]+[-\u2010-\u2015][ \u00a0]*(?=[^\s\d-]|\d)|[-\u2010-\u2015][ \u00a0]+(?=\S)/giu;
   var stated = new RegExp(`(?<!\\p{L})(?:hesl[oa]|password|passcode|pin|puk|(?:přístupov|ověřovac|bezpečnostn|aktivačn)\\p{L}+ kód)(?:[ \\u00a0][\\p{L}\\d-]{1,20}){0,5}?[ \\u00a0](?:je|zní|is)[ \\u00a0]+["'„“]?([^\\s"'“”„,;<>]+)`, "giu");
   function schemeSpans(text) {
     const spans = [];
@@ -1096,7 +1140,7 @@ var snapshot = (() => {
     return { value: result, spans };
   }
   var urlLike = /^(?:https?:\/\/|(?:\.{0,2}\/|[?#])\S|(?:tel|sms|mailto|callto|skype|viber|whatsapp):\S)/i;
-  var candidate = /[@:=：＝?%\\/\d]|bearer|basic|eyJ|AKIA|ASIA|gh[pousr]_|xox|AIza/i;
+  var candidate = /[@:=：＝?%\\/\d]|bearer|basic|eyJ|AKIA|ASIA|gh[pousr]_|xox|AIza|hesl|passw|passphrase|passcode|k[oó]d|code|token/i;
   function privacy() {
     const aliases = /* @__PURE__ */ new Map(), secrets = /* @__PURE__ */ new Set();
     const scope = Array.from(
@@ -2858,6 +2902,19 @@ var snapshot = (() => {
     }
     return found?.old || found?.note ? found : null;
   }
+  function headedBlock(el) {
+    if (closest(el, question)) return null;
+    for (let n = parent(el), i = 0; n && i < 12; n = parent(n), i++) {
+      if (matches(n, "main,body,html,table") || isPrivate(n)) return null;
+      const found = Element.prototype.querySelectorAll.call(n, headingSelector);
+      if (!found.length) continue;
+      const [title] = found;
+      if (found.length > 1 || level(title) === 1 || isPrivate(title) || isPart(title) || isSection(title) || /\?\s*$/.test(content(title)) || !content(title).trim() || !(Node.prototype.compareDocumentPosition.call(el, title) & (Node.DOCUMENT_POSITION_PRECEDING | Node.DOCUMENT_POSITION_CONTAINS)))
+        return null;
+      return { box: n, title };
+    }
+    return null;
+  }
   function priceBox(el, index, title, savings, headings) {
     const found = cardFor(el, title);
     const asked = title && (/\?\s*$/.test(content(title)) || closest(el, question) && (!found || Node.prototype.contains.call(found, closest(el, question))));
@@ -2886,6 +2943,8 @@ var snapshot = (() => {
     );
     const previous = block?.old ?? (box && Element.prototype.querySelector.call(box, struck));
     const paired = previous && content(previous).trim() && (block || closest(el, "strong,ins,.sale-price"));
+    const own = content(name).trim();
+    const headed = own ? null : headedBlock(el);
     return {
       cardId: index.id(card2),
       cardDomId: card2 ? attr(card2, "id") : null,
@@ -2899,7 +2958,14 @@ var snapshot = (() => {
       periodId: index.id(period ?? block?.note),
       role: savings ? "savings" : old ? "regular" : paired ? "promotional" : "unknown",
       basis: savings ? "savings-label" : old ? "struck/old-price" : paired ? block ? "beside-old-price" : "emphasis-with-old-price" : null,
-      previousId: index.id(previous)
+      previousId: index.id(previous),
+      ...headed ? {
+        block: {
+          id: index.id(headed.box),
+          headingId: index.id(headed.title),
+          name: content(headed.title).trim()
+        }
+      } : {}
     };
   }
   function textEvidence(data, index) {
@@ -3184,7 +3250,7 @@ var snapshot = (() => {
   // src/collector/index.js
   function collect() {
     const data = {
-      version: "1.1.5",
+      version: "1.1.6",
       url: location.href,
       time: (/* @__PURE__ */ new Date()).toISOString(),
       source: "Živý DOM",

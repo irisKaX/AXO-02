@@ -105,3 +105,62 @@ export function shortenedNames(ctx, products, cards, nameOf, byId) {
       pairs.set(p, list[0].card);
   return pairs;
 }
+
+// Two forms of one Czech word: neomezený and neomezená, tarif and tarifu.
+function sameWord(a, b) {
+  if (a === b) return true;
+  if (measured.test(a) || measured.test(b)) return false;
+  let shared = 0;
+  while (shared < a.length && a[shared] === b[shared]) shared++;
+  return shared >= 4 && a.length - shared <= 2 && b.length - shared <= 2;
+}
+
+// A card can split one name between its heading and the line beside it:
+// "10 GB" with "Family Bronze" is "Family Bronze 10 GB". The declaration must
+// start with the whole line and take every further word from the heading, and
+// it must repeat every number of the heading.
+function composed(name, label, heading) {
+  const full = tokens(name),
+    first = tokens(label),
+    rest = full.slice(first.length),
+    words = tokens(heading);
+  return (
+    first.length > 0 &&
+    rest.length > 0 &&
+    first.every((word, i) => word === full[i]) &&
+    rest.every((word) => words.some((other) => sameWord(word, other))) &&
+    words.every((word) => !measured.test(word) || rest.includes(word))
+  );
+}
+
+// "Co získáte v tarifu pro rodiny" introduces the content of one offer. The
+// name must close the heading in full, only its first word may be inflected.
+const introduces =
+  /^(?:co (?:získáte|dostanete|obsahuje|nabízí|najdete)|výhody|parametry|přehled)(?: (?:v|ve|u|k|ke|s|se))? (.+)$/u;
+function described(name, heading) {
+  const subject = introduces.exec(clean(heading))?.[1];
+  const a = clean(name).split(" "),
+    b = subject?.split(" ");
+  return !!b && a.length > 1 && a.length === b.length && a.every((w, i) => sameWord(w, b[i]));
+}
+
+/** Names assembled from the parts of one card. Prices are never read here. */
+export function composedNames(ctx, products, cards, nameOf) {
+  const pairs = new Map(),
+    owners = new Map(),
+    options = new Map();
+  if (products.length > 64 || cards.length > 256 || !ctx.complete("headings")) return pairs;
+  for (const p of products) {
+    const name = nameOf(p);
+    if (typeof name !== "string" || name.length > 512 || ctx.masked(name)) continue;
+    for (const card of cards) {
+      const label = (card.labels ?? []).find((x) => composed(name, x, card.name));
+      if (!label && !(card.prices.length && described(name, card.name))) continue;
+      options.set(p, [...(options.get(p) ?? []), { card, label }]);
+      owners.set(card, (owners.get(card) ?? 0) + 1);
+    }
+  }
+  for (const [p, found] of options)
+    if (found.length === 1 && owners.get(found[0].card) === 1) pairs.set(p, found[0]);
+  return pairs;
+}

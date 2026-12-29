@@ -412,6 +412,18 @@ function structuredRecord(ctx, offer, byId) {
     period: timeClaim(ctx, texts, value("absent", [])),
   };
   if (!values.period.evidenceIds.length) values.period.evidenceIds = ids;
+  // "Běžná cena na měsíc" is charged monthly. It is no one-month discount and
+  // no package of a given number of days.
+  const rate = { "duration:1M": "billing:1M", "duration:12M": "billing:1Y" }[
+    values.period.normalized
+  ];
+  if (
+    rate &&
+    values.role.normalized === "regular" &&
+    texts.filter((e) => typeof e.value === "string" && period(fold(e.value))).length === 1 &&
+    texts.some((e) => /(?:^| )cena na (?:měsíc|rok)$/u.test(fold(e.value)))
+  )
+    values.period = { ...values.period, normalized: rate };
   const time = {};
   for (const key of [
     "billingDuration",
@@ -700,7 +712,7 @@ function statedRate(ctx, h, sd, names) {
   // "Běžná cena na měsíc" is a monthly rate, unlike "sleva na měsíc".
   const monthly =
     sd.values.role.normalized === "regular" &&
-    sd.values.period.normalized === "duration:1M" &&
+    sd.values.period.normalized === "billing:1M" &&
     sd.names.length === 1 &&
     /(?:^| )běžná cena na měsíc$/u.test(fold(sd.names[0].value));
   const term = monthly ? "billing:1M" : sd.values.period.normalized;
@@ -731,6 +743,38 @@ function statedRate(ctx, h, sd, names) {
     );
   }
   return proofs.length ? proofs : null;
+}
+
+// One price in the card and one offer in the declaration leave nothing to
+// choose from. A billing interval stated by one side only then decides nothing
+// about the amount: it stays UNKNOWN in its own result.
+function soleOffer(ctx, prices, structured) {
+  if (
+    prices.length !== 1 ||
+    structured.length !== 1 ||
+    !["blocks", "priceSources", "visible", "additionalTexts"].every(ctx.complete)
+  )
+    return null;
+  const [h] = prices,
+    [d] = structured;
+  if (
+    [h, d].some(
+      (r) =>
+        r.eligibility !== "eligible" ||
+        r.otherTerms ||
+        r.aggregate ||
+        !["absent", "present"].includes(r.values.period.state) ||
+        r.values.role.normalized === "promotional" ||
+        !["absent", "present"].includes(r.values.conditions.state),
+    ) ||
+    d.applicability !== "current" ||
+    periodRelation(h.values.period, d.values.period) !== "missing" ||
+    !/^billing:[^+]+$/u.test(h.values.period.normalized ?? d.values.period.normalized) ||
+    (h.values.conditions.normalized ?? "standalone") !==
+      (d.values.conditions.normalized ?? "standalone")
+  )
+    return null;
+  return d;
 }
 
 export function compareOffers(ctx, product, offers, sources, byId) {
@@ -813,6 +857,8 @@ export function compareOffers(ctx, product, offers, sources, byId) {
     const ids = statedRate(ctx, prices[0], sd, names);
     if (ids) rates.set(sd, ids);
   }
+  const sole = soleOffer(ctx, prices, structured);
+  if (sole && !pairs && !rates.has(sole)) rates.set(sole, []);
   const findHTML = candidateIndex(prices),
     findSD = candidateIndex(active);
   const complete = !product.uncertain && ctx.complete("priceSources");

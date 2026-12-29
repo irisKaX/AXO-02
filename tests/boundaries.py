@@ -134,6 +134,36 @@ class Boundaries(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertFalse(self.scan(f"<p>{text}</p>", show=(text,))["redaction"]["applied"])
 
+    # Letters only, after a verb or a dash, whole or split between elements.
+    def test_letter_passwords(self):
+        rest = "<p>Tarif Komfort 199 Kč</p>"
+        for body in ("Heslo je bluefox", "Vaše heslo je bluefox lemonfox.", "Heslo zní „bluefox“", "Heslo je Bluefox",
+                     "Heslo - bluefox", "Heslo – bluefox", "Heslo — bluefox lemonfox", "Heslo -bluefox", "Heslo- bluefox",
+                     "Heslo k síti Wi-Fi je bluefox", "Heslo Wi-Fi je bluefox", "Heslo k Wi-Fi – bluefox",
+                     "Your password is bluefox", "Password - bluefox", "Přístupový kód je bluefox",
+                     "<b>Heslo</b> je <i>bluefox</i>", "<b>Heslo</b> - <i>bluefox</i>", "Heslo <span>–</span> blue<b>fox</b>",
+                     "Heslo je blue<wbr>fox", "Heslo je<br>bluefox"):
+            with self.subTest(body=body):
+                d = self.scan(f"<p>{body}</p>{rest}", hide=("(?i)blue", "lemon"), show=("Tarif Komfort 199 Kč",), prices=["199"])
+                self.assertTrue(d["redaction"]["applied"])
+        for body in ("Heslo je bluefox a tarif Komfort 199 Kč", "Heslo je bluefox, tarif Komfort 199 Kč",
+                     "Heslo je bluefox. Tarif Komfort 199 Kč", "Heslo – bluefox Komfort 199 Kč"):
+            with self.subTest(body=body):
+                self.scan(f"<p>{body}</p>", hide=("bluefox",), show=("Komfort 199 Kč",), prices=["199"])
+        self.scan("<img alt='Heslo je bluefox' src=/a.png><meta name=description content='Heslo - bluefox'>"
+                  "<script type='application/ld+json'>{\"@type\":\"Product\",\"name\":\"Karta\","
+                  "\"description\":\"Heslo je bluefox\"}</script>" + rest, hide=("bluefox",), prices=["199"])
+        self.scan("<p>PIN - 73519</p>", hide=("73519",))
+
+    def test_letter_password_controls(self):
+        for text in ("Heslo je povinné", "Heslo je tajné", "Heslo je uvedeno ve smlouvě", "Heslo je na štítku modemu",
+                     "Heslo – jak ho změnit", "Zapomenuté heslo – obnovení přístupu", "Heslo je zasláno e-mailem",
+                     "Heslo roku je svoboda", "Password is required", "Kód - 199 Kč", "PIN - 1234 Kč",
+                     "Tarif Komfort - 199 Kč", "Heslo je chráněno", "Token je platný 30 dní", "Heslo není nutné",
+                     "Kód produktu – Komfort"):
+            with self.subTest(text=text):
+                self.assertFalse(self.scan(f"<p>{text}</p>", show=(text,))["redaction"]["applied"])
+
     # A -----------------------------------------------------------------
     def test_a_markup_matrix(self):
         tags = ("{}", "<b>{}</b>", "<span>{}</span>", "<a href=/k>{}</a>")

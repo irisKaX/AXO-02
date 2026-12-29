@@ -66,6 +66,8 @@ export function classify(key, decode = (x) => x) {
 // "Heslo k síti Wi-Fi" is a password label, "Heslo roku" is not.
 const complement =
   /^((?:\p{L}+ ){0,2}\p{L}+) (?:k|ke|do|od|na|pro|for|to) \S/iu;
+const ownerWord =
+  /^(?:wi-?fi|site|router\w*|modem\w*|uct\w+|sluzb\w+|zakaznik\w*|uzivatel\w*|administrator\w*|admin|vase|moje|o2|account|network|user|for|the)$/;
 // Classify a human label by its last words, or by the noun it complements.
 export function classifyLabel(text) {
   const name = text.trim().replace(/[\s?]+$/, "");
@@ -81,6 +83,12 @@ export function classifyLabel(text) {
     !strongName.test(words[0].toLowerCase())
   )
     return "strong";
+  // "Heslo Wi-Fi", "heslo routeru": whose password, not a motto.
+  if (last !== "strong" && all.length > 1 && all.length < 7) {
+    const at = all.findIndex((w) => classify(w) === "strong");
+    if (at >= 0 && all.slice(at + 1).every((w, i, rest) => ownerWord.test(fold(w)) && rest.length < 4))
+      return "strong";
+  }
   const noun = all.length > 2 && all.join(" ").match(complement);
   if (noun && classifyLabel(noun[1]) === "strong") return "strong";
   return last || (/^p(?:in|uk) k[oó]d$/i.test(words.join(" ")) ? "weak" : "");
@@ -225,4 +233,24 @@ export function separateLine(line) {
     (cost.test(line) && /\p{L}{3,}/u.test(line.replace(/Kč|CZK|EUR|korun\p{L}*/giu, ""))) ||
     explains(line)
   );
+}
+
+// "Heslo je povinné", "Heslo – jak ho změnit": what is said about a password.
+// Everything else after such words is taken for the password itself.
+const aboutPassword =
+  /^(?:ne)?(?:povinn|nutn|treba|potreb|mozn|platn|dulezit|duvern|citliv|uveden|zaslan|odeslan|poslan|doruc|soucast|stejn|jin[eya]$|ruzn|dlouh|krat[ks]|siln|slab|bezpecn|spravn|spatn|chybn|nastav|zmenen|vygenerov|generov|vytvoren|vytistn|napsan|nalepen|ulozen|chranen|sifrov|zablokov|blokov|vyprsel|expirov|aktivn|dostupn|k dispozici|jednoraz|docasn|vychoz|prednastav|vyzadov|pozadov|volit|case|osobn|tajn|unikatn|jedinecn|slozit|jednoduch|snadn|prazdn|zakazan|povolen|zapomenut|ztracen|prozrazen|obnoven|zadan|zadav|pouzit|pouziv|spojen|svazan|\d+-?(?:mist|znak|cifern))|^(?:jen|pouze|vzdy|uz|jiz|jeste|take|zde|tady|tam|nyni|ted|co|jak|proc|kde|kdy|kdo|kolik|nutno|v|ve|na|u|k|ke|pro|pod|od|do|s|se|z|ze|o|to|ten|tvoren\w*|slozen\w*|min|max|minimalne|maximalne|alespon|nejmene|aspon|az|vice|prilis|velmi|dostatecne|not|required|valid|invalid|in|on|the|a|an|sent|case|too|incorrect|wrong|correct|optional|needed|used|expired|protected|zmena|zmenit|zmente|obnova|obnovit|obnoveni|nastaveni|nastavit|reset|resetovani|zapomneli|pravidla|pozadavky|bezpecnost|napoveda|navod|informace)$/;
+export function publicStatement(text) {
+  const words = fold(text.trim().replace(/^["'„“]+/, "")).split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
+  return !words.length || aboutPassword.test(words[0]) || explains(text);
+}
+// How much of a sentence is the password: up to the next clause, and with an
+// offer behind it only up to the words that introduce the offer.
+export function statedLength(text) {
+  const quoted = text.match(/^(["'„“])([^"'“”„\n]+)/);
+  if (quoted) return quoted[0].length;
+  const stop = text.search(/[\r\n<>;,|]|[.!?](?=\s|$)|\s+(?:a|ale|nebo|and|or|but)\s/u);
+  const clause = stop < 0 ? text : text.slice(0, stop);
+  if (!cost.test(clause)) return clause.trimEnd().length;
+  const next = clause.search(/\s+(?=\p{Lu}|\d|(?:tarif|cena|za|od|jen|pouze)(?!\p{L}))/u);
+  return next < 0 ? clause.trimEnd().length : next;
 }

@@ -1,0 +1,1169 @@
+{
+ "set": "puvodni-15",
+ "frozen": "2026-12-29",
+ "base": "6b8489f",
+ "method": "Odvozeno z ručně vytvořené reference tests/reference/pages (částky, varianty, produkty). Vývojová a regresní sada, na ní se pravidla ladila. Tři stránky bez cen v referenci a sedm skončených akčních cen HBO Max nejsou zahrnuty.",
+ "pages": [
+  {
+   "page": "bezdratovy-internet",
+   "url": "https://www.o2.cz/osobni/internet/bezdratovy-internet",
+   "area": "původní stránky",
+   "template": "",
+   "note": "",
+   "prices": [
+    {
+     "id": "bezdratovy-internet.250.sleva-samostatne",
+     "product": "MAX 250 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.250.potom-samostatne",
+     "product": "MAX 250 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.250.sleva-spolu",
+     "product": "MAX 250 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.250.potom-spolu",
+     "product": "MAX 250 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.100.sleva-samostatne",
+     "product": "MAX 100 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.100.potom-samostatne",
+     "product": "MAX 100 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.100.sleva-spolu",
+     "product": "MAX 100 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.100.potom-spolu",
+     "product": "MAX 100 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.50.sleva-samostatne",
+     "product": "MAX 50 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.50.potom-samostatne",
+     "product": "MAX 50 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.50.sleva-spolu",
+     "product": "MAX 50 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.50.potom-spolu",
+     "product": "MAX 50 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.20.sleva-samostatne",
+     "product": "MAX 20 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.20.potom-samostatne",
+     "product": "MAX 20 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.20.sleva-spolu",
+     "product": "MAX 20 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "bezdratovy-internet.20.potom-spolu",
+     "product": "MAX 20 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "datamanie",
+   "url": "https://www.o2.cz/osobni/volani/datamanie",
+   "area": "původní stránky",
+   "template": "",
+   "note": "",
+   "prices": [
+    {
+     "id": "datamanie.neo.bezna",
+     "product": "Neomezená data a volání",
+     "variant": null,
+     "amount": 849,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "datamanie.neo.akcni",
+     "product": "Neomezená data a volání",
+     "variant": null,
+     "amount": 499,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "datamanie.100gb.bezna",
+     "product": "100 + 100 GB dat",
+     "variant": null,
+     "amount": 449,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "datamanie.100gb.akcni",
+     "product": "100 + 100 GB dat",
+     "variant": null,
+     "amount": 349,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "datamanie.10gb.bezna",
+     "product": "10 + 10 GB dat",
+     "variant": null,
+     "amount": 299,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "datamanie.10gb.akcni",
+     "product": "10 + 10 GB dat",
+     "variant": null,
+     "amount": 249,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "datamanie.2gb.bezna",
+     "product": "2 GB + 2 GB dat",
+     "variant": null,
+     "amount": 199,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "hbo-max",
+   "url": "https://www.o2.cz/osobni/oneplay/hbo-a-max",
+   "area": "původní stránky",
+   "template": "",
+   "note": "",
+   "prices": [
+    {
+     "id": "hbo-max.komfort.samostatne",
+     "product": "Komfort + HBO Max",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "hbo-max.extra-zabava.samostatne",
+     "product": "Extra Zábava + HBO Max",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "hbo-max.extra-zabava.spolu",
+     "product": "Extra Zábava + HBO Max",
+     "variant": "v O₂ Spolu",
+     "amount": 549,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "hbo-max.extra-sport.samostatne",
+     "product": "Extra Sport + HBO Max",
+     "variant": "samostatně",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "hbo-max.extra-sport.spolu",
+     "product": "Extra Sport + HBO Max",
+     "variant": "v O₂ Spolu",
+     "amount": 699,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "hbo-max.maximum.samostatne",
+     "product": "Maximum + HBO Max",
+     "variant": "samostatně",
+     "amount": 999,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "hbo-max.maximum.spolu",
+     "product": "Maximum + HBO Max",
+     "variant": "v O₂ Spolu",
+     "amount": 899,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "internet-na-cesty",
+   "url": "https://www.o2.cz/osobni/internet/internet-na-cesty",
+   "area": "původní stránky",
+   "template": "",
+   "note": "",
+   "prices": [
+    {
+     "id": "internet-na-cesty.modry.cena",
+     "product": "2 GB",
+     "variant": null,
+     "amount": 199,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "internet-na-cesty.bronzovy.cena",
+     "product": "10 GB",
+     "variant": null,
+     "amount": 399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "internet-na-cesty.stribrny.cena",
+     "product": "30 GB",
+     "variant": null,
+     "amount": 649,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "internet-na-cesty.zlaty.cena",
+     "product": "Neomezená data",
+     "variant": null,
+     "amount": 999,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "machine-tarify",
+   "url": "https://www.o2.cz/osobni/internet/machine-tarify",
+   "area": "původní stránky",
+   "template": "",
+   "note": "",
+   "prices": [
+    {
+     "id": "machine-tarify.zakladni.cena",
+     "product": "Machine",
+     "variant": null,
+     "amount": 19,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "machine-tarify.10mb.cena",
+     "product": "Machine 10 MB",
+     "variant": null,
+     "amount": 56,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "machine-tarify.100mb.cena",
+     "product": "Machine 100 MB",
+     "variant": null,
+     "amount": 110,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "machine-tarify.120sms.cena",
+     "product": "Machine 120 SMS",
+     "variant": null,
+     "amount": 69,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "mobilni-tarify",
+   "url": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+   "area": "původní stránky",
+   "template": "",
+   "note": "",
+   "prices": [
+    {
+     "id": "mobilni-tarify.neo-10gb.bezna",
+     "product": "10 GB dat",
+     "variant": null,
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "mobilni-tarify.neo-10gb.akcni",
+     "product": "10 GB dat",
+     "variant": null,
+     "amount": 349,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "mobilni-tarify.modry.samostatne",
+     "product": "6 GB dat",
+     "variant": "samostatně",
+     "amount": 629,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "mobilni-tarify.modry.spolu",
+     "product": "6 GB dat",
+     "variant": "v O₂ Spolu",
+     "amount": 529,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "mobilni-tarify.stribrny.samostatne",
+     "product": "Neomezeně s 15 Mb/s",
+     "variant": "samostatně",
+     "amount": 999,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "mobilni-tarify.stribrny.spolu",
+     "product": "Neomezeně s 15 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "mobilni-tarify.platinovy.samostatne",
+     "product": "Neomezeně s MAX 5G",
+     "variant": "samostatně",
+     "amount": 1399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "mobilni-tarify.platinovy.spolu",
+     "product": "Neomezeně s MAX 5G",
+     "variant": "v O₂ Spolu",
+     "amount": 1199,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "oneplay-sport",
+   "url": "https://www.o2.cz/osobni/oneplay/sport",
+   "area": "původní stránky",
+   "template": "",
+   "note": "",
+   "prices": [
+    {
+     "id": "oneplay-sport.extra-sport.samostatne",
+     "product": "Extra Sport",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "oneplay-sport.extra-sport.spolu",
+     "product": "Extra Sport",
+     "variant": "v O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "oneplay-sport.maximum.samostatne",
+     "product": "Maximum",
+     "variant": "samostatně",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "oneplay-sport.maximum.spolu",
+     "product": "Maximum",
+     "variant": "v O₂ Spolu",
+     "amount": 699,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "oneplay",
+   "url": "https://www.o2.cz/osobni/oneplay",
+   "area": "původní stránky",
+   "template": "",
+   "note": "",
+   "prices": [
+    {
+     "id": "oneplay.komfort.samostatne",
+     "product": "Komfort",
+     "variant": "samostatně",
+     "amount": 199,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "oneplay.extra-zabava.samostatne",
+     "product": "Extra Zábava",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "oneplay.extra-zabava.spolu",
+     "product": "Extra Zábava",
+     "variant": "v O₂ Spolu",
+     "amount": 349,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "oneplay.extra-sport.samostatne",
+     "product": "Extra Sport",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "oneplay.extra-sport.spolu",
+     "product": "Extra Sport",
+     "variant": "v O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "oneplay.maximum.samostatne",
+     "product": "Maximum",
+     "variant": "samostatně",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "oneplay.maximum.spolu",
+     "product": "Maximum",
+     "variant": "v O₂ Spolu",
+     "amount": 699,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "optika",
+   "url": "https://www.o2.cz/osobni/internet/optika",
+   "area": "původní stránky",
+   "template": "",
+   "note": "",
+   "prices": [
+    {
+     "id": "optika.2000.sleva-samostatne",
+     "product": "Optický 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.2000.potom-samostatne",
+     "product": "Optický 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 899,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.2000.sleva-spolu",
+     "product": "Optický 2000 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 199,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.2000.potom-spolu",
+     "product": "Optický 2000 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 699,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.1000.sleva-samostatne",
+     "product": "Optický 1000 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.1000.potom-samostatne",
+     "product": "Optický 1000 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.1000.sleva-spolu",
+     "product": "Optický 1000 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.1000.potom-spolu",
+     "product": "Optický 1000 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.500.sleva-samostatne",
+     "product": "Optický 500 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.500.potom-samostatne",
+     "product": "Optický 500 Mb/s",
+     "variant": "samostatně",
+     "amount": 549,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.500.sleva-spolu",
+     "product": "Optický 500 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.500.potom-spolu",
+     "product": "Optický 500 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 449,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.250.sleva-samostatne",
+     "product": "Optický 250 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.250.potom-samostatne",
+     "product": "Optický 250 Mb/s",
+     "variant": "samostatně",
+     "amount": 449,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.250.sleva-spolu",
+     "product": "Optický 250 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "optika.250.potom-spolu",
+     "product": "Optický 250 Mb/s",
+     "variant": "v O₂ Spolu",
+     "amount": 349,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "predplacena-karta",
+   "url": "https://www.o2.cz/osobni/volani/predplacena-karta",
+   "area": "původní stránky",
+   "template": "",
+   "note": "",
+   "prices": [
+    {
+     "id": "predplacena-karta.den.karta",
+     "product": "GO na den",
+     "variant": null,
+     "amount": 99,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "predplacena-karta.junior.karta",
+     "product": "GO Junior",
+     "variant": null,
+     "amount": 199,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "predplacena-karta.10gb.karta",
+     "product": "GO 10 GB",
+     "variant": null,
+     "amount": 299,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "roaming",
+   "url": "https://www.o2.cz/osobni/volani/roaming",
+   "area": "původní stránky",
+   "template": "",
+   "note": "",
+   "prices": [
+    {
+     "id": "roaming.3dny.cena",
+     "product": "Data Pas 3 dny",
+     "variant": null,
+     "amount": 199,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "roaming.14dni.cena",
+     "product": "Data Pas 14 dní",
+     "variant": null,
+     "amount": 399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "roaming.30dni.cena",
+     "product": "Data Pas 30 dní",
+     "variant": null,
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "roaming.svet.cena",
+     "product": "Svět Ostatní 1 GB",
+     "variant": null,
+     "amount": 999,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "tarif-pro-seniory",
+   "url": "https://www.o2.cz/osobni/volani/tarif-pro-seniory",
+   "area": "původní stránky",
+   "template": "",
+   "note": "",
+   "prices": [
+    {
+     "id": "tarif-pro-seniory.seniori.cena",
+     "product": "Co získáte v tarifu pro seniory",
+     "variant": null,
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  }
+ ]
+}

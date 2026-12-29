@@ -4,6 +4,7 @@ import { context } from "./report.js";
 import { editorial } from "./editorial.js";
 import { graph } from "./graph.js";
 import { compareProducts } from "./products.js";
+import { comparePrices, observePrices } from "./visible.js";
 import { compareMetadata } from "./metadata.js";
 
 /**
@@ -15,6 +16,7 @@ export function analyze(request) {
   const ctx = context(request);
   if (!ctx.raw) return ctx.report;
   ctx.proofs = evidenceIndex(ctx);
+  observePrices(ctx);
   editorial(ctx);
   const entities = graph(ctx);
   for (const { id, kind, fields, evidenceIds, relations, uncertain } of entities) {
@@ -33,5 +35,6 @@ export function analyze(request) {
   const cards = compareProducts(ctx, entities);
   compareMetadata(ctx, cards);
   checkValidity(ctx, entities);
+  comparePrices(ctx, cards);
   return ctx.report;
 }
