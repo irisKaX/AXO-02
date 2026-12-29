@@ -1,5 +1,6 @@
 import { compareAxis } from "./comparison.js";
 import { append } from "./html.js";
+import { details } from "./details.js";
 import { clean, propertyKey, quantities, typedValue, channelReadings } from "./values.js";
 
 export function scalar(entity, key) {
@@ -71,6 +72,8 @@ function sourceValues(ctx, entity, byId) {
     ];
     for (const reading of readings.length ? readings : [{}]) {
       const evidenceIds = [...refs, ...(reading.evidenceId ? [reading.evidenceId] : [])];
+      for (const fact of details(reading.value, label))
+        add(fact.key, label, reading.value, fact, evidenceIds, unsafe);
       const counts = channelReadings(key, reading.value, subject, unit);
       if (counts.length) {
         for (const count of counts)
@@ -88,6 +91,7 @@ function sourceValues(ctx, entity, byId) {
         for (const fact of quantities(value, undefined, subject)) {
           if (fact.key !== "price") add(fact.key, label, value, fact, [evidenceId]);
         }
+        for (const fact of details(value)) add(fact.key, label, value, fact, [evidenceId]);
       } else {
         const key = propertyKey(label);
         if (key) add(key, label, value, typedValue(key, value), [evidenceId]);
@@ -171,7 +175,7 @@ export function compareFact(
     reasonCode = html.find((x) => x.restriction).restriction;
     explanation =
       reasonCode === "UNSETTLED_COUNTER"
-        ? "Chybí doklad o dokončení animovaného počítadla."
+        ? "Chybí doklad o dokončení animovaného počítadla. Vznikne, když animace proběhne mezi dvěma analýzami téže stránky."
         : "Kontext položky omezuje rozsah počtu.";
   } else if (
     htmlScopes.length ||

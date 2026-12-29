@@ -2,7 +2,7 @@ import { build } from "esbuild";
 import { readFile, writeFile } from "node:fs/promises";
 
 // A single script with a completion value for chrome.scripting.executeScript.
-// No external imports, eval, persistent module globals, or web-accessible code.
+// No external imports, eval, persistent page text, or web-accessible code.
 await build({
   entryPoints: ["src/collector/index.js"],
   bundle: true,

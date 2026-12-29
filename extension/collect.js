@@ -490,6 +490,71 @@ var snapshot = (() => {
     return data;
   }
 
+  // src/collector/counters.js
+  var selector = ".d3-show--number";
+  var quietFrames = 30;
+  var limit = 64;
+  function start() {
+    const states = /* @__PURE__ */ new WeakMap();
+    const running = /* @__PURE__ */ new Set();
+    let scheduled = false;
+    const watcher = new MutationObserver((records) => {
+      const touched = /* @__PURE__ */ new Set();
+      for (const { target } of records)
+        for (let n = target; n; n = n.parentNode)
+          if (states.has(n)) {
+            touched.add(n);
+            break;
+          }
+      for (const el of touched) {
+        const state = states.get(el);
+        state.moves++;
+        state.quiet = 0;
+        state.settled = false;
+        running.add(el);
+      }
+      schedule();
+    });
+    function schedule() {
+      if (scheduled || !running.size) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        for (const el of running) {
+          const state = states.get(el);
+          if (!el.isConnected) running.delete(el);
+          else if (++state.quiet >= quietFrames) {
+            state.settled = true;
+            running.delete(el);
+          }
+        }
+        schedule();
+      });
+    }
+    let count = 0;
+    return {
+      watch(el) {
+        if (states.has(el) || count >= limit) return;
+        count++;
+        states.set(el, { moves: 0, quiet: 0, settled: false });
+        watcher.observe(el, { childList: true, characterData: true, subtree: true });
+      },
+      // One change can be any script writing a label. An animation moves often.
+      settled(el) {
+        const state = states.get(el);
+        return Boolean(state && state.settled && state.moves >= 3);
+      }
+    };
+  }
+  function observeCounters(root = document) {
+    const found = Document.prototype.querySelectorAll.call(root, selector);
+    if (!found.length) return () => false;
+    const key = /* @__PURE__ */ Symbol.for("axo.collector.1.1.counters");
+    const counters = globalThis[key] ??= start();
+    for (const el of found) counters.watch(el);
+    return (el) => counters.settled(el);
+  }
+
   // src/collector/labels.js
   var strongName = /token|passw(?:or)?d|heslo|passphrase|passcode|secret(?!ar)|jwt|credential|apikey|accesskey|privatekey|subscriptionkey|signingkey|encryptionkey|sess(?:ion)?(?:id|key)|authcode|authorization|csrf|xsrf|saml(?:response|request)|clientassertion|codeverifier|oauthverifier|verificationcode|securitycode|accesscode|onetimecode|pristupovykod|overovacikod|jednorazovykod|bezpecnostnikod|rodnecislo|birthnumber|cardnumber|cislokarty|^pwd$/;
   var weakWords = new Set(
@@ -600,9 +665,9 @@ var snapshot = (() => {
   function embedded(text) {
     const spans = [];
     for (const m of text.matchAll(disclosure)) {
-      const start = m.index + m[0].length;
-      const stop = text.slice(start).search(new RegExp("[.!?]\\s+\\p{Lu}\\p{L}*\\s+\\S+\\s+\\S", "u"));
-      spans.push([start, stop < 0 ? text.length : start + stop]);
+      const start2 = m.index + m[0].length;
+      const stop = text.slice(start2).search(new RegExp("[.!?]\\s+\\p{Lu}\\p{L}*\\s+\\S+\\s+\\S", "u"));
+      spans.push([start2, stop < 0 ? text.length : start2 + stop]);
     }
     for (const m of text.matchAll(/[^\s"'“”„,;()<>]+/gu)) {
       const word = m[0].replace(/[.!?:]+$/, "");
@@ -697,7 +762,7 @@ var snapshot = (() => {
   }
   function personalSpans(text, { phones = true, numbers = true } = {}) {
     const spans = [];
-    const push = (start, length) => spans.push([start, start + length]);
+    const push = (start2, length) => spans.push([start2, start2 + length]);
     for (const m of text.matchAll(opaque)) push(m.index, m[0].length);
     if (text.includes("@"))
       for (const m of text.matchAll(email)) {
@@ -765,11 +830,11 @@ var snapshot = (() => {
   function labelSpans(text, remember, mode = "string") {
     const spans = [];
     let covered = 0;
-    const hide = (start, end, name) => {
-      const value = text.slice(start, end);
+    const hide = (start2, end, name) => {
+      const value = text.slice(start2, end);
       if (!value.includes(marker))
         for (const [word] of value.matchAll(/[^\s"'\\<>]+/g)) remember(word, name);
-      spans.push([start, end, marker, true]);
+      spans.push([start2, end, marker, true]);
     };
     for (const { index: at, 0: operator } of text.matchAll(/[:=：＝]/g)) {
       if (at < covered) continue;
@@ -777,7 +842,7 @@ var snapshot = (() => {
       const label = labelBefore(text, at);
       if (!label?.kind) continue;
       const gap2 = text.slice(at + 1).match(/^(\s*)[\\"']*/);
-      const start = at + 1 + gap2[0].length;
+      const start2 = at + 1 + gap2[0].length;
       const strict = label.quoted || operator === "=" && !label.spaced && !gap2[1];
       const below = /[\r\n]/.test(gap2[1]);
       if (label.kind === "strong") {
@@ -785,17 +850,17 @@ var snapshot = (() => {
           const at2 = text.slice(from).search(/[\r\n]|<\/|<br/i);
           return at2 < 0 ? text.length : from + at2;
         };
-        let end = lineEnd(start);
-        const value2 = text.slice(start, end);
+        let end = lineEnd(start2);
+        const value2 = text.slice(start2, end);
         if (!value2.trim() || value2.trim() === marker) continue;
         if (numbered.test(label.name) && value2.startsWith(marker)) continue;
         if (below && mode === "layout" && /\s/.test(value2.trim())) continue;
         if (below && separateLine(value2)) {
-          for (const [a, b] of embedded(value2)) hide(start + a, start + b, label.name);
+          for (const [a, b] of embedded(value2)) hide(start2 + a, start2 + b, label.name);
           continue;
         }
         if (!strict && publicValue(label.phrase, value2)) {
-          for (const [a, b] of embedded(value2)) hide(start + a, start + b, label.name);
+          for (const [a, b] of embedded(value2)) hide(start2 + a, start2 + b, label.name);
           covered = end;
           continue;
         }
@@ -805,19 +870,19 @@ var snapshot = (() => {
           if (!line.trim() || separateLine(line)) break;
           end = next2;
         }
-        const digits = numbered.test(label.name) && text.slice(start, end).match(/^\d(?:\s{0,3}[/-]?\s?\d){7,}(?![\p{L}\d])/u);
-        if (digits) end = start + digits[0].length;
-        hide(start, end, label.name);
+        const digits = numbered.test(label.name) && text.slice(start2, end).match(/^\d(?:\s{0,3}[/-]?\s?\d){7,}(?![\p{L}\d])/u);
+        if (digits) end = start2 + digits[0].length;
+        hide(start2, end, label.name);
         covered = end;
         continue;
       }
       const pin = /^p(?:in|uk)(?: k[oó]d)?$/i.test(label.name.trim());
-      const value = text.slice(start).match(pin ? /^(?:\d(?: ?\d)+|[^\s"'\\<>&]*)/ : /^[^\s"'\\<>&]*/)[0].replace(/[.,;:!?)]+$/, "");
+      const value = text.slice(start2).match(pin ? /^(?:\d(?: ?\d)+|[^\s"'\\<>&]*)/ : /^[^\s"'\\<>&]*/)[0].replace(/[.,;:!?)]+$/, "");
       if (!value || value.startsWith(marker)) continue;
       if (strict || label.kind === "weak" && (!below || mode === "run") && secretValue(value, label.name) && // "Code: 199 Kč" is an offer, not a one-time code.
-      !quantity.test(text.slice(start + value.length))) {
+      !quantity.test(text.slice(start2 + value.length))) {
         remember(value, label.name);
-        spans.push([start, start + value.length, marker, label.kind === "weak"]);
+        spans.push([start2, start2 + value.length, marker, label.kind === "weak"]);
       }
     }
     return spans;
@@ -918,7 +983,7 @@ var snapshot = (() => {
     if (/^data:[^,]*;base64,/i.test(value)) return value;
     const plain = decode(value);
     return personalSpans(plain, { numbers: false }).length || labelSpans(plain, remember).some(
-      ([start]) => labelBefore(plain, plain.slice(0, start).search(/[:=][\s\\"']*$/))?.kind === "strong"
+      ([start2]) => labelBefore(plain, plain.slice(0, start2).search(/[:=][\s\\"']*$/))?.kind === "strong"
     ) ? marker : value;
   }
   var embedded2 = /(?<=url\(")data:(?:[^"\\]|\\.)*|(?<=url\(')data:(?:[^'\\]|\\.)*|\bdata:[\w.+-]+\/[\w.+-]+[;,][^\s"'<>)]*|\bhttps?:\/\/[^\s"'<>()\\]+|(?<=^|[\s"'(,])(?:\.{0,2}\/|\?)[^\s"'<>()\\]+/giu;
@@ -931,9 +996,9 @@ var snapshot = (() => {
       addresses.push([m.index, end]);
       if (safe !== m[0]) result.push([m.index, end, safe, false]);
     }
-    const outside = ([start]) => !addresses.some(([from, to]) => start >= from && start < to);
+    const outside = ([start2]) => !addresses.some(([from, to]) => start2 >= from && start2 < to);
     let labelled = labelSpans(text, remember, mode);
-    if (inTag) labelled = labelled.filter(([start]) => inTag(start));
+    if (inTag) labelled = labelled.filter(([start2]) => inTag(start2));
     const line = mode === "run" ? text.replace(/\n/g, " ") : text;
     const view = collapse(line);
     const source = ([a, b]) => view.map ? [view.map[a], view.map[b - 1] + 1] : [a, b];
@@ -978,15 +1043,15 @@ var snapshot = (() => {
     put(text.slice(from).replace(/[\t\n\r\f]/g, " "), from, 1);
     const result = [];
     for (const [a, b, , secret] of textSpans(flat2, remember, false, "run")) {
-      let start = starts[a];
+      let start2 = starts[a];
       const end = starts[b - 1] + 1;
       for (const m of found) {
-        if (m.index + m[0].length <= start || m[0][0] === "&") continue;
+        if (m.index + m[0].length <= start2 || m[0][0] === "&") continue;
         if (m.index >= end) break;
-        if (text.slice(start, m.index).trim()) result.push([start, m.index, marker, secret]);
-        start = m.index + m[0].length;
+        if (text.slice(start2, m.index).trim()) result.push([start2, m.index, marker, secret]);
+        start2 = m.index + m[0].length;
       }
-      if (text.slice(start, end).trim()) result.push([start, end, marker, secret]);
+      if (text.slice(start2, end).trim()) result.push([start2, end, marker, secret]);
     }
     return result;
   }
@@ -1004,8 +1069,8 @@ var snapshot = (() => {
       ),
       ...markupSpans(text, found, remember)
     ]);
-    for (const [start, end, value] of spans) {
-      result += text.slice(from, start) + value;
+    for (const [start2, end, value] of spans) {
+      result += text.slice(from, start2) + value;
       from = end;
     }
     result += text.slice(from);
@@ -1181,7 +1246,7 @@ var snapshot = (() => {
       return result + text.slice(cursor);
     }
     const runSpans = (text) => candidate.test(text) ? textSpans(text, remember, false, "run").map(([a, b, , secret]) => [a, b, secret]) : [];
-    const hides = (text, start, end) => redacted(text).spans.some(([from, to]) => from <= start && to >= end);
+    const hides = (text, start2, end) => redacted(text).spans.some(([from, to]) => from <= start2 && to >= end);
     return { seal, addressId, remember, visibleText, runSpans, hides };
   }
   function properties(value) {
@@ -1199,7 +1264,7 @@ var snapshot = (() => {
     if (el instanceof Document) return Reflect.get(Document.prototype, key, el);
     return el[key];
   }
-  var matches = (el, selector) => Element.prototype.matches.call(el, selector);
+  var matches = (el, selector2) => Element.prototype.matches.call(el, selector2);
   var attr = (el, key) => Element.prototype.getAttribute.call(el, key);
   var hasAttr = (el, key) => Element.prototype.hasAttribute.call(el, key);
   var rootOf = (el) => Node.prototype.getRootNode.call(el);
@@ -1209,8 +1274,8 @@ var snapshot = (() => {
     const root = rootOf(el);
     return root instanceof ShadowRoot ? root.host : null;
   }
-  function closest(el, selector) {
-    for (let n = el; n; n = parent(n)) if (matches(n, selector)) return n;
+  function closest(el, selector2) {
+    for (let n = el; n; n = parent(n)) if (matches(n, selector2)) return n;
     return null;
   }
   var withPrivate = /* @__PURE__ */ new WeakSet();
@@ -1358,8 +1423,8 @@ var snapshot = (() => {
     run.text += data;
     if (node) run.nodes++;
   }
-  function local({ from, to, map }, start, end) {
-    const a = Math.max(0, start - from), b = Math.min(to, end) - from;
+  function local({ from, to, map }, start2, end) {
+    const a = Math.max(0, start2 - from), b = Math.min(to, end) - from;
     return map ? [map[a], map[b - 1] + 1] : [a, b];
   }
   function labelIn(source) {
@@ -1392,16 +1457,16 @@ var snapshot = (() => {
       own.push([from, to]);
       const { data } = node;
       let value = "", cursor = 0;
-      for (const [start, end] of own.sort((a, b) => a[0] - b[0] || a[1] - b[1])) {
-        if (start >= cursor) value += data.slice(cursor, start) + marker;
+      for (const [start2, end] of own.sort((a, b) => a[0] - b[0] || a[1] - b[1])) {
+        if (start2 >= cursor) value += data.slice(cursor, start2) + marker;
         cursor = Math.max(cursor, end);
       }
       value += data.slice(cursor);
       mask(node, value === marker ? void 0 : value);
     }
-    function project(run, [start, end, credential], sealed) {
+    function project(run, [start2, end, credential], sealed) {
       const hit = run.parts.filter(
-        ({ node, from, to }) => node && from < end && to > start && node.data.trim()
+        ({ node, from, to }) => node && from < end && to > start2 && node.data.trim()
       );
       if (!hit.length || sealed?.(hit)) return;
       if (credential)
@@ -1409,11 +1474,11 @@ var snapshot = (() => {
           const inner = run.text.slice(from, to);
           if (!inner.trim()) continue;
           const lead = inner.length - inner.trimStart().length;
-          if (from + lead >= start && from + inner.trimEnd().length <= end) mask(el);
+          if (from + lead >= start2 && from + inner.trimEnd().length <= end) mask(el);
         }
       for (const { node, from, to, map } of hit) {
         if (isPrivate(node)) continue;
-        const [a, b] = local({ from, to, map }, start, end);
+        const [a, b] = local({ from, to, map }, start2, end);
         if (node.data.slice(a, b).trim()) hideRange(node, a, b);
       }
     }
@@ -1570,9 +1635,9 @@ var snapshot = (() => {
         part.raw = raw.length;
         raw += part.node ? part.node.data : text.slice(part.from, part.to);
       }
-      const sealed = (hit, start, end) => {
+      const sealed = (hit, start2, end) => {
         if (hit.length !== 1) return false;
-        const [a, b] = local(hit[0], start, end);
+        const [a, b] = local(hit[0], start2, end);
         return guard.hides(hit[0].node.data, a, b) && guard.hides(raw, hit[0].raw + a, hit[0].raw + b);
       };
       const current = { parts, elements, text };
@@ -1611,10 +1676,10 @@ var snapshot = (() => {
             append(run, null, " ");
           else if (tag === "br") append(run, null, "\n");
           else if (isInline(node)) {
-            const own = run, start = run.text.length;
+            const own = run, start2 = run.text.length;
             visit(node);
             if (run === own)
-              run.elements.push({ el: node, from: start, to: run.text.length });
+              run.elements.push({ el: node, from: start2, to: run.text.length });
           } else flush(node);
         }
       }
@@ -1822,8 +1887,8 @@ var snapshot = (() => {
       if (!el || !id(el)) return {};
       if (!areas.has(el)) {
         const result = { ...locationFor(parent(el)) };
-        for (const [name, selector] of regions)
-          if (matches(el, selector)) result[name] = id(el);
+        for (const [name, selector2] of regions)
+          if (matches(el, selector2)) result[name] = id(el);
         areas.set(el, result);
       }
       return areas.get(el);
@@ -2430,12 +2495,12 @@ var snapshot = (() => {
         result.push(ranges[next2++]);
       const range = ranges[next2 - 1];
       if (range && match.index < range.offset + range.raw.length) continue;
-      const [raw, sign, prefix, start, end, suffix] = match;
+      const [raw, sign, prefix, start2, end, suffix] = match;
       if (!prefix && !suffix) continue;
       const currency = currencyOf(prefix || suffix);
       const item = {
         raw,
-        amount: normalize((sign || "") + start),
+        amount: normalize((sign || "") + start2),
         currency,
         offset: match.index
       };
@@ -2443,8 +2508,8 @@ var snapshot = (() => {
       const named = Boolean(word && !prefix && !priceWords.test(word));
       let doubt = null;
       if (end) {
-        const low = normalize(start), high = normalize(end);
-        const year = /^(?:19|20)\d\d$/.test(start) && /\s/.test(raw);
+        const low = normalize(start2), high = normalize(end);
+        const year = /^(?:19|20)\d\d$/.test(start2) && /\s/.test(raw);
         if (suffix && (Number(high) <= Number(low) || year)) {
           const at = match.index + raw.lastIndexOf(end);
           item.raw = text.slice(at, match.index + raw.length);
@@ -2457,7 +2522,7 @@ var snapshot = (() => {
           if (named && new RegExp("\\s[-–—]\\s").test(raw)) doubt = high;
         }
       } else if (named) {
-        const parts = start.match(/^[+−-]?\d{1,2} (\d{3}.*)$/);
+        const parts = start2.match(/^[+−-]?\d{1,2} (\d{3}.*)$/);
         if (parts && !new RegExp("^\\p{Ll}+$", "u").test(word)) doubt = normalize(parts[1]);
       }
       if (doubt !== null) {
@@ -2480,9 +2545,9 @@ var snapshot = (() => {
   }
   function titleAbove(h) {
     const card2 = closest(h, cards);
-    const limit = card2 || closest(h, scopes);
+    const limit2 = card2 || closest(h, scopes);
     let rank = level(h);
-    for (let node = h; node && node !== limit; node = parent(node)) {
+    for (let node = h; node && node !== limit2; node = parent(node)) {
       for (let prev = read(node, "previousElementSibling"); prev; prev = read(prev, "previousElementSibling")) {
         if (matches(prev, headingSelector)) {
           if (level(prev) >= rank) continue;
@@ -2872,12 +2937,12 @@ var snapshot = (() => {
           if (hit.some(({ node }) => ctx.layout.inspect(parent(node)).check !== visible))
             continue;
           const local2 = bounds.get(owner);
-          const start = local2?.from ?? 0;
+          const start2 = local2?.from ?? 0;
           if (!pendingRanges.has(owner)) pendingRanges.set(owner, []);
           pendingRanges.get(owner).push({
-            match: { ...m, offset: m.offset - start },
+            match: { ...m, offset: m.offset - start2 },
             text,
-            from: start,
+            from: start2,
             to: local2?.to
           });
           const inside = /* @__PURE__ */ new Set();
@@ -3127,8 +3192,10 @@ var snapshot = (() => {
     const index = indexDOM(data, guard);
     const layout = visibility(index);
     const evidence = textEvidence(data, index);
+    const settled = observeCounters();
     for (const entry of index.entries) {
       const { el, nodeId, path } = entry;
+      if (settled(el)) data.nodes[nodeId].counter = "settled";
       const add = (group, values) => {
         const row = {
           ...values,

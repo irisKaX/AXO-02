@@ -1,4 +1,5 @@
 import { parseDate, parseCzechDate, compareTime } from "./dates.js";
+import { details } from "./details.js";
 import { clean, nameKey, propertyKey, quantities, typedValue, channelReadings } from "./values.js";
 
 export function append(map, key, value) {
@@ -108,6 +109,39 @@ function scopedFragments(ctx, rows) {
   return proofs;
 }
 
+// "10 GB" next to "+ 10 GB" is one part of an offer, not its volume.
+function addend(ctx, row) {
+  let node = row.nodeId;
+  for (let depth = 0; depth < 4 && node; depth++) {
+    for (const r of ctx.byNode.get(node) ?? [])
+      if (
+        typeof r.value === "string" &&
+        r.value.length <= 240 &&
+        /\+\s*\d+(?:[.,]\d+)?\s*[gm]b/iu.test(r.value)
+      )
+        return true;
+    node = ctx.raw.nodes[node]?.parentId;
+  }
+  return false;
+}
+
+// Statements can be spread over inline elements: "SMS za <b>1,5 Kč</b>". The
+// smallest element that holds the whole statement is enough. Larger ones only
+// repeat it.
+function readDetails(ctx, card, row) {
+  if (row.value.length > 400 || row.containsHidden || row.containsCollapsed) return;
+  for (const fact of details(row.value)) record(ctx, card, fact, [row], row.value);
+  if (row.aggregates?.length && row.value.length <= 80 && !row.value.includes("\n"))
+    for (const fact of quantities(row.value))
+      if (fact.key === "speed.nominal") record(ctx, card, fact, [row], row.value);
+}
+
+// A heading such as "10 GB dat" names the card and states its volume.
+function readHeading(ctx, card, row) {
+  for (const fact of quantities(row.value.replace(/^neomezeně s /iu, "rychlost ")))
+    if (["data.domestic", "speed.nominal"].includes(fact.key)) record(ctx, card, fact, [row], row.value);
+}
+
 // Pair only direct, unambiguous label/value siblings. Aggregation order is
 // reversed by Collector and is not DOM order. Longer concatenations can
 // include other subtotals or even invisible text.
@@ -174,6 +208,8 @@ function readText(ctx, card, row) {
   }
   for (const fact of quantities(row.value, hint, card.name)) {
     if (fact.key === "price" || fact.key === "speed.unknown") continue;
+    if (fact.key === "data.domestic" && fact.qualifier !== "ambiguous" && addend(ctx, row))
+      fact.qualifier = "ambiguous";
     record(ctx, card, fact, [row], row.value);
   }
 }
@@ -228,6 +264,8 @@ export function htmlCards(ctx) {
       if (node !== card.nodeId) continue;
     }
     const proof = fragments.get(row);
+    if (row.nodeId === card.headingId && !row.aggregates?.length) readHeading(ctx, card, row);
+    else readDetails(ctx, card, row);
     if (proof) record(ctx, card, proof.fact, proof.rows, proof.rows[0].value);
     else readText(ctx, card, row);
   }

@@ -42,9 +42,15 @@ const PROPERTY_KEYS = {
   "channels.sports": ["channels.sports"],
   "speed.down": ["speed.down"],
   "speed.up": ["speed.up"],
-  "speed.unknown": ["speed.unknown", "speed.down"],
+  "speed.unknown": ["speed.unknown", "speed.down", "speed.nominal"],
   "data.domestic": ["data.domestic"],
-  "data.unknown": ["data.domestic", "data.roaming", "data.unknown"],
+  "data.unknown": ["data.domestic", "data.roaming", "data.unknown", "data.full-speed"],
+  minutes: ["minutes.domestic"],
+  sms: ["messages.count"],
+  "sms.price": ["price.sms"],
+  "price.daily": ["price.use"],
+  credit: ["credit.initial"],
+  devices: ["devices.simultaneous"],
 };
 
 function indexReport(report) {
@@ -297,7 +303,7 @@ function inspect(claim, product, snapshot, report, answer, hit) {
       html?.unit ??
       (claim.key.startsWith("channels.") ? "count" : claim.key.startsWith("data.") ? "gb" : null);
     valid &&=
-      hit.propertyKey === claim.key &&
+      PROPERTY_KEYS[claim.key].includes(hit.propertyKey) &&
       scalar(x, html?.value) &&
       scalar(y, sd?.value) &&
       (!unit ||

@@ -130,6 +130,7 @@ export function quantities(text, hint, subject) {
     if (
       out[0]?.key === "activation.interval" ||
       /původně|dříve|v minulosti/u.test(input) ||
+      (family === "data" && /\+\s*$/u.test(before)) ||
       /\d\s*[-–—]\s*$|\d\s+$|[\p{L}\d.,]$/u.test(before)
     )
       qualifier = "ambiguous";

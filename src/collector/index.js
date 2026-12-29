@@ -1,4 +1,5 @@
 import { compact } from "./compact.js";
+import { observeCounters } from "./counters.js";
 import { indexDOM, content, heading, closest, matches } from "./dom.js";
 import { visibility } from "./visibility.js";
 import { privacy } from "./privacy.js";
@@ -28,8 +29,10 @@ function collect() {
   const index = indexDOM(data, guard);
   const layout = visibility(index);
   const evidence = textEvidence(data, index);
+  const settled = observeCounters();
   for (const entry of index.entries) {
     const { el, nodeId, path } = entry;
+    if (settled(el)) data.nodes[nodeId].counter = "settled";
     const add = (group, values) => {
       const row = {
         ...values,

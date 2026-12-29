@@ -22,10 +22,12 @@ const vocabulary = {
   data: [
     ["data.domestic", /^(?:v čr|v česku|domácích)$/u],
     ["data.roaming", /^(?:v eu|v roamingu|roaming)$/u],
+    ["data.full-speed", /^(?:s )?nejvyšší (?:možnou |dostupnou )?rychlostí(?: pro datový roaming)?$/u],
   ],
   speed: [
     ["speed.down", /^(?:download|stahování)$/u],
     ["speed.up", /^(?:upload|odesílání|nahrávání)$/u],
+    ["speed.nominal", /^(?:neomezená data )?s rychlostí$/u],
   ],
 };
 const defaults = { channels: "channels.total", data: "data.domestic", speed: "speed.unknown" };
@@ -36,7 +38,7 @@ function localPhrase(input, start, end) {
   let before = input.slice(0, start).split(/[;!?]/u).at(-1);
   // A dash, comma or abbreviation may introduce a restricted count.
   // Only discard the previous clause when it had its own measurement.
-  if (/\d/u.test(before) && /kanál|stanic|[mg]b/u.test(before))
+  if (/\d/u.test(before) && /kanál|stanic|[mg]b|\d minut|\d sms|\dg(?!\p{L})/u.test(before))
     before = before.split(/[,()]|(?<!min|max|cca)\.|\s+(?:a|nebo|[–—-])\s+/u).at(-1);
   before = before.replace(/(?:,|[–—-])\s*$/u, " ");
   let after = input.slice(end).split(/[;.!?]|(?:z toho|z nich|včetně) (?=\d)/u, 1)[0];
@@ -68,7 +70,7 @@ function classify(family, before, modifier, after, hint) {
         (word) =>
           word &&
           !neutral.has(word) &&
-          !(family === "data" && ["mobilní", "mobilních", "data", "dat", "objem"].includes(word)) &&
+          !(family === "data" && ["množství", "mobilní", "mobilních", "data", "dat", "objem"].includes(word)) &&
           !(family === "speed" && word === "rychlost"),
       );
     if (!words.length) continue;
@@ -102,14 +104,29 @@ export function unverifiableScope(key) {
 export function measurementLabel(label) {
   if (/download|stahování|upload|odesílání|nahrávání/u.test(label))
     return classify("speed", label, null, "");
-  if (/^(?:objem |limit |mobilní )?(?:dat|data)(?: |$)/u.test(label))
+  if (/^(?:objem |limit |mobilní |množství )?(?:dat|data)(?: |$)/u.test(label))
     return classify("data", label, null, "");
+  if (label === "rychlost") return "speed.nominal";
   const noun = /(?:^| )(?:kanálů|kanály|stanic|stanice)(?= |$)/u.exec(label);
   if (!noun) return null;
   const before = label.slice(0, noun.index),
     after = label.slice(noun.index + noun[0].length);
   const delta = change(before, after);
   return delta ? "channels." + delta : classify("channels", before, null, after);
+}
+
+// "Stahování až 2000 Mb/s Nahrávání až 1000 Mb/s": the label stands directly in
+// front of its number. Words of an earlier sentence do not belong to it, but
+// anything behind the unit other than the next labelled number still does.
+function adjacentSpeed(before, after) {
+  const label =
+    /(?:^|[ ,.])(?:(?:rychlost|rychlostí) )?(stahování|download|nahrávání|odesílání|upload)(?: je| dat)?:? *$/u.exec(
+      before,
+    );
+  if (!label) return null;
+  if (!/^[ ,.;]*(?:(?:a )?(?:rychlost )?(?:stahování|download|nahrávání|odesílání|upload)(?: je)?:? (?:až )?\d.*)?$/u.test(after))
+    return null;
+  return /^(?:stahování|download)$/u.test(label[1]) ? "speed.down" : "speed.up";
 }
 
 export function measurementScope(family, input, match, hint, prefixLength = 0) {
@@ -133,7 +150,25 @@ export function measurementScope(family, input, match, hint, prefixLength = 0) {
     after = after.replace(/^\s+(?:a|nebo) (?:více|víc)(?!\p{L})/u, "");
     qualifier = "at-least";
   }
-  const key = classify(family, before, modifier, after, hint);
+  // "10 GB dat na 30 dní" and "1 GB dat na den" are different allowances.
+  const every =
+    family === "data" && /^\s*(?:mobilních )?(?:dat|data) na (?:(\d{1,3}) )?(?:den|dny|dní)\s*$/u.exec(after);
+  if (every) {
+    after = "";
+    if (qualifier === "exact") qualifier = "per:" + (every[1] ?? 1) + "D";
+  }
+  if (family === "data") {
+    after = after.replace(/ s možností navýšení\s*$/u, "");
+    // "Prvních 5 GB nejvyšší dostupnou rychlostí"
+    if (vocabulary.data.at(-1)[1].test(after.trim())) before = before.replace(/prvn(?:í|ích)\s*$/u, "");
+  }
+  const key =
+    (family === "speed" && adjacentSpeed(before, after)) ||
+    (family === "speed" &&
+      /^[ ,]*(?:a (?!v|od|do|po|při|jen|pouze|až)[^\d]*)?$/u.test(after) &&
+      (/(?:^|[ ,])rychlost $/u.test(before) || (hint === "speed.nominal" && !before.trim())) &&
+      "speed.nominal") ||
+    classify(family, before, modifier, after, hint);
   if (match[0].includes("+") || unverifiableScope(key)) qualifier = "ambiguous";
   return { key, qualifier };
 }

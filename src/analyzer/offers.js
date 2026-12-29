@@ -696,7 +696,13 @@ function verdict(ctx, key, html, sd, actual, paired, complete, phase) {
 // amount that the card shows without one. The sentence must name this product
 // and this HTML price in full, and be readable at the time of the snapshot.
 function statedRate(ctx, h, sd, names) {
-  const term = sd.values.period.normalized;
+  // "Běžná cena na měsíc" is a monthly rate, unlike "sleva na měsíc".
+  const monthly =
+    sd.values.role.normalized === "regular" &&
+    sd.values.period.normalized === "duration:1M" &&
+    sd.names.length === 1 &&
+    /(?:^| )běžná cena na měsíc$/u.test(fold(sd.names[0].value));
+  const term = monthly ? "billing:1M" : sd.values.period.normalized;
   if (
     h.values.period.state !== "absent" ||
     !/^billing:[^+]+$/u.test(term) ||
