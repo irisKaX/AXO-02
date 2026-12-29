@@ -407,3 +407,12 @@ export function applicability(ctx, id) {
   }
   return "current";
 }
+
+/** Of an inactive declaration: is its beginning still to come? */
+export function startsLater(ctx, id) {
+  return (ctx.proofs?.windows.get(id) ?? []).some(
+    ({ bounds }) =>
+      bounds.start.state === "present" &&
+      compareTime(ctx.proofs.clock, parseDate(bounds.start.normalized)) < 0,
+  );
+}

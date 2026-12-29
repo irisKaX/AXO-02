@@ -143,7 +143,9 @@ test("activation in December is not the offer's end in April", () => {
   assert.equal(data.match().context.references[0].normalized, "2026-12-27");
   assert.equal(data.active().reasonCode, "EXPIRED");
   assert.equal(data.active().severity, "warning");
-  assert.equal(data.amount[0].status, "PASS");
+  // Issue 13, 04–05: an expired declaration says nothing about the price of today.
+  // The earlier expectation of PASS contradicted the EXPIRED result two lines above.
+  assert.deepEqual([data.amount[0].status, data.amount[0].reasonCode], ["UNKNOWN", "PAST_PRICE"]);
   assert.equal(
     check({ visible: [row("Platnost nabídky do 27. 12. 2026")] }).match().status,
     "FAIL",

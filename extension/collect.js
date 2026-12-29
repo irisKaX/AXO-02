@@ -618,10 +618,10 @@ var snapshot = (() => {
     if (!known(said[0].word)) return false;
     let licensed = false, predicate = false, assigns = false;
     for (const { word } of said) {
-      const plain = fold(word);
+      const plain2 = fold(word);
       if (!known(word) && (!licensed || assigns)) return false;
-      if (assigning.test(plain)) assigns = true;
-      if (preposition.test(plain)) licensed = predicate;
+      if (assigning.test(plain2)) assigns = true;
+      if (preposition.test(plain2)) licensed = predicate;
       else if (known(word)) predicate = true;
     }
     return true;
@@ -796,9 +796,9 @@ var snapshot = (() => {
     const count = wordsOf(text).length;
     if (count < 3) return false;
     if (count >= 12) return true;
-    const plain = fold(text);
-    if (requirement.test(plain)) return true;
-    return guidance.test(plain) && (count >= 5 || /[.!?…]["“”)]*\s*$/.test(text));
+    const plain2 = fold(text);
+    if (requirement.test(plain2)) return true;
+    return guidance.test(plain2) && (count >= 5 || /[.!?…]["“”)]*\s*$/.test(text));
   }
   var introduces = (name) => /(?:^|\s)(?:je|zní|bude|is)$/iu.test(name);
   function publicValue(name, text) {
@@ -896,15 +896,15 @@ var snapshot = (() => {
   var quantity = /^(?:\s|&nbsp;)*(?:Kč|CZK|€|EUR|korun|[kMGT]?b(?:it)?\/s|[kMGT]bps|[KMGT]B\b|mAh|mm\b|cm\b|km\b|px\b|kg\b|ks\b|Hz\b)/i;
   var labelledNumber = /(?:\b(?:sku|id|ean|asset|isbn|gtin|model)\s*[:#-]?|(?<!\d(?:[.,][-–—])?\s*)(?:Kč|CZK|€|EUR))\s*$/i;
   function iban(text) {
-    const plain = text.replace(/\s/g, "").toUpperCase();
-    const at = ibanLengths.indexOf(plain.slice(0, 2));
+    const plain2 = text.replace(/\s/g, "").toUpperCase();
+    const at = ibanLengths.indexOf(plain2.slice(0, 2));
     if (at < 0 || at % 5) return 0;
     const length = +ibanLengths.slice(at + 2, at + 4);
-    if (plain.length < length) return 0;
-    if (/[a-z]/.test(text) && !/^[A-Z]{2}\d+$/.test(plain.slice(0, length)))
+    if (plain2.length < length) return 0;
+    if (/[a-z]/.test(text) && !/^[A-Z]{2}\d+$/.test(plain2.slice(0, length)))
       return 0;
     let rest = 0;
-    const value = plain.slice(4, length) + plain.slice(0, 4);
+    const value = plain2.slice(4, length) + plain2.slice(0, 4);
     for (const c of value)
       for (const digit of String(parseInt(c, 36)))
         rest = (rest * 10 + +digit) % 97;
@@ -1196,9 +1196,9 @@ var snapshot = (() => {
   }
   function sanitizeData(value, remember) {
     if (/^data:[^,]*;base64,/i.test(value)) return value;
-    const plain = decode(value);
-    return personalSpans(plain, { numbers: false }).length || labelSpans(plain, remember).some(
-      ([start2]) => labelBefore(plain, plain.slice(0, start2).search(/[:=][\s\\"']*$/))?.kind === "strong"
+    const plain2 = decode(value);
+    return personalSpans(plain2, { numbers: false }).length || labelSpans(plain2, remember).some(
+      ([start2]) => labelBefore(plain2, plain2.slice(0, start2).search(/[:=][\s\\"']*$/))?.kind === "strong"
     ) ? marker : value;
   }
   var embedded2 = /(?<=url\(")data:(?:[^"\\]|\\.)*|(?<=url\(')data:(?:[^'\\]|\\.)*|\bdata:[\w.+-]+\/[\w.+-]+[;,][^\s"'<>)]*|\bhttps?:\/\/[^\s"'<>()\\]+|(?<=^|[\s"'(,])(?:\.{0,2}\/|\?)[^\s"'<>()\\]+/giu;
@@ -1293,8 +1293,8 @@ var snapshot = (() => {
       embedded2,
       (part) => /^data:/i.test(part) ? "" : part
     );
-    const plain = decode(rest);
-    if (plain !== rest && textSpans(plain, remember, identifiers, mode).length)
+    const plain2 = decode(rest);
+    if (plain2 !== rest && textSpans(plain2, remember, identifiers, mode).length)
       return { value: marker, spans: [[0, text.length, marker, true]] };
     return { value: result, spans };
   }
@@ -2850,7 +2850,7 @@ var snapshot = (() => {
   var number = String.raw`(?:\d{1,3}(?:[. \u00a0\u2009\u202f]\d{3})+|\d+)(?:[.,]\d{1,2}|,[-–])?`;
   var unit = String.raw`(?:Kč|CZK|€|EUR|korun(?:y|a)?)`;
   var cost2 = new RegExp(
-    String.raw`(?<![\p{L}\p{N}_])(?:([+−-]?)(${unit})[ \u00a0\u202f]*)?([+−-]?${number})(?:\s*[-–—]\s*([+−-]?${number}))?(?:\s*(${unit})(?!\p{L}))?`,
+    String.raw`(?<![\p{L}\p{N}_])(?:([+−-]?)(${unit})[ \u00a0\u202f]*)?([+−-]?${number})(?:(?:\s*[-–—]\s*|[ \u00a0]+až[ \u00a0]+)([+−-]?${number}))?(?:\s*(${unit})(?!\p{L}))?`,
     "giu"
   );
   var priceWords = /^(?:od|do|za|z|ze|na|o|a|i|cena|ceny|cenu|ceně|celkem|jen|pouze|nyní|teď|už|jenom|sleva|slevu|slevou|ušetříte|ušetřete|úspora|až|bonus|odměna|odměnu|kredit|hodnota|hodnotě|místo|původně|běžně|měsíčně|ročně|from|to|for|only|price|now|save|was)$/iu;
@@ -3003,7 +3003,12 @@ var snapshot = (() => {
   }
   var firstChild = (node) => read(parent(node), "firstElementChild");
   var sectionName = /(?:^|[^a-z])(?:plat(?:b[aeuy]|eb|ebni\w*)|splat\w+|doruc\w+|doprav\w*|dodan\w+|dodac\w+|postovn\w+|poplat\w+|kauc\w+|instalac\w+|aktivac\w+|zrizen\w+|vracen\w+|reklamac\w+|zaruk\w+|podmin\w+|moznost\w*|zpusob\w*|servis\w*|faktur\w+|payments?|deliver\w+|shipping|terms|conditions|fees?|installation|activation|returns?|warranty)(?:[^a-z]|$)/;
-  var isSection = (h) => sectionName.test(content(h).normalize("NFKD").replace(new RegExp("\\p{M}", "gu"), "").toLowerCase());
+  var explaining = /^\s*(?:jak|proc|kde|kdy|kdo|kolik|co|how|why|where|when|what)\s/;
+  var plain = (text) => text.normalize("NFKD").replace(new RegExp("\\p{M}", "gu"), "").toLowerCase();
+  function isSection(h) {
+    const text = plain(content(h));
+    return sectionName.test(text) || explaining.test(text);
+  }
   function offerTitles(block, headings) {
     if (!headings.has("offers")) headings.set("offers", /* @__PURE__ */ new WeakMap());
     const cache = headings.get("offers");
@@ -3190,7 +3195,7 @@ var snapshot = (() => {
       }
       for (let x = pos.x; x < pos.x + pos.width; x++)
         for (const [candidate2, p] of labels.columns[x] ?? []) {
-          if (p.y >= pos.y || columns.length > 1) break;
+          if (p.y >= pos.y || columns.length > 2) break;
           if (usable(candidate2) && !columns.includes(candidate2) && (isHeader(candidate2) || p.y === 0 || closest(candidate2, "thead")) && !["row", "rowheader"].includes(scopeOf(candidate2)))
             columns.push(candidate2);
         }
@@ -3199,14 +3204,27 @@ var snapshot = (() => {
         const name = content(options[0]).trim();
         return name && !amounts(name).length ? options[0] : null;
       };
-      const row = label(rows), column = label(columns);
+      const stacked = (all, axis, size) => {
+        const options = all.filter((x) => content(x).trim());
+        if (options.length < 2) return [options, []];
+        const at = options.map((x) => cells2.get(x));
+        const joined2 = at.every((p, i) => p[axis] === (i ? at[i - 1][axis] + at[i - 1][size] : 0));
+        const wider = axis === "y" ? "width" : "height";
+        const grouping = at.every((p, i) => !i || p[wider] < at[i - 1][wider]);
+        return joined2 && grouping && options.every(isHeader) ? [options.slice(-1), options.slice(0, -1)] : [options, []];
+      };
+      const [ownRows, rowGroups] = stacked(rows, "x", "width"), [ownColumns, columnGroups] = stacked(columns, "y", "height");
+      const names = (list2) => list2.map((x) => content(x).trim()).filter(Boolean);
+      const row = label(ownRows), column = label(ownColumns);
       return {
         tableId: index.id(table),
         cellId: index.id(cell),
         row: content(row).trim(),
         rowId: index.id(row),
         column: content(column).trim(),
-        columnId: index.id(column)
+        columnId: index.id(column),
+        ...columnGroups.length && column ? { columnGroups: names(columnGroups) } : {},
+        ...rowGroups.length && row ? { rowGroups: names(rowGroups) } : {}
       };
     };
   }
@@ -3388,6 +3406,7 @@ var snapshot = (() => {
     const asked = title && (/\?\s*$/.test(content(title)) || closest(el, question) && (!found || Node.prototype.contains.call(found, closest(el, question))));
     let card2 = asked ? null : found;
     let name = card2 ? title : null;
+    if (name && explaining.test(plain(content(name)))) name = null;
     if (name && headings.get(card2)?.length !== 1 && matches(name, headingSelector)) {
       const evidence = offerTitles(card2, headings).get(name);
       if (evidence?.section) name = null;

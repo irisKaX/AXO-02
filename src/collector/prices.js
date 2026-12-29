@@ -33,7 +33,7 @@ const cellSelector =
 const number = String.raw`(?:\d{1,3}(?:[. \u00a0\u2009\u202f]\d{3})+|\d+)(?:[.,]\d{1,2}|,[-–])?`;
 const unit = String.raw`(?:Kč|CZK|€|EUR|korun(?:y|a)?)`;
 const cost = new RegExp(
-  String.raw`(?<![\p{L}\p{N}_])(?:([+−-]?)(${unit})[ \u00a0\u202f]*)?([+−-]?${number})(?:\s*[-–—]\s*([+−-]?${number}))?(?:\s*(${unit})(?!\p{L}))?`,
+  String.raw`(?<![\p{L}\p{N}_])(?:([+−-]?)(${unit})[ \u00a0\u202f]*)?([+−-]?${number})(?:(?:\s*[-–—]\s*|[ \u00a0]+až[ \u00a0]+)([+−-]?${number}))?(?:\s*(${unit})(?!\p{L}))?`,
   "giu",
 );
 // Words before an amount that do not belong to a product name (iPhone 15 490 Kč).
@@ -229,8 +229,13 @@ const firstChild = (node) => read(parent(node), "firstElementChild");
 // amount of their own and still are not something the customer chooses.
 const sectionName =
   /(?:^|[^a-z])(?:plat(?:b[aeuy]|eb|ebni\w*)|splat\w+|doruc\w+|doprav\w*|dodan\w+|dodac\w+|postovn\w+|poplat\w+|kauc\w+|instalac\w+|aktivac\w+|zrizen\w+|vracen\w+|reklamac\w+|zaruk\w+|podmin\w+|moznost\w*|zpusob\w*|servis\w*|faktur\w+|payments?|deliver\w+|shipping|terms|conditions|fees?|installation|activation|returns?|warranty)(?:[^a-z]|$)/;
-const isSection = (h) =>
-  sectionName.test(content(h).normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase());
+// "Jak platit", "Proč zrovna my": an explanation, not something for sale.
+const explaining = /^\s*(?:jak|proc|kde|kdy|kdo|kolik|co|how|why|where|when|what)\s/;
+const plain = (text) => text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+function isSection(h) {
+  const text = plain(content(h));
+  return sectionName.test(text) || explaining.test(text);
+}
 
 // Which headings of a block name an offer? Collect evidence for all of them at
 // once: rank, the heading above and the amounts that follow before the next one.
@@ -479,7 +484,7 @@ function tableContexts(index) {
     for (let x = pos.x; x < pos.x + pos.width; x++)
       for (const [candidate, p] of labels.columns[x] ?? []) {
         // Two labels are already ambiguous. The list is in row order.
-        if (p.y >= pos.y || columns.length > 1) break;
+        if (p.y >= pos.y || columns.length > 2) break;
         if (
           usable(candidate) &&
           !columns.includes(candidate) &&
@@ -493,8 +498,25 @@ function tableContexts(index) {
       const name = content(options[0]).trim();
       return name && !amounts(name).length ? options[0] : null;
     };
-    const row = label(rows),
-      column = label(columns);
+    // "Cena" over "Samostatně" and "S O2 Spolu": a header of a group and the
+    // header of this column. Only headers stacked from the edge of the table
+    // without a gap belong together, the closest one names the column.
+    const stacked = (all, axis, size) => {
+      const options = all.filter((x) => content(x).trim());
+      if (options.length < 2) return [options, []];
+      const at = options.map((x) => cells.get(x));
+      const joined = at.every((p, i) => p[axis] === (i ? at[i - 1][axis] + at[i - 1][size] : 0));
+      const wider = axis === "y" ? "width" : "height";
+      const grouping = at.every((p, i) => !i || p[wider] < at[i - 1][wider]);
+      return joined && grouping && options.every(isHeader)
+        ? [options.slice(-1), options.slice(0, -1)]
+        : [options, []];
+    };
+    const [ownRows, rowGroups] = stacked(rows, "x", "width"),
+      [ownColumns, columnGroups] = stacked(columns, "y", "height");
+    const names = (list) => list.map((x) => content(x).trim()).filter(Boolean);
+    const row = label(ownRows),
+      column = label(ownColumns);
     return {
       tableId: index.id(table),
       cellId: index.id(cell),
@@ -502,6 +524,8 @@ function tableContexts(index) {
       rowId: index.id(row),
       column: content(column).trim(),
       columnId: index.id(column),
+      ...(columnGroups.length && column ? { columnGroups: names(columnGroups) } : {}),
+      ...(rowGroups.length && row ? { rowGroups: names(rowGroups) } : {}),
     };
   };
 }
@@ -767,6 +791,7 @@ function priceBox(el, index, title, savings, headings, crossed) {
   // A subordinate title needs independent evidence: its own price subheading
   // or its place among the offers of a group. See offerTitles.
   let name = card ? title : null;
+  if (name && explaining.test(plain(content(name)))) name = null;
   // The only heading of a card needs no comparison with others.
   if (
     name &&

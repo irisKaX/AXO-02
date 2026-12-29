@@ -1,10 +1,11 @@
-import { applicability } from "./validity.js";
+import { applicability, startsLater } from "./validity.js";
 import { discountPairs } from "./discounts.js";
 import { slotPairs } from "./slots.js";
 import { compareBasis } from "./basis.js";
 import { conflict } from "./comparison.js";
 import { mergePeriods, period, periodRelation } from "./periods.js";
 import { clean as fold, decimal, nameKey } from "./values.js";
+import { incomparable, taxOf, unitOf } from "./terms.js";
 const clean = fold;
 
 // Inputs are already scoped to a single paired product. Price, currency, DOM
@@ -608,7 +609,39 @@ function monetaryCandidates(record, lookup) {
   return compatible.length ? compatible : options;
 }
 
-function verdict(ctx, key, html, sd, actual, paired, complete, phase) {
+const bars = {
+  DIFFERENT_TIME: "Cena v HTML platí v jiné době než v okamžiku snímku.",
+  ANNOUNCED_PRICE: "Deklarovaná cena teprve začne platit. O dnešní ceně nic neříká.",
+  PAST_PRICE: "Platnost deklarované ceny skončila. O dnešní ceně nic neříká.",
+  UNCERTAIN_VALIDITY: "Nelze ověřit, zda deklarovaná cena v okamžiku snímku platí.",
+  DIFFERENT_SUBJECT: "Částka v HTML platí za jinou službu nebo jednotku než deklarovaná cena.",
+  DIFFERENT_PERIOD: "Částky se účtují v různých obdobích nebo jednorázově.",
+  DIFFERENT_TAX_BASIS: "Jedna částka je s DPH a druhá bez DPH.",
+  DIFFERENT_QUALIFICATION: "Jen jedna z částek je uvedena jako nejnižší cena.",
+};
+// The visible amount was already read once, with its role, unit and time. The
+// same reading decides here. A group proof covers the phase of an offer.
+function barrier(ctx, html, sd, grouped) {
+  const seen = ctx.observed?.get(html.id);
+  const time = { inactive: "past", uncertain: "uncertain" }[sd.applicability];
+  const names = sd.names.map((n) => (ctx.masked(n.value) ? "" : n.value));
+  const declared = {
+    phase: sd.applicability === "inactive" ? startsLater(ctx, sd.id) ? "future" : "past" : time,
+    unit: unitOf(...names),
+    role: /akontac|jednorázov|aktivac|zřízen|instalac/u.test(names.map(fold).join(" "))
+      ? "one-time"
+      : "current",
+    tax: taxOf(...names),
+    period: sd.values.period,
+  };
+  if (!seen) return incomparable({ unit: declared.unit, tax: null }, { ...declared, role: undefined });
+  const { role, unit, period, variant, phase } = seen;
+  if (grouped)
+    return incomparable({ phase, unit, tax: variant.tax }, { ...declared, role: undefined, period: undefined });
+  return incomparable({ phase, role, unit, tax: variant.tax, period }, declared);
+}
+
+function verdict(ctx, key, html, sd, actual, paired, complete, phase, grouped) {
   const expected = html?.values[key];
   const unknown = (reason, code = "UNCERTAIN_OFFER") => ["UNKNOWN", code, reason];
   if (sd && ctx.proofs?.windows.get(sd.id)?.some((w) => w.problem === "CONFLICTING_VALIDITY"))
@@ -648,6 +681,8 @@ function verdict(ctx, key, html, sd, actual, paired, complete, phase) {
             time === "missing" ? "MISSING_OFFER_PERIOD" : "UNCERTAIN_OFFER_PERIOD",
           );
   }
+  const bar = ["amount", "currency"].includes(key) && barrier(ctx, html, sd, grouped);
+  if (bar) return unknown(bars[bar], bar);
   if (!paired) return unknown("Bez jednoznačné vazby na stejnou nabídku nelze hodnoty porovnat.");
   if (!present(expected))
     return unknown("HTML nedokládá jednoznačnou hodnotu.", "UNAVAILABLE_HTML");
@@ -921,6 +956,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
               paired,
               complete,
               (linked && (pairs.phase || pairs.timed?.has(sd))) || rates.has(sd),
+              linked && (pairs.phase || pairs.timed?.has(sd)),
             );
     ctx.result({
       ruleId: "OFFER." + key.toUpperCase(),
