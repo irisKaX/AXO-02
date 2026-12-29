@@ -352,19 +352,20 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .og-tags dd:has(img){display:flex;align-items:center;gap:1em}
 .og-tags small{display:block;color:var(--md-dim);margin-top:.25em}
 .og-preview{overflow-anchor:none}
-.social-tabs{display:flex;align-items:center;justify-content:center;gap:clamp(15px,1.55vw,28px);padding:.38em 0 1.4em}
-.social-tabs button{display:grid;place-items:center;flex:none;width:clamp(36px,3vw,48px);height:auto;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--brand);color:white;cursor:pointer;overflow:hidden}
-.social-tabs button[aria-selected=true]{outline:2px solid var(--brand);outline-offset:3px}
-.social-tabs button:focus-visible{box-shadow:0 0 0 3px white,0 0 0 7px #6844e9}
+.social-tabs{display:flex;align-items:center;justify-content:center;gap:clamp(15px,1.55vw,28px);padding:.85em 0 1.4em}
+.social-tabs button{display:grid;place-items:center;flex:none;width:clamp(36px,3vw,48px);height:auto;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--brand);color:white;cursor:pointer;position:relative;overflow:visible}
+.social-tabs button[aria-selected=true]::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:-14px;width:7px;height:7px;border-radius:50%;background:#7047eb}
+.social-tabs button:focus-visible{outline:none}
+.social-tabs button:focus-visible::after{content:"";position:absolute;bottom:-8px;width:60%;border-bottom:3px solid #34216d}
 .social-tabs svg{width:56%;height:auto;display:block}
 #og-Facebook svg{width:94%;transform:translateY(4%)}
 #og-X svg{width:49%}
 #og-WhatsApp svg{width:61%}
 #og-Instagram{background:radial-gradient(circle at 30% 105%,#ffdc80 0%,#fcaf45 17%,#f77737 29%,#ed335b 48%,#c13584 65%,#833ab4 81%,#5851db 100%)}
 #og-Instagram svg{width:68%}
-.og-ig{max-width:330px;margin-left:auto}
-.og-ig-link{background:#6943ef;color:white;border-radius:20px 20px 5px 20px;padding:10px 16px;width:fit-content;margin:0 0 3px auto;font-size:15px}
-.og-ig-card{overflow:hidden;background:#efefef;color:#000;border-radius:18px 5px 18px 18px}
+.og-ig{max-width:330px;margin-inline:auto}
+.og-ig-link{background:#6943ef;color:white;border-radius:20px;padding:10px 16px;width:fit-content;margin:0 auto 6px;text-align:center;font-size:15px}
+.og-ig-card{overflow:hidden;background:#efefef;color:#000;border-radius:18px}
 .og-ig-card>div{padding:12px 15px}
 .og-ig-card strong{font-weight:600;margin-bottom:4px}
 @media(max-width:380px){.social-tabs{gap:10px}.social-tabs button{width:32px}}
