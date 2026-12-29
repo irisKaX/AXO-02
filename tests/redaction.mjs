@@ -278,3 +278,23 @@ test("adversarial repetitions stay fast", () => {
     assert.ok(performance.now() - started < 1500, unit);
   }
 });
+
+test("nested paths protect values across text, JSON and URLs", () => {
+  for (const key of ["user[password]", "org[0][access_token]", "org[profile][pin]"]) {
+    assert.equal(text(key + ": " + V), key + ": " + M);
+    assert.equal(jsonld({ [key]: V })[key], M);
+    assert.equal(url("/?" + key + "=" + V + "&page=3"), "/?" + key + "=" + M + "&page=3");
+  }
+  assert.equal(text("plan[level]: Start"), "plan[level]: Start");
+});
+
+test("word ranges respect units, direction and boundaries", () => {
+  const [range] = amounts("Platí od 15,50 do 25,90 Kč dnes");
+  assert.equal(range.raw, "od 15,50 do 25,90 Kč");
+  assert.equal(range.offset, 6);
+  assert.equal(range.amount, "15.50");
+  assert.equal(range.endAmount, "25.90");
+  assert.equal(amounts("od 500 do 300 Kč")[0].amountStatus, "ambiguous");
+  assert.equal(amounts("od 100 Kč do 200 EUR").length, 2);
+  assert.equal(amounts("od 100 Kč a do 200 Kč").length, 2);
+});

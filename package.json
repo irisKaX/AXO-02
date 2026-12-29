@@ -1,11 +1,12 @@
 {
   "name": "axo-page-inspector",
-  "version": "1.1.2",
+  "version": "1.1.4",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test tests/*.mjs",
+    "test": "node --test tests/*.mjs && npm run check:collector",
+    "check:collector": "python tests/check.py",
     "check:analyzer": "npm test && node --test tests/reference/selftest.mjs tests/reference/regression.mjs && node tests/reference/check.mjs"
   },
   "devDependencies": {

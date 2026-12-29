@@ -11,7 +11,7 @@ import collector
 from collector import analyze, load, run_in_isolation
 
 
-def boundary(browser, snapshot):
+def boundary(browser, snapshot, forbidden=()):
     """Expose the real local UI to the sealed graph. Look in all expandable details."""
     ui = browser.new_page(offline=True, service_workers="block")
     page_errors = []
@@ -32,6 +32,7 @@ def boundary(browser, snapshot):
     )
     ui.goto("https://www.o2.cz/index.html#1")
     ui.wait_for_selector("nav button")
+    panels = []
     for i in range(5):
         ui.locator("nav button").nth(i).click()
         ui.evaluate("()=>document.querySelectorAll('details').forEach(e=>e.open=true)")
@@ -39,12 +40,15 @@ def boundary(browser, snapshot):
             "()=>[...document.querySelectorAll('details')].every(e=>e.querySelector('pre'))"
         )
         value = ui.locator("body").text_content()
+        panels.append(value)
+        assert all(token not in value for token in forbidden)
         assert all(
             token not in value
             for token in ["PROBE", "TESTA", "TESTB", "777123456", "dXNlclBST0JF"]
         )
     assert not page_errors
     ui.context.close()
+    return panels
 
 
 def forbidden_reads(browser):
