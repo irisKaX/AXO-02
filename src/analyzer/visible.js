@@ -51,7 +51,7 @@ const priced = (text) => new RegExp(money.source, "iu").test(text);
 
 // The words around one amount: its own line and, when the line holds nothing
 // but amounts, the nearest lines above and below within the same offer.
-function wording(ctx, row, limit) {
+function wording(ctx, row, limit, nearest = false) {
   const found = { before: "", after: "", above: "", below: "", rows: [] };
   let node = row.nodeId;
   for (let depth = 0; node && depth < 7; depth++) {
@@ -66,6 +66,7 @@ function wording(ctx, row, limit) {
       const { before, after } = part(line, ref.offset - start, ref.raw?.length ?? 0);
       if (
         (lettered(before) || lettered(after)) &&
+        !(nearest && found.rows.length) &&
         before.length + after.length > found.before.length + found.after.length
       ) {
         Object.assign(found, { before: before.trim(), after: after.trim() });
@@ -340,7 +341,8 @@ function statements(ctx) {
       found.push({ name: row.table.row, mode: null, row, open, evidence });
       continue;
     }
-    const words = wording(ctx, row, null);
+    // A hidden answer is one string without line breaks. Its own paragraph is not.
+    const words = wording(ctx, row, null, true);
     const lead = /^(?:tarif )?(.{2,80}?)\s*(?:[–—:-]|stojí)\s*$/iu.exec(words.before);
     if (!lead || saving.test(clean(words.after)) || later.test(clean(words.after))) continue;
     found.push({

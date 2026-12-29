@@ -225,16 +225,16 @@ export function context(request) {
   const complete = (group) => report.coverage[group]?.status === "complete";
   function evidence(collection, row, details = {}) {
     const { field, excerpt, pointer, evidenceIndex } = details;
-    const key = JSON.stringify([
+    const key = [
       collection,
       row?.occurrenceId,
       field,
       pointer,
       evidenceIndex,
-      excerpt,
       details.nodeId,
       details.stage,
-    ]);
+      excerpt,
+    ].join("\u0000");
     if (evidenceKeys.has(key)) return evidenceKeys.get(key);
     const id = "e" + (report.evidence.length + 1);
     const record = {

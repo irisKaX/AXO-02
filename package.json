@@ -7,7 +7,7 @@
     "build": "node build.mjs",
     "test": "node --test tests/*.mjs && npm run check:collector",
     "check:collector": "python tests/check.py",
-    "check:analyzer": "npm test && node --test tests/reference/selftest.mjs tests/reference/regression.mjs tests/reference/joint.mjs tests/reference/hbo.mjs && node tests/reference/check.mjs"
+    "check:analyzer": "npm test && node --test tests/reference/selftest.mjs tests/reference/regression.mjs tests/reference/joint.mjs tests/reference/hbo.mjs tests/visible/regression.mjs && node tests/reference/check.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

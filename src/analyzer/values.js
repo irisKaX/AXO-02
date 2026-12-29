@@ -2,13 +2,22 @@ import { measurementLabel, measurementScope, unverifiableScope } from "./scopes.
 import { parseCzechDate } from "./dates.js";
 // Conservative Czech vocabulary. A property key represents a dimension,
 // not a particular tariff. Unknown labels can still be paired literally.
+// The same labels are read by many rules. Kept only within one analysis.
+const cleaned = new Map();
+export const forgetText = () => cleaned.clear();
 export function clean(value) {
-  return String(value ?? "")
-    .normalize("NFC")
-    .toLocaleLowerCase("cs-CZ")
-    .replaceAll("o₂", "o2")
-    .replace(/\s+/gu, " ")
-    .trim();
+  const text = String(value ?? "");
+  let result = cleaned.get(text);
+  if (result === undefined) {
+    result = text
+      .normalize("NFC")
+      .toLocaleLowerCase("cs-CZ")
+      .replaceAll("o₂", "o2")
+      .replace(/\s+/gu, " ")
+      .trim();
+    if (cleaned.size < 20000) cleaned.set(text, result);
+  }
+  return result;
 }
 
 export function nameKey(value) {

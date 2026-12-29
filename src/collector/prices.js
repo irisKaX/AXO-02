@@ -585,11 +585,16 @@ function priceBlock(el, card) {
 // Offers outside the known card classes. The smallest block with a heading names
 // the amount if that heading is single, precedes it and describes no question,
 // section or part. Kept apart from offer.name: it is weaker evidence.
-function headedBlock(el) {
-  if (closest(el, question)) return null;
+function headedBlock(el, headings) {
+  if (closest(el, question + ",table")) return null;
+  // One long block can hold thousands of amounts. Search it once.
+  if (!headings.has("blocks")) headings.set("blocks", new WeakMap());
+  const blocks = headings.get("blocks");
   for (let n = parent(el), i = 0; n && i < 12; n = parent(n), i++) {
     if (matches(n, "main,body,html,table") || isPrivate(n)) return null;
-    const found = Element.prototype.querySelectorAll.call(n, headingSelector);
+    if (!blocks.has(n))
+      blocks.set(n, Element.prototype.querySelectorAll.call(n, headingSelector));
+    const found = blocks.get(n);
     if (!found.length) continue;
     const [title] = found;
     if (
@@ -664,7 +669,7 @@ function priceBox(el, index, title, savings, headings) {
     content(previous).trim() &&
     (block || closest(el, "strong,ins,.sale-price"));
   const own = content(name).trim();
-  const headed = own ? null : headedBlock(el);
+  const headed = own ? null : headedBlock(el, headings);
   return {
     cardId: index.id(card),
     cardDomId: card ? attr(card, "id") : null,

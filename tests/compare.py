@@ -69,7 +69,7 @@ if __name__ == "__main__":
         for label, html, expected in fixtures():
             page = load(browser, html)
             times = {v: [] for v in scripts}
-            for run in range(11):
+            for run in range(21):
                 for v in (reversed(scripts) if run % 2 else scripts):
                     ms, errors, valid, rows = sample(page, scripts[v])
                     assert not errors and valid and rows == expected, (label, v, run, errors)
@@ -78,6 +78,6 @@ if __name__ == "__main__":
             for v, values in times.items():
                 q = quantiles(values, n=4)
                 print(f"{label} | {v} | verified {len(expected)} | median {median(values):.1f} ms"
-                      f" | IQR {q[0]:.1f}-{q[2]:.1f} | min {min(values)} max {max(values)}", flush=True)
+                      f" | p95 {quantiles(values, n=20, method='inclusive')[18]:.1f} | IQR {q[0]:.1f}-{q[2]:.1f} | min {min(values)} max {max(values)}", flush=True)
             page.context.close()
         browser.close()

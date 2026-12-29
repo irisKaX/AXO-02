@@ -2902,11 +2902,15 @@ var snapshot = (() => {
     }
     return found?.old || found?.note ? found : null;
   }
-  function headedBlock(el) {
-    if (closest(el, question)) return null;
+  function headedBlock(el, headings) {
+    if (closest(el, question + ",table")) return null;
+    if (!headings.has("blocks")) headings.set("blocks", /* @__PURE__ */ new WeakMap());
+    const blocks = headings.get("blocks");
     for (let n = parent(el), i = 0; n && i < 12; n = parent(n), i++) {
       if (matches(n, "main,body,html,table") || isPrivate(n)) return null;
-      const found = Element.prototype.querySelectorAll.call(n, headingSelector);
+      if (!blocks.has(n))
+        blocks.set(n, Element.prototype.querySelectorAll.call(n, headingSelector));
+      const found = blocks.get(n);
       if (!found.length) continue;
       const [title] = found;
       if (found.length > 1 || level(title) === 1 || isPrivate(title) || isPart(title) || isSection(title) || /\?\s*$/.test(content(title)) || !content(title).trim() || !(Node.prototype.compareDocumentPosition.call(el, title) & (Node.DOCUMENT_POSITION_PRECEDING | Node.DOCUMENT_POSITION_CONTAINS)))
@@ -2944,7 +2948,7 @@ var snapshot = (() => {
     const previous = block?.old ?? (box && Element.prototype.querySelector.call(box, struck));
     const paired = previous && content(previous).trim() && (block || closest(el, "strong,ins,.sale-price"));
     const own = content(name).trim();
-    const headed = own ? null : headedBlock(el);
+    const headed = own ? null : headedBlock(el, headings);
     return {
       cardId: index.id(card2),
       cardDomId: card2 ? attr(card2, "id") : null,

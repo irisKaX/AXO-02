@@ -1,0 +1,278 @@
+// The price in the card is the valid price. These pages use our own names and
+// amounts. Each test changes one source and expects the others to stay as read.
+import assert from "node:assert/strict";
+import { after, test } from "node:test";
+import { collect, launch, openFixture } from "../reference/lib/browser.mjs";
+import { CASES } from "../reference/cases.mjs";
+import { analyzeSnapshot, loadAnalyzer, loadCollector } from "../reference/lib/candidate.mjs";
+
+const browser = await launch();
+const collector = await loadCollector(".");
+const analyzer = await loadAnalyzer(".");
+after(() => browser.close());
+
+const box = (now, label, old = "") =>
+  `<div class="d3-tariff__price-comparison__box">${old && `<s>${old}</s>`}<strong>${now}</strong><div class="d3-text"><p>${label}</p></div></div>`;
+const card = (title, body, attrs = "") => `<div class="d3-tariff" ${attrs}><h3>${title}</h3>${body}</div>`;
+const prices = (...boxes) =>
+  `<div class="d3-tariff__price-container"><div class="d3-tariff__price-comparison">${boxes.join("")}</div></div>`;
+const faq = (answer) =>
+  `<div class="d3-faq"><div class="d3-faq__question"><button aria-expanded="false" aria-controls="a1" onclick="const a=document.getElementById('a1');a.hidden=!a.hidden;this.setAttribute('aria-expanded',String(!a.hidden))">Kolik to stojí?</button><div id="a1" hidden>${answer}</div></div></div>`;
+const product = (name, offers) => ({
+  "@type": "Product",
+  name,
+  offers: offers.map(([label, price]) => ({ "@type": "Offer", name: label, price: String(price), priceCurrency: "CZK" })),
+});
+const page = (h1, body, products) =>
+  `<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>${h1}</title><style>[hidden]{display:none}@media(max-width:600px){.wide{display:none}}@media(min-width:601px){.narrow{display:none}}</style>${
+    products
+      ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ProductGroup", name: h1, hasVariant: products })}</script>`
+      : ""
+  }</head><body><main><h1>${h1}</h1>${body}</main></body></html>`;
+
+const read = async (tab) => {
+  const snapshot = await collect(tab, collector.script);
+  return analyzeSnapshot(analyzer, snapshot);
+};
+async function open(html, use = read, view = "desktop") {
+  const opened = await openFixture(browser, view, html, "/osobni/test");
+  try {
+    return await use(opened.page);
+  } finally {
+    await opened.context.close();
+  }
+}
+const say = (v) => [v.product.name, v.variant.mode ?? v.variant.text, v.role, Number(v.amount), v.currency];
+const current = (report) => report.visiblePrices.filter((v) => v.current && v.status === "READ").map(say);
+const only = (report, amount) => {
+  const found = report.visiblePrices.filter((v) => Number(v.amount) === amount);
+  assert.equal(found.length, 1, `${amount}: ${JSON.stringify(report.visiblePrices.map(say))}`);
+  return found[0];
+};
+const verdicts = (item, source) => item.comparisons.filter((c) => c.source === source && (!c.field || c.field === "price")).map((c) => c.status);
+
+// One price, no period in the card, "za měsíc" only in data and in the FAQ.
+const family = "Kinovka";
+const single = ({ shown = 217, data = 217, stated = 217 } = {}) =>
+  page(
+    family,
+    card("Základ", prices(box(`${shown} Kč`, "samostatně"))) +
+      (stated === null ? "" : faq(`<p>Aktuální ceny:</p><p>Základ - ${stated} Kč / měsíčně</p>`)),
+    data === null ? null : [product("Kinovka Základ", [["Kinovka Základ – běžná cena na měsíc", data]])],
+  );
+
+test("the card price is the same before, during and after an open FAQ", async () => {
+  const states = await open(single(), async (tab) => {
+    const list = [await read(tab)];
+    await tab.click(".d3-faq button");
+    list.push(await read(tab));
+    await tab.click(".d3-faq button");
+    list.push(await read(tab));
+    return list;
+  });
+  for (const report of states) {
+    assert.deepEqual(current(report), [["Základ", "standalone", "current", 217, "CZK"]]);
+    const item = report.visiblePrices[0];
+    // The missing period is admitted and invalidates nothing.
+    assert.equal(item.period.state, "absent");
+    assert.deepEqual(verdicts(item, "structured"), ["PASS"]);
+    assert.deepEqual(verdicts(item, "faq"), ["PASS"]);
+  }
+  const period = states[0].results.find((r) => r.ruleId === "OFFER.PERIOD" && r.offerId);
+  assert.equal(period?.status, "UNKNOWN");
+});
+test("without FAQ and without structured data the card price is still read", async () => {
+  for (const missing of [{ stated: null }, { data: null }, { stated: null, data: null }])
+    assert.deepEqual(current(await open(single(missing))), [["Základ", "standalone", "current", 217, "CZK"]]);
+  const alone = await open(single({ stated: null, data: null }));
+  assert.equal(alone.visiblePrices[0].comparisons[0].reasonCode, "NO_DECLARED_OFFER");
+});
+test("a change in the FAQ alone is one difference against the FAQ", async () => {
+  const item = only(await open(single({ stated: 218 })), 217);
+  assert.deepEqual([verdicts(item, "structured"), verdicts(item, "faq")], [["PASS"], ["FAIL"]]);
+});
+test("a change in structured data alone is one difference against the data", async () => {
+  const item = only(await open(single({ data: 218 })), 217);
+  assert.deepEqual([verdicts(item, "structured"), verdicts(item, "faq")], [["FAIL"], ["PASS"]]);
+});
+test("a change in the card alone is caught by both sources", async () => {
+  const report = await open(single({ shown: 218 }));
+  const item = only(report, 218);
+  assert.deepEqual(current(report), [["Základ", "standalone", "current", 218, "CZK"]]);
+  assert.deepEqual([verdicts(item, "structured"), verdicts(item, "faq")], [["FAIL"], ["FAIL"]]);
+});
+
+const pair = (a, b, extra = "") =>
+  page(family, card("Rodina", prices(box(`${a} Kč`, "samostatně"), box(`${b} Kč`, "v O₂ Spolu"))) + extra, [
+    product("Kinovka Rodina", [
+      ["Kinovka Rodina – běžná cena", 431],
+      ["Kinovka Rodina – cena v balíčku O2 Spolu (sleva z běžné ceny 431 Kč)", 377],
+    ]),
+  ]);
+test("two modes stay apart and a swap is two differences", async () => {
+  const right = await open(pair(431, 377));
+  assert.deepEqual(current(right).map((x) => x.slice(1, 4)), [["standalone", "current", 431], ["o2-spolu", "current", 377]]);
+  for (const amount of [431, 377]) assert.deepEqual(verdicts(only(right, amount), "structured"), ["PASS"]);
+  const swapped = await open(pair(377, 431));
+  assert.deepEqual(current(swapped).map((x) => x.slice(1, 4)), [["standalone", "current", 377], ["o2-spolu", "current", 431]]);
+  for (const amount of [431, 377]) assert.ok(!verdicts(only(swapped, amount), "structured").includes("PASS"));
+});
+test("a hidden copy, a hidden mobile card and an inactive tab never speak for the card", async () => {
+  const other = card("Rodina", prices(box("999 Kč", "samostatně")));
+  for (const extra of [`<div hidden>${other}</div>`, `<div class="narrow">${other}</div>`, `<div role="tabpanel" style="display:none">${other}</div>`,
+    `<div style="visibility:hidden">${other}</div>`]) {
+    const report = await open(pair(431, 377, extra));
+    assert.deepEqual(current(report).map((x) => x[3]), [431, 377], extra.slice(0, 40));
+    assert.deepEqual(verdicts(only(report, 431), "structured"), ["PASS"]);
+  }
+});
+test("the visible one of two responsive copies is read in both widths", async () => {
+  const html = page(family, `<div class="wide">${card("Základ", prices(box("217 Kč", "samostatně")))}</div><div class="narrow">${card("Základ", prices(box("219 Kč", "samostatně")))}</div>`);
+  assert.deepEqual(current(await open(html)).map((x) => x[3]), [217]);
+  assert.deepEqual(current(await open(html, read, "mobile")).map((x) => x[3]), [219]);
+});
+test("switching a variant changes the read price", async () => {
+  const html = page(family, card("Základ", `<button onclick="document.querySelector('strong').textContent='301 Kč'">24 měsíců</button>` + prices(box("217 Kč", "samostatně"))));
+  const [before, later] = await open(html, async (tab) => {
+    const first = await read(tab);
+    await tab.click("button");
+    return [first, await read(tab)];
+  });
+  assert.deepEqual([current(before)[0][3], current(later)[0][3]], [217, 301]);
+});
+test("struck, promotional, following, one-time, usage and savings amounts are not the current price", async () => {
+  const html = page(family,
+    card("Základ", `<p>Volání za 3 Kč/min a SMS za 2 Kč</p><p>Ušetříte 90 Kč</p>` + prices(box("147 Kč", "samostatně", "217 Kč"))) +
+    card("Rodina", `<div class="d3-tariff__price-container"><strong>431 Kč</strong></div><p>Aktivace jednorázově 49 Kč</p>`));
+  const report = await open(html);
+  assert.deepEqual(current(report).map((x) => [x[2], x[3]]), [["promotional", 147], ["current", 431]]);
+  assert.equal(only(report, 217).role, "previous");
+  assert.equal(only(report, 90).role, "savings");
+  assert.equal(only(report, 3).role, "usage");
+  assert.equal(only(report, 49).role, "one-time");
+});
+test("the lowest price of a range is marked as a starting price", async () => {
+  const report = await open(page(family, card("Základ", `<div class="d3-tariff__price-container"><strong>od 217 Kč</strong> měsíčně</div>`)));
+  const item = only(report, 217);
+  assert.equal(item.from, true);
+  assert.equal(item.period.normalized, "billing:1M");
+});
+test("two amounts of one card without a word between them stay unassigned", async () => {
+  const report = await open(page(family, card("Základ", `<div class="d3-tariff__price-container"><strong>217 Kč</strong><strong>317 Kč</strong></div>`)));
+  assert.deepEqual(current(report), []);
+  assert.ok(report.visiblePrices.every((v) => v.status !== "READ" && v.reasonCode));
+});
+test("a table names the product in one header and the variant in the other", async () => {
+  const table = `<table><tr><th>Tarif</th><th>Samostatně</th><th>S O₂ Spolu</th></tr><tr><th>Základ</th><td>217 Kč</td><td>187 Kč</td></tr><tr><th>Rodina</th><td>431 Kč</td><td>377 Kč</td></tr></table>`;
+  assert.deepEqual(current(await open(page(family, table))), [
+    ["Základ", "standalone", "current", 217, "CZK"],
+    ["Základ", "o2-spolu", "current", 187, "CZK"],
+    ["Rodina", "standalone", "current", 431, "CZK"],
+    ["Rodina", "o2-spolu", "current", 377, "CZK"],
+  ]);
+});
+test("a price of a block without a card class belongs to its only heading", async () => {
+  const block = `<section><div><div><h3>Druhá obrazovka</h3><div><p><b>83 Kč</b>/měsíc</p></div></div><div><h3>Dětský profil</h3><div><p><b>41 Kč</b>/měsíc</p></div></div></div></section>`;
+  assert.deepEqual(current(await open(page(family, block))).map((x) => [x[0], x[3]]), [["Druhá obrazovka", 83], ["Dětský profil", 41]]);
+});
+test("a price without a heading of its own is not given a product", async () => {
+  const report = await open(page(family, `<h2>Tarify</h2><p>Vyberte si.</p><h3>Základ</h3><h3>Rodina</h3><p><b>83 Kč</b></p>`));
+  assert.ok(report.visiblePrices.every((v) => v.status !== "READ" || v.product.name !== "Základ"));
+});
+
+// ------------------------------------------------ causes of the nine prices
+const spelled = (heading, line, price, name, label) => [
+  card(heading, `<div><strong>${line}</strong> rychlá data</div><div class="d3-tariff__price-container"><strong>${price} Kč</strong> / měsíčně</div>`),
+  product(name, [[label ?? name + " – běžná cena na měsíc", price]]),
+];
+const passes = (report) => report.visiblePrices.filter((v) => v.current).map((v) => verdicts(v, "structured").join());
+test("a declared name split between the heading and the line beside it is one product", async () => {
+  const cards = [
+    spelled("3 GB", "Síťovka Zelená", 147, "Síťovka Zelená 3 GB"),
+    spelled("12 GB", "Síťovka Rudá", 257, "Síťovka Rudá 12 GB"),
+  ];
+  const html = (products) => page("Internet na cesty", cards.map((c) => c[0]).join(""), products);
+  assert.deepEqual(passes(await open(html(cards.map((c) => c[1])))), ["PASS", "PASS"]);
+  // Swapped sizes contradict the cards. Nothing may be confirmed.
+  const crossed = [product("Síťovka Zelená 12 GB", [["Síťovka Zelená 12 GB – cena", 147]]), product("Síťovka Rudá 3 GB", [["Síťovka Rudá 3 GB – cena", 257]])];
+  assert.ok(!passes(await open(html(crossed))).includes("PASS"));
+});
+test("two cards that fit the same declared name are not paired by price", async () => {
+  const cards = [spelled("3 GB", "Síťovka Zelená", 147, "Síťovka Zelená 3 GB"), spelled("3 GB", "Síťovka Zelená", 257, "x")];
+  const report = await open(page("Internet na cesty", cards.map((c) => c[0]).join(""), [cards[0][1]]));
+  assert.ok(!passes(report).some((x) => x.includes("PASS")));
+});
+test("a monthly rate equals a monthly rate, a yearly one does not", async () => {
+  const [html, data] = spelled("Stroj 5 MB", "Základ", 63, "Stroj 5 MB");
+  assert.deepEqual(passes(await open(page("Tarify pro stroje", html, [data]))), ["PASS"]);
+  const yearly = product("Stroj 5 MB", [["Stroj 5 MB – běžná cena na rok", 63]]);
+  assert.ok(!passes(await open(page("Tarify pro stroje", html, [yearly])))[0].includes("PASS"));
+});
+test("several offers that only a period tells apart stay undecided", async () => {
+  const html = card("Základ", prices(box("217 Kč", "samostatně")));
+  const data = product("Kinovka Základ", [["Kinovka Základ – cena na měsíc", 217], ["Kinovka Základ – cena na rok", 2170]]);
+  const report = await open(page(family, html, [data]));
+  assert.deepEqual(current(report).map((x) => x[3]), [217]);
+  assert.ok(!verdicts(report.visiblePrices[0], "structured").some((s) => s === "FAIL"));
+  assert.ok(!passes(report)[0].includes("PASS"));
+});
+test("contradictory validity keeps the card price and reports both sources", async () => {
+  const data = product("Kinovka Základ", [["Kinovka Základ – akční cena do 31. 1. 2027", 217]]);
+  data.offers[0].priceValidUntil = "2027-03-31";
+  data.offers[0].validThrough = "2027-03-31";
+  const report = await open(page(family, card("Základ", prices(box("217 Kč", "samostatně"))), [data]));
+  assert.deepEqual(current(report).map((x) => x[3]), [217]);
+  const conflict = report.results.find((r) => r.reasonCode === "CONFLICTING_VALIDITY");
+  assert.equal(conflict?.status, "UNKNOWN");
+});
+
+// ----------------------------- four static counters of #9, now with a motion
+const animate = (tab, from, to) =>
+  tab.evaluate(
+    ([from, to]) =>
+      new Promise((done) => {
+        const el = document.querySelector(".d3-show--number");
+        let i = 0;
+        const step = () => {
+          el.textContent = Math.round(from + ((to - from) * ++i) / 20);
+          i < 20 ? requestAnimationFrame(step) : done();
+        };
+        requestAnimationFrame(step);
+      }),
+    [from, to],
+  );
+const rest = (tab, n = 45) =>
+  tab.evaluate((n) => new Promise((done) => { const f = () => (n-- ? requestAnimationFrame(f) : done()); f(); }), n);
+const channels = (report) => report.results.filter((r) => r.propertyKey === "channels.total" && r.status !== "INFO").map((r) => r.status);
+for (const [id, expected] of [
+  ["n1-finished-counter", "PASS"],
+  ["n1-finished-counter-changed", "FAIL"],
+  ["control-campaign", "PASS"],
+  ["control-campaign-changed", "FAIL"],
+])
+  test(`the counter of ${id} is decided once its animation was seen to end`, async () => {
+    const { html } = CASES.find((c) => c.page === id);
+    await open(html, async (tab) => {
+      const final = Number(await tab.textContent(".d3-show--number"));
+      assert.deepEqual(channels(await read(tab)), ["UNKNOWN"], "a still picture proves nothing");
+      await animate(tab, 0, final);
+      assert.deepEqual(channels(await read(tab)), ["UNKNOWN"], "just written");
+      await rest(tab);
+      assert.deepEqual(channels(await read(tab)), [expected]);
+    });
+  });
+test("an animation that ends at a real zero is decided as zero", async () => {
+  const { html } = CASES.find((c) => c.page === "n1-finished-counter");
+  await open(html, async (tab) => {
+    await read(tab);
+    await animate(tab, 40, 0);
+    await rest(tab);
+    assert.deepEqual(channels(await read(tab)), ["FAIL"], "0 against 110");
+  });
+  await open(html.replace("zahrnuje 110 ", "zahrnuje 0 "), async (tab) => {
+    await read(tab);
+    await animate(tab, 40, 0);
+    await rest(tab);
+    assert.deepEqual(channels(await read(tab)), ["PASS"], "0 against 0");
+  });
+});

@@ -74,6 +74,11 @@ try {
       (id) => !["correct", "justifiedUnknown"].includes(byID.get(id)?.outcome),
     );
     const missing = actual.filter((r) => !r.resultId || r.conflict);
+    // Said aloud, not excused: the exit code stays 1. A still picture of an
+    // animated number cannot prove that it is final. The same four pages with a
+    // running animation are decided in tests/visible/regression.mjs.
+    if (diff.lost.length && diff.lost.every((x) => x.id.endsWith(".kanaly")))
+      console.log("Kód 1 způsobují statická počítadla:", diff.lost.map((x) => x.id).join(", "));
     console.log({
       lost: diff.lost.map((x) => x.id),
       regressed,

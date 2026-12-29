@@ -6,6 +6,7 @@ import { graph } from "./graph.js";
 import { compareProducts } from "./products.js";
 import { comparePrices, observePrices } from "./visible.js";
 import { compareMetadata } from "./metadata.js";
+import { forgetText } from "./values.js";
 
 /**
  * Analyze a supported sealed Collector transport object once. Consumers should
@@ -13,6 +14,14 @@ import { compareMetadata } from "./metadata.js";
  * See ANALYZER-1.0.md for the request/response contract and version policy.
  */
 export function analyze(request) {
+  try {
+    return run(request);
+  } finally {
+    forgetText();
+  }
+}
+
+function run(request) {
   const ctx = context(request);
   if (!ctx.raw) return ctx.report;
   ctx.proofs = evidenceIndex(ctx);

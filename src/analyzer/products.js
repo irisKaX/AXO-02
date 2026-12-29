@@ -132,6 +132,7 @@ function subtitles(ctx, card) {
       r.nodeId !== card.headingId &&
       ctx.raw.nodes[r.nodeId]?.parentId === parent &&
       r.aggregates?.length &&
+      !r.priceRefs?.length &&
       ctx.visibility(r) === "eligible",
   );
   if (lines.length !== 1 || lines[0].aggregates.length !== 1) return [];
