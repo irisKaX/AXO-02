@@ -105,3 +105,22 @@ test("two phases require consecutive terms and independent source roles",async()
  const gap=edit(s,v=>v[0].offers[1].name="Maxi – běžná cena od 9. měsíce")
  assert.ok(!amounts(gap).some(x=>x.status==="PASS"&&x.actual.normalized==="599"))
 })
+test("an arbitrary wrapper cannot detach an HD qualifier",async()=>{
+ const page=sample("n2-after-wrapper-25").html.replace("<div><span>25</span><span>kanálů</span></div>","<div><div><div><span>25</span><span>kanálů</span></div></div></div>")
+ const s=await capture(page)
+ assert.equal(run(s).results.find(r=>r.ruleId==="PROPERTY.MATCH").status,"UNKNOWN")
+})
+test("optional use is not a requirement",async()=>{
+ const s=await capture(sample("n6-required-199").html.replace(">v O₂ Spolu<",">lze také v O₂ Spolu<"))
+ assert.equal(amounts(s).find(x=>x.offerId).status,"UNKNOWN")
+})
+test("local candidate limit and repeated offer names",async()=>{
+ const s=await capture(sample("n9-no-other-amount").html)
+ for(const count of [64,65]){
+ const r=run(edit(s,v=>v[0].offers=Array.from({length:count},()=>({...v[0].offers[0]}))))
+ const rows=r.results.filter(x=>x.ruleId==="OFFER.AMOUNT")
+ assert.equal(rows.length,count===64?64:1)
+ assert.ok(rows.every(x=>x.status==="UNKNOWN"))
+ assert.equal(r.diagnostics.some(x=>x.code==="LIMIT_REACHED"),count===65)
+ }
+})
