@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { checkValidity } from "../../src/analyzer/validity.js";
+import { evidenceIndex } from "../../src/analyzer/evidence.js";
+import { prepareValidity, checkValidity } from "../../src/analyzer/validity.js";
 import { reReview } from "./re-review.mjs";
 import { analyze } from "../../src/analyzer/index.js";
 import { context } from "../../src/analyzer/report.js";
@@ -270,16 +271,19 @@ if (name.startsWith("HBO")) {
 }
 console.log(name, "PASS", report.totals);
 if (process.argv.includes("--measure")) {
+  console.log(name, "report bytes", Buffer.byteLength(JSON.stringify(report)));
   // Run independent component measurements outside of the public, clock-free
   // API. They exclude the final projection and need not sum to elapsed time.
   const phases = ["adapter", "editorial", "graph", "productsAndOffers", "metadata", "validity"];
   function profile() {
     const t = [performance.now()];
     const ctx = context(input);
+    ctx.proofs = evidenceIndex(ctx);
     t.push(performance.now());
     editorial(ctx);
     t.push(performance.now());
     const entities = graph(ctx);
+    prepareValidity(ctx, entities);
     t.push(performance.now());
     const cards = compareProducts(ctx, entities);
     t.push(performance.now());
