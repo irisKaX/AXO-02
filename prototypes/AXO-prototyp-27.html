@@ -1031,6 +1031,53 @@ button.ar-line:hover,.ar-reset:hover{background:#f8f8fb}
 .phone #social-body .og-sender{padding:9px 13px}
 .phone #social-body .og-attachment span{font-size:14px;line-height:18px}
 .phone #social-body .og-sender .avatar{width:35px;height:35px}
+.summary .ovmain{display:flex;flex-direction:column;container-type:inline-size}
+.summary .ovhead{flex:none}
+.sumGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.92fr);grid-template-rows:repeat(3,minmax(156px,1fr));gap:16px;flex:1 0 auto}
+.sumGrid .sumCard{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;background:white;text-align:left;min-width:0;color:#24242d;border:0;border-radius:12px;box-shadow:var(--axo-card-shadow);padding:clamp(14px,1.65cqw,22px);font:inherit}
+.sumGrid button{cursor:pointer}
+.sumGrid button.sumCard:hover{background:white;color:#24242d;box-shadow:0 4px 16px #16387835}
+.sumTop,.sumFoot,.sumFoot button{display:flex;align-items:center;justify-content:space-between}
+.sumTop{font-size:14px;font-weight:750;letter-spacing:.045em;text-transform:uppercase;line-height:20px}
+.sumTop svg{color:#777782}
+button:hover>.sumTop svg{color:#6941dd}
+.sumDesc{font-size:14px;line-height:1.35;color:#62626c;display:block;padding:5px 0 12px;border-bottom:1px solid #dedee4}
+.sumStats{display:flex;align-items:center;flex:1;gap:8px;padding-top:10px;font-size:13px;color:#565661}
+.sumStats>span{flex:1;white-space:nowrap}
+.sumStats>span:last-child{flex:1.22}
+.sumStats b{display:flex;align-items:center;color:#23232d;font-size:clamp(21px,2.4cqw,32px);letter-spacing:-.03em;line-height:1.2;margin-bottom:4px;gap:7px}
+.sumStats small{font-weight:400;font-size:16px;color:#686875;align-self:baseline;letter-spacing:0}
+.sumStats i{width:9px;height:9px;border-radius:50%}
+.sumShot{grid-column:3;grid-row:1/4;gap:14px}
+.sumShot button{font:inherit;text-align:left;background:none;border:0;padding:0;color:inherit}
+.sumWrap{container-type:size;display:grid;place-items:center;flex:1;background:#f6f6f8;border-radius:7px;padding:12px}
+.sumFoot{font-size:13px;color:#60606c}
+.sumFoot button{color:#6238cc;gap:3px;font-weight:600}
+.sumFoot svg{width:15px}
+@container(max-width:920px){.sumGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sumShot{grid-column:1/-1;grid-row:auto;height:550px}}
+@container(max-width:590px){.sumGrid{grid-template-columns:1fr}}
+@media(max-height:760px){.sumGrid{gap:12px;grid-template-rows:repeat(3,minmax(140px,1fr))}.sumGrid .sumCard{padding:13px}.sumDesc{padding:4px 0 9px}.sumStats{padding-top:7px}.sumStats b{font-size:22px}}
+.sumHead{grid-column:1/3}
+.sumMain{flex:1;display:flex;align-items:center;padding-top:10px}
+.sumH1{font-size:13px;color:#565661;overflow-wrap:anywhere}
+.sumH1 strong{display:block;color:#22232b;font-size:clamp(17px,1.8cqw,22px);line-height:1.22;letter-spacing:-.02em;margin-top:4px}
+@container(max-width:590px){.sumHead{grid-column:1/-1}}
+@media(max-height:760px){.sumGrid{grid-template-rows:repeat(3,minmax(133px,1fr))}.sumMain{padding-top:7px}}
+.sumH1{display:flex;align-items:center;gap:9px}
+.sumH1 strong{margin:0}
+.sumLevel{color:#105ce1;font:700 clamp(21px,1.8vw,29px)/1.12 system-ui,sans-serif;letter-spacing:-.03em}
+.sumDivider{flex:0 0 1px;height:20px;background:#d3d3da}
+.sumStats.sumBento{display:grid;grid-template-columns: minmax(0, .85fr) minmax(130px,1.15fr);grid-template-rows:repeat(2,minmax(25px,1fr));gap:5px 7px;align-items:stretch;font-variant-numeric:tabular-nums}
+.sumBento>span{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;padding:0 12px;border-radius:7px;background:#f5f5f8;color:#42424d;font-weight:500;line-height:1.15}
+.sumBento b{margin:0;font-size:16px;line-height:1.1}
+.sumBento>span:first-child{grid-row:span 2;flex-direction:column;justify-content:center;gap:2px;background:#f0ecff;color:#4f3992}
+.sumBento>span:first-child b{color:#6034cc;font-size:clamp(23px,2.5cqw,32px)}
+@media(max-height:760px){.sumStats.sumBento{grid-template-rows:repeat(2,minmax(22px,1fr));gap:4px 6px}.sumBento>span:first-child b{font-size:22px}}
+.sumStats.sumTwinTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:stretch;font-variant-numeric:tabular-nums}
+.sumTwinTiles>span{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;background:#f5f5f8;border-radius:7px;color:#42424d;font-weight:500;line-height:1.15}
+.sumTwinTiles b{margin:0;line-height:1.1;font-size:clamp(23px,2.5cqw,32px)}
+@media(max-height:760px){.sumTwinTiles b{font-size:22px}}
+.sumTwinTiles b small{align-self:center;transform:translateY(.1em)}
 </style><style>.lk :is(#lk-stats,#pic-stats,#cost-stats){margin-bottom:16px;gap:10px}
 .lk :is(#lk-stats,#pic-stats,#cost-stats) button{padding:10px 13px}
 .lk :is(#lk-stats,#pic-stats,#cost-stats) b{margin-top:4px}
@@ -1550,12 +1597,7 @@ dialog.pd{width:min(945px,94vw);max-height:92dvh;background:white;color:#21212d;
  out.onclick=e=>{const card=e.target.closest('article');if(card){origin=card.querySelector('button');detail([...out.children].indexOf(card))}};
 
  function render(){
-  const cards=kind?[]:tariffs.map((name,i)=>{
-    const price=(offer?['Výhodněji',349,499,699]:prices)[i],sd=(offer?[null,349,499,699]:[199,399,649,null])[i];
-    const state=typeof price!=='number'||sd===null?'unknown':price===sd?'ok':'diff';
-    const note=typeof price!=='number'?'Tarifka neuvádí částku':sd===null?'Chybí cena ve strukturovaných datech':state==='ok'?'Ceny se shodují':'Nesoulad · rozdíl '+Math.abs(sd-price)+' Kč';
-    return {name,price,sd,state,note};
-  });
+  const cards=summaryPrices(offer,kind);
   const count=k=>cards.filter(c=>k==='all'||c.state===k).length;
   if(!count(status))status='all';
   main.querySelectorAll('[data-result]').forEach(b=>{
@@ -1582,7 +1624,13 @@ dialog.pd{width:min(945px,94vw);max-height:92dvh;background:white;color:#21212d;
  render();
 }
 
- window.axoPrices=function(){app.replaceChildren(template.cloneNode(true));app.querySelector('.cost aside').outerHTML=sideNav('Ceny a nabídky');app.querySelector('[data-price-head]').outerHTML=inspectorHeader('Ceny a nabídky');activate()};
+ window.summaryPrices=(offer=0,kind=0)=>kind?[]:tariffs.map((name,i)=>{
+    const price=(offer?['Výhodněji',349,499,699]:prices)[i],sd=(offer?[null,349,499,699]:[199,399,649,null])[i];
+    const state=typeof price!=='number'||sd===null?'unknown':price===sd?'ok':'diff';
+    const note=typeof price!=='number'?'Tarifka neuvádí částku':sd===null?'Chybí cena ve strukturovaných datech':state==='ok'?'Ceny se shodují':'Nesoulad · rozdíl '+Math.abs(sd-price)+' Kč';
+    return {name,price,sd,state,note};
+  });
+window.axoPrices=function(){app.replaceChildren(template.cloneNode(true));app.querySelector('.cost aside').outerHTML=sideNav('Ceny a nabídky');app.querySelector('[data-price-head]').outerHTML=inspectorHeader('Ceny a nabídky');activate()};
 })();
 </script>
 <script>
@@ -2051,7 +2099,7 @@ const axoLinks = (() => {
     const active=find('screen').querySelector('aside .active');
     if(active && matchMedia('(max-width:800px)').matches)active.scrollIntoView({block:'nearest',inline:'center'});
   }
-  return {mount,icon,escape};
+  return {mount,icon,escape,content:()=>rows.filter(r=>[main,faq].includes(r.area))};
 })();
 
 let demoPrice='Akční cena',demoOffer='Samostatně';const socialBrandPaths={"Instagram":"M8 2h8q6 0 6 6v8q0 6-6 6H8q-6 0-6-6V8q0-6 6-6ZM16 4H8Q4 4 4 8v8q0 4 4 4h8q4 0 4-4V8q0-4-4-4ZM12 6.8a5.2 5.2 0 1 1 0 10.4 5.2 5.2 0 1 1 0-10.4ZM12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 1 0 0-6.4ZM17.45 5.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 1 1 0-2.4Z","Facebook":"M10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.97H15.83c-1.49 0-1.955.93-1.955 1.885v2.266h3.328l-.532 3.49h-2.796V24Z","LinkedIn":"M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.94v5.666H9.351V9h3.414v1.561h.047c.476-.9 1.637-1.85 3.37-1.85 3.602 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zM7.119 20.452H3.555V9h3.564z","X":"M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.488 3.24H4.3z","WhatsApp":"M12.04 0a11.9 11.9 0 0 0-10.3 17.88L0 24l6.29-1.65A11.96 11.96 0 1 0 12.04 0zm0 21.9a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.63-.24-.38A9.9 9.9 0 1 1 12.04 21.9zm5.45-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"};let socialPlatform='WhatsApp';const metaTitle='Oneplay – televize, filmy, seriály a sport online',metaDescription='Sledujte oblíbené filmy, seriály, televizní pořady a sportovní přenosy na Oneplay. Užijte si nejlepší zábavu na jednom místě, kdykoliv a kdekoliv na svých zařízeních.';function metadataScreen(){
@@ -2553,7 +2601,40 @@ const app=document.querySelector('#app'), names=['Metadata','Nadpisy','Odkazy a 
     motion.playbackRate=motion.effect.getTiming().duration/duration;
   }
   Promise.all([preparing,new Promise(resolve=>setTimeout(resolve,duration))]).then(()=>{if(b.isConnected)show('Přehled')})
-}function overview(){section='Přehled';const phone=`<div class="ovphone"><div class="brand">O2</div><div class="banner">oneplay<i></i></div>${[0,1,0,0].map(x=>`<div class="ovblock ${x?'dark':''}"><b></b><span></span><i></i></div>`).join('')}</div>`;app.innerHTML=`<div class="layout ov">${sideNav('Přehled')}<div class="ovmain">${inspectorHeader('Přehled analýzy')}<div class="ovgrid"><button class="ovcard" onclick="show('Metadata')"><h2>Metadata <span>›</span></h2><p>Titulek a popis stránky</p><hr>${['Title','Meta description'].map(x=>`<div class="ovmeta">${x}<em>Vyplněno <svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg></em></div>`).join('')}</button><button class="ovcard" onclick="show('Nadpisy')"><h2>Nadpisy <span>›</span></h2><p>Hierarchie a struktura nadpisů</p><hr><div class="ovnum">40</div><p>Nadpisů celkem</p><hr><p>Hlavní nadpis (H1)</p><h2 style="margin-top:5px">Oneplay</h2></button><div class="ovcard ovmobile"><h2>Mobilní náhled</h2><p>Snímek celé stránky</p><hr><div class="ovphonebg">${phone}</div><button class="ovzoom" onclick="document.querySelector('.ovdialog').showModal()">Zvětšit náhled <svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div><button class="ovcard" onclick="show('Ceny a nabídky')"><h2>Obsah a ceny <span>›</span></h2><p>Textový obsah a cenové údaje</p><hr><div class="ovpair"><div><div class="ovnum">697</div><p>Textových prvků</p></div><div><div class="ovnum">43</div><p>Cenových údajů</p></div></div></button><button class="ovcard" onclick="show('Obrázky')"><h2>Obrázky <span>›</span></h2><p>Assety a alternativní texty</p><hr><div class="ovpair"><div><div class="ovnum">385</div><p>Obrázků celkem</p></div><div><div class="ovnum">12</div><p>Bez ALT textu</p></div></div></button></div></div><dialog class="ovdialog"><button onclick="this.parentElement.close()">Zavřít ×</button>${phone}</dialog></div>`}const historyRows=[
+}function overview(){
+ section='Přehled';
+ const headings=summaryHeadings().filter(r=>!['Navigace','Patička'].includes(r.area)), links=axoLinks.content(),pricesNow=summaryPrices();
+ const count=(arr,test)=>arr.filter(test).length;
+ const arrow=rpSvg('<path d="m9 6 6 6-6 6"/>');
+ const card=(title,desc,stats)=>`<button class="sumCard" onclick="show('${title}')"><span class="sumTop">${title}${arrow}</span><span class="sumDesc">${desc}</span><span class="sumStats${['Odkazy a CTA','Obrázky'].includes(title)?' sumBento':['Metadata','Ceny a nabídky'].includes(title)?' sumTwinTiles':''}">${stats.map(([label,val,color])=>`<span><b>${color?`<i style="background:#${color}"></i>`:''}${val}</b>${label}</span>`).join('')}</span></button>`;
+ const chars=(v,max)=>`${v.length}<small> / ${max}</small>`;
+ const snap=rpSnapshot;
+ app.innerHTML=`<div class="layout ov summary">${sideNav(section)}<div class="ovmain">${inspectorHeader('Přehled analýzy')}
+ <div class="sumGrid">
+ <button class="sumCard sumHead" onclick="show('Nadpisy')">
+ <span class="sumTop">Nadpisy${arrow}</span>
+ <span class="sumDesc">Hlavní nadpis stránky v době analýzy.</span>
+ <span class="sumMain"><span class="sumH1"><span class="sumLevel">H1</span><span class="sumDivider" aria-hidden="true"></span><strong>${headings.filter(r=>r.level===1).map(r=>axoLinks.escape(r.text)).join('<br>')||'Nenalezen'}</strong></span>
+ </span></button>
+ ${card('Metadata','Délka titulku a popisu ve znacích.',[['Title',chars(metaTitle,60),'1ee308'],['Description',chars(metaDescription,160),'ef233c']])}
+ ${card('Odkazy a CTA','Odkazy a tlačítka v obsahu stránky.',[['Celkem',links.length],['Interní',count(links,r=>r.type==='Interní')],['CTA',count(links,r=>r.cta)]])}
+ ${card('Ceny a nabídky','Běžné ceny samostatných tarifů.',[['Shoda',count(pricesNow,r=>r.state==='ok'),'1ee308'],['Neshoda',count(pricesNow,r=>r.state==='diff'),'ef233c']])}
+ ${card('Obrázky','Obrázky a jejich alternativní texty.',[['Celkem',imData.length],['Bez altu',count(imData,r=>imMatch(r,'missing'))],['Prázdný alt',count(imData,r=>imMatch(r,'empty'))]])}
+ <article class="sumCard sumShot"><button onclick="show('Responzivní náhledy')" aria-label="Responzivní náhledy"><span class="sumTop">Mobilní náhled${arrow}</span><span class="sumDesc">Snímek stránky při analýze.</span></button>
+ <div class="sumWrap"><div class="rpport" tabindex="0" role="region" aria-label="Posuvný mobilní náhled" style="--ratio:390/844"></div></div>
+ <div class="sumFoot">390 × 844 px<button onclick="show('Responzivní náhledy')">Všechny náhledy ${arrow}</button></div></article></div></div></div>`;
+ const port=app.querySelector('.rpport');
+ snap.ready.then(()=>{
+ if(!port.isConnected)return;
+ if(!snap.images[2]){port.textContent='Náhled není dostupný';return}
+ port.replaceChildren(snap.images[2]);
+ port.scrollTop=snap.offsets[2]*(port.scrollHeight-port.clientHeight);
+ port.onscroll=()=>snap.offsets[2]=port.scrollTop/Math.max(1,port.scrollHeight-port.clientHeight);
+ port.onclick=()=>{show('Responzivní náhledy');const dlg=app.querySelector('.rpd');dlg.addEventListener('close',()=>{if(dlg.isConnected){overview();app.querySelector('.rpport').focus({preventScroll:true})}},{once:true});snap.ready.then(()=>app.querySelector('[data-zoom="2"]')?.click())};
+ port.onkeydown=e=>{if(e.key==='Enter')port.click()}
+ })
+}
+const historyRows=[
  ['HBO Max k Oneplay','/hbo-max','Dnes, 13:12',80,195,49,'O2 | HBO Max k Oneplay – filmy a seriály online','Přidejte si HBO Max k tarifu Oneplay a sledujte oblíbené filmy, exkluzivní seriály HBO, dokumenty i hollywoodské trháky online.','HBO Max k Oneplay: ještě více filmů a seriálů',4,2],
  ['Oneplay','','Dnes, 10:45',40,47,9,metaTitle,metaDescription,'Oneplay',3,2],
  ['Sport na Oneplay','/sport','Včera, 15:20',28,86,32,'Sport na Oneplay | O2','Fotbal, hokej, tenis a další sporty živě i ze záznamu na Oneplay.','Sport na Oneplay',1,0],
@@ -2636,10 +2717,7 @@ function inspectorHeader(title){
 <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.8 7.5M3 4v7h7M12 7v5l3 2"/></svg></button>
 </div></div>`;
 }
-function sideNav(n){return `<aside><h3>Page Inspector</h3><button class="${n==='Přehled'?'active':''}" onclick="show('Přehled')"><svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> <span>Přehled</span></button><label>OBLASTI ANALÝZY</label>${names.map((x,i)=>`<button class="${n===x?'active':''}" onclick="show('${x}')">${['<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6M8 13h8m-8 4h8"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12M6 20V4m12 16V4"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17H3a1 1 0 0 1-1-1V5q0-1 1-1h16q1 0 1 1v2M9 17v4M5 21h7"/><rect x="15" y="10" width="7" height="12" rx="1.5"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>'][i]} <span>${x}</span></button>`).join('')}</aside>`}function headingPreview(){
- section='Nadpisy';
- const {icon,escape:esc}=axoLinks;
- const rows=[],stack=[];
+function sideNav(n){return `<aside><h3>Page Inspector</h3><button class="${n==='Přehled'?'active':''}" onclick="show('Přehled')"><svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> <span>Přehled</span></button><label>OBLASTI ANALÝZY</label>${names.map((x,i)=>`<button class="${n===x?'active':''}" onclick="show('${x}')">${['<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6M8 13h8m-8 4h8"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12M6 20V4m12 16V4"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17H3a1 1 0 0 1-1-1V5q0-1 1-1h16q1 0 1 1v2M9 17v4M5 21h7"/><rect x="15" y="10" width="7" height="12" rx="1.5"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>'][i]} <span>${x}</span></button>`).join('')}</aside>`}function summaryHeadings(){ const rows=[],stack=[];
  function add(level,text,hidden=false,area='Hlavní obsah'){
    while(stack.length&&stack.at(-1).level>=level)stack.pop();
    const row={level,text,hidden,area,id:rows.length,parents:[...stack]};
@@ -2676,6 +2754,11 @@ function sideNav(n){return `<aside><h3>Page Inspector</h3><button class="${n==='
  add(2,'Služby O2',true,'Navigace');
  for(const t of ['Mobilní tarify','Internet','Oneplay'])add(3,t,true,'Navigace');
  add(2,'Kontakty',false,'Patička');add(2,'Podpora',false,'Patička');
+return rows}
+function headingPreview(){
+ section='Nadpisy';
+ const {icon,escape:esc}=axoLinks;
+ const rows=summaryHeadings();
  const fold=t=>t.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const num=r=>String(r.id+1).padStart(2,'0');
  const glyph=d=>`<svg class="lk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -3067,7 +3150,7 @@ function responsiveViews(){
 }
 
 function openInspectorLink(){
-  const target = new Map([['#nahledy','Responzivní náhledy'],['#ceny','Ceny a nabídky'],['#obrazky','Obrázky'],['#nadpisy','Nadpisy'],['#odkazy','Odkazy a CTA'],['#metadata','Metadata'],['#og-social','OG Social']]).get(location.hash);
+  const target = new Map([['#prehled','Přehled'],['#nahledy','Responzivní náhledy'],['#ceny','Ceny a nabídky'],['#obrazky','Obrázky'],['#nadpisy','Nadpisy'],['#odkazy','Odkazy a CTA'],['#metadata','Metadata'],['#og-social','OG Social']]).get(location.hash);
   if (!target) return false;
   show(target);
   return true;
