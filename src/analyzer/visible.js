@@ -292,11 +292,11 @@ function variantOf(ctx, row, words, table) {
 
 // Row and column header of a table cell. The column that speaks about prices
 // is the variant, the other header names the product.
+const priceLike = (text) =>
+  /cen[ay]|měsíčně|ročně|samostatně|spolu|úspor|slev|platba|kč/u.test(clean(text));
 function tableOf(row) {
   const t = row.table;
   if (!t) return null;
-  const priceLike = (text) =>
-    /cen[ay]|měsíčně|ročně|samostatně|spolu|úspor|slev|platba|kč/u.test(clean(text));
   const group = [...(t.columnGroups ?? []), ...(t.rowGroups ?? [])].join(" · ") || null;
   if (!t.row || !t.column) return { product: null, variant: t.column || t.row || null, group };
   const found =
@@ -523,6 +523,53 @@ function withoutAmount(ctx, list) {
   return found;
 }
 
+// "35 Kč/min. (42,35 Kč s DPH)": two amounts for one thing in one cell or line.
+// The label of one is the proof for the other, if the rate between them is a
+// Czech rate of VAT.
+function pairedTax(sources, list) {
+  const cells = new Map();
+  for (const item of list) {
+    const row = sources.get(item.sourceId);
+    const place = row.table?.cellId ?? row.nodeId;
+    cells.set(place, [...(cells.get(place) ?? []), item]);
+  }
+  for (const pair of cells.values()) {
+    if (pair.length !== 2 || pair[0].currency !== pair[1].currency) continue;
+    if ((pair[0].unit ?? null) !== (pair[1].unit ?? null) && pair[0].unit && pair[1].unit) continue;
+    const [known, ...more] = pair.filter((x) => x.variant.tax);
+    if (!known || more.length) continue;
+    const other = pair.find((x) => x !== known);
+    const [gross, net] =
+      known.variant.tax === "included"
+        ? [Number(known.amount), Number(other.amount)]
+        : [Number(other.amount), Number(known.amount)];
+    if (![1.21, 1.12].some((rate) => Math.abs(gross / rate - net) <= Math.max(0.01, net * 0.002)))
+      continue;
+    other.variant.tax = known.variant.tax === "included" ? "without" : "included";
+    other.variant.taxVia = "paired-amount";
+    other.evidenceIds = [...new Set([...other.evidenceIds, ...known.evidenceIds])];
+  }
+}
+
+// "Výhra | 2 000 000 Kč" in a table of results: one amount in a table whose
+// headers never speak about a price is a fact of the article, not an offer.
+function loneFacts(sources, list) {
+  const tables = new Map();
+  for (const item of list) {
+    const t = sources.get(item.sourceId).table;
+    if (t) tables.set(t.tableId, [...(tables.get(t.tableId) ?? []), [item, t]]);
+  }
+  for (const rows of tables.values()) {
+    if (rows.length !== 1) continue;
+    const [[item, t]] = rows;
+    if (!item.current || !t.row || !t.column) continue;
+    const heads = [t.row, t.column, ...(t.columnGroups ?? []), ...(t.rowGroups ?? [])];
+    if (heads.some(priceLike) || item.period.normalized || item.unit) continue;
+    item.role = "mention";
+    item.current = false;
+  }
+}
+
 export function observePrices(ctx) {
   const width = ctx.raw.snapshot.viewport?.width;
   const coverage = { shown: 0, notShown: {}, outsideContent: 0 };
@@ -675,6 +722,9 @@ export function observePrices(ctx) {
     else continue;
     item.current = false;
   }
+  const sources = new Map(ctx.raw.priceSources.map((row) => [row.occurrenceId, row]));
+  pairedTax(sources, list);
+  loneFacts(sources, list);
   // Several current prices of one product need words that tell them apart.
   const groups = new Map();
   for (const item of list) {

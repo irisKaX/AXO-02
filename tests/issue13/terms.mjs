@@ -132,6 +132,28 @@ test("04 a number of messages in the name of a tariff is no unit", async () => {
   const { report } = await read(page(`<div class="d3-tariff"><h3>Machine 120 SMS</h3><p>69 Kč měsíčně</p></div>`, data(["Machine 120 SMS", 69])));
   assert.deepEqual(verdicts(report), [[69, "structured", "PASS", 69]]);
 });
+const rates = (rows, heads = ["Položka", "Cena"]) => `<table><tr>${heads.map((h) => `<th>${h}</th>`).join("")}</tr>${rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>`;
+test("04 two amounts of one cell explain each other's tax, but only at a rate of VAT", async () => {
+  const taxes = async (cell) => (await read(page(rates([["Hovory", cell]])))).report.visiblePrices.map((v) => [Number(v.amount), v.variant.tax, v.unit ?? null]);
+  assert.deepEqual(await taxes("35 Kč/min. (42,35 Kč s DPH)"), [[35, "without", "min"], [42.35, "included", "min"]]);
+  assert.deepEqual(await taxes("3,23 Kč/MB (3,90 Kč/MB s DPH)"), [[3.23, "without", "MB"], [3.9, "included", "MB"]]);
+  assert.deepEqual((await taxes("121 Kč (100 Kč bez DPH)")).map((x) => x[1]), ["included", "without"]);
+  assert.deepEqual((await taxes("35 Kč/min. (49 Kč s DPH)"))[0][1], null);
+  assert.deepEqual((await taxes("35 Kč/min."))[0][1], null);
+});
+test("05 a prize in a table of results is no price of an offer", async () => {
+  const facts = rates([["Vítěz", "Filip"], ["Výhra", "2 000 000 Kč"]], ["Soutěž", "Výsledky"]);
+  assert.deepEqual(current((await read(page(facts))).report), []);
+  assert.deepEqual(current((await read(page(rates([["Jantar", "317 Kč"]])))).report), [317]);
+  assert.deepEqual(current((await read(page(rates([["Jantar", "317 Kč"], ["Onyx", "489 Kč"]], ["Název", "Základ"])))).report), [317, 489]);
+});
+test("04 a trial next to a monthly price without tax does not block the comparison", async () => {
+  const cloud = `<div class="d3-tariff"><h3>Jantar</h3><p>Nyní na 30 dní zdarma</p><p>317 Kč / měsíc</p><p>cena je bez DPH</p></div>`;
+  for (const [price, status] of [[317, "PASS"], [318, "FAIL"]]) {
+    const { report } = await read(page(cloud, data(["Jantar", price, {}, "běžná cena na měsíc bez DPH"])));
+    assert.deepEqual(verdicts(report), [[317, "structured", status, price]]);
+  }
+});
 test("05 the contents of a tariff named by its card title stay its price", async () => {
   const card = (title) => `<div class="d3-tariff"><h3>${title}</h3><p>499 Kč měsíčně</p></div>`;
   for (const [title, product] of [["Co získáte v tarifu pro seniory", "Co získáte v tarifu pro seniory"], ["Co je potřeba k objednávce", null]]) {

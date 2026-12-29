@@ -2,6 +2,10 @@
  "set": "kontrolni-5",
  "frozen": "2026-12-29",
  "base": "374c02f",
+ "amended": {
+  "at": "2026-12-29",
+  "why": "Po prvním měření: `apart` u textu „data 300 Kč/MB“. Karta vypisuje i volání, SMS a MMS, které jsou zároveň názvy řádků tabulky, takže kontrola místa podle názvů tu nic nedokazuje. První měření: přiřazeno 69 z 88 (results/kontrolni-5-prvni.json)."
+ },
  "method": "Ruční přepis ze snímků obrazovky (počítač 1048 px, mobil 390 px, ustálený stav, zavřené FAQ) pořízených samostatným skriptem. Collector ani Analyzer na těchto adresách před zmrazením neběžely. `declared` je cena téže nabídky v JSON-LD, vypsaná samostatným skriptem; null znamená, že stránka cenu ve strukturovaných datech nemá. `unit`, `tax` a `period` jsou součástí očekávání.",
  "excluded": {
   "osobni/internet/internet-na-doma": "přesměruje na /osobni/internet, už použito",
@@ -797,7 +801,8 @@
       "mobile"
      ],
      "declared": null,
-     "unit": "MB"
+     "unit": "MB",
+     "apart": true
     }
    ]
   },
@@ -1410,7 +1415,8 @@
       "mobile"
      ],
      "declared": null,
-     "unit": "MB"
+     "unit": "MB",
+     "apart": true
     }
    ]
   },

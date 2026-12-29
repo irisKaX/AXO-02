@@ -250,6 +250,15 @@ function incidental(ctx, row, nearby, boxed) {
     !words.some((text) => /(?:^|[^\p{L}])(?:cen[auy]|samostatně|spolu)(?!\p{L})/u.test(text))
   );
 }
+// "Nyní na 30 dní zdarma" on a line of its own is a trial of the service. It
+// does not say for how long the amount on another line is paid.
+const withoutTrial = (text) =>
+  String(text)
+    .split("\n")
+    .filter(
+      (line) => !/(?:^|\s)zdarma(?:\s|$)/u.test(fold(line)) || /\d\s*(?:kč|czk)/u.test(fold(line)),
+    )
+    .join("\n");
 function htmlRecord(ctx, row, oldPrices, shared, boxed) {
   const { offer } = row;
   const evidence = (field, excerpt) => ctx.evidence("priceSources", row, { field, excerpt });
@@ -335,9 +344,10 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
   if (promoLegend) values.period = value("absent", values.period.evidenceIds);
   // The number of refs in aggregate text depends on whitespace between
   // inline elements. An aggregate cannot restore the promotion on its base.
+  const timed = entries.map((e) => ({ ...e, value: withoutTrial(e.value) }));
   values.period = timeClaim(
     ctx,
-    promoLegend ? entries.filter((e) => !fold(e.value).includes(fold(offer.period))) : entries,
+    promoLegend ? timed.filter((e) => !fold(e.value).includes(fold(offer.period))) : timed,
     values.period,
   );
   let eligibility = ctx.visibility(row);
@@ -423,7 +433,9 @@ function structuredRecord(ctx, offer, byId) {
     rate &&
     values.role.normalized === "regular" &&
     texts.filter((e) => typeof e.value === "string" && period(fold(e.value))).length === 1 &&
-    texts.some((e) => /(?:^| )cena na (?:měsíc|rok)$/u.test(fold(e.value)))
+    texts.some((e) =>
+      /(?:^| )cena na (?:měsíc|rok)(?: (?:bez|s|vč\.?|včetně) dph)?$/u.test(fold(e.value)),
+    )
   )
     values.period = { ...values.period, normalized: rate };
   const time = {};
@@ -627,7 +639,7 @@ function barrier(ctx, html, sd, grouped) {
   const time = { inactive: "past", uncertain: "uncertain" }[sd.applicability];
   const names = sd.names.map((n) => (ctx.masked(n.value) ? "" : n.value));
   const declared = {
-    phase: sd.applicability === "inactive" ? startsLater(ctx, sd.id) ? "future" : "past" : time,
+    phase: sd.applicability === "inactive" ? (startsLater(ctx, sd.id) ? "future" : "past") : time,
     unit: unitOf(...names),
     role: /akontac|jednorázov|aktivac|zřízen|instalac/u.test(names.map(fold).join(" "))
       ? "one-time"
@@ -635,10 +647,14 @@ function barrier(ctx, html, sd, grouped) {
     tax: taxOf(...names),
     period: sd.values.period,
   };
-  if (!seen) return incomparable({ unit: declared.unit, tax: null }, { ...declared, role: undefined });
+  if (!seen)
+    return incomparable({ unit: declared.unit, tax: null }, { ...declared, role: undefined });
   const { role, unit, period, variant, phase } = seen;
   if (grouped)
-    return incomparable({ phase, unit, tax: variant.tax }, { ...declared, role: undefined, period: undefined });
+    return incomparable(
+      { phase, unit, tax: variant.tax },
+      { ...declared, role: undefined, period: undefined },
+    );
   return incomparable({ phase, role, unit, tax: variant.tax, period }, declared);
 }
 

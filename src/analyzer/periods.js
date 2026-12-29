@@ -122,6 +122,8 @@ function completeDuration(tokens, end) {
 }
 
 export function period(text) {
+  // A tax note after the interval says nothing about time.
+  text = text?.replace(/ (?:cena )?(?:je )?(?:bez|s|vč\.?|včetně) dph(?!\p{L})/gu, "");
   if (!/(?:prvn|měsíc|měsíč|týd|rok|roc|roč|den|dn[íůey]|\blet\b)/u.test(text)) return null;
   if (text.length > 4096) return conflict;
   const tokens = text.match(/\p{L}+|\d+\.?|[\/;:!?(),–-]/gu) ?? [];
