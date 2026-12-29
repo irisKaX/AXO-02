@@ -390,12 +390,7 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .md-unified .md-source{margin-bottom:.4em}
 }
 
-.vtoolbar,.vtoolbar .ht-toggle,.vreset,.vstat,.vdiff{display:flex;align-items:center}
-.vtoolbar{gap:12px;margin:0 0 15px;flex-wrap:wrap;font-size:13px;color:#686873}
-.vtoolbar .ht-toggle{margin-right:auto;gap:3px}
-.vtoolbar .ht-toggle button{font-size:13px}
-.vreset{gap:6px;border:1px solid #dedde5;border-radius:8px;background:#fff;height:36px;font-size:13px;color:#343443;padding:0 11px}
-.vreset:hover{border-color:#7248ee}
+.vstat,.vdiff{display:flex;align-items:center}
 .md-unified .md-value p{flex:1;cursor:text;border-radius:3px;white-space:pre-wrap;min-height:1.45em}
 .md-value p:focus{outline:2px solid #7952ed;outline-offset:4px}
 ::highlight(excess){background-color:#EF233C;color:#000}
@@ -411,17 +406,16 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .vrail i{position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);height:17px;width:5px;border-radius:3px;background:#1f2031;box-shadow:0 0 0 2px white}
 .vlabels{display:flex;justify-content:space-between;margin:0 20%;font-size:12px;color:#565660}
 .vlabels span:first-child{transform:translateX(-50%)}.vlabels span:last-child{transform:translateX(50%)}
-.vmax{font-size:16px}.vrec{display:none}.vtoolbar{justify-content:space-between}
+.vmax{font-size:16px}.vrec{display:none}
 @media(min-width:721px){.md:not(.social-screen) .md-unified{--pad:14px;--space:9px}.md:not(.social-screen) .md-robots div{min-height:1.7em}}
 
-@media(max-width:760px){.vtoolbar .ht-toggle{display:grid;grid-template-columns:1fr 1fr;height:auto}.vtoolbar{gap:7px}}
 
 .md:not(.social-screen) .vmeter{min-height:70px}
 .md:not(.social-screen) .vstat{line-height:1.15}
 .md:not(.social-screen) .md-unified .md-value{margin-bottom:10px}
 .md:not(.social-screen) .md-unified .md-field{display:flex;flex-direction:column}
 .md:not(.social-screen) .md-unified .vmeter{margin-top:auto}
-@media(min-width:721px) and (max-height:820px){.md:not(.social-screen) .md-unified{--pad:12px;--space:8px}.md:not(.social-screen) .vtoolbar{margin-bottom:12px}.md:not(.social-screen) .vtoolbar .ht-toggle{height:38px}.md:not(.social-screen) .vtoolbar .ht-toggle button{height:30px}}
+@media(min-width:721px) and (max-height:820px){.md:not(.social-screen) .md-unified{--pad:12px;--space:8px}}
 .md-unified .md-heading h2{font-size:13px;letter-spacing:.045em;font-weight:650;color:#40404e}
 .md-unified .md-field:first-child .md-value p{font-size:clamp(18px,1.4vw,22px);font-weight:700;letter-spacing:-.02em;line-height:1.32;color:#171722}
 .md-unified .md-field:first-child .md-value p{min-height:0}
@@ -444,7 +438,6 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 @media(min-width:721px) and (max-height:750px){
 .md:not(.social-screen) .md-unified .md-value{margin-bottom:10px}
 .md:not(.social-screen) .md-unified{--space:6px;--pad:11px}
-.md:not(.social-screen) .vtoolbar{margin-bottom:9px}
 .md-unified .md-field:first-child{padding-bottom:15px}
 }
 @media(min-width:721px) and (max-width:1100px){
@@ -1860,7 +1853,6 @@ let demoPrice='Akční cena',demoOffer='Samostatně';const socialBrandPaths={"In
   app.innerHTML = `<div class="layout ov md">${sideNav('Metadata')}
     <div class="ovmain">
       ${inspectorHeader('Metadata')}
-      <div class="vtoolbar"><span>Texty lze upravit přímo v kartě.</span><button class="vreset" title="Obnovit původní texty">${icon('restore')}Obnovit texty</button></div>
       <div class="md-grid md-unified">
         <div class="md-panel">
           ${field('Title',metaTitle,30,60)}
@@ -1920,7 +1912,6 @@ let demoPrice='Akční cena',demoOffer='Samostatně';const socialBrandPaths={"In
     edit.onkeydown=ev=>{if(ev.key==='Enter'||ev.key==='Escape'){ev.preventDefault();edit.blur()}};
     edit.oninput=update;
   });
-  screen.querySelector('.vreset').onclick=()=>{fields.forEach((f,i)=>f.querySelector('.md-value p').textContent=data[i][2]);update()};
   update();
 
   app.querySelectorAll('.md-copy').forEach(button => {
