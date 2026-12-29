@@ -1,0 +1,13 @@
+{
+  "name": "axo-reference-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "offline": "node run.mjs offline",
+    "live": "node run.mjs live",
+    "selftest": "node --test selftest.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.63.0"
+  }
+}
