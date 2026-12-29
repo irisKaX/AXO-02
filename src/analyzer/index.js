@@ -7,7 +7,7 @@ import { compareProducts } from "./products.js";
 import { compareMetadata } from "./metadata.js";
 
 /**
- * Analyze a sealed Collector 1.1.2 transport object once. Consumers should
+ * Analyze a supported sealed Collector transport object once. Consumers should
  * index the immutable result by section, never re-run it after filtering.
  * See ANALYZER-1.0.md for the request/response contract and version policy.
  */

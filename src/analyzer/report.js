@@ -24,11 +24,14 @@ const distinct = (values) => [...new Set(values.filter(Boolean))];
 const strings = (list, fallback = []) =>
   Array.isArray(list) ? distinct(list.filter(text)) : fallback;
 
+// Producer releases are admitted individually. Transport, rules and policy
+// are independent contracts. Both tested producers use the same schema.
+const formats = new Map([["1.1.2","1.0"],["1.1.3","1.0"]])
 function supported(request) {
   const d = request?.snapshot;
   if (
     request?.inputVersion !== "1.0" ||
-    d?.version !== "1.1.2" ||
+    formats.get(d?.version) !== request.inputVersion ||
     !text(d.snapshot?.id) ||
     !d.snapshot.id ||
     !text(d.snapshot.documentId) ||
@@ -130,7 +133,7 @@ function validRow(group, r) {
 export function context(request) {
   const report = {
     outputVersion: "1.0",
-    analyzerVersion: "1.0.2",
+    analyzerVersion: "1.0.3",
     rulesetVersion: "1.0",
     policyVersion: "1.0",
     collectorVersion: null,
@@ -336,6 +339,14 @@ export function context(request) {
         }),
       );
   }
+  for(const row of raw.priceSources){
+    const o=row.offer
+    if([o.cardId,o.headingId,o.labelId,o.periodId].some(id=>id!=null&&!raw.nodes[id])||
+       (row.kind==="range"&&!text(row.endAmount))||
+       (o.cardId&&row.areas.product&&o.cardId!==row.areas.product)){
+      diagnostic("INVALID_PRICE_REFERENCE","priceSources",evidence("priceSources",row,{field:"offer"}))
+    }
+  }
   for (const row of raw.images) {
     for (const ref of [row.srcRef, row.urlRef, row.declaredRef, row.variant?.rawRef]) {
       if (
@@ -362,6 +373,7 @@ export function context(request) {
           (ref.sourceId != null &&
             (!byOccurrence.has(ref.sourceId) || !String(ref.sourceId).startsWith("priceSources:")))
         ) {
+          diagnostic("INVALID_PRICE_REFERENCE","priceSources");
           diagnostic(
             "INVALID_PRICE_REFERENCE",
             group,

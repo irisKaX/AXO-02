@@ -40,3 +40,9 @@ test("future table cannot establish current discrepancy",async()=>{
  assert.equal(at("2027-01-31T22:59:59Z").status,"UNKNOWN")
  assert.equal(at("2027-01-31T23:00:00Z").status,"FAIL")
 })
+test("missing price owner invalidates the dependent group",async()=>{
+ const s=await capture(sample("control-campaign").html)
+ s.priceSources[0].offer.cardId="nonexistent"
+ assert.ok(run(s).diagnostics.some(d=>d.code==="INVALID_PRICE_REFERENCE"))
+ assert.ok(!amounts(s).some(x=>x.status==="PASS"))
+})
