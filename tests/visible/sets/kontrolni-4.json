@@ -23,6 +23,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Oneplay Komfort"
      ]
     },
     {
@@ -209,6 +212,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Oneplay Extra Sport"
      ]
     },
     {
@@ -222,6 +228,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Oneplay Extra Sport"
      ]
     },
     {
@@ -408,6 +417,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Oneplay Maximum"
      ]
     },
     {
@@ -421,6 +433,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Oneplay Maximum"
      ]
     },
     {
@@ -829,6 +844,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Tarif 40 Mb/s NEO+ Zlatý"
      ]
     },
     {
@@ -842,6 +860,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Neomezená data v ČR"
      ]
     },
     {
@@ -855,6 +876,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Neomezená data v ČR"
      ]
     },
     {
@@ -1016,7 +1040,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     },
     {
      "id": "copilot.3",
@@ -1030,7 +1055,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     }
    ]
   },
@@ -1054,7 +1080,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     },
     {
      "id": "defender.2",
@@ -1068,7 +1095,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     },
     {
      "id": "defender.3",
@@ -1082,7 +1110,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     }
    ]
   },
@@ -1106,7 +1135,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     },
     {
      "id": "teams.2",
@@ -1120,7 +1150,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     },
     {
      "id": "teams.3",
@@ -1134,7 +1165,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     }
    ]
   },
@@ -1158,7 +1190,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     },
     {
      "id": "datove-centrum.2",
@@ -1172,7 +1205,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     },
     {
      "id": "datove-centrum.3",
@@ -1186,9 +1220,14 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     }
    ]
   }
- ]
+ ],
+ "amended": {
+  "at": "2026-12-29",
+  "why": "Přísnější hodnocení (#13, 08) porovnává i DPH a celý název. Doplněny byly jen údaje, které přepis vynechal: `tax` podle textu stránky, `names` jako úplný nadpis téže nabídky, `added` jako dříve vynechaná viditelná cena. Žádná částka, role ani varianta se nezměnila."
+ }
 }

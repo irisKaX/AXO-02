@@ -29,7 +29,9 @@ export function references(raw, byNode, masked) {
   // Does the text collected for this node carry the name? Without any text of its
   // own there is nothing to contradict.
   const says = (id, name) => {
-    const texts = (byNode.get(id) ?? []).map((r) => r.text ?? r.value).filter((x) => typeof x === "string");
+    const texts = (byNode.get(id) ?? [])
+      .map((r) => r.text ?? r.value)
+      .filter((x) => typeof x === "string");
     if (!texts.length || masked(name) || texts.some(masked)) return true;
     const wanted = letters(name);
     return texts.some((x) => letters(x) === wanted);
@@ -55,7 +57,8 @@ export function references(raw, byNode, masked) {
       if (o[key] != null && known(o[key]) && !inside(row.nodeId, o[key])) fail("offer." + key);
     if (o.nameStatus === "known" && o.name && !named(o.headingId, o.name, o.cardId, headingTag))
       fail("offer.headingId");
-    if (o.label && o.labelId != null && known(o.labelId) && !says(o.labelId, o.label)) fail("offer.labelId");
+    if (o.label && o.labelId != null && known(o.labelId) && !says(o.labelId, o.label))
+      fail("offer.labelId");
     if (o.block) {
       const { id, headingId, name } = o.block;
       if (!known(id) || id == null || !inside(row.nodeId, id)) fail("offer.block.id");
@@ -65,7 +68,12 @@ export function references(raw, byNode, masked) {
       const table = raw.nodes[t.tableId],
         cell = raw.nodes[t.cellId];
       if (!table || !tableTag(table) || !inside(row.nodeId, t.tableId)) fail("table.tableId");
-      else if (!cell || !cellTag(cell) || !inside(row.nodeId, t.cellId) || !inside(t.cellId, t.tableId))
+      else if (
+        !cell ||
+        !cellTag(cell) ||
+        !inside(row.nodeId, t.cellId) ||
+        !inside(t.cellId, t.tableId)
+      )
         fail("table.cellId");
       if (t.row && !named(t.rowId, t.row, t.tableId, cellTag)) fail("table.rowId");
       if (t.column && !named(t.columnId, t.column, t.tableId, cellTag)) fail("table.columnId");

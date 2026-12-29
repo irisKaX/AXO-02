@@ -497,6 +497,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Hisense TV k Oneplay už od 109 Kč měsíčně"
      ]
     },
     {
@@ -889,7 +892,8 @@
       "mobile"
      ],
      "from": true,
-     "period": "měsíc"
+     "period": "měsíc",
+     "tax": "without"
     }
    ]
   },
@@ -1045,6 +1049,20 @@
       "desktop",
       "mobile"
      ]
+    },
+    {
+     "id": "levny-tarif.dopl3",
+     "currency": "CZK",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "added": "2026-12-29",
+     "product": "Levný tarif s 10 GB dat plný výhod",
+     "variant": null,
+     "amount": 349,
+     "role": "current",
+     "kind": "block"
     }
    ]
   },
@@ -1066,7 +1084,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "tax": "without"
     }
    ]
   },
@@ -1078,5 +1097,9 @@
    "note": "Ceny jsou jen v zavřeném FAQ. Správný výsledek je žádná viditelná cena.",
    "prices": []
   }
- ]
+ ],
+ "amended": {
+  "at": "2026-12-29",
+  "why": "Přísnější hodnocení (#13, 08) porovnává i DPH a celý název. Doplněny byly jen údaje, které přepis vynechal: `tax` podle textu stránky, `names` jako úplný nadpis téže nabídky, `added` jako dříve vynechaná viditelná cena. Žádná částka, role ani varianta se nezměnila."
+ }
 }

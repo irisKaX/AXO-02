@@ -30,6 +30,8 @@ export function tax(text) {
   const t = flat(text);
   return /\bbez dph\b/u.test(t) ? "without" : /\b(?:s|vč|včetně) dph\b/u.test(t) ? "included" : null;
 }
+// Intervals in the words of the page, as the older sets were transcribed.
+const intervals = { měsíc: ["billing:1M", null], měsíčně: ["billing:1M", null], "na 12 měsíců": ["duration:12M"], "první měsíc": ["intro:1M"] };
 const roleOf = { installment: "instalment" };
 const selling = ["current", "promotional"];
 
@@ -46,6 +48,7 @@ export function observed(snapshot, report) {
       nodeId: source?.nodeId ?? null,
       product: v.product.name,
       variant: v.variant.text,
+      label: v.label ?? null,
       mode: v.variant.mode,
       tax: v.variant.tax ?? null,
       role: v.role,
@@ -53,6 +56,7 @@ export function observed(snapshot, report) {
       amount: numeric(v.amount),
       currency: v.currency,
       current: v.current,
+      origin: v.origin ?? null,
       kind: v.kind,
       period: v.period.normalized,
       unit: v.unit ?? null,
@@ -101,15 +105,14 @@ function marks(want, got) {
   const texts = [want.variant, ...(want.variants ?? [])];
   const wantedMode = want.mode ?? mode(want.variant);
   const wantedTax = want.tax ?? tax(want.variant);
+  const names = wantedMode || wantedTax ? null : want.variant;
+  const labelled = !!names && texts.some((t) => ` ${flat(got.variant)} ${flat(got.label)} ${flat(got.product)} `.includes(` ${flat(t)} `));
   const all = {
     product: namesOf(want).includes(flat(got.product)),
     mode: (got.mode ?? null) === wantedMode,
-    // A label that is neither a mode nor a tax basis has to be the same words.
-    variant:
-      wantedMode || wantedTax || !want.variant
-        ? true
-        : texts.some((t) => ` ${flat(got.variant)} ${flat(got.product)} `.includes(` ${flat(t)} `)) ||
-          ["savings", "one-time", "instalment", "following"].includes(role),
+    // Words that are neither a mode nor a tax basis may be missing (listed as
+    // `omitted`), but no other words may stand in their place.
+    variant: !names || labelled || !got.variant || !!tax(got.variant),
     role: got.role === role,
     table: (want.kind === "table") === (got.kind === "table"),
     source: got.linked,
@@ -117,11 +120,11 @@ function marks(want, got) {
   if (selling.includes(role)) all.current = got.current === (want.current ?? true);
   if (["previous", "following"].includes(role)) all.current = got.current !== true;
   if (wantedTax || got.tax === "without") all.tax = (got.tax ?? "included") === (wantedTax ?? "included");
-  if (want.period !== undefined) all.period = (got.period ?? null) === want.period;
+  if (want.period !== undefined) all.period = (intervals[want.period] ?? [want.period]).includes(got.period ?? null);
   if (want.unit !== undefined) all.unit = (got.unit ?? null) === want.unit;
   if (want.from !== undefined) all.from = !!got.from === want.from;
   if (got.owner && !want.apart) all.place = namesOf(want).some((n) => got.owner.has(n));
-  return all;
+  return Object.defineProperty(all, "omitted", { value: !!names && !labelled });
 }
 const weight = { product: 32, mode: 16, place: 12, role: 8, tax: 8, current: 4, variant: 4, table: 2, period: 1, unit: 1, from: 1, source: 1 };
 
@@ -173,6 +176,8 @@ export function evaluate(page, view, list, snapshot) {
   for (const want of wanted)
     for (const got of list) {
       if (got.amount !== want.amount || got.currency !== want.currency) continue;
+      // An opened answer repeats prices, it is not the card that was transcribed.
+      if (got.origin === "faq") continue;
       const m = marks(want, got);
       const value = Object.entries(m).reduce((sum, [k, ok]) => sum + (ok ? weight[k] : 0), 0);
       pairs.push({ want, got, marks: m, value: value + (got.status === "READ" ? 0.5 : 0) });
@@ -196,7 +201,8 @@ export function evaluate(page, view, list, snapshot) {
       found: true,
       assigned: got.status === "READ" && !wrong.length,
       checked: Object.keys(m).length,
-      read: { product: got.product, variant: got.variant, mode: got.mode, tax: got.tax, role: got.role, current: got.current, period: got.period, unit: got.unit, kind: got.kind },
+      ...(m.omitted ? { omitted: want.variant } : {}),
+      read: { product: got.product, variant: got.variant, label: got.label, mode: got.mode, tax: got.tax, role: got.role, current: got.current, period: got.period, unit: got.unit, kind: got.kind },
       compared: compare(want, got, contradictions),
     };
     if (got.status !== "READ") return { ...row, outcome: "unknown", reason: got.reason };
@@ -237,6 +243,7 @@ export function totals(rows) {
     visible: rows.length,
     found: count((r) => r.found),
     assigned: count((r) => r.assigned),
+    omitted: count((r) => r.assigned && r.omitted),
     unknown: count((r) => r.outcome === "unknown"),
     wrong: count((r) => r.outcome === "wrong"),
     lost: count((r) => r.outcome === "lost"),

@@ -258,6 +258,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Oneplay Extra Zábava"
      ]
     },
     {
@@ -271,6 +274,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Oneplay Extra Zábava"
      ]
     },
     {
@@ -545,6 +551,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "1 200 GB dat"
      ]
     },
     {
@@ -558,6 +567,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "1 200 GB dat"
      ]
     }
    ]
@@ -581,6 +593,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Tarif 15 Mb/s NEO+ Stříbrný"
      ]
     },
     {
@@ -594,6 +609,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Neomezená data v ČR"
      ]
     },
     {
@@ -607,6 +625,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Neomezená data v ČR"
      ]
     },
     {
@@ -814,6 +835,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "router"
      ]
     },
     {
@@ -827,6 +851,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Wi-Fi na cesty"
      ]
     },
     {
@@ -840,6 +867,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Wi-Fi na cesty"
      ]
     }
    ]
@@ -979,7 +1009,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     },
     {
      "id": "office-enterprise.2",
@@ -993,7 +1024,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     },
     {
      "id": "office-enterprise.3",
@@ -1007,7 +1039,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     }
    ]
   },
@@ -1020,5 +1053,9 @@
    "note": "200 až 5 000 Kč jsou hodnoty poukázek, ne ceny.",
    "prices": []
   }
- ]
+ ],
+ "amended": {
+  "at": "2026-12-29",
+  "why": "Přísnější hodnocení (#13, 08) porovnává i DPH a celý název. Doplněny byly jen údaje, které přepis vynechal: `tax` podle textu stránky, `names` jako úplný nadpis téže nabídky, `added` jako dříve vynechaná viditelná cena. Žádná částka, role ani varianta se nezměnila."
+ }
 }

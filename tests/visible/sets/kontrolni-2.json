@@ -440,6 +440,9 @@
      "views": [
       "desktop",
       "mobile"
+     ],
+     "names": [
+      "Tarif 14 GB dat NEO+ Bronzový"
      ]
     },
     {
@@ -1046,7 +1049,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "tax": "without"
     },
     {
      "id": "internet-v-notebooku.2",
@@ -1059,7 +1063,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "tax": "without"
     },
     {
      "id": "internet-v-notebooku.3",
@@ -1072,7 +1077,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "tax": "without"
     },
     {
      "id": "internet-v-notebooku.4",
@@ -1085,7 +1091,17 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "tax": "without"
+    }
+   ],
+   "contradictions": [
+    {
+     "id": "internet-v-notebooku.2",
+     "source": "structured",
+     "amount": 536,
+     "declared": 526,
+     "evidence": "Karta 30 GB ukazuje 536 Kč bez DPH, JSON-LD uvádí 526 Kč."
     }
    ]
   },
@@ -1155,7 +1171,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "tax": "without"
     },
     {
      "id": "firmy-oneplay.2",
@@ -1180,7 +1197,8 @@
      "kind": "tariff",
      "views": [
       "desktop"
-     ]
+     ],
+     "tax": "without"
     },
     {
      "id": "firmy-oneplay.4",
@@ -1215,7 +1233,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "tax": "without"
     },
     {
      "id": "firmy-roaming.2",
@@ -1228,7 +1247,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "tax": "without"
     },
     {
      "id": "firmy-roaming.3",
@@ -1241,7 +1261,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "tax": "without"
     },
     {
      "id": "firmy-roaming.4",
@@ -1254,7 +1275,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "tax": "without"
     }
    ]
   },
@@ -1290,7 +1312,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "tax": "without"
     },
     {
      "id": "firmy-prejdete.3",
@@ -1314,7 +1337,8 @@
      "kind": "tariff",
      "views": [
       "desktop"
-     ]
+     ],
+     "tax": "without"
     },
     {
      "id": "firmy-prejdete.5",
@@ -1338,7 +1362,8 @@
      "kind": "tariff",
      "views": [
       "desktop"
-     ]
+     ],
+     "tax": "without"
     }
    ]
   },
@@ -1362,7 +1387,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     },
     {
      "id": "office-365.2",
@@ -1376,7 +1402,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     },
     {
      "id": "office-365.3",
@@ -1390,9 +1417,14 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "tax": "without"
     }
    ]
   }
- ]
+ ],
+ "amended": {
+  "at": "2026-12-29",
+  "why": "Přísnější hodnocení (#13, 08) porovnává i DPH a celý název. Doplněny byly jen údaje, které přepis vynechal: `tax` podle textu stránky, `names` jako úplný nadpis téže nabídky, `added` jako dříve vynechaná viditelná cena. Žádná částka, role ani varianta se nezměnila."
+ }
 }

@@ -31,7 +31,9 @@ function part(line, from, length, others = []) {
     if (stop <= from) start = Math.max(start, stop);
     else if (m.index >= from + length) end = Math.min(end, m.index);
   }
-  const before = start ? line.slice(start + divide(line.slice(start, from)), from) : line.slice(0, from);
+  const before = start
+    ? line.slice(start + divide(line.slice(start, from)), from)
+    : line.slice(0, from);
   let after = line.slice(from + length, end);
   if (end < line.length) after = after.slice(0, divide(after) || undefined);
   // Another sentence speaks about something else.
@@ -113,7 +115,7 @@ const later =
   /(?:^|[^\p{L}])(?:potom|poté|pak|následně|dále|od \d+\. (?:měsíce|roku|dne)|po (?:skončení|uplynutí))/u;
 const instalment = /splát|(?:^|[^\p{L}])měsíčně za$|pro naše zákazníky/u;
 const once =
-  /akontac|jednorázov|plná cena|pořizovací|aktivac|zřízen|instalac|doprav|doručen|poplat|(?:teď|nyní|dnes|ihned) (?:za)?plat/u;
+  /akontac|jednorázov|plná cena|pořizovací|aktivac|zřízen|instalac|doprav|doručen|poplat|(?:teď|nyní|dnes|ihned) (?:za)?plat|při převzetí (?:za)?plat/u;
 const usage =
   /(?:za|\/) ?(?:sms|mms|minut\p{L}*|min\.?|mb|gb|zpráv\p{L}*|hovor\p{L}*)(?!\p{L})|(?:^|\s)(?:sms|mms|minuta|hovory?|volání)(?: \p{L}+){0,4} (?:za|je za|od)\s*$|při použití/u;
 const lowest = /(?:^|[^\p{L}])(?:od|už od|již od|už za|již za)\s*$/u;
@@ -236,6 +238,8 @@ function describe(ctx, row, words, table) {
   else if (/(?:^|\s)(?:teď|nyní|dnes|pak|potom|poté)$/u.test(before) && inInstalments(ctx, row))
     role = /(?:teď|nyní|dnes)$/u.test(before) ? "one-time" : "instalment";
   else if (later.test(line) || later.test(label)) role = "following";
+  // "Při převzetí zaplatíte 1 000 Kč a zbytek ve splátkách" is the down payment.
+  else if (/při převzetí (?:za)?plat\p{L}*$/u.test(before)) role = "one-time";
   else if (instalment.test(line) || instalment.test(line.split("#")[0].trim())) role = "instalment";
   else if (once.test(every)) role = "one-time";
   else if (upTo.test(before)) role = "limit";
@@ -295,9 +299,61 @@ function tableOf(row) {
     /cen[ay]|měsíčně|ročně|samostatně|spolu|úspor|slev|platba|kč/u.test(clean(text));
   const group = [...(t.columnGroups ?? []), ...(t.rowGroups ?? [])].join(" · ") || null;
   if (!t.row || !t.column) return { product: null, variant: t.column || t.row || null, group };
-  return priceLike(t.row) && !priceLike(t.column)
-    ? { product: t.column, nodeId: t.columnId, variant: t.row, group }
-    : { product: t.row, nodeId: t.rowId, variant: t.column, group };
+  const found =
+    priceLike(t.row) && !priceLike(t.column)
+      ? { product: t.column, nodeId: t.columnId, variant: t.row, group }
+      : { product: t.row, nodeId: t.rowId, variant: t.column, group };
+  // "Co je důležité při srovnání" heads a column of advice, not an offer.
+  return advice.test(clean(found.product)) ? { ...found, product: null, nodeId: null } : found;
+}
+const advice = /^(?:jak|proč|kde|kdy|kdo|kolik|co|na co)\s/u;
+
+// What part of the offer an amount pays for, in the page's own words: "Licence
+// od 248 Kč", "Cena pronájmu zařízení od 0 Kč", "12 940 Kč / akční cena". A
+// short phrase beside the amount only; it names no product and decides nothing.
+function labelOf(ctx, words) {
+  for (const text of [
+    words.before,
+    words.after,
+    lettered(words.before + words.after) ? null : words.above,
+  ]) {
+    const phrase = clean(text)
+      .replace(/^[\s/:,–-]+|[\s/:,–-]+$/gu, "")
+      .replace(/\s+(?:už |jen )?(?:od|za|jen|pouze)$/u, "");
+    if (!phrase || ctx.masked(text) || /[\d.!?|·]/u.test(phrase)) continue;
+    const list = phrase.split(/\s+/u);
+    if (
+      list.length > 4 ||
+      phrase.length < 4 ||
+      reading(phrase) ||
+      /^(?:už|jen|za|od|teď|pak|kč)$/u.test(phrase)
+    )
+      continue;
+    if (/(?:^|\s)(?:dph|měsíc|měsíčně|rok|ročně|den|minut\p{L}*|kus)(?:\s|$)/u.test(phrase))
+      continue;
+    return String(text)
+      .normalize("NFKC")
+      .replace(/\s+/gu, " ")
+      .trim()
+      .replace(/^[\s/:,–-]+|[\s/:,–-]+$/gu, "")
+      .replace(/\s+(?:už |jen )?(?:od|za|jen|pouze)$/iu, "");
+  }
+  return null;
+}
+
+// A switch of the page ("Mám službu od O2" | "Službu zatím nemám") selects the
+// variant of the offer that the page is about. Its pressed button is the answer;
+// two switches or an unclear state say nothing.
+function switched(ctx) {
+  const pressed = [];
+  for (const [id, n] of Object.entries(ctx.raw.nodes)) {
+    if (!n.classes?.includes?.("d3-switcher-toggle__btn--active")) continue;
+    const row = (ctx.byNode.get(id) ?? []).find((x) => typeof x.value === "string");
+    if (!row || ctx.masked(row.value) || unseen(row, ctx.raw.snapshot.viewport?.width)) continue;
+    if (outsideContent.some((area) => row.areas[area])) continue;
+    pressed.push(row);
+  }
+  return pressed.length === 1 ? pressed[0] : null;
 }
 
 const priceRoles = new Set(["current", "promotional"]);
@@ -472,6 +528,7 @@ export function observePrices(ctx) {
   const coverage = { shown: 0, notShown: {}, outsideContent: 0 };
   const list = [];
   const pageName = pageTitle(ctx);
+  const chosen = switched(ctx);
   for (const row of ctx.raw.priceSources) {
     if (outsideContent.some((area) => row.areas[area])) {
       coverage.outsideContent++;
@@ -509,6 +566,10 @@ export function observePrices(ctx) {
       table || carded || block
         ? null
         : (namedByPage(ctx, row, pageName) ?? underTitle(ctx, row, pageName, pointed));
+    if (chosen && byPage && variant.state === "absent")
+      Object.assign(variant, { state: "present", text: chosen.value.trim(), via: "switch" });
+    const label =
+      variant.state === "present" && variant.text !== "bez DPH" ? null : labelOf(ctx, words);
     const pays = unitOf(
       `${words.before} # ${words.after}`.replace(" # ", " "),
       told === "usage" ? table?.product : null,
@@ -543,6 +604,7 @@ export function observePrices(ctx) {
           : (offer.headingId ?? block?.headingId ?? byPage?.nodeId ?? null),
       },
       variant,
+      ...(label && !["mention", "savings", "limit"].includes(role) ? { label } : {}),
       amount,
       ...(row.kind === "range" ? { endAmount: decimal(row.endAmount) } : {}),
       currency: row.currency,
@@ -866,7 +928,15 @@ function summarize(ctx) {
   for (const x of list) {
     const key = JSON.stringify(
       x.product.name
-        ? [clean(x.product.name), x.variant.mode, x.variant.tax, x.role, x.amount, x.currency, x.unit]
+        ? [
+            clean(x.product.name),
+            x.variant.mode,
+            x.variant.tax,
+            x.role,
+            x.amount,
+            x.currency,
+            x.unit,
+          ]
         : x.id,
     );
     offers.set(key, [...(offers.get(key) ?? []), x]);
@@ -962,7 +1032,13 @@ function compareAll(ctx, cards) {
     );
     // A price whose stated day has come outweighs a line without any date.
     const barred = new Map(
-      stated.map((s) => [s, incomparable({ ...item, tax: item.variant.tax ?? "included" }, { ...s, tax: s.tax ?? "included" })]),
+      stated.map((s) => [
+        s,
+        incomparable(
+          { ...item, tax: item.variant.tax ?? "included" },
+          { ...s, tax: s.tax ?? "included" },
+        ),
+      ]),
     );
     const now = stated.filter((s) => !barred.get(s));
     const dated = now.filter((s) => s.limits?.from);

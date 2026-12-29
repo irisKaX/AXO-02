@@ -77,6 +77,7 @@ async function visit(browser, reference, view) {
         answers = await faq(page, true);
         if (!answers.total) {
           found.push({ page: reference.page, view, state, skipped: "Stránka nemá FAQ" });
+          found.push({ page: reference.page, view, state: "faq-closed", skipped: "Stránka nemá FAQ" });
           break;
         }
       }
@@ -114,7 +115,7 @@ runs.sort((a, b) => (a.page + a.view).localeCompare(b.page + b.view));
 const STATES = ["initial", "settled", "cards-in-view", "faq-open", "faq-closed"];
 const views = Object.keys(VIEWPORTS);
 const line = (t) =>
-  `vidět ${t.visible}, přečteno ${t.found}, správně přiřazeno ${t.assigned}, neznámo ${t.unknown}, chybně ${t.wrong}, ztraceno ${t.lost}; ` +
+  `vidět ${t.visible}, přečteno ${t.found}, správně přiřazeno ${t.assigned} (bez popisku ${t.omitted}), neznámo ${t.unknown}, chybně ${t.wrong}, ztraceno ${t.lost}; ` +
   `porovnatelných ${t.comparable} (u ${t.unstated} očekávání neuvádí), porovnáno ${t.compared}: shoda ${t.match}, rozdíl ${t.difference}; falešná shoda ${t.falseMatch}, falešný rozdíl ${t.falseDifference}`;
 const pick = (name, f) => runs.filter((r) => r.results && f(r)).flatMap((r) => r.results[name].rows);
 for (const { name, collector, analyzer } of candidates) {
@@ -135,13 +136,20 @@ for (const run of runs) {
     const text = `${r.id} ${r.product} ${r.variant ?? ""} ${r.role} ${r.amount}`;
     if (r.outcome === "wrong") say(`${where} ${text}: ${r.reason} ${JSON.stringify(r.read)}`);
     else if (r.outcome !== "read" && run.state === "settled") console.log(`  ${text}: ${r.outcome} ${r.reason} ${JSON.stringify(r.read ?? "")}`);
+    if (r.omitted && r.assigned && run.state === "settled") console.log(`  ${text}: bez popisku „${r.omitted}“`);
     for (const [source, c] of Object.entries(r.compared ?? {}))
       if (c.error) say(`${where} ${text}: ${c.error} ${source}`);
   }
   for (const e of extra) say(`${where} navíc ${JSON.stringify(e)}`);
   for (const m of missed) say(`${where} nenalezený známý rozdíl ${JSON.stringify(m)}`);
   if (run.state === "settled") for (const e of noted) console.log(`  mimo očekávání, neplatí jako aktuální cena nebo opakuje: ${JSON.stringify(e)}`);
-  for (const r of regressions(run.results.before.rows, rows)) say(`${where} zhoršení ${r.id}: ${r.what}`);
+  const page = pages.find((p) => p.page === run.page);
+  for (const r of regressions(run.results.before.rows, rows)) {
+    // An old verdict that was wrong is no loss. It needs a reason in the set.
+    const known = page.changed?.find((c) => c.id === r.id && (!r.what.includes(":") || r.what.startsWith(c.source)));
+    if (!known) say(`${where} zhoršení ${r.id}: ${r.what}`);
+    else if (run.state === "settled") console.log(`  doložená změna ${r.id}: ${r.what}. ${known.reason}`);
+  }
 }
 // A state must not change what a card says.
 for (const { name } of candidates) {
