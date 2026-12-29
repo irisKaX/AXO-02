@@ -683,6 +683,7 @@ function statements(ctx) {
     if (!row.areas.faq || row.amountStatus === "ambiguous" || row.kind === "range") continue;
     const add = (name, mode, limits, place) =>
       found.push({
+        tax: taxOf(place),
         name,
         mode,
         row,
@@ -792,7 +793,9 @@ export function comparePrices(ctx, cards) {
       (s) => keys.has(nameKey(s.name)) && (s.mode === "standalone" ? null : s.mode) === wanted,
     );
     // A price whose stated day has come outweighs a line without any date.
-    const now = stated.filter((s) => s.phase === "current");
+    // 164,47 Kč without tax and 199 Kč are no difference unless the tax is told.
+    const taxed = (s) => (item.variant.tax === "without") === (s.tax === "without");
+    const now = stated.filter((s) => s.phase === "current" && taxed(s));
     const dated = now.filter((s) => s.limits?.from);
     const sum = (s) => compact(s.row.amount) + s.row.currency;
     const sums = new Set((dated.length ? dated : now).map(sum));
@@ -801,9 +804,11 @@ export function comparePrices(ctx, cards) {
       const [status, reasonCode] =
         s.phase !== "current"
           ? otherTimes[s.phase]
-          : sums.size > 1 || !sums.has(sum(s))
-            ? ["UNKNOWN", "CONTRADICTORY_FAQ"]
-            : [same ? "PASS" : "FAIL", "STATED_PRICE"];
+          : !taxed(s)
+            ? ["UNKNOWN", "DIFFERENT_TAX_BASIS"]
+            : sums.size > 1 || !sums.has(sum(s))
+              ? ["UNKNOWN", "CONTRADICTORY_FAQ"]
+              : [same ? "PASS" : "FAIL", "STATED_PRICE"];
       item.comparisons.push({
         source: "faq",
         field: "price",

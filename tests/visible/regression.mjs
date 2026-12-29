@@ -440,6 +440,16 @@ test("an ordinary page without a notice and a FAQ reads the card at any time", a
   for (const time of [DECEMBER, MIDNIGHT, "2030-06-01T00:00:00Z"])
     assert.equal(current(await open(page("Kinovka", halves()), at(time))).length, 7);
 });
+test("a price without tax is not held against one that does not say so", async () => {
+  const seen = async (line) => {
+    const body = card("Firemní Klid", prices('<strong>164,47 Kč</strong><div class="d3-text"><p>bez DPH</p></div>')) + question("Kolik stojí?", `<p>${line}</p>`, false);
+    return faqOf(only(await open(page("Firemní tarify", body), at(DECEMBER)), 164.47));
+  };
+  assert.deepEqual(await seen("Firemní Klid – 199 Kč"), [["UNKNOWN", "DIFFERENT_TAX_BASIS", 199]]);
+  assert.deepEqual(await seen("Firemní Klid – 199 Kč s DPH"), [["UNKNOWN", "DIFFERENT_TAX_BASIS", 199]]);
+  assert.deepEqual(await seen("Firemní Klid – 164,47 Kč bez DPH"), [["PASS", "STATED_PRICE", 164.47]]);
+  assert.deepEqual(await seen("Firemní Klid – 165,47 Kč bez DPH"), [["FAIL", "STATED_PRICE", 165.47]]);
+});
 test("an announced column on the page itself is not the price of today", async () => {
   const table = "<h2>Ceník</h2><table><thead><tr><th>Tarif</th><th>Cena</th><th>Nová cena od 1. 2. 2027</th></tr></thead><tbody><tr><td>Kinovka Klid</td><td>199 Kč</td><td>249 Kč</td></tr></tbody></table>";
   const roles = async (time) => (await open(page("Kinovka", table), at(time))).visiblePrices.map((v) => [Number(v.amount), v.role, v.current]);
