@@ -279,16 +279,12 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .md-grid h2 svg{color:var(--md-blue);font-size:1.08em}
 .md-field + .md-field{border-top:1px solid var(--md-rule);padding-top:1em;margin-top:1em}
 .md-grid > .md-panel{padding-block:1.12em}
-.md-field{--meter:var(--md-blue)}
+.md-field{--meter:#1EE308}
 .md-field.short{--meter:#ae6200}
-.md-field.long{--meter:#cc1745}
+.md-field.long{--meter:#EF233C}
 .md-value{display:flex;justify-content:space-between;align-items:flex-start;gap:.7em;margin:.65em 0 .82em}
 .md-value p{color:inherit;margin:0;font-size:1.08em;overflow-wrap:anywhere}
 .md-field:first-child .md-value p{font-weight:600}
-.md-canonical-head{display:flex;align-items:center;justify-content:space-between;gap:.5em;flex-wrap:wrap}
-.md-canonical-head span,.md-canonical-note{font-size:.92em;color:var(--md-dim);margin:0}
-.md-canonical .md-value{margin:.65em 0}
-.md-canonical .md-value p{font:500 .96em/1.45 ui-monospace,Menlo,monospace}
 .md-copy{position:relative;display:grid;place-items:center;flex:none;padding:0;width:2.1em;height:2.1em;margin:-.3em -.24em -.5em 0;color:#52525b;border:0;background:transparent;font-size:1.05em}
 .md-copy:hover,.md-copy:focus-visible{color:#6032d9;background:#f3efff}
 .md-feedback:not(:empty){position:absolute;bottom:calc(100% + 4px);right:0;color:white;background:#292638;border-radius:6px;padding:.42em .72em;font-size:13px;white-space:nowrap;pointer-events:none}
@@ -298,14 +294,12 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .md-count b{font-weight:600;text-align:right;color:var(--meter)}
 .md-track{position:relative;height:.56em;margin:.68em 0 .58em;border-radius:1em;background:repeating-linear-gradient(120deg,#fff8 0 3px,transparent 3px 7px),color-mix(in srgb,var(--meter) 32%,white)}
 .md-bar{background:var(--meter);height:100%;width:var(--value);border-radius:inherit}
-.md-track::before,.md-track::after{content:"";position:absolute;top:50%;transform:translate(-50%,-50%)}
-.md-track::before{left:var(--min);height:1em;width:2px;background:#242538}
+.md-track::after{content:"";position:absolute;top:50%;transform:translate(-50%,-50%)}
 .md-track::after{left:var(--value);height:.94em;width:.94em;background:white;border:.19em solid var(--meter);border-radius:50%}
 .md-scale{position:relative;line-height:1.3}
-.md-scale span:nth-child(2){position:absolute;left:min(var(--min),100% - 6.7em);transform:translateX(-50%);white-space:nowrap}
 .md-right{display:grid;gap:1.2em;min-width:0}
 .md-right h2{font-size:1.02em}
-.md-serp h2{padding-bottom:.92em;border-bottom:1px solid var(--md-rule)}
+
 .md-source{display:flex;align-items:center;gap:.72em;margin:1.05em 0 .75em;line-height:1.35}
 .md-source svg{font-size:1.75em;color:#505058}
 .md-source small{display:block;margin-top:.18em;color:#55565d;font-size:.88em;overflow-wrap:anywhere}
@@ -341,6 +335,125 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
   .md-robots div{padding-block:.52em}
   .md-robots div:last-child{padding-bottom:0}
 }
+
+.md-unified{--pad:clamp(15px,1.3vw,23px);--space:clamp(12px,1.65vh,18px);align-items:stretch;gap:var(--pad);grid-template-columns:1.35fr 1fr}
+.md-unified .md-panel{padding:var(--pad)}
+.md-unified .md-right{gap:var(--pad)}
+.md-unified .md-heading{border-bottom:1px solid var(--md-rule);padding-bottom:var(--space);margin-bottom:var(--space)}
+.md-unified .md-heading h2{text-transform:uppercase;font-size:1.1em;padding:0;gap:.55em}
+.md-unified .md-heading p{margin:5px 0 0;color:#60606a;font-size:clamp(13px,.95vw,15px);line-height:1.4}
+.md-unified .md-source,.md-unified .md-value,.md-unified .md-robots{margin-top:0}
+.md-unified .md-robots div:first-child{padding-top:0}
+.md-unified .md-field+.md-field{border:0;padding:0;margin:0}
+.md-unified>.md-panel{display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.md-unified .md-value{margin-bottom:1.1em}
+.md-unified .md-robots div{padding-block:.45em}
+.md-unified .md-robots div:last-child{padding-bottom:0}
+.md-unified .md-source{margin-bottom:.55em}
+.md-unified .md-result{font-size:1.28em}
+@media(min-width:721px) and (max-height:800px){
+.md-unified{--pad:15px;--space:10px;font-size:14px}
+.md-unified .md-heading p{margin-top:3px}
+.md-unified .md-robots div{padding-block:.36em}
+}
+@media(max-width:1100px){.md-unified{grid-template-columns:1.14fr 1fr}}
+@media(max-width:720px){.md-unified{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:721px){
+.md-unified{grid-template-rows:auto auto}
+.md-unified>.md-panel,.md-unified .md-right{grid-row:1/3;display:grid;grid-template-rows:subgrid;row-gap:var(--pad)}
+.md-unified>.md-panel{grid-column:1}
+.md-unified .md-right{grid-column:2}
+.md-unified .md-field:first-child{padding-bottom:var(--pad)}
+.md-unified .md-field+.md-field{padding-top:var(--pad)}
+.md-unified .md-right>.md-panel:last-child{display:flex;flex-direction:column}
+.md-unified .md-robots{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.md-unified .md-robots div{flex:1;align-items:center;padding:0;min-height:2em}
+.md-unified .md-robots div:first-child{padding-top:0}
+}
+@media(min-width:721px) and (max-height:750px){
+.md-unified{--pad:13px;--space:9px}
+.md-unified .md-value{margin-bottom:.75em}
+.md-unified .md-heading p{font-size:12.5px}
+}
+@media(min-width:721px) and (max-height:850px){
+.md:has(.md-unified) .ovmain{padding-bottom:12px}
+.md-unified{--pad:15px;--space:10px}
+.md-unified .md-value{margin-bottom:.8em}
+}
+@media(min-width:721px) and (max-height:750px){
+.md-unified{--pad:12px;--space:8px}
+.md-unified .md-value{margin-bottom:.65em}
+.md-unified .md-result{font-size:1.19em}
+.md-unified .md-robots div{min-height:1.8em}
+.md-unified .md-snippet{line-height:1.35}
+.md-unified .md-track{margin:.5em 0}
+.md-unified .md-source{margin-bottom:.4em}
+}
+
+.vtoolbar,.vtoolbar .ht-toggle,.vreset,.vstat,.vdiff{display:flex;align-items:center}
+.vtoolbar{gap:12px;margin:0 0 15px;flex-wrap:wrap;font-size:13px;color:#686873}
+.vtoolbar .ht-toggle{margin-right:auto;gap:3px}
+.vtoolbar .ht-toggle button{font-size:13px}
+.vreset{gap:6px;border:1px solid #dedde5;border-radius:8px;background:#fff;height:36px;font-size:13px;color:#343443;padding:0 11px}
+.vreset:hover{border-color:#7248ee}
+.md-unified .md-value p{flex:1;cursor:text;border-radius:3px;white-space:pre-wrap;min-height:1.45em}
+.md-value p:focus{outline:2px solid #7952ed;outline-offset:4px}
+::highlight(excess){background-color:#EF233C;color:#000}
+.md-unified .md-field{--meter:#1EE308}
+.md-unified .md-field.long{--meter:#EF233C}
+.md-unified .md-field.short{--meter:#FAA307}
+.vstat{justify-content:space-between;font-size:13px;color:#555561;flex-wrap:wrap;gap:6px}
+.vstat b{font-size:22px;line-height:1.15;color:#232331;font-weight:650}
+.vdiff{gap:7px;color:#32323e;font-weight:600}
+.vdiff i{width:9px;height:9px;border-radius:50%;background:var(--meter)}
+.long .vdiff{color:#bb1731}.short .vdiff{color:#884900}
+.vrail{height:7px;position:relative;margin:12px 0 8px;border-radius:8px;background:linear-gradient(to right,#faa307 20%,white 20% calc(20% + 2px),#1ee308 calc(20% + 2px) calc(80% - 2px),white calc(80% - 2px) 80%,#ef233c 80%)}
+.vrail i{position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);height:17px;width:5px;border-radius:3px;background:#1f2031;box-shadow:0 0 0 2px white}
+.vlabels{display:flex;justify-content:space-between;margin:0 20%;font-size:12px;color:#565660}
+.vlabels span:first-child{transform:translateX(-50%)}.vlabels span:last-child{transform:translateX(50%)}
+.vmax{font-size:16px}.vrec{display:none}.vtoolbar{justify-content:space-between}
+@media(min-width:721px){.md:not(.social-screen) .md-unified{--pad:14px;--space:9px}.md:not(.social-screen) .md-robots div{min-height:1.7em}}
+
+@media(max-width:760px){.vtoolbar .ht-toggle{display:grid;grid-template-columns:1fr 1fr;height:auto}.vtoolbar{gap:7px}}
+
+.md:not(.social-screen) .vmeter{min-height:70px}
+.md:not(.social-screen) .vstat{line-height:1.15}
+.md:not(.social-screen) .md-unified .md-value{margin-bottom:10px}
+.md:not(.social-screen) .md-unified .md-field{display:flex;flex-direction:column}
+.md:not(.social-screen) .md-unified .vmeter{margin-top:auto}
+@media(min-width:721px) and (max-height:820px){.md:not(.social-screen) .md-unified{--pad:12px;--space:8px}.md:not(.social-screen) .vtoolbar{margin-bottom:12px}.md:not(.social-screen) .vtoolbar .ht-toggle{height:38px}.md:not(.social-screen) .vtoolbar .ht-toggle button{height:30px}}
+.md-unified .md-heading h2{font-size:13px;letter-spacing:.045em;font-weight:650;color:#40404e}
+.md-unified .md-field:first-child .md-value p{font-size:clamp(18px,1.4vw,22px);font-weight:700;letter-spacing:-.02em;line-height:1.32;color:#171722}
+.md-unified .md-field:first-child .md-value p{min-height:0}
+.md:not(.social-screen) .md-unified .md-value{margin-bottom:14px}
+.md:not(.social-screen) .md-unified .vmeter{margin-top:0;min-height:0}
+.md-unified .vstat b{font-size:16px}
+.md-unified .vmax{font-size:13px}
+.md-unified .vdiff{font-weight:500;font-size:12px}
+.md-unified .vdiff i{height:7px;width:7px}
+.md-unified .vrail{height:3px;margin:10px 0 7px}
+.md-unified .vrail i{width:3px;height:11px;box-shadow:0 0 0 1.5px white}
+.md-unified .md-field+.md-field{position:relative}
+.md-unified .md-field+.md-field::before{content:"";position:absolute;top:calc(-.5 * var(--pad) - 3px);left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));height:6px;border-block:1px solid #e8e8ef;background:#f6f6f9}
+@media(max-width:720px){.md-unified .md-field+.md-field::before{top:-16px}}
+@media(min-width:721px){
+.md-unified .md-field:first-child{position:relative}
+.md-unified .md-field:first-child::after{content:"";position:absolute;bottom:0;left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));height:5px;border-block:1px solid #e8e8ef;background:#f6f6f9}
+.md-unified .md-field+.md-field::before{display:none}
+}
+@media(min-width:721px) and (max-height:750px){
+.md:not(.social-screen) .md-unified .md-value{margin-bottom:10px}
+.md:not(.social-screen) .md-unified{--space:6px;--pad:11px}
+.md:not(.social-screen) .vtoolbar{margin-bottom:9px}
+.md-unified .md-field:first-child{padding-bottom:15px}
+}
+@media(min-width:721px) and (max-width:1100px){
+.md-unified .md-field:first-child .md-value p{font-size:17px}
+.md-unified .md-value p{font-size:14px}
+.md-unified .md-source{margin-bottom:4px}
+.md:not(.social-screen) .md-unified .md-result{font-size:16px}
+}
+@media(min-width:721px) and (max-width:1100px) and (max-height:750px){.md:not(.social-screen) .ovmain{padding-bottom:6px}}
 </style>
 <style id="axo-social">
 .og-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
@@ -1719,6 +1832,7 @@ const axoLinks = (() => {
 
 let demoPrice='Akční cena',demoOffer='Samostatně';const socialBrandPaths={"Instagram":"M8 2h8q6 0 6 6v8q0 6-6 6H8q-6 0-6-6V8q0-6 6-6ZM16 4H8Q4 4 4 8v8q0 4 4 4h8q4 0 4-4V8q0-4-4-4ZM12 6.8a5.2 5.2 0 1 1 0 10.4 5.2 5.2 0 1 1 0-10.4ZM12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 1 0 0-6.4ZM17.45 5.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 1 1 0-2.4Z","Facebook":"M10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.97H15.83c-1.49 0-1.955.93-1.955 1.885v2.266h3.328l-.532 3.49h-2.796V24Z","LinkedIn":"M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.94v5.666H9.351V9h3.414v1.561h.047c.476-.9 1.637-1.85 3.37-1.85 3.602 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zM7.119 20.452H3.555V9h3.564z","X":"M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.488 3.24H4.3z","WhatsApp":"M12.04 0a11.9 11.9 0 0 0-10.3 17.88L0 24l6.29-1.65A11.96 11.96 0 1 0 12.04 0zm0 21.9a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.63-.24-.38A9.9 9.9 0 1 1 12.04 21.9zm5.45-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"};let socialPlatform='WhatsApp';const metaTitle='Oneplay – televize, filmy, seriály a sport online',metaDescription='Sledujte oblíbené filmy, seriály, televizní pořady a sportovní přenosy na Oneplay. Užijte si nejlepší zábavu na jednom místě, kdykoliv a kdekoliv na svých zařízeních.';function metadataScreen(){
   const icons = {
+    restore:'<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>',
     title:'<path d="M4 7V4h16v3M12 4v16m-4 0h8"/>',
     description:'<path d="M4 5h16M4 12h11M4 19h16"/>',
     link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
@@ -1729,47 +1843,38 @@ let demoPrice='Akční cena',demoOffer='Samostatně';const socialBrandPaths={"In
   };
   const icon = key => `<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`;
   const pageUrl = new URL('https://www.o2.cz/osobni/oneplay');
-  const canonical = 'https://www.o2.cz/osobni/oneplay';
+  const heading = (title,description) => `<div class="md-heading"><h2>${title}</h2><p>${description}</p></div>`;
   const copyValue = (name, value) => `<div class="md-value"><p>${value}</p>
         <button class="md-copy" aria-label="Kopírovat ${name}" title="Kopírovat ${name}">${icon('copy')}<span class="md-feedback" role="status"></span></button>
       </div>`;
   const field = (name, value, min, max) => {
-    const count = Array.from(value).length;
-    const state = count < min ? 'short' : count > max ? 'long' : '';
-    const status = state === 'short' ? 'Příliš krátký text' : state === 'long' ? 'Příliš dlouhý text' : 'V rozmezí';
-    return `<section class="md-field ${state}" style="--min:${100*min/max}%;--value:${Math.min(100,100*count/max)}%">
-      <h2>${icon(name.toLowerCase())}${name}</h2>
+    return `<section class="md-field">
+      ${heading(name,name==='Title'?'Titulek stránky zobrazený na kartě prohlížeče.':'Krátké shrnutí obsahu stránky pro vyhledávače.')}
       ${copyValue(name,value)}
-      <div class="md-count"><span>Počet znaků <strong>${count}</strong></span><b>${status}</b></div>
-      <div class="md-track" aria-hidden="true"><div class="md-bar"></div></div>
-      <div class="md-scale"><span>0</span><span>min. ${min}</span><span>max. ${max}</span></div>
+      <div class="vmeter"><div class="vstat" aria-live="polite"></div>
+      <div class="vrail" aria-hidden="true"><i></i></div>
+      <div class="vlabels"><span>min. ${min}</span><span>max. ${max}</span></div>
+      <div class="vrec">Doporučená délka ${min}–${max} znaků</div></div>
     </section>`;
   };
   app.innerHTML = `<div class="layout ov md">${sideNav('Metadata')}
     <div class="ovmain">
       ${inspectorHeader('Metadata')}
-      <div class="md-grid">
+      <div class="vtoolbar"><span>Texty lze upravit přímo v kartě.</span><button class="vreset" title="Obnovit původní texty">${icon('restore')}Obnovit texty</button></div>
+      <div class="md-grid md-unified">
         <div class="md-panel">
           ${field('Title',metaTitle,30,60)}
           ${field('Description',metaDescription,120,160)}
-          <section class="md-field md-canonical">
-            <div class="md-canonical-head">
-              <h2>${icon('link')}Canonical</h2>
-              <span>${canonical === pageUrl.href ? 'Shodná s URL' : 'Liší se od URL'}</span>
-            </div>
-            ${copyValue('Canonical',canonical)}
-            <p class="md-canonical-note">Preferovaná adresa stránky pro vyhledávače. Sama o sobě nezaručuje indexaci.</p>
-          </section>
         </div>
         <div class="md-right">
           <section class="md-panel md-serp">
-            <h2>${icon('search')}Orientační SERP náhled</h2>
-            <div class="md-source">${icon('globe')}<div>o2.cz<small>${pageUrl.origin}${pageUrl.pathname.replaceAll('/', ' › ')}</small></div></div>
+            ${heading('Orientační SERP náhled','Možná podoba stránky ve výsledcích vyhledávání.')}
+            <div class="md-source"><img alt="" width="28" height="28" style="border-radius:50%;flex:none" src="data:image/png;base64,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"><div>o2.cz<small>${pageUrl.origin}${pageUrl.pathname.replaceAll('/', ' › ')}</small></div></div>
             <p class="md-result">${metaTitle}</p>
             <p class="md-snippet">${metaDescription}</p>
           </section>
           <section class="md-panel">
-            <h2>${icon('robots')}Robots</h2>
+            ${heading('Robots','Pokyny pro indexaci stránky a sledování odkazů.')}
             <dl class="md-robots">
               <div><dt>Indexace</dt><dd><code>index · výchozí</code></dd></div>
               <div><dt>Sledování odkazů</dt><dd><code>follow · výchozí</code></dd></div>
@@ -1781,6 +1886,43 @@ let demoPrice='Akční cena',demoOffer='Samostatně';const socialBrandPaths={"In
       </div>
     </div>
   </div>`;
+  const screen=app.querySelector('.md'),fields=[...screen.querySelectorAll('.md-field')];
+
+  const unit=n=>n===1?'znak':n>=2&&n<=4?'znaky':'znaků';
+  const data=[[30,60,metaTitle,'.md-result'],[120,160,metaDescription,'.md-snippet']];
+  const update=()=>{
+    const ranges=[];
+    fields.forEach((field,i)=>{
+      const [min,max,original,target]=data[i],edit=field.querySelector('.md-value p');
+      const value=edit.textContent,chars=Array.from(value),n=chars.length;
+      const over=n>max,short=n<min,delta=short?min-n:Math.abs(n-max);
+      field.classList.toggle('long',over);field.classList.toggle('short',short);
+      field.style.setProperty('--pos',Math.min(100,Math.max(0,20+60*(n-min)/(max-min)))+'%');
+      field.style.setProperty('--fill',Math.max(0,Math.min(100,(n-min)*100/(max-min)))+'%');
+      screen.querySelector(target).textContent=value;
+      const difference=over?'Přesah o '+delta+' '+unit(delta):short?'Do minima chybí '+delta+' '+unit(delta):delta===0?'Na horní hranici':'Do maxima '+delta+' '+unit(delta);
+      field.querySelector('.vstat').innerHTML=`<span><b>${n}</b><span class="vmax"> / ${max}</span> znaků</span><span class="vdiff"><i></i>${difference}</span>`;
+      if(over){
+        const walker=document.createTreeWalker(edit,NodeFilter.SHOW_TEXT);
+        let offset=chars.slice(0,max).join('').length,node;
+        while(node=walker.nextNode()){
+          if(offset<=node.length){const r=new Range();r.setStart(node,offset);r.setEnd(edit,edit.childNodes.length);ranges.push(r);break}
+          offset-=node.length
+        }
+      }
+    });
+    if(window.CSS?.highlights)CSS.highlights.set('excess',new Highlight(...ranges));
+  };
+  fields.forEach((field,i)=>{
+    const edit=field.querySelector('.md-value p');
+    edit.contentEditable='plaintext-only';edit.setAttribute('role','textbox');
+    edit.setAttribute('aria-label',i?'Description':'Title');edit.spellcheck=false;
+    edit.onkeydown=ev=>{if(ev.key==='Enter'||ev.key==='Escape'){ev.preventDefault();edit.blur()}};
+    edit.oninput=update;
+  });
+  screen.querySelector('.vreset').onclick=()=>{fields.forEach((f,i)=>f.querySelector('.md-value p').textContent=data[i][2]);update()};
+  update();
+
   app.querySelectorAll('.md-copy').forEach(button => {
     const feedback = button.querySelector('.md-feedback');
     let timeout;
@@ -2055,7 +2197,7 @@ const app=document.querySelector('#app'), names=['Metadata','Nadpisy','Odkazy a 
  const descriptions={
  'Responzivní náhledy':'Zobrazení stránky na desktopu, tabletu a mobilu v době analýzy.',
  'Přehled analýzy':'Souhrn výsledků analýzy a mobilní náhled stránky.',
- 'Metadata':'Titulek, popis, kanonická URL, pokyny pro roboty a náhled ve vyhledávání.',
+ 'Metadata':'Titulek a popis stránky, náhled ve vyhledávání a pokyny pro roboty.',
  'OG Social':'Údaje Open Graph a náhledy odkazu při sdílení na sociálních sítích.',
  'Nadpisy':'Hierarchie, pořadí a viditelnost nadpisů H1 až H6.',
  'Ceny a nabídky':'Porovnání cen v tarifkách s cenami ve strukturovaných datech.',
