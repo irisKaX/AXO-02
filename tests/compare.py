@@ -56,7 +56,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("NEOVĚŘENO: Python -O")
     scripts = {}
-    for version in sys.argv[1:] or ("1.1.5", "1.1.6"):
+    for version in sys.argv[1:] or ("1.1.6", "1.1.7"):
         if not Path(f"AXO-{version}.zip").exists():
             scripts[version] = Path("extension/collect.js").read_text()
             assert f'version: "{version}"' in scripts[version]
