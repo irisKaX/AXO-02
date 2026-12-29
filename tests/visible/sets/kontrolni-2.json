@@ -1,0 +1,1398 @@
+{
+ "set": "kontrolni-2",
+ "frozen": "2026-12-29",
+ "base": "0c9795b",
+ "method": "Ruční přepis ze snímků obrazovky (počítač 1048 px, mobil 390 px, ustálený stav, zavřené FAQ), až po zmrazení pravidel v 0c9795b a před prvním spuštěním AXO na těchto stránkách. URL byly vybrané před laděním. Pole overlap označuje stránky, které opakují karty původní sady.",
+ "pages": [
+  {
+   "page": "vanoce",
+   "url": "https://www.o2.cz/osobni/vanoce",
+   "area": "telefony a zařízení",
+   "template": "karty zařízení s cenou a splátkami",
+   "overlap": null,
+   "note": "Reklamní „telefony už za 1 Kč“ a „od 1 Kč“ a odměna Unity nejsou ceny karty.",
+   "prices": [
+    {
+     "id": "vanoce.1",
+     "product": "Samsung S26 FE 128GB 5G",
+     "variant": "cena zařízení",
+     "amount": 14799,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.2",
+     "product": "Samsung S26 FE 128GB 5G",
+     "variant": "cena zařízení",
+     "amount": 19689,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.3",
+     "product": "Samsung S26 FE 128GB 5G",
+     "variant": "teď",
+     "amount": 1,
+     "currency": "CZK",
+     "role": "one-time",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.4",
+     "product": "Samsung S26 FE 128GB 5G",
+     "variant": "pak měsíčně",
+     "amount": 412,
+     "currency": "CZK",
+     "role": "installment",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.5",
+     "product": "Xiaomi Redmi Note 17 128 GB 5G",
+     "variant": "cena zařízení",
+     "amount": 5799,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.6",
+     "product": "Xiaomi Redmi Note 17 128 GB 5G",
+     "variant": "cena zařízení",
+     "amount": 7689,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.7",
+     "product": "Xiaomi Redmi Note 17 128 GB 5G",
+     "variant": "teď",
+     "amount": 1,
+     "currency": "CZK",
+     "role": "one-time",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.8",
+     "product": "Xiaomi Redmi Note 17 128 GB 5G",
+     "variant": "pak měsíčně",
+     "amount": 162,
+     "currency": "CZK",
+     "role": "installment",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.9",
+     "product": "Motorola Moto G67 5G 128GB",
+     "variant": "cena zařízení",
+     "amount": 4801,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.10",
+     "product": "Motorola Moto G67 5G 128GB",
+     "variant": "cena zařízení",
+     "amount": 6789,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.11",
+     "product": "Motorola Moto G67 5G 128GB",
+     "variant": "teď",
+     "amount": 1,
+     "currency": "CZK",
+     "role": "one-time",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.12",
+     "product": "Motorola Moto G67 5G 128GB",
+     "variant": "pak měsíčně",
+     "amount": 134,
+     "currency": "CZK",
+     "role": "installment",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.13",
+     "product": "Lenovo Idea Tab 11",
+     "variant": "cena zařízení",
+     "amount": 4801,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.14",
+     "product": "Lenovo Idea Tab 11",
+     "variant": "cena zařízení",
+     "amount": 5801,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.15",
+     "product": "Lenovo Idea Tab 11",
+     "variant": "teď",
+     "amount": 1,
+     "currency": "CZK",
+     "role": "one-time",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "vanoce.16",
+     "product": "Lenovo Idea Tab 11",
+     "variant": "pak měsíčně",
+     "amount": 133,
+     "currency": "CZK",
+     "role": "installment",
+     "kind": "device",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "chance-liga",
+   "url": "https://www.o2.cz/osobni/oneplay/chance-liga",
+   "area": "televize",
+   "template": "karty tarifů se dvěma režimy",
+   "overlap": "stejné karty jako původní oneplay-sport",
+   "note": "",
+   "prices": [
+    {
+     "id": "chance-liga.1",
+     "product": "Extra Sport",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "chance-liga.2",
+     "product": "Extra Sport",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "chance-liga.3",
+     "product": "Maximum",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 699,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "chance-liga.4",
+     "product": "Maximum",
+     "variant": "samostatně",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "rodinne-sledovani",
+   "url": "https://www.o2.cz/osobni/oneplay/rodinne-sledovani",
+   "area": "televize",
+   "template": "cena jen v textu dlaždic",
+   "overlap": null,
+   "note": "Stejná cena je v dlaždici „Jen za 99 Kč měsíčně“ i v seznamu karty „Rodinné sledování“. Počítá se jednou.",
+   "prices": [
+    {
+     "id": "rodinne-sledovani.1",
+     "product": "Rodinné sledování",
+     "variant": null,
+     "amount": 99,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "text",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "nase-sit",
+   "url": "https://www.o2.cz/osobni/volani/nase-sit",
+   "area": "mobilní služby",
+   "template": "karty tarifů pod sebou",
+   "overlap": "stejné karty jako původní mobilni-tarify",
+   "note": "Slevy 150 a 99 Kč v poznámce nejsou ceny.",
+   "prices": [
+    {
+     "id": "nase-sit.1",
+     "product": "10 GB dat",
+     "variant": null,
+     "amount": 349,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "nase-sit.2",
+     "product": "10 GB dat",
+     "variant": null,
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "nase-sit.3",
+     "product": "6 GB dat",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 529,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "nase-sit.4",
+     "product": "6 GB dat",
+     "variant": "samostatně",
+     "amount": 629,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "nase-sit.5",
+     "product": "Neomezeně s 15 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "nase-sit.6",
+     "product": "Neomezeně s 15 Mb/s",
+     "variant": "samostatně",
+     "amount": 999,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "nase-sit.7",
+     "product": "Neomezeně s MAX 5G",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 1199,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "nase-sit.8",
+     "product": "Neomezeně s MAX 5G",
+     "variant": "samostatně",
+     "amount": 1399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "tarif-14gb",
+   "url": "https://www.o2.cz/osobni/volani/mobilni-tarify/tarif-14gb",
+   "area": "mobilní služby",
+   "template": "detail tarifu s přepínačem, jméno jen v H1 a textu",
+   "overlap": null,
+   "note": "Kupóny nejsou ceny.",
+   "prices": [
+    {
+     "id": "tarif-14gb.1",
+     "product": "NEO+ Bronzový",
+     "variant": "Mám službu od O2",
+     "amount": 679,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "tarif-14gb.2",
+     "product": "Neomezená data",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "tarif-14gb.3",
+     "product": "Neomezená data",
+     "variant": "samostatně",
+     "amount": 999,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "tarif-14gb.4",
+     "product": "MMS",
+     "variant": null,
+     "amount": 5.6,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "text",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "tarif-14gb.5",
+     "product": "MMS ze zóny EU",
+     "variant": null,
+     "amount": 6.5,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "text",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "egypt",
+   "url": "https://www.o2.cz/osobni/volani/roaming/egypt",
+   "area": "roaming",
+   "template": "karty balíčků a tabulka sazeb",
+   "overlap": "karty stejné jako původní roaming, tabulka nová",
+   "note": "",
+   "prices": [
+    {
+     "id": "egypt.1",
+     "product": "Data Pas 3 dny",
+     "variant": null,
+     "amount": 199,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "egypt.2",
+     "product": "Data Pas 14 dní",
+     "variant": null,
+     "amount": 399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "egypt.3",
+     "product": "Data Pas 30 dní",
+     "variant": null,
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "egypt.4",
+     "product": "Volání - odchozí hovory",
+     "variant": null,
+     "amount": 66.55,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "egypt.5",
+     "product": "Volání - příchozí hovory",
+     "variant": null,
+     "amount": 54.45,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "egypt.6",
+     "product": "SMS",
+     "variant": null,
+     "amount": 12.1,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "egypt.7",
+     "product": "MMS",
+     "variant": null,
+     "amount": 9.6,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "egypt.8",
+     "product": "Internet bez balíčku",
+     "variant": null,
+     "amount": 3.9,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "prevod-internetu",
+   "url": "https://www.o2.cz/osobni/internet/prevod-internetu",
+   "area": "internet",
+   "template": "jedna karta a následná cena v poznámce",
+   "overlap": "stejná karta jako původní internet",
+   "note": "",
+   "prices": [
+    {
+     "id": "prevod-internetu.1",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "prevod-internetu.2",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "prevod-internetu.3",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "prevod-internetu.4",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "prevod-internetu.5",
+     "product": "O₂ Internet Optický 2000",
+     "variant": null,
+     "amount": 899,
+     "currency": "CZK",
+     "role": "following",
+     "kind": "text",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "5g-na-doma",
+   "url": "https://www.o2.cz/osobni/internet/5g-na-doma",
+   "area": "internet",
+   "template": "karty se dvěma režimy a slevou",
+   "overlap": "stejné karty jako původní bezdratovy-internet",
+   "note": "„Snižte si cenu na 199 Kč“, bonus 100 Kč a odměna Unity nejsou ceny karty.",
+   "prices": [
+    {
+     "id": "5g-na-doma.1",
+     "product": "MAX 250 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.2",
+     "product": "MAX 250 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.3",
+     "product": "MAX 250 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.4",
+     "product": "MAX 250 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.5",
+     "product": "MAX 100 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.6",
+     "product": "MAX 100 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.7",
+     "product": "MAX 100 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.8",
+     "product": "MAX 100 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.9",
+     "product": "MAX 50 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.10",
+     "product": "MAX 50 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.11",
+     "product": "MAX 50 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.12",
+     "product": "MAX 50 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.13",
+     "product": "MAX 20 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.14",
+     "product": "MAX 20 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.15",
+     "product": "MAX 20 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "5g-na-doma.16",
+     "product": "MAX 20 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "praha",
+   "url": "https://www.o2.cz/osobni/internet/praha",
+   "area": "internet",
+   "template": "místní stránka s jednou kartou",
+   "overlap": "stejná karta jako původní internet",
+   "note": "",
+   "prices": [
+    {
+     "id": "praha.1",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "praha.2",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "praha.3",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "praha.4",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "internet-do-kancelare",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/internet/internet-do-kancelare",
+   "area": "firemní internet",
+   "template": "jedna karta, ceny bez DPH",
+   "overlap": null,
+   "note": "",
+   "prices": [
+    {
+     "id": "internet-do-kancelare.1",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 234,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "internet-do-kancelare.2",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 434,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "internet-do-kancelare.3",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "internet-do-kancelare.4",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "internet-v-notebooku",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/internet/internet-v-notebooku",
+   "area": "firemní internet",
+   "template": "karty objemu dat, cena bez DPH",
+   "overlap": null,
+   "note": "",
+   "prices": [
+    {
+     "id": "internet-v-notebooku.1",
+     "product": "Neomezená data",
+     "variant": null,
+     "amount": 826,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "internet-v-notebooku.2",
+     "product": "30 GB",
+     "variant": null,
+     "amount": 536,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "internet-v-notebooku.3",
+     "product": "10 GB",
+     "variant": null,
+     "amount": 330,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "internet-v-notebooku.4",
+     "product": "2 GB",
+     "variant": null,
+     "amount": 164,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "pevna-ip-adresa",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/internet/pevna-ip-adresa",
+   "area": "firemní internet",
+   "template": "karusel, na mobilu jedna karta",
+   "overlap": null,
+   "note": "Další karta karuselu není vidět. Historická cena 1,00 Kč (1,20 Kč) v poznámce není aktuální nabídka.",
+   "prices": [
+    {
+     "id": "pevna-ip-adresa.1",
+     "product": "Pevná IP adresa",
+     "variant": null,
+     "amount": 210,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "pevna-ip-adresa.2",
+     "product": "Blok 4 IP adres v4",
+     "variant": null,
+     "amount": 399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop"
+     ]
+    },
+    {
+     "id": "pevna-ip-adresa.3",
+     "product": "Blok 8 IP adres v4",
+     "variant": null,
+     "amount": 699,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "firmy-oneplay",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/oneplay",
+   "area": "firemní televize",
+   "template": "cena bez DPH a s DPH v jedné kartě",
+   "overlap": null,
+   "note": "Tři věty „… za 1 Kč včetně DPH“ jsou popis služby, ne karta.",
+   "prices": [
+    {
+     "id": "firmy-oneplay.1",
+     "product": "Se závazkem na 24 měsíců",
+     "variant": "bez DPH",
+     "amount": 2500,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "firmy-oneplay.2",
+     "product": "Se závazkem na 24 měsíců",
+     "variant": "s DPH",
+     "amount": 3025,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "firmy-oneplay.3",
+     "product": "Kompletně bez závazku",
+     "variant": "bez DPH",
+     "amount": 3326,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop"
+     ]
+    },
+    {
+     "id": "firmy-oneplay.4",
+     "product": "Kompletně bez závazku",
+     "variant": "s DPH",
+     "amount": 4025,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "firmy-roaming",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/volani/roaming",
+   "area": "roaming",
+   "template": "karty balíčků, desetinné ceny bez DPH",
+   "overlap": null,
+   "note": "Ceny v zavřených přepínačích nejsou vidět.",
+   "prices": [
+    {
+     "id": "firmy-roaming.1",
+     "product": "Data Pas 3 dny",
+     "variant": null,
+     "amount": 164.47,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "firmy-roaming.2",
+     "product": "Data Pas 14 dní",
+     "variant": null,
+     "amount": 329.76,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "firmy-roaming.3",
+     "product": "Data Pas 30 dní",
+     "variant": null,
+     "amount": 412.4,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "firmy-roaming.4",
+     "product": "Svět Ostatní 1 GB",
+     "variant": null,
+     "amount": 825.62,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "firmy-prejdete",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/volani/prejdete-k-nam",
+   "area": "firemní mobilní služby",
+   "template": "karusel karet se dvěma režimy",
+   "overlap": null,
+   "note": "„Za 412 Kč bez DPH“ v úvodu, úspora 4 460 Kč a „o 124 Kč vyšší“ nejsou ceny karty.",
+   "prices": [
+    {
+     "id": "firmy-prejdete.1",
+     "product": "6 GB dat",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 437,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "firmy-prejdete.2",
+     "product": "6 GB dat",
+     "variant": "bez DPH",
+     "amount": 520,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ]
+    },
+    {
+     "id": "firmy-prejdete.3",
+     "product": "Neomezená data 15 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 660,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop"
+     ]
+    },
+    {
+     "id": "firmy-prejdete.4",
+     "product": "Neomezená data 15 Mb/s",
+     "variant": "bez DPH",
+     "amount": 826,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop"
+     ]
+    },
+    {
+     "id": "firmy-prejdete.5",
+     "product": "Neomezená data MAX 5G",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 991,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop"
+     ]
+    },
+    {
+     "id": "firmy-prejdete.6",
+     "product": "Neomezená data MAX 5G",
+     "variant": "bez DPH",
+     "amount": 1156,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop"
+     ]
+    }
+   ]
+  },
+  {
+   "page": "office-365",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365",
+   "area": "cloud",
+   "template": "karty licencí s cenou „od“",
+   "overlap": null,
+   "note": "",
+   "prices": [
+    {
+     "id": "office-365.1",
+     "product": "Microsoft 365 Business Basic",
+     "variant": null,
+     "amount": 149,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "from": true
+    },
+    {
+     "id": "office-365.2",
+     "product": "Microsoft 365 Business Standard",
+     "variant": null,
+     "amount": 289,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "from": true
+    },
+    {
+     "id": "office-365.3",
+     "product": "Microsoft 365 Business Premium",
+     "variant": null,
+     "amount": 459,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "from": true
+    }
+   ]
+  }
+ ]
+}
