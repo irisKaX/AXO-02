@@ -137,7 +137,7 @@ def verify_campaign(browser, sources, source=None):
 
 def check(page, name, measure=False):
     data = collector.run_in_isolation(page)()
-    assert data["version"] == "1.1.2"
+    assert data["version"] == json.loads(Path("package.json").read_text())["version"]
     assert not data["errors"]
     args = ["node", "--expose-gc", "tests/analyzer/check-snapshot.mjs", name]
     if measure:
