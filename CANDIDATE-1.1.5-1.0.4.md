@@ -57,7 +57,7 @@ Poslední dva řádky jsou kontrolní stránky. Podle zadání jsem podle nich p
 | `npm test` | 234/234 |
 | `selftest`, `regression`, `joint`, `hbo` | 66/66 |
 | `python tests/check.py --zip` (A–F, ochrana údajů, dělení DOM) | 42/42, shoda 9/9 souborů |
-| `security`, `dom`, `prices`, `images`, `context`, `live_guard`, `run`, `analyzer_snapshot` | prošly |
+| `security`, `dom`, `prices`, `images`, `context`, `collector`, `live_guard`, `run`, `analyzer_snapshot` | prošly |
 | 111 cílů s Collectorem 1.1.2, 1.1.3, 1.1.4 a 1.1.5 | shodně 54/60 rozhodnutelných, 0 falešných, 51 oprávněných NEOVĚŘENO. `check.mjs` končí kódem 1 kvůli čtyřem statickým počítadlům výše. |
 | +1 Kč na živém webu, 12 stránek, obě šířky (`isolated.mjs`) | každá změna v datech i v HTML dala právě jeden rozdíl |
 | HBO Max, rekonstrukce kampaně (`hbo.mjs`) | 14/14 ve dvou šířkách, s mezerou před Kč i bez, 56/56 izolovaných změn |
