@@ -1,6 +1,6 @@
 # AXO · Page Inspector 1.1.5
 
-Lokální rozšíření Chrome Manifest V3 pro kontrolu metadat, strukturovaných dat, nadpisů, odkazů a obrázků. Verze 1.1 doplňuje původ hodnot, vztahy a stav prvků podle [Issue #2](https://github.com/irisKaX/AXO-02/issues/2). [Výsledky testů a omezení](CANDIDATE-1.1.5-1.0.4.md) · [Verze 1.1.4](REVIEW-1.1.4.md) · [Verze 1.1.3](REVIEW-1.1.3.md) · [Verze 1.1.2](REVIEW-1.1.2.md) · [Verze 1.1.1](REVIEW-1.1.1.md) · [Výchozí stav 1.1.0](REVIEW-1.1.0.md)
+Lokální rozšíření Chrome Manifest V3 pro kontrolu metadat, strukturovaných dat, nadpisů, odkazů a obrázků. Verze 1.1 doplňuje původ hodnot, vztahy a stav prvků podle [Issue #2](https://github.com/irisKaX/AXO-02/issues/2). [Výsledky testů a omezení](CANDIDATE-1.1.6-1.1.0.md) · [Kandidát 1.1.5](CANDIDATE-1.1.5-1.0.4.md) · [Verze 1.1.4](REVIEW-1.1.4.md) · [Verze 1.1.3](REVIEW-1.1.3.md) · [Verze 1.1.2](REVIEW-1.1.2.md) · [Verze 1.1.1](REVIEW-1.1.1.md) · [Výchozí stav 1.1.0](REVIEW-1.1.0.md)
 
 ## Instalace a praktické ověření
 
