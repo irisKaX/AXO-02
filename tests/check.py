@@ -13,6 +13,7 @@ def run():
         sys.exit("NEOVĚŘENO: vyžaduje Chromium a Python bez -O")
     try:
         import collector
+        from boundaries import Boundaries
         from contracts import Contracts
     except ModuleNotFoundError as e:
         sys.exit(f"NEOVĚŘENO: chybí {e.name}")
@@ -33,7 +34,8 @@ def run():
     elif sys.argv[1:]:
         sys.exit("usage: python tests/check.py [--zip]")
     assert f'version: "{version}"' in collector.script
-    suite = unittest.defaultTestLoader.loadTestsFromTestCase(Contracts)
+    suite = unittest.TestSuite(map(
+        unittest.defaultTestLoader.loadTestsFromTestCase, (Contracts, Boundaries)))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     if not result.wasSuccessful():
         sys.exit(1)
