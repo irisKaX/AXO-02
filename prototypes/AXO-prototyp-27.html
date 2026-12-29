@@ -15574,7 +15574,383 @@ q('copy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardIt
 fields();update()
 }
 
-function placeholder(n){if(n==='QR')return axoQR();app.innerHTML=`<div class="intro"><h1>${n}</h1><p>Tato obrazovka zatím není navržena.</p><button onclick="home()">Zpět domů</button></div>`}function intro(){app.innerHTML=`<div class="intro pi-start"><div class="pi-glow"><span class="pi-glow-ring" aria-hidden="true"></span><span class="pi-glow-ring" aria-hidden="true"></span><div class="panel hero"><div class="pi-copy"><small>PAGE INSPECTOR</small><h1>Poznej svou stránku</h1><p>Prozkoumej obsah, strukturu a technická data<br>aktuální webové stránky na jednom místě.</p><button class="primary" type="button" onclick="run(this)">
+function axoPdf(){
+ if(app.querySelector('#pdf-tool'))return
+ const host=document.createElement('div')
+ host.id='pdf-tool'
+ const root=host.attachShadow({mode:'open'})
+ root.innerHTML="<style>*{box-sizing:border-box}:host{margin:0;font:15px Arial,sans-serif;color:#24242b;height:100%;display:flex;flex-direction:column;--ac:#6639dd;--line:#e6e6ec}header,.top,.source,.bar,.foot,label,button,.actions,a{display:flex;align-items:center;gap:12px}header{padding:0 3%;height:clamp(62px,9vh,86px);border-bottom:1px solid var(--line);font-size:16px}strong{font-size:26px;letter-spacing:-1px}header i{height:30px;border-right:1px solid #ddd;margin:0 6px}header span{color:#aaa}header b{color:var(--ac)}time{margin-left:auto;color:#60606a;font-size:14px}\nmain{width:90%;max-width:1400px;margin:0 auto;flex:1;min-height:0;display:flex;flex-direction:column;padding:clamp(15px,3vh,36px) 0;gap:20px}section{border-bottom:1px solid var(--line);padding-bottom:18px}h1{font-size:clamp(30px,2.7vw,40px);margin:0;letter-spacing:-.04em}p{margin:7px 0 0;color:#62626c;font-size:16px;line-height:1.4}article{display:flex;flex-direction:column;min-height:0;flex:1;border-radius:16px;padding:0 24px;box-shadow:0 5px 16px #17369918,3px 4px 10px #6938da0c;border:1px solid #f4f4fa}\n.top,.bar,.foot{justify-content:space-between;padding:16px 0}.top{border-bottom:1px solid var(--line)}.source,#host{min-width:0}#host{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#646471;font:14px monospace}#count{white-space:nowrap;font-size:17px}#find{border:1px solid #dcdce5;border-radius:9px;padding:0 12px;width:32%;height:42px;gap:9px}#find:focus-within{border-color:var(--ac)}input[type=search]{border:0;outline:none;font:inherit;width:100%;min-width:0}\nsvg{width:19px;height:19px;flex:none}button,a{font:600 14px Arial;cursor:pointer;background:white;border:1px solid #dedee8;border-radius:8px;justify-content:center;height:36px;color:#30303e;gap:8px;padding:0 8px;text-decoration:none;flex:none}a:hover,button:hover{color:var(--ac);background:#f5f2ff;border-color:#cfc3f8}#batch{background:linear-gradient(#774aed,#6033d9);color:white;height:40px;padding:0 17px;border:none;margin-left:auto}#batch:hover{filter:brightness(.93)}button:disabled{opacity:.55;cursor:default}#clear,#cancel{color:var(--ac);border:none}label{cursor:pointer;gap:9px;font-weight:600}input[type=checkbox]{width:17px;height:17px;accent-color:var(--ac);margin:0;cursor:pointer}.bar{justify-content:flex-start;padding:12px 0 12px 14px}#total,.foot{font-size:14px;color:#666674}\n.row{display:grid;grid-template-columns:34px minmax(0,1fr) 120px 112px;align-items:center;padding:11px 14px;min-height:56px;border-bottom:1px solid var(--line)}.row>:nth-child(n+3){text-align:right}.cap{background:#f5f5f8;font-size:14px;color:#575765;border:0;border-radius:8px;min-height:40px}#list{overflow-y:auto;min-height:0;flex:1;overscroll-behavior:contain}.row:not(.cap):hover,.chosen{background:#f8f6ff}.actions{justify-content:flex-end;gap:6px}.name{font-weight:500;gap:12px;line-height:1.35;overflow-wrap:anywhere}.name svg{width:23px;height:25px;color:#e72b45}.name small{display:block;color:#6443af;margin-top:3px}.name small.err{color:#bd1735}.size{font-size:14px;color:#545461;font-variant-numeric:tabular-nums}.foot{border-top:1px solid var(--line);font-size:13px;min-height:48px;padding:7px 0}.foot span:last-child{margin-left:auto;white-space:nowrap}.empty{text-align:center;padding:4vh 8px;color:#626273}[hidden]{display:none!important}\n@media(max-width:850px){.top{align-items:stretch;flex-direction:column}#find{width:100%}.bar{flex-wrap:wrap;gap:8px}.row{grid-template-columns:27px 1fr 80px 92px;padding-inline:5px}.bar{padding-left:5px}main{width:95%;gap:12px}article{padding:0 12px}#host{font-size:12px}.foot span:last-child,time{display:none}}\n@media(max-width:600px){.row{grid-template-columns:25px 1fr 84px;font-size:13px}.row>:nth-child(3),.name svg{display:none}.name{font-size:14px}.row>:nth-child(4){grid-column:3}#batch{width:100%}#total,#clear{font-size:12px}section p{display:none}header{height:48px}section{padding-bottom:9px}main{padding:10px 0}.top,.bar{padding-block:9px}.foot{min-height:38px}}\n@media(max-height:540px){:host{min-height:430px}}\n#list .row{min-height:var(--row,60px);padding-block:7px}#find input{font-weight:400}.name small{font-size:12px}\n#intro{justify-content:center;align-items:center;text-align:center;padding:24px;position:relative;background:radial-gradient(ellipse at center,#fff 22%,transparent 84%),radial-gradient(#e2dff4 1px,transparent 1.3px) center/18px 18px;overflow:auto}\n.art{width:clamp(110px,19vh,166px);height:auto;filter:drop-shadow(0 9px 10px #4327af17)}\n#intro h2{margin:24px 0 10px;font-size:23px;letter-spacing:-.025em}\n.address{display:flex;gap:8px;align-items:center;color:#575766;max-width:100%;font-size:16px;line-height:1.45}\n#target{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}\n#start{height:46px;color:white;background:linear-gradient(#784aed,#6033d9);box-shadow:0 4px 10px #5023c82b;padding:0 22px;margin-top:24px;font-size:15px;border:none;gap:10px}\n#start:hover{filter:brightness(.94)}\n#notice{color:#b81730;font-size:14px;max-width:420px;line-height:1.45}\n#notice:not(:empty){margin-top:16px}\n.beam{display:none}#intro[aria-busy=true] .beam{display:block;animation:scan 1s ease-in-out infinite alternate}\n@keyframes scan{to{transform:translateY(92px)}}\n@media(prefers-reduced-motion:reduce){.beam{animation:none!important}}\nmain:has(#results[hidden]) section p{display:block}\n@media(max-height:600px){#intro{padding:10px}.art{width:80px}#intro h2,#start{margin-top:10px}}\n</style><main><section><h1>PDF dokumenty</h1><p>PDF z vybrané stránky ke stažení jednotlivě nebo hromadně v ZIPu.</p></section>\n<article id=\"intro\">\n<svg class=\"art\" viewBox=\"0 0 160 136\" aria-hidden=\"true\">\n<rect x=\"36\" y=\"24\" width=\"82\" height=\"99\" rx=\"13\" fill=\"#ede7ff\" stroke=\"#8156ef\" stroke-width=\"1.6\" transform=\"rotate(-14 77 73)\"/>\n<rect x=\"44\" y=\"24\" width=\"82\" height=\"99\" rx=\"13\" fill=\"#ecf3ff\" stroke=\"#306bfa\" stroke-width=\"1.6\" transform=\"rotate(13 85 73)\"/>\n<path d=\"M49 10h47l27 27v69q0 12-12 12H49q-12 0-12-12V22q0-12 12-12\" fill=\"white\" stroke=\"#dddcec\"/>\n<path d=\"M96 10v17q0 10 10 10h17\" fill=\"#ede8ff\"/>\n<path d=\"M55 41h24M55 52h49M55 63h36\" stroke=\"#c4b5fb\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n<rect x=\"52\" y=\"76\" width=\"56\" height=\"27\" rx=\"6\" fill=\"#ef233c\"/><text x=\"80\" y=\"95\" font-size=\"16\" letter-spacing=\"1\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"white\">PDF</text>\n<path class=\"beam\" d=\"M14 20h132\" stroke=\"#6237eb\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n</svg>\n<h2>Vybraná stránka</h2>\n<div class=\"address\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4\" ry=\"10\"/><path d=\"M2 12h20\"/></svg><span id=\"target\"></span></div>\n<button id=\"start\" disabled><svg viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M2 12h20\"/></svg><span>Načíst PDF ze stránky</span></button>\n<div id=\"notice\" role=\"status\"></div>\n</article>\n<article id=\"results\" hidden>\n<div class=\"top\"><div class=\"source\"><b id=\"count\"></b><span id=\"host\"></span><button id=\"refresh\" title=\"Načíst dokumenty znovu\" aria-label=\"Načíst dokumenty znovu\"></button></div><label id=\"find\"><input type=\"search\" placeholder=\"Vyhledat dokument…\" aria-label=\"Vyhledat dokument\"></label></div>\n<div class=\"bar\"><label><input id=\"all\" type=\"checkbox\">Vybrat vše</label><span id=\"total\"></span><button id=\"clear\" hidden>Zrušit výběr</button><button id=\"batch\"></button></div>\n<div class=\"row cap\"><span></span><b>Název dokumentu</b><b>Velikost</b><b>Akce</b></div>\n<div id=\"list\"></div>\n<div class=\"foot\"><span id=\"status\" role=\"status\"></span><button id=\"cancel\" hidden>Zastavit</button><span>32 MiB / soubor · 96 MiB / ZIP</span></div></article></main>"
+ const urlText=Array.from(document.querySelector('header .url')?.childNodes||[]).find(n=>n.nodeType===3&&n.data.trim())
+ const before=urlText?.data,sourceLabel='o2.cz/osobni/ceniky-a-dokumenty'
+ if(urlText)urlText.data=sourceLabel
+ app.replaceChildren(host);app.scrollTop=0
+ var axoPDFCore = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // core.ts
+  var core_exports = {};
+  __export(core_exports, {
+    addressName: () => addressName,
+    archiveLimit: () => archiveLimit,
+    fileLimit: () => fileLimit,
+    normalizeTargets: () => normalizeTargets,
+    pdfName: () => pdfName,
+    pdfTargets: () => pdfTargets,
+    readPdf: () => readPdf,
+    sizeBytes: () => sizeBytes
+  });
+
+  // protocol.js
+  var CAPABILITIES = Object.freeze(["metadata", "tabs", "images", "screenshots", "color-picker", "site-fetch", "page-query", "native-app", "site-access", "responsive"]);
+  var singleHost = /^(?:[a-z0-9_](?:[a-z0-9_-]*[a-z0-9_])?(?:\.[a-z0-9_](?:[a-z0-9_-]*[a-z0-9_])?)*\.?|\[[0-9a-f:.]+\])$/i;
+  function webOrigin(value) {
+    if (typeof value !== "string" || value.length > 8192) return void 0;
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "https:" && url.protocol !== "http:" || url.username || url.password || !singleHost.test(url.hostname)) return void 0;
+      return url.origin;
+    } catch {
+      return void 0;
+    }
+  }
+
+  // o2.ts
+  var privatePath = /^\/(o2service|osobni\/ccc|telefony-a-zarizeni\/(basket|api)|kosik|objednavka|prihlaseni|login|moje-o2)(\/|$)/i;
+  var o2 = {
+    id: "o2",
+    hosts: ["www.o2.cz"],
+    isPublicUrl(url) {
+      return url.protocol === "https:" && url.hostname === "www.o2.cz" && !url.username && !url.password && !privatePath.test(url.pathname);
+    },
+    crawl: { robots: "https://www.o2.cz/robots.txt", sitemap: "https://www.o2.cz/sitemap.xml" },
+    assetIdentity(url) {
+      if (url.hostname !== "www.o2.cz") return void 0;
+      const id = url.pathname.split("/").pop()?.match(/^-a(\d{1,12})$/);
+      if (!id) return void 0;
+      const field = url.searchParams.get("field");
+      return { key: `a${id[1]}`, source: "url-path", ...field && /^[A-Za-z0-9]{1,32}$/.test(field) ? { variant: field } : {} };
+    },
+    componentRules: {
+      typeClass: "^d3-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      idPattern: "-a(\\d{1,12})(?:-|$)",
+      updateAttribute: "data-d3update-url",
+      updatePattern: "^-a(\\d{1,12})\\.xml$",
+      idPrefix: "a",
+      moduleIdPattern: "^m-[\\w-]+?-a\\d{1,12}(?:-|$)",
+      ownIdTypeClass: "^d3-[a-z0-9]+(?:-[a-z0-9]+)*__container$|^d3-faq__question$",
+      trackingAttribute: "data-tracking-button-id",
+      trackingIdTypes: ["d3-btn"],
+      pageIdMeta: "lbxid"
+    }
+  };
+
+  // core.ts
+  function isPdfAsset(element, url, pageUrl) {
+    if (!element.matches("td.d3-file-tables__download > a[href]") || !o2.isPublicUrl(url) || !o2.assetIdentity(url) || url.origin !== new URL(pageUrl).origin) return false;
+    const row = element.closest("tr");
+    return row && Array.from(row.querySelectorAll("svg use")).some((icon) => icon.closest("tr") === row && (icon.getAttribute("href") ?? icon.getAttribute("xlink:href")) === "#o3-file-pdf");
+  }
+  var sizePattern = /(\d{1,3}(?:[ \u00a0]\d{3})+|\d+)(?:[.,](\d+))?\s*(B|[kK]i?B|[MG]i?B)/;
+  var wholeSize = new RegExp("^" + sizePattern.source + "$");
+  var generic = /^(stáhnout|stahnout|stažení|ke|download|pdf|soubor|souboru|dokument|file|zde|here|click|klikněte|více|open|otevřít|zobrazit|view|zdarma|formát|format)$/i;
+  var clean = (text) => (text ?? "").replace(/\s+/g, " ").trim();
+  var addressLike = /[a-z][\w+.-]*:\/\/|\bwww\.|[?&#][^\s=]*=|\S[?#]\S|(^|\s)\?\S|^#\S|(^|\s)\.{0,2}\/\S|^[\w-]+(\.[\w-]+)*\.[a-z]{2,}\/\S/i;
+  function parseLabel(raw) {
+    let text = clean(raw);
+    let size;
+    const note = text.match(/[([]\s*(?:pdf\s*[,;:]?\s*)?([^()[\]]*?)\s*[)\]]\s*$/i);
+    const stated = note?.[1].match(wholeSize);
+    if (note && (stated || /^pdf$/i.test(clean(note[0].replace(/[()[\]]/g, ""))))) {
+      if (stated) size = clean(note[1]);
+      text = clean(text.slice(0, note.index));
+    }
+    text = text.replace(/^(stáhnout|stahnout|download|otevřít|open|zobrazit|view)(\s+(soubor|dokument|file|pdf))?\s*[:–-]?\s+/i, "");
+    if (!text || addressLike.test(text) || !/\p{L}/u.test(text) || text.split(" ").every((word) => generic.test(word)) || wholeSize.test(text)) text = "";
+    return { title: text.slice(0, 200) || void 0, size };
+  }
+  function describe(element, ownRow, plainRow) {
+    const row = ownRow ? element.closest("tr") : null;
+    const own = [
+      element.getAttribute("aria-label"),
+      element.matches("a, area") ? element.textContent : null,
+      element.getAttribute("title"),
+      element.matches("area") ? element.getAttribute("alt") : null,
+      ...Array.from(element.querySelectorAll("img[alt]"), (image) => image.getAttribute("alt"))
+    ].map(parseLabel);
+    const o2Title = row?.querySelector(":scope > td.d3-file-tables__title");
+    const o2Size = clean(row?.querySelector(":scope > td.d3-file-tables__size")?.textContent);
+    const cells = row && plainRow ? Array.from(row.cells).filter((cell) => !cell.contains(element)).map((cell) => clean(cell.textContent)) : [];
+    const sizes = cells.filter((text) => wholeSize.test(text));
+    const title = o2Title && parseLabel(o2Title.textContent).title || own.find((label) => label.title)?.title || cells.map((text) => parseLabel(text).title).find(Boolean);
+    const size = (wholeSize.test(o2Size) ? o2Size : void 0) ?? own.find((label) => label.size)?.size ?? (sizes.length === 1 ? sizes[0] : void 0);
+    return { ...title && { title }, ...size && { size: size.slice(0, 24) } };
+  }
+  function pdfTargets(doc, pageUrl = doc.URL) {
+    const found = [];
+    for (const element of doc.querySelectorAll("a[href], area[href], embed[src], iframe[src]:not([srcdoc]), object[data], link[type][href]")) {
+      const attribute = element.matches("object") ? "data" : element.matches("embed, iframe") ? "src" : "href";
+      const raw = element.getAttribute(attribute);
+      if (!raw?.trim() || raw.trimStart().startsWith("#")) continue;
+      try {
+        const url = new URL(raw, doc.baseURI);
+        if (!webOrigin(url.href)) continue;
+        const type = element.getAttribute("type")?.split(";")[0].trim().toLowerCase();
+        if (!/\.pdf$/i.test(url.pathname) && type !== "application/pdf" && !/\.pdf$/i.test(element.getAttribute("download") ?? "") && !isPdfAsset(element, url, pageUrl)) continue;
+        url.hash = "";
+        found.push({ element, url: url.href });
+      } catch {
+      }
+    }
+    const rows = /* @__PURE__ */ new Map();
+    for (const { element, url } of found) {
+      const row = element.closest("tr");
+      if (row) rows.set(row, (rows.get(row) ?? /* @__PURE__ */ new Set()).add(url));
+    }
+    const plain = /* @__PURE__ */ new Map();
+    const plainRow = (row, url) => {
+      if (!plain.has(row)) plain.set(row, !row.querySelector("tr") && Array.from(row.querySelectorAll("a[href], area[href]")).every((link) => {
+        try {
+          const other = new URL(link.getAttribute("href"), doc.baseURI);
+          other.hash = "";
+          return other.href === url;
+        } catch {
+          return false;
+        }
+      }));
+      return plain.get(row);
+    };
+    const targets = /* @__PURE__ */ new Map();
+    for (const { element, url } of found) {
+      const row = element.closest("tr");
+      const target = { url, ...describe(element, !row || rows.get(row).size === 1, !!row && plainRow(row, url)) };
+      const known = targets.get(url);
+      if (!known || !known.title && (target.title || !known.size && target.size)) targets.set(url, target);
+    }
+    return [...targets.values()];
+  }
+  function sizeBytes(size) {
+    const match = size?.match(wholeSize);
+    if (!match) return void 0;
+    const value = Number(match[1].replace(/[ \u00a0]/g, "") + (match[2] ? "." + match[2] : ""));
+    const unit = match[3].toUpperCase();
+    const base = unit.includes("I") ? 1024 : 1e3;
+    return value * base ** "BKMG".indexOf(unit[0]);
+  }
+  function normalizeTargets(pdfs) {
+    const unique = /* @__PURE__ */ new Map();
+    for (const entry of pdfs ?? []) {
+      const target = typeof entry === "string" ? { url: entry } : entry;
+      if (!unique.has(target.url)) unique.set(target.url, target);
+    }
+    return [...unique.values()];
+  }
+  function addressName(address) {
+    let name = new URL(address).pathname.split("/").pop() ?? "";
+    try {
+      name = decodeURIComponent(name);
+    } catch {
+    }
+    return /\.pdf$/i.test(name) ? clean(name.replace(/\.pdf$/i, "")) || void 0 : void 0;
+  }
+  function pdfName(address, title) {
+    let name = title ?? new URL(address).pathname.split("/").pop() ?? "";
+    if (!title) try {
+      name = decodeURIComponent(name);
+    } catch {
+    }
+    const stem = name.replace(/\.pdf$/i, "").replace(/[^\p{L}\p{N} _()-]/gu, "_").slice(0, title ? 120 : 64).trim();
+    return (stem && !/^(con|prn|aux|nul|com\d|lpt\d)$/i.test(stem) ? stem : "dokument") + ".pdf";
+  }
+  var fileLimit = 32 * 1024 * 1024;
+  var archiveLimit = 96 * 1024 * 1024;
+  async function readPdf(address, remaining, signal, progress) {
+    if (!remaining) return "ZIP je pln\xFD, st\xE1hn\u011Bte zvl\xE1\u0161\u0165";
+    const limit = Math.min(fileLimit, remaining);
+    const controller = new AbortController();
+    const cancel = () => controller.abort();
+    signal.throwIfAborted();
+    signal.addEventListener("abort", cancel, { once: true });
+    const timer = setTimeout(cancel, 3e4);
+    try {
+      const response = await fetch(address, {
+        credentials: "omit",
+        redirect: "error",
+        referrerPolicy: "no-referrer",
+        cache: "no-store",
+        signal: controller.signal
+      });
+      if (response.status !== 200 || !response.body) return "Nedostupn\xE9 (HTTP " + response.status + ")";
+      const tooLarge = limit < fileLimit ? "P\u0159ekro\u010Den limit ZIPu, st\xE1hn\u011Bte zvl\xE1\u0161\u0165" : "Soubor p\u0159esahuje 32 MiB";
+      const length = Number(response.headers.get("Content-Length")) || void 0;
+      if (length && length > limit) return tooLarge;
+      const reader = response.body.getReader();
+      const chunks = [];
+      let size = 0;
+      for (; ; ) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > limit) return tooLarge;
+        chunks.push(value);
+        progress?.(size, length);
+      }
+      const blob = new Blob(chunks, { type: "application/pdf" });
+      if (await blob.slice(0, 5).text() !== "%PDF-" || !(await blob.slice(-1024).text()).includes("%%EOF")) {
+        return "Neplatn\xFD nebo ne\xFApln\xFD PDF soubor";
+      }
+      return blob;
+    } catch {
+      return controller.signal.aborted ? "Vypr\u0161el \u010Dasov\xFD limit" : "Sta\u017Een\xED selhalo nebo do\u0161lo k p\u0159esm\u011Brov\xE1n\xED";
+    } finally {
+      controller.abort();
+      clearTimeout(timer);
+      signal.removeEventListener("abort", cancel);
+    }
+  }
+  return __toCommonJS(core_exports);
+})();
+;
+(()=>{
+const {pdfTargets,pdfName,addressName,sizeBytes,readPdf,archiveLimit}=axoPDFCore, $=id=>root.getElementById(id),list=$('list'),find=root.querySelector('input[type=search]'), native=location.protocol==='chrome-extension:',tabId=Number(new URLSearchParams(location.search).get('tab'))
+const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+const down=icon('M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5'),open=icon('M14 3h7v7m0-7L10 14M10 5H4v15h15v-6'),zip=icon('M3 4h18v5H3zM5 9v11h14V9M10 13h4')
+$('refresh').innerHTML=icon('M3 5v6h6M21 19v-6h-6M3 11a9 9 0 0 1 16-5M21 13a9 9 0 0 1-16 5')
+$('find').insertAdjacentHTML('afterbegin',icon('M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0'))
+const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase(),name=d=>d.title||addressName(d.url)||'PDF bez názvu',say=t=>$('status').textContent=t
+let docs=[],shown=[],selected=new Set(),busy=false,job,source='https://www.o2.cz/osobni/ceniky-a-dokumenty'
+const chosen=()=>docs.filter(d=>selected.has(d.url))
+function controls(){
+ let n=selected.size,m=shown.filter(d=>selected.has(d.url)).length,filtered=!!find.value.trim()
+ $('all').checked=!!shown.length&&m===shown.length;$('all').indeterminate=m>0&&m<shown.length;$('all').disabled=busy||!shown.length
+ $('count').textContent=(filtered?shown.length+' z ':'')+docs.length+' '+(docs.length===1?'dokument':docs.length>=2&&docs.length<5?'dokumenty':'dokumentů')
+ const bytes=chosen().map(d=>sizeBytes(d.size))
+ $('total').textContent=n?'Vybráno '+n+(n>m?' · '+(n-m)+' mimo filtr':'')+(bytes.every(Number.isFinite)?' · '+(bytes.reduce((a,b)=>a+b,0)/1e6).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' MB':''):''
+ $('clear').hidden=!n||busy
+ const single=(n||shown.length)===1
+ $('batch').innerHTML=(single?down:zip)+(n?'Stáhnout vybrané':filtered?'Stáhnout zobrazené':'Stáhnout vše')+(single?'':' (ZIP)')
+ $('batch').disabled=busy||!(n||shown.length);$('refresh').disabled=busy;find.disabled=busy;$('cancel').hidden=!job
+ for(let d of shown){d.check.disabled=d.btn.disabled=busy;d.check.checked=selected.has(d.url);d.row.classList.toggle('chosen',d.check.checked)}
+}
+function draw(){
+ const query=fold(find.value.trim())
+ shown=docs.filter(d=>fold(name(d)).includes(query));list.replaceChildren()
+ for(const d of shown){
+ const row=d.row=document.createElement('div');row.className='row'
+ row.innerHTML='<input type="checkbox"><label class="name"><svg viewBox="0 0 26 28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 15V3h12l6 6v6M16 3v6h6M4 23v2h18v-2"/><text x="13" y="21" text-anchor="middle" fill="currentColor" stroke="none" font-size="10" font-weight="700">PDF</text></svg><span><small></small></span></label><span class="size"></span><div class="actions"><a target="_blank" rel="noopener noreferrer" title="Otevřít PDF">'+open+'</a><button title="Stáhnout PDF">'+down+'</button></div>'
+ const input=d.check=row.querySelector('input');input.id='doc'+list.childElementCount
+ row.querySelector('label').htmlFor=input.id;row.querySelector('span').prepend(name(d));row.querySelector('.size').textContent=d.size||'—'
+ const a=row.querySelector('a');a.href=d.url;a.setAttribute('aria-label','Otevřít '+name(d))
+ d.btn=row.querySelector('button');d.btn.setAttribute('aria-label','Stáhnout '+name(d));d.btn.onclick=()=>download([d])
+ input.onchange=()=>{if(input.checked)selected.add(d.url);else selected.delete(d.url);controls()}
+ list.append(row);mark(d,d.msg,d.error)
+ }
+ if(!shown.length)list.innerHTML='<div class="empty">'+(docs.length?'Žádný dokument neodpovídá hledání.':'Na stránce nebyly nalezeny žádné PDF dokumenty.')+'</div>'
+ controls()
+}
+function mark(d,msg='',error=false){d.msg=msg;d.error=error;const el=d.row.querySelector('small');el.hidden=!msg;el.textContent=msg;el.className=error?'err':''}
+function load(data,msg){
+ if(source!==data.source)selected.clear()
+ source=data.source;docs=data.docs;selected=new Set(docs.filter(d=>selected.has(d.url)).map(d=>d.url))
+ const u=new URL(source);$('host').textContent=u.host.replace(/^www\./,'')+u.pathname
+ $('intro').hidden=true;$('results').hidden=false
+ say(msg);draw();find.focus({preventScroll:true})
+}
+async function scan(){
+ if(busy)return
+ const initial=!$('intro').hidden
+ $('intro').setAttribute('aria-busy','true');$('start').disabled=true;$('notice').textContent=''
+ $('start').querySelector('span').textContent='Hledám PDF…'
+ busy=true;controls();say('Načítám dokumenty…')
+ try{
+ if(initial&&!native){load({source,docs:[{"url": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-zakladnich-sluzeb/platnost-od-28.-12.-2026/Cenik_zakladnich_sluzeb_28_12_2026.pdf?_linka=a1697027", "title": "Ceník základních služeb", "size": "1021 kB"}, {"url": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-volitelnych-sluzeb/platnost-od-1.-12.-2026/Cenik_volitelnych_sluzeb_01_12_2026.pdf?_linka=a1625589", "title": "Ceník volitelných služeb", "size": "660 kB"}, {"url": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-predplacenych-sluzeb/platnost-od-1.-12.-2026/Cenik_predplacenych_sluzeb_01_12_2026.pdf?_linka=a1625591", "title": "Ceník předplacených služeb", "size": "297 kB"}, {"url": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-predplacene-sluzby-oneplay/platnost-od-15.-5.-2025/Cenik_predplacene_sluzby_Oneplay_15_05_2025.pdf?_linka=a1200349", "title": "Ceník předplacené služby Oneplay", "size": "172 kB"}, {"url": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-mobilnich-telefonu-a-dalsich-zarizeni/platnost-od-29-12-2026/cenik_hw_z1_ext-2026-12-29_05-30.pdf?_linka=a1697113", "title": "Veřejný ceník mobilních telefonů a dalších zařízení", "size": "525 kB"}, {"url": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-zarizeni-a-prislusenstvi-pro-pevnou-linku-internet-a-televizi/platnost-od-16.-12.-2026/Cenik_fixniho_zarizeni_a_prislusenstvi_16_12_2026.pdf?_linka=a1693565", "title": "Ceník zařízení a příslušenství pro pevnou linku, internet a televizi", "size": "366 kB"}, {"url": "https://www.o2.cz/osobni/-a127645?field=data&_linka=a1192985", "title": "Všeobecné podmínky poskytování služeb", "size": "346 kB"}, {"url": "https://www.o2.cz/osobni/-a49130?field=data&_linka=a1192991", "title": "Všeobecné podmínky pro poskytování O2 předplacené služby", "size": "231 kB"}, {"url": "https://www.o2.cz/osobni/-a287333?field=data&_linka=a1204479", "title": "Všeobecné obchodní podmínky pro předplacenou audiovizuální službu Oneplay", "size": "226 kB"}, {"url": "https://www.o2.cz/osobni/-a175169?field=data&_linka=a1494465", "title": "Nákupní řád O2 eShopu", "size": "117 kB"}, {"url": "https://www.o2.cz/osobni/-a21735?field=data&_linka=a1204433", "title": "Reklamační řád", "size": "75 kB"}, {"url": "https://www.o2.cz/osobni/-a102514?field=data&_linka=a1494469", "title": "Obchodní podmínky pro poskytování služby O2 Smart Box", "size": "153 kB"}, {"url": "https://www.o2.cz/osobni/-a91527?field=data&_linka=a1236983", "title": "Informace o paušálních náhradách", "size": "70 kB"}, {"url": "https://www.o2.cz/osobni/-a127647?field=data&_linka=a453616", "title": "Poučení o registrech sdružení SOLUS", "size": "115 kB"}, {"url": "https://www.o2.cz/osobni/-a127649?field=data&_linka=a1236985", "title": "Seznam zemí pro SMS na zahraniční čísla", "size": "207 kB"}, {"url": "https://www.o2.cz/osobni/-a15962?field=data&_linka=a245958", "title": "Informace o zpracování osobních údajů pro zákazníky produktu Pojištění chytrých zařízení", "size": "127 kB"}, {"url": "https://www.o2.cz/osobni/-a152469?field=data&_linka=a533034", "title": "Detailní podmínky využití akce „Set-top box zdarma za sledování O2 TV“", "size": "116 kB"}, {"url": "https://www.o2.cz/osobni/-a314881?field=data&_linka=a1195787", "title": "Informace o přístupnosti služeb elektronických komunikací", "size": "339 kB"}, {"url": "https://www.o2.cz/osobni/-a372013?field=data&_linka=a1376831", "title": "Pravidla výhody Výhodně k tarifu slevové kupóny", "size": "69 kB"}, {"url": "https://www.o2.cz/osobni/-a445361?field=data&_linka=a1553473", "title": "Podmínky uplatnění slevy 200 Kč", "size": "33 kB"}, {"url": "https://www.o2.cz/osobni/-a461845?field=data&_linka=a1619669", "title": "Pravidla Black Friday 2026", "size": "47 kB"}, {"url": "https://www.o2.cz/osobni/-a459393?field=data&_linka=a1619663", "title": "Pravidla marketingové akce Vánoce 2026", "size": "47 kB"}, {"url": "https://www.o2.cz/osobni/-a461819?field=data&_linka=a1625317", "title": "Pravidla akce Adventní kalendář 2026", "size": "282 kB"}, {"url": "https://www.o2.cz/osobni/-a459357?field=data&_linka=a1611291", "title": "Podmínky akce 500Kč zpět na roamingový balíček na Mauriciu a Maledivách", "size": "223 kB"}, {"url": "https://www.o2.cz/osobni/-a459367?field=data&_linka=a1611303", "title": "Podmínky akce 500Kč zpět na roamingový balíček placený kartou na Mauriciu a Maledivách", "size": "217 kB"}, {"url": "https://www.o2.cz/osobni/-a441183?field=data&_linka=a1594131", "title": "Pravidla akce Doporuč kamaráda", "size": "57 kB"}, {"url": "https://www.o2.cz/osobni/-a407981?field=data&_linka=a1489211", "title": "Pravidla akce Letní kalendář 2026", "size": "56 kB"}, {"url": "https://www.o2.cz/osobni/-a406385?field=data&_linka=a1480195", "title": "Pravidla akce O₂ Beam za 1 Kč za dobití kreditu", "size": "174 kB"}, {"url": "https://www.o2.cz/osobni/-a406317?field=data&_linka=a1479595", "title": "Podmínky akce 200Kč zpět na roamingový balíček na MS 2026", "size": "55 kB"}, {"url": "https://www.o2.cz/osobni/-a406319?field=data&_linka=a1479599", "title": "Podmínky akce 200Kč zpět na roamingový balíček placený kartou na MS 2026", "size": "54 kB"}, {"url": "https://www.o2.cz/osobni/-a342819?field=data&_linka=a1276665", "title": "Pravidla akce Zimní odměny", "size": "33 kB"}, {"url": "https://www.o2.cz/osobni/-a372159?field=data&_linka=a1444343", "title": "Pravidla akce Kalendář překvapení v aplikaci Moje O₂", "size": "261 kB"}, {"url": "https://www.o2.cz/osobni/-a245923?field=data&_linka=a1371441", "title": "Pravidla akce Eco bonus 2026", "size": "108 kB"}, {"url": "https://www.o2.cz/osobni/-a127682?field=data&_linka=a1387635", "title": "Pravidla marketingové akce Vánoce 2025", "size": "300 kB"}, {"url": "https://www.o2.cz/osobni/-a198407?field=data&_linka=a722313", "title": "Podmínky akce Sleva 200 Kč na vybrané tarify NEO+", "size": "118 kB"}, {"url": "https://www.o2.cz/osobni/-a189317?field=data&_linka=a723235", "title": "Pravidla vánoční akce 2023", "size": "133 kB"}, {"url": "https://www.o2.cz/osobni/-a181103?field=data&_linka=a657623", "title": "Podmínky akce Internet za 1 Kč měsíčně na 6 měsíců", "size": "120 kB"}, {"url": "https://www.o2.cz/osobni/-a171449?field=data&_linka=a616019", "title": "Pravidla Soutěž o PlayStation 5", "size": "138 kB"}, {"url": "https://www.o2.cz/osobni/-a149802?field=data&_linka=a1484639", "title": "Pravidla Unity", "size": "253 kB"}, {"url": "https://www.o2.cz/osobni/-a87898?field=data&_linka=a431056", "title": "Sklo za 1 Kč - podmínky akce", "size": "261 kB"}, {"url": "https://www.o2.cz/osobni/-a46938?field=data&_linka=a203956", "title": "Podmínky akce Doporuč a získej", "size": "144 kB"}, {"url": "https://www.o2.cz/osobni/-a38244?field=data&_linka=a203957", "title": "Pravidla akce Doporuč a získej", "size": "144 kB"}, {"url": "https://www.o2.cz/osobni/-a76254?field=data&_linka=a297698", "title": "Pravidla akce Sleva 50 % na vybraná příslušenství Sony", "size": "129 kB"}, {"url": "https://www.o2.cz/osobni/-a243245?field=data&_linka=a886573", "title": "Podmínky pro získaní slev na novou a stávající službu.", "size": "91 kB"}, {"url": "https://www.o2.cz/osobni/-a127685?field=data&_linka=a453741", "title": "Všeobecné podmínky pro poskytování služeb elektronických komunikací účinné od 15. 9. 2018", "size": "744 kB"}, {"url": "https://www.o2.cz/osobni/-a127686?field=data&_linka=a453743", "title": "Ceník základních a volitelných služeb O2 Mobilní hlasová služba a O2 Mobilní internetové připojení", "size": "1 MB"}, {"url": "https://www.o2.cz/osobni/-a127687?field=data&_linka=a453746", "title": "Ceník O2 Internetové připojení - základní a volitelné služby", "size": "1 MB"}, {"url": "https://www.o2.cz/osobni/-a127688?field=data&_linka=a453748", "title": "Ceník O2 Fiber", "size": "1016 kB"}, {"url": "https://www.o2.cz/osobni/-a127704?field=data&_linka=a453783", "title": "Ceník služby O2 TV", "size": "772 kB"}, {"url": "https://www.o2.cz/osobni/-a127706?field=data&_linka=a453788", "title": "Ceník O2 Hlasových služeb (vnitrostátní i mezinárodní)", "size": "1 MB"}, {"url": "https://www.o2.cz/osobni/-a127707?field=data&_linka=a453790", "title": "Ceník O2 Hlasových služeb (vnitrostátní i mezinárodní) platný do 21.1.2016", "size": "1 MB"}]},'Snímek stránky · 29. 12. 2026');return}
+ if(native){
+ const [res]=await chrome.scripting.executeScript({target:{tabId},files:['capture.js']})
+ if(!res.result)throw Error()
+ load(res.result,'Načteno z otevřené karty')
+ }else{
+ const r=await fetch(source,{credentials:'omit',signal:AbortSignal.timeout(12000)})
+ if(!r.ok)throw Error()
+ const doc=document.implementation.createHTMLDocument(''),base=doc.createElement('base')
+ base.href=r.url;doc.head.append(base);doc.body.innerHTML=await r.text()
+ load({source:r.url,docs:pdfTargets(doc,r.url)},'Aktualizováno')
+ }
+ }catch{if(initial)$('notice').textContent='Stránku se nepodařilo načíst. Otevři ji znovu a klikni na ikonu AXO.';else say(native?'Otevři webovou stránku a klikni na ikonu AXO v rozšířeních.':'Živé načtení se nezdařilo. Pro sběr z karty použij rozšíření AXO.')}
+ finally{busy=false;controls();$('intro').setAttribute('aria-busy','false');$('start').disabled=false;$('start').querySelector('span').textContent='Načíst PDF ze stránky'}
+}
+function save(blob,filename){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+async function download(items){
+ if(busy||!items.length)return
+ busy=true;job=new AbortController();controls()
+ const files=[],names=new Set(),done=[];let left=archiveLimit,i=0
+ try{
+ if(native){
+ const origins=[...new Set(items.map(d=>{const u=new URL(d.url);return u.protocol+'//'+u.hostname+'/*'}))]
+ if(!await chrome.permissions.request({origins})){say('Přístup nebyl povolen. PDF můžeš otevřít v nové kartě.');return}
+ }
+ for(const d of items){
+ if(job.signal.aborted)break
+ say('Stahuji '+(++i)+' z '+items.length);mark(d,'Stahuji…')
+ const blob=await readPdf(d.url,left,job.signal,(n,t)=>mark(d,t?Math.round(n/t*100)+' %':Math.ceil(n/1000)+' kB'))
+ if(job.signal.aborted){mark(d,'Zastaveno');break}
+ if(typeof blob==='string'){mark(d,blob,true);continue}
+ let file=pdfName(d.url,d.title),key=file,j=1
+ while(names.has(key.toLowerCase()))key=file.slice(0,-4)+' ('+(++j)+').pdf'
+ names.add(key.toLowerCase());left-=blob.size;done.push(d)
+ if(items.length===1)save(blob,key);else files.push([key,new Uint8Array(await blob.arrayBuffer())])
+ mark(d,'Připraveno')
+ }
+ if(job.signal.aborted){done.forEach(d=>mark(d,''));say('Stahování zastaveno.');return}
+ if(files.length)save(picZip(files),'AXO-dokumenty.zip')
+ done.forEach(d=>mark(d,'Staženo'))
+ say('Staženo '+done.length+' z '+items.length+(done.length<items.length?native?' · Podrobnosti u dokumentů.':' · Pro weby s omezením přístupu použij rozšíření.':''))
+ }catch{say('Stažení se nezdařilo. Zkus otevřít dokument v nové kartě.')}
+ finally{busy=false;job=null;controls()}
+}
+$('cancel').onclick=()=>job?.abort();$('refresh').onclick=scan;find.oninput=()=>{list.scrollTop=0;draw()}
+$('clear').onclick=()=>{selected.clear();controls()}
+$('all').onchange=()=>{for(const d of shown)if($('all').checked)selected.add(d.url);else selected.delete(d.url);controls()}
+$('batch').onclick=()=>download(selected.size?chosen():shown)
+const sizing=new ResizeObserver(()=>{const h=list.clientHeight;list.style.setProperty("--row",Math.floor(h/Math.max(1,Math.floor(h/56)))+"px")});sizing.observe(list)
+$('start').onclick=scan
+function address(url){
+ const u=new URL(url)
+ if(!['http:','https:'].includes(u.protocol))throw Error()
+ $('target').textContent=u.host.replace(/^www\./,'')+u.pathname
+ $('start').disabled=false
+}
+const leave=new MutationObserver(()=>{
+ if(host.isConnected)return
+ leave.disconnect();sizing.disconnect();job?.abort()
+ if(urlText&&urlText.data===sourceLabel)urlText.data=before
+})
+leave.observe(app,{childList:true})
+if(native)chrome.tabs.get(tabId).then(tab=>address(tab.url)).catch(()=>{
+ $('target').textContent='Stránka není dostupná'
+ $('notice').textContent='Otevři webovou stránku a klikni na ikonu AXO v rozšířeních.'
+})
+else address(source)
+})()
+
+}
+function placeholder(n){if(n==='PDF')return axoPdf();if(n==='QR')return axoQR();app.innerHTML=`<div class="intro"><h1>${n}</h1><p>Tato obrazovka zatím není navržena.</p><button onclick="home()">Zpět domů</button></div>`}function intro(){app.innerHTML=`<div class="intro pi-start"><div class="pi-glow"><span class="pi-glow-ring" aria-hidden="true"></span><span class="pi-glow-ring" aria-hidden="true"></span><div class="panel hero"><div class="pi-copy"><small>PAGE INSPECTOR</small><h1>Poznej svou stránku</h1><p>Prozkoumej obsah, strukturu a technická data<br>aktuální webové stránky na jednom místě.</p><button class="primary" type="button" onclick="run(this)">
   <span class="pi-dots" aria-hidden="true">${[0.4,1.8,0.9,1.45,0.16,2.1,1.3,0.65,1.6,0.34,2,1.1,0.75,1.52,0.2].map((delay,i)=>`<i style="left:${5+i*6.4}%;animation-delay:-${delay}s"></i>`).join('')}</span>
   <span class="pi-action">Spustit analýzu<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 12h16"/><path pathLength="1" d="m13 5 7 7-7 7"/></svg></span>
   <span class="pi-progress">Analyzuji…</span>
@@ -16516,7 +16892,7 @@ function responsiveViews(){
  }))
 }
 
-function openInspectorLink(){if(location.hash==='#qr'){axoQR();return true}
+function openInspectorLink(){if(location.hash==='#pdf'){axoPdf();return true}if(location.hash==='#qr'){axoQR();return true}
   if(location.hash==='#konvertor'){picTool('convert',[...picked]);return true}
   const target = new Map([['#prehled','Přehled'],['#nahledy','Responzivní náhledy'],['#ceny','Ceny a nabídky'],['#obrazky','Obrázky'],['#nadpisy','Nadpisy'],['#odkazy','Odkazy a CTA'],['#metadata','Metadata'],['#og-social','OG Social']]).get(location.hash);
   if (!target) return false;
