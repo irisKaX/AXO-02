@@ -226,6 +226,8 @@ export function evaluate(reference, state, snapshot, report, probes = null) {
     const row = {
       id: claim.id, kind: claim.kind, expected: claim.expected, difficulty: claim.difficulty,
       ...(claim.kind === "amount" ? { price: { html: claim.html?.value ?? null, sd: claim.sd?.value ?? null } } : {}),
+      // The same tariff offer shown on more pages shares one key.
+      ...(claim.kind === "amount" && claim.sd ? { offerKey: `${flat(product?.sd)} · ${flat(claim.sd.offer)}` } : {}),
     };
     const answer = answers(claim, product, snapshot, report, index);
     for (const hit of answer.hits) used.add(hit.id);

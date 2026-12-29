@@ -16,6 +16,12 @@ export function unique(runs, name) {
   });
 }
 
+/** Amounts of one tariff offer counted once, however many pages show it. */
+export function uniqueOffers(rows) {
+  const offers = groupBy(rows.filter((row) => row.kind === "amount"), (row) => row.offerKey ?? row.id);
+  return [...offers].map(([key, list]) => ({ ...list.find((row) => row.outcome === worst(list.map((r) => r.outcome))), id: key, shown: list.length }));
+}
+
 const columns = ["Pokrytí rozhodnutelných", "Přesnost rozhodnutí", "Falešné shody", "Falešné chyby", "Zbytečné UNKNOWN", "Opomenuto", "Oprávněné UNKNOWN", "Neurčité bez výsledku", "Duplicity", "Změna webu"];
 const values = (s) => [ratio(s.coverage), ratio(s.precision), s.falseMatch, s.falseError, s.needlessUnknown, s.omitted, s.justifiedUnknown, s.silent, s.duplicates, s.pageChanged];
 
@@ -89,6 +95,9 @@ export function renderMarkdown(output) {
       const settled = good.filter((run) => run.state === "settled");
       const kinds = [...groupBy(unique(settled, name), (row) => row.kind)];
       out.push("### Podle druhu údaje, ustálená stránka", table(["Druh", "ID", ...columns], kinds.map(([kind, rows]) => { const s = summarize(rows); return [kind, s.claims, ...values(s)]; })));
+      const offers = uniqueOffers(unique(settled, name));
+      const o = summarize(offers);
+      out.push("### Unikátní nabídky, ustálená stránka", `Stejný tarif na více stránkách se počítá jednou. Cenových údajů ${offers.reduce((n, row) => n + row.shown, 0)}, unikátních nabídek ${o.claims}, z toho na více stránkách ${offers.filter((row) => row.shown > 1).length}.`, table(["Nabídky", ...columns], [[o.claims, ...values(o)]]));
       const split = [["ladicí stránky", settled.filter((r) => !r.holdout)], ["nezávislá kontrola", settled.filter((r) => r.holdout)]];
       out.push("### Ladicí a kontrolní stránky, ustálený stav", table(["Skupina", "ID", ...columns], split.map(([label, list]) => { const s = summarize(unique(list, name)); return [label, s.claims, ...values(s)]; })));
     }

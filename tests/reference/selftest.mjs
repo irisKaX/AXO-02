@@ -8,7 +8,7 @@ import { ROOT, analyzeSnapshot, loadAnalyzer, loadCollector } from "./lib/candid
 import { classify, compareRows, evaluate, ratio, summarize } from "./lib/evaluate.mjs";
 import { probe } from "./lib/probe.mjs";
 import { loadPages } from "./lib/reference.mjs";
-import { renderMarkdown } from "./lib/render.mjs";
+import { renderMarkdown, uniqueOffers } from "./lib/render.mjs";
 
 const BASE = process.env.AXO_REFERENCE_BASE ?? "git:0745cf2418ae9b0798190bdc8e7e9548221633e1";
 const item = CASES.find((c) => c.page === "control-campaign");
@@ -116,4 +116,11 @@ test("every stored page reference is valid and holds out at least one page", asy
   assert.ok(pages.length >= 15);
   assert.ok(pages.some((page) => page.holdout));
   assert.ok(ROOT);
+});
+
+test("the same tariff offer on two pages counts as one offer with the worse outcome", () => {
+  const row = (id, offerKey, outcome) => ({ id, kind: "amount", offerKey, outcome, expected: "match", duplicates: 0 });
+  const offers = uniqueOffers([row("a.x", "Tarif · běžná cena", "correct"), row("b.x", "Tarif · běžná cena", "omitted"), row("a.y", "Tarif · cena v balíčku", "correct")]);
+  assert.deepEqual(offers.map((o) => [o.shown, o.outcome]), [[2, "omitted"], [1, "correct"]]);
+  assert.deepEqual(summarize(offers).coverage, { numerator: 1, denominator: 2 });
 });
