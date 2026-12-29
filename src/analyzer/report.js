@@ -153,6 +153,7 @@ export function context(request) {
     evidence: [],
     results: [],
     visiblePrices: [],
+    visibleWithoutAmount: [],
     visibleCoverage: {},
     sections: {},
     totals: { PASS: 0, FAIL: 0, UNKNOWN: 0, NOT_APPLICABLE: 0 },

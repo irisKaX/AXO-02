@@ -321,6 +321,131 @@ test("a price tag stays a price when its line adds what it pays for", async () =
   assert.equal(only(report, 1813).period.normalized, null, "the data come monthly, not the price");
 });
 
+// ------------------------------- the example of 29 December 2026 and a notice
+const HALVES = [
+  ["Kinovka Klid", 199, null],
+  ["Kinovka Velká Zábava", 399, 349],
+  ["Kinovka Velký Sport", 599, 499],
+  ["Kinovka Vše", 799, 699],
+];
+const halves = (over = {}) =>
+  HALVES.map(([name, alone, together]) => {
+    const [a, b] = over[name] ?? [alone, together];
+    return card(name, prices(box(a + " Kč", "samostatně"), box(b ? b + " Kč" : "Výhodněji", "v O₂ Spolu")));
+  }).join("");
+const question = (q, a, opened) =>
+  `<div class="faq d3-faq"><h3><button aria-expanded="${!!opened}" aria-controls="a1">${q}</button></h3><div id="a1" class="d3-faq__answer" ${opened ? "" : "hidden"}>${a}</div></div>`;
+const notice = (opened) =>
+  question(
+    "Kolik bude stát Kinovka od 1. února 2027?",
+    `<p>Od 1. února 2027 se mění běžné ceny.</p><table><thead><tr><th scope="col">Tarif</th><th scope="col">Stávající cena</th><th scope="col">Nová cena od 1. 2. 2027</th><th scope="col">Cena v O₂ Spolu</th></tr></thead><tbody><tr><td>Kinovka Klid</td><td>199 Kč</td><td>249 Kč</td><td>–</td></tr><tr><td>Kinovka Velká Zábava</td><td>399 Kč</td><td>449 Kč</td><td>399 Kč</td></tr></tbody></table>`,
+    opened,
+  );
+const at = (time) => async (tab) => {
+  const snapshot = await collect(tab, collector.script);
+  snapshot.time = time;
+  return analyzeSnapshot(analyzer, snapshot);
+};
+const DECEMBER = "2026-12-29T11:00:00Z",
+  EVE = "2027-01-31T22:59:59.999Z",
+  MIDNIGHT = "2027-01-31T23:00:00Z"; // Europe/Prague
+const shownCard = (report, name, mode = "standalone") =>
+  report.visiblePrices.find((v) => v.current && v.product.name === name && v.variant.mode === mode);
+const faqOf = (item) => item.comparisons.filter((c) => c.source === "faq").map((c) => [c.status, c.reasonCode, Number(c.declared)]);
+
+test("seven visible prices are read and the word instead of an eighth is kept", async () => {
+  for (const extra of ["", notice(false), notice(true)]) {
+    const report = await open(page("Kinovka", halves() + extra), at(DECEMBER));
+    assert.deepEqual(
+      current(report).map((x) => [x[0], x[1], x[3]]),
+      HALVES.flatMap(([n, a, b]) => [[n, "standalone", a], ...(b ? [[n, "o2-spolu", b]] : [])]),
+    );
+    assert.deepEqual(
+      report.visibleWithoutAmount.map((w) => [w.product.name, w.variant.mode, w.text, w.amount]),
+      [["Kinovka Klid", "o2-spolu", "Výhodněji", null]],
+    );
+  }
+});
+test("a number for a variant without a visible amount is recorded apart", async () => {
+  const faq = question("Kolik stojí Kinovka v balíčku?", "<p>S O₂ Spolu:</p><p>Kinovka Klid – 187 Kč</p>", true);
+  const report = await open(page("Kinovka", halves() + faq), at(DECEMBER));
+  assert.deepEqual(report.visibleWithoutAmount.map((w) => w.stated.map((s) => [s.source, Number(s.declared), s.reasonCode])), [[["faq", 187, "NO_VISIBLE_AMOUNT"]]]);
+  assert.deepEqual(faqOf(shownCard(report, "Kinovka Klid")), [], "another variant is no difference");
+});
+for (const opened of [false, true]) {
+  const state = opened ? "open" : "folded";
+  test(`an announced price is no difference until its day comes (${state} FAQ)`, async () => {
+    for (const time of [DECEMBER, EVE]) {
+      const report = await open(page("Kinovka", halves() + notice(opened)), at(time));
+      const klid = shownCard(report, "Kinovka Klid");
+      assert.equal(Number(klid.amount), 199);
+      assert.deepEqual(faqOf(klid), [["PASS", "STATED_PRICE", 199], ["INFO", "ANNOUNCED_PRICE", 249]]);
+      const news = klid.comparisons.find((c) => c.reasonCode === "ANNOUNCED_PRICE");
+      assert.deepEqual([news.validFrom, news.place], ["2027-02-01", "Nová cena od 1. 2. 2027"]);
+      assert.deepEqual(faqOf(shownCard(report, "Kinovka Velká Zábava", "o2-spolu")), [["UNKNOWN", "UNCERTAIN_VALIDITY", 399]]);
+      assert.ok(report.visiblePrices.every((v) => v.comparisons.every((c) => c.status !== "FAIL")));
+    }
+  });
+  test(`from that midnight on the card is compared with the new price (${state} FAQ)`, async () => {
+    const stale = shownCard(await open(page("Kinovka", halves() + notice(opened)), at(MIDNIGHT)), "Kinovka Klid");
+    assert.equal(Number(stale.amount), 199, "the card stays the reference");
+    assert.deepEqual(faqOf(stale), [["INFO", "PAST_PRICE", 199], ["FAIL", "STATED_PRICE", 249]]);
+    assert.equal(stale.comparisons.find((c) => c.status === "FAIL").difference, 50);
+    const raised = shownCard(await open(page("Kinovka", halves({ "Kinovka Klid": [249, null] }) + notice(opened)), at(MIDNIGHT)), "Kinovka Klid");
+    assert.deepEqual([Number(raised.amount), faqOf(raised)], [249, [["INFO", "PAST_PRICE", 199], ["PASS", "STATED_PRICE", 249]]]);
+  });
+}
+test("the date can stand in the question, above a list, beside the amount or nowhere", async () => {
+  const say = async (q, a, time = DECEMBER) => faqOf(shownCard(await open(page("Kinovka", halves() + question(q, a, true)), at(time)), "Kinovka Klid"));
+  const line = "<p>Kinovka Klid – 249 Kč měsíčně</p>";
+  const news = [["INFO", "ANNOUNCED_PRICE", 249]];
+  assert.deepEqual(await say("Kolik bude stát Kinovka od 1. února 2027?", line), news);
+  assert.deepEqual(await say("Jaké jsou ceny?", "<p>Od 1. 2. 2027 platí tyto ceny:</p>" + line), news);
+  assert.deepEqual(await say("Jaké jsou ceny?", "<p>Kinovka Klid – 249 Kč měsíčně od 1. 2. 2027</p>"), news);
+  assert.deepEqual(await say("Jaké jsou ceny?", "<p>Od 1. 2. 2027 bude Kinovka Klid stát 249 Kč.</p>"), news);
+  assert.deepEqual(await say("Kolik bude stát Kinovka od 1. února?", line), [["UNKNOWN", "UNCERTAIN_VALIDITY", 249]], "no year");
+  assert.deepEqual(await say("Kolik stála Kinovka?", "<p>Původní ceny:</p>" + line), [["INFO", "PAST_PRICE", 249]]);
+  assert.deepEqual(await say("Kolik stojí Kinovka?", line), [["FAIL", "STATED_PRICE", 249]]);
+  assert.deepEqual(await say("Kolik stojí Kinovka?", "<p>Kinovka Klid stojí aktuálně 249 Kč měsíčně</p>"), [["FAIL", "STATED_PRICE", 249]]);
+});
+test("a true difference of today is 50 Kč against the FAQ, the data and both", async () => {
+  const faq = question("Kolik stojí Kinovka?", "<table><thead><tr><th>Tarif</th><th>Původní cena</th><th>Aktuální cena</th><th>Úspora</th></tr></thead><tbody><tr><td>Kinovka Klid</td><td>299 Kč</td><td>249 Kč</td><td>50 Kč</td></tr></tbody></table>", false);
+  const data = [product("Kinovka Klid", [["Kinovka Klid – samostatně", 249]])];
+  for (const [html, sources] of [
+    [page("Kinovka", halves() + faq), ["faq"]],
+    [page("Kinovka", halves(), data), ["structured"]],
+    [page("Kinovka", halves() + faq, data), ["structured", "faq"]],
+  ]) {
+    const report = await open(html, at(DECEMBER));
+    const klid = shownCard(report, "Kinovka Klid");
+    assert.equal(Number(klid.amount), 199);
+    const failed = klid.comparisons.filter((c) => c.status === "FAIL");
+    assert.deepEqual(failed.map((c) => [c.source, c.difference]), sources.map((x) => [x, 50]));
+    assert.equal(report.visiblePrices.flatMap((v) => v.comparisons).filter((c) => c.status === "FAIL").length, sources.length);
+  }
+});
+test("a declared price of the future does not contradict the card of today", async () => {
+  const data = product("Kinovka Klid", [["Kinovka Klid – samostatně", 199], ["Kinovka Klid – samostatně", 249]]);
+  data.offers[0].validThrough = "2027-01-31";
+  data.offers[1].validFrom = "2027-02-01";
+  const verdict = async (time) => {
+    const klid = shownCard(await open(page("Kinovka", halves(), [data]), at(time)), "Kinovka Klid");
+    return [Number(klid.amount), klid.comparisons.filter((c) => c.field === "price" && c.status !== "UNKNOWN").map((c) => [c.status, c.difference ?? 0])];
+  };
+  assert.deepEqual(await verdict(DECEMBER), [199, [["PASS", 0]]]);
+  assert.deepEqual(await verdict(EVE), [199, [["PASS", 0]]]);
+  assert.deepEqual(await verdict(MIDNIGHT), [199, [["FAIL", 50]]]);
+});
+test("an ordinary page without a notice and a FAQ reads the card at any time", async () => {
+  for (const time of [DECEMBER, MIDNIGHT, "2030-06-01T00:00:00Z"])
+    assert.equal(current(await open(page("Kinovka", halves()), at(time))).length, 7);
+});
+test("an announced column on the page itself is not the price of today", async () => {
+  const table = "<h2>Ceník</h2><table><thead><tr><th>Tarif</th><th>Cena</th><th>Nová cena od 1. 2. 2027</th></tr></thead><tbody><tr><td>Kinovka Klid</td><td>199 Kč</td><td>249 Kč</td></tr></tbody></table>";
+  const roles = async (time) => (await open(page("Kinovka", table), at(time))).visiblePrices.map((v) => [Number(v.amount), v.role, v.current]);
+  assert.deepEqual(await roles(DECEMBER), [[199, "current", true], [249, "following", false]]);
+});
+
 // ----------------------------- four static counters of #9, now with a motion
 const animate = (tab, from, to) =>
   tab.evaluate(

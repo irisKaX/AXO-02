@@ -1,5 +1,6 @@
 import { period } from "./periods.js";
 import { conflict } from "./comparison.js";
+import { compareTime, parseCzechDate, parseDate } from "./dates.js";
 import { clean, decimal, nameKey } from "./values.js";
 
 // What a customer sees. The price of a card is an observation of its own: it is
@@ -107,6 +108,42 @@ const usage =
 const lowest = /(?:^|[^\p{L}])(?:od|už od|již od|už za|již za)\s*$/u;
 const upTo = /(?:^|[^\p{L}])(?:až|do)\s*$/u;
 const bundleWords = /(?:v|s|se|k|ve)? ?(?:balíčku |balíčkem )?o2 spolu/u;
+
+// "od 1. února 2027", "do 31. 1. 2027". Without a year the day is unknown and
+// is never completed. "od 7. měsíce" counts months of a contract, no calendar.
+const calendar =
+  /(?:^|[^\p{L}])(od|do)\s+(\d{1,2}\.\s*(?:\d{1,2}\.|\p{L}{3,12})(?:\s*\d{4})?)(?!\d)/giu;
+function datesIn(text) {
+  const found = {};
+  for (const [, word, date] of String(text ?? "").matchAll(calendar)) {
+    const full = /\d{4}$/u.test(date);
+    const value = parseCzechDate(full ? date : date + " 2024");
+    if (!value) continue;
+    found[/^od$/iu.test(word) ? "from" : "to"] = full ? value.normalized : "unknown";
+  }
+  return found.from || found.to ? found : null;
+}
+const undated = (text) => String(text ?? "").replace(calendar, " ");
+
+// future, past, current or uncertain at the time of the snapshot in Prague.
+function phase(ctx, limits) {
+  if (!limits) return "current";
+  if (limits.state) return limits.state;
+  const now = parseDate(ctx.raw.time);
+  let result = "current";
+  for (const [edge, value] of [
+    ["from", limits.from],
+    ["to", limits.to],
+    ["before", limits.before],
+  ]) {
+    if (!value) continue;
+    const at = compareTime(now, parseDate(value));
+    if (at === null) return "uncertain";
+    if (edge === "from" ? at < 0 : false) return "future";
+    if (edge === "to" ? at > 0 : edge === "before" && at >= 0) result = "past";
+  }
+  return result;
+}
 
 // Words that only describe a price. Everything else in the line is a subject of
 // its own ("SMS", "data", "telefony") and makes the amount a mention.
@@ -347,6 +384,60 @@ function underTitle(ctx, row, title, pointed) {
   return between ? null : heading;
 }
 
+// "Výhodněji / v O2 Spolu" beside a priced variant: the card offers it without
+// an amount. The words are kept, a number is never supplied from elsewhere.
+function withoutAmount(ctx, list) {
+  const found = [];
+  const seen = new Set();
+  for (const item of list) {
+    if (!item.current || item.status !== "READ" || item.kind === "table" || !item.variant.mode)
+      continue;
+    const cardId = item.product.cardId;
+    const modes = list
+      .filter((x) => x.product.cardId === cardId && x.current)
+      .map((x) => x.variant.mode);
+    let box = null;
+    for (let node = item.nodeId, i = 0; node && node !== cardId && i < 7; i++) {
+      node = ctx.raw.nodes[node]?.parentId;
+      const text = (ctx.byNode.get(node) ?? []).find(
+        (r) => typeof r.value === "string" && r.value.length <= 160 && groupOf(r) === "visible",
+      );
+      const mode =
+        text &&
+        text.value
+          .split("\n")
+          .map(modeOf)
+          .find((m) => m && !modes.includes(m));
+      if (mode) box = { node, text, mode };
+      if (box) break;
+    }
+    if (!box || ctx.masked(box.text.value)) continue;
+    const lines = box.text.value
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const at = lines.findIndex((l) => modeOf(l) === box.mode);
+    const word = lines[at - 1];
+    const key = JSON.stringify([cardId, item.product.name, box.mode]);
+    // Another amount or another label there belongs to somebody else.
+    if (!word || priced(word) || /\d/u.test(word) || modeOf(word) || seen.has(key)) continue;
+    seen.add(key);
+    found.push({
+      id: "w" + (found.length + 1),
+      product: item.product,
+      variant: { state: "present", text: lines[at], mode: box.mode },
+      text: word,
+      amount: null,
+      reasonCode: "NO_VISIBLE_AMOUNT",
+      evidenceIds: [
+        ctx.evidence(groupOf(box.text), box.text, { field: "value", excerpt: box.text.value }),
+      ],
+      stated: [],
+    });
+  }
+  return found;
+}
+
 export function observePrices(ctx) {
   const width = ctx.raw.snapshot.viewport?.width;
   const coverage = { shown: 0, notShown: {}, outsideContent: 0 };
@@ -368,7 +459,12 @@ export function observePrices(ctx) {
     const block = offer.block;
     const carded = !!offer.cardId && offer.nameStatus === "known" && !!offer.headingId;
     const words = wording(ctx, row, table ? row.table.cellId : (offer.cardId ?? block?.id));
-    const { role: spoken, from, others } = describe(ctx, row, words, table);
+    const { role: told, from, others } = describe(ctx, row, words, table);
+    // "Nová cena od 1. 2. 2027" is an announcement until that day comes.
+    const limits = datesIn(table?.variant) ?? datesIn(`${words.before} # ${words.after}`);
+    const announced = ["current", "promotional", "mention"].includes(told) && limits?.from;
+    const spoken =
+      announced && phase(ctx, { from: limits.from }) !== "current" ? "following" : told;
     // "349 Kč / měsíc za datovou SIM": an amount that opens its line and has its
     // period behind a slash is a price tag, whatever the rest of the line adds.
     const tag = !lettered(words.before) && /^\/\s*\p{L}/u.test(words.after);
@@ -414,7 +510,10 @@ export function observePrices(ctx) {
       currency: row.currency,
       from,
       role,
-      current: priceRoles.has(role) && kind !== "text",
+      // An answer in the FAQ speaks about a price, it does not offer one.
+      current: priceRoles.has(role) && kind !== "text" && !row.areas.faq,
+      ...(row.areas.faq ? { origin: "faq" } : {}),
+      ...(limits ? { validity: limits } : {}),
       period: periodOf(ctx, row, words),
       boxId: offer.boxId ?? null,
       previousId: offer.previousId ?? null,
@@ -487,6 +586,7 @@ export function observePrices(ctx) {
       }
   }
   ctx.report.visiblePrices = list;
+  ctx.report.visibleWithoutAmount = withoutAmount(ctx, list);
   ctx.report.visibleCoverage = coverage;
   return list;
 }
@@ -510,33 +610,128 @@ function introduced(ctx, row) {
   return null;
 }
 
+const present = /(?:^|[^\p{L}])(?:stávající|současn\p{L}+|aktuáln\p{L}+|nyní|dnes|teď)(?!\p{L})/iu;
+const bygone = /(?:^|[^\p{L}])(?:původní|minul\p{L}+|předchozí|dřívější|dříve)(?!\p{L})/iu;
+
+// The date in the question, in a heading or in the sentence above a list or a
+// table. A line with an amount of its own keeps its date to itself, and an
+// earlier question speaks about something else.
+function surrounding(ctx, row) {
+  let node = row.nodeId;
+  for (let depth = 0; node && depth < 14; depth++) {
+    for (const text of ctx.byNode.get(node) ?? []) {
+      const ref = text.priceRefs?.find((r) => r?.sourceId === row.occurrenceId);
+      if (typeof text.value !== "string" || !Number.isInteger(ref?.offset)) continue;
+      const parts = text.value.slice(0, ref.offset).split(/\n+|(?<=[.:?!])\s+(?=\p{Lu})/u);
+      // The last part is the beginning of the statement itself.
+      for (const line of parts.slice(0, -1).reverse()) {
+        if (!priced(line)) {
+          const limits = datesIn(line);
+          if (limits) return limits;
+          if (/:\s*$/u.test(line) && present.test(line)) return null;
+          if (/:\s*$/u.test(line) && bygone.test(line)) return { state: "past" };
+        }
+        if (/\?\s*$/u.test(line)) return null;
+      }
+    }
+    node = ctx.raw.nodes[node]?.parentId;
+  }
+  // The question is a node of its own when the answer is folded.
+  return null;
+}
+
+function columnOf(ctx, row, tables) {
+  const { tableId, column } = row.table;
+  if (!tables.has(tableId)) {
+    const columns = new Set(
+      ctx.raw.priceSources.filter((x) => x.table?.tableId === tableId).map((x) => x.table.column),
+    );
+    const starts = [...columns].map((c) => datesIn(c)?.from).filter(Boolean);
+    tables.set(tableId, {
+      starts,
+      mixed: starts.length > 0 || [...columns].some((c) => present.test(c ?? "")),
+    });
+  }
+  const table = tables.get(tableId);
+  const text = clean(undated(column)).trim();
+  if (!/^(?:\p{L}+ )?(?:cen[ay]|samostatně|(?:s|v) o2 spolu)(?: |$)/u.test(text)) return null;
+  const mode = modeOf(text);
+  if (bygone.test(text)) return { mode, limits: { state: "past" } };
+  const own = datesIn(column);
+  if (own) return { mode, limits: own };
+  if (present.test(text))
+    return { mode, limits: table.starts.length === 1 ? { before: table.starts[0] } : null };
+  // "Cena v O2 Spolu" next to an old and a new price: which one is unsaid.
+  if (table.mixed || /^nová/u.test(text)) {
+    const around = table.mixed ? null : surrounding(ctx, row);
+    return { mode, limits: around ?? { state: "uncertain" } };
+  }
+  return { mode, limits: surrounding(ctx, row) };
+}
+
+const adverbs = /(?:^|\s)(?:aktuálně|nyní|nově|dnes|teď|už|již|bude|je)(?=\s|$)/giu;
+function nameIn(before) {
+  const text = undated(before).replace(adverbs, " ").replace(/\s+/gu, " ").trim();
+  return (/^(?:tarif )?(.{2,80}?)\s*(?:[–—:-]|stojí|stát|za)$/iu.exec(text) ??
+    /^(?:stojí|stát) (?:tarif )?(.{2,80}?)$/iu.exec(text))?.[1];
+}
+
 function statements(ctx) {
   const found = [];
+  const tables = new Map();
   for (const row of ctx.raw.priceSources) {
     if (!row.areas.faq || row.amountStatus === "ambiguous" || row.kind === "range") continue;
-    const evidence = () => [
-      ctx.evidence("priceSources", row, { field: "amount", excerpt: row.raw }),
-    ];
-    const open = !shown(row, ctx.raw.snapshot.viewport?.width);
+    const add = (name, mode, limits, place) =>
+      found.push({
+        name,
+        mode,
+        row,
+        limits,
+        phase: phase(ctx, limits),
+        place,
+        open: !shown(row, ctx.raw.snapshot.viewport?.width),
+        evidence: () => [ctx.evidence("priceSources", row, { field: "amount", excerpt: row.raw })],
+      });
     if (row.table) {
-      const column = clean(row.table.column);
-      if (!row.table.row || !/^(?:stávající|současná|aktuální) cena$/u.test(column)) continue;
-      found.push({ name: row.table.row, mode: null, row, open, evidence });
+      const column = row.table.row && columnOf(ctx, row, tables);
+      if (column) add(row.table.row, column.mode, column.limits, row.table.column);
       continue;
     }
     // A hidden answer is one string without line breaks. Its own paragraph is not.
     const words = wording(ctx, row, null, true);
-    const lead = /^(?:tarif )?(.{2,80}?)\s*(?:[–—:-]|stojí)\s*$/iu.exec(words.before);
-    if (!lead || saving.test(clean(words.after)) || later.test(clean(words.after))) continue;
-    found.push({
-      name: lead[1],
-      mode: modeOf(words.after) ?? introduced(ctx, row),
-      row,
-      open,
-      evidence,
-    });
+    const name = nameIn(words.before);
+    if (!name || saving.test(clean(words.after)) || later.test(clean(undated(words.after))))
+      continue;
+    const line = `${words.before} # ${words.after}`;
+    const limits =
+      datesIn(line) ??
+      (bygone.test(line) ? { state: "past" } : present.test(line) ? null : surrounding(ctx, row));
+    add(name, modeOf(words.after) ?? introduced(ctx, row), limits, line.replace("#", row.raw));
   }
   return found;
+}
+
+// A price of another time neither confirms nor contradicts the card of today.
+const otherTimes = {
+  future: ["INFO", "ANNOUNCED_PRICE"],
+  past: ["INFO", "PAST_PRICE"],
+  uncertain: ["UNKNOWN", "UNCERTAIN_VALIDITY"],
+};
+const statedValue = (s) => ({
+  opened: s.open,
+  declared: decimal(s.row.amount),
+  currency: s.row.currency,
+  ...(s.limits?.from ? { validFrom: s.limits.from } : {}),
+  ...(s.limits?.to ? { validTo: s.limits.to } : {}),
+  place: s.place,
+  sourceId: s.row.occurrenceId,
+  evidenceIds: s.evidence(),
+});
+function gap(item, declared, currency = item.currency) {
+  const value = Number(declared) - Number(item.amount);
+  return currency === item.currency && declared !== null && Number.isFinite(value)
+    ? { visible: item.amount, difference: Math.round(value * 100) / 100 }
+    : {};
 }
 
 export function comparePrices(ctx, cards) {
@@ -555,6 +750,18 @@ export function comparePrices(ctx, cards) {
       ...(card.product?.fields.name ?? []).map((x) => x.value),
     ]);
   const faq = statements(ctx);
+  const keysOf = (item) =>
+    new Set(
+      [item.product.name, ...(names.get(item.product.headingId) ?? [])]
+        .filter((x) => typeof x === "string")
+        .map(nameKey),
+    );
+  for (const entry of report.visibleWithoutAmount) {
+    const keys = keysOf(entry);
+    for (const s of faq)
+      if (keys.has(nameKey(s.name)) && s.mode === entry.variant.mode)
+        entry.stated.push({ source: "faq", reasonCode: "NO_VISIBLE_AMOUNT", ...statedValue(s) });
+  }
   const anyDeclaration = report.entities.some((e) => ["Offer", "AggregateOffer"].includes(e.kind));
   for (const item of report.visiblePrices) {
     const rows = declared.get(item.sourceId) ?? [];
@@ -568,6 +775,9 @@ export function comparePrices(ctx, cards) {
           resultId: r.id,
           offerId: r.offerId,
           declared: r.actual?.normalized ?? null,
+          ...(r.propertyKey === "price" && r.status === "FAIL"
+            ? gap(item, r.actual?.normalized ?? null)
+            : {}),
         });
     else if (item.current)
       item.comparisons.push({
@@ -576,31 +786,32 @@ export function comparePrices(ctx, cards) {
         reasonCode: anyDeclaration ? "NO_CONFIRMED_COUNTERPART" : "NO_DECLARED_OFFER",
       });
     if (!item.current || item.status !== "READ") continue;
-    const keys = new Set(
-      [item.product.name, ...(names.get(item.product.headingId) ?? [])]
-        .filter((x) => typeof x === "string")
-        .map(nameKey),
-    );
+    const keys = keysOf(item);
     const wanted = item.variant.mode === "standalone" ? null : item.variant.mode;
     const stated = faq.filter(
       (s) => keys.has(nameKey(s.name)) && (s.mode === "standalone" ? null : s.mode) === wanted,
     );
-    const sums = new Set(stated.map((s) => compact(s.row.amount) + s.row.currency));
-    for (const s of stated)
+    // A price whose stated day has come outweighs a line without any date.
+    const now = stated.filter((s) => s.phase === "current");
+    const dated = now.filter((s) => s.limits?.from);
+    const sum = (s) => compact(s.row.amount) + s.row.currency;
+    const sums = new Set((dated.length ? dated : now).map(sum));
+    for (const s of stated) {
+      const same = decimal(s.row.amount) === item.amount && s.row.currency === item.currency;
+      const [status, reasonCode] =
+        s.phase !== "current"
+          ? otherTimes[s.phase]
+          : sums.size > 1 || !sums.has(sum(s))
+            ? ["UNKNOWN", "CONTRADICTORY_FAQ"]
+            : [same ? "PASS" : "FAIL", "STATED_PRICE"];
       item.comparisons.push({
         source: "faq",
         field: "price",
-        status:
-          sums.size > 1
-            ? "UNKNOWN"
-            : decimal(s.row.amount) === item.amount && s.row.currency === item.currency
-              ? "PASS"
-              : "FAIL",
-        reasonCode: sums.size > 1 ? "CONTRADICTORY_FAQ" : "STATED_PRICE",
-        opened: s.open,
-        declared: decimal(s.row.amount),
-        sourceId: s.row.occurrenceId,
-        evidenceIds: s.evidence(),
+        status,
+        reasonCode,
+        ...statedValue(s),
+        ...(status === "FAIL" ? gap(item, decimal(s.row.amount), s.row.currency) : {}),
       });
+    }
   }
 }

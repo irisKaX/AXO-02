@@ -1,14 +1,17 @@
 // Isolated +1 Kč on the live web, both sides, plus the HBO Max spacing check.
-//   node tests/reference/isolated.mjs [page,page]     control pages are left out
+//   node tests/reference/isolated.mjs [page,page] [--all]
+// Without --all the three original control pages are left out. Since #11 they are
+// ordinary regression pages.
 // For every confirmed pair: raising only the declared amount, or only the visible one,
 // must turn exactly that pair into a mismatch and leave every other verdict alone.
 import { collect, launch, openPage, settle } from "./lib/browser.mjs";
 import { analyzeSnapshot, loadAnalyzer, loadCollector } from "./lib/candidate.mjs";
 import { loadPages } from "./lib/reference.mjs";
 
-const only = process.argv[2]?.split(",");
+const all = process.argv.includes("--all");
+const only = process.argv.slice(2).find((a) => a !== "--all")?.split(",");
 const pages = (await loadPages(new URL("./pages/", import.meta.url), only)).filter(
-  (page) => !page.holdout,
+  (page) => all || !page.holdout,
 );
 const [collector, analyzer] = [await loadCollector("."), await loadAnalyzer(".")];
 const raise = (value) => (typeof value === "number" ? value + 1 : String(Number(value) + 1));
