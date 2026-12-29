@@ -349,3 +349,21 @@ export function checkValidity(ctx, entities) {
     }
   }
 }
+
+// An inactive declaration still gets its own report. It may only be set
+// aside when evaluating a separate, independently current alternative.
+export function applicability(ctx,id){
+ const scopes=ctx.proofs?.windows.get(id)??[]
+ const now=parseDate(ctx.raw?.time)
+ for(const scope of scopes){
+   if(scope.problem)return "uncertain"
+   for(const edge of ["start","end"]){
+    const bound=scope.bounds[edge]
+    if(bound.state==="absent")continue
+    const cmp=compareTime(now,parseDate(bound.normalized))
+    if(cmp===null)return "uncertain"
+    if(edge==="start"?cmp<0:cmp>0)return "inactive"
+   }
+ }
+ return "current"
+}

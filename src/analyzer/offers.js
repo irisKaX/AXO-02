@@ -1,3 +1,4 @@
+import { applicability } from "./validity.js";
 import { discountPairs } from "./discounts.js";
 import { conflict } from "./comparison.js";
 import { mergePeriods, period, periodRelation } from "./periods.js";
@@ -413,6 +414,24 @@ function structuredRecord(ctx, offer, byId) {
 // the declared bundle from an unlabeled offer. Absence of the label can never
 // identify the standalone price by elimination.
 const axes = ["role", "conditions", "period"];
+// Restrict elimination to a complete two-mode product with a positive
+// bundle proof, a standalone label, and no competing terms or ambiguity.
+function modePairs(ctx,html,sd){
+ if(html.length!==2||sd.length!==2||![...html,...sd].every(r=>r.eligibility==="eligible"&&!r.otherTerms&&!r.aggregate)||
+ !["blocks","priceSources","visible","additionalTexts"].every(ctx.complete))return
+ const standalone=html.find(r=>mode(r.values)==="standalone")
+ const bundle=html.find(r=>mode(r.values)==="o2-spolu")
+ const declared=sd.find(r=>mode(r.values)==="o2-spolu")
+ const ordinary=sd.find(r=>r.values.conditions.state==="absent"&&r.values.role.normalized==="regular")
+ if(!standalone||!bundle||!declared||!ordinary)return
+ const matches=new Map([[declared,bundle],[ordinary,standalone]])
+ for(const [d,h] of matches){
+ if(periodRelation(d.values.period,h.values.period)!=="equal"||
+ [d,h].some(r=>r.values.role.normalized==="promotional")||
+ [d,h].some(r=>r.values.conditions.normalized?.includes("+")))return
+ }
+ return {matches,evidenceIds:[...html,...sd].flatMap(r=>Object.values(r.values).flatMap(v=>v.evidenceIds)),modePair:true}
+}
 function candidateIndex(records) {
   // Eight projections of three semantic axes. A wildcard (*) omits an axis
   // from identity. A missing label (?) is a weaker, never contrary, match.
@@ -594,9 +613,13 @@ export function compareOffers(ctx, product, offers, sources, byId) {
     structuredRecord(ctx, o, byId),
   );
   const prices = html.filter((h) => !h.savings && h.eligibility !== "excluded");
-  const pairs = discountPairs(ctx, prices, structured);
+  const current=structured.filter(r=>applicability(ctx,r.id)==="current")
+  const inactive=new Set(current.length && prices.length && prices.every(h=>h.values.role.normalized!=="promotional"&&h.values.period.state==="absent")
+    ? structured.filter(r=>applicability(ctx,r.id)==="inactive") : [])
+  const active=structured.filter(r=>!inactive.has(r))
+  const pairs = discountPairs(ctx, prices, active)??modePairs(ctx,prices,active);
   const findHTML = candidateIndex(prices),
-    findSD = candidateIndex(structured);
+    findSD = candidateIndex(active);
   const complete = !product.uncertain && ctx.complete("priceSources");
   for (const record of [...html, ...structured]) {
     record.ids = distinct([
@@ -635,7 +658,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         ctx.evidence("blocks", null, { field: "offers" }),
         ...structured.flatMap((r) => r.values.conditions.evidenceIds),
       ]);
-    const [status, reasonCode, explanation] = verdict(ctx, key, h, sd, actual, paired, complete);
+    const [status, reasonCode, explanation] = inactive.has(sd)?["UNKNOWN","INACTIVE_OFFER","Platnost této nabídky nezahrnuje okamžik snímku."]:verdict(ctx, key, h, sd, actual, paired, complete);
     ctx.result({
       ruleId: "OFFER." + key.toUpperCase(),
       status,
@@ -652,7 +675,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         ...h?.context,
         ...sd?.context,
         paired,
-        resolution: linked ? "paired-discounts" : paired ? "explicit-context" : "unresolved",
+        resolution: linked ? (pairs.modePair?"paired-modes":"paired-discounts") : paired ? "explicit-context" : "unresolved",
       },
       evidenceIds: distinct([
         ...product.evidenceIds,
