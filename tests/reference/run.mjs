@@ -22,7 +22,8 @@ const HELP = `node tests/reference/run.mjs <offline|live> [volby]
   --out <adresář>       uložit report.md a report.json
   --ablation            u živého běhu změřit, co chybí k potvrzení cen
 
-Návratový kód: 0 bez nálezu, 1 falešné rozhodnutí nebo zhoršení, 2 selhání nástroje.`;
+Návratový kód: 0 bez nálezu, 2 selhání nástroje. Kód 1 znamená bez --candidate
+falešné rozhodnutí, s --candidate novou chybu nebo ztracený správný výsledek.`;
 
 const { values: options, positionals } = parseArgs({
   allowPositionals: true,
