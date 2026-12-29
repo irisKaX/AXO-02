@@ -572,9 +572,18 @@ export function observePrices(ctx) {
         excerpt: h.text ?? h.value,
       });
     }
+    // The amount was seen, the reference to its product leads nowhere.
+    const lost = ctx.broken?.get(row.occurrenceId);
+    if (lost) {
+      item.product = { name: null, cardId: null, headingId: null };
+      item.variant = { state: "absent", text: null, mode: null, tax: null };
+    }
     if (ctx.masked(row.raw) || amount === null || row.amountStatus === "ambiguous") {
       item.status = "UNKNOWN";
       item.reasonCode = ctx.masked(row.raw) ? "MASKED_AMOUNT" : "AMBIGUOUS_AMOUNT";
+    } else if (lost) {
+      item.status = "UNASSIGNED";
+      item.reasonCode = "INVALID_REFERENCE";
     } else if (!name || ctx.masked(name)) {
       item.status = "UNASSIGNED";
       item.reasonCode = name ? "MASKED_PRODUCT" : "MISSING_PRODUCT_NAME";
@@ -786,7 +795,101 @@ function gap(item, declared, currency = item.currency) {
     : {};
 }
 
+// The FAQ gets the same place in the report as structured data: a result with an
+// ID, counted in the totals and listed in the section of the offers.
+const explained = {
+  PASS: "Cena uvedená v odpovědi na stránce odpovídá ceně viditelné v nabídce.",
+  FAIL: "Cena uvedená v odpovědi na stránce se liší od ceny viditelné v nabídce. Platí cena z nabídky.",
+  ANNOUNCED_PRICE: "Odpověď oznamuje cenu, která teprve začne platit.",
+  PAST_PRICE: "Odpověď uvádí cenu, která už neplatí.",
+};
+function stateResult(ctx, item, group) {
+  const [first] = group;
+  const { status, reasonCode } = first;
+  return ctx.result({
+    ruleId: "PRICE.STATED",
+    status: status === "INFO" ? "NOT_APPLICABLE" : status,
+    severity: status === "FAIL" ? "error" : "info",
+    basis: "consistency",
+    subjectId: item.id,
+    propertyKey: "price",
+    reasonCode,
+    explanation:
+      explained[reasonCode] ??
+      explained[status] ??
+      "Cenu v odpovědi nelze s cenou viditelnou v nabídce přímo porovnat.",
+    expected: {
+      state: "present",
+      original: item.amount,
+      normalized: item.amount,
+      evidenceIds: item.evidenceIds.slice(0, 1),
+    },
+    actual: {
+      state: "present",
+      original: first.declared,
+      normalized: first.declared,
+      evidenceIds: group.flatMap((c) => c.evidenceIds),
+    },
+    context: {
+      source: "faq",
+      visibleId: item.id,
+      sourceId: item.sourceId,
+      productName: item.product.name,
+      mode: item.variant.mode,
+      place: first.place,
+      statements: group.map((c) => c.sourceId),
+      ...(first.validFrom ? { validFrom: first.validFrom } : {}),
+      ...(first.validTo ? { validTo: first.validTo } : {}),
+      ...(first.difference !== undefined ? { difference: first.difference } : {}),
+    },
+    evidenceIds: [...item.evidenceIds, ...group.flatMap((c) => c.evidenceIds)],
+    sections: ["offers", "faq"],
+  });
+}
+
+// Every contradiction of a visible price in one place, whatever source it comes
+// from. Counted by results, so that a repeated statement is counted once.
+function summarize(ctx) {
+  const { visiblePrices: list, results } = ctx.report;
+  const byId = new Map(results.map((r) => [r.id, r]));
+  const pick = (item, status) =>
+    [
+      ...new Set(
+        item.comparisons
+          .filter((c) => (c.field ?? "price") === "price" && c.status === status && c.resultId)
+          .map((c) => c.resultId),
+      ),
+    ].filter((id) => byId.has(id));
+  const contradictions = list
+    .map((item) => ({ visibleId: item.id, resultIds: pick(item, "FAIL") }))
+    .filter((x) => x.resultIds.length);
+  const count = (source) =>
+    contradictions
+      .flatMap((x) => x.resultIds)
+      .filter((id) => (byId.get(id).ruleId === "PRICE.STATED") === (source === "faq")).length;
+  const current = list.filter((x) => x.current);
+  ctx.report.priceSummary = {
+    version: "1.0",
+    visible: list.length,
+    current: current.length,
+    read: current.filter((x) => x.status === "READ").length,
+    compared: current.filter((x) => pick(x, "PASS").length || pick(x, "FAIL").length).length,
+    confirmed: current.filter((x) => pick(x, "PASS").length && !pick(x, "FAIL").length).length,
+    contradicted: contradictions.length,
+    contradictions,
+    bySource: { structured: count("structured"), faq: count("faq") },
+  };
+}
+
 export function comparePrices(ctx, cards) {
+  const { report } = ctx;
+  try {
+    compareAll(ctx, cards);
+  } finally {
+    if (report.visiblePrices) summarize(ctx);
+  }
+}
+function compareAll(ctx, cards) {
   const { report } = ctx;
   if (!report.visiblePrices?.length) return;
   const declared = new Map();
@@ -851,6 +954,8 @@ export function comparePrices(ctx, cards) {
     const dated = now.filter((s) => s.limits?.from);
     const sum = (s) => compact(s.row.amount) + s.row.currency;
     const sums = new Set((dated.length ? dated : now).map(sum));
+    // One statement repeated on the page is one finding with more evidence.
+    const findings = new Map();
     for (const s of stated) {
       const same = decimal(s.row.amount) === item.amount && s.row.currency === item.currency;
       const bar = barred.get(s);
@@ -859,14 +964,21 @@ export function comparePrices(ctx, cards) {
         : sums.size > 1 || !sums.has(sum(s))
           ? ["UNKNOWN", "CONTRADICTORY_FAQ"]
           : [same ? "PASS" : "FAIL", "STATED_PRICE"];
-      item.comparisons.push({
+      const comparison = {
         source: "faq",
         field: "price",
         status,
         reasonCode,
         ...statedValue(s),
         ...(status === "FAIL" ? gap(item, decimal(s.row.amount), s.row.currency) : {}),
-      });
+      };
+      item.comparisons.push(comparison);
+      const key = JSON.stringify([sum(s), status, reasonCode, s.limits, s.unit, s.tax, s.period?.normalized]);
+      findings.set(key, [...(findings.get(key) ?? []), comparison]);
+    }
+    for (const group of findings.values()) {
+      const id = stateResult(ctx, item, group);
+      for (const comparison of group) comparison.resultId = id;
     }
   }
 }

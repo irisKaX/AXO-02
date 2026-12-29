@@ -54,7 +54,8 @@ export function evidenceIndex(ctx) {
         if (
           Array.isArray(node.classes) &&
           node.classes.includes("d3-show--number") &&
-          node.counter !== "settled"
+          // Collector up to 1.1.6 sent "settled" for a number that only paused.
+          !["source", "completed"].includes(node.counter)
         )
           return { reason: "UNSETTLED_COUNTER", row };
         for (const sibling of ctx.byNode.get(id) ?? []) {

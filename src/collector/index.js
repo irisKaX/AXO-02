@@ -29,10 +29,12 @@ function collect() {
   const index = indexDOM(data, guard);
   const layout = visibility(index);
   const evidence = textEvidence(data, index, layout);
-  const settled = observeCounters();
+  const counters = observeCounters();
+  if (counters.unwatched) data.snapshot.counters = { found: counters.found, unwatched: counters.unwatched };
   for (const entry of index.entries) {
     const { el, nodeId, path } = entry;
-    if (settled(el)) data.nodes[nodeId].counter = "settled";
+    const proof = counters.found ? counters.proof(el) : null;
+    if (proof) data.nodes[nodeId].counter = proof;
     const add = (group, values) => {
       const row = {
         ...values,

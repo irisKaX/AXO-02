@@ -1,13 +1,20 @@
 // One HTML document per case. Cache each real build once so comparisons
 // across Analyzer versions always receive identical sealed snapshots.
 import { writeFile } from "node:fs/promises";
-import { launch } from "./lib/browser.mjs";
-import { loadAnalyzer, loadCollector, describe } from "./lib/candidate.mjs";
+import { collect, launch, openFixture } from "./lib/browser.mjs";
+import { asServed, finish } from "../issue13/component.mjs";
+import { analyzeSnapshot, loadAnalyzer, loadCollector, describe } from "./lib/candidate.mjs";
 import { runOffline } from "./lib/offline.mjs";
 import { compareRows, summarize } from "./lib/evaluate.mjs";
 import protectedIds from "./protected-103.json" with { type: "json" };
 import { CASES } from "./cases.mjs";
 
+const unproven = [
+  "control-campaign.kanaly",
+  "control-campaign-changed.kanaly",
+  "n1-finished-counter.kanaly",
+  "n1-finished-counter-changed.kanaly",
+];
 const current = await loadAnalyzer(".");
 const original = await loadAnalyzer("git:0745cf2418ae9b0798190bdc8e7e9548221633e1");
 const builds = await Promise.all([
@@ -74,20 +81,29 @@ try {
       (id) => !["correct", "justifiedUnknown"].includes(byID.get(id)?.outcome),
     );
     const missing = actual.filter((r) => !r.resultId || r.conflict);
-    // Said aloud, not excused: the exit code stays 1. A still picture of an
-    // animated number cannot prove that it is final. The same four pages with a
-    // running animation are decided in tests/visible/regression.mjs.
-    if (diff.lost.length && diff.lost.every((x) => x.id.endsWith(".kanaly")))
-      console.log("Kód 1 způsobují statická počítadla:", diff.lost.map((x) => x.id).join(", "));
+    // Two checks instead of one. A still picture of an animated number does not
+    // prove that it is final: these four must say exactly that and nothing else.
+    // The verdict of the reference is required below, on the same four pages with
+    // the end proven.
+    const lost = diff.lost.filter(
+      ({ id }) =>
+        !(unproven.includes(id) && byID.get(id).reasonCode === "UNSETTLED_COUNTER"),
+    );
+    for (const id of unproven)
+      if (byID.get(id).reasonCode !== "UNSETTLED_COUNTER") {
+        console.error("Rozhodnuto bez důkazu konce", id);
+        process.exitCode = 1;
+      }
     console.log({
-      lost: diff.lost.map((x) => x.id),
+      unproven: unproven.length,
+      lost: lost.map((x) => x.id),
       regressed,
       fixed: diff.fixed.length,
       missing: missing.map((x) => x.id),
     });
     if (
       regressed.length ||
-      diff.lost.length ||
+      lost.length ||
       diff.newErrors.length ||
       diff.removed.length ||
       diff.added.length ||
@@ -100,6 +116,27 @@ try {
     )
       process.exitCode = 1;
     previous = actual;
+  }
+  // The same pages, the same declarations and the verdicts of the reference, with
+  // the end proven in both ways the page offers.
+  const collector = await loadCollector(".");
+  const verdictOf = { match: "PASS", mismatch: "FAIL" };
+  for (const id of unproven) {
+    const page = CASES.find((x) => x.claims.some((c) => c.id === id));
+    const claim = page.claims.find((c) => c.id === id);
+    const opened = await openFixture(browser, "desktop", asServed(page.html), "/osobni/oneplay");
+    const read = async () =>
+      analyzeSnapshot(current, await collect(opened.page, collector.script)).results.find(
+        (r) => r.propertyKey === "channels.total",
+      )?.status;
+    const seen = { source: await read() };
+    await finish(opened.page);
+    seen.completed = await read();
+    await opened.context.close();
+    const wanted = verdictOf[claim.expected];
+    const ok = seen.source === wanted && seen.completed === wanted;
+    console.log("Doložený konec", id, wanted, seen, ok ? "v pořádku" : "CHYBA");
+    if (!wanted || !ok) process.exitCode = 1;
   }
   if (process.argv[2]) await writeFile(process.argv[2], JSON.stringify(runs));
 } finally {

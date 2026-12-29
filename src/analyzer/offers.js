@@ -344,6 +344,7 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
   if (
     eligibility === "eligible" &&
     (unsafePriceContext(ctx, row, nearby) ||
+      ctx.broken?.has(row.occurrenceId) ||
       roleState === "unavailable" ||
       ["unavailable", "masked", "ambiguous"].includes(values.conditions.state) ||
       ctx.masked(offer.name) ||

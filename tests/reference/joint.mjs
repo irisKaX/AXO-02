@@ -1,5 +1,6 @@
 // Joint checks of the current Collector and Analyzer. All names are our own:
 // a rule that works only for an O₂ product or amount would fail here.
+import { asServed, finish } from "../issue13/component.mjs";
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import { collect, launch, openFixture } from "./lib/browser.mjs";
@@ -407,6 +408,8 @@ const frames = (page, n) =>
   );
 const channels = ({ report }) =>
   report.results.find((r) => r.propertyKey === "channels.total")?.status;
+// Issue 13, 06: 45 quiet frames used to count as the end here. They also describe
+// a pause, so an unknown animation stays unproven. See tests/issue13/counters.mjs.
 test("a counter is decided only after its animation was seen to end", async () => {
   await open(counterPage(0), async (p, scan) => {
     assert.equal(channels(await scan()), "UNKNOWN", "before");
@@ -415,6 +418,11 @@ test("a counter is decided only after its animation was seen to end", async () =
     await animate(p, 58, 110, 20);
     assert.equal(channels(await scan()), "UNKNOWN", "last value just written");
     await frames(p, 45);
+    assert.equal(channels(await scan()), "UNKNOWN", "a rest is no proof");
+  });
+  await open(asServed(counterPage(110)), async (p, scan) => {
+    await scan();
+    await finish(p);
     const done = await scan();
     assert.equal(channels(done), "PASS", "after");
     assert.equal(
@@ -426,11 +434,10 @@ test("a counter is decided only after its animation was seen to end", async () =
       ),
       "FAIL",
     );
-    // A later change starts the proof again, a replaced node has none.
+    // A later change ends the proof, a replaced node has none.
     await animate(p, 110, 90, 5);
-    assert.equal(channels(await scan()), "UNKNOWN", "restarted");
     await frames(p, 45);
-    assert.equal(channels(await scan()), "FAIL");
+    assert.equal(channels(await scan()), "UNKNOWN", "restarted");
     await p.evaluate(() => {
       const el = document.querySelector(".number");
       el.replaceWith(Object.assign(el.cloneNode(true), { textContent: "110" }));

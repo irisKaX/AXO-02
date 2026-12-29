@@ -1,3 +1,4 @@
+import { references } from "./references.js";
 import { visibility } from "./visibility.js";
 
 // The only entry boundary for Collector transport data. Everything here is local
@@ -120,6 +121,7 @@ export function context(request) {
     visiblePrices: [],
     visibleWithoutAmount: [],
     visibleCoverage: {},
+    priceSummary: null,
     sections: {},
     totals: { PASS: 0, FAIL: 0, UNKNOWN: 0, NOT_APPLICABLE: 0 },
   };
@@ -325,20 +327,28 @@ export function context(request) {
         }),
       );
   }
+  // A broken reference takes the name away, never the amount. Every rule that
+  // assigns a price to a product asks this map.
+  const broken = references(raw, byNode, masked);
   for (const row of raw.priceSources) {
     const o = row.offer;
     if (
-      [o.cardId, o.headingId, o.labelId, o.periodId].some((id) => id != null && !raw.nodes[id]) ||
+      broken.has(row.occurrenceId) ||
       (row.kind === "range" && !text(row.endAmount)) ||
       (o.cardId && row.areas.product && o.cardId !== row.areas.product)
     ) {
       diagnostic(
         "INVALID_PRICE_REFERENCE",
         "priceSources",
-        evidence("priceSources", row, { field: "offer" }),
+        evidence("priceSources", row, {
+          field: "offer",
+          ...(broken.has(row.occurrenceId) ? { reference: broken.get(row.occurrenceId) } : {}),
+        }),
       );
     }
   }
+  if (raw.snapshot.counters?.unwatched > 0)
+    report.diagnostics.push({ code: "COUNTER_LIMIT", unwatched: raw.snapshot.counters.unwatched });
   for (const row of raw.images) {
     for (const ref of [row.srcRef, row.urlRef, row.declaredRef, row.variant?.rawRef]) {
       if (
@@ -382,6 +392,7 @@ export function context(request) {
     measurements,
     byNode,
     byOccurrence,
+    broken,
     masked,
     visibility: view,
     complete,

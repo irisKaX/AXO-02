@@ -47,7 +47,11 @@ export function snapshot(overrides = {}) {
           blocks: "script",
           links: "a",
         }[group] ?? "div";
-      const parentId = group === "meta" ? "head" : (row.areas?.product ?? "body");
+      // A real snapshot always holds the nodes of the areas that a row names.
+      // The Analyzer follows them (issue 13, 07), so the fixture has them too.
+      const { product, priceBox } = row.areas ?? {};
+      if (priceBox) d.nodes[priceBox] ??= { tag: "div", parentId: product ?? "body", classes: [] };
+      const parentId = group === "meta" ? "head" : (priceBox ?? product ?? "body");
       d.nodes[nodeId] ??= { tag, parentId, classes: [] };
       const hidden = group === "hiddenTexts";
       return {

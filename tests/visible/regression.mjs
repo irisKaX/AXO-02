@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import { collect, launch, openFixture } from "../reference/lib/browser.mjs";
 import { CASES } from "../reference/cases.mjs";
+import { asServed, finish } from "../issue13/component.mjs";
 import { analyzeSnapshot, loadAnalyzer, loadCollector } from "../reference/lib/candidate.mjs";
 
 const browser = await launch();
@@ -457,22 +458,9 @@ test("an announced column on the page itself is not the price of today", async (
 });
 
 // ----------------------------- four static counters of #9, now with a motion
-const animate = (tab, from, to) =>
-  tab.evaluate(
-    ([from, to]) =>
-      new Promise((done) => {
-        const el = document.querySelector(".d3-show--number");
-        let i = 0;
-        const step = () => {
-          el.textContent = Math.round(from + ((to - from) * ++i) / 20);
-          i < 20 ? requestAnimationFrame(step) : done();
-        };
-        requestAnimationFrame(step);
-      }),
-    [from, to],
-  );
-const rest = (tab, n = 45) =>
-  tab.evaluate((n) => new Promise((done) => { const f = () => (n-- ? requestAnimationFrame(f) : done()); f(); }), n);
+// Issue 13, 06: the earlier version of these tests took a rest of 45 frames for
+// the end. The same frames also describe a pause at 58, so the verdict now needs
+// the component of the page. The same four verdicts are still required.
 const channels = (report) => report.results.filter((r) => r.propertyKey === "channels.total" && r.status !== "INFO").map((r) => r.status);
 for (const [id, expected] of [
   ["n1-finished-counter", "PASS"],
@@ -482,27 +470,20 @@ for (const [id, expected] of [
 ])
   test(`the counter of ${id} is decided once its animation was seen to end`, async () => {
     const { html } = CASES.find((c) => c.page === id);
-    await open(html, async (tab) => {
-      const final = Number(await tab.textContent(".d3-show--number"));
-      assert.deepEqual(channels(await read(tab)), ["UNKNOWN"], "a still picture proves nothing");
-      await animate(tab, 0, final);
-      assert.deepEqual(channels(await read(tab)), ["UNKNOWN"], "just written");
-      await rest(tab);
-      assert.deepEqual(channels(await read(tab)), [expected]);
+    await open(html, async (tab) => assert.deepEqual(channels(await read(tab)), ["UNKNOWN"], "a still picture proves nothing"));
+    await open(asServed(html), async (tab) => {
+      assert.deepEqual(channels(await read(tab)), [expected], "the number of the server");
+      await finish(tab);
+      assert.deepEqual(channels(await read(tab)), [expected], "after the animation");
     });
   });
-test("an animation that ends at a real zero is decided as zero", async () => {
+test("a real zero of the server is decided as zero", async () => {
   const { html } = CASES.find((c) => c.page === "n1-finished-counter");
-  await open(html, async (tab) => {
-    await read(tab);
-    await animate(tab, 40, 0);
-    await rest(tab);
-    assert.deepEqual(channels(await read(tab)), ["FAIL"], "0 against 110");
-  });
-  await open(html.replace("zahrnuje 110 ", "zahrnuje 0 "), async (tab) => {
-    await read(tab);
-    await animate(tab, 40, 0);
-    await rest(tab);
-    assert.deepEqual(channels(await read(tab)), ["PASS"], "0 against 0");
-  });
+  const zero = asServed(html).replace(/(d3-show--number">)110/, "$10");
+  for (const [page, expected] of [[zero, "FAIL"], [zero.replace("zahrnuje 110 ", "zahrnuje 0 "), "PASS"]])
+    await open(page, async (tab) => {
+      await read(tab);
+      await finish(tab, 300);
+      assert.deepEqual(channels(await read(tab)), [expected]);
+    });
 });

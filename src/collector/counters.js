@@ -1,73 +1,118 @@
 // An animated number has no end mark in the DOM: an unfinished 58 looks exactly
-// like a finished one. The end is proven only by watching it. The first scan of
-// a document starts watching, a later one reports the numbers that moved in the
-// meantime and then stood still while the page was being painted.
-// Kept between scans: weak handles and counts. No text, value or page change.
+// like a finished one, and so does a pause on the way to 110. Standing still is
+// therefore no proof, however long it takes. What proves the end is the way the
+// component of the page works:
+//
+//   d3-show d3-show--number   not started: the text is the number the server sent
+//   1, 2, 3 … (or 1, 11, 21)  one write per step, each in a task of its own
+//   109, 110                  the last step and the final number in ONE task
+//
+// The first scan of a document starts watching, a later one reports the numbers
+// whose final write was seen or that came back to the number of the server. A new isolated world, a replaced element, another
+// kind of animation or a start missed by the watcher leave the number unproven.
+// Kept between scans: weak handles, counts and the last two numbers of a running
+// animation. No text and no page change.
 const selector = ".d3-show--number";
-const quietFrames = 30;
 const limit = 64;
 
+const numeric = (text) => (/^\s*\d{1,9}\s*$/.test(text ?? "") ? Number(text) : null);
+const strides = [1, 10];
+
+const untouched = (el) => Element.prototype.matches.call(el, ".d3-show" + selector);
+
 function start() {
-  const states = new WeakMap();
-  const running = new Set();
-  let scheduled = false;
+  const states = new WeakMap(),
+    targets = new WeakMap();
+  let watched = [];
+  const fresh = () => ({ last: null, steps: 0, stride: null, done: false });
+  // Every write of the component replaces the whole text of the element.
   const watcher = new MutationObserver((records) => {
-    const touched = new Set();
-    for (const { target } of records)
-      for (let n = target; n; n = n.parentNode)
-        if (states.has(n)) {
-          touched.add(n);
-          break;
-        }
-    for (const el of touched) {
-      const state = states.get(el);
-      state.moves++;
-      state.quiet = 0;
-      state.settled = false;
-      running.add(el);
-    }
-    schedule();
-  });
-  // Frames are painted only in a visible page. A hidden tab stops the animation
-  // and this count together, so a paused number never looks finished.
-  function schedule() {
-    if (scheduled || !running.size) return;
-    scheduled = true;
-    requestAnimationFrame(() => {
-      scheduled = false;
-      for (const el of running) {
-        const state = states.get(el);
-        if (!el.isConnected) running.delete(el);
-        else if (++state.quiet >= quietFrames) {
-          state.settled = true;
-          running.delete(el);
-        }
+    const writes = new Map();
+    for (const { type, target, addedNodes } of records) {
+      if (!states.has(target)) {
+        // Something inside changed in another way than the component does it.
+        for (let n = target.parentNode; n; n = n.parentNode)
+          if (states.has(n)) {
+            states.set(n, { ...fresh(), broken: true });
+            break;
+          }
+        continue;
       }
-      schedule();
-    });
+      if (type !== "childList" || !addedNodes.length) continue;
+      if (!writes.has(target)) writes.set(target, []);
+      writes.get(target).push(
+        addedNodes.length === 1 && addedNodes[0].nodeType === Node.TEXT_NODE
+          ? numeric(addedNodes[0].data)
+          : null,
+      );
+    }
+    for (const [el, values] of writes) step(el, values);
+  });
+  function step(el, values) {
+    const state = states.get(el);
+    const [value, final] = values;
+    // hide() writes 0 before the animation, 1 begins it.
+    if (values.length === 1 && (value === 0 || value === 1))
+      return states.set(el, { ...fresh(), last: value, steps: value });
+    const stride = state.last === null ? null : value - state.last;
+    const follows =
+      !state.broken &&
+      (state.last === null ||
+        (state.last === 0 && value === 1) ||
+        (strides.includes(stride) && (state.stride ?? stride) === stride));
+    if (value === null || !follows || values.length > 2)
+      return states.set(el, { ...fresh(), broken: true });
+    const next = {
+      last: final ?? value,
+      steps: state.steps + 1,
+      stride: state.last ? stride : state.stride,
+      done: false,
+    };
+    if (values.length === 2) {
+      // The final number lies within one step. Two steps before it rule out a
+      // script that happens to write twice.
+      const within = final !== null && final >= value && final - value <= (next.stride ?? 10);
+      if (!within || (value !== 1 && next.steps < 2))
+        return states.set(el, { ...fresh(), broken: true });
+      next.done = true;
+    }
+    states.set(el, next);
   }
-  let count = 0;
+
   return {
     watch(el) {
-      if (states.has(el) || count >= limit) return;
-      count++;
-      states.set(el, { moves: 0, quiet: 0, settled: false });
+      if (states.has(el)) return true;
+      if (watched.length >= limit)
+        watched = watched.filter((ref) => ref.deref()?.isConnected);
+      if (watched.length >= limit) return false;
+      watched.push(new WeakRef(el));
+      states.set(el, fresh());
+      // The animation only counts up to this number, a real zero included.
+      if (untouched(el)) targets.set(el, numeric(el.textContent));
       watcher.observe(el, { childList: true, characterData: true, subtree: true });
+      return true;
     },
-    // One change can be any script writing a label. An animation moves often.
-    settled(el) {
-      // Changes that were not delivered yet belong to a running animation.
-      const state = states.get(el);
-      return Boolean(state && state.settled && state.moves >= 3);
+    ended(el) {
+      const state = states.get(el),
+        value = numeric(el.textContent);
+      if (!state || value === null || state.broken) return null;
+      return (state.done && value === state.last) || value === targets.get(el) ? "completed" : null;
     },
   };
 }
 
+/** Returns a reader of the proof and how many counters could not be watched. */
 export function observeCounters(root = document) {
   const found = Document.prototype.querySelectorAll.call(root, selector);
-  if (!found.length) return () => false;
-  const key = Symbol.for("axo.collector.1.1.counters");
+  if (!found.length) return { proof: () => null, found: 0, unwatched: 0 };
+  const key = Symbol.for("axo.collector.1.1.7.counters");
   const counters = (globalThis[key] ??= start());
-  for (const el of found) counters.watch(el);
-  return (el) => counters.settled(el);
+  let unwatched = 0;
+  for (const el of found) if (!counters.watch(el)) unwatched++;
+  return {
+    proof: (el) =>
+      untouched(el) ? (numeric(el.textContent) === null ? null : "source") : counters.ended(el),
+    found: found.length,
+    unwatched,
+  };
 }
