@@ -280,14 +280,19 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .md-panel{padding:1.35em;background:white;box-shadow:var(--axo-card-shadow);border-radius:calc(11 * var(--u));min-width:0}
 .md-grid h2{display:flex;align-items:center;gap:.6em;margin:0;font-size:1.09em;font-weight:650;line-height:1.3}
 .md-grid h2 svg{color:var(--md-blue);font-size:1.08em}
-.md-field + .md-field{border-top:1px solid var(--md-rule);padding-top:1.5em;margin-top:1.5em}
+.md-field + .md-field{border-top:1px solid var(--md-rule);padding-top:1em;margin-top:1em}
+.md-grid > .md-panel{padding-block:1.12em}
 .md-field{--meter:var(--md-blue)}
 .md-field.short{--meter:#ae6200}
 .md-field.long{--meter:#cc1745}
-.md-value{display:flex;justify-content:space-between;align-items:flex-start;gap:.7em;margin:.92em 0 1.15em}
+.md-value{display:flex;justify-content:space-between;align-items:flex-start;gap:.7em;margin:.65em 0 .82em}
 .md-value p{color:inherit;margin:0;font-size:1.08em;overflow-wrap:anywhere}
 .md-field:first-child .md-value p{font-weight:600}
-.md-copy{position:relative;display:grid;place-items:center;flex:none;padding:0;width:2.1em;height:2.1em;margin:-.3em -.24em 0 0;color:#52525b;border:0;background:transparent;font-size:1.05em}
+.md-canonical-head{display:flex;align-items:center;justify-content:space-between;gap:.5em;flex-wrap:wrap}
+.md-canonical-head span,.md-canonical-note{font-size:.92em;color:var(--md-dim);margin:0}
+.md-canonical .md-value{margin:.65em 0}
+.md-canonical .md-value p{font:500 .96em/1.45 ui-monospace,Menlo,monospace}
+.md-copy{position:relative;display:grid;place-items:center;flex:none;padding:0;width:2.1em;height:2.1em;margin:-.3em -.24em -.5em 0;color:#52525b;border:0;background:transparent;font-size:1.05em}
 .md-copy:hover,.md-copy:focus-visible{color:#6032d9;background:#f3efff}
 .md-feedback:not(:empty){position:absolute;bottom:calc(100% + 4px);right:0;color:white;background:#292638;border-radius:6px;padding:.42em .72em;font-size:13px;white-space:nowrap;pointer-events:none}
 .md-count,.md-scale,.md-robots div{display:flex;align-items:baseline;justify-content:space-between;gap:.5em}
@@ -300,7 +305,7 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .md-track::before{left:var(--min);height:1em;width:2px;background:#242538}
 .md-track::after{left:var(--value);height:.94em;width:.94em;background:white;border:.19em solid var(--meter);border-radius:50%}
 .md-scale{position:relative;line-height:1.3}
-.md-scale span:nth-child(2){position:absolute;left:var(--min);transform:translateX(-50%);white-space:nowrap}
+.md-scale span:nth-child(2){position:absolute;left:min(var(--min),100% - 6.7em);transform:translateX(-50%);white-space:nowrap}
 .md-right{display:grid;gap:1.2em;min-width:0}
 .md-right h2{font-size:1.02em}
 .md-serp h2{padding-bottom:.92em;border-bottom:1px solid var(--md-rule)}
@@ -332,12 +337,13 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
   .md-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-height:775px) and (min-width:721px){
+  .md-field + .md-field{padding-top:.78em;margin-top:.78em}
+  .md-field .md-value{margin:.5em 0 .62em}
   .md-right{gap:1em}
-  .md-right .md-panel{padding-block:1.04em}
+  .md-grid .md-panel{padding-block:1em}
   .md-robots div{padding-block:.52em}
   .md-robots div:last-child{padding-bottom:0}
 }
-.md-field:last-child .md-scale span:nth-child(2){left:min(var(--min),100% - 6.7em)}
 </style>
 <style id="axo-links">
 /* Page Inspector – Odkazy */
@@ -939,21 +945,25 @@ function metadataScreen(){
   const icons = {
     title:'<path d="M4 7V4h16v3M12 4v16m-4 0h8"/>',
     description:'<path d="M4 5h16M4 12h11M4 19h16"/>',
+    link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
     copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/>',
     search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
     globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a16 16 0 0 1 0 20 16 16 0 0 1 0-20Z"/>',
     robots:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4H8M2 14h2m16 0h2M9 13v2m6-2v2"/>'
   };
   const icon = key => `<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`;
+  const pageUrl = new URL('https://www.o2.cz/osobni/oneplay');
+  const canonical = 'https://www.o2.cz/osobni/oneplay';
+  const copyValue = (name, value) => `<div class="md-value"><p>${value}</p>
+        <button class="md-copy" aria-label="Kopírovat ${name}" title="Kopírovat ${name}">${icon('copy')}<span class="md-feedback" role="status"></span></button>
+      </div>`;
   const field = (name, value, min, max) => {
     const count = Array.from(value).length;
     const state = count < min ? 'short' : count > max ? 'long' : '';
     const status = state === 'short' ? 'Příliš krátký text' : state === 'long' ? 'Příliš dlouhý text' : 'V rozmezí';
     return `<section class="md-field ${state}" style="--min:${100*min/max}%;--value:${Math.min(100,100*count/max)}%">
       <h2>${icon(name.toLowerCase())}${name}</h2>
-      <div class="md-value"><p>${value}</p>
-        <button class="md-copy" aria-label="Kopírovat ${name}" title="Kopírovat ${name}">${icon('copy')}<span class="md-feedback" role="status"></span></button>
-      </div>
+      ${copyValue(name,value)}
       <div class="md-count"><span>Počet znaků <strong>${count}</strong></span><b>${status}</b></div>
       <div class="md-track" aria-hidden="true"><div class="md-bar"></div></div>
       <div class="md-scale"><span>0</span><span>min. ${min}</span><span>max. ${max}</span></div>
@@ -969,11 +979,19 @@ function metadataScreen(){
         <div class="md-panel">
           ${field('Title',metaTitle,30,60)}
           ${field('Description',metaDescription,120,160)}
+          <section class="md-field md-canonical">
+            <div class="md-canonical-head">
+              <h2>${icon('link')}Canonical</h2>
+              <span>${canonical === pageUrl.href ? 'Shodná s URL' : 'Liší se od URL'}</span>
+            </div>
+            ${copyValue('Canonical',canonical)}
+            <p class="md-canonical-note">Preferovaná adresa stránky pro vyhledávače. Sama o sobě nezaručuje indexaci.</p>
+          </section>
         </div>
         <div class="md-right">
           <section class="md-panel md-serp">
             <h2>${icon('search')}Orientační SERP náhled</h2>
-            <div class="md-source">${icon('globe')}<div>o2.cz<small>https://www.o2.cz › osobni › oneplay</small></div></div>
+            <div class="md-source">${icon('globe')}<div>o2.cz<small>${pageUrl.origin}${pageUrl.pathname.replaceAll('/', ' › ')}</small></div></div>
             <p class="md-result">${metaTitle}</p>
             <p class="md-snippet">${metaDescription}</p>
           </section>
