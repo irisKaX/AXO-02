@@ -59,7 +59,7 @@ function supported(request) {
 
 // An offscreen element in normal vertical flow is eligible. A displaced slide,
 // clipped region or unresolved disclosure cannot establish a discrepancy.
-export function visibility(row, width) {
+export function visibility(row, width, panels) {
   const v = row?.visibility;
   if (!v || !object(v)) return "unknown";
   if (
@@ -85,7 +85,7 @@ export function visibility(row, width) {
     v.state === "offscreen" &&
     v.viewport === false &&
     !row.areas?.carousel &&
-    !row.areas?.panel &&
+    (!row.areas?.panel||panels?.has(row.areas.panel)) &&
     Array.isArray(v.rect)
   ) {
     const [x, y, w, h] = v.rect;
@@ -201,7 +201,11 @@ export function context(request) {
     byOccurrence = new Map(),
     evidenceKeys = new Map();
   const masked = (value) => text(value) && value.includes(raw.redaction.marker);
-  const view = (row) => visibility(row, raw.snapshot.viewport?.width);
+  // Only a rendered, linked panel in vertical flow is eligible. Hidden,
+  // clipped and displaced content still fails the common visibility checks.
+  const tabs=new Set(Object.values(raw.nodes).filter(n=>n.role==="tab"&&n.controls&&n.expanded!==false).map(n=>n.controls))
+  const panels=new Set(Object.entries(raw.nodes).filter(([,n])=>n.role==="tabpanel"&&n.idUnique&&tabs.has(n.domId)).map(([id])=>id))
+  const view = (row) => visibility(row, raw.snapshot.viewport?.width, panels);
   const complete = (group) => report.coverage[group]?.status === "complete";
   function evidence(collection, row, details = {}) {
     const { field, excerpt, pointer, evidenceIndex } = details;

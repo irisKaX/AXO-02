@@ -128,6 +128,13 @@ export function period(text) {
     const word = tokens[i],
       prev = tokens[i - 1];
     // Activation, expiry and contract length do not describe the benefit.
+    if(word==="od" && /^[1-9]\d{0,2}\.$/u.test(tokens[i+1]) && tokens[i+2]==="měsíce"){
+       if(otherScope||qualified(tokens,i)||!completeDuration(tokens,i+2))return conflict
+       result.push("from:"+parseInt(tokens[i+1],10)+"M")
+       i+=2
+       continue
+    }
+    if(word==="platí" && tokens[i+1]==="na" && ["sleva","zvýhodnění","cena"].includes(prev))continue
     if (/^(?:aktivac|platnost|platí|závaz|vázanost|smlouv|registrac)/u.test(word))
       otherScope = true;
     if (/^(?:cen[ay]|slev[au]|zvýhodnění|[;:!?(),–-])$/.test(word)) otherScope = false;

@@ -199,6 +199,9 @@ export function compareFact(
   } else if (ctx.sharedText(reference.evidenceIds, actual.evidenceIds)) {
     reasonCode = "SHARED_TEXT_SOURCE";
     explanation = "Deklarace i HTML vycházejí ze stejného textového uzlu.";
+  } else if(missing && family && context.unresolvedScopes?.length){
+    reasonCode="UNVERIFIED_SCOPE"
+    explanation="Deklarace uvádí příbuznou veličinu s jiným nebo nejasným rozsahem."
   } else if (missing) {
     status = required ? "FAIL" : "NOT_APPLICABLE";
     reasonCode = required ? "MISSING_REQUIRED_PROPERTY" : "MISSING_OPTIONAL_PROPERTY";
@@ -305,6 +308,7 @@ export function compareProperties(ctx, product, card, byId, parents, shared) {
       product,
       subjectId: product.id,
       actual,
+      context:missing?{unresolvedScopes:[...values.keys()].filter(k=>k!==key&&k.split(".")[0]===key.split(".")[0])}:{},
       required,
       partial: product.uncertain || !textsComplete || (missing && !ctx.complete("blocks")),
     });

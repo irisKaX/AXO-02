@@ -170,6 +170,8 @@ function htmlLabel(ctx, row, key, read) {
 // "Od <strong>199 Kč</strong>" needs its wrapper. Accept a short parent
 // fragment only if it references this one price and no other price.
 function nearbyText(ctx, row) {
+  const cache=ctx.proofs?.nearby
+  if(cache?.has(row.occurrenceId))return cache.get(row.occurrenceId)
   const texts = [];
   let node = row.nodeId;
   for (let depth = 0; node && depth < 3; depth++) {
@@ -193,6 +195,7 @@ function nearbyText(ctx, row) {
     if (node === row.offer.cardId) break;
     node = ctx.raw.nodes[node]?.parentId;
   }
+  cache?.set(row.occurrenceId,texts);
   return texts;
 }
 const notSellingPrice =
@@ -264,6 +267,9 @@ function htmlRecord(ctx, row, oldPrices, shared) {
     period: htmlLabel(ctx, row, "period", period),
   };
   const nearby = nearbyText(ctx, row);
+  const auxiliary=nearby.some(t=>t.priceRefs.length===1 && ctx.visibility(t)==="eligible" &&
+    !ctx.masked(t.value) && /(?:za (?:sms|minutu)|přednabitý kredit|kredit (?:ve výši|v hodnotě)|(?:poukaz|voucher) za|měsíčně zpět)/u.test(fold(t.value))) &&
+    !/(?:poukaz|voucher|kredit)/u.test(fold(offer.name))
   const entries = nearby
     .filter(
       (t) => t.priceRefs.length === 1 && t.value.length <= 240 && ctx.visibility(t) === "eligible",
@@ -291,7 +297,9 @@ function htmlRecord(ctx, row, oldPrices, shared) {
   const promoLegend =
     regular && shared.has(row) && !/^billing:[^+]+$/.test(values.period.normalized);
   if (promoLegend) values.period = value("absent", values.period.evidenceIds);
-  values.period = timeClaim(ctx, entries, values.period);
+  // The number of refs in aggregate text depends on whitespace between
+  // inline elements. An aggregate cannot restore the promotion on its base.
+  values.period = timeClaim(ctx, promoLegend?entries.filter(e=>!fold(e.value).includes(fold(offer.period))):entries, values.period);
   let eligibility = ctx.visibility(row);
   if (
     eligibility === "eligible" &&
@@ -307,7 +315,7 @@ function htmlRecord(ctx, row, oldPrices, shared) {
     nodeId: row.nodeId,
     values,
     eligibility,
-    savings,
+    savings, auxiliary,
     ids: entries.map((e) => e.evidenceId),
     context: {
       sourceId: row.occurrenceId,
@@ -486,6 +494,7 @@ function verdict(ctx, key, html, sd, actual, paired, complete) {
           "AMBIGUOUS_OFFER_IDENTITY",
         );
   }
+  if(html?.auxiliary)return ["NOT_APPLICABLE","ANCILLARY_PRICE","Vedlejší částka není cenou tarifu."];
   if (html?.savings) return ["NOT_APPLICABLE", "SAVINGS", "Úspora není prodejní cena."];
   if (!complete)
     return unknown("Část podkladů k nabídce chybí nebo je nečitelná.", "INCOMPLETE_SCOPE");
@@ -612,7 +621,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   const structured = [...new Map(offers.map((o) => [o.id, o])).values()].map((o) =>
     structuredRecord(ctx, o, byId),
   );
-  const prices = html.filter((h) => !h.savings && h.eligibility !== "excluded");
+  const prices = html.filter((h) => !h.savings && !h.auxiliary && h.eligibility !== "excluded");
   const current=structured.filter(r=>applicability(ctx,r.id)==="current")
   const inactive=new Set(current.length && prices.length && prices.every(h=>h.values.role.normalized!=="promotional"&&h.values.period.state==="absent")
     ? structured.filter(r=>applicability(ctx,r.id)==="inactive") : [])
@@ -716,7 +725,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
       }
       emit(key, sd, candidates, reverse);
     }
-    for (const h of html) if (h.savings) emit(key, null, [h]);
+    for (const h of html) if (h.savings||h.auxiliary) emit(key, null, [h]);
   }
   // One finding for an unmatched selling price, not five repetitions of the
   // same missing offer. Every candidate in an ambiguous match is already
