@@ -1,10 +1,10 @@
-# AXO · Page Inspector 1.1.4
+# AXO · Page Inspector 1.1.5
 
 Lokální rozšíření Chrome Manifest V3 pro kontrolu metadat, strukturovaných dat, nadpisů, odkazů a obrázků. Verze 1.1 doplňuje původ hodnot, vztahy a stav prvků podle [Issue #2](https://github.com/irisKaX/AXO-02/issues/2). [Výsledky testů a omezení](REVIEW-1.1.4.md) · [Verze 1.1.3](REVIEW-1.1.3.md) · [Verze 1.1.2](REVIEW-1.1.2.md) · [Verze 1.1.1](REVIEW-1.1.1.md) · [Výchozí stav 1.1.0](REVIEW-1.1.0.md)
 
 ## Instalace a praktické ověření
 
-1. Stáhněte [AXO-1.1.4.zip](AXO-1.1.4.zip) a rozbalte ho do vlastní složky. Pro srovnání se starší verzí ponechte obě složky oddělené a zapněte vždy jen jednu verzi.
+1. Stáhněte [AXO-1.1.5.zip](AXO-1.1.5.zip) a rozbalte ho do vlastní složky. Pro srovnání se starší verzí ponechte obě složky oddělené a zapněte vždy jen jednu verzi.
 2. V Chromu otevřete `chrome://extensions`, zapněte režim pro vývojáře a přes **Načíst rozbalené** vyberte složku s manifest.json. Při vývoji lze přímo vybrat `extension/`. Zkontrolujte verzi 1.1.4.
 3. Na veřejné stránce po načtení klikněte na ikonu AXO. Inspector se otevře v nové kartě. Původní kartu ponechte otevřenou. Sekce používají stejný snímek. Tlačítko **Nová analýza** zopakuje sběr z původní karty. Po změně domény spusťte AXO ikonou přímo na cílové stránce.
 4. V sekci **Strukturovaná data** rozbalte **Texty a ceny**, **Původ cen** a **Odpovědi**. Hodnota `priceRefs[].sourceId` ukazuje na `occurrenceId` v původu cen. U položky je vidět nadpis, identita karty, cenový box, režim a zdroj. Po rozbalení FAQ v cílové kartě vyčkejte na konec animace a proveďte novou analýzu.
@@ -44,7 +44,7 @@ npm run check:collector
 
 Spouští 40 testů včetně šesti nálezů z review 1.1.2, nálezů A–F z review 1.1.3, opačných případů, náhodného členění značkami a simulovaného Inspectoru. Používá aktuální `extension/collect.js`. Po změně zdrojů nejdřív spusťte `npm run build`. Stejná kontrola je součástí `npm test` za sadou Node. Varianta `npm run check:collector -- --zip` ověří každý soubor balíčku proti `extension/` a použije skript vybalený ze ZIPu. Chyba, chybějící závislost nebo přeskočený test vrátí nenulový kód. Stav NEOVĚŘENO se nepočítá jako úspěch.
 
-Před předáním spusťte celou následující posloupnost. Měření `compare.py` vyžaduje oba ZIPy 1.1.3 a 1.1.4. Nespouštějte při něm další zátěžové testy.
+Před předáním spusťte celou následující posloupnost. Měření `compare.py` vyžaduje oba ZIPy 1.1.4 a 1.1.5. Nespouštějte při něm další zátěžové testy.
 
 Použité prostředí zahrnovalo Node 22, Python 3.13, Playwright 1.63 a Chrome for Testing 159 na PATH jako `chromium`. Vše spouštějte z kořene repozitáře.
 
@@ -64,14 +64,15 @@ python tests/run.py
 python tests/package.py
 npm run check:collector -- --zip
 python tests/compare.py
-sha256sum AXO-1.1.4.zip
+sha256sum AXO-1.1.5.zip
 ```
 
 Upravujte zdroje v `src/collector/`. esbuild generuje samostatný soubor `extension/collect.js` s návratovou hodnotou pro chrome.scripting. Pro CSS používáme [postcss-value-parser 4.2.0](https://github.com/TrySound/postcss-value-parser) s licencí MIT uvedenou v ZIPu. Všechen spustitelný kód je místní. Není potřeba CDN ani přístup k API. Sestavení záměrně ponechává čitelný kód.
 
 - `python tests/hbo.py /cesta/k/soukromym/podkladum` porovnává archivované verze 1.0.0 a 1.1.0 s aktuální verzí. Čtyři původní soubory rozpoznává rekurzivně podle SHA-256. Uchovávejte je mimo repozitář. Příznak `--baseline` spustí jen původní sběr.
+- `python -B tests/native.py <adresa>` spustí sestavený ZIP ve skutečném Chromu na živé stránce.
 - `python tests/run.py --native` vyžaduje Chromium dovolující vývojářská rozšíření. Rozbalí sestavený ZIP do dočasné složky a spouští akci přes DevTools. Síť a data stránky jsou simulované. Kliknutí na ikonu a uživatelský dialog oprávnění ověřte samostatně v produkčním ZIPu.
 - `python tests/live.py` zkouší čtyři veřejné stránky O₂ při 1048 px / DPR 2 a 390 px / DPR 1. Prohlížeč je offline, požadavky GET obsluhuje samostatný klient s kontrolou každého cíle. Dostupná je jen část zdrojů stránky. Výstup uvádí počty a stav bez obsahu stránky.
 - `python tests/benchmark.py --runs 3 --private /cesta/k/soukromym/podkladum` přidá k měření i stejný archivovaný DOM se styly.
 
-[Ukázky z veřejného syntetického testu](evidence/1.1.4/) · [Původní audit](https://github.com/irisKaX/AXO-02/issues/1#issuecomment-7950176018)
+[Ukázky z veřejného syntetického testu](evidence/1.1.5/) · [Původní audit](https://github.com/irisKaX/AXO-02/issues/1#issuecomment-7950176018)

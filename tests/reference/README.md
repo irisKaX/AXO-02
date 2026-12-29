@@ -3,6 +3,7 @@
 Nástroj porovnává výsledky AXO s tím, co na veřejných stránkách www.o2.cz ručně ověřil člověk nebo nezávislý recenzent. Nemění produkční kód a mimo složku `--out` nic nezapisuje. Není součástí `npm test` ani CI.
 
 - [Zpráva o nálezech N1 až N11, příčiny, návrhy oprav a akceptační testy](NALEZY.md)
+- [Collector 1.1.5 s Analyzerem 1.0.4, živý web podle ID](RESULTS-104.md)
 - [Výsledky z 29. 12. 2026](results/2026-12-29)
 
 ## Rychlý start
