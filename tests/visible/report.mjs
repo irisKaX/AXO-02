@@ -24,7 +24,7 @@ const row = (list) => `| ${list.join(" | ")} |`;
 const out = [
   "# Viditelné ceny po adresách, šířkách a ID",
   "",
-  "Tabulky popisují ustálenou stránku se zavřeným FAQ. „Vidět“ je počet cen v očekávání, tedy jmenovatel ostatních sloupců. „Porovnatelných“ jsou ceny, ke kterým stránka ve strukturovaných datech opravdu uvádí protějšek. „Dřív“ je kandidát na commitu c1fea316 na téže stránce ve stejném stavu.",
+  "Tabulky popisují ustálenou stránku se zavřeným FAQ. „Vidět“ je počet cen v očekávání, tedy jmenovatel ostatních sloupců. „Porovnatelných“ jsou ceny, ke kterým stránka ve strukturovaných datech opravdu uvádí protějšek (zjištěno samostatným výpisem JSON-LD, ne nástrojem AXO). Porovnatelné a neporovnané ceny mají stav NEOVĚŘENO s důvodem a jsou vypsané pod tabulkou. „Dřív“ je kandidát na commitu c1fea316 na téže stránce ve stejném stavu.",
   "",
 ];
 for (const [set, title] of Object.entries(titles)) {
@@ -54,6 +54,8 @@ for (const [set, title] of Object.entries(titles)) {
       if (r.assigned && r.omitted) note(r.id, `přiřazeno, ale bez popisku „${r.omitted}“`, where);
       for (const [source, c] of Object.entries(r.compared ?? {})) {
         if (c.error) note(r.id, `${c.error} ${source}`, where);
+        else if (source === "structured" && c.seen === "none" && ["match", "difference"].includes(c.truth) && run.state !== "initial")
+          note(r.id, `${r.product} ${r.amount} Kč: protějšek v datech existuje, neporovnáno (${c.reason})${c.truth === "difference" ? ", ROZDÍL NEODHALEN" : ""}`, where);
         else if (source === "structured" && c.seen === "difference") note(r.id, `${r.product} ${r.amount} Kč: skutečný rozpor na webu O2`, where);
       }
     }

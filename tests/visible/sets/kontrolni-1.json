@@ -23,7 +23,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "declared": null
     },
     {
      "id": "o2spolu.2",
@@ -37,7 +38,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "declared": null
     },
     {
      "id": "o2spolu.3",
@@ -51,7 +53,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "declared": null
     },
     {
      "id": "o2spolu.4",
@@ -65,7 +68,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "declared": null
     },
     {
      "id": "o2spolu.5",
@@ -79,7 +83,8 @@
       "desktop",
       "mobile"
      ],
-     "period": "měsíc"
+     "period": "měsíc",
+     "declared": null
     },
     {
      "id": "o2spolu.6",
@@ -92,7 +97,8 @@
      "views": [
       "desktop"
      ],
-     "period": "měsíc"
+     "period": "měsíc",
+     "declared": null
     },
     {
      "id": "o2spolu.7",
@@ -105,7 +111,8 @@
      "views": [
       "desktop"
      ],
-     "period": "měsíc"
+     "period": "měsíc",
+     "declared": null
     },
     {
      "id": "o2spolu.8",
@@ -119,7 +126,8 @@
       "desktop",
       "mobile"
      ],
-     "period": "měsíc"
+     "period": "měsíc",
+     "declared": null
     },
     {
      "id": "o2spolu.9",
@@ -132,7 +140,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "o2spolu.10",
@@ -146,7 +155,8 @@
       "desktop",
       "mobile"
      ],
-     "period": "měsíc"
+     "period": "měsíc",
+     "declared": null
     },
     {
      "id": "o2spolu.11",
@@ -159,7 +169,8 @@
      "views": [
       "desktop"
      ],
-     "period": "měsíc"
+     "period": "měsíc",
+     "declared": null
     },
     {
      "id": "o2spolu.12",
@@ -172,7 +183,8 @@
      "views": [
       "desktop"
      ],
-     "period": "měsíc"
+     "period": "měsíc",
+     "declared": null
     },
     {
      "id": "o2spolu.13",
@@ -185,7 +197,8 @@
      "views": [
       "desktop"
      ],
-     "period": "měsíc"
+     "period": "měsíc",
+     "declared": null
     }
    ]
   },
@@ -208,7 +221,8 @@
       "desktop",
       "mobile"
      ],
-     "period": "na 12 měsíců"
+     "period": "na 12 měsíců",
+     "declared": null
     },
     {
      "id": "o2security.2",
@@ -221,7 +235,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "o2security.3",
@@ -234,7 +249,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "o2security.4",
@@ -247,7 +263,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "o2security.5",
@@ -260,7 +277,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "o2security.6",
@@ -273,7 +291,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "o2security.7",
@@ -286,7 +305,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "o2security.8",
@@ -299,7 +319,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     }
    ]
   },
@@ -322,7 +343,8 @@
       "desktop",
       "mobile"
      ],
-     "period": "na 12 měsíců"
+     "period": "na 12 měsíců",
+     "declared": 349
     },
     {
      "id": "prejdete-k-nam.2",
@@ -335,7 +357,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "prejdete-k-nam.3",
@@ -348,7 +371,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 529
     },
     {
      "id": "prejdete-k-nam.4",
@@ -361,7 +385,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 629
     },
     {
      "id": "prejdete-k-nam.5",
@@ -374,7 +399,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 799
     },
     {
      "id": "prejdete-k-nam.6",
@@ -387,7 +413,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 999
     },
     {
      "id": "prejdete-k-nam.7",
@@ -400,7 +427,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 1199
     },
     {
      "id": "prejdete-k-nam.8",
@@ -413,7 +441,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 1399
     }
    ]
   },
@@ -435,7 +464,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 299
     }
    ]
   },
@@ -457,7 +487,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "smart-tv.2",
@@ -470,7 +501,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "smart-tv.3",
@@ -484,7 +516,8 @@
       "desktop",
       "mobile"
      ],
-     "period": "měsíčně"
+     "period": "měsíčně",
+     "declared": null
     },
     {
      "id": "smart-tv.4",
@@ -500,7 +533,8 @@
      ],
      "names": [
       "Hisense TV k Oneplay už od 109 Kč měsíčně"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "smart-tv.5",
@@ -512,7 +546,8 @@
      "kind": "device",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "smart-tv.6",
@@ -524,7 +559,8 @@
      "kind": "device",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "smart-tv.7",
@@ -536,7 +572,8 @@
      "kind": "device",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "smart-tv.8",
@@ -548,7 +585,8 @@
      "kind": "device",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "smart-tv.9",
@@ -561,7 +599,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 199
     },
     {
      "id": "smart-tv.10",
@@ -574,7 +613,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "smart-tv.11",
@@ -587,7 +627,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 349
     },
     {
      "id": "smart-tv.12",
@@ -600,7 +641,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 599
     },
     {
      "id": "smart-tv.13",
@@ -613,7 +655,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "smart-tv.14",
@@ -626,7 +669,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 799
     },
     {
      "id": "smart-tv.15",
@@ -639,7 +683,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 699
     }
    ]
   },
@@ -662,7 +707,8 @@
       "desktop",
       "mobile"
      ],
-     "period": "první měsíc"
+     "period": "první měsíc",
+     "declared": null
     },
     {
      "id": "muj-cloud.2",
@@ -675,7 +721,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 59
     },
     {
      "id": "muj-cloud.3",
@@ -689,7 +736,8 @@
       "desktop",
       "mobile"
      ],
-     "period": "měsíčně"
+     "period": "měsíčně",
+     "declared": 59
     },
     {
      "id": "muj-cloud.4",
@@ -703,7 +751,8 @@
       "desktop",
       "mobile"
      ],
-     "period": "první měsíc"
+     "period": "první měsíc",
+     "declared": null
     },
     {
      "id": "muj-cloud.5",
@@ -716,7 +765,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 99
     },
     {
      "id": "muj-cloud.6",
@@ -730,7 +780,8 @@
       "desktop",
       "mobile"
      ],
-     "period": "měsíčně"
+     "period": "měsíčně",
+     "declared": 99
     }
    ]
   },
@@ -752,7 +803,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "firmy-tarify.2",
@@ -765,7 +817,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "firmy-tarify.3",
@@ -777,7 +830,8 @@
      "kind": "tariff",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "firmy-tarify.4",
@@ -789,7 +843,8 @@
      "kind": "tariff",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "firmy-tarify.5",
@@ -801,7 +856,8 @@
      "kind": "tariff",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "firmy-tarify.6",
@@ -813,7 +869,8 @@
      "kind": "tariff",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": null
     }
    ]
   },
@@ -835,7 +892,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "pokladny.2",
@@ -849,7 +907,8 @@
       "desktop",
       "mobile"
      ],
-     "period": "měsíčně"
+     "period": "měsíčně",
+     "declared": null
     },
     {
      "id": "pokladny.3",
@@ -863,7 +922,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "declared": null
     },
     {
      "id": "pokladny.4",
@@ -877,7 +937,8 @@
       "desktop",
       "mobile"
      ],
-     "from": true
+     "from": true,
+     "declared": null
     },
     {
      "id": "pokladny.5",
@@ -893,7 +954,8 @@
      ],
      "from": true,
      "period": "měsíc",
-     "tax": "without"
+     "tax": "without",
+     "declared": null
     }
    ]
   },
@@ -915,7 +977,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "oneplay-mini.2",
@@ -928,7 +991,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "oneplay-mini.3",
@@ -941,7 +1005,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "oneplay-mini.4",
@@ -954,7 +1019,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "oneplay-mini.5",
@@ -966,7 +1032,8 @@
      "kind": "table",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "oneplay-mini.6",
@@ -978,7 +1045,8 @@
      "kind": "table",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "oneplay-mini.7",
@@ -990,7 +1058,8 @@
      "kind": "table",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": null
     }
    ]
   },
@@ -1012,7 +1081,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     }
    ]
   },
@@ -1035,7 +1105,8 @@
       "desktop",
       "mobile"
      ],
-     "period": "na 12 měsíců"
+     "period": "na 12 měsíců",
+     "declared": 349
     },
     {
      "id": "levny-tarif.2",
@@ -1048,7 +1119,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "levny-tarif.dopl3",
@@ -1062,7 +1134,8 @@
      "variant": null,
      "amount": 349,
      "role": "current",
-     "kind": "block"
+     "kind": "block",
+     "declared": 349
     }
    ]
   },
@@ -1085,7 +1158,8 @@
       "desktop",
       "mobile"
      ],
-     "tax": "without"
+     "tax": "without",
+     "declared": null
     }
    ]
   },
@@ -1101,5 +1175,6 @@
  "amended": {
   "at": "2026-12-29",
   "why": "Přísnější hodnocení (#13, 08) porovnává i DPH a celý název. Doplněny byly jen údaje, které přepis vynechal: `tax` podle textu stránky, `names` jako úplný nadpis téže nabídky, `added` jako dříve vynechaná viditelná cena. Žádná částka, role ani varianta se nezměnila."
- }
+ },
+ "declaredNote": "`declared` doplněno 29. 12. 2026 samostatným výpisem surového JSON-LD (bez Collectoru i Analyzeru) a ručním spárováním podle názvu nabídky. null: stránka tutéž nabídku ve stejném daňovém základu a s platným, nerozporným datem neuvádí."
 }

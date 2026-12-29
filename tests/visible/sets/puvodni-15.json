@@ -22,7 +22,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "bezdratovy-internet.250.potom-samostatne",
@@ -35,7 +36,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 599
     },
     {
      "id": "bezdratovy-internet.250.sleva-spolu",
@@ -48,7 +50,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 299
     },
     {
      "id": "bezdratovy-internet.250.potom-spolu",
@@ -61,7 +64,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "bezdratovy-internet.100.sleva-samostatne",
@@ -74,7 +78,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "bezdratovy-internet.100.potom-samostatne",
@@ -87,7 +92,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 599
     },
     {
      "id": "bezdratovy-internet.100.sleva-spolu",
@@ -100,7 +106,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 299
     },
     {
      "id": "bezdratovy-internet.100.potom-spolu",
@@ -113,7 +120,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "bezdratovy-internet.50.sleva-samostatne",
@@ -126,7 +134,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "bezdratovy-internet.50.potom-samostatne",
@@ -139,7 +148,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 599
     },
     {
      "id": "bezdratovy-internet.50.sleva-spolu",
@@ -152,7 +162,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 299
     },
     {
      "id": "bezdratovy-internet.50.potom-spolu",
@@ -165,7 +176,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "bezdratovy-internet.20.sleva-samostatne",
@@ -178,7 +190,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "bezdratovy-internet.20.potom-samostatne",
@@ -191,7 +204,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 599
     },
     {
      "id": "bezdratovy-internet.20.sleva-spolu",
@@ -204,7 +218,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 299
     },
     {
      "id": "bezdratovy-internet.20.potom-spolu",
@@ -217,7 +232,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "bezdratovy-internet.dopl17",
@@ -231,7 +247,8 @@
      "variant": null,
      "amount": 249,
      "role": "current",
-     "kind": "block"
+     "kind": "block",
+     "declared": null
     }
    ]
   },
@@ -253,7 +270,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 849
     },
     {
      "id": "datamanie.neo.akcni",
@@ -266,7 +284,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "datamanie.100gb.bezna",
@@ -279,7 +298,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 449
     },
     {
      "id": "datamanie.100gb.akcni",
@@ -292,7 +312,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "datamanie.10gb.bezna",
@@ -305,7 +326,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 299
     },
     {
      "id": "datamanie.10gb.akcni",
@@ -318,7 +340,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "datamanie.2gb.bezna",
@@ -331,7 +354,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 199
     }
    ],
    "changed": [
@@ -365,7 +389,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "hbo-max.extra-zabava.samostatne",
@@ -378,7 +403,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 599
     },
     {
      "id": "hbo-max.extra-zabava.spolu",
@@ -391,7 +417,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 549
     },
     {
      "id": "hbo-max.extra-sport.samostatne",
@@ -404,7 +431,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 799
     },
     {
      "id": "hbo-max.extra-sport.spolu",
@@ -417,7 +445,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 699
     },
     {
      "id": "hbo-max.maximum.samostatne",
@@ -430,7 +459,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 999
     },
     {
      "id": "hbo-max.maximum.spolu",
@@ -443,7 +473,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 899
     }
    ]
   },
@@ -465,7 +496,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 199
     },
     {
      "id": "internet-na-cesty.bronzovy.cena",
@@ -478,7 +510,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "internet-na-cesty.stribrny.cena",
@@ -491,7 +524,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 649
     },
     {
      "id": "internet-na-cesty.zlaty.cena",
@@ -504,7 +538,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 999
     }
    ]
   },
@@ -526,7 +561,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 19
     },
     {
      "id": "machine-tarify.10mb.cena",
@@ -539,7 +575,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 56
     },
     {
      "id": "machine-tarify.100mb.cena",
@@ -552,7 +589,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 110
     },
     {
      "id": "machine-tarify.120sms.cena",
@@ -565,7 +603,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 69
     }
    ]
   },
@@ -587,7 +626,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "mobilni-tarify.neo-10gb.akcni",
@@ -600,7 +640,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 349
     },
     {
      "id": "mobilni-tarify.modry.samostatne",
@@ -613,7 +654,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 629
     },
     {
      "id": "mobilni-tarify.modry.spolu",
@@ -626,7 +668,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 529
     },
     {
      "id": "mobilni-tarify.stribrny.samostatne",
@@ -639,7 +682,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 999
     },
     {
      "id": "mobilni-tarify.stribrny.spolu",
@@ -652,7 +696,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 799
     },
     {
      "id": "mobilni-tarify.platinovy.samostatne",
@@ -665,7 +710,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 1399
     },
     {
      "id": "mobilni-tarify.platinovy.spolu",
@@ -678,7 +724,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 1199
     }
    ]
   },
@@ -700,7 +747,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 599
     },
     {
      "id": "oneplay-sport.extra-sport.spolu",
@@ -713,7 +761,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "oneplay-sport.maximum.samostatne",
@@ -726,7 +775,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 799
     },
     {
      "id": "oneplay-sport.maximum.spolu",
@@ -739,7 +789,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 699
     }
    ]
   },
@@ -761,7 +812,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 199
     },
     {
      "id": "oneplay.extra-zabava.samostatne",
@@ -774,7 +826,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "oneplay.extra-zabava.spolu",
@@ -787,7 +840,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 349
     },
     {
      "id": "oneplay.extra-sport.samostatne",
@@ -800,7 +854,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 599
     },
     {
      "id": "oneplay.extra-sport.spolu",
@@ -813,7 +868,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "oneplay.maximum.samostatne",
@@ -826,7 +882,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 799
     },
     {
      "id": "oneplay.maximum.spolu",
@@ -839,7 +896,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 699
     },
     {
      "id": "oneplay.dopl8",
@@ -853,7 +911,8 @@
      "variant": null,
      "amount": 200,
      "role": "current",
-     "kind": "block"
+     "kind": "block",
+     "declared": null
     },
     {
      "id": "oneplay.dopl9",
@@ -867,7 +926,8 @@
      "variant": null,
      "amount": 99,
      "role": "current",
-     "kind": "block"
+     "kind": "block",
+     "declared": null
     }
    ]
   },
@@ -889,7 +949,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "optika.2000.potom-samostatne",
@@ -902,7 +963,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 899
     },
     {
      "id": "optika.2000.sleva-spolu",
@@ -915,7 +977,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 199
     },
     {
      "id": "optika.2000.potom-spolu",
@@ -928,7 +991,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 699
     },
     {
      "id": "optika.1000.sleva-samostatne",
@@ -941,7 +1005,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "optika.1000.potom-samostatne",
@@ -954,7 +1019,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 599
     },
     {
      "id": "optika.1000.sleva-spolu",
@@ -967,7 +1033,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 299
     },
     {
      "id": "optika.1000.potom-spolu",
@@ -980,7 +1047,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "optika.500.sleva-samostatne",
@@ -993,7 +1061,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "optika.500.potom-samostatne",
@@ -1006,7 +1075,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 549
     },
     {
      "id": "optika.500.sleva-spolu",
@@ -1019,7 +1089,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 299
     },
     {
      "id": "optika.500.potom-spolu",
@@ -1032,7 +1103,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 449
     },
     {
      "id": "optika.250.sleva-samostatne",
@@ -1045,7 +1117,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "optika.250.potom-samostatne",
@@ -1058,7 +1131,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 449
     },
     {
      "id": "optika.250.sleva-spolu",
@@ -1071,7 +1145,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 299
     },
     {
      "id": "optika.250.potom-spolu",
@@ -1084,7 +1159,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 349
     }
    ]
   },
@@ -1106,7 +1182,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 99
     },
     {
      "id": "predplacena-karta.junior.karta",
@@ -1119,7 +1196,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 199
     },
     {
      "id": "predplacena-karta.10gb.karta",
@@ -1132,7 +1210,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 299
     }
    ]
   },
@@ -1154,7 +1233,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 199
     },
     {
      "id": "roaming.14dni.cena",
@@ -1167,7 +1247,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "roaming.30dni.cena",
@@ -1180,7 +1261,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "roaming.svet.cena",
@@ -1193,7 +1275,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 999
     }
    ]
   },
@@ -1215,7 +1298,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     }
    ]
   }
@@ -1223,5 +1307,6 @@
  "amended": {
   "at": "2026-12-29",
   "why": "Přísnější hodnocení (#13, 08) porovnává i DPH a celý název. Doplněny byly jen údaje, které přepis vynechal: `tax` podle textu stránky, `names` jako úplný nadpis téže nabídky, `added` jako dříve vynechaná viditelná cena. Žádná částka, role ani varianta se nezměnila."
- }
+ },
+ "declaredNote": "`declared` doplněno 29. 12. 2026 samostatným výpisem surového JSON-LD (bez Collectoru i Analyzeru) a ručním spárováním podle názvu nabídky. null: stránka tutéž nabídku ve stejném daňovém základu a s platným, nerozporným datem neuvádí."
 }

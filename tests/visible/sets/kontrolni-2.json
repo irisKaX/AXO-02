@@ -23,7 +23,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.2",
@@ -36,7 +37,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.3",
@@ -49,7 +51,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.4",
@@ -62,7 +65,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.5",
@@ -75,7 +79,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.6",
@@ -88,7 +93,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.7",
@@ -101,7 +107,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.8",
@@ -114,7 +121,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.9",
@@ -127,7 +135,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.10",
@@ -140,7 +149,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.11",
@@ -153,7 +163,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.12",
@@ -166,7 +177,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.13",
@@ -179,7 +191,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.14",
@@ -192,7 +205,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.15",
@@ -205,7 +219,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "vanoce.16",
@@ -218,7 +233,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     }
    ]
   },
@@ -241,7 +257,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "chance-liga.2",
@@ -254,7 +271,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 599
     },
     {
      "id": "chance-liga.3",
@@ -267,7 +285,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 699
     },
     {
      "id": "chance-liga.4",
@@ -280,7 +299,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 799
     }
    ]
   },
@@ -303,7 +323,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     }
    ]
   },
@@ -326,7 +347,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 349
     },
     {
      "id": "nase-sit.2",
@@ -339,7 +361,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "nase-sit.3",
@@ -352,7 +375,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 529
     },
     {
      "id": "nase-sit.4",
@@ -365,7 +389,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 629
     },
     {
      "id": "nase-sit.5",
@@ -378,7 +403,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 799
     },
     {
      "id": "nase-sit.6",
@@ -391,7 +417,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 999
     },
     {
      "id": "nase-sit.7",
@@ -404,7 +431,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 1199
     },
     {
      "id": "nase-sit.8",
@@ -417,7 +445,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 1399
     }
    ]
   },
@@ -443,7 +472,8 @@
      ],
      "names": [
       "Tarif 14 GB dat NEO+ Bronzový"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "tarif-14gb.2",
@@ -456,7 +486,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "tarif-14gb.3",
@@ -469,7 +500,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "tarif-14gb.4",
@@ -482,7 +514,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "tarif-14gb.5",
@@ -495,7 +528,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     }
    ]
   },
@@ -518,7 +552,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "egypt.2",
@@ -531,7 +566,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "egypt.3",
@@ -544,7 +580,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "egypt.4",
@@ -557,7 +594,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "egypt.5",
@@ -570,7 +608,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "egypt.6",
@@ -583,7 +622,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "egypt.7",
@@ -596,7 +636,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "egypt.8",
@@ -609,7 +650,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     }
    ]
   },
@@ -632,7 +674,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "prevod-internetu.2",
@@ -645,7 +688,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "prevod-internetu.3",
@@ -658,7 +702,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "prevod-internetu.4",
@@ -671,7 +716,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "prevod-internetu.5",
@@ -684,7 +730,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     }
    ]
   },
@@ -707,7 +754,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 299
     },
     {
      "id": "5g-na-doma.2",
@@ -720,7 +768,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "5g-na-doma.3",
@@ -733,7 +782,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "5g-na-doma.4",
@@ -746,7 +796,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 599
     },
     {
      "id": "5g-na-doma.5",
@@ -759,7 +810,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 299
     },
     {
      "id": "5g-na-doma.6",
@@ -772,7 +824,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "5g-na-doma.7",
@@ -785,7 +838,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "5g-na-doma.8",
@@ -798,7 +852,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 599
     },
     {
      "id": "5g-na-doma.9",
@@ -811,7 +866,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 299
     },
     {
      "id": "5g-na-doma.10",
@@ -824,7 +880,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "5g-na-doma.11",
@@ -837,7 +894,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "5g-na-doma.12",
@@ -850,7 +908,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 599
     },
     {
      "id": "5g-na-doma.13",
@@ -863,7 +922,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 299
     },
     {
      "id": "5g-na-doma.14",
@@ -876,7 +936,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 499
     },
     {
      "id": "5g-na-doma.15",
@@ -889,7 +950,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "5g-na-doma.16",
@@ -902,7 +964,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 599
     }
    ]
   },
@@ -925,7 +988,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "praha.2",
@@ -938,7 +1002,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "praha.3",
@@ -951,7 +1016,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "praha.4",
@@ -964,7 +1030,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     }
    ]
   },
@@ -987,7 +1054,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "internet-do-kancelare.2",
@@ -1000,7 +1068,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "internet-do-kancelare.3",
@@ -1013,7 +1082,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "internet-do-kancelare.4",
@@ -1026,7 +1096,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     }
    ]
   },
@@ -1050,7 +1121,8 @@
       "desktop",
       "mobile"
      ],
-     "tax": "without"
+     "tax": "without",
+     "declared": 826
     },
     {
      "id": "internet-v-notebooku.2",
@@ -1064,7 +1136,8 @@
       "desktop",
       "mobile"
      ],
-     "tax": "without"
+     "tax": "without",
+     "declared": 526
     },
     {
      "id": "internet-v-notebooku.3",
@@ -1078,7 +1151,8 @@
       "desktop",
       "mobile"
      ],
-     "tax": "without"
+     "tax": "without",
+     "declared": 330
     },
     {
      "id": "internet-v-notebooku.4",
@@ -1092,7 +1166,8 @@
       "desktop",
       "mobile"
      ],
-     "tax": "without"
+     "tax": "without",
+     "declared": 164
     }
    ],
    "contradictions": [
@@ -1124,7 +1199,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 210
     },
     {
      "id": "pevna-ip-adresa.2",
@@ -1136,7 +1212,8 @@
      "kind": "tariff",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": 399
     },
     {
      "id": "pevna-ip-adresa.3",
@@ -1148,7 +1225,8 @@
      "kind": "tariff",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": 699
     }
    ]
   },
@@ -1172,7 +1250,8 @@
       "desktop",
       "mobile"
      ],
-     "tax": "without"
+     "tax": "without",
+     "declared": 2500
     },
     {
      "id": "firmy-oneplay.2",
@@ -1185,7 +1264,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": 3025
     },
     {
      "id": "firmy-oneplay.3",
@@ -1198,7 +1278,8 @@
      "views": [
       "desktop"
      ],
-     "tax": "without"
+     "tax": "without",
+     "declared": 3326
     },
     {
      "id": "firmy-oneplay.4",
@@ -1210,7 +1291,8 @@
      "kind": "tariff",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": 4025
     }
    ]
   },
@@ -1234,7 +1316,8 @@
       "desktop",
       "mobile"
      ],
-     "tax": "without"
+     "tax": "without",
+     "declared": 164.47
     },
     {
      "id": "firmy-roaming.2",
@@ -1248,7 +1331,8 @@
       "desktop",
       "mobile"
      ],
-     "tax": "without"
+     "tax": "without",
+     "declared": 329.76
     },
     {
      "id": "firmy-roaming.3",
@@ -1262,7 +1346,8 @@
       "desktop",
       "mobile"
      ],
-     "tax": "without"
+     "tax": "without",
+     "declared": 412.4
     },
     {
      "id": "firmy-roaming.4",
@@ -1276,7 +1361,8 @@
       "desktop",
       "mobile"
      ],
-     "tax": "without"
+     "tax": "without",
+     "declared": 825.62
     }
    ]
   },
@@ -1299,7 +1385,8 @@
      "views": [
       "desktop",
       "mobile"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "firmy-prejdete.2",
@@ -1313,7 +1400,8 @@
       "desktop",
       "mobile"
      ],
-     "tax": "without"
+     "tax": "without",
+     "declared": null
     },
     {
      "id": "firmy-prejdete.3",
@@ -1325,7 +1413,8 @@
      "kind": "tariff",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "firmy-prejdete.4",
@@ -1338,7 +1427,8 @@
      "views": [
       "desktop"
      ],
-     "tax": "without"
+     "tax": "without",
+     "declared": null
     },
     {
      "id": "firmy-prejdete.5",
@@ -1350,7 +1440,8 @@
      "kind": "tariff",
      "views": [
       "desktop"
-     ]
+     ],
+     "declared": null
     },
     {
      "id": "firmy-prejdete.6",
@@ -1363,7 +1454,8 @@
      "views": [
       "desktop"
      ],
-     "tax": "without"
+     "tax": "without",
+     "declared": null
     }
    ]
   },
@@ -1388,7 +1480,8 @@
       "mobile"
      ],
      "from": true,
-     "tax": "without"
+     "tax": "without",
+     "declared": 132
     },
     {
      "id": "office-365.2",
@@ -1403,7 +1496,8 @@
       "mobile"
      ],
      "from": true,
-     "tax": "without"
+     "tax": "without",
+     "declared": 263
     },
     {
      "id": "office-365.3",
@@ -1418,7 +1512,8 @@
       "mobile"
      ],
      "from": true,
-     "tax": "without"
+     "tax": "without",
+     "declared": 414
     }
    ]
   }
@@ -1426,5 +1521,6 @@
  "amended": {
   "at": "2026-12-29",
   "why": "Přísnější hodnocení (#13, 08) porovnává i DPH a celý název. Doplněny byly jen údaje, které přepis vynechal: `tax` podle textu stránky, `names` jako úplný nadpis téže nabídky, `added` jako dříve vynechaná viditelná cena. Žádná částka, role ani varianta se nezměnila."
- }
+ },
+ "declaredNote": "`declared` doplněno 29. 12. 2026 samostatným výpisem surového JSON-LD (bez Collectoru i Analyzeru) a ručním spárováním podle názvu nabídky. null: stránka tutéž nabídku ve stejném daňovém základu a s platným, nerozporným datem neuvádí."
 }
