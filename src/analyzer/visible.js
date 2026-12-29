@@ -32,10 +32,14 @@ function shown(row, width) {
 // The amounts of a line split it into parts. A word belongs to the amount it
 // stands next to, never to the amount behind another one.
 const money = /[+−-]?\d[\d\s.,]*(?:[-–]\s*\d[\d\s.,]*)?\s*(?:kč|czk|€|eur|korun\p{L}*)(?!\p{L})/giu;
-function part(line, from, length) {
+function part(line, from, length, others = []) {
   let start = 0,
     end = line.length;
-  for (const m of line.matchAll(money)) {
+  // Occurrences known to the Collector come first: "530 317 Kč" may be two.
+  const spans = others.length
+    ? others
+    : [...line.matchAll(money)].map((m) => ({ index: m.index, 0: m[0] }));
+  for (const m of spans) {
     const stop = m.index + m[0].length;
     if (stop <= from) start = Math.max(start, stop);
     else if (m.index >= from + length) end = Math.min(end, m.index);
@@ -66,7 +70,15 @@ function wording(ctx, row, limit, nearest = false) {
       const stop = text.value.indexOf("\n", ref.offset);
       const line = text.value.slice(start, stop < 0 ? undefined : stop);
       // "SMS za <b>1,5 Kč</b>": the widest line shows what the amount pays for.
-      const { before, after } = part(line, ref.offset - start, ref.raw?.length ?? 0);
+      const { before, after } = part(
+        line,
+        ref.offset - start,
+        ref.raw?.length ?? 0,
+        text.priceRefs
+          .filter((r) => Number.isInteger(r?.offset) && typeof r.raw === "string")
+          .map((r) => ({ index: r.offset - start, 0: r.raw }))
+          .filter((m) => m.index >= 0 && m.index < line.length),
+      );
       if (
         (lettered(before) || lettered(after)) &&
         !(nearest && found.rows.length) &&

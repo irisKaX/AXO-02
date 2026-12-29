@@ -3,6 +3,7 @@ import {
   closest,
   content,
   hasPrivate,
+  isInline,
   isParagraph,
   headingSelector,
   isMasked,
@@ -130,6 +131,44 @@ export function amounts(text) {
     result.push(item);
   }
   return next === ranges.length ? result : result.concat(ranges.slice(next));
+}
+
+// A crossed out part is a price of its own even where both share one currency:
+// <s>530</s> <b>317</b> Kč. Thousands never continue across such an edge. The
+// struck number gets the currency of the amount right behind it.
+const bare = new RegExp(String.raw`^\s*(${number})\s*$`, "u");
+function amountsBetween(text, regions) {
+  if (!regions.length) return amounts(text);
+  const result = [];
+  let implicit = null,
+    from = 0;
+  const read = (start, end, old) => {
+    const part = text.slice(start, end);
+    const found = amounts(part);
+    for (const m of found) result.push({ ...m, offset: m.offset + start });
+    const lead = found[0] && !/[\p{L}\p{N}]/u.test(part.slice(0, found[0].offset));
+    if (implicit && lead) {
+      implicit.currency = found[0].currency;
+      result.splice(result.length - found.length, 0, implicit);
+    }
+    if (implicit && /[\p{L}\p{N}]/u.test(part)) implicit = null;
+    const number = old && !found.length && bare.exec(part)?.[1];
+    if (number)
+      implicit = {
+        raw: number,
+        amount: normalize(number),
+        currency: null,
+        offset: start + part.indexOf(number),
+        currencyStatus: "inherited",
+      };
+  };
+  for (const [a, b] of regions) {
+    if (a > from) read(from, a, false);
+    read(a, b, true);
+    from = b;
+  }
+  if (from < text.length) read(from, text.length, false);
+  return result;
 }
 
 // Never infer a product from the first heading of a multi-product block.
@@ -544,22 +583,120 @@ function isSaving(el, node, text, match) {
 // reader sees as one price are the amount, an optional struck price beside it
 // and an optional time note. Any other word or a second current price means a
 // wider block, whose parts cannot be assigned to this amount.
-const struck = "s,del,.old-price";
+const struck = "s,del,strike,.old-price";
 const timeUnit = String.raw`(?:den|dny|dnů|dní|týden|týdny|týdnů|měsíc|měsíce|měsíců|rok|roky|let)`;
 const timeNote = new RegExp(
   String.raw`^(?:(?:\/ ?)?(?:(?:na|za) )?(?:prvn(?:í|ích) )?(?:\d{1,3} )?${timeUnit}|denně|týdně|měsíčně|ročně)$`,
   "iu",
 );
-function priceBlock(el, card) {
+// Which elements are crossed out, by their tag, class or style, and where their
+// text lies in a string that was read from one of their ancestors.
+function strikes(entries, layout) {
+  const own = new Set(),
+    around = new Set(),
+    lists = new WeakMap();
+  for (const { el } of entries) {
+    if (matches(el, "script,style,noscript,template,head,head *")) continue;
+    if (
+      !matches(el, struck) &&
+      !/line-through/.test(layout.style(el).textDecorationLine)
+    )
+      continue;
+    own.add(el);
+    for (let n = parent(el); n && !around.has(n); n = parent(n)) around.add(n);
+  }
+  const over = (el) => {
+    for (let n = el; n; n = parent(n)) if (own.has(n)) return n;
+    return null;
+  };
+  // Outermost crossed out elements inside, in document order.
+  function inside(el) {
+    if (!el || !around.has(el)) return [];
+    if (!lists.has(el)) {
+      const found = [];
+      for (const n of Element.prototype.querySelectorAll.call(el, "*"))
+        if (own.has(n) && !isPrivate(n) && !found.at(-1)?.contains(n)) found.push(n);
+      lists.set(el, found);
+    }
+    return lists.get(el);
+  }
+  function regions(el, text) {
+    const list = inside(el);
+    if (!list.length || own.has(el)) return [];
+    const result = [];
+    let cursor = 0;
+    (function visit(root) {
+      for (const node of read(root, "childNodes")) {
+        const type = read(node, "nodeType");
+        if (type === Node.ELEMENT_NODE) {
+          if (isPrivate(node)) continue;
+          const at = result.length;
+          visit(node);
+          // Two halves of one crossed out number stay together.
+          if (own.has(node) && result.length > at + 1)
+            result.splice(at, result.length, [result[at][0], result.at(-1)[1]]);
+          continue;
+        }
+        if (type !== Node.TEXT_NODE || isPrivate(node)) continue;
+        const words = publicText(node).trim();
+        if (!words) continue;
+        let start = text.indexOf(words, cursor),
+          length = words.length;
+        if (start < 0 && /\s/.test(words)) {
+          const pattern = new RegExp(
+            words.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"),
+            "gu",
+          );
+          pattern.lastIndex = cursor;
+          const m = pattern.exec(text);
+          if (m) [start, length] = [m.index, m[0].length];
+        }
+        // Text removed by CSS is missing from the rendered string.
+        if (start < 0) continue;
+        cursor = start + length;
+        if (over(node.parentNode)) result.push([start, cursor]);
+      }
+    })(el);
+    return result;
+  }
+  // The text of a small block as lines, and which crossed out element each part
+  // belongs to.
+  function view(el) {
+    let text = "";
+    const parts = [];
+    (function visit(root) {
+      for (const node of read(root, "childNodes")) {
+        const type = read(node, "nodeType");
+        if (type === Node.TEXT_NODE) {
+          const value = isPrivate(node) ? "" : flat(publicText(node));
+          const node0 = over(node.parentNode);
+          const last = parts.at(-1);
+          if (node0 && value.trim()) {
+            if (last?.node === node0) last.to = text.length + value.length;
+            else parts.push({ node: node0, from: text.length, to: text.length + value.length });
+          }
+          text += value;
+        } else if (type === Node.ELEMENT_NODE && !matches(node, "script,style,noscript,template") && !isPrivate(node)) {
+          const line = isInline(node) ? "" : "\n";
+          text += line;
+          visit(node);
+          text += line;
+        }
+      }
+    })(el);
+    return { text, parts, regions: parts.map(({ from, to }) => [from, to]) };
+  }
+  return { own, over, inside, regions, view, amounts: (el, text) => amountsBetween(text, regions(el, text)) };
+}
+function priceBlock(el, card, crossed) {
   let found = null;
   for (let n = parent(el), i = 0; n && n !== card && i < 4; n = parent(n), i++) {
     if (isPrivate(n)) break;
     const text = flat(content(n));
     if (text.length > 120) break;
-    const prices = amounts(text);
-    const old = [...Element.prototype.querySelectorAll.call(n, struck)].filter(
-      (x) => !isPrivate(x) && amounts(content(x)).length,
-    );
+    const { text: lines, regions } = crossed.view(n);
+    const prices = amountsBetween(lines, regions);
+    const old = crossed.inside(n).filter((x) => /\d/.test(content(x)));
     if (
       old.length > 1 ||
       prices.length !== old.length + 1 ||
@@ -616,7 +753,7 @@ function headedBlock(el, headings) {
   return null;
 }
 
-function priceBox(el, index, title, savings, headings) {
+function priceBox(el, index, title, savings, headings, crossed) {
   // A question or a section heading is context, not evidence of a product.
   const found = cardFor(el, title);
   const asked =
@@ -648,8 +785,8 @@ function priceBox(el, index, title, savings, headings) {
     el,
     '.d3-tariff__price-comparison__box,.price-box,[itemtype$="/Offer"]',
   );
-  const old = closest(el, struck);
-  const block = !box && !savings && card ? priceBlock(old ?? el, card) : null;
+  const old = crossed.over(el);
+  const block = !box && !savings && card ? priceBlock(old ?? el, card, crossed) : null;
   const label =
     box &&
     Element.prototype.querySelector.call(box, ":scope > .d3-text,.price-label");
@@ -662,7 +799,7 @@ function priceBox(el, index, title, savings, headings) {
     );
   const previous =
     block?.old ??
-    (box && Element.prototype.querySelector.call(box, struck));
+    crossed.inside(box).find((x) => x !== el && !Node.prototype.contains.call(x, el));
   // Record the markup basis. Do not compare offers or assert commercial validity.
   const paired =
     previous &&
@@ -710,7 +847,8 @@ function priceBox(el, index, title, savings, headings) {
   };
 }
 
-export function textEvidence(data, index) {
+export function textEvidence(data, index, layout) {
+  const crossed = strikes(index.entries, layout);
   const rows = [],
     sources = new Map();
   const tableFor = tableContexts(index);
@@ -754,6 +892,8 @@ export function textEvidence(data, index) {
         for (let i = first; i < parts.length && parts[i].from < end; i++)
           if (parts[i].node) hit.push(parts[i]);
         if (hit.length < 2) continue;
+        // "<s>300</s> – 400 Kč" is an old and a new price, not a range.
+        if (new Set(hit.map(({ node }) => crossed.over(parent(node)))).size > 1) continue;
         if (
           !isWordRange(m) &&
           !hit.some(({ from, to }) => amounts(text.slice(from, to)).length)
@@ -792,8 +932,8 @@ export function textEvidence(data, index) {
   const outside = (ranges) => (m) =>
     !ranges?.some(([a, b]) => a <= m.offset && m.offset < b);
   // Never derive a free-standing number (which would lose its sensitive label).
-  function extract(text, guard) {
-    return amounts(guard.visibleText(text));
+  function extract(text, guard, el) {
+    return crossed.amounts(el, guard.visibleText(text));
   }
 
   function rowMatches(el, value, guard, textIndex, paragraph) {
@@ -802,15 +942,15 @@ export function textEvidence(data, index) {
       return isMasked(node) ? [] : sourceMatches(value, guard, node);
     }
     const found = paragraph
-      ? sourceMatches(value, guard)
-      : extract(value, guard);
+      ? sourceMatches(value, guard, undefined, el)
+      : extract(value, guard, el);
     const intervals = covered.get(el);
     if (!intervals || !found.length) return found;
     // The rendered string can differ in whitespace. Compare order, not offsets.
     const { text, map } = collapse(flat(content(el)));
     const inSource = (m) => ({ offset: map ? map[m.offset] : m.offset });
     const keep = outside(intervals);
-    const all = amounts(guard.visibleText(text));
+    const all = crossed.amounts(el, guard.visibleText(text));
     if (all.length === found.length)
       return found.filter((_, i) => keep(inSource(all[i])));
     const offset = Math.max(0, text.indexOf(value));
@@ -823,9 +963,10 @@ export function textEvidence(data, index) {
     const from = map[m.offset];
     return { ...m, offset: from, raw: value.slice(from, map[m.offset + m.raw.length - 1] + 1) };
   }
-  function sourceMatches(value, guard, node) {
+  function sourceMatches(value, guard, node, el) {
     const { text, map } = collapse(flat(value));
-    return amounts(guard.visibleText(text))
+    const readable = guard.visibleText(text);
+    return (el ? crossed.amounts(el, readable) : amounts(readable))
       .map((m) => original(value, map, m))
       .filter(outside(covered.get(node)));
   }
@@ -842,7 +983,7 @@ export function textEvidence(data, index) {
       ...match,
       via,
       textIndex,
-      offer: priceBox(el, index, heading, savings, headings),
+      offer: priceBox(el, index, heading, savings, headings, crossed),
       context,
       contextStatus: (table ? table.rowId && table.columnId : context)
         ? "known"
@@ -883,6 +1024,22 @@ export function textEvidence(data, index) {
       return;
     const runs = index.phrases.get(el);
     if (runs) bindRanges(ctx, runs);
+    // <s>530</s> 317 Kč: only the text around tells the currency of the old one.
+    if (crossed.own.has(el) && !crossed.over(parent(el)) && bare.test(content(el)) && !isPrivate(el)) {
+      const text = content(el);
+      for (let n = parent(el), i = 0; n && i < 4; n = parent(n), i++) {
+        if (content(n).length > 500) break;
+        const { text: around, parts, regions } = crossed.view(n);
+        const own = parts.find((x) => x.node === el);
+        if (!own) break;
+        const found = amountsBetween(ctx.privacy.visibleText(around), regions).find(
+          (m) => m.currencyStatus && m.offset >= own.from && m.offset < own.to,
+        );
+        if (!found) continue;
+        record(ctx, "textContent", { ...found, offset: text.indexOf(found.raw) }, text, el);
+        break;
+      }
+    }
     for (const { match, text, from, to } of pendingRanges.get(el) ?? [])
       record(ctx, "textContent", match, text.slice(from, to), el);
     const direct = [];

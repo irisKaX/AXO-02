@@ -28,7 +28,7 @@ function collect() {
   const guard = privacy();
   const index = indexDOM(data, guard);
   const layout = visibility(index);
-  const evidence = textEvidence(data, index);
+  const evidence = textEvidence(data, index, layout);
   const settled = observeCounters();
   for (const entry of index.entries) {
     const { el, nodeId, path } = entry;

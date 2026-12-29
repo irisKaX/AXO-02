@@ -2781,6 +2781,39 @@ var snapshot = (() => {
     }
     return next2 === ranges.length ? result : result.concat(ranges.slice(next2));
   }
+  var bare = new RegExp(String.raw`^\s*(${number})\s*$`, "u");
+  function amountsBetween(text, regions2) {
+    if (!regions2.length) return amounts(text);
+    const result = [];
+    let implicit = null, from = 0;
+    const read2 = (start2, end, old) => {
+      const part = text.slice(start2, end);
+      const found = amounts(part);
+      for (const m of found) result.push({ ...m, offset: m.offset + start2 });
+      const lead = found[0] && !/[\p{L}\p{N}]/u.test(part.slice(0, found[0].offset));
+      if (implicit && lead) {
+        implicit.currency = found[0].currency;
+        result.splice(result.length - found.length, 0, implicit);
+      }
+      if (implicit && /[\p{L}\p{N}]/u.test(part)) implicit = null;
+      const number2 = old && !found.length && bare.exec(part)?.[1];
+      if (number2)
+        implicit = {
+          raw: number2,
+          amount: normalize(number2),
+          currency: null,
+          offset: start2 + part.indexOf(number2),
+          currencyStatus: "inherited"
+        };
+    };
+    for (const [a, b] of regions2) {
+      if (a > from) read2(from, a, false);
+      read2(a, b, true);
+      from = b;
+    }
+    if (from < text.length) read2(from, text.length, false);
+    return result;
+  }
   var partName = /^(?:cen[ay]|cenik|cena (?:za|mesicne|celkem|sluzby|tarifu|bez|s|vcetne) ?.*|kolik (?:to )?stoji|mesicne|mesicni (?:cena|platba)|jednorazove|platba|popis|obsah|parametry|specifikace|detaily?|podrobnosti|informace|vyhody|benefity|bonusy?|sleva|akce|nabidka|co (?:ziskate|obsahuje|je v cene|dostanete)|v cene|vase cena|pric(?:e|es|ing)|description|details|overview|features|benefits|specifications|what.?s included)$/;
   var level = (h) => Number(read(h, "localName")[1]);
   function isPart(h) {
@@ -3064,22 +3097,107 @@ var snapshot = (() => {
     }
     return savingBefore.test(neighbour("previousSibling", before2)) || savingAfter.test(neighbour("nextSibling", after));
   }
-  var struck = "s,del,.old-price";
+  var struck = "s,del,strike,.old-price";
   var timeUnit = String.raw`(?:den|dny|dnů|dní|týden|týdny|týdnů|měsíc|měsíce|měsíců|rok|roky|let)`;
   var timeNote = new RegExp(
     String.raw`^(?:(?:\/ ?)?(?:(?:na|za) )?(?:prvn(?:í|ích) )?(?:\d{1,3} )?${timeUnit}|denně|týdně|měsíčně|ročně)$`,
     "iu"
   );
-  function priceBlock(el, card2) {
+  function strikes(entries, layout) {
+    const own = /* @__PURE__ */ new Set(), around = /* @__PURE__ */ new Set(), lists = /* @__PURE__ */ new WeakMap();
+    for (const { el } of entries) {
+      if (matches(el, "script,style,noscript,template,head,head *")) continue;
+      if (!matches(el, struck) && !/line-through/.test(layout.style(el).textDecorationLine))
+        continue;
+      own.add(el);
+      for (let n = parent(el); n && !around.has(n); n = parent(n)) around.add(n);
+    }
+    const over = (el) => {
+      for (let n = el; n; n = parent(n)) if (own.has(n)) return n;
+      return null;
+    };
+    function inside(el) {
+      if (!el || !around.has(el)) return [];
+      if (!lists.has(el)) {
+        const found = [];
+        for (const n of Element.prototype.querySelectorAll.call(el, "*"))
+          if (own.has(n) && !isPrivate(n) && !found.at(-1)?.contains(n)) found.push(n);
+        lists.set(el, found);
+      }
+      return lists.get(el);
+    }
+    function regions2(el, text) {
+      const list2 = inside(el);
+      if (!list2.length || own.has(el)) return [];
+      const result = [];
+      let cursor = 0;
+      (function visit(root) {
+        for (const node of read(root, "childNodes")) {
+          const type = read(node, "nodeType");
+          if (type === Node.ELEMENT_NODE) {
+            if (isPrivate(node)) continue;
+            const at = result.length;
+            visit(node);
+            if (own.has(node) && result.length > at + 1)
+              result.splice(at, result.length, [result[at][0], result.at(-1)[1]]);
+            continue;
+          }
+          if (type !== Node.TEXT_NODE || isPrivate(node)) continue;
+          const words2 = publicText(node).trim();
+          if (!words2) continue;
+          let start2 = text.indexOf(words2, cursor), length = words2.length;
+          if (start2 < 0 && /\s/.test(words2)) {
+            const pattern = new RegExp(
+              words2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"),
+              "gu"
+            );
+            pattern.lastIndex = cursor;
+            const m = pattern.exec(text);
+            if (m) [start2, length] = [m.index, m[0].length];
+          }
+          if (start2 < 0) continue;
+          cursor = start2 + length;
+          if (over(node.parentNode)) result.push([start2, cursor]);
+        }
+      })(el);
+      return result;
+    }
+    function view(el) {
+      let text = "";
+      const parts = [];
+      (function visit(root) {
+        for (const node of read(root, "childNodes")) {
+          const type = read(node, "nodeType");
+          if (type === Node.TEXT_NODE) {
+            const value = isPrivate(node) ? "" : flat(publicText(node));
+            const node0 = over(node.parentNode);
+            const last = parts.at(-1);
+            if (node0 && value.trim()) {
+              if (last?.node === node0) last.to = text.length + value.length;
+              else parts.push({ node: node0, from: text.length, to: text.length + value.length });
+            }
+            text += value;
+          } else if (type === Node.ELEMENT_NODE && !matches(node, "script,style,noscript,template") && !isPrivate(node)) {
+            const line = isInline(node) ? "" : "\n";
+            text += line;
+            visit(node);
+            text += line;
+          }
+        }
+      })(el);
+      return { text, parts, regions: parts.map(({ from, to }) => [from, to]) };
+    }
+    return { own, over, inside, regions: regions2, view, amounts: (el, text) => amountsBetween(text, regions2(el, text)) };
+  }
+  function priceBlock(el, card2, crossed) {
     let found = null;
     for (let n = parent(el), i = 0; n && n !== card2 && i < 4; n = parent(n), i++) {
       if (isPrivate(n)) break;
       const text = flat(content(n));
       if (text.length > 120) break;
-      const prices = amounts(text);
-      const old = [...Element.prototype.querySelectorAll.call(n, struck)].filter(
-        (x) => !isPrivate(x) && amounts(content(x)).length
-      );
+      const { text: lines, regions: regions2 } = crossed.view(n);
+      const prices = amountsBetween(lines, regions2);
+      const old = crossed.inside(n).filter((x) => /\d/.test(content(x)));
       if (old.length > 1 || prices.length !== old.length + 1 || prices.some((m) => m.kind === "range" || m.amountStatus))
         break;
       let rest = text;
@@ -3111,7 +3229,7 @@ var snapshot = (() => {
     }
     return null;
   }
-  function priceBox(el, index, title, savings, headings) {
+  function priceBox(el, index, title, savings, headings, crossed) {
     const found = cardFor(el, title);
     const asked = title && (/\?\s*$/.test(content(title)) || closest(el, question) && (!found || Node.prototype.contains.call(found, closest(el, question))));
     let card2 = asked ? null : found;
@@ -3129,15 +3247,15 @@ var snapshot = (() => {
       el,
       '.d3-tariff__price-comparison__box,.price-box,[itemtype$="/Offer"]'
     );
-    const old = closest(el, struck);
-    const block = !box && !savings && card2 ? priceBlock(old ?? el, card2) : null;
+    const old = crossed.over(el);
+    const block = !box && !savings && card2 ? priceBlock(old ?? el, card2, crossed) : null;
     const label = box && Element.prototype.querySelector.call(box, ":scope > .d3-text,.price-label");
     const container = closest(box, ".d3-tariff__price-container");
     const period = container && Element.prototype.querySelector.call(
       container,
       ".d3-tariff__price-comparison__legal"
     );
-    const previous = block?.old ?? (box && Element.prototype.querySelector.call(box, struck));
+    const previous = block?.old ?? crossed.inside(box).find((x) => x !== el && !Node.prototype.contains.call(x, el));
     const paired = previous && content(previous).trim() && (block || closest(el, "strong,ins,.sale-price"));
     const own = content(name).trim();
     const headed = own ? null : headedBlock(el, headings);
@@ -3164,7 +3282,8 @@ var snapshot = (() => {
       } : {}
     };
   }
-  function textEvidence(data, index) {
+  function textEvidence(data, index, layout) {
+    const crossed = strikes(index.entries, layout);
     const rows = [], sources = /* @__PURE__ */ new Map();
     const tableFor = tableContexts(index);
     const headings = /* @__PURE__ */ new Map();
@@ -3201,6 +3320,7 @@ var snapshot = (() => {
           for (let i = first; i < parts.length && parts[i].from < end; i++)
             if (parts[i].node) hit.push(parts[i]);
           if (hit.length < 2) continue;
+          if (new Set(hit.map(({ node }) => crossed.over(parent(node)))).size > 1) continue;
           if (!isWordRange(m) && !hit.some(({ from, to }) => amounts(text.slice(from, to)).length))
             continue;
           let owner = parent(hit[0].node);
@@ -3231,21 +3351,21 @@ var snapshot = (() => {
       }
     }
     const outside = (ranges) => (m) => !ranges?.some(([a, b]) => a <= m.offset && m.offset < b);
-    function extract(text, guard) {
-      return amounts(guard.visibleText(text));
+    function extract(text, guard, el) {
+      return crossed.amounts(el, guard.visibleText(text));
     }
     function rowMatches(el, value, guard, textIndex, paragraph2) {
       if (textIndex !== null) {
         const node = read(el, "childNodes")[textIndex];
         return isMasked(node) ? [] : sourceMatches(value, guard, node);
       }
-      const found = paragraph2 ? sourceMatches(value, guard) : extract(value, guard);
+      const found = paragraph2 ? sourceMatches(value, guard, void 0, el) : extract(value, guard, el);
       const intervals = covered.get(el);
       if (!intervals || !found.length) return found;
       const { text, map } = collapse(flat(content(el)));
       const inSource = (m) => ({ offset: map ? map[m.offset] : m.offset });
       const keep = outside(intervals);
-      const all = amounts(guard.visibleText(text));
+      const all = crossed.amounts(el, guard.visibleText(text));
       if (all.length === found.length)
         return found.filter((_, i) => keep(inSource(all[i])));
       const offset = Math.max(0, text.indexOf(value));
@@ -3256,9 +3376,10 @@ var snapshot = (() => {
       const from = map[m.offset];
       return { ...m, offset: from, raw: value.slice(from, map[m.offset + m.raw.length - 1] + 1) };
     }
-    function sourceMatches(value, guard, node) {
+    function sourceMatches(value, guard, node, el) {
       const { text, map } = collapse(flat(value));
-      return amounts(guard.visibleText(text)).map((m) => original(value, map, m)).filter(outside(covered.get(node)));
+      const readable = guard.visibleText(text);
+      return (el ? crossed.amounts(el, readable) : amounts(readable)).map((m) => original(value, map, m)).filter(outside(covered.get(node)));
     }
     function record(ctx, via, match, text, node, textIndex = null) {
       const { el, add } = ctx;
@@ -3270,7 +3391,7 @@ var snapshot = (() => {
         ...match,
         via,
         textIndex,
-        offer: priceBox(el, index, heading2, savings, headings),
+        offer: priceBox(el, index, heading2, savings, headings, crossed),
         context,
         contextStatus: (table ? table.rowId && table.columnId : context) ? "known" : "unknown",
         ...table ? { table } : {}
@@ -3300,11 +3421,26 @@ var snapshot = (() => {
       rows.push({ row, ctx, matches: matches2 });
     }
     function collect2(ctx) {
-      const { el, layout } = ctx;
+      const { el, layout: layout2 } = ctx;
       if (matches(el, "script,style,noscript,template,title") || closest(el, "head"))
         return;
       const runs = index.phrases.get(el);
       if (runs) bindRanges(ctx, runs);
+      if (crossed.own.has(el) && !crossed.over(parent(el)) && bare.test(content(el)) && !isPrivate(el)) {
+        const text = content(el);
+        for (let n = parent(el), i = 0; n && i < 4; n = parent(n), i++) {
+          if (content(n).length > 500) break;
+          const { text: around, parts, regions: regions2 } = crossed.view(n);
+          const own = parts.find((x) => x.node === el);
+          if (!own) break;
+          const found = amountsBetween(ctx.privacy.visibleText(around), regions2).find(
+            (m) => m.currencyStatus && m.offset >= own.from && m.offset < own.to
+          );
+          if (!found) continue;
+          record(ctx, "textContent", { ...found, offset: text.indexOf(found.raw) }, text, el);
+          break;
+        }
+      }
       for (const { match, text, from, to } of pendingRanges.get(el) ?? [])
         record(ctx, "textContent", match, text.slice(from, to), el);
       const direct = [];
@@ -3321,7 +3457,7 @@ var snapshot = (() => {
       const extra = matches(el, "td,th,button,[role=button],[role=cell],p,li");
       const partial = hasPrivate(el) && readableMask(el);
       if ((legacy || extra) && (!hasPrivate(el) || partial)) {
-        const checked = layout.inspect(el).check;
+        const checked = layout2.inspect(el).check;
         const rendered2 = checked && !partial;
         let value = (rendered2 ? read(el, "innerText") ?? read(el, "textContent") : content(el)).trim();
         const paragraph2 = !rendered2 && /\n|\s{2}/.test(value) && (partial || isParagraph(el));
@@ -3465,7 +3601,7 @@ var snapshot = (() => {
     const guard = privacy();
     const index = indexDOM(data, guard);
     const layout = visibility(index);
-    const evidence = textEvidence(data, index);
+    const evidence = textEvidence(data, index, layout);
     const settled = observeCounters();
     for (const entry of index.entries) {
       const { el, nodeId, path } = entry;
