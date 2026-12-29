@@ -291,8 +291,23 @@ function labelSpans(text, remember, mode = "string") {
       spans.push([start, start + value.length, marker, label.kind === "weak"]);
     }
   }
+  // "Vaše heslo k Wi-Fi je Abc12345": no delimiter, so only a value that itself looks
+  // like a credential counts. "Heslo je povinné" and "PIN je 4místný" stay readable.
+  for (const m of text.matchAll(stated)) {
+    const word = m[1].replace(/[.!?:)]+$/, "");
+    const at = m.index + m[0].length - m[1].length;
+    const mixed = /\p{L}/u.test(word) && /\d/.test(word) && secretValue(word);
+    const digits = /^\d{4,}$/.test(word);
+    if (!mixed && !digits) continue;
+    if (/^\d+-?\p{L}+$/u.test(word)) continue;
+    if (/^\s*(?:Kč|CZK|€|EUR|korun|znak|čísli|míst|SMS|let|dn[íůy])/iu.test(text.slice(at + word.length)))
+      continue;
+    hide(at, at + word.length, "heslo");
+  }
   return spans;
 }
+const stated =
+  /(?<!\p{L})(?:hesl[oa]|password|passcode|pin|puk|(?:přístupov|ověřovac|bezpečnostn|aktivačn)\p{L}+ kód)(?:[ \u00a0][\p{L}\d-]{1,20}){0,5}?[ \u00a0](?:je|zní|is)[ \u00a0]+["'„“]?([^\s"'“”„,;<>]+)/giu;
 
 function schemeSpans(text) {
   const spans = [];

@@ -885,8 +885,20 @@ var snapshot = (() => {
         spans.push([start2, start2 + value.length, marker, label.kind === "weak"]);
       }
     }
+    for (const m of text.matchAll(stated)) {
+      const word = m[1].replace(/[.!?:)]+$/, "");
+      const at = m.index + m[0].length - m[1].length;
+      const mixed = new RegExp("\\p{L}", "u").test(word) && /\d/.test(word) && secretValue(word);
+      const digits = /^\d{4,}$/.test(word);
+      if (!mixed && !digits) continue;
+      if (new RegExp("^\\d+-?\\p{L}+$", "u").test(word)) continue;
+      if (/^\s*(?:Kč|CZK|€|EUR|korun|znak|čísli|míst|SMS|let|dn[íůy])/iu.test(text.slice(at + word.length)))
+        continue;
+      hide(at, at + word.length, "heslo");
+    }
     return spans;
   }
+  var stated = new RegExp(`(?<!\\p{L})(?:hesl[oa]|password|passcode|pin|puk|(?:přístupov|ověřovac|bezpečnostn|aktivačn)\\p{L}+ kód)(?:[ \\u00a0][\\p{L}\\d-]{1,20}){0,5}?[ \\u00a0](?:je|zní|is)[ \\u00a0]+["'„“]?([^\\s"'“”„,;<>]+)`, "giu");
   function schemeSpans(text) {
     const spans = [];
     const push = (m, value) => spans.push([m.index + m[0].length - value.length, m.index + m[0].length]);

@@ -119,6 +119,21 @@ class Boundaries(unittest.TestCase):
             with self.subTest(html=item):
                 self.scan(item, **common)
 
+    # Free sentences: no delimiter, only a value shaped like a credential is hidden.
+    def test_sentence_credentials(self):
+        self.cases(["<p>Vaše heslo je Qx7lemonfox. Tarif Komfort 199 Kč</p>",
+                    "<p>Heslo k síti Wi-Fi zní „Qx7lemonfox“ a tarif Komfort 199 Kč</p>",
+                    "<p>Heslo je <b>Qx7lemonfox</b>. Tarif Komfort 199 Kč</p>",
+                    "<p>Your password is Qx7lemonfox</p><p>Tarif Komfort 199 Kč</p>"],
+                   hide=("lemonfox",), show=("199 Kč",), prices=["199"])
+        self.cases(["<p>Váš PIN je 73519</p>", "<p>Ověřovací kód je <strong>73519</strong>.</p>"], hide=("73519",))
+
+    def test_sentence_controls(self):
+        for text in ("Heslo je povinné", "Heslo je 8místné", "PIN je 4místný kód", "PIN je 1234 Kč",
+                     "Heslo je dlouhé 12 znaků", "Kód produktu je 5G2024", "Heslo je uvedeno ve smlouvě"):
+            with self.subTest(text=text):
+                self.assertFalse(self.scan(f"<p>{text}</p>", show=(text,))["redaction"]["applied"])
+
     # A -----------------------------------------------------------------
     def test_a_markup_matrix(self):
         tags = ("{}", "<b>{}</b>", "<span>{}</span>", "<a href=/k>{}</a>")
