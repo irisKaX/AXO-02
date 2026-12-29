@@ -1,4 +1,5 @@
 import { attr, hasAttr, matches, parent, read } from "./dom.js";
+import { alphaOf, occlusion } from "./occlusion.js";
 
 // CSS 2 §11.1.1: overflow does not clip a descendant whose containing
 // block is the viewport or a more distant ancestor. A transformed ancestor
@@ -48,31 +49,7 @@ export function visibility(index) {
       boxes.set(el, Element.prototype.getBoundingClientRect.call(el));
     return boxes.get(el);
   };
-  // A stack of slides shows only its top one. Compare peers of one kind, their
-  // stacking order says which of them the visitor sees.
-  function coveredByPeer(n, x, y) {
-    const own = style(n),
-      box = parent(n);
-    if (own.zIndex === "auto" || !box) return false;
-    const kind = attr(n, "class")?.trim().split(/\s+/)[0];
-    const peers = read(box, "children");
-    if (!kind || peers.length > 64) return false;
-    let after = false;
-    for (const peer of peers) {
-      if (peer === n) {
-        after = true;
-        continue;
-      }
-      if (attr(peer, "class")?.trim().split(/\s+/)[0] !== kind) continue;
-      const s = style(peer);
-      const above = Number(s.zIndex) - Number(own.zIndex);
-      if (!(above > 0 || (above === 0 && after))) continue;
-      if (s.display === "none" || s.visibility !== "visible" || Number(s.opacity) < 0.9) continue;
-      const r = rect(peer);
-      if (x > r.left && x < r.right && y > r.top && y < r.bottom) return true;
-    }
-    return false;
-  }
+  const covered = occlusion(index, style, rect);
   const clips = (v) => ["hidden", "clip", "auto", "scroll"].includes(v);
   function wordsInside(el, left, top, right, bottom) {
     const range = document.createRange();
@@ -100,14 +77,13 @@ export function visibility(index) {
       ariaHidden = false,
       inert = false,
       complexClip = false,
-      covered = false,
+      alpha = 1,
       zeroClip = false;
     const css = style(el);
     if (["hidden", "collapse"].includes(css.visibility))
       reasons.push("visibility");
     for (let n = el; n; n = parent(n)) {
       const s = style(n);
-      if (s.zIndex !== "auto") covered ||= coveredByPeer(n, b.left + b.width / 2, b.top + b.height / 2);
       ariaHidden ||= attr(n, "aria-hidden") === "true";
       inert ||= hasAttr(n, "inert");
       if (s.display === "none") reasons.push("display:none");
@@ -123,6 +99,7 @@ export function visibility(index) {
         (clips(s.overflowY) || clips(s.overflowX)) &&
         Element.prototype.getClientRects.call(n).length > 0;
       if (box) {
+        alpha *= Number(s.opacity);
         if (s.opacity === "0") reasons.push("opacity:0");
         if (s.contentVisibility === "hidden" && n !== el)
           reasons.push("content-visibility:hidden");
@@ -187,6 +164,10 @@ export function visibility(index) {
       if (right - left < oldWidth || bottom - top < oldHeight)
         clippers.push(nodeId);
     }
+    if (alpha < 0.05 && !reasons.includes("opacity:0")) reasons.push("opacity");
+    // Text painted with no ink: a transparent colour or no size.
+    if (alphaOf(css.webkitTextFillColor || css.color) < 0.05) reasons.push("transparent-text");
+    if (parseFloat(css.fontSize) < 1) reasons.push("font-size:0");
     const check = rendered(el);
     const hasBox = b.width > 0 && b.height > 0;
     const viewport = hasBox
@@ -219,7 +200,7 @@ export function visibility(index) {
           ? false
           : null;
     const hidden = reasons.length > 0;
-    // Only classify geometry. Other layers are judged for stacked peers alone.
+    // Only classify geometry. What is painted over the text is a separate axis.
     const state = collapsed
       ? "collapsed"
       : hidden
@@ -248,7 +229,7 @@ export function visibility(index) {
       viewport,
       ariaHidden,
       inert,
-      occlusion: covered ? "covered" : "unknown",
+      occlusion: hidden || clip === "full" ? "unknown" : covered(el),
       // The padding of a cell can be cut while its words are whole.
       ...(clip === "partial" && read(el, "textContent").length < 60
         ? { textClip: wordsInside(el, left, top, right, bottom) ? "none" : "partial" }

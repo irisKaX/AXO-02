@@ -1,3 +1,4 @@
+import { unseen } from "./visibility.js";
 import { period } from "./periods.js";
 import { conflict } from "./comparison.js";
 import { compareTime, parseCzechDate, parseDate } from "./dates.js";
@@ -11,23 +12,6 @@ import { clean, decimal, nameKey } from "./values.js";
 const outsideContent = ["header", "footer", "menu", "navigation", "megamenu", "dialog", "search"];
 const groupOf = (row) => row.occurrenceId.split(":")[0];
 const compact = (text) => clean(text).replace(/\s+/gu, "");
-
-// Shown means rendered, not clipped and reachable by scrolling the page up and
-// down. A slide that waits beside the viewport is not shown.
-function shown(row, width) {
-  const v = row.visibility;
-  if (v.hidden !== false) return "HIDDEN";
-  if (v.collapsed || v.disclosures.some((d) => d?.collapsed !== false)) return "COLLAPSED";
-  if (v.check !== true || v.ariaHidden || v.inert) return "HIDDEN";
-  if (v.occlusion === "covered") return "COVERED";
-  const whole = v.clip === "partial" && v.textClip === "none";
-  if (v.clip === "full" || (v.clip === "partial" && !whole)) return "CLIPPED";
-  if ((v.clip !== "none" && !whole) || !Array.isArray(v.rect)) return "UNVERIFIED_VISIBILITY";
-  const [x, , w, h] = v.rect;
-  if (!(w > 0 && h > 0)) return "HIDDEN";
-  if (!whole && Number.isFinite(width) && (x < -1 || x + w > width + 1)) return "OUTSIDE_VIEWPORT";
-  return null;
-}
 
 // The amounts of a line split it into parts. A word belongs to the amount it
 // stands next to, never to the amount behind another one.
@@ -460,7 +444,7 @@ export function observePrices(ctx) {
       coverage.outsideContent++;
       continue;
     }
-    const reason = shown(row, width);
+    const reason = unseen(row, width);
     if (reason) {
       coverage.notShown[reason] = (coverage.notShown[reason] ?? 0) + 1;
       continue;
@@ -702,7 +686,7 @@ function statements(ctx) {
         limits,
         phase: phase(ctx, limits),
         place,
-        open: !shown(row, ctx.raw.snapshot.viewport?.width),
+        open: !unseen(row, ctx.raw.snapshot.viewport?.width),
         evidence: () => [ctx.evidence("priceSources", row, { field: "amount", excerpt: row.raw })],
       });
     if (row.table) {

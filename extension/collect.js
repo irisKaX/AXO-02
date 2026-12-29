@@ -2122,6 +2122,178 @@ var snapshot = (() => {
     };
   }
 
+  // src/collector/occlusion.js
+  var band = 256;
+  var alphaOf = (color) => {
+    if (!color || color === "transparent") return 0;
+    const m = color.match(/^(?:rgba|hsla)\([^)]*,\s*([\d.]+)\)$|\/\s*([\d.]+%?)\s*\)$/);
+    if (!m) return 1;
+    const v = m[1] ?? m[2];
+    return v.endsWith("%") ? parseFloat(v) / 100 : Number(v);
+  };
+  var solid = 0.95;
+  var photo = /\.(?:jpe?g)(?:[?#"')]|$)|^data:image\/jpe?g/i;
+  function solidImage(value) {
+    if (!value || value === "none") return false;
+    if (/url\(/i.test(value)) return photo.test(value);
+    if (!/gradient\(/i.test(value) || /transparent/i.test(value)) return false;
+    return (value.match(/(?:rgb|hsl)a?\([^)]*\)/gi) ?? []).every((c) => alphaOf(c) >= solid);
+  }
+  function occlusion(index, style, rect) {
+    const orders = new Map(index.entries.map(({ el }, i) => [el, i]));
+    const paths = /* @__PURE__ */ new Map();
+    let buckets = null;
+    const isItem = (el) => {
+      const box = parent(el);
+      return !!box && /flex|grid/.test(style(box).display);
+    };
+    const positioned = (s2) => s2.position !== "static";
+    function isContext(el) {
+      const s2 = style(el);
+      return parent(el) === null || s2.zIndex !== "auto" && (positioned(s2) || isItem(el)) || s2.position === "fixed" || s2.position === "sticky" || Number(s2.opacity) < 1 || [s2.transform, s2.filter, s2.backdropFilter, s2.perspective, s2.clipPath, s2.translate, s2.scale, s2.rotate, s2.maskImage].some(
+        (v) => v && v !== "none"
+      ) || s2.isolation === "isolate" || s2.mixBlendMode && s2.mixBlendMode !== "normal" || /(?:layout|paint|strict|content)/.test(s2.contain) || /(?:transform|opacity|filter|perspective|z-index)/.test(s2.willChange);
+    }
+    function layerKey(el) {
+      const s2 = style(el);
+      const z = s2.zIndex !== "auto" && (positioned(s2) || isItem(el)) ? Number(s2.zIndex) : 0;
+      return { el, phase: z < 0 ? -1 : z > 0 ? 4 : 3, z, order: orders.get(el) ?? 0 };
+    }
+    const isLayer = (el) => positioned(style(el)) || isContext(el);
+    function atom(el) {
+      const s2 = style(el);
+      if (s2.float !== "none") return 1;
+      if (/^inline-/.test(s2.display) || isItem(el)) return 2;
+      return null;
+    }
+    function pathOf(el) {
+      if (!el) return [];
+      if (paths.has(el)) return paths.get(el);
+      let result;
+      if (isLayer(el)) {
+        let up = parent(el);
+        while (up && !isContext(up)) up = parent(up);
+        result = [...pathOf(up), layerKey(el)];
+      } else {
+        const phase = atom(el);
+        result = pathOf(parent(el));
+        if (phase !== null)
+          result = [...result, { el, phase, z: 0, order: orders.get(el) ?? 0 }];
+      }
+      paths.set(el, result);
+      return result;
+    }
+    function above(b, a) {
+      const pa = [...pathOf(a), { el: null, phase: 2, z: 0, order: (orders.get(a) ?? 0) + 0.5 }];
+      const own = pathOf(b);
+      const replaced = matches(b, "img,video,canvas,picture");
+      const pb = [
+        ...own,
+        own.at(-1)?.el === b && !replaced ? { el: b, phase: -2, z: 0, order: 0 } : { el: b, phase: replaced ? 2 : 0, z: 0, order: orders.get(b) ?? 0 }
+      ];
+      for (let i = 0; i < pa.length && i < pb.length; i++) {
+        const x = pa[i], y = pb[i];
+        if (x.el && x.el === y.el && i < pa.length - 1 && i < pb.length - 1) continue;
+        return y.phase - x.phase || y.z - x.z || y.order - x.order > 0 ? (y.phase - x.phase || y.z - x.z || y.order - x.order) > 0 : false;
+      }
+      return false;
+    }
+    const clips = (v) => v !== "visible" && v !== void 0;
+    const alpha = (el) => {
+      let value = 1;
+      for (let n = el; n; n = parent(n)) value *= Number(style(n).opacity);
+      return value;
+    };
+    function paints(el) {
+      const s2 = style(el);
+      if (s2.display === "none" || s2.display === "contents" || s2.visibility !== "visible") return false;
+      if (matches(el, "img")) return photo.test(el.currentSrc || el.src || "") && el.naturalWidth > 0;
+      if (matches(el, "video,canvas")) return false;
+      if (s2.clipPath !== "none" || s2.maskImage && s2.maskImage !== "none") return false;
+      return alphaOf(s2.backgroundColor) >= solid || solidImage(s2.backgroundImage);
+    }
+    const escapes = (el) => {
+      for (let n = el; n; n = parent(n)) {
+        const { position } = style(n);
+        if (position === "fixed" || position === "sticky") return n;
+      }
+      return null;
+    };
+    function area(el) {
+      const b = rect(el);
+      let [left, top, right, bottom] = [b.left, b.top, b.right, b.bottom];
+      let position = style(el).position;
+      for (let n = parent(el); n && n !== document.body && n !== document.documentElement; n = parent(n)) {
+        const s2 = style(n);
+        if (position === "fixed" || position === "absolute" && s2.position === "static" && s2.transform === "none") continue;
+        position = s2.position;
+        if (!clips(s2.overflowX) && !clips(s2.overflowY)) continue;
+        const r = rect(n);
+        if (clips(s2.overflowX)) [left, right] = [Math.max(left, r.left), Math.min(right, r.right)];
+        if (clips(s2.overflowY)) [top, bottom] = [Math.max(top, r.top), Math.min(bottom, r.bottom)];
+      }
+      return { left, top, right, bottom };
+    }
+    function covers() {
+      buckets = /* @__PURE__ */ new Map();
+      for (const { el } of index.entries) {
+        if (matches(el, "html,body,head,head *,script,style,svg *")) continue;
+        const b = rect(el);
+        if (b.width < 8 || b.height < 8 || !paints(el) || alpha(el) < solid) continue;
+        const moving = escapes(el);
+        const r = area(el);
+        if (!(r.right > r.left && r.bottom > r.top)) continue;
+        const sheet = moving && style(moving).position === "fixed" && r.left <= 0 && r.top <= 0 && r.right >= innerWidth - 20 && r.bottom >= innerHeight;
+        const cover = { el, r, moving, sheet };
+        if (sheet) {
+          buckets.set("sheets", [...buckets.get("sheets") ?? [], cover]);
+          continue;
+        }
+        for (let i = Math.floor(r.top / band); i <= Math.floor(r.bottom / band); i++) {
+          if (!buckets.has(i)) buckets.set(i, []);
+          buckets.get(i).push(cover);
+        }
+      }
+    }
+    const contains = (a, b) => Node.prototype.contains.call(a, b);
+    return function covered(el) {
+      const box = rect(el);
+      if (!(box.width > 0 && box.height > 0)) return "unknown";
+      if (!read(el, "textContent").trim()) return "unknown";
+      if (!buckets) covers();
+      const near = new Set(buckets.get("sheets") ?? []);
+      const [from, to] = [Math.floor(box.top / band), Math.floor(box.bottom / band)];
+      if (to - from > 8) return "unknown";
+      for (let i = from; i <= to; i++) for (const c of buckets.get(i) ?? []) near.add(c);
+      let mine;
+      const over = [...near].filter(({ el: b, r, moving, sheet }) => {
+        if (!sheet && !(r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top))
+          return false;
+        if (b === el || contains(b, el) || contains(el, b)) return false;
+        if (moving && !sheet) {
+          if (mine === void 0) mine = escapes(el);
+          if (mine !== moving) return false;
+        }
+        return above(b, el);
+      });
+      if (!over.length) return "none";
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      let hit = 0, total = 0;
+      for (const line of [...range.getClientRects()].slice(0, 12)) {
+        if (line.width < 1 || line.height < 1) continue;
+        for (const fx of [0.1, 0.3, 0.5, 0.7, 0.9])
+          for (const fy of [0.35, 0.5, 0.65]) {
+            const x = line.left + line.width * fx, y = line.top + line.height * fy;
+            total++;
+            if (over.some(({ r, sheet }) => sheet || x >= r.left && x <= r.right && y >= r.top && y <= r.bottom))
+              hit++;
+          }
+      }
+      return !total ? "unknown" : hit === total ? "covered" : hit ? "partial" : "none";
+    };
+  }
+
   // src/collector/visibility.js
   function establishesBlock(s2, position) {
     return position === "absolute" && s2.position !== "static" || [
@@ -2154,28 +2326,7 @@ var snapshot = (() => {
         boxes.set(el, Element.prototype.getBoundingClientRect.call(el));
       return boxes.get(el);
     };
-    function coveredByPeer(n, x, y) {
-      const own = style(n), box = parent(n);
-      if (own.zIndex === "auto" || !box) return false;
-      const kind = attr(n, "class")?.trim().split(/\s+/)[0];
-      const peers = read(box, "children");
-      if (!kind || peers.length > 64) return false;
-      let after = false;
-      for (const peer of peers) {
-        if (peer === n) {
-          after = true;
-          continue;
-        }
-        if (attr(peer, "class")?.trim().split(/\s+/)[0] !== kind) continue;
-        const s2 = style(peer);
-        const above = Number(s2.zIndex) - Number(own.zIndex);
-        if (!(above > 0 || above === 0 && after)) continue;
-        if (s2.display === "none" || s2.visibility !== "visible" || Number(s2.opacity) < 0.9) continue;
-        const r = rect(peer);
-        if (x > r.left && x < r.right && y > r.top && y < r.bottom) return true;
-      }
-      return false;
-    }
+    const covered = occlusion(index, style, rect);
     const clips = (v) => ["hidden", "clip", "auto", "scroll"].includes(v);
     function wordsInside(el, left, top, right, bottom) {
       const range = document.createRange();
@@ -2188,13 +2339,12 @@ var snapshot = (() => {
       const b = rect(el);
       let left = b.left, right = b.right, top = b.top, bottom = b.bottom;
       const reasons = [], clippers = [], disclosures2 = [];
-      let escaping = null, ariaHidden = false, inert = false, complexClip = false, covered = false, zeroClip = false;
+      let escaping = null, ariaHidden = false, inert = false, complexClip = false, alpha = 1, zeroClip = false;
       const css = style(el);
       if (["hidden", "collapse"].includes(css.visibility))
         reasons.push("visibility");
       for (let n = el; n; n = parent(n)) {
         const s2 = style(n);
-        if (s2.zIndex !== "auto") covered ||= coveredByPeer(n, b.left + b.width / 2, b.top + b.height / 2);
         ariaHidden ||= attr(n, "aria-hidden") === "true";
         inert ||= hasAttr(n, "inert");
         if (s2.display === "none") reasons.push("display:none");
@@ -2203,6 +2353,7 @@ var snapshot = (() => {
         if (box && escaping && establishesBlock(s2, escaping)) escaping = null;
         const canClip = box && !escaping && s2.display !== "inline" && n !== document.body && n !== document.documentElement && (clips(s2.overflowY) || clips(s2.overflowX)) && Element.prototype.getClientRects.call(n).length > 0;
         if (box) {
+          alpha *= Number(s2.opacity);
           if (s2.opacity === "0") reasons.push("opacity:0");
           if (s2.contentVisibility === "hidden" && n !== el)
             reasons.push("content-visibility:hidden");
@@ -2249,6 +2400,9 @@ var snapshot = (() => {
         if (right - left < oldWidth || bottom - top < oldHeight)
           clippers.push(nodeId);
       }
+      if (alpha < 0.05 && !reasons.includes("opacity:0")) reasons.push("opacity");
+      if (alphaOf(css.webkitTextFillColor || css.color) < 0.05) reasons.push("transparent-text");
+      if (parseFloat(css.fontSize) < 1) reasons.push("font-size:0");
       const check = rendered(el);
       const hasBox = b.width > 0 && b.height > 0;
       const viewport = hasBox ? b.right > 0 && b.bottom > 0 && b.left < innerWidth && b.top < innerHeight : null;
@@ -2273,7 +2427,7 @@ var snapshot = (() => {
         viewport,
         ariaHidden,
         inert,
-        occlusion: covered ? "covered" : "unknown",
+        occlusion: hidden || clip === "full" ? "unknown" : covered(el),
         // The padding of a cell can be cut while its words are whole.
         ...clip === "partial" && read(el, "textContent").length < 60 ? { textClip: wordsInside(el, left, top, right, bottom) ? "none" : "partial" } : {},
         rect: [b.x, b.y, b.width, b.height].map(Math.round)

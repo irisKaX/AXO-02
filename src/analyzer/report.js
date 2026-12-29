@@ -1,3 +1,5 @@
+import { visibility } from "./visibility.js";
+
 // The only entry boundary for Collector transport data. Everything here is local
 // to one invocation. No DOM, clock, extension APIs or serialized global state.
 const groups = [
@@ -32,6 +34,7 @@ const formats = new Map([
   ["1.1.4", "1.0"],
   ["1.1.5", "1.0"],
   ["1.1.6", "1.0"],
+  ["1.1.7", "1.0"],
 ]);
 function supported(request) {
   const d = request?.snapshot;
@@ -61,44 +64,6 @@ function supported(request) {
   } catch {
     return false;
   }
-}
-
-// An offscreen element in normal vertical flow is eligible. A displaced slide,
-// clipped region or unresolved disclosure cannot establish a discrepancy.
-export function visibility(row, width, panels) {
-  const v = row?.visibility;
-  if (!v || !object(v)) return "unknown";
-  if (
-    v.hidden ||
-    v.collapsed ||
-    v.clip === "full" ||
-    ["collapsed", "clipped", "hidden"].includes(v.state)
-  )
-    return "excluded";
-  if (
-    v.check !== true ||
-    v.hidden !== false ||
-    v.clip !== "none" ||
-    v.inert ||
-    v.ariaHidden ||
-    v.disclosures?.some?.((d) => d?.collapsed !== false) ||
-    row.containsHidden ||
-    row.containsCollapsed
-  )
-    return "unknown";
-  if (v.state === "in-viewport" && v.viewport === true) return "eligible";
-  if (
-    v.state === "offscreen" &&
-    v.viewport === false &&
-    !row.areas?.carousel &&
-    (!row.areas?.panel || panels?.has(row.areas.panel)) &&
-    Array.isArray(v.rect)
-  ) {
-    const [x, y, w, h] = v.rect;
-    if ([x, y, w, h, width].every(Number.isFinite) && w > 0 && h > 0 && x < width && x + w > 0)
-      return "eligible";
-  }
-  return "unknown";
 }
 
 function validRow(group, r) {
