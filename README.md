@@ -42,7 +42,7 @@ Při přenosu se vynechávají prázdná pole `clippers`, `disclosures`, `hidden
 npm run check:collector
 ```
 
-Spouští 37 testů včetně šesti nálezů z review 1.1.2, nálezů A–F z review 1.1.3, opačných případů, náhodného členění značkami a simulovaného Inspectoru. Používá aktuální `extension/collect.js`. Po změně zdrojů nejdřív spusťte `npm run build`. Stejná kontrola je součástí `npm test` za sadou Node. Varianta `npm run check:collector -- --zip` ověří každý soubor balíčku proti `extension/` a použije skript vybalený ze ZIPu. Chyba, chybějící závislost nebo přeskočený test vrátí nenulový kód. Stav NEOVĚŘENO se nepočítá jako úspěch.
+Spouští 40 testů včetně šesti nálezů z review 1.1.2, nálezů A–F z review 1.1.3, opačných případů, náhodného členění značkami a simulovaného Inspectoru. Používá aktuální `extension/collect.js`. Po změně zdrojů nejdřív spusťte `npm run build`. Stejná kontrola je součástí `npm test` za sadou Node. Varianta `npm run check:collector -- --zip` ověří každý soubor balíčku proti `extension/` a použije skript vybalený ze ZIPu. Chyba, chybějící závislost nebo přeskočený test vrátí nenulový kód. Stav NEOVĚŘENO se nepočítá jako úspěch.
 
 Před předáním spusťte celou následující posloupnost. Měření `compare.py` vyžaduje oba ZIPy 1.1.3 a 1.1.4. Nespouštějte při něm další zátěžové testy.
 
