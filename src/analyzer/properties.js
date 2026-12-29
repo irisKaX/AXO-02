@@ -167,6 +167,9 @@ export function compareFact(
   if (partial || !card || card.eligibility !== "eligible") {
     explanation = "Propojení produktu nebo úplnost podkladů nelze ověřit.";
     reasonCode = "UNVERIFIED_CONTEXT";
+  } else if (html.some(x=>x.restriction) && !eligible.length) {
+    reasonCode=html.find(x=>x.restriction).restriction
+    explanation=reasonCode==="UNSETTLED_COUNTER"?"Chybí doklad o dokončení animovaného počítadla.":"Kontext položky omezuje rozsah počtu."
   } else if (
     htmlScopes.length ||
     (family && (key.endsWith(".unknown") || actual.qualifier === "ambiguous"))

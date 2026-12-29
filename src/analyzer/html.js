@@ -27,10 +27,12 @@ function rowState(ctx, row) {
 }
 
 function record(ctx, card, fact, rows, original) {
+  const restriction=fact.key==="channels.total" && ctx.proofs.restriction(rows)
+  if(restriction && !rows.includes(restriction.row))rows=[...rows,restriction.row]
   const flags = rows.map((r) => rowState(ctx, r));
   const eligibility = flags.includes("excluded")
     ? "excluded"
-    : flags.includes("unknown") || fact.qualifier === "ambiguous"
+    : restriction || flags.includes("unknown") || fact.qualifier === "ambiguous"
       ? "unknown"
       : "eligible";
   const evidenceIds = rows.map((row) =>
@@ -53,7 +55,7 @@ function record(ctx, card, fact, rows, original) {
     eligibility,
     sourceKind: "html",
   });
-  append(card.values, fact.key, { value, eligibility });
+  append(card.values, fact.key, { value, eligibility, restriction:restriction?.reason });
 }
 
 // A short qualifier may be outside the element containing both the
@@ -212,7 +214,7 @@ export function htmlCards(ctx) {
     const group = byCard.get(nodeId);
     return group?.length === 1 && !headingId ? group[0] : null;
   }
-  const rows = [...raw.visible, ...raw.hiddenTexts, ...raw.additionalTexts];
+  const rows = ctx.proofs.text;
   const fragments = scopedFragments(ctx, rows);
   for (const row of rows) {
     if (!usableArea(row)) continue;

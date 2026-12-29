@@ -139,6 +139,14 @@ export function ownershipIndex(ctx, cards, productKeys, paired, owners) {
         continue;
       }
       const { names: labels, explicit } = subjects(value);
+      // Test complete terminal subjects, retaining model numbers. A source
+      // tariff in a transfer clause is not the owner of the selling price.
+      const subject=key(clean(value).split(/ (?:při přechodu z|při převodu z) /u)[0].split(/ [–—-] /u)[0])
+      const tokens=subject.split(" ")
+      for(let i=0;i<tokens.length-1;i++){
+        const found=exact.get(tokens.slice(i).join(" "))
+        if(found){check(found,"name");break}
+      }
       let matched = false,
         partial = explicit;
       for (const label of labels) {

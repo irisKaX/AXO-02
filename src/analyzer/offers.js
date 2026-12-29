@@ -83,6 +83,9 @@ function conditions(text) {
     )
   )
     return conflict;
+  if (/\bo2 spolu\b/u.test(positive) &&
+      (!/(?:^| )(?:v (?:rámci )?(?:balíčku )?|s (?:balíčkem )?|pro |ceny )o2 spolu\b/u.test(positive) ||
+       /(?:^| )(?:ne\p{L}+|i mimo|volitelně|mimo balíček)(?: |$)/u.test(positive)))return conflict
   const bundle = /\bo2 spolu\b/.test(positive);
   const single = text !== positive || /samostatně|bez balíčku/.test(text);
   const fresh = /pro nové zákazníky/.test(text);
@@ -450,6 +453,8 @@ function monetaryCandidates(record, lookup) {
 function verdict(ctx, key, html, sd, actual, paired, complete) {
   const expected = html?.values[key];
   const unknown = (reason, code = "UNCERTAIN_OFFER") => ["UNKNOWN", code, reason];
+  if(sd&&ctx.proofs?.windows.get(sd.id)?.some(w=>w.problem==="CONFLICTING_VALIDITY"))
+    return unknown("Název a konec platnosti nabídky si odporují.","CONFLICTING_VALIDITY")
   const ownership = sd?.context.ownership;
   if (ownership && ownership.state !== "present") {
     return ownership.state === "conflict"

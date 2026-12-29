@@ -1,4 +1,5 @@
-import { checkValidity } from "./validity.js";
+import { prepareValidity, checkValidity } from "./validity.js";
+import { evidenceIndex } from "./evidence.js";
 import { context } from "./report.js";
 import { editorial } from "./editorial.js";
 import { graph } from "./graph.js";
@@ -13,6 +14,7 @@ import { compareMetadata } from "./metadata.js";
 export function analyze(request) {
   const ctx = context(request);
   if (!ctx.raw) return ctx.report;
+  ctx.proofs=evidenceIndex(ctx);
   editorial(ctx);
   const entities = graph(ctx);
   for (const { id, kind, fields, evidenceIds, relations, uncertain } of entities) {
@@ -27,6 +29,7 @@ export function analyze(request) {
       });
     }
   }
+  prepareValidity(ctx,entities);
   const cards = compareProducts(ctx, entities);
   compareMetadata(ctx, cards);
   checkValidity(ctx, entities);

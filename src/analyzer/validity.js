@@ -1,7 +1,8 @@
-import { parseDate, compareTime } from "./dates.js";
+import { parseCzechDate, parseDate, compareTime } from "./dates.js";
 import { sameCampaign, timeReferences } from "./time-references.js";
 
 const reasons = {
+  CONFLICTING_VALIDITY:"Konec akce v názvu se neshoduje s deklarovanou platností.",
   ACTIVE: "Čas snímku vyhovuje uvedeným mezím platnosti.",
   EXPIRED: "Deklarovaná platnost skončila před pořízením snímku. Ověřte aktuálnost nabídky.",
   NOT_STARTED: "V době pořízení snímku ještě nezačala deklarovaná platnost.",
@@ -79,6 +80,11 @@ function windows(ctx, offer, entities) {
     else if (from && to) {
       if (from.day !== to.day) problem = "DIFFERENT_PRECISION";
       else if (from.ms > to.ms) problem = "INVALID_DATE";
+    }
+    if(kind==="offer"&&to?.day&&!problem)for(const item of offer.fields.name??[]){
+      if(ctx.masked(item.value))continue
+      for(const m of String(item.value).matchAll(/\bdo\s+(\d{1,2}\.\s*\d{1,2}\.\s*\d{4})\b/giu))
+        if(parseCzechDate(m[1])?.normalized!==to.normalized)problem="CONFLICTING_VALIDITY"
     }
     return {
       kind,
@@ -253,6 +259,12 @@ function compareBoundary(ctx, base, scope, edge, refs, identity) {
 // This pass only consumes established pairings. Dates and the clock never
 // participate in the identity of a price. Even a detached declaration may
 // have an expired limit, but cannot prove a discrepancy with this page.
+export function prepareValidity(ctx,entities){
+ const byId=new Map(entities.map(e=>[e.id,e]))
+ for(const e of entities)if(["Offer","AggregateOffer"].includes(e.kind))
+ ctx.proofs.windows.set(e.id,windows(ctx,e,byId))
+}
+
 export function checkValidity(ctx, entities) {
   const byId = new Map(entities.map((e) => [e.id, e]));
   const matches = new Map(),
@@ -300,7 +312,7 @@ export function checkValidity(ctx, entities) {
         ...(offer.fields.name ?? []).map((t) => t.evidenceId),
       ],
     };
-    const scopes = windows(ctx, offer, byId);
+    const scopes = ctx.proofs.windows.get(offer.id)??windows(ctx, offer, byId);
     const hasDates = scopes.some(
       (s) => s.bounds.start.state !== "absent" || s.bounds.end.state !== "absent",
     );
