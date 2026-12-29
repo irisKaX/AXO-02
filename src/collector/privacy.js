@@ -8,12 +8,15 @@
 import {
   classify as classifyName,
   classifyLabel,
+  bareValue,
+  disclosures,
   embedded as disclosed,
   publicStatement,
   publicValue,
   secretValue,
   separateLine,
   statedLength,
+  unfinished,
 } from "./labels.js";
 
 export const marker = "⟦AXO-skryto⟧";
@@ -251,11 +254,11 @@ function labelSpans(text, remember, mode = "string") {
       if (below && mode === "layout" && /\s/.test(value.trim())) continue;
       // "Heslo:<br>Tarif Komfort 199 Kč" is an empty label and another line.
       if (below && separateLine(value)) {
-        for (const [a, b] of disclosed(value)) hide(start + a, start + b, label.name);
+        for (const [a, b] of disclosed(value, label.phrase)) hide(start + a, start + b, label.name);
         continue;
       }
       if (!strict && publicValue(label.phrase, value)) {
-        for (const [a, b] of disclosed(value)) hide(start + a, start + b, label.name);
+        for (const [a, b] of disclosed(value, label.phrase)) hide(start + a, start + b, label.name);
         covered = end;
         continue;
       }
@@ -325,18 +328,29 @@ function labelSpans(text, remember, mode = "string") {
       const length = statedLength(rest);
       const value = rest.slice(0, length);
       if (!value.trim() || value.includes(marker)) continue;
-      if (publicStatement(value) || publicValue(label.phrase, value)) {
-        for (const [a, b] of disclosed(value)) hide(at + a, at + b, label.name);
+      if (publicStatement(value)) {
+        // "Heslo je vždy<br>slunce". Lines put together by the browser may be
+        // neighbours by accident: there the first one has to be unfinished.
+        const below = rest.slice(length).match(/^\s*\n\s*([^\n<>]*)/);
+        if (
+          below &&
+          (mode !== "layout" || unfinished(value)) &&
+          bareValue(below[1]) &&
+          !quantity.test(below[1])
+        )
+          hide(at + length + below[0].length - below[1].length, at + length + below[0].length, label.name);
         continue;
       }
       hide(at, at + length, label.name);
     }
+  for (const [a, b] of disclosures(text))
+    if (!text.slice(a, b).includes(marker)) hide(a, b, "heslo");
   return spans;
 }
 const passwordWord = /hesl|passw|passphrase|passcode|k[oó]d|code|token|pin|puk/i;
-// A verb, or a dash that has a space on at least one side.
+// A verb, or a dash. A hyphen without any space joins a compound word instead.
 const joined =
-  /\s+(?:je|zní|is)\s+(?=[^\s:=])|[ \u00a0]+[-\u2010-\u2015][ \u00a0]*(?=[^\s\d-]|\d)|[-\u2010-\u2015][ \u00a0]+(?=\S)/giu;
+  /\s+(?:je|zní|is)\s+(?=[^\s:=])|[ \u00a0]+[-\u2010-\u2015][ \u00a0]*(?=[^\s\d-]|\d)|[-\u2010-\u2015][ \u00a0]+(?=\S)|[\u2012-\u2015](?=[^\s\u2012-\u2015])|(?<=(?<![\p{L}\p{N}/_.#=?&-])heslo)-(?=\p{L})|[ \u00a0]+[-\u2010-\u2015]\s*\n\s*(?=\S)/giu;
 const stated =
   /(?<!\p{L})(?:hesl[oa]|password|passcode|pin|puk|(?:přístupov|ověřovac|bezpečnostn|aktivačn)\p{L}+ kód)(?:[ \u00a0][\p{L}\d-]{1,20}){0,5}?[ \u00a0](?:je|zní|is)[ \u00a0]+["'„“]?([^\s"'“”„,;<>]+)/giu;
 
@@ -609,7 +623,7 @@ function redactText(text, remember, identifiers, mode) {
 const urlLike =
   /^(?:https?:\/\/|(?:\.{0,2}\/|[?#])\S|(?:tel|sms|mailto|callto|skype|viber|whatsapp):\S)/i;
 const candidate =
-  /[@:=：＝?%\\/\d]|bearer|basic|eyJ|AKIA|ASIA|gh[pousr]_|xox|AIza|hesl|passw|passphrase|passcode|k[oó]d|code|token/i;
+  /[@:=：＝?%\\/\d]|bearer|basic|eyJ|AKIA|ASIA|gh[pousr]_|xox|AIza|hesl|passw|passphrase|passcode|k[oó]d|code|token|\b(?:pin|puk)\b/i;
 
 export function privacy() {
   const aliases = new Map(),

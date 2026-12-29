@@ -1,5 +1,6 @@
 import {
   classifyLabel,
+  introduces,
   embedded,
   isTopic,
   looseValue,
@@ -244,11 +245,11 @@ function local({ from, to, map }, start, end) {
 function labelIn(source) {
   if (source.length > 200) return null;
   const text = source.replace(/\s+/g, " ").trim();
-  const name = text.replace(/[\s:=*]+$/, "");
+  const name = text.replace(/[\s:=*\u2010-\u2015-]+$/, "");
   if (!name || name.length > 80 || name.split(" ").length > 8) return null;
   const kind = classifyLabel(name);
   return kind === "strong" || kind === "weak"
-    ? { kind, name, colon: name !== text && /[:=]/.test(text) }
+    ? { kind, name, colon: /[:=\u2010-\u2015-][\s*]*$/.test(text) || introduces(name) }
     : null;
 }
 function labelOf(el) {
@@ -325,22 +326,22 @@ function relations(guard, mask) {
     return run;
   }
   // Decide about one value. `loose`: adjacent blocks without any punctuation.
-  function decide(label, value, loose) {
+  function decide(label, value, loose, alone) {
     const text = value.trim();
     if (!text) return null;
     if (label.kind === "weak") return secretValue(text, label.name) ? "all" : null;
     if (publicValue(label.name, text)) return "embedded";
-    if (loose && !looseValue(label.name, text)) return null;
+    if (loose && !looseValue(label.name, text, alone)) return null;
     return "all";
   }
   function remember(value, label) {
     for (const [word] of value.matchAll(/[^\s"'\\<>]+/g))
       guard.remember(word, label.name);
   }
-  function check(label, target, loose = false) {
+  function check(label, target, loose = false, alone = false) {
     if (!target || isPrivate(target)) return;
     const value = content(target);
-    const verdict = decide(label, value, loose);
+    const verdict = decide(label, value, loose, alone);
     // "Zapomenuté heslo?" followed by a button that leads to the answer.
     if (
       verdict === "all" &&
@@ -354,7 +355,7 @@ function relations(guard, mask) {
       hideAll(target);
     } else if (verdict === "embedded") {
       const run = textUnder(target);
-      for (const [a, b] of embedded(run.text)) {
+      for (const [a, b] of embedded(run.text, label.name)) {
         remember(run.text.slice(a, b), label);
         project(run, [a, b, true]);
       }
@@ -364,7 +365,7 @@ function relations(guard, mask) {
     const verdict = decide(label, run.text);
     if (verdict === "all") project(run, [0, run.text.length, true]);
     else if (verdict === "embedded")
-      for (const [a, b] of embedded(run.text)) project(run, [a, b, true]);
+      for (const [a, b] of embedded(run.text, label.name)) project(run, [a, b, true]);
   }
   return { check, checkRun, project };
 }
@@ -445,7 +446,7 @@ function pairedValue(el, { check }) {
     const loose = !matches(el, "label") && !label.colon;
     // Neighbours in a menu are not pairs.
     if (loose && closest(el, "a,button,nav,[role=navigation],[role=menu]")) return;
-    check(label, target, loose);
+    check(label, target, loose, !next(target) && !read(owner, "previousElementSibling"));
   }
 }
 
@@ -550,6 +551,9 @@ function indexInline(el, from, guard, pairs, phrases) {
           append(run, null, " ");
         else if (tag === "br") append(run, null, "\n");
         else if (isInline(node)) {
+          // <span>Heslo</span><span>x</span> as boxes: two words, not one.
+          if (/\p{L}$/u.test(run.text) && !/^(?:inline|contents|ruby)/.test(getComputedStyle(node).display))
+            append(run, null, " ");
           const own = run,
             start = run.text.length;
           visit(node);

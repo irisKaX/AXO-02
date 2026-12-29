@@ -53,17 +53,17 @@ var snapshot = (() => {
       var plus = "+".charCodeAt(0);
       var isUnicodeRange = /^[a-f0-9?-]+$/i;
       module.exports = function(input) {
-        var tokens = [];
+        var tokens2 = [];
         var value = input;
         var next2, quote, prev, token, escape, escapePos, whitespacePos, parenthesesOpenPos;
         var pos = 0;
         var code = value.charCodeAt(pos);
         var max = value.length;
-        var stack = [{ nodes: tokens }];
+        var stack = [{ nodes: tokens2 }];
         var balanced = 0;
         var parent2;
         var name = "";
-        var before = "";
+        var before2 = "";
         var after = "";
         while (pos < max) {
           if (code <= 32) {
@@ -73,16 +73,16 @@ var snapshot = (() => {
               code = value.charCodeAt(next2);
             } while (code <= 32);
             token = value.slice(pos, next2);
-            prev = tokens[tokens.length - 1];
+            prev = tokens2[tokens2.length - 1];
             if (code === closeParentheses && balanced) {
               after = token;
             } else if (prev && prev.type === "div") {
               prev.after = token;
               prev.sourceEndIndex += token.length;
             } else if (code === comma || code === colon || code === slash && value.charCodeAt(next2 + 1) !== star && (!parent2 || parent2 && parent2.type === "function" && parent2.value !== "calc")) {
-              before = token;
+              before2 = token;
             } else {
-              tokens.push({
+              tokens2.push({
                 type: "space",
                 sourceIndex: pos,
                 sourceEndIndex: next2,
@@ -115,7 +115,7 @@ var snapshot = (() => {
             } while (escape);
             token.value = value.slice(pos + 1, next2);
             token.sourceEndIndex = token.unclosed ? next2 : next2 + 1;
-            tokens.push(token);
+            tokens2.push(token);
             pos = next2 + 1;
             code = value.charCodeAt(pos);
           } else if (code === slash && value.charCodeAt(pos + 1) === star) {
@@ -131,14 +131,14 @@ var snapshot = (() => {
               token.sourceEndIndex = next2;
             }
             token.value = value.slice(pos + 2, next2);
-            tokens.push(token);
+            tokens2.push(token);
             pos = next2 + 2;
             code = value.charCodeAt(pos);
           } else if ((code === slash || code === star) && parent2 && parent2.type === "function" && parent2.value === "calc") {
             token = value[pos];
-            tokens.push({
+            tokens2.push({
               type: "word",
-              sourceIndex: pos - before.length,
+              sourceIndex: pos - before2.length,
               sourceEndIndex: pos + token.length,
               value: token
             });
@@ -146,15 +146,15 @@ var snapshot = (() => {
             code = value.charCodeAt(pos);
           } else if (code === slash || code === comma || code === colon) {
             token = value[pos];
-            tokens.push({
+            tokens2.push({
               type: "div",
-              sourceIndex: pos - before.length,
+              sourceIndex: pos - before2.length,
               sourceEndIndex: pos + token.length,
               value: token,
-              before,
+              before: before2,
               after: ""
             });
-            before = "";
+            before2 = "";
             pos += 1;
             code = value.charCodeAt(pos);
           } else if (openParentheses === code) {
@@ -225,14 +225,14 @@ var snapshot = (() => {
               pos = next2 + 1;
               token.sourceEndIndex = token.unclosed ? next2 : pos;
               code = value.charCodeAt(pos);
-              tokens.push(token);
+              tokens2.push(token);
             } else {
               balanced += 1;
               token.after = "";
               token.sourceEndIndex = pos + 1;
-              tokens.push(token);
+              tokens2.push(token);
               stack.push(token);
-              tokens = token.nodes = [];
+              tokens2 = token.nodes = [];
               parent2 = token;
             }
             name = "";
@@ -246,7 +246,7 @@ var snapshot = (() => {
             stack[stack.length - 1].sourceEndIndex = pos;
             stack.pop();
             parent2 = stack[balanced];
-            tokens = parent2.nodes;
+            tokens2 = parent2.nodes;
           } else {
             next2 = pos;
             do {
@@ -260,14 +260,14 @@ var snapshot = (() => {
             if (openParentheses === code) {
               name = token;
             } else if ((uLower === token.charCodeAt(0) || uUpper === token.charCodeAt(0)) && plus === token.charCodeAt(1) && isUnicodeRange.test(token.slice(2))) {
-              tokens.push({
+              tokens2.push({
                 type: "unicode-range",
                 sourceIndex: pos,
                 sourceEndIndex: next2,
                 value: token
               });
             } else {
-              tokens.push({
+              tokens2.push({
                 type: "word",
                 sourceIndex: pos,
                 sourceEndIndex: next2,
@@ -555,6 +555,166 @@ var snapshot = (() => {
     return (el) => counters.settled(el);
   }
 
+  // src/collector/statements.js
+  var fold = (text) => text.normalize("NFKD").replace(new RegExp("\\p{M}", "gu"), "").toLowerCase();
+  var list = (text) => text.trim().split(/\s+/).join("|");
+  var endings = "(?:y|a|e|i|o|eho|emu|em|ym|ych|ymi|ou|ejsi|eji)?";
+  var described = list(`
+  povinn nutn potrebn mozn platn neplatn dulezit duvern citliv stejn jin ruzn odlisn dlouh kratk siln slab
+  bezpecn spravn spatn chybn aktivn neaktivn dostupn jednorazov docasn trval vychoz puvodn nov star posledn aktualn
+  voliteln osobn tajn unikatn jedinecn slozit jednoduch snadn prazdn vlastn cel dan prvn druh dals hlavn zakaznick
+  uzivatelsk pristupov prihlasovac overovac bezpecnostn aktivacn prednastaven uveden zaslan odeslan poslan dorucen
+  nastaven zmenen vygenerovan generovan vytvoren vytisten napsan nalepen ulozen chranen sifrovan zasifrovan
+  zablokovan blokovan expirovan vyzadovan pozadovan zakazan povolen zapomenut ztracen prozrazen obnoven zadan zadavan
+  pouzit pouzivan spojen svazan resetovan skryt zobrazen pridelen prirazen vydan tvoren slozen omezen potrebovan
+  soucastn zadn kazd vsechn uvod mobiln elektronick pisemn spodn zadni telefonn bezplatn zdarm`);
+  var words = list(`
+  jen pouze vzdy uz jiz jeste take taky zde tady tam tu nyni ted prave dnes obvykle vetsinou casto nikdy nikomu
+  automaticky znovu opet potom pak pote nejprve napriklad napr tedy proto pritom velmi prilis dostatecne moc trochu
+  jako to ten ta te tento tato toto tomu jeho jej ho je ji mu jim jejich se si sam sami vas vam vami vase vasi vaseho
+  vasem vasi vasim vasich vy nas nam nami nase nasi moje muj svoje sve svuj svym ktere ktery ktera kterym kterou
+  kterou co jak jake jaky jaka proc kde kdy kdo kolik zda jestli pokud kdyz aby protoze ze ani nebo a i ale nez nebot
+  v ve na u k ke pro pod od do s z ze o po pri podle pres za bez mezi nad pred behem
+  je neni jsou nejsou bude nebude budou bylo byl byla byt lze nelze muze muzete muzeme musi musite nesmi ma mate nema
+  mit mel melo by jsme jste treba potreba nutno mozno
+  zmena zmenit zmenu zmeny obnova obnovit obnovu obnovy obnoveni nastaveni nastavit nastavite reset resetovani
+  resetovat pravidla pravidel pozadavky bezpecnost napoveda navod informace zadani zadat pouziti pouzivat zapomneli
+  zapomnel ztratili zapomenete odeslani zaslani platnost soucast soucasti dispozici tajemstvi
+  heslo hesla heslu heslem hesel kod kodu kodem kody pin pinu pinem puk puku token
+  aplikace aplikaci smlouva smlouve smlouvy smlouvu email emailu emailem e-mail e-mailu e-mailem mail mailu
+  sms zprava zprave zpravou zpravy zpravu telefon telefonu telefonem mobil mobilu cislo cisla cislem
+  modem modemu modemem router routeru routerem krabicka krabicce zarizeni stitek stitku nalepka nalepce strana strane
+  strany stranky strankach stranku web webu obalka obalce obalu dopis dopise dopisu dopisem papir papire list listu
+  karta karte karty kartu kartou sim faktura fakture faktury fakturu dokument dokumentu dokumentech dokumentace priloha
+  priloze ucet uctu uctem ucty sluzba sluzbe sluzby sluzbu sit siti site wifi wi-fi internet internetu moje o2
+  zakaznik zakaznika zakaznici zakaznikum uzivatel uzivatele administrator administratora spravce samoobsluha
+  samoobsluze samoobsluhu prodejna prodejne prodejny prodejnu infolinka infolince infolinky linka lince linku podpora
+  podpore podporu prihlaseni prihlasit prihlasovani registrace registraci pristup pristupu overeni jmeno jmenem jmena
+  znak znaku znaky pismeno pismen pismena pismeny cislice cislic cislici cislicemi delka delky delku alespon nejmene
+  aspon minimalne maximalne min max az vice mene kombinace kombinaci velka velkych mala malych specialni
+  den dny dni dnu hodin hodiny hodinu minut minuty minutu rok roku roky let mesic mesice mesicu tyden tydnu krat jednou
+  bezplatne ihned obratem krok kroku kroky case velikost
+  dne doby kampane tydne sezony vecera republiky
+  is are be been will not no required valid invalid in on the a an of to for from by with at and or but if when your
+  you our we it this that sent case sensitive too incorrect wrong correct optional needed used expired protected
+  reset change changed forgot forgotten lost password passwords passcode code pin account app email e-mail card
+  contract invoice device modem router label back side bottom how what where why must should can cannot may least
+  characters letters digits long short strong secure secret private temporary default new old same different
+  enter use click contact log login sign user username set stored shown written printed one-time once only always never`);
+  var measured = String.raw`\d+(?:-?(?:ti|ch|mi)?-?(?:mistn|znakov|cifern)${endings}|[.,:]\d+|\.)?`;
+  var vocabulary = new RegExp(`^(?:(?:ne|nej)?(?:${described})${endings}|${words}|${measured})$`);
+  var known = (word) => vocabulary.test(fold(word));
+  var tokens = (text) => [...text.matchAll(/[^\s"'“”„,;:()<>?!…]+/gu)].map((m) => ({ word: m[0].replace(/\.+$/, ""), start: m.index })).filter(({ word }) => /[\p{L}\p{N}]/u.test(word)).map((t) => ({ ...t, end: t.start + t.word.length }));
+  var preposition = /^(?:v|ve|na|u|k|ke|pro|do|od|z|ze|s|se|po|pri|podle|pres|pod|za|in|on|at|for|from|by|with|via)$/;
+  var filler = /^(?:jen|pouze|vzdy|uz|jiz|jeste|take|taky|nyni|ted|prave|dnes|automaticky|opet|to|toto|tento|ten|tedy|je|always|now|the|only)$/;
+  var assigning = /^(?:(?:pre)?nastaven|zmenen|resetovan|zvolen|set$|changed$|reset$)/;
+  function publicStatement(text) {
+    if (/^\s*["'„“‚‘«»]/.test(text)) return false;
+    const all = tokens(text);
+    if (!all.length) return true;
+    let i = 0;
+    while (i < all.length - 1 && filler.test(fold(all[i].word))) i++;
+    const said = all.slice(i);
+    if (!known(said[0].word)) return false;
+    let licensed = false, predicate = false, assigns = false;
+    for (const { word } of said) {
+      const plain = fold(word);
+      if (!known(word) && (!licensed || assigns)) return false;
+      if (assigning.test(plain)) assigns = true;
+      if (preposition.test(plain)) licensed = predicate;
+      else if (known(word)) predicate = true;
+    }
+    return true;
+  }
+  function unfinished(text) {
+    const all = tokens(text);
+    const last = all.at(-1);
+    return !last || filler.test(fold(last.word)) || preposition.test(fold(last.word)) || /^(?:jako|as)$/i.test(last.word);
+  }
+  var bareValue = (text) => {
+    const all = tokens(text);
+    return all.length > 0 && all.length <= 2 && !known(all[0].word);
+  };
+  var addressed = /^[a-z]{3,}te$/;
+  var opens = (word) => known(word) || addressed.test(fold(word));
+  function leading(text) {
+    if (/^\s*["'„“‚‘«»]/.test(text)) {
+      const m = text.match(/^\s*["'„“‚‘«»]([^"'“”„\n]+)/);
+      return m ? [text.indexOf(m[1]), text.indexOf(m[1]) + m[1].length] : null;
+    }
+    const all = tokens(text);
+    const stop = all.findIndex(({ word }) => opens(word));
+    if (!all.length || stop === 0) return null;
+    const last = stop < 0 ? all.length : stop;
+    return [all[0].start, all[last - 1].end];
+  }
+  var secretNoun = String.raw`(?:hesl(?:o|em)|password|passphrase|passcode|(?:přístupov|ověřovac|bezpečnostn|aktivačn)\p{L}{1,3}[ \u00a0]+kód(?:em)?)`;
+  var gap = String.raw`[^.!?\n:]{0,60}?`;
+  var s = String.raw`[ \u00a0\n]+`;
+  var edge = String.raw`(?<![\p{L}\p{N}-])`;
+  var make = (source) => new RegExp(edge + source, "giu");
+  var before = [
+    // Přihlaste se heslem X. Zadejte jméno jan a heslo X. Login jan, heslo X.
+    make(
+      String.raw`(?:přihl[aá]\p{L}*|zadej\p{L}*|zadáte|zadat|použij\p{L}*|použít|napiš\p{L}*|vlož\p{L}*|vyplň\p{L}*|připoj\p{L}*|odemkn\p{L}*|uživatel\p{L}*|jméno|jménem|login|username|user|účet|account|log${s}in|sign${s}in|enter|use|type)(?!\p{L})${gap}${edge}${secretNoun}${s}`
+    ),
+    make(String.raw`(?:s|se|with)${s}(?:\p{L}+${s})?(?:heslem|password)${s}`),
+    // Heslo jsme nastavili na X. Heslo bylo změněno na X.
+    make(
+      String.raw`hesl\p{L}+(?!\p{L})${gap}(?:nastaven|nastavil|změněn|změnil|resetován|resetoval|zvolen)\p{L}*${s}na${s}`
+    ),
+    make(String.raw`password(?!\p{L})${gap}(?:set|changed|reset)${s}to${s}`),
+    // Jako heslo použijte X. Za heslo zvolte X.
+    make(String.raw`(?:jako|za|as)${s}(?:\p{L}+${s})?(?:heslo|password)${s}(?:si${s})?(?:\p{L}+te${s})?`),
+    // Heslo, které jste dostali, je X. Heslo z dopisu zní X.
+    make(
+      String.raw`${secretNoun}(?:,|${s}(?!roku|dne|doby|kampaně|týdne|měsíce|sezony))${gap}${s}(?:je|zní|bude|byl[oa]?|is|was)${s}`
+    ),
+    // Heslem je X. Heslo máte X. Heslo bude X.
+    make(String.raw`${secretNoun}${s}(?:je|zní|máte|máš|mám|bude|byl[oa]?|is|was)${s}`)
+  ];
+  var alone = /(?<=^\s*|["'>\n]\s*)(?:hesl[oa]|password|passphrase|passcode)[ \u00a0]*(?:[ \u00a0]|\n)(?=[^\s"'<>]+(?:[ \u00a0][^\s"'<>]+)?\s*(?:$|["'<\n]))/giu;
+  var quotedNoun = make(String.raw`${secretNoun}[ \u00a0\n]*(?=["„“‚‘«(])`);
+  var behind = new RegExp("(?<![\\p{L}\\p{N}-])((?:[\\p{L}\\p{N}_-]+[ \\u00a0]+){0,2}[\\p{L}\\p{N}_-]{3,})[ \\u00a0\\n]+(?:je|is)[ \\u00a0\\n]+(?:(?:va[sš]e|tvoje|moje|jeho|nov[eé]|your|my|the|new)[ \\u00a0\\n]+){1,2}(?:\\p{L}+[ \\u00a0\\n]+)?(?:heslo|password|passphrase|passcode)(?!\\p{L})", "giu");
+  function valueAt(text, at) {
+    const rest = text.slice(at);
+    const quoted = rest.match(/^\s*["'„“‚‘«(]\s*([^"'“”„‘’»)\n]+)/);
+    if (quoted) {
+      const from = at + quoted[0].length - quoted[1].length;
+      if (/^\s*\(/.test(rest) && publicStatement(quoted[1])) return null;
+      return [from, from + quoted[1].trimEnd().length];
+    }
+    const stop = rest.search(/[\n<>;,|]|[.!?](?=\s|$)|[-–—](?=\s)/u);
+    const clause = stop < 0 ? rest : rest.slice(0, stop);
+    const all = tokens(clause);
+    let i = 0;
+    while (i < all.length && filler.test(fold(all[i].word))) i++;
+    if (!all[i] || known(all[i].word)) return null;
+    let last = i;
+    while (all[last + 1] && !known(all[last + 1].word) && !/\d/.test(all[last + 1].word)) last++;
+    return [at + all[i].start, at + all[last].end];
+  }
+  function disclosures(text) {
+    if (!/hesl|passw|passphrase|passcode|kód/i.test(text)) return [];
+    const spans = [];
+    const add = (span) => span && spans.push(span);
+    for (const pattern of before)
+      for (const m of text.matchAll(pattern)) {
+        if (/pod\s+$/i.test(text.slice(Math.max(0, m.index - 6), m.index))) continue;
+        add(valueAt(text, m.index + m[0].length));
+      }
+    for (const m of text.matchAll(alone)) add(valueAt(text, m.index + m[0].length));
+    for (const m of text.matchAll(quotedNoun)) {
+      if (/pod\s+$/i.test(text.slice(Math.max(0, m.index - 6), m.index))) continue;
+      add(valueAt(text, m.index + m[0].length));
+    }
+    for (const m of text.matchAll(behind)) {
+      const first = tokens(m[1]).find(({ word }) => !known(word));
+      if (first) add([m.index + first.start, m.index + m[1].length]);
+    }
+    return spans.sort((a, b) => a[0] - b[0]);
+  }
+
   // src/collector/labels.js
   var strongName = /token|passw(?:or)?d|heslo|passphrase|passcode|secret(?!ar)|jwt|credential|apikey|accesskey|privatekey|subscriptionkey|signingkey|encryptionkey|sess(?:ion)?(?:id|key)|authcode|authorization|csrf|xsrf|saml(?:response|request)|clientassertion|codeverifier|oauthverifier|verificationcode|securitycode|accesscode|onetimecode|pristupovykod|overovacikod|jednorazovykod|bezpecnostnikod|rodnecislo|birthnumber|cardnumber|cislokarty|^pwd$/;
   var weakWords = new Set(
@@ -568,7 +728,6 @@ var snapshot = (() => {
     )
   );
   var contactNames = /^(?:(?:user|contact|customer|kontaktni)?(?:email|mail|phone|telephone|telefon|mobile|mobil|tel|msisdn|fax)(?:number|address|cislo)?|faxnumber)$/;
-  var fold = (text) => text.normalize("NFKD").replace(new RegExp("\\p{M}", "gu"), "").toLowerCase();
   var classes = /* @__PURE__ */ new Map();
   function classify(key, decode2 = (x) => x) {
     if (classes.has(key)) return classes.get(key);
@@ -579,9 +738,9 @@ var snapshot = (() => {
       if (classify(parts.join("_"), decode2) === "strong") kinds.push("strong");
       return ["strong", "weak", "contact"].find((k) => kinds.includes(k)) || "";
     }
-    const words = path.normalize("NFKD").replace(new RegExp("\\p{M}|[\\t\\r\\n]", "gu"), "").replace(/([a-z\d])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z\d]+/).map((w) => w.replace(/\d+$/, "")).filter(Boolean);
-    const name = words.join("");
-    const result = strongName.test(name) || words.includes("pwd") ? "strong" : weakNames.has(name) || words.some((w) => weakWords.has(w)) ? "weak" : contactNames.test(name) ? "contact" : "";
+    const words2 = path.normalize("NFKD").replace(new RegExp("\\p{M}|[\\t\\r\\n]", "gu"), "").replace(/([a-z\d])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z\d]+/).map((w) => w.replace(/\d+$/, "")).filter(Boolean);
+    const name = words2.join("");
+    const result = strongName.test(name) || words2.includes("pwd") ? "strong" : weakNames.has(name) || words2.some((w) => weakWords.has(w)) ? "weak" : contactNames.test(name) ? "contact" : "";
     if (classes.size < 5e3) classes.set(key, result);
     return result;
   }
@@ -590,11 +749,11 @@ var snapshot = (() => {
   function classifyLabel(text) {
     const name = text.trim().replace(/[\s?]+$/, "");
     const all = name.split(/\s+/);
-    const words = all.slice(-2);
-    if (words.length > 1 && /^(?:je|zní|is)$/i.test(words[1])) words.pop();
-    const last = classify(words.at(-1));
+    const words2 = all.slice(-2);
+    if (words2.length > 1 && /^(?:je|zní|is)$/i.test(words2[1])) words2.pop();
+    const last = classify(words2.at(-1));
     if (last === "strong") return last;
-    if (words.length > 1 && classify(words.join("")) === "strong" && !strongName.test(words[0].toLowerCase()))
+    if (words2.length > 1 && classify(words2.join("")) === "strong" && !strongName.test(words2[0].toLowerCase()))
       return "strong";
     if (last !== "strong" && all.length > 1 && all.length < 7) {
       const at = all.findIndex((w) => classify(w) === "strong");
@@ -603,7 +762,7 @@ var snapshot = (() => {
     }
     const noun = all.length > 2 && all.join(" ").match(complement);
     if (noun && classifyLabel(noun[1]) === "strong") return "strong";
-    return last || (/^p(?:in|uk) k[oó]d$/i.test(words.join(" ")) ? "weak" : "");
+    return last || (/^p(?:in|uk) k[oó]d$/i.test(words2.join(" ")) ? "weak" : "");
   }
   function secretValue(text, name = "") {
     let token = text.trim();
@@ -622,11 +781,11 @@ var snapshot = (() => {
   var amountWord = /^(?:cen|poc|limit|mnozstv|objem|spotreb|balic|kolik|kapacit|max|min|sazb|poplat|zbyva|celk|price|pricing|cost|count|number|amount|per$|usage|rate|fee|total|za$)/;
   function unitLabel(name) {
     if (machineName.test(name)) return "";
-    const words = fold(name).split(/[^a-z\d]+/).filter(Boolean);
-    if (!words.some((w) => unitWord.test(w))) return "";
-    if (words.some((w) => amountWord.test(w))) return "quantity";
-    if (words.some((w) => authWord.test(w))) return "";
-    return words.some((w) => unitWord.test(w) && w !== "token") ? "unit" : "";
+    const words2 = fold(name).split(/[^a-z\d]+/).filter(Boolean);
+    if (!words2.some((w) => unitWord.test(w))) return "";
+    if (words2.some((w) => amountWord.test(w))) return "quantity";
+    if (words2.some((w) => authWord.test(w))) return "";
+    return words2.some((w) => unitWord.test(w) && w !== "token") ? "unit" : "";
   }
   var measure = /^[^\p{L}\d]*(?:(?:až|od|do|max|min|cca|up to)\.?\s+)*\d[\d\s.,]*(?:[\p{L}%/.]{1,12}(?:\s+|$)){0,4}$/iu;
   var topicWord = /^(?:zapom|ztrac|ztrat|jak$|proc$|kde$|kdy$|co$|zmen(?:a|it|te|y)$|bezpecn(?:e|a|y|eho|ych)$|siln|pravidl|pozadavk|forgot|lost$|how$|why$|what$|change$|strong$|safe$)/;
@@ -641,8 +800,10 @@ var snapshot = (() => {
     if (requirement.test(plain)) return true;
     return guidance.test(plain) && (count >= 5 || /[.!?…]["“”)]*\s*$/.test(text));
   }
+  var introduces = (name) => /(?:^|\s)(?:je|zní|bude|is)$/iu.test(name);
   function publicValue(name, text) {
     const value = text.trim();
+    if (introduces(name)) return publicStatement(value);
     const unit2 = unitLabel(name);
     const goods = new RegExp("(?:token\\p{L}*|secrets?|credentials?)$", "iu").test(name.trim());
     if ((unit2 || goods) && !machineName.test(name)) {
@@ -655,32 +816,30 @@ var snapshot = (() => {
       return true;
     if (topical(name)) {
       if (cost.test(value)) return true;
-      if (new RegExp("^\\p{Lu}", "u").test(value) && /\s/.test(value) && !/\d/.test(value))
+      if (new RegExp("^\\p{Lu}", "u").test(value) && /\s/.test(value) && !/\d/.test(value) && known(wordsOf(value)[0]))
         return true;
     }
     return explains(value);
   }
-  function looseValue(name, text) {
+  function looseValue(name, text, alone2) {
     const value = text.trim();
     if (secretValue(value, name) || /^\d{4,}$/.test(value)) return true;
+    if (alone2 && !topical(name) && name.split(" ").length < 4 && bareValue(value)) return true;
     return !topical(name) && new RegExp("^\\p{Ll}", "u").test(value) && !cost.test(value) && wordsOf(value).length <= 6;
   }
   var isTopic = topical;
-  var disclosure = new RegExp("(?<!\\p{L})(?:hesl\\p{L}*|kód\\p{L}*|kod\\p{L}*|pin|token\\p{L}*|password|code)\\s+(?:je|zní|is)\\s*:?\\s+(?!(?:mož|nut|třeba|potřeb|povin|plat|důležit|důvěr|citliv|uveden|souč|jen|pouze|vždy|v|ve|na|u|k|ke|pro|not|required|valid|in|on|the|a|sent|case)(?:\\p{L}|\\s))", "giu");
   var website = /^(?:https?:\/\/|www\.)|^[\w.-]+\.(?:cz|sk|com|eu|net|org)(?:\/|$)/i;
-  function embedded(text) {
+  function embedded(text, name = "heslo") {
     const spans = [];
-    for (const m of text.matchAll(disclosure)) {
-      const start2 = m.index + m[0].length;
-      const stop = text.slice(start2).search(new RegExp("[.!?]\\s+\\p{Lu}\\p{L}*\\s+\\S+\\s+\\S", "u"));
-      spans.push([start2, stop < 0 ? text.length : start2 + stop]);
-    }
+    const first = /hesl|passw|passphrase|passcode|k[oó]d|code|\bp(?:in|uk)\b/i.test(name) && leading(text);
+    if (first) spans.push(first);
+    spans.push(...disclosures(text));
     for (const m of text.matchAll(/[^\s"'“”„,;()<>]+/gu)) {
       const word = m[0].replace(/[.!?:]+$/, "");
       const after = text.slice(m.index + word.length, m.index + word.length + 12);
-      const before = text.slice(Math.max(0, m.index - 24), m.index);
+      const before2 = text.slice(Math.max(0, m.index - 24), m.index);
       const number2 = /^\d{4,}$/.test(word) && !/^\s*(?:Kč|CZK|€|EUR|korun)/i.test(after);
-      if (number2 && (word.length > 4 || new RegExp("(?:kód\\p{L}*|pin(?:em|u)?|hesl\\p{L}*|code|password)\\s+$", "iu").test(before)) || secretValue(word) && /\d|_/.test(word) && !website.test(word) && !new RegExp("^\\d+\\p{L}+(?:\\/\\p{L}+)?$", "u").test(word))
+      if (number2 && (word.length > 4 || new RegExp("(?:kód\\p{L}*|pin(?:em|u)?|hesl\\p{L}*|code|password)\\s+$", "iu").test(before2)) || secretValue(word) && /\d|_/.test(word) && !website.test(word) && !new RegExp("^\\d+\\p{L}+(?:\\/\\p{L}+)?$", "u").test(word))
         spans.push([m.index, m.index + word.length]);
     }
     return spans.sort((a, b) => a[0] - b[0]);
@@ -688,11 +847,7 @@ var snapshot = (() => {
   function separateLine(line) {
     return new RegExp("^[^:：]{1,60}\\p{L}[:：]\\s", "u").test(line.trim()) || cost.test(line) && new RegExp("\\p{L}{3,}", "u").test(line.replace(new RegExp("Kč|CZK|EUR|korun\\p{L}*", "giu"), "")) || explains(line);
   }
-  var aboutPassword = /^(?:ne)?(?:povinn|nutn|treba|potreb|mozn|platn|dulezit|duvern|citliv|uveden|zaslan|odeslan|poslan|doruc|soucast|stejn|jin[eya]$|ruzn|dlouh|krat[ks]|siln|slab|bezpecn|spravn|spatn|chybn|nastav|zmenen|vygenerov|generov|vytvoren|vytistn|napsan|nalepen|ulozen|chranen|sifrov|zablokov|blokov|vyprsel|expirov|aktivn|dostupn|k dispozici|jednoraz|docasn|vychoz|prednastav|vyzadov|pozadov|volit|case|osobn|tajn|unikatn|jedinecn|slozit|jednoduch|snadn|prazdn|zakazan|povolen|zapomenut|ztracen|prozrazen|obnoven|zadan|zadav|pouzit|pouziv|spojen|svazan|\d+-?(?:mist|znak|cifern))|^(?:jen|pouze|vzdy|uz|jiz|jeste|take|zde|tady|tam|nyni|ted|co|jak|proc|kde|kdy|kdo|kolik|nutno|v|ve|na|u|k|ke|pro|pod|od|do|s|se|z|ze|o|to|ten|tvoren\w*|slozen\w*|min|max|minimalne|maximalne|alespon|nejmene|aspon|az|vice|prilis|velmi|dostatecne|not|required|valid|invalid|in|on|the|a|an|sent|case|too|incorrect|wrong|correct|optional|needed|used|expired|protected|zmena|zmenit|zmente|obnova|obnovit|obnoveni|nastaveni|nastavit|reset|resetovani|zapomneli|pravidla|pozadavky|bezpecnost|napoveda|navod|informace)$/;
-  function publicStatement(text) {
-    const words = fold(text.trim().replace(/^["'„“]+/, "")).split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
-    return !words.length || aboutPassword.test(words[0]) || explains(text);
-  }
+  var publicStatement2 = publicStatement;
   function statedLength(text) {
     const quoted = text.match(/^(["'„“])([^"'“”„\n]+)/);
     if (quoted) return quoted[0].length;
@@ -795,17 +950,17 @@ var snapshot = (() => {
     }
     if (!numbers) return spans;
     for (const m of text.matchAll(card)) {
-      const before = text.slice(Math.max(0, m.index - 24), m.index);
-      if (/(?:kart[ay]|card)[^\d]*$/i.test(before) || !labelledNumber.test(before) && cardNumber(m[0]))
+      const before2 = text.slice(Math.max(0, m.index - 24), m.index);
+      if (/(?:kart[ay]|card)[^\d]*$/i.test(before2) || !labelledNumber.test(before2) && cardNumber(m[0]))
         push(m.index, m[0].length);
     }
     for (const m of text.matchAll(birth)) push(m.index, m[0].length);
     if (!phones) return spans;
     phone.lastIndex = 0;
     for (let m; m = phone.exec(text); ) {
-      const before = text.slice(Math.max(0, m.index - 32), m.index);
+      const before2 = text.slice(Math.max(0, m.index - 32), m.index);
       const after = text.slice(m.index + m[0].length, m.index + m[0].length + 24);
-      if (!quantity.test(after) && !labelledNumber.test(before) && !/^\.(?:jpg|jpeg|png|gif|webp|svg|avif)\b/i.test(after))
+      if (!quantity.test(after) && !labelledNumber.test(before2) && !/^\.(?:jpg|jpeg|png|gif|webp|svg|avif)\b/i.test(after))
         push(m.index, m[0].length);
       else phone.lastIndex = m.index + 3;
     }
@@ -861,10 +1016,10 @@ var snapshot = (() => {
       if (text.startsWith("://", at)) continue;
       const label = labelBefore(text, at);
       if (!label?.kind) continue;
-      const gap2 = text.slice(at + 1).match(/^(\s*)[\\"']*/);
-      const start2 = at + 1 + gap2[0].length;
-      const strict = label.quoted || operator === "=" && !label.spaced && !gap2[1];
-      const below = /[\r\n]/.test(gap2[1]);
+      const gap3 = text.slice(at + 1).match(/^(\s*)[\\"']*/);
+      const start2 = at + 1 + gap3[0].length;
+      const strict = label.quoted || operator === "=" && !label.spaced && !gap3[1];
+      const below = /[\r\n]/.test(gap3[1]);
       if (label.kind === "strong") {
         const lineEnd = (from) => {
           const at2 = text.slice(from).search(/[\r\n]|<\/|<br/i);
@@ -876,11 +1031,11 @@ var snapshot = (() => {
         if (numbered.test(label.name) && value2.startsWith(marker)) continue;
         if (below && mode === "layout" && /\s/.test(value2.trim())) continue;
         if (below && separateLine(value2)) {
-          for (const [a, b] of embedded(value2)) hide(start2 + a, start2 + b, label.name);
+          for (const [a, b] of embedded(value2, label.phrase)) hide(start2 + a, start2 + b, label.name);
           continue;
         }
         if (!strict && publicValue(label.phrase, value2)) {
-          for (const [a, b] of embedded(value2)) hide(start2 + a, start2 + b, label.name);
+          for (const [a, b] of embedded(value2, label.phrase)) hide(start2 + a, start2 + b, label.name);
           covered = end;
           continue;
         }
@@ -932,16 +1087,20 @@ var snapshot = (() => {
         const length = statedLength(rest);
         const value = rest.slice(0, length);
         if (!value.trim() || value.includes(marker)) continue;
-        if (publicStatement(value) || publicValue(label.phrase, value)) {
-          for (const [a, b] of embedded(value)) hide(at + a, at + b, label.name);
+        if (publicStatement2(value)) {
+          const below = rest.slice(length).match(/^\s*\n\s*([^\n<>]*)/);
+          if (below && (mode !== "layout" || unfinished(value)) && bareValue(below[1]) && !quantity.test(below[1]))
+            hide(at + length + below[0].length - below[1].length, at + length + below[0].length, label.name);
           continue;
         }
         hide(at, at + length, label.name);
       }
+    for (const [a, b] of disclosures(text))
+      if (!text.slice(a, b).includes(marker)) hide(a, b, "heslo");
     return spans;
   }
   var passwordWord = /hesl|passw|passphrase|passcode|k[oó]d|code|token|pin|puk/i;
-  var joined = /\s+(?:je|zní|is)\s+(?=[^\s:=])|[ \u00a0]+[-\u2010-\u2015][ \u00a0]*(?=[^\s\d-]|\d)|[-\u2010-\u2015][ \u00a0]+(?=\S)/giu;
+  var joined = new RegExp("\\s+(?:je|zní|is)\\s+(?=[^\\s:=])|[ \\u00a0]+[-\\u2010-\\u2015][ \\u00a0]*(?=[^\\s\\d-]|\\d)|[-\\u2010-\\u2015][ \\u00a0]+(?=\\S)|[\\u2012-\\u2015](?=[^\\s\\u2012-\\u2015])|(?<=(?<![\\p{L}\\p{N}/_.#=?&-])heslo)-(?=\\p{L})|[ \\u00a0]+[-\\u2010-\\u2015]\\s*\\n\\s*(?=\\S)", "giu");
   var stated = new RegExp(`(?<!\\p{L})(?:hesl[oa]|password|passcode|pin|puk|(?:přístupov|ověřovac|bezpečnostn|aktivačn)\\p{L}+ kód)(?:[ \\u00a0][\\p{L}\\d-]{1,20}){0,5}?[ \\u00a0](?:je|zní|is)[ \\u00a0]+["'„“]?([^\\s"'“”„,;<>]+)`, "giu");
   function schemeSpans(text) {
     const spans = [];
@@ -1004,15 +1163,15 @@ var snapshot = (() => {
     if (url.username || url.password || url.hostname === "wa.me")
       return origin + "/" + marker;
     const unsafe = (value) => /%[\da-f]{2}/i.test(value) || schemeSpans(value).length > 0 || labelSpans(value, remember).length > 0 || personalSpans(value).length > 0 || sanitizePath(value, remember) !== value;
-    const hash = input.indexOf("#"), before = hash < 0 ? input : input.slice(0, hash);
-    const q = before.indexOf("?");
-    const address = q < 0 ? before : before.slice(0, q);
+    const hash = input.indexOf("#"), before2 = hash < 0 ? input : input.slice(0, hash);
+    const q = before2.indexOf("?");
+    const address = q < 0 ? before2 : before2.slice(0, q);
     const host = address.match(
       /^\s*(?:[a-z][a-z\d+.-]*:)?(?:[/\\]{2}[^/\\]*)?/i
     )[0];
     let output = host + sanitizePath(address.slice(host.length), remember);
     if (q >= 0) {
-      const pairs = before.slice(q + 1).split("&").map((raw) => {
+      const pairs = before2.slice(q + 1).split("&").map((raw) => {
         const item = new URLSearchParams(raw).entries().next().value;
         if (!item) return raw;
         const name = decode(item[0]), value = decode(item[1]);
@@ -1140,7 +1299,7 @@ var snapshot = (() => {
     return { value: result, spans };
   }
   var urlLike = /^(?:https?:\/\/|(?:\.{0,2}\/|[?#])\S|(?:tel|sms|mailto|callto|skype|viber|whatsapp):\S)/i;
-  var candidate = /[@:=：＝?%\\/\d]|bearer|basic|eyJ|AKIA|ASIA|gh[pousr]_|xox|AIza|hesl|passw|passphrase|passcode|k[oó]d|code|token/i;
+  var candidate = /[@:=：＝?%\\/\d]|bearer|basic|eyJ|AKIA|ASIA|gh[pousr]_|xox|AIza|hesl|passw|passphrase|passcode|k[oó]d|code|token|\b(?:pin|puk)\b/i;
   function privacy() {
     const aliases = /* @__PURE__ */ new Map(), secrets = /* @__PURE__ */ new Set();
     const scope = Array.from(
@@ -1162,9 +1321,9 @@ var snapshot = (() => {
     }
     const ranges = { layout: /* @__PURE__ */ new Map(), string: /* @__PURE__ */ new Map() }, cache = /* @__PURE__ */ new Map();
     function redacted(text, mode = "layout") {
-      const known = ranges[mode];
-      if (!known.has(text)) known.set(text, redactText(text, remember, false, mode));
-      return known.get(text);
+      const known2 = ranges[mode];
+      if (!known2.has(text)) known2.set(text, redactText(text, remember, false, mode));
+      return known2.get(text);
     }
     function clean(text, id = false, address = false, mode = "string") {
       if (!text || !candidate.test(text)) return text;
@@ -1486,10 +1645,10 @@ var snapshot = (() => {
   function labelIn(source) {
     if (source.length > 200) return null;
     const text = source.replace(/\s+/g, " ").trim();
-    const name = text.replace(/[\s:=*]+$/, "");
+    const name = text.replace(/[\s:=*\u2010-\u2015-]+$/, "");
     if (!name || name.length > 80 || name.split(" ").length > 8) return null;
     const kind = classifyLabel(name);
-    return kind === "strong" || kind === "weak" ? { kind, name, colon: name !== text && /[:=]/.test(text) } : null;
+    return kind === "strong" || kind === "weak" ? { kind, name, colon: /[:=\u2010-\u2015-][\s*]*$/.test(text) || introduces(name) } : null;
   }
   function labelOf(el) {
     const children = read(el, "childElementCount");
@@ -1555,22 +1714,22 @@ var snapshot = (() => {
       })(el);
       return run;
     }
-    function decide(label, value, loose) {
+    function decide(label, value, loose, alone2) {
       const text = value.trim();
       if (!text) return null;
       if (label.kind === "weak") return secretValue(text, label.name) ? "all" : null;
       if (publicValue(label.name, text)) return "embedded";
-      if (loose && !looseValue(label.name, text)) return null;
+      if (loose && !looseValue(label.name, text, alone2)) return null;
       return "all";
     }
     function remember(value, label) {
       for (const [word] of value.matchAll(/[^\s"'\\<>]+/g))
         guard.remember(word, label.name);
     }
-    function check(label, target, loose = false) {
+    function check(label, target, loose = false, alone2 = false) {
       if (!target || isPrivate(target)) return;
       const value = content(target);
-      const verdict = decide(label, value, loose);
+      const verdict = decide(label, value, loose, alone2);
       if (verdict === "all" && isTopic(label.name) && !/\d/.test(value) && Element.prototype.querySelector.call(target, "a[href],button,[role=button]"))
         return;
       if (verdict === "all") {
@@ -1578,7 +1737,7 @@ var snapshot = (() => {
         hideAll(target);
       } else if (verdict === "embedded") {
         const run = textUnder(target);
-        for (const [a, b] of embedded(run.text)) {
+        for (const [a, b] of embedded(run.text, label.name)) {
           remember(run.text.slice(a, b), label);
           project(run, [a, b, true]);
         }
@@ -1588,7 +1747,7 @@ var snapshot = (() => {
       const verdict = decide(label, run.text);
       if (verdict === "all") project(run, [0, run.text.length, true]);
       else if (verdict === "embedded")
-        for (const [a, b] of embedded(run.text)) project(run, [a, b, true]);
+        for (const [a, b] of embedded(run.text, label.name)) project(run, [a, b, true]);
     }
     return { check, checkRun, project };
   }
@@ -1650,12 +1809,12 @@ var snapshot = (() => {
       if (!usable(target)) return;
       const loose = !matches(el, "label") && !label.colon;
       if (loose && closest(el, "a,button,nav,[role=navigation],[role=menu]")) return;
-      check(label, target, loose);
+      check(label, target, loose, !next(target) && !read(owner, "previousElementSibling"));
     }
   }
   function indexInline(el, from, guard, pairs, phrases) {
     if (!read(from, "firstChild") || matches(el, nonText)) return;
-    let run = paragraph(), before = null;
+    let run = paragraph(), before2 = null;
     function flush(block) {
       const current = run;
       run = paragraph();
@@ -1674,14 +1833,14 @@ var snapshot = (() => {
           if (label?.colon && !matches(block, skip + "," + headingSelector) && !Element.prototype.querySelector.call(block, structure))
             pairs.check(label, block);
         }
-        if (before && !isPrivate(before)) {
-          const label = labelOf(before);
-          if (label && (label.colon || matches(before, "summary")))
+        if (before2 && !isPrivate(before2)) {
+          const label = labelOf(before2);
+          if (label && (label.colon || matches(before2, "summary")))
             pairs.checkRun(label, current);
         }
-        before = null;
+        before2 = null;
       }
-      if (block) before = block;
+      if (block) before2 = block;
     }
     function protect({ parts, elements, text, nodes }) {
       const only = nodes === 1 && parts.find((p) => p.node).node;
@@ -1732,6 +1891,8 @@ var snapshot = (() => {
             append(run, null, " ");
           else if (tag === "br") append(run, null, "\n");
           else if (isInline(node)) {
+            if (new RegExp("\\p{L}$", "u").test(run.text) && !/^(?:inline|contents|ruby)/.test(getComputedStyle(node).display))
+              append(run, null, " ");
             const own = run, start2 = run.text.length;
             visit(node);
             if (run === own)
@@ -1849,9 +2010,9 @@ var snapshot = (() => {
     const id = (el) => byElement.get(el)?.nodeId ?? null;
     function mask(node, replacement) {
       if (masked.has(node)) return;
-      const known = fragments.has(node);
+      const known2 = fragments.has(node);
       mark(node, replacement);
-      if (known) return;
+      if (known2) return;
       omitted++;
       const owner = nodes[id(parent(node))];
       if (owner) owner.omitted = (owner.omitted ?? 0) + 1;
@@ -1962,18 +2123,18 @@ var snapshot = (() => {
   }
 
   // src/collector/visibility.js
-  function establishesBlock(s, position) {
-    return position === "absolute" && s.position !== "static" || [
-      s.transform,
-      s.filter,
-      s.backdropFilter,
-      s.perspective,
-      s.translate,
-      s.scale,
-      s.rotate
-    ].some((value) => value && value !== "none") || /(?:layout|paint|strict|content)/.test(s.contain) || /(?:transform|filter|perspective|translate|scale|rotate|contain)/.test(
-      s.willChange
-    ) || s.contentVisibility === "auto";
+  function establishesBlock(s2, position) {
+    return position === "absolute" && s2.position !== "static" || [
+      s2.transform,
+      s2.filter,
+      s2.backdropFilter,
+      s2.perspective,
+      s2.translate,
+      s2.scale,
+      s2.rotate
+    ].some((value) => value && value !== "none") || /(?:layout|paint|strict|content)/.test(s2.contain) || /(?:transform|filter|perspective|translate|scale|rotate|contain)/.test(
+      s2.willChange
+    ) || s2.contentVisibility === "auto";
   }
   function rendered(el) {
     return Element.prototype.checkVisibility?.call(el, {
@@ -2006,10 +2167,10 @@ var snapshot = (() => {
           continue;
         }
         if (attr(peer, "class")?.trim().split(/\s+/)[0] !== kind) continue;
-        const s = style(peer);
-        const above = Number(s.zIndex) - Number(own.zIndex);
+        const s2 = style(peer);
+        const above = Number(s2.zIndex) - Number(own.zIndex);
         if (!(above > 0 || above === 0 && after)) continue;
-        if (s.display === "none" || s.visibility !== "visible" || Number(s.opacity) < 0.9) continue;
+        if (s2.display === "none" || s2.visibility !== "visible" || Number(s2.opacity) < 0.9) continue;
         const r = rect(peer);
         if (x > r.left && x < r.right && y > r.top && y < r.bottom) return true;
       }
@@ -2026,47 +2187,47 @@ var snapshot = (() => {
       if (states.has(el)) return states.get(el);
       const b = rect(el);
       let left = b.left, right = b.right, top = b.top, bottom = b.bottom;
-      const reasons = [], clippers = [], disclosures = [];
+      const reasons = [], clippers = [], disclosures2 = [];
       let escaping = null, ariaHidden = false, inert = false, complexClip = false, covered = false, zeroClip = false;
       const css = style(el);
       if (["hidden", "collapse"].includes(css.visibility))
         reasons.push("visibility");
       for (let n = el; n; n = parent(n)) {
-        const s = style(n);
-        if (s.zIndex !== "auto") covered ||= coveredByPeer(n, b.left + b.width / 2, b.top + b.height / 2);
+        const s2 = style(n);
+        if (s2.zIndex !== "auto") covered ||= coveredByPeer(n, b.left + b.width / 2, b.top + b.height / 2);
         ariaHidden ||= attr(n, "aria-hidden") === "true";
         inert ||= hasAttr(n, "inert");
-        if (s.display === "none") reasons.push("display:none");
+        if (s2.display === "none") reasons.push("display:none");
         const nodeId = index.id(n);
-        const box = s.display !== "contents" && s.display !== "none";
-        if (box && escaping && establishesBlock(s, escaping)) escaping = null;
-        const canClip = box && !escaping && s.display !== "inline" && n !== document.body && n !== document.documentElement && (clips(s.overflowY) || clips(s.overflowX)) && Element.prototype.getClientRects.call(n).length > 0;
+        const box = s2.display !== "contents" && s2.display !== "none";
+        if (box && escaping && establishesBlock(s2, escaping)) escaping = null;
+        const canClip = box && !escaping && s2.display !== "inline" && n !== document.body && n !== document.documentElement && (clips(s2.overflowY) || clips(s2.overflowX)) && Element.prototype.getClientRects.call(n).length > 0;
         if (box) {
-          if (s.opacity === "0") reasons.push("opacity:0");
-          if (s.contentVisibility === "hidden" && n !== el)
+          if (s2.opacity === "0") reasons.push("opacity:0");
+          if (s2.contentVisibility === "hidden" && n !== el)
             reasons.push("content-visibility:hidden");
-          if (s.clipPath !== "none" || s.clip !== "auto") complexClip = true;
-          if (!escaping && ["fixed", "absolute"].includes(s.position))
-            escaping = s.position;
+          if (s2.clipPath !== "none" || s2.clip !== "auto") complexClip = true;
+          if (!escaping && ["fixed", "absolute"].includes(s2.position))
+            escaping = s2.position;
         }
-        if (canClip && (clips(s.overflowY) && read(n, "clientHeight") === 0 || clips(s.overflowX) && read(n, "clientWidth") === 0)) {
+        if (canClip && (clips(s2.overflowY) && read(n, "clientHeight") === 0 || clips(s2.overflowX) && read(n, "clientWidth") === 0)) {
           zeroClip = true;
           clippers.push(nodeId);
         }
         if (matches(n, ".d3-faq__question__content")) {
           const aria = attr(n, "aria-hidden");
           const open = parent(n) && matches(parent(n), ".d3-faq__question--open");
-          disclosures.push({
+          disclosures2.push({
             nodeId,
             via: "faq",
             collapsed: aria === "true" && open ? null : aria === "true" ? true : aria === "false" || open ? false : null
           });
         }
         if (read(n, "localName") === "details" && n !== el && !n.querySelector(":scope > summary")?.contains(el))
-          disclosures.push({ nodeId, via: "details", collapsed: !n.open });
+          disclosures2.push({ nodeId, via: "details", collapsed: !n.open });
         for (const control of index.controlled.get(n) || []) {
           if (rendered(control.el) === false) continue;
-          disclosures.push({
+          disclosures2.push({
             nodeId,
             via: "aria-controls",
             controlId: control.nodeId,
@@ -2077,11 +2238,11 @@ var snapshot = (() => {
         const r = rect(n);
         const x = r.left + read(n, "clientLeft"), y = r.top + read(n, "clientTop");
         const oldWidth = right - left, oldHeight = bottom - top;
-        if (clips(s.overflowX)) {
+        if (clips(s2.overflowX)) {
           left = Math.max(left, x);
           right = Math.min(right, x + read(n, "clientWidth"));
         }
-        if (clips(s.overflowY)) {
+        if (clips(s2.overflowY)) {
           top = Math.max(top, y);
           bottom = Math.min(bottom, y + read(n, "clientHeight"));
         }
@@ -2092,19 +2253,19 @@ var snapshot = (() => {
       const hasBox = b.width > 0 && b.height > 0;
       const viewport = hasBox ? b.right > 0 && b.bottom > 0 && b.left < innerWidth && b.top < innerHeight : null;
       const clip = zeroClip ? "full" : !hasBox ? "unknown" : right <= left || bottom <= top ? "full" : complexClip ? "unknown" : clippers.length ? "partial" : "none";
-      const conflict = disclosures.some(
-        (d) => disclosures.some(
+      const conflict = disclosures2.some(
+        (d) => disclosures2.some(
           (o) => o.nodeId === d.nodeId && o.collapsed !== d.collapsed
         )
       );
-      const collapsed = conflict ? null : disclosures.some((d) => d.collapsed === true) ? true : disclosures.length && disclosures.every((d) => d.collapsed === false) ? false : null;
+      const collapsed = conflict ? null : disclosures2.some((d) => d.collapsed === true) ? true : disclosures2.length && disclosures2.every((d) => d.collapsed === false) ? false : null;
       const hidden = reasons.length > 0;
-      const state = collapsed ? "collapsed" : hidden ? "hidden" : clip === "full" ? "clipped" : conflict || !check || clip === "unknown" || disclosures.some((d) => d.collapsed === null) ? "unknown" : !viewport ? "offscreen" : clip === "partial" ? "partial" : "in-viewport";
+      const state = collapsed ? "collapsed" : hidden ? "hidden" : clip === "full" ? "clipped" : conflict || !check || clip === "unknown" || disclosures2.some((d) => d.collapsed === null) ? "unknown" : !viewport ? "offscreen" : clip === "partial" ? "partial" : "in-viewport";
       const result = {
         state,
         check,
         collapsed,
-        disclosures,
+        disclosures: disclosures2,
         hidden,
         hiddenReasons: [...new Set(reasons)],
         clip,
@@ -2382,7 +2543,7 @@ var snapshot = (() => {
     return {
       uses,
       viewBox: el.getAttribute("viewBox"),
-      symbols: [...el.querySelectorAll("symbol[id]")].filter((s) => index.id(s)).map((s) => ({ id: s.id, nodeId: index.id(s) }))
+      symbols: [...el.querySelectorAll("symbol[id]")].filter((s2) => index.id(s2)).map((s2) => ({ id: s2.id, nodeId: index.id(s2) }))
     };
   }
   function images({ el, add, index, privacy: privacy2, layout, data }) {
@@ -2542,9 +2703,9 @@ var snapshot = (() => {
   function normalize(raw) {
     return raw.replace(/\s|,[-–]|\.(?=\d{3}(?!\d))/g, "").replace(",", ".").replace("−", "-");
   }
-  var gap = String.raw`[^\S\r\n]`;
+  var gap2 = String.raw`[^\S\r\n]`;
   var between = new RegExp(
-    String.raw`(?<![\p{L}\p{N}_])od${gap}+(?:(?:(${number})(?:${gap}*(${unit}))?|[?….-]+)${gap}+)?do${gap}+(${number})${gap}*(${unit})(?!\p{L})`,
+    String.raw`(?<![\p{L}\p{N}_])od${gap2}+(?:(?:(${number})(?:${gap2}*(${unit}))?|[?….-]+)${gap2}+)?do${gap2}+(${number})${gap2}*(${unit})(?!\p{L})`,
     "giu"
   );
   var currencyOf = (unit2) => /^(€|EUR)$/i.test(unit2) ? "EUR" : "CZK";
@@ -2740,9 +2901,9 @@ var snapshot = (() => {
       for (const child of read(container, "children")) {
         result.set(child, last);
         if (matches(child, headingSelector)) {
-          const before = read(child, "previousElementSibling");
-          const follows = before && matches(before, headingSelector) && !isPart(child);
-          last = isPrivate(child) || follows && !(level(child) > level(before) && offerTitles(closest(child, scopes), headings).get(child)?.offer) ? null : child;
+          const before2 = read(child, "previousElementSibling");
+          const follows = before2 && matches(before2, headingSelector) && !isPart(child);
+          last = isPrivate(child) || follows && !(level(child) > level(before2) && offerTitles(closest(child, scopes), headings).get(child)?.offer) ? null : child;
         } else if (Element.prototype.querySelector.call(child, headingSelector)) {
           last = wrappedHeading(child);
         }
@@ -2880,8 +3041,8 @@ var snapshot = (() => {
   );
   var savingAfter = new RegExp("^\\s*(?:" + savingWord + ")(?!\\p{L})", "iu");
   function isSaving(el, node, text, match) {
-    const before = text.slice(0, match.offset), after = text.slice(match.offset + match.raw.length);
-    if (savingBefore.test(before) || savingAfter.test(after) && !amounts(after.slice(0, 60)).length)
+    const before2 = text.slice(0, match.offset), after = text.slice(match.offset + match.raw.length);
+    if (savingBefore.test(before2) || savingAfter.test(after) && !amounts(after.slice(0, 60)).length)
       return true;
     function neighbour(direction, own) {
       if (own.trim()) return "";
@@ -2901,7 +3062,7 @@ var snapshot = (() => {
       }
       return "";
     }
-    return savingBefore.test(neighbour("previousSibling", before)) || savingAfter.test(neighbour("nextSibling", after));
+    return savingBefore.test(neighbour("previousSibling", before2)) || savingAfter.test(neighbour("nextSibling", after));
   }
   var struck = "s,del,.old-price";
   var timeUnit = String.raw`(?:den|dny|dnů|dní|týden|týdny|týdnů|měsíc|měsíce|měsíců|rok|roky|let)`;
@@ -3247,7 +3408,7 @@ var snapshot = (() => {
           break;
         }
         const own = (sources.get(el) || []).filter(
-          ({ source: s }) => row.via !== "textNode" || s.nodeId === row.nodeId && s.textIndex === row.textIndex
+          ({ source: s2 }) => row.via !== "textNode" || s2.nodeId === row.nodeId && s2.textIndex === row.textIndex
         );
         const matches2 = row.via === "textNode" ? parsed : withRanges(row, parsed, own);
         if (!matches2.length) continue;
@@ -3272,7 +3433,7 @@ var snapshot = (() => {
             ...m,
             sourceId: ambiguous || !source ? null : source.occurrenceId,
             relation: ambiguous || !source ? "unknown" : source.nodeId === row.nodeId ? "own" : "descendant",
-            ...ambiguous ? { candidates: options.map(({ source: s }) => s.occurrenceId) } : {}
+            ...ambiguous ? { candidates: options.map(({ source: s2 }) => s2.occurrenceId) } : {}
           });
           if (source?.visibility.collapsed === true) row.containsCollapsed = true;
           if (source?.visibility.hidden) row.containsHidden = true;

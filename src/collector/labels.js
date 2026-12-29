@@ -9,6 +9,8 @@
 // "strong" names always hide their value. "weak" ones are ordinary words too
 // (code, key, session): in prose the value itself must look like a credential.
 // "contact" values in prose are recognized by their own format.
+import { bareValue, disclosures, fold, known, leading, publicStatement as statement } from "./statements.js";
+
 const strongName =
   /token|passw(?:or)?d|heslo|passphrase|passcode|secret(?!ar)|jwt|credential|apikey|accesskey|privatekey|subscriptionkey|signingkey|encryptionkey|sess(?:ion)?(?:id|key)|authcode|authorization|csrf|xsrf|saml(?:response|request)|clientassertion|codeverifier|oauthverifier|verificationcode|securitycode|accesscode|onetimecode|pristupovykod|overovacikod|jednorazovykod|bezpecnostnikod|rodnecislo|birthnumber|cardnumber|cislokarty|^pwd$/;
 const weakWords = new Set(
@@ -23,12 +25,6 @@ const weakNames = new Set(
 );
 const contactNames =
   /^(?:(?:user|contact|customer|kontaktni)?(?:email|mail|phone|telephone|telefon|mobile|mobil|tel|msisdn|fax)(?:number|address|cislo)?|faxnumber)$/;
-const fold = (text) =>
-  text
-    .normalize("NFKD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase();
-
 const classes = new Map();
 export function classify(key, decode = (x) => x) {
   if (classes.has(key)) return classes.get(key);
@@ -157,10 +153,14 @@ export function explains(text) {
   );
 }
 
+// "Heslo je" in one block and the value in the next one.
+export const introduces = (name) => /(?:^|\s)(?:je|zní|bude|is)$/iu.test(name);
+
 // Is the value next to a strong label ordinary content? Decide on evidence in
 // both. Without it the answer is no: hiding is reversible, a leak is not.
 export function publicValue(name, text) {
   const value = text.trim();
+  if (introduces(name)) return statement(value);
   const unit = unitLabel(name);
   const goods = /(?:token\p{L}*|secrets?|credentials?)$/iu.test(name.trim());
   if ((unit || goods) && !machineName.test(name)) {
@@ -175,7 +175,7 @@ export function publicValue(name, text) {
   if (topical(name)) {
     if (cost.test(value)) return true;
     // An action such as "Obnovit přístup".
-    if (/^\p{Lu}/u.test(value) && /\s/.test(value) && !/\d/.test(value))
+    if (/^\p{Lu}/u.test(value) && /\s/.test(value) && !/\d/.test(value) && known(wordsOf(value)[0]))
       return true;
   }
   return explains(value);
@@ -183,9 +183,11 @@ export function publicValue(name, text) {
 
 // Weaker evidence for two unrelated blocks without a colon: the value itself
 // has to look like a credential, not like the next menu entry or a heading.
-export function looseValue(name, text) {
+// `alone`: the two blocks are all there is, so this is no menu.
+export function looseValue(name, text, alone) {
   const value = text.trim();
   if (secretValue(value, name) || /^\d{4,}$/.test(value)) return true;
+  if (alone && !topical(name) && name.split(" ").length < 4 && bareValue(value)) return true;
   return (
     !topical(name) &&
     /^\p{Ll}/u.test(value) &&
@@ -195,18 +197,13 @@ export function looseValue(name, text) {
 }
 export const isTopic = topical;
 
-const disclosure =
-  /(?<!\p{L})(?:hesl\p{L}*|kód\p{L}*|kod\p{L}*|pin|token\p{L}*|password|code)\s+(?:je|zní|is)\s*:?\s+(?!(?:mož|nut|třeba|potřeb|povin|plat|důležit|důvěr|citliv|uveden|souč|jen|pouze|vždy|v|ve|na|u|k|ke|pro|not|required|valid|in|on|the|a|sent|case)(?:\p{L}|\s))/giu;
 const website = /^(?:https?:\/\/|www\.)|^[\w.-]+\.(?:cz|sk|com|eu|net|org)(?:\/|$)/i;
 // Parts of an explanation that still disclose a credential.
-export function embedded(text) {
+export function embedded(text, name = "heslo") {
   const spans = [];
-  for (const m of text.matchAll(disclosure)) {
-    const start = m.index + m[0].length;
-    // Up to the end of the sentence, if another real sentence follows.
-    const stop = text.slice(start).search(/[.!?]\s+\p{Lu}\p{L}*\s+\S+\s+\S/u);
-    spans.push([start, stop < 0 ? text.length : start + stop]);
-  }
+  const first = /hesl|passw|passphrase|passcode|k[oó]d|code|\bp(?:in|uk)\b/i.test(name) && leading(text);
+  if (first) spans.push(first);
+  spans.push(...disclosures(text));
   for (const m of text.matchAll(/[^\s"'“”„,;()<>]+/gu)) {
     const word = m[0].replace(/[.!?:]+$/, "");
     const after = text.slice(m.index + word.length, m.index + word.length + 12);
@@ -235,14 +232,8 @@ export function separateLine(line) {
   );
 }
 
-// "Heslo je povinné", "Heslo – jak ho změnit": what is said about a password.
-// Everything else after such words is taken for the password itself.
-const aboutPassword =
-  /^(?:ne)?(?:povinn|nutn|treba|potreb|mozn|platn|dulezit|duvern|citliv|uveden|zaslan|odeslan|poslan|doruc|soucast|stejn|jin[eya]$|ruzn|dlouh|krat[ks]|siln|slab|bezpecn|spravn|spatn|chybn|nastav|zmenen|vygenerov|generov|vytvoren|vytistn|napsan|nalepen|ulozen|chranen|sifrov|zablokov|blokov|vyprsel|expirov|aktivn|dostupn|k dispozici|jednoraz|docasn|vychoz|prednastav|vyzadov|pozadov|volit|case|osobn|tajn|unikatn|jedinecn|slozit|jednoduch|snadn|prazdn|zakazan|povolen|zapomenut|ztracen|prozrazen|obnoven|zadan|zadav|pouzit|pouziv|spojen|svazan|\d+-?(?:mist|znak|cifern))|^(?:jen|pouze|vzdy|uz|jiz|jeste|take|zde|tady|tam|nyni|ted|co|jak|proc|kde|kdy|kdo|kolik|nutno|v|ve|na|u|k|ke|pro|pod|od|do|s|se|z|ze|o|to|ten|tvoren\w*|slozen\w*|min|max|minimalne|maximalne|alespon|nejmene|aspon|az|vice|prilis|velmi|dostatecne|not|required|valid|invalid|in|on|the|a|an|sent|case|too|incorrect|wrong|correct|optional|needed|used|expired|protected|zmena|zmenit|zmente|obnova|obnovit|obnoveni|nastaveni|nastavit|reset|resetovani|zapomneli|pravidla|pozadavky|bezpecnost|napoveda|navod|informace)$/;
-export function publicStatement(text) {
-  const words = fold(text.trim().replace(/^["'„“]+/, "")).split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
-  return !words.length || aboutPassword.test(words[0]) || explains(text);
-}
+export const publicStatement = statement;
+export { disclosures, bareValue, unfinished } from "./statements.js";
 // How much of a sentence is the password: up to the next clause, and with an
 // offer behind it only up to the words that introduce the offer.
 export function statedLength(text) {
