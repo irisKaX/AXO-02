@@ -141,12 +141,60 @@ class Contracts(unittest.TestCase):
         d = self.scan("<p>od ? do 400 Kč</p>")
         self.assertEqual(d["priceSources"][0].get("amountStatus"), "ambiguous")
 
+    def test_inline_range_owner(self):
+        for prefix, suffix in (("", ""), ("<div class=card><h3>Komfort</h3>", "</div>")):
+            with self.subTest(prefix=prefix):
+                d = self.scan(prefix + "<span>od <b>200</b> do 400 Kč</span>" + suffix)
+                self.assertEqual(len(d["priceSources"]), 1)
+                item, = d["priceSources"]
+                self.assertEqual(d["nodes"][item["nodeId"]]["tag"], "span")
+                self.assertEqual((item["amount"], item["endAmount"]), ("200", "400"))
+                self.linked(d, item)
+        d = self.scan("<p>od <i>?</i> do <b>400 Kč</b></p>")
+        item, = d["priceSources"]
+        self.assertEqual(item.get("amountStatus"), "ambiguous")
+        self.linked(d, item)
+
     def test_controls(self):
         d = self.scan("<p>od 99 Kč</p><p>do 299 Kč</p><div class=price-box>"
                       "<s>599 Kč</s> <strong>499 Kč</strong> Ušetříte <b>100 Kč</b></div>")
         self.assertEqual([(p["amount"], p["offer"]["role"]) for p in d["priceSources"]],
                          [("99", "unknown"), ("299", "unknown"), ("599", "regular"),
                           ("499", "promotional"), ("100", "savings")])
+
+    def test_nested_boundaries(self):
+        for body in ("<h4>Password:</h4><p>mossfox</p>",
+                     "<p>Heslo:</p><div><p>mossfox <em>icefox</em></p></div>",
+                     "<div><b>Heslo:</b></div><div>mossfox <b>icefox</b></div>"):
+            with self.subTest(body=body):
+                d = self.scan(body + "<p>Veřejná cena 89 Kč</p>", ("mossfox", "icefox"))
+                self.assertEqual([p["amount"] for p in d["priceSources"]], ["89"])
+        d = self.scan("<p>Heslo:</p><section><h2>Nápověda</h2><p>Otevřete nastavení.</p></section>")
+        self.assertIn("Otevřete nastavení.", [r["value"] for r in rows(d)])
+
+    def test_endpoint_is_not_a_second_price(self):
+        for end in ("<strong><span>400 Kč</span></strong>", "<span><b>400</b> Kč</span>",
+                    "<em>400 Kč</em>", "400 Kč"):
+            with self.subTest(end=end):
+                d = self.scan(card(f"<p>od <b>200</b> do {end} nebo samostatně 400 Kč</p>"))
+                self.assertEqual([(p["amount"], p.get("endAmount")) for p in d["priceSources"]],
+                                 [("200", "400"), ("400", None)])
+                for p in d["priceSources"]:
+                    self.linked(d, p)
+
+    def test_one_more_section_does_not_change_the_first(self):
+        for suffix in ("", "<h4>Způsob doručení</h4><p>49 Kč</p>"):
+            with self.subTest(suffix=suffix):
+                d = self.scan(card("<p>199 Kč</p><h4>Podmínky platby</h4><p>99 Kč</p>" + suffix))
+                item = d["priceSources"][1]
+                self.assertEqual(item["context"], "Podmínky platby")
+                self.assertEqual(item["offer"]["nameStatus"], "unknown")
+
+    def test_nested_products(self):
+        d = self.scan("<div class=card><h2>Tarify</h2>"
+                      "<h3>Komfort</h3><h4>Cena</h4><p>199 Kč</p>"
+                      "<h3>Maximum</h3><h4>Cena</h4><p>799 Kč</p></div>")
+        self.assertEqual([p["offer"]["name"] for p in d["priceSources"]], ["Komfort", "Maximum"])
 
     def test_combined_inspector(self):
         forbidden = ("bluefox", "lemonfox", "plumfox", "123457", "777 123", "456 dnes")

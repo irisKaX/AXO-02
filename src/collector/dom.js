@@ -43,6 +43,10 @@ const privateRoots = new WeakSet();
 // data-private: show a marker in their place, so that the omission is explicit.
 const masked = new WeakSet();
 const withMasked = new WeakSet();
+// One sanitized view shared by aggregate text, markup and direct price evidence.
+// Never modify the inspected DOM or retain a second raw copy.
+const fragments = new WeakMap();
+export const publicText = (node) => fragments.get(node) ?? node.data;
 const nonText = "script,style,noscript,template";
 // Keep credential boundaries local: inline markup may separate a label from
 // its value, but an independent paragraph/card is not part of that value.
@@ -76,9 +80,12 @@ function excludeAggregate(el) {
   for (let n = parent(el); n && !withPrivate.has(n); n = parent(n))
     withPrivate.add(n);
 }
-function mark(node) {
-  privateRoots.add(node);
-  masked.add(node);
+function mark(node, replacement) {
+  if (replacement !== undefined) fragments.set(node, replacement);
+  else {
+    privateRoots.add(node);
+    masked.add(node);
+  }
   for (let n = parent(node); n && !withMasked.has(n); n = parent(n))
     withMasked.add(n);
 }
@@ -109,7 +116,7 @@ export function content(el) {
   function text(n) {
     if (masked.has(n)) return marker;
     if (read(n, "nodeType") === Node.TEXT_NODE)
-      return isPrivate(n) ? "" : n.data;
+      return isPrivate(n) ? "" : publicText(n);
     if (
       read(n, "nodeType") !== Node.ELEMENT_NODE ||
       matches(n, nonText) ||
@@ -162,9 +169,11 @@ function isPairedSecret(label, el) {
   const value = content(el).trim();
   if (!value) return false;
   if (label.kind === "weak") return secretValue(value, label.name);
-  // Token quantities and explanatory sentences are public product data.
-  if (/token/i.test(label.name) && price.test(value)) return false;
-  return value.split(/\s+/).length <= 5;
+  // Only a standalone unit label can describe a public quantity.
+  if (/^token[syuů]$/iu.test(label.name) && price.test(value)) return false;
+  if (/^token$/i.test(label.name) && price.test(value) && /[a-z€č]$/iu.test(value))
+    return false;
+  return true;
 }
 
 // Label and value in separate table cells, dt/dd, label or adjacent blocks.
@@ -211,28 +220,54 @@ function pairedValue(el, maskContents) {
       owner = wrapper;
     }
     const target = next(owner);
-    // "Heslo:" can also be the heading of an explanatory paragraph.
-    if (target && !matches(target, skip) && !/\s/.test(content(target).trim()))
-      check(target);
+    // Adjacent label/value blocks are local. Never mask a following section.
+    if (!target || matches(target, skip + "," + headingSelector)) return;
+    if (Element.prototype.querySelector.call(target, "section,article," + headingSelector))
+      return;
+    // A heading followed by prose has weaker evidence than two field blocks.
+    if (matches(owner, headingSelector) && /\s/.test(content(target).trim())) return;
+    check(target);
   }
 }
 
 // 777 <b>123</b> 456: each node is harmless, their inline sequence is not.
-function splitContact(el, mask) {
+function indexInline(el, mask, phrases) {
   if (!read(el, "childElementCount") || matches(el, inline)) return;
   let run = [],
     size = 0;
   function flush() {
     if (run.length > 1) {
       const text = run.map(({ data }) => data).join("");
+      // Keep node references only. Consumers must read the masked view after
+      // *all* label/value decisions, including labels later in document order.
+      if (/\bod\s/i.test(text)) {
+        if (!phrases.has(el)) phrases.set(el, []);
+        phrases.get(el).push(run.map(({ node }) => node));
+      }
       if (/@|\d[^\d]*\d/.test(text))
         for (const [start, end] of personalSpans(text)) {
           const hit = run.filter(
             ({ from, data }) =>
               from < end && from + data.length > start && data.trim(),
           );
-          if (hit.length > 1) for (const { node } of hit) mask(node);
+          if (hit.length < 2) continue;
+          for (const part of hit) {
+            (part.ranges ??= []).push([
+              Math.max(0, start - part.from),
+              Math.min(part.data.length, end - part.from),
+            ]);
+          }
         }
+    }
+    for (const { node, data, ranges } of run) {
+      if (!ranges) continue;
+      let value = "", cursor = 0;
+      for (const [start, end] of ranges.sort((a, b) => a[0] - b[0])) {
+        if (start >= cursor) value += data.slice(cursor, start) + marker;
+        cursor = Math.max(cursor, end);
+      }
+      value += data.slice(cursor);
+      mask(node, value === marker ? undefined : value);
     }
     run = [];
     size = 0;
@@ -379,10 +414,11 @@ export function indexDOM(data) {
     controlled = new Map();
   const id = (el) => byElement.get(el)?.nodeId ?? null;
   const nodes = (data.nodes = {});
+  const phrases = new WeakMap();
   let omitted = 0;
-  function mask(node, parentId) {
+  function mask(node, parentId, replacement) {
     if (masked.has(node)) return;
-    mark(node);
+    mark(node, replacement);
     omitted++;
     const owner = nodes[parentId];
     if (owner) owner.omitted = (owner.omitted ?? 0) + 1;
@@ -459,7 +495,7 @@ export function indexDOM(data) {
   for (const { el } of entries) {
     if (!omitted || !isPrivate(el)) {
       pairedValue(el, maskContents);
-      splitContact(el, (node) => mask(node, id(parent(node))));
+      indexInline(el, (node, value) => mask(node, id(parent(node)), value), phrases);
     }
   }
   if (omitted) {
@@ -504,6 +540,7 @@ export function indexDOM(data) {
   }
   return {
     entries,
+    phrases,
     byElement,
     id,
     locationFor,

@@ -10,6 +10,7 @@ import {
   parent,
   read,
   readableMask,
+  publicText,
 } from "./dom.js";
 import { marker } from "./privacy.js";
 
@@ -43,13 +44,48 @@ function normalize(raw) {
     .replace("−", "-");
 }
 
+// Bind only a complete pair of delimiters within one line. A second
+// independent price or a different currency cannot complete the first one.
+const gap = String.raw`[ \t\u00a0\u202f]`;
+const between = new RegExp(
+  String.raw`(?<![\p{L}\p{N}_])od${gap}+(?:(?:(${number})(?:${gap}*(${unit}))?|[?….-]+)${gap}+)?do${gap}+(${number})${gap}*(${unit})(?!\p{L})`,
+  "giu",
+);
+const currencyOf = (unit) => /^(€|EUR)$/i.test(unit) ? "EUR" : "CZK";
+
+function wordRanges(text) {
+  const ranges = [];
+  if (!/\bod\s/i.test(text)) return ranges;
+  for (const match of text.matchAll(between)) {
+    const [raw, low, first, high, last] = match;
+    const currency = currencyOf(last);
+    if (first && currencyOf(first) !== currency) continue;
+    if (!low) {
+      ranges.push({ raw, amount: normalize(high), currency, offset: match.index,
+        amountStatus: "ambiguous" });
+      continue;
+    }
+    const amount = normalize(low), endAmount = normalize(high);
+    const item = { raw, amount, endAmount, currency, offset: match.index, kind: "range" };
+    if (Number(amount) >= Number(endAmount)) item.amountStatus = "ambiguous";
+    ranges.push(item);
+  }
+  return ranges;
+}
+
 export function amounts(text) {
   const result = [];
   if (!/\d/.test(text) || !/Kč|CZK|€|EUR|korun/i.test(text)) return result;
+  const ranges = wordRanges(text);
+  let next = 0;
   for (const match of text.matchAll(cost)) {
+    while (next < ranges.length && ranges[next].offset <= match.index)
+      result.push(ranges[next++]);
+    const range = ranges[next - 1];
+    if (range && match.index < range.offset + range.raw.length) continue;
     const [raw, sign, prefix, start, end, suffix] = match;
     if (!prefix && !suffix) continue;
-    const currency = /^(€|EUR)$/i.test(prefix || suffix) ? "EUR" : "CZK";
+    const currency = currencyOf(prefix || suffix);
     const item = {
       raw,
       amount: normalize((sign || "") + start),
@@ -89,7 +125,7 @@ export function amounts(text) {
     }
     result.push(item);
   }
-  return result;
+  return next === ranges.length ? result : result.concat(ranges.slice(next));
 }
 
 // Never infer a product from the first heading of a multi-product block.
@@ -152,37 +188,9 @@ function headingFor(el, headings) {
   const h = nearestHeading(el, headings);
   if (!h || !matches(h, headingSelector)) return h;
   if (!resolved.has(h)) resolved.set(h, isPart(h) ? titleAbove(h) : h);
-  const title = resolved.get(h);
-  if (title !== h) return title;
-  // In an explicit product card, an unknown single subheading (h2 + h3) could
-  // name either the product or its section. Several of them are products.
-  const card = closest(el, cards);
-  if (
-    !card ||
-    matches(card, "article") ||
-    matches(el, headingSelector) ||
-    !Node.prototype.contains.call(card, h)
-  )
-    return h;
-  if (!headings.has(card))
-    headings.set(
-      card,
-      Array.from(
-        Element.prototype.querySelectorAll.call(card, headingSelector),
-      ).filter((x) => !isPrivate(x)),
-    );
-  if (!headings.has("names")) headings.set("names", new Map());
-  const cached = headings.get("names");
-  if (!cached.has(card))
-    cached.set(
-      card,
-      headings.get(card).filter((x) => !isPart(x)),
-    );
-  const names = cached.get(card);
-  const peers = names.filter((x) => level(x) === level(h));
-  return peers.length === 1 && names.some((x) => level(x) < level(h))
-    ? null
-    : h;
+  // Context follows document order, independently of product-name confidence.
+  // Consecutive unrelated headings are already ambiguous in headingsBefore.
+  return resolved.get(h);
 }
 
 // Remember the last heading before each child, so siblings are read only once.
@@ -404,7 +412,7 @@ function isSaving(el, node, text, match) {
           type === Node.TEXT_NODE
             ? isPrivate(side)
               ? ""
-              : side.data
+              : publicText(side)
             : type === Node.ELEMENT_NODE &&
                 !matches(side, "script,style,noscript,template")
               ? content(side)
@@ -428,7 +436,7 @@ function isSaving(el, node, text, match) {
   );
 }
 
-function priceBox(el, index, title, savings) {
+function priceBox(el, index, title, savings, headings) {
   // A question or a section heading is context, not evidence of a product.
   const found = cardFor(el, title);
   const asked =
@@ -438,7 +446,25 @@ function priceBox(el, index, title, savings) {
         (!found ||
           Node.prototype.contains.call(found, closest(el, question)))));
   const card = asked ? null : found;
-  const name = card ? title : null;
+  // Scope product identity to the actual card (including article tiles).
+  // A subordinate title needs independent evidence such as its own price
+  // subheading. A peer count or a higher heading outside the tile is irrelevant.
+  let name = card ? title : null;
+  if (name && matches(name, headingSelector)) {
+    const ranks = headings.get("ranks");
+    if (!ranks.has(card)) {
+      let rank = 7;
+      const titles = headings.get(card) ??
+        Element.prototype.querySelectorAll.call(card, headingSelector);
+      for (const h of titles)
+        if (!isPrivate(h) && !isPart(h)) rank = Math.min(rank, level(h));
+      ranks.set(card, rank);
+    }
+    if (level(name) > ranks.get(card)) {
+      const local = nearestHeading(el, headings);
+      if (!local || local === name || !isPart(local)) name = null;
+    }
+  }
   const box = closest(
     el,
     '.d3-tariff__price-comparison__box,.price-box,[itemtype$="/Offer"]',
@@ -494,14 +520,76 @@ export function textEvidence(data, index) {
   const rows = [],
     sources = new Map();
   const tableFor = tableContexts(index);
-  const headings = new Map();
+  const headings = new Map([["ranks", new WeakMap()]]);
   data.additionalTexts = [];
 
-  function extract(text, guard) {
+  // A range split by emphasis is one occurrence. Index its exact offsets
+  // before visiting children so another identical price stays independent.
+  const covered = new WeakMap();
+  const pendingRanges = new WeakMap();
+  function bindRanges(ctx, runs) {
+    for (const nodes of runs) {
+      const bounds = new Map();
+      let text = "";
+      const parts = [];
+      for (const node of nodes) {
+        const value = !node ? "\n" : isPrivate(node) ? marker : publicText(node);
+        const part = { node, from: text.length, to: text.length + value.length };
+        parts.push(part);
+        for (let n = node; n && n !== ctx.el; n = parent(n)) {
+          if (!bounds.has(n)) bounds.set(n, { from: part.from });
+          bounds.get(n).to = part.to;
+        }
+        text += value;
+      }
+      for (const m of wordRanges(text)) {
+        const end = m.offset + m.raw.length;
+        const hit = parts.filter((p) => p.node && p.from < end && p.to > m.offset);
+        if (hit.length < 2 || !ctx.privacy.isPublic(text, m.offset, m.raw.length))
+          continue;
+        // Use the smallest enclosing element, not the block where the inline
+        // run was indexed. Otherwise a wrapped range appears twice on resolve.
+        let owner = parent(hit[0].node);
+        while (owner && owner !== ctx.el && !Node.prototype.contains.call(owner, hit.at(-1).node))
+          owner = parent(owner);
+        if (!owner || !index.id(owner)) continue;
+        const visible = ctx.layout.inspect(owner).check;
+        if (hit.some(({ node }) => ctx.layout.inspect(parent(node)).check !== visible))
+          continue;
+        const local = bounds.get(owner);
+        const start = local?.from ?? 0;
+        const value = text.slice(start, local?.to);
+        if (!pendingRanges.has(owner)) pendingRanges.set(owner, []);
+        pendingRanges.get(owner).push({ match: { ...m, offset: m.offset - start }, value });
+        for (const [node, { from, to }] of bounds) {
+          if (from >= end || to <= m.offset) continue;
+          if (from <= m.offset && to >= end) continue;
+          if (!covered.has(node)) covered.set(node, []);
+          covered.get(node).push([Math.max(0, m.offset - from), Math.min(to, end) - from]);
+        }
+      }
+    }
+  }
+
+  function extract(text, guard, node) {
     // Never derive a free-standing number (which would lose its sensitive label).
+    const ranges = covered.get(node);
     return amounts(text).filter((m) =>
+      !ranges?.some(([a, b]) => a <= m.offset && m.offset < b) &&
       guard.isPublic(text, m.offset, m.raw.length),
     );
+  }
+
+  function rowMatches(el, value, guard, textIndex) {
+    if (textIndex !== null)
+      return extract(value, guard, read(el, "childNodes")[textIndex]);
+    const found = extract(value, guard);
+    const intervals = covered.get(el);
+    if (!intervals || !found.length) return found;
+    const offset = Math.max(0, content(el).indexOf(value));
+    return found.filter((m) => !intervals.some(
+      ([a, b]) => a <= offset + m.offset && offset + m.offset < b,
+    ));
   }
 
   function record(ctx, via, match, text, node, textIndex = null) {
@@ -516,7 +604,7 @@ export function textEvidence(data, index) {
       ...match,
       via,
       textIndex,
-      offer: priceBox(el, index, heading, savings),
+      offer: priceBox(el, index, heading, savings, headings),
       context,
       contextStatus: (table ? table.rowId && table.columnId : context)
         ? "known"
@@ -534,7 +622,7 @@ export function textEvidence(data, index) {
   function textRow(ctx, group, value, via, textIndex = null) {
     const { el, add } = ctx;
     const h = headingFor(el, headings);
-    const matches = extract(value, ctx.privacy);
+    const matches = rowMatches(el, value, ctx.privacy, textIndex);
     const row = add(group, {
       value,
       via,
@@ -555,18 +643,23 @@ export function textEvidence(data, index) {
       closest(el, "head")
     )
       return;
+    const runs = index.phrases.get(el);
+    if (runs) bindRanges(ctx, runs);
+    for (const { match, value } of pendingRanges.get(el) ?? [])
+      record(ctx, "textContent", match, value, el);
     const direct = [];
     read(el, "childNodes").forEach((node, i) => {
       if (isMasked(node)) return direct.push([marker, i]);
       if (
         node.nodeType !== Node.TEXT_NODE ||
         isPrivate(node) ||
-        !node.data.trim()
+        !publicText(node).trim()
       )
         return;
-      direct.push([node.data, i]);
-      for (const m of extract(node.data, ctx.privacy))
-        record(ctx, "textNode", m, node.data, node, i);
+      const value = publicText(node);
+      direct.push([value, i]);
+      for (const m of extract(value, ctx.privacy, node))
+        record(ctx, "textNode", m, value, node, i);
     });
 
     // Keep the 1.0 candidate set for comparisons. Never read aggregate innerText

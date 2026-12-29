@@ -30,9 +30,16 @@ const contactNames =
 const classes = new Map();
 export function classify(key) {
   if (classes.has(key)) return classes.get(key);
-  const words = key
+  // Brackets delimit path components. Classify them independently (including
+  // weak names like pin) without concatenating unrelated parent and child keys.
+  const path = key.includes("%") ? decode(key) : key;
+  if (path.includes("[") || path.includes("]")) {
+    const kinds = path.split(/[\[\]]/).filter(Boolean).map(classify);
+    return ["strong", "weak", "contact"].find((k) => kinds.includes(k)) || "";
+  }
+  const words = path
     .normalize("NFKD")
-    .replace(/\p{M}|\[[^\]]*\]|[\t\r\n]/gu, "")
+    .replace(/\p{M}|[\t\r\n]/gu, "")
     .replace(/([a-z\d])([A-Z])/g, "$1 $2")
     .toLowerCase()
     .split(/[^a-z\d]+/)
@@ -221,7 +228,7 @@ function decode(value) {
 // A name directly before ":" or "=", optionally closing a (possibly escaped)
 // JSON quote. Inspect a bounded window so long documents stay linear.
 const nameBefore =
-  /((?:[\p{L}\p{M}\p{N}_.$-]{1,60}[ \u00a0])?[\p{L}\p{M}\p{N}_.$-]{1,60}(?:\[[^\]\n]{0,60}\])?)\)?(\\*["'])?([ \t\u00a0]*)$/u;
+  /((?:[\p{L}\p{M}\p{N}_.$-]{1,60}[ \u00a0])?[\p{L}\p{M}\p{N}_.$-]{1,60}(?:\[[^\[\]\n]{0,60}\])*)\)?(\\*["'])?([ \t\u00a0]*)$/u;
 export function labelBefore(text, at) {
   const match = text.slice(Math.max(0, at - 130), at).match(nameBefore);
   return (

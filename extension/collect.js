@@ -509,7 +509,12 @@ var snapshot = (() => {
   var classes = /* @__PURE__ */ new Map();
   function classify(key) {
     if (classes.has(key)) return classes.get(key);
-    const words = key.normalize("NFKD").replace(new RegExp("\\p{M}|\\[[^\\]]*\\]|[\\t\\r\\n]", "gu"), "").replace(/([a-z\d])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z\d]+/).map((w) => w.replace(/\d+$/, "")).filter(Boolean);
+    const path = key.includes("%") ? decode(key) : key;
+    if (path.includes("[") || path.includes("]")) {
+      const kinds = path.split(/[\[\]]/).filter(Boolean).map(classify);
+      return ["strong", "weak", "contact"].find((k) => kinds.includes(k)) || "";
+    }
+    const words = path.normalize("NFKD").replace(new RegExp("\\p{M}|[\\t\\r\\n]", "gu"), "").replace(/([a-z\d])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z\d]+/).map((w) => w.replace(/\d+$/, "")).filter(Boolean);
     const name = words.join("");
     const result = strongName.test(name) || words.includes("pwd") ? "strong" : weakNames.has(name) || words.some((w) => weakWords.has(w)) ? "weak" : contactNames.test(name) ? "contact" : "";
     if (classes.size < 5e3) classes.set(key, result);
@@ -637,7 +642,7 @@ var snapshot = (() => {
       (_, hex) => String.fromCharCode(parseInt(hex, 16))
     ).replace(/&(?:#64|#x40|commat);/gi, "@").replace(/\\+(?=["'\/])/g, "");
   }
-  var nameBefore = /((?:[\p{L}\p{M}\p{N}_.$-]{1,60}[ \u00a0])?[\p{L}\p{M}\p{N}_.$-]{1,60}(?:\[[^\]\n]{0,60}\])?)\)?(\\*["'])?([ \t\u00a0]*)$/u;
+  var nameBefore = /((?:[\p{L}\p{M}\p{N}_.$-]{1,60}[ \u00a0])?[\p{L}\p{M}\p{N}_.$-]{1,60}(?:\[[^\[\]\n]{0,60}\])*)\)?(\\*["'])?([ \t\u00a0]*)$/u;
   function labelBefore(text, at) {
     const match = text.slice(Math.max(0, at - 130), at).match(nameBefore);
     return match && {
@@ -655,14 +660,14 @@ var snapshot = (() => {
       if (text.startsWith("://", at)) continue;
       const label = labelBefore(text, at);
       if (!label?.kind) continue;
-      const gap = text.slice(at + 1).match(/^(\s*)[\\"']*/);
-      const start = at + 1 + gap[0].length;
-      const strict = label.quoted || operator === "=" && !label.spaced && !gap[1];
+      const gap2 = text.slice(at + 1).match(/^(\s*)[\\"']*/);
+      const start = at + 1 + gap2[0].length;
+      const strict = label.quoted || operator === "=" && !label.spaced && !gap2[1];
       if (label.kind === "strong") {
         let end = text.slice(start).search(/[\r\n]|<\/|<br/i);
         end = end < 0 ? text.length : start + end;
         const value2 = text.slice(start, end);
-        if (/[\r\n]/.test(gap[1]) && /\s/.test(value2.trim())) continue;
+        if (/[\r\n]/.test(gap2[1]) && /\s/.test(value2.trim())) continue;
         if (!value2.trim() || value2.trim() === marker) continue;
         if (!strict && new RegExp("(?:^|[ \\u00a0])(?:token\\p{L}*|secrets?|credentials?)$", "iu").test(
           label.name
@@ -676,7 +681,7 @@ var snapshot = (() => {
       }
       const value = text.slice(start).match(/^[^\s"'\\<>&]*/)[0].replace(/[.,;:!?)]+$/, "");
       if (!value || value.startsWith(marker)) continue;
-      if (strict || label.kind === "weak" && !/[\r\n]/.test(gap[1]) && secretValue(value, label.name)) {
+      if (strict || label.kind === "weak" && !/[\r\n]/.test(gap2[1]) && secretValue(value, label.name)) {
         remember(value, label.name);
         spans.push([start, start + value.length]);
       }
@@ -1016,6 +1021,8 @@ var snapshot = (() => {
   var privateRoots = /* @__PURE__ */ new WeakSet();
   var masked = /* @__PURE__ */ new WeakSet();
   var withMasked = /* @__PURE__ */ new WeakSet();
+  var fragments = /* @__PURE__ */ new WeakMap();
+  var publicText = (node) => fragments.get(node) ?? node.data;
   var nonText = "script,style,noscript,template";
   var inline = "span,strong,b,em,i,label,code,kbd,samp,a,small,u,s,ins,del,mark,sub,sup,abbr,data";
   function pendingLabel(text) {
@@ -1038,9 +1045,12 @@ var snapshot = (() => {
     for (let n = parent(el); n && !withPrivate.has(n); n = parent(n))
       withPrivate.add(n);
   }
-  function mark(node) {
-    privateRoots.add(node);
-    masked.add(node);
+  function mark(node, replacement) {
+    if (replacement !== void 0) fragments.set(node, replacement);
+    else {
+      privateRoots.add(node);
+      masked.add(node);
+    }
     for (let n = parent(node); n && !withMasked.has(n); n = parent(n))
       withMasked.add(n);
   }
@@ -1066,7 +1076,7 @@ var snapshot = (() => {
     function text(n) {
       if (masked.has(n)) return marker;
       if (read(n, "nodeType") === Node.TEXT_NODE)
-        return isPrivate(n) ? "" : n.data;
+        return isPrivate(n) ? "" : publicText(n);
       if (read(n, "nodeType") !== Node.ELEMENT_NODE || matches(n, nonText) || isPrivate(n))
         return "";
       return Array.from(read(n, "childNodes"), text).join("");
@@ -1108,8 +1118,10 @@ var snapshot = (() => {
     const value = content(el).trim();
     if (!value) return false;
     if (label.kind === "weak") return secretValue(value, label.name);
-    if (/token/i.test(label.name) && price.test(value)) return false;
-    return value.split(/\s+/).length <= 5;
+    if (/^token[syuů]$/iu.test(label.name) && price.test(value)) return false;
+    if (/^token$/i.test(label.name) && price.test(value) && /[a-z€č]$/iu.test(value))
+      return false;
+    return true;
   }
   function pairedValue(el, maskContents) {
     const leaf = !read(el, "childElementCount");
@@ -1147,23 +1159,46 @@ var snapshot = (() => {
         owner = wrapper;
       }
       const target = next(owner);
-      if (target && !matches(target, skip) && !/\s/.test(content(target).trim()))
-        check(target);
+      if (!target || matches(target, skip + "," + headingSelector)) return;
+      if (Element.prototype.querySelector.call(target, "section,article," + headingSelector))
+        return;
+      if (matches(owner, headingSelector) && /\s/.test(content(target).trim())) return;
+      check(target);
     }
   }
-  function splitContact(el, mask) {
+  function indexInline(el, mask, phrases) {
     if (!read(el, "childElementCount") || matches(el, inline)) return;
     let run = [], size = 0;
     function flush() {
       if (run.length > 1) {
         const text = run.map(({ data }) => data).join("");
+        if (/\bod\s/i.test(text)) {
+          if (!phrases.has(el)) phrases.set(el, []);
+          phrases.get(el).push(run.map(({ node }) => node));
+        }
         if (/@|\d[^\d]*\d/.test(text))
           for (const [start, end] of personalSpans(text)) {
             const hit = run.filter(
               ({ from, data }) => from < end && from + data.length > start && data.trim()
             );
-            if (hit.length > 1) for (const { node } of hit) mask(node);
+            if (hit.length < 2) continue;
+            for (const part of hit) {
+              (part.ranges ??= []).push([
+                Math.max(0, start - part.from),
+                Math.min(part.data.length, end - part.from)
+              ]);
+            }
           }
+      }
+      for (const { node, data, ranges } of run) {
+        if (!ranges) continue;
+        let value = "", cursor = 0;
+        for (const [start, end] of ranges.sort((a, b) => a[0] - b[0])) {
+          if (start >= cursor) value += data.slice(cursor, start) + marker;
+          cursor = Math.max(cursor, end);
+        }
+        value += data.slice(cursor);
+        mask(node, value === marker ? void 0 : value);
       }
       run = [];
       size = 0;
@@ -1290,10 +1325,11 @@ var snapshot = (() => {
     const entries = [], byElement = /* @__PURE__ */ new Map(), controlled = /* @__PURE__ */ new Map();
     const id = (el) => byElement.get(el)?.nodeId ?? null;
     const nodes = data.nodes = {};
+    const phrases = /* @__PURE__ */ new WeakMap();
     let omitted = 0;
-    function mask(node, parentId) {
+    function mask(node, parentId, replacement) {
       if (masked.has(node)) return;
-      mark(node);
+      mark(node, replacement);
       omitted++;
       const owner = nodes[parentId];
       if (owner) owner.omitted = (owner.omitted ?? 0) + 1;
@@ -1362,7 +1398,7 @@ var snapshot = (() => {
     for (const { el } of entries) {
       if (!omitted || !isPrivate(el)) {
         pairedValue(el, maskContents);
-        splitContact(el, (node) => mask(node, id(parent(node))));
+        indexInline(el, (node, value) => mask(node, id(parent(node)), value), phrases);
       }
     }
     if (omitted) {
@@ -1402,6 +1438,7 @@ var snapshot = (() => {
     }
     return {
       entries,
+      phrases,
       byElement,
       id,
       locationFor,
@@ -1961,13 +1998,49 @@ var snapshot = (() => {
   function normalize(raw) {
     return raw.replace(/\s|,[-–]|\.(?=\d{3}(?!\d))/g, "").replace(",", ".").replace("−", "-");
   }
+  var gap = String.raw`[ \t\u00a0\u202f]`;
+  var between = new RegExp(
+    String.raw`(?<![\p{L}\p{N}_])od${gap}+(?:(?:(${number})(?:${gap}*(${unit}))?|[?….-]+)${gap}+)?do${gap}+(${number})${gap}*(${unit})(?!\p{L})`,
+    "giu"
+  );
+  var currencyOf = (unit2) => /^(€|EUR)$/i.test(unit2) ? "EUR" : "CZK";
+  function wordRanges(text) {
+    const ranges = [];
+    if (!/\bod\s/i.test(text)) return ranges;
+    for (const match of text.matchAll(between)) {
+      const [raw, low, first, high, last] = match;
+      const currency = currencyOf(last);
+      if (first && currencyOf(first) !== currency) continue;
+      if (!low) {
+        ranges.push({
+          raw,
+          amount: normalize(high),
+          currency,
+          offset: match.index,
+          amountStatus: "ambiguous"
+        });
+        continue;
+      }
+      const amount = normalize(low), endAmount = normalize(high);
+      const item = { raw, amount, endAmount, currency, offset: match.index, kind: "range" };
+      if (Number(amount) >= Number(endAmount)) item.amountStatus = "ambiguous";
+      ranges.push(item);
+    }
+    return ranges;
+  }
   function amounts(text) {
     const result = [];
     if (!/\d/.test(text) || !/Kč|CZK|€|EUR|korun/i.test(text)) return result;
+    const ranges = wordRanges(text);
+    let next2 = 0;
     for (const match of text.matchAll(cost)) {
+      while (next2 < ranges.length && ranges[next2].offset <= match.index)
+        result.push(ranges[next2++]);
+      const range = ranges[next2 - 1];
+      if (range && match.index < range.offset + range.raw.length) continue;
       const [raw, sign, prefix, start, end, suffix] = match;
       if (!prefix && !suffix) continue;
-      const currency = /^(€|EUR)$/i.test(prefix || suffix) ? "EUR" : "CZK";
+      const currency = currencyOf(prefix || suffix);
       const item = {
         raw,
         amount: normalize((sign || "") + start),
@@ -2001,7 +2074,7 @@ var snapshot = (() => {
       }
       result.push(item);
     }
-    return result;
+    return next2 === ranges.length ? result : result.concat(ranges.slice(next2));
   }
   var partName = /^(?:cen[ay]|cenik|cena (?:za|mesicne|celkem|sluzby|tarifu|bez|s|vcetne) ?.*|kolik (?:to )?stoji|mesicne|mesicni (?:cena|platba)|jednorazove|platba|popis|obsah|parametry|specifikace|detaily?|podrobnosti|informace|vyhody|benefity|bonusy?|sleva|akce|nabidka|co (?:ziskate|obsahuje|je v cene|dostanete)|v cene|vase cena|pric(?:e|es|ing)|description|details|overview|features|benefits|specifications|what.?s included)$/;
   var level = (h) => Number(read(h, "localName")[1]);
@@ -2043,28 +2116,7 @@ var snapshot = (() => {
     const h = nearestHeading(el, headings);
     if (!h || !matches(h, headingSelector)) return h;
     if (!resolved.has(h)) resolved.set(h, isPart(h) ? titleAbove(h) : h);
-    const title = resolved.get(h);
-    if (title !== h) return title;
-    const card2 = closest(el, cards);
-    if (!card2 || matches(card2, "article") || matches(el, headingSelector) || !Node.prototype.contains.call(card2, h))
-      return h;
-    if (!headings.has(card2))
-      headings.set(
-        card2,
-        Array.from(
-          Element.prototype.querySelectorAll.call(card2, headingSelector)
-        ).filter((x) => !isPrivate(x))
-      );
-    if (!headings.has("names")) headings.set("names", /* @__PURE__ */ new Map());
-    const cached = headings.get("names");
-    if (!cached.has(card2))
-      cached.set(
-        card2,
-        headings.get(card2).filter((x) => !isPart(x))
-      );
-    const names = cached.get(card2);
-    const peers = names.filter((x) => level(x) === level(h));
-    return peers.length === 1 && names.some((x) => level(x) < level(h)) ? null : h;
+    return resolved.get(h);
   }
   function headingsBefore(container, headings) {
     if (!headings.has("siblings")) headings.set("siblings", /* @__PURE__ */ new Map());
@@ -2223,7 +2275,7 @@ var snapshot = (() => {
       for (let n = el, i = 0; n && i < 3; i++) {
         for (let side = read(from ?? n, direction); from && side; side = read(side, direction)) {
           const type = read(side, "nodeType");
-          const value = type === Node.TEXT_NODE ? isPrivate(side) ? "" : side.data : type === Node.ELEMENT_NODE && !matches(side, "script,style,noscript,template") ? content(side) : "";
+          const value = type === Node.TEXT_NODE ? isPrivate(side) ? "" : publicText(side) : type === Node.ELEMENT_NODE && !matches(side, "script,style,noscript,template") ? content(side) : "";
           if (!value.trim()) continue;
           if (value.length > 60 || amounts(value).length) return "";
           const beyond = direction === "nextSibling" && read(side, "nextElementSibling");
@@ -2237,11 +2289,25 @@ var snapshot = (() => {
     }
     return savingBefore.test(neighbour("previousSibling", before)) || savingAfter.test(neighbour("nextSibling", after));
   }
-  function priceBox(el, index, title, savings) {
+  function priceBox(el, index, title, savings, headings) {
     const found = cardFor(el, title);
     const asked = title && (/\?\s*$/.test(content(title)) || closest(el, question) && (!found || Node.prototype.contains.call(found, closest(el, question))));
     const card2 = asked ? null : found;
-    const name = card2 ? title : null;
+    let name = card2 ? title : null;
+    if (name && matches(name, headingSelector)) {
+      const ranks = headings.get("ranks");
+      if (!ranks.has(card2)) {
+        let rank = 7;
+        const titles = headings.get(card2) ?? Element.prototype.querySelectorAll.call(card2, headingSelector);
+        for (const h of titles)
+          if (!isPrivate(h) && !isPart(h)) rank = Math.min(rank, level(h));
+        ranks.set(card2, rank);
+      }
+      if (level(name) > ranks.get(card2)) {
+        const local = nearestHeading(el, headings);
+        if (!local || local === name || !isPart(local)) name = null;
+      }
+    }
     const box = closest(
       el,
       '.d3-tariff__price-comparison__box,.price-box,[itemtype$="/Offer"]'
@@ -2274,12 +2340,67 @@ var snapshot = (() => {
   function textEvidence(data, index) {
     const rows = [], sources = /* @__PURE__ */ new Map();
     const tableFor = tableContexts(index);
-    const headings = /* @__PURE__ */ new Map();
+    const headings = /* @__PURE__ */ new Map([["ranks", /* @__PURE__ */ new WeakMap()]]);
     data.additionalTexts = [];
-    function extract(text, guard) {
+    const covered = /* @__PURE__ */ new WeakMap();
+    const pendingRanges = /* @__PURE__ */ new WeakMap();
+    function bindRanges(ctx, runs) {
+      for (const nodes of runs) {
+        const bounds = /* @__PURE__ */ new Map();
+        let text = "";
+        const parts = [];
+        for (const node of nodes) {
+          const value = !node ? "\n" : isPrivate(node) ? marker : publicText(node);
+          const part = { node, from: text.length, to: text.length + value.length };
+          parts.push(part);
+          for (let n = node; n && n !== ctx.el; n = parent(n)) {
+            if (!bounds.has(n)) bounds.set(n, { from: part.from });
+            bounds.get(n).to = part.to;
+          }
+          text += value;
+        }
+        for (const m of wordRanges(text)) {
+          const end = m.offset + m.raw.length;
+          const hit = parts.filter((p) => p.node && p.from < end && p.to > m.offset);
+          if (hit.length < 2 || !ctx.privacy.isPublic(text, m.offset, m.raw.length))
+            continue;
+          let owner = parent(hit[0].node);
+          while (owner && owner !== ctx.el && !Node.prototype.contains.call(owner, hit.at(-1).node))
+            owner = parent(owner);
+          if (!owner || !index.id(owner)) continue;
+          const visible = ctx.layout.inspect(owner).check;
+          if (hit.some(({ node }) => ctx.layout.inspect(parent(node)).check !== visible))
+            continue;
+          const local = bounds.get(owner);
+          const start = local?.from ?? 0;
+          const value = text.slice(start, local?.to);
+          if (!pendingRanges.has(owner)) pendingRanges.set(owner, []);
+          pendingRanges.get(owner).push({ match: { ...m, offset: m.offset - start }, value });
+          for (const [node, { from, to }] of bounds) {
+            if (from >= end || to <= m.offset) continue;
+            if (from <= m.offset && to >= end) continue;
+            if (!covered.has(node)) covered.set(node, []);
+            covered.get(node).push([Math.max(0, m.offset - from), Math.min(to, end) - from]);
+          }
+        }
+      }
+    }
+    function extract(text, guard, node) {
+      const ranges = covered.get(node);
       return amounts(text).filter(
-        (m) => guard.isPublic(text, m.offset, m.raw.length)
+        (m) => !ranges?.some(([a, b]) => a <= m.offset && m.offset < b) && guard.isPublic(text, m.offset, m.raw.length)
       );
+    }
+    function rowMatches(el, value, guard, textIndex) {
+      if (textIndex !== null)
+        return extract(value, guard, read(el, "childNodes")[textIndex]);
+      const found = extract(value, guard);
+      const intervals = covered.get(el);
+      if (!intervals || !found.length) return found;
+      const offset = Math.max(0, content(el).indexOf(value));
+      return found.filter((m) => !intervals.some(
+        ([a, b]) => a <= offset + m.offset && offset + m.offset < b
+      ));
     }
     function record(ctx, via, match, text, node, textIndex = null) {
       const { el, add } = ctx;
@@ -2291,7 +2412,7 @@ var snapshot = (() => {
         ...match,
         via,
         textIndex,
-        offer: priceBox(el, index, heading2, savings),
+        offer: priceBox(el, index, heading2, savings, headings),
         context,
         contextStatus: (table ? table.rowId && table.columnId : context) ? "known" : "unknown",
         ...table ? { table } : {}
@@ -2306,7 +2427,7 @@ var snapshot = (() => {
     function textRow(ctx, group, value, via, textIndex = null) {
       const { el, add } = ctx;
       const h = headingFor(el, headings);
-      const matches2 = extract(value, ctx.privacy);
+      const matches2 = rowMatches(el, value, ctx.privacy, textIndex);
       const row = add(group, {
         value,
         via,
@@ -2324,14 +2445,19 @@ var snapshot = (() => {
       const { el, layout } = ctx;
       if (matches(el, "script,style,noscript,template,title") || closest(el, "head"))
         return;
+      const runs = index.phrases.get(el);
+      if (runs) bindRanges(ctx, runs);
+      for (const { match, value } of pendingRanges.get(el) ?? [])
+        record(ctx, "textContent", match, value, el);
       const direct = [];
       read(el, "childNodes").forEach((node, i) => {
         if (isMasked(node)) return direct.push([marker, i]);
-        if (node.nodeType !== Node.TEXT_NODE || isPrivate(node) || !node.data.trim())
+        if (node.nodeType !== Node.TEXT_NODE || isPrivate(node) || !publicText(node).trim())
           return;
-        direct.push([node.data, i]);
-        for (const m of extract(node.data, ctx.privacy))
-          record(ctx, "textNode", m, node.data, node, i);
+        const value = publicText(node);
+        direct.push([value, i]);
+        for (const m of extract(value, ctx.privacy, node))
+          record(ctx, "textNode", m, value, node, i);
       });
       const legacy = matches(el, candidates2);
       const extra = matches(el, "td,th,button,[role=button],[role=cell],p,li");
@@ -2400,7 +2526,7 @@ var snapshot = (() => {
   // src/collector/index.js
   function collect() {
     const data = {
-      version: "1.1.2",
+      version: "1.1.3",
       url: location.href,
       time: (/* @__PURE__ */ new Date()).toISOString(),
       source: "Živý DOM",
