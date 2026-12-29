@@ -1,0 +1,1660 @@
+{
+ "set": "kontrolni-6",
+ "frozen": "2026-12-29",
+ "base": "0d71fcc",
+ "method": "Ruční přepis ze snímků obrazovky (počítač 1048 px, mobil 390 px, ustálený stav, zavřené FAQ) pořízených samostatným skriptem. Collector ani Analyzer na těchto adresách před zmrazením neběžely.",
+ "limits": "Adresy jsou nové, ale šablony většinou ne: místní internet a roaming má i sada kontrolni-5, na které se ladilo. Sada tedy dokládá nová data, ne neznámé šablony. Další nepoužité šablony s cenami jsme na www.o2.cz nenašli.",
+ "pages": [
+  {
+   "page": "internet-olomouc",
+   "url": "https://www.o2.cz/osobni/internet/olomouc",
+   "area": "internet",
+   "template": "místní stránka, jedna karta s modrou a šedou cenou",
+   "note": "Pod cenami stojí „sleva platí na prvních 6 měsíců“. Odměna 300 Kč s Unity není cena nabídky.",
+   "prices": [
+    {
+     "id": "internet-olomouc.1",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "intro:6M",
+     "from": false
+    },
+    {
+     "id": "internet-olomouc.2",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "internet-olomouc.3",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "intro:6M",
+     "from": false
+    },
+    {
+     "id": "internet-olomouc.4",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    }
+   ]
+  },
+  {
+   "page": "internet-zlin",
+   "url": "https://www.o2.cz/osobni/internet/zlin",
+   "area": "internet",
+   "template": "místní stránka, jedna karta s modrou a šedou cenou",
+   "note": "Pod cenami stojí „sleva platí na prvních 6 měsíců“. Odměna 300 Kč s Unity není cena nabídky.",
+   "prices": [
+    {
+     "id": "internet-zlin.1",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "intro:6M",
+     "from": false
+    },
+    {
+     "id": "internet-zlin.2",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "internet-zlin.3",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "intro:6M",
+     "from": false
+    },
+    {
+     "id": "internet-zlin.4",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    }
+   ]
+  },
+  {
+   "page": "internet-usti-nad-labem",
+   "url": "https://www.o2.cz/osobni/internet/usti-nad-labem",
+   "area": "internet",
+   "template": "místní stránka, jedna karta s modrou a šedou cenou",
+   "note": "Pod cenami stojí „sleva platí na prvních 6 měsíců“. Odměna 300 Kč s Unity není cena nabídky.",
+   "prices": [
+    {
+     "id": "internet-usti-nad-labem.1",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "intro:6M",
+     "from": false
+    },
+    {
+     "id": "internet-usti-nad-labem.2",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "internet-usti-nad-labem.3",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "intro:6M",
+     "from": false
+    },
+    {
+     "id": "internet-usti-nad-labem.4",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    }
+   ]
+  },
+  {
+   "page": "roaming-japonsko",
+   "url": "https://www.o2.cz/osobni/volani/roaming/japonsko",
+   "area": "mobilní služby",
+   "template": "roaming, karty Data Pas a tabulka sazeb",
+   "prices": [
+    {
+     "id": "roaming-japonsko.1",
+     "product": "Data Pas 3 dny",
+     "variant": null,
+     "amount": 199,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "duration:3D",
+     "from": false
+    },
+    {
+     "id": "roaming-japonsko.2",
+     "product": "Data Pas 14 dní",
+     "variant": null,
+     "amount": 399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "duration:14D",
+     "from": false
+    },
+    {
+     "id": "roaming-japonsko.3",
+     "product": "Data Pas 30 dní",
+     "variant": null,
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "duration:30D",
+     "from": false
+    },
+    {
+     "id": "roaming-japonsko.4",
+     "product": "Volání - odchozí hovory",
+     "variant": null,
+     "amount": 66.55,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min"
+    },
+    {
+     "id": "roaming-japonsko.5",
+     "product": "Volání - příchozí hovory",
+     "variant": null,
+     "amount": 54.45,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min"
+    },
+    {
+     "id": "roaming-japonsko.6",
+     "product": "SMS",
+     "variant": null,
+     "amount": 12.1,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "sms"
+    },
+    {
+     "id": "roaming-japonsko.7",
+     "product": "MMS",
+     "variant": null,
+     "amount": 9.6,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms"
+    },
+    {
+     "id": "roaming-japonsko.8",
+     "product": "Internet bez balíčku",
+     "variant": null,
+     "amount": 3.9,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "MB"
+    }
+   ]
+  },
+  {
+   "page": "roaming-svycarsko",
+   "url": "https://www.o2.cz/osobni/volani/roaming/svycarsko",
+   "area": "mobilní služby",
+   "template": "roaming, karty Data Pas a tabulka sazeb",
+   "prices": [
+    {
+     "id": "roaming-svycarsko.1",
+     "product": "Data Pas 3 dny",
+     "variant": null,
+     "amount": 199,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "duration:3D",
+     "from": false
+    },
+    {
+     "id": "roaming-svycarsko.2",
+     "product": "Data Pas 14 dní",
+     "variant": null,
+     "amount": 399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "duration:14D",
+     "from": false
+    },
+    {
+     "id": "roaming-svycarsko.3",
+     "product": "Data Pas 30 dní",
+     "variant": null,
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "duration:30D",
+     "from": false
+    },
+    {
+     "id": "roaming-svycarsko.4",
+     "product": "Volání - odchozí hovory",
+     "variant": null,
+     "amount": 42.35,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min"
+    },
+    {
+     "id": "roaming-svycarsko.5",
+     "product": "Volání - příchozí hovory",
+     "variant": null,
+     "amount": 24.2,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min"
+    },
+    {
+     "id": "roaming-svycarsko.6",
+     "product": "SMS",
+     "variant": null,
+     "amount": 12.1,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "sms"
+    },
+    {
+     "id": "roaming-svycarsko.7",
+     "product": "MMS",
+     "variant": null,
+     "amount": 9.6,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms"
+    },
+    {
+     "id": "roaming-svycarsko.8",
+     "product": "Internet bez balíčku",
+     "variant": null,
+     "amount": 3.9,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "MB"
+    }
+   ]
+  },
+  {
+   "page": "roaming-maledivy",
+   "url": "https://www.o2.cz/osobni/volani/roaming/maledivy",
+   "area": "mobilní služby",
+   "template": "roaming, karty Data Pas a tabulka sazeb",
+   "prices": [
+    {
+     "id": "roaming-maledivy.1",
+     "product": "Svět Ostatní 1 GB",
+     "variant": null,
+     "amount": 999,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "duration:30D",
+     "from": false
+    },
+    {
+     "id": "roaming-maledivy.2",
+     "product": "Volání - odchozí hovory",
+     "variant": null,
+     "amount": 66.55,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min"
+    },
+    {
+     "id": "roaming-maledivy.3",
+     "product": "Volání - příchozí hovory",
+     "variant": null,
+     "amount": 54.45,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min"
+    },
+    {
+     "id": "roaming-maledivy.4",
+     "product": "SMS",
+     "variant": null,
+     "amount": 12.1,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "sms"
+    },
+    {
+     "id": "roaming-maledivy.5",
+     "product": "MMS",
+     "variant": null,
+     "amount": 9.6,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms"
+    },
+    {
+     "id": "roaming-maledivy.6",
+     "product": "Internet",
+     "variant": null,
+     "amount": 3.9,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "MB"
+    }
+   ]
+  },
+  {
+   "page": "roaming-senegal",
+   "url": "https://www.o2.cz/osobni/volani/roaming/senegal",
+   "area": "mobilní služby",
+   "template": "roaming, karta s textem a tabulka sazeb",
+   "note": "Text karty „v této zemi stojí data 300 Kč/MB“ je sazba, ne tarif.",
+   "prices": [
+    {
+     "id": "roaming-senegal.1",
+     "product": "Volání - odchozí hovory",
+     "variant": null,
+     "amount": 66.55,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min"
+    },
+    {
+     "id": "roaming-senegal.2",
+     "product": "Volání - příchozí hovory",
+     "variant": null,
+     "amount": 54.45,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min"
+    },
+    {
+     "id": "roaming-senegal.3",
+     "product": "SMS",
+     "variant": null,
+     "amount": 12.1,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "sms"
+    },
+    {
+     "id": "roaming-senegal.4",
+     "product": "MMS",
+     "variant": null,
+     "amount": 9.6,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms"
+    },
+    {
+     "id": "roaming-senegal.5",
+     "product": "Internet",
+     "variant": null,
+     "amount": 300,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "MB"
+    },
+    {
+     "id": "roaming-senegal.6",
+     "product": "Zóna zbytek světa",
+     "variant": null,
+     "amount": 300,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "text",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "MB",
+     "apart": true
+    }
+   ]
+  },
+  {
+   "page": "roaming-ukrajina",
+   "url": "https://www.o2.cz/osobni/volani/roaming/ukrajina",
+   "area": "mobilní služby",
+   "template": "roaming, tabulka zóny EU",
+   "prices": [
+    {
+     "id": "roaming-ukrajina.1",
+     "product": "MMS",
+     "variant": null,
+     "amount": 6.5,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms"
+    }
+   ]
+  },
+  {
+   "page": "roaming-velka-britanie",
+   "url": "https://www.o2.cz/osobni/volani/roaming/velka-britanie",
+   "area": "mobilní služby",
+   "template": "roaming, tabulka zóny EU",
+   "prices": [
+    {
+     "id": "roaming-velka-britanie.1",
+     "product": "MMS",
+     "variant": null,
+     "amount": 6.5,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms"
+    }
+   ]
+  },
+  {
+   "page": "firmy-roaming-kanada",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/volani/roaming/kanada",
+   "area": "firmy",
+   "template": "firemní roaming, v buňce tabulky cena bez DPH a v závorce s DPH",
+   "note": "První částka v buňce je bez DPH, v závorce stojí tatáž sazba „s DPH“.",
+   "prices": [
+    {
+     "id": "firmy-roaming-kanada.1",
+     "product": "Data Pas 3 dny",
+     "variant": null,
+     "amount": 164.47,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "duration:3D",
+     "from": false,
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-kanada.2",
+     "product": "Data Pas 14 dní",
+     "variant": null,
+     "amount": 329.76,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "duration:14D",
+     "from": false,
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-kanada.3",
+     "product": "Data Pas 30 dní",
+     "variant": null,
+     "amount": 412.4,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "duration:30D",
+     "from": false,
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-kanada.4",
+     "product": "Volání - odchozí hovory",
+     "variant": null,
+     "amount": 55,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-kanada.5",
+     "product": "Volání - odchozí hovory",
+     "variant": null,
+     "amount": 66.55,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-kanada.6",
+     "product": "Volání - příchozí hovory",
+     "variant": null,
+     "amount": 45,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-kanada.7",
+     "product": "Volání - příchozí hovory",
+     "variant": null,
+     "amount": 54.45,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-kanada.8",
+     "product": "SMS",
+     "variant": null,
+     "amount": 10,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "sms",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-kanada.9",
+     "product": "SMS",
+     "variant": null,
+     "amount": 12.1,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "sms",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-kanada.10",
+     "product": "MMS",
+     "variant": null,
+     "amount": 7.93,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-kanada.11",
+     "product": "MMS",
+     "variant": null,
+     "amount": 9.6,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-kanada.12",
+     "product": "Internet",
+     "variant": null,
+     "amount": 3.23,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "MB",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-kanada.13",
+     "product": "Internet",
+     "variant": null,
+     "amount": 3.9,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "MB",
+     "tax": "included"
+    }
+   ]
+  },
+  {
+   "page": "firmy-roaming-svycarsko",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/volani/roaming/svycarsko",
+   "area": "firmy",
+   "template": "firemní roaming, v buňce tabulky cena bez DPH a v závorce s DPH",
+   "note": "První částka v buňce je bez DPH, v závorce stojí tatáž sazba „s DPH“.",
+   "prices": [
+    {
+     "id": "firmy-roaming-svycarsko.1",
+     "product": "Data Pas 3 dny",
+     "variant": null,
+     "amount": 164.47,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "duration:3D",
+     "from": false,
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-svycarsko.2",
+     "product": "Data Pas 14 dní",
+     "variant": null,
+     "amount": 329.76,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "duration:14D",
+     "from": false,
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-svycarsko.3",
+     "product": "Data Pas 30 dní",
+     "variant": null,
+     "amount": 412.4,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "duration:30D",
+     "from": false,
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-svycarsko.4",
+     "product": "Volání - odchozí hovory",
+     "variant": null,
+     "amount": 35,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-svycarsko.5",
+     "product": "Volání - odchozí hovory",
+     "variant": null,
+     "amount": 42.35,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-svycarsko.6",
+     "product": "Volání - příchozí hovory",
+     "variant": null,
+     "amount": 20,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-svycarsko.7",
+     "product": "Volání - příchozí hovory",
+     "variant": null,
+     "amount": 24.2,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-svycarsko.8",
+     "product": "SMS",
+     "variant": null,
+     "amount": 10,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "sms",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-svycarsko.9",
+     "product": "SMS",
+     "variant": null,
+     "amount": 12.1,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "sms",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-svycarsko.10",
+     "product": "MMS",
+     "variant": null,
+     "amount": 7.93,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-svycarsko.11",
+     "product": "MMS",
+     "variant": null,
+     "amount": 9.6,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-svycarsko.12",
+     "product": "Internet",
+     "variant": null,
+     "amount": 3.23,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "MB",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-svycarsko.13",
+     "product": "Internet",
+     "variant": null,
+     "amount": 3.9,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "MB",
+     "tax": "included"
+    }
+   ]
+  },
+  {
+   "page": "firmy-roaming-uganda",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/volani/roaming/uganda",
+   "area": "firmy",
+   "template": "firemní roaming, v buňce tabulky cena bez DPH a v závorce s DPH",
+   "note": "První částka v buňce je bez DPH, v závorce stojí tatáž sazba „s DPH“.",
+   "prices": [
+    {
+     "id": "firmy-roaming-uganda.1",
+     "product": "Svět Ostatní 1 GB",
+     "variant": null,
+     "amount": 825.62,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "tax": "without",
+     "period": "duration:30D",
+     "from": false
+    },
+    {
+     "id": "firmy-roaming-uganda.2",
+     "product": "Volání - odchozí hovory",
+     "variant": null,
+     "amount": 55,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-uganda.3",
+     "product": "Volání - odchozí hovory",
+     "variant": null,
+     "amount": 66.55,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-uganda.4",
+     "product": "Volání - příchozí hovory",
+     "variant": null,
+     "amount": 45,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-uganda.5",
+     "product": "Volání - příchozí hovory",
+     "variant": null,
+     "amount": 54.45,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-uganda.6",
+     "product": "SMS",
+     "variant": null,
+     "amount": 10,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "sms",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-uganda.7",
+     "product": "SMS",
+     "variant": null,
+     "amount": 12.1,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "sms",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-uganda.8",
+     "product": "MMS",
+     "variant": null,
+     "amount": 7.93,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-uganda.9",
+     "product": "MMS",
+     "variant": null,
+     "amount": 9.6,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-uganda.10",
+     "product": "Internet",
+     "variant": null,
+     "amount": 3.23,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "MB",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-uganda.11",
+     "product": "Internet",
+     "variant": null,
+     "amount": 3.9,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "MB",
+     "tax": "included"
+    }
+   ]
+  },
+  {
+   "page": "firmy-roaming-senegal",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/volani/roaming/senegal",
+   "area": "firmy",
+   "template": "firemní roaming, v buňce tabulky cena bez DPH a v závorce s DPH",
+   "note": "První částka v buňce je bez DPH, v závorce stojí tatáž sazba „s DPH“. Text karty „v této zemi stojí data 300 Kč/MB“ je sazba, ne tarif.",
+   "prices": [
+    {
+     "id": "firmy-roaming-senegal.1",
+     "product": "Volání - odchozí hovory",
+     "variant": null,
+     "amount": 55,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-senegal.2",
+     "product": "Volání - odchozí hovory",
+     "variant": null,
+     "amount": 66.55,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-senegal.3",
+     "product": "Volání - příchozí hovory",
+     "variant": null,
+     "amount": 45,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-senegal.4",
+     "product": "Volání - příchozí hovory",
+     "variant": null,
+     "amount": 54.45,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "min",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-senegal.5",
+     "product": "SMS",
+     "variant": null,
+     "amount": 10,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "sms",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-senegal.6",
+     "product": "SMS",
+     "variant": null,
+     "amount": 12.1,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "sms",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-senegal.7",
+     "product": "MMS",
+     "variant": null,
+     "amount": 7.93,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-senegal.8",
+     "product": "MMS",
+     "variant": null,
+     "amount": 9.6,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-senegal.9",
+     "product": "Internet",
+     "variant": null,
+     "amount": 247.93,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "MB",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-senegal.10",
+     "product": "Internet",
+     "variant": null,
+     "amount": 300,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "MB",
+     "tax": "included"
+    },
+    {
+     "id": "firmy-roaming-senegal.11",
+     "product": "Zóna zbytek světa",
+     "variant": null,
+     "amount": 300,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "text",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "MB",
+     "apart": true
+    }
+   ]
+  },
+  {
+   "page": "firmy-roaming-polsko",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/volani/roaming/polsko",
+   "area": "firmy",
+   "template": "firemní roaming, v buňce tabulky cena bez DPH a v závorce s DPH",
+   "note": "První částka v buňce je bez DPH, v závorce stojí tatáž sazba „s DPH“.",
+   "prices": [
+    {
+     "id": "firmy-roaming-polsko.1",
+     "product": "MMS",
+     "variant": null,
+     "amount": 5.37,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms",
+     "tax": "without"
+    },
+    {
+     "id": "firmy-roaming-polsko.2",
+     "product": "MMS",
+     "variant": null,
+     "amount": 6.5,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "unit": "mms",
+     "tax": "included"
+    }
+   ]
+  },
+  {
+   "page": "pevna-ip",
+   "url": "https://www.o2.cz/osobni/internet/pevna-ip-adresa-pro-internet-na-doma",
+   "area": "internet",
+   "template": "dvě karty doplňkové služby",
+   "note": "Věta „zvýhodněná měsíční cena 1,20 Kč“ patří jen zákazníkům z doby do 31. 8. 2012, není to cena nabídky.",
+   "prices": [
+    {
+     "id": "pevna-ip.1",
+     "product": "Pevná IPv6 adresa",
+     "variant": null,
+     "amount": 119.8,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "tax": "included",
+     "period": "billing:1M",
+     "from": false
+    },
+    {
+     "id": "pevna-ip.2",
+     "product": "Pevná IP adresa",
+     "variant": null,
+     "amount": 254.1,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "tax": "included",
+     "period": "billing:1M",
+     "from": false
+    }
+   ]
+  },
+  {
+   "page": "bonding",
+   "url": "https://www.o2.cz/osobni/internet/bonding",
+   "area": "internet",
+   "template": "služba, cena jen ve zavřeném FAQ",
+   "prices": []
+  },
+  {
+   "page": "oneplay-pruvodce",
+   "url": "https://www.o2.cz/osobni/oneplay/pruvodce",
+   "area": "televize",
+   "template": "rozcestník bez ceny",
+   "prices": []
+  },
+  {
+   "page": "volani-pruvodce",
+   "url": "https://www.o2.cz/osobni/volani/pruvodce",
+   "area": "mobilní služby",
+   "template": "rozcestník bez ceny",
+   "prices": []
+  },
+  {
+   "page": "firmy-nis2",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/bezpecnost/nis2",
+   "area": "firmy",
+   "template": "služba bez ceny",
+   "prices": []
+  },
+  {
+   "page": "firmy-5g",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/5g",
+   "area": "firmy",
+   "template": "služba bez ceny",
+   "prices": []
+  },
+  {
+   "page": "ai-eva",
+   "url": "https://www.o2.cz/osobni/ai-eva",
+   "area": "mobilní služby",
+   "template": "služba bez ceny",
+   "prices": []
+  }
+ ]
+}
