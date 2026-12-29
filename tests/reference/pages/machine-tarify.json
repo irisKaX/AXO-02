@@ -1,0 +1,73 @@
+{
+  "page": "machine-tarify",
+  "url": "https://www.o2.cz/osobni/internet/machine-tarify",
+  "kind": "ceny s měsíčním účtováním na obou stranách",
+  "holdout": true,
+  "observed": {
+    "date": "2026-12-29",
+    "time": "10:25–10:27",
+    "timezone": "Europe/Prague",
+    "viewports": [
+      "desktop 1048/2",
+      "mobile 390/1"
+    ],
+    "states": [
+      "initial",
+      "settled",
+      "faq-open"
+    ],
+    "method": "Přepsáno ručně z vykresleného textu karet a z JSON-LD čisté nepřihlášené stránky. Verdikty AXO nebyly použity.",
+    "limits": [
+      "Načteny jen zdroje z www.o2.cz. Ostatní domény, měření a chat byly blokované."
+    ]
+  },
+  "products": [
+    {
+      "id": "zakladni",
+      "html": "Machine",
+      "sd": "O₂ Machine",
+      "cardText": "Machine Základní tarif",
+      "identity": "Nadpis karty odpovídá jménu produktu bez značky O₂."
+    },
+    {
+      "id": "10mb",
+      "html": "Machine 10 MB",
+      "sd": "O₂ Machine 10 MB",
+      "cardText": "Machine 10 MB Základní tarif",
+      "identity": "Nadpis karty odpovídá jménu produktu bez značky O₂."
+    },
+    {
+      "id": "100mb",
+      "html": "Machine 100 MB",
+      "sd": "O₂ Machine 100 MB",
+      "cardText": "Machine 100 MB Základní tarif",
+      "identity": "Nadpis karty odpovídá jménu produktu bez značky O₂."
+    },
+    {
+      "id": "120sms",
+      "html": "Machine 120 SMS",
+      "sd": "O₂ Machine 120 SMS",
+      "cardText": "Machine 120 SMS Základní tarif",
+      "identity": "Nadpis karty odpovídá jménu produktu bez značky O₂."
+    }
+  ],
+  "claims": [
+    {"id": "machine-tarify.zakladni.cena.amount", "product": "zakladni", "kind": "amount", "html": {"text": "19 Kč / měsíčně", "value": "19", "unit": "CZK"}, "sd": {"offer": "O₂ Machine – běžná cena na měsíc", "field": "price", "value": "19"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "machine-tarify.zakladni.cena.currency", "product": "zakladni", "kind": "currency", "html": {"text": "19 Kč / měsíčně", "value": "CZK"}, "sd": {"offer": "O₂ Machine – běžná cena na měsíc", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "machine-tarify.zakladni.cena.period", "product": "zakladni", "kind": "period", "html": {"text": "/ měsíčně"}, "sd": {"offer": "O₂ Machine – běžná cena na měsíc", "field": "name", "text": "na měsíc"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí měsíční účtování."},
+    {"id": "machine-tarify.10mb.cena.amount", "product": "10mb", "kind": "amount", "html": {"text": "56 Kč / měsíčně", "value": "56", "unit": "CZK"}, "sd": {"offer": "O₂ Machine 10 MB – běžná cena na měsíc", "field": "price", "value": "56"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "machine-tarify.10mb.cena.currency", "product": "10mb", "kind": "currency", "html": {"text": "56 Kč / měsíčně", "value": "CZK"}, "sd": {"offer": "O₂ Machine 10 MB – běžná cena na měsíc", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "machine-tarify.10mb.cena.period", "product": "10mb", "kind": "period", "html": {"text": "/ měsíčně"}, "sd": {"offer": "O₂ Machine 10 MB – běžná cena na měsíc", "field": "name", "text": "na měsíc"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí měsíční účtování."},
+    {"id": "machine-tarify.10mb.data", "product": "10mb", "kind": "property", "key": "data.domestic", "html": {"text": "balíček 10 MB dat", "value": "10", "unit": "mb"}, "sd": {"field": "description", "text": "10 MB dat", "value": "10"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "machine-tarify.100mb.cena.amount", "product": "100mb", "kind": "amount", "html": {"text": "110 Kč / měsíčně", "value": "110", "unit": "CZK"}, "sd": {"offer": "O₂ Machine 100 MB – běžná cena na měsíc", "field": "price", "value": "110"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "machine-tarify.100mb.cena.currency", "product": "100mb", "kind": "currency", "html": {"text": "110 Kč / měsíčně", "value": "CZK"}, "sd": {"offer": "O₂ Machine 100 MB – běžná cena na měsíc", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "machine-tarify.100mb.cena.period", "product": "100mb", "kind": "period", "html": {"text": "/ měsíčně"}, "sd": {"offer": "O₂ Machine 100 MB – běžná cena na měsíc", "field": "name", "text": "na měsíc"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí měsíční účtování."},
+    {"id": "machine-tarify.100mb.data", "product": "100mb", "kind": "property", "key": "data.domestic", "html": {"text": "balíček 100 MB dat", "value": "100", "unit": "mb"}, "sd": {"field": "description", "text": "100 MB dat", "value": "100"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "machine-tarify.120sms.cena.amount", "product": "120sms", "kind": "amount", "html": {"text": "69 Kč / měsíčně", "value": "69", "unit": "CZK"}, "sd": {"offer": "O₂ Machine 120 SMS – běžná cena na měsíc", "field": "price", "value": "69"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "machine-tarify.120sms.cena.currency", "product": "120sms", "kind": "currency", "html": {"text": "69 Kč / měsíčně", "value": "CZK"}, "sd": {"offer": "O₂ Machine 120 SMS – běžná cena na měsíc", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "machine-tarify.120sms.cena.period", "product": "120sms", "kind": "period", "html": {"text": "/ měsíčně"}, "sd": {"offer": "O₂ Machine 120 SMS – běžná cena na měsíc", "field": "name", "text": "na měsíc"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí měsíční účtování."},
+    {"id": "machine-tarify.meta.title", "kind": "text", "meta": "title", "sd": {"field": "title", "text": "O2 | SIM pro senzory, měřiče a chytrá zařízení"}, "expected": "match", "difficulty": "direct", "reason": "Přesný text title v hlavičce."},
+    {"id": "machine-tarify.meta.description", "kind": "text", "meta": "description", "sd": {"field": "description", "text": "Ovládejte na dálku topení, osvětlení, bránu i další chytrá zařízení nebo čidla ve vaší domácnosti i na chalupě. Máme tarif pro každé chytré řešení, které vás napadne do domu a bytu."}, "expected": "match", "difficulty": "direct", "reason": "Přesný text description v hlavičce."},
+    {"id": "machine-tarify.h1", "kind": "h1", "html": {"text": "SIM pro senzory, měřiče a chytrá zařízení", "value": "1"}, "expected": "match", "difficulty": "direct", "reason": "Viditelný hlavní nadpis. AXO má vydat stejný text a stejný počet."}
+  ]
+}

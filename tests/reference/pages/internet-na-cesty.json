@@ -1,0 +1,74 @@
+{
+  "page": "internet-na-cesty",
+  "url": "https://www.o2.cz/osobni/internet/internet-na-cesty",
+  "kind": "jméno varianty jen v odstavci karty",
+  "holdout": true,
+  "observed": {
+    "date": "2026-12-29",
+    "time": "10:25–10:27",
+    "timezone": "Europe/Prague",
+    "viewports": [
+      "desktop 1048/2",
+      "mobile 390/1"
+    ],
+    "states": [
+      "initial",
+      "settled",
+      "faq-open"
+    ],
+    "method": "Přepsáno ručně z vykresleného textu karet a z JSON-LD čisté nepřihlášené stránky. Verdikty AXO nebyly použity.",
+    "limits": [
+      "Načteny jen zdroje z www.o2.cz. Ostatní domény, měření a chat byly blokované."
+    ]
+  },
+  "products": [
+    {
+      "id": "modry",
+      "html": "O₂ Data+ Modrý",
+      "sd": "O₂ Data+ Modrý 2 GB",
+      "cardText": "2 GB O₂ Data+ Modrý",
+      "identity": "Jméno varianty uvádí první věta karty, objem dat její nadpis."
+    },
+    {
+      "id": "bronzovy",
+      "html": "O₂ Data+ Bronzový",
+      "sd": "O₂ Data+ Bronzový 10 GB",
+      "cardText": "10 GB O₂ Data+ Bronzový",
+      "identity": "Jméno varianty uvádí první věta karty, objem dat její nadpis."
+    },
+    {
+      "id": "stribrny",
+      "html": "O₂ Data+ Stříbrný",
+      "sd": "O₂ Data+ Stříbrný 30 GB",
+      "cardText": "30 GB O₂ Data+ Stříbrný",
+      "identity": "Jméno varianty uvádí první věta karty, objem dat její nadpis."
+    },
+    {
+      "id": "zlaty",
+      "html": "O₂ Data+ Zlatý",
+      "sd": "O₂ Data+ Zlatý neomezený",
+      "cardText": "Neomezená data O₂ Data+ Zlatý",
+      "identity": "Jméno varianty uvádí první věta karty, objem dat její nadpis."
+    }
+  ],
+  "claims": [
+    {"id": "internet-na-cesty.modry.cena.amount", "product": "modry", "kind": "amount", "html": {"text": "199 Kč / měsíc", "value": "199", "unit": "CZK"}, "sd": {"offer": "O₂ Data+ Modrý 2 GB – běžná cena", "field": "price", "value": "199"}, "expected": "match", "difficulty": "inference", "reason": "Jediná cena na kartě. Měsíční účtování uvádí jen HTML, částku nemění."},
+    {"id": "internet-na-cesty.modry.cena.currency", "product": "modry", "kind": "currency", "html": {"text": "199 Kč / měsíc", "value": "CZK"}, "sd": {"offer": "O₂ Data+ Modrý 2 GB – běžná cena", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "inference", "reason": "Jediná cena na kartě. Měsíční účtování uvádí jen HTML, částku nemění."},
+    {"id": "internet-na-cesty.modry.cena.period", "product": "modry", "kind": "period", "html": {"text": "/ měsíc"}, "sd": {"offer": "O₂ Data+ Modrý 2 GB – běžná cena", "field": "name", "text": "běžná cena"}, "expected": "uncertain", "difficulty": "direct", "reason": "Deklarace frekvenci účtování neuvádí."},
+    {"id": "internet-na-cesty.modry.data", "product": "modry", "kind": "property", "key": "data.domestic", "html": {"text": "2 GB", "value": "2", "unit": "gb"}, "sd": {"field": "additionalProperty", "text": "2 GB na měsíc", "value": "2"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "internet-na-cesty.bronzovy.cena.amount", "product": "bronzovy", "kind": "amount", "html": {"text": "399 Kč / měsíc", "value": "399", "unit": "CZK"}, "sd": {"offer": "O₂ Data+ Bronzový 10 GB – běžná cena", "field": "price", "value": "399"}, "expected": "match", "difficulty": "inference", "reason": "Jediná cena na kartě. Měsíční účtování uvádí jen HTML, částku nemění."},
+    {"id": "internet-na-cesty.bronzovy.cena.currency", "product": "bronzovy", "kind": "currency", "html": {"text": "399 Kč / měsíc", "value": "CZK"}, "sd": {"offer": "O₂ Data+ Bronzový 10 GB – běžná cena", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "inference", "reason": "Jediná cena na kartě. Měsíční účtování uvádí jen HTML, částku nemění."},
+    {"id": "internet-na-cesty.bronzovy.cena.period", "product": "bronzovy", "kind": "period", "html": {"text": "/ měsíc"}, "sd": {"offer": "O₂ Data+ Bronzový 10 GB – běžná cena", "field": "name", "text": "běžná cena"}, "expected": "uncertain", "difficulty": "direct", "reason": "Deklarace frekvenci účtování neuvádí."},
+    {"id": "internet-na-cesty.bronzovy.data", "product": "bronzovy", "kind": "property", "key": "data.domestic", "html": {"text": "10 GB", "value": "10", "unit": "gb"}, "sd": {"field": "additionalProperty", "text": "10 GB na měsíc", "value": "10"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "internet-na-cesty.stribrny.cena.amount", "product": "stribrny", "kind": "amount", "html": {"text": "649 Kč / měsíc", "value": "649", "unit": "CZK"}, "sd": {"offer": "O₂ Data+ Stříbrný 30 GB – běžná cena", "field": "price", "value": "649"}, "expected": "match", "difficulty": "inference", "reason": "Jediná cena na kartě. Měsíční účtování uvádí jen HTML, částku nemění."},
+    {"id": "internet-na-cesty.stribrny.cena.currency", "product": "stribrny", "kind": "currency", "html": {"text": "649 Kč / měsíc", "value": "CZK"}, "sd": {"offer": "O₂ Data+ Stříbrný 30 GB – běžná cena", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "inference", "reason": "Jediná cena na kartě. Měsíční účtování uvádí jen HTML, částku nemění."},
+    {"id": "internet-na-cesty.stribrny.cena.period", "product": "stribrny", "kind": "period", "html": {"text": "/ měsíc"}, "sd": {"offer": "O₂ Data+ Stříbrný 30 GB – běžná cena", "field": "name", "text": "běžná cena"}, "expected": "uncertain", "difficulty": "direct", "reason": "Deklarace frekvenci účtování neuvádí."},
+    {"id": "internet-na-cesty.stribrny.data", "product": "stribrny", "kind": "property", "key": "data.domestic", "html": {"text": "30 GB", "value": "30", "unit": "gb"}, "sd": {"field": "additionalProperty", "text": "30 GB na měsíc", "value": "30"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "internet-na-cesty.zlaty.cena.amount", "product": "zlaty", "kind": "amount", "html": {"text": "999 Kč / měsíc", "value": "999", "unit": "CZK"}, "sd": {"offer": "O₂ Data+ Zlatý neomezená data – běžná cena", "field": "price", "value": "999"}, "expected": "match", "difficulty": "inference", "reason": "Jediná cena na kartě. Měsíční účtování uvádí jen HTML, částku nemění."},
+    {"id": "internet-na-cesty.zlaty.cena.currency", "product": "zlaty", "kind": "currency", "html": {"text": "999 Kč / měsíc", "value": "CZK"}, "sd": {"offer": "O₂ Data+ Zlatý neomezená data – běžná cena", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "inference", "reason": "Jediná cena na kartě. Měsíční účtování uvádí jen HTML, částku nemění."},
+    {"id": "internet-na-cesty.zlaty.cena.period", "product": "zlaty", "kind": "period", "html": {"text": "/ měsíc"}, "sd": {"offer": "O₂ Data+ Zlatý neomezená data – běžná cena", "field": "name", "text": "běžná cena"}, "expected": "uncertain", "difficulty": "direct", "reason": "Deklarace frekvenci účtování neuvádí."},
+    {"id": "internet-na-cesty.meta.title", "kind": "text", "meta": "title", "sd": {"field": "title", "text": "O2 | Datová SIM karta s mobilním internetem na cesty"}, "expected": "match", "difficulty": "direct", "reason": "Přesný text title v hlavičce."},
+    {"id": "internet-na-cesty.meta.description", "kind": "text", "meta": "description", "sd": {"field": "description", "text": "Datové tarify od O2 nabízí mobilní internet nejen na cesty. Pořiďte si přenosný internet do notebooku nebo tabletu a buďte online kdekoliv!"}, "expected": "match", "difficulty": "direct", "reason": "Přesný text description v hlavičce."},
+    {"id": "internet-na-cesty.h1", "kind": "h1", "html": {"text": "Pořiďte si přenosný internet na cesty", "value": "1"}, "expected": "match", "difficulty": "direct", "reason": "Viditelný hlavní nadpis. AXO má vydat stejný text a stejný počet."}
+  ]
+}
