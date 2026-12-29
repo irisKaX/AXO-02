@@ -8,7 +8,7 @@ import { textEvidence } from "./prices.js";
 
 function collect() {
   const data = {
-    version: "1.1.3",
+    version: "1.1.4",
     url: location.href,
     time: new Date().toISOString(),
     source: "Živý DOM",
@@ -25,7 +25,7 @@ function collect() {
     frames: 0,
   };
   const guard = privacy();
-  const index = indexDOM(data);
+  const index = indexDOM(data, guard);
   const layout = visibility(index);
   const evidence = textEvidence(data, index);
   for (const entry of index.entries) {

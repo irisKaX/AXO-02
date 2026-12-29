@@ -1,11 +1,12 @@
 import {
-  classify,
   classifyLabel,
-  labelBefore,
-  marker,
-  personalSpans,
+  embedded,
+  isTopic,
+  looseValue,
+  publicValue,
   secretValue,
-} from "./privacy.js";
+} from "./labels.js";
+import { classify, collapse, marker } from "./privacy.js";
 
 export const skip =
   "input,textarea,select,option,[contenteditable]:not([contenteditable=false]),[data-private]";
@@ -48,18 +49,33 @@ const withMasked = new WeakSet();
 const fragments = new WeakMap();
 export const publicText = (node) => fragments.get(node) ?? node.data;
 const nonText = "script,style,noscript,template";
-// Keep credential boundaries local: inline markup may separate a label from
-// its value, but an independent paragraph/card is not part of that value.
-const inline =
-  "span,strong,b,em,i,label,code,kbd,samp,a,small,u,s,ins,del,mark,sub,sup,abbr,data";
-// A label at the end of a text node, with its value in the next inline node.
-function pendingLabel(text) {
-  const end = text.match(/[:=]\s*["']?(?:(?:basic|bearer)\s*)?$/i);
-  const label = end && labelBefore(text, end.index);
-  return label && ["strong", "weak"].includes(label.kind) ? label : null;
+// Elements that continue a sentence. Known names decide without a style lookup.
+// Others (font, bdi, time, custom elements) follow their computed display.
+const inline = new Set(
+  "span strong b em i label code kbd samp a small u s ins del mark sub sup abbr data".split(
+    " ",
+  ),
+);
+// Neither a part of the sentence nor its end.
+const ignored = new Set(
+  "script style noscript template img svg picture source wbr video audio canvas area map".split(
+    " ",
+  ),
+);
+const inlineCache = new WeakMap();
+const isGraphic = (el) => el instanceof SVGElement;
+export function isInline(el) {
+  const tag = read(el, "localName");
+  if (inline.has(tag) && !isGraphic(el)) return true;
+  if (tag === "br" || ignored.has(tag) || isGraphic(el)) return false;
+  if (!inlineCache.has(el))
+    inlineCache.set(
+      el,
+      !matches(el, skip) &&
+        /^(?:inline|contents|ruby.*)$/.test(getComputedStyle(el).display),
+    );
+  return inlineCache.get(el);
 }
-const isSecret = (label, text) =>
-  label.kind === "strong" || secretValue(text, label.name);
 function propertyKind(el) {
   const kinds = [attr(el, "itemprop"), attr(el, "property")].flatMap((value) =>
     (value || "")
@@ -98,13 +114,16 @@ export function isPrivate(node) {
 }
 export const isMasked = (node) => masked.has(node);
 export const hasPrivate = (el) => withPrivate.has(el) || withMasked.has(el);
-// Leaf wording can be rebuilt from public nodes and markers without innerText.
-export function readableMask(el) {
-  if (withPrivate.has(el) || !withMasked.has(el)) return false;
+// One paragraph: source line breaks inside it are always spaces for the reader.
+export function isParagraph(el) {
   for (const child of Element.prototype.querySelectorAll.call(el, "*"))
-    if (!matches(child, inline + ",br,output,img,svg,svg *")) return false;
+    if (!isInline(child) && !matches(child, "br,wbr,output,img,svg,svg *"))
+      return false;
   return true;
 }
+// Leaf wording can be rebuilt from public nodes and markers without innerText.
+export const readableMask = (el) =>
+  !withPrivate.has(el) && withMasked.has(el) && isParagraph(el);
 export function content(el) {
   if (!el || isPrivate(el)) return "";
   if (
@@ -150,54 +169,214 @@ export function uniqueId(el, key) {
 const cells =
   "td,th,[role=cell],[role=gridcell],[role=rowheader],[role=columnheader]";
 const next = (el) => read(el, "nextElementSibling");
-// Read a short cell without form values. A longer text is not a label.
-function labelOf(el) {
-  const children = read(el, "childElementCount");
-  if (children > 3) return null;
-  const source = children ? content(el) : read(el, "textContent");
+const structure = "section,article," + headingSelector;
+
+// Consecutive characters of one paragraph with the text node each comes from.
+// This is the only place where the page's text is joined, so labels, contacts
+// and price ranges are all decided on the same characters and projected back.
+// Source line breaks render as spaces. Only <br> and preformatted text break.
+const flat = (text) => text.replace(/[\t\n\r\f]/g, " ");
+function sourceText(node) {
+  const { data } = node;
+  if (!/[\t\n\r\f]/.test(data)) return data;
+  const el = parent(node);
+  return el && /^(?:pre|break-spaces)/.test(getComputedStyle(el).whiteSpace)
+    ? data.replace(/\r\n?/g, (m) => "\n".padStart(m.length))
+    : flat(data);
+}
+export { flat };
+
+function paragraph() {
+  return { parts: [], elements: [], text: "", nodes: 0 };
+}
+function append(run, node, data) {
+  // <b>Volejte</b><b>777</b>: neighbouring elements are not one word.
+  if (node && /\p{L}$/u.test(run.text) && /^\d/.test(data)) append(run, null, " ");
+  const from = run.text.length;
+  let map = null;
+  // Indented source renders one space, whatever its length, also across nodes.
+  const view = collapse(data, /[^\S\n]$/.test(run.text));
+  if (view.text !== data) ({ text: data, map } = view);
+  run.parts.push({ node, from, to: from + data.length, map });
+  run.text += data;
+  if (node) run.nodes++;
+}
+// Range of a paragraph as positions in the text node of one of its parts.
+function local({ from, to, map }, start, end) {
+  const a = Math.max(0, start - from),
+    b = Math.min(to, end) - from;
+  return map ? [map[a], map[b - 1] + 1] : [a, b];
+}
+
+// Read a label: a short block of plain wording. A longer text is not a label.
+function labelIn(source) {
   if (source.length > 200) return null;
   const text = source.replace(/\s+/g, " ").trim();
   const name = text.replace(/[\s:=*]+$/, "");
-  if (!name || name.length > 60 || name.split(" ").length > 3) return null;
+  if (!name || name.length > 80 || name.split(" ").length > 8) return null;
   const kind = classifyLabel(name);
   return kind === "strong" || kind === "weak"
     ? { kind, name, colon: name !== text && /[:=]/.test(text) }
     : null;
 }
-const price = /^[\d\s.,]+(?:Kč|CZK|€|EUR)?$/i;
-function isPairedSecret(label, el) {
-  const value = content(el).trim();
-  if (!value) return false;
-  if (label.kind === "weak") return secretValue(value, label.name);
-  // Only a standalone unit label can describe a public quantity.
-  if (/^token[syuů]$/iu.test(label.name) && price.test(value)) return false;
-  if (/^token$/i.test(label.name) && price.test(value) && /[a-z€č]$/iu.test(value))
-    return false;
-  return true;
+function labelOf(el) {
+  const children = read(el, "childElementCount");
+  if (children > 3 || !read(el, "firstChild")) return null;
+  if (children)
+    for (const child of read(el, "children"))
+      if (!isInline(child) && !matches(child, "br,wbr")) return null;
+  return labelIn(children ? content(el) : read(el, "textContent"));
 }
 
-// Label and value in separate table cells, dt/dd, label or adjacent blocks.
-function pairedValue(el, maskContents) {
-  // Only a cell, dt, label or a childless element can be a separate label.
-  const leaf = !read(el, "childElementCount");
-  if (leaf && !read(el, "firstChild")) return;
+// Masks that follow from the relation of a label to its value.
+function relations(guard, mask) {
+  const ranges = new Map();
+  const hideAll = (el) => {
+    for (const child of read(el, "childNodes"))
+      if (read(child, "textContent").trim()) mask(child);
+  };
+  // Overlapping decisions about one node are united, never overwritten.
+  function hideRange(node, from, to) {
+    if (isMasked(node)) return;
+    if (!ranges.has(node)) ranges.set(node, []);
+    const own = ranges.get(node);
+    own.push([from, to]);
+    const { data } = node;
+    let value = "",
+      cursor = 0;
+    for (const [start, end] of own.sort((a, b) => a[0] - b[0] || a[1] - b[1])) {
+      if (start >= cursor) value += data.slice(cursor, start) + marker;
+      cursor = Math.max(cursor, end);
+    }
+    value += data.slice(cursor);
+    mask(node, value === marker ? undefined : value);
+  }
+  function project(run, [start, end, credential], sealed) {
+    const hit = run.parts.filter(
+      ({ node, from, to }) =>
+        node && from < end && to > start && node.data.trim(),
+    );
+    if (!hit.length || sealed?.(hit)) return;
+    // A credential can also sit in attributes of the elements that wrap it.
+    if (credential)
+      for (const { el, from, to } of run.elements) {
+        const inner = run.text.slice(from, to);
+        if (!inner.trim()) continue;
+        const lead = inner.length - inner.trimStart().length;
+        if (from + lead >= start && from + inner.trimEnd().length <= end) mask(el);
+      }
+    for (const { node, from, to, map } of hit) {
+      if (isPrivate(node)) continue;
+      const [a, b] = local({ from, to, map }, start, end);
+      if (node.data.slice(a, b).trim()) hideRange(node, a, b);
+    }
+  }
+  function textUnder(el) {
+    const run = paragraph();
+    (function visit(root) {
+      for (const node of read(root, "childNodes")) {
+        const type = read(node, "nodeType");
+        if (type === Node.TEXT_NODE) {
+          if (!isPrivate(node)) append(run, node, flat(node.data));
+        } else if (
+          type === Node.ELEMENT_NODE &&
+          !matches(node, nonText) &&
+          !isPrivate(node)
+        ) {
+          if (!isInline(node)) append(run, null, " ");
+          const from = run.text.length;
+          visit(node);
+          run.elements.push({ el: node, from, to: run.text.length });
+        }
+      }
+    })(el);
+    return run;
+  }
+  // Decide about one value. `loose`: adjacent blocks without any punctuation.
+  function decide(label, value, loose) {
+    const text = value.trim();
+    if (!text) return null;
+    if (label.kind === "weak") return secretValue(text, label.name) ? "all" : null;
+    if (publicValue(label.name, text)) return "embedded";
+    if (loose && !looseValue(label.name, text)) return null;
+    return "all";
+  }
+  function remember(value, label) {
+    for (const [word] of value.matchAll(/[^\s"'\\<>]+/g))
+      guard.remember(word, label.name);
+  }
+  function check(label, target, loose = false) {
+    if (!target || isPrivate(target)) return;
+    const value = content(target);
+    const verdict = decide(label, value, loose);
+    // "Zapomenuté heslo?" followed by a button that leads to the answer.
+    if (
+      verdict === "all" &&
+      isTopic(label.name) &&
+      !/\d/.test(value) &&
+      Element.prototype.querySelector.call(target, "a[href],button,[role=button]")
+    )
+      return;
+    if (verdict === "all") {
+      remember(value, label);
+      hideAll(target);
+    } else if (verdict === "embedded") {
+      const run = textUnder(target);
+      for (const [a, b] of embedded(run.text)) {
+        remember(run.text.slice(a, b), label);
+        project(run, [a, b, true]);
+      }
+    }
+  }
+  function checkRun(label, run) {
+    const verdict = decide(label, run.text);
+    if (verdict === "all") project(run, [0, run.text.length, true]);
+    else if (verdict === "embedded")
+      for (const [a, b] of embedded(run.text)) project(run, [a, b, true]);
+  }
+  return { check, checkRun, project };
+}
+
+const amount = /\d\s*(?:,[-–])?\s*(?:Kč|CZK|€|EUR)/i;
+// "Heslo | 50 Kč" in a column headed "Cena" lists the price of a service.
+function isPriceCell(cell) {
+  if (!amount.test(content(cell))) return false;
+  const table = closest(cell, "table,[role=table],[role=grid]");
+  const head = table && Element.prototype.querySelector.call(table, "tr,[role=row]");
+  const position = [...read(parent(cell), "children")].indexOf(cell);
+  const title = head && head !== parent(cell) && read(head, "children")[position];
+  return Boolean(title) && /(?:^|\s)(?:cen|poplat|price|fee)/i.test(content(title));
+}
+// Label and value in separate table cells, dt/dd, summary/details, label or
+// adjacent blocks. Inline neighbours are parts of one paragraph: see indexInline.
+function pairedValue(el, { check }) {
   const cell = matches(el, cells);
-  if (!cell && !leaf && !matches(el, "dt,label")) return;
+  if (!cell && !matches(el, "label") && isInline(el)) return;
   const label = labelOf(el);
   if (!label) return;
-  const check = (target) => {
-    if (target && !isPrivate(target) && isPairedSecret(label, target))
-      maskContents(target);
-  };
+  const usable = (target) =>
+    target &&
+    !matches(target, skip + "," + headingSelector) &&
+    !Element.prototype.querySelector.call(target, structure);
   if (cell) {
+    const isHead = (x) => matches(x, "th,[role=columnheader],[role=rowheader]");
     const beside = next(el);
+    // "Heslo123" beside "Heslo" is a value, although it resembles a label.
     if (
       beside &&
       matches(beside, cells) &&
       !matches(beside, "th,[role=columnheader]") &&
-      !labelOf(beside)
-    )
-      return check(beside);
+      !(labelOf(beside) && !/\d/.test(content(beside)))
+    ) {
+      if (!isPriceCell(beside)) check(label, beside);
+      // A row header describes every cell of its row.
+      if (isHead(el))
+        for (let n = next(beside); n && matches(n, cells); n = next(n)) {
+          if (isHead(n) || labelOf(n)) break;
+          if (!amount.test(content(n))) check(label, n);
+        }
+      return;
+    }
     // A column header: protect the same position in the following rows.
     const position = [...read(parent(el), "children")].indexOf(el);
     const table = closest(el, "table,[role=table],[role=grid]");
@@ -207,95 +386,149 @@ function pairedValue(el, maskContents) {
       table,
       "tr,[role=row]",
     )) {
-      if (after) check(read(row, "children")[position]);
+      if (after) check(label, read(row, "children")[position]);
       else after = row === parent(el);
     }
   } else if (matches(el, "dt")) {
-    for (let n = next(el); n && matches(n, "dd"); n = next(n)) check(n);
-  } else if (matches(el, "label") || label.colon) {
+    let n = next(el);
+    while (n && matches(n, "dt")) n = next(n);
+    for (; n && matches(n, "dd"); n = next(n)) check(label, n);
+  } else if (matches(el, "summary")) {
+    const answer = [];
+    for (let n = next(el); n; n = next(n)) if (usable(n)) answer.push(n);
+    // One explained answer may have short parts: "Volejte 800 …", "Více informací".
+    const loose =
+      answer.length > 1 && publicValue(label.name, answer.map(content).join(" "));
+    for (const n of answer) check(label, n, loose);
+  } else {
     let owner = el;
     for (let i = 0; i < 3 && !next(owner); i++) {
       const wrapper = parent(owner);
       if (!wrapper || read(wrapper, "childElementCount") !== 1) return;
       owner = wrapper;
     }
-    const target = next(owner);
     // Adjacent label/value blocks are local. Never mask a following section.
-    if (!target || matches(target, skip + "," + headingSelector)) return;
-    if (Element.prototype.querySelector.call(target, "section,article," + headingSelector))
-      return;
-    // A heading followed by prose has weaker evidence than two field blocks.
-    if (matches(owner, headingSelector) && /\s/.test(content(target).trim())) return;
-    check(target);
+    const target = next(owner);
+    if (!usable(target)) return;
+    const loose = !matches(el, "label") && !label.colon;
+    // Neighbours in a menu are not pairs.
+    if (loose && closest(el, "a,button,nav,[role=navigation],[role=menu]")) return;
+    check(label, target, loose);
   }
 }
 
-// 777 <b>123</b> 456: each node is harmless, their inline sequence is not.
-function indexInline(el, mask, phrases) {
-  if (!read(el, "childElementCount") || matches(el, inline)) return;
-  let run = [],
-    size = 0;
-  function flush() {
-    if (run.length > 1) {
-      const text = run.map(({ data }) => data).join("");
-      // Keep node references only. Consumers must read the masked view after
-      // *all* label/value decisions, including labels later in document order.
-      if (/\bod\s/i.test(text)) {
+// Heslo: bluefox <b>lemonfox</b>, 777 <b>123</b> 456, od <b>200</b> do 400 Kč:
+// each node is harmless or meaningless alone, their inline sequence is not.
+// `from` is the element itself or its shadow root.
+function indexInline(el, from, guard, pairs, phrases) {
+  // Structured data is parsed as a whole. Never cut its source.
+  if (!read(from, "firstChild") || matches(el, nonText)) return;
+  let run = paragraph(),
+    before = null;
+  function flush(block) {
+    const current = run;
+    run = paragraph();
+    if (current.nodes) {
+      protect(current);
+      // A shadow host may already have been read inside its paragraph.
+      const fresh = current.parts.some(({ node }) => node && !phrases.has(node));
+      if (/\bod\s|\d\s*[-–—]\s*\d/i.test(current.text) && current.nodes > 1 && fresh) {
+        for (const { node } of current.parts) if (node) phrases.set(node, true);
         if (!phrases.has(el)) phrases.set(el, []);
-        phrases.get(el).push(run.map(({ node }) => node));
+        phrases.get(el).push(current.parts);
       }
-      if (/@|\d[^\d]*\d/.test(text))
-        for (const [start, end] of personalSpans(text)) {
-          const hit = run.filter(
-            ({ from, data }) =>
-              from < end && from + data.length > start && data.trim(),
-          );
-          if (hit.length < 2) continue;
-          for (const part of hit) {
-            (part.ranges ??= []).push([
-              Math.max(0, start - part.from),
-              Math.min(part.data.length, end - part.from),
-            ]);
-          }
-        }
     }
-    for (const { node, data, ranges } of run) {
-      if (!ranges) continue;
-      let value = "", cursor = 0;
-      for (const [start, end] of ranges.sort((a, b) => a[0] - b[0])) {
-        if (start >= cursor) value += data.slice(cursor, start) + marker;
-        cursor = Math.max(cursor, end);
+    if (current.text.trim()) {
+      // <div>Heslo:<div>x</div></div> and <div><p>Heslo:</p>x</div>
+      if (block) {
+        const label = labelIn(current.text);
+        if (
+          label?.colon &&
+          !matches(block, skip + "," + headingSelector) &&
+          !Element.prototype.querySelector.call(block, structure)
+        )
+          pairs.check(label, block);
       }
-      value += data.slice(cursor);
-      mask(node, value === marker ? undefined : value);
+      if (before && !isPrivate(before)) {
+        const label = labelOf(before);
+        if (label && (label.colon || matches(before, "summary")))
+          pairs.checkRun(label, current);
+      }
+      before = null;
     }
-    run = [];
-    size = 0;
+    if (block) before = block;
   }
+  function protect({ parts, elements, text, nodes }) {
+    const only = nodes === 1 && parts.find((p) => p.node).node;
+    // Sealing the same string gives the same answer. Differences come from
+    // several nodes and from line breaks that the page does not render.
+    if (only && !/[\t\n\r\f]|\s{2}/.test(only.data)) return;
+    let raw = "";
+    for (const part of parts) {
+      part.raw = raw.length;
+      raw += part.node ? part.node.data : text.slice(part.from, part.to);
+    }
+    const sealed = (hit, start, end) => {
+      if (hit.length !== 1) return false;
+      const [a, b] = local(hit[0], start, end);
+      return (
+        guard.hides(hit[0].node.data, a, b) &&
+        guard.hides(raw, hit[0].raw + a, hit[0].raw + b)
+      );
+    };
+    const current = { parts, elements, text };
+    for (const span of guard.runSpans(text))
+      pairs.project(current, span, (hit) => sealed(hit, span[0], span[1]));
+    // Content removed by CSS splits the source, but not what the reader sees.
+    if (nodes > 2) {
+      const shown = parts.filter(({ node }) => {
+        for (let n = node && parent(node); n && n !== el; n = parent(n))
+          if (getComputedStyle(n).display === "none") return false;
+        return true;
+      });
+      if (shown.length < parts.length) {
+        const view = paragraph();
+        for (const { node, from, to } of shown)
+          append(view, node, text.slice(from, to));
+        for (const span of guard.runSpans(view.text)) pairs.project(view, span);
+      }
+    }
+  }
+  // Follow the rendered tree: an inline component continues the sentence.
+  const childrenOf = (root) => {
+    if (root === from) return read(root, "childNodes");
+    const assigned = matches(root, "slot") && root.assignedNodes?.();
+    return assigned?.length ? assigned : read(read(root, "shadowRoot") ?? root, "childNodes");
+  };
   function visit(root) {
-    for (const node of read(root, "childNodes")) {
+    for (const node of childrenOf(root)) {
       const type = read(node, "nodeType");
-      // The block itself is public. Avoid climbing its ancestors for each node.
-      if (
-        privateRoots.has(node) ||
-        (type === Node.ELEMENT_NODE && matches(node, skip)) ||
-        (read(node, "assignedSlot") && isPrivate(node))
-      )
-        flush();
-      else if (type === Node.TEXT_NODE) {
-        run.push({ node, data: node.data, from: size });
-        size += node.data.length;
+      if (type === Node.TEXT_NODE) {
+        if (privateRoots.has(node) || (node.assignedSlot && isPrivate(node)))
+          append(run, null, " ");
+        else append(run, node, sourceText(node));
       } else if (type === Node.ELEMENT_NODE) {
-        if (matches(node, inline)) visit(node);
-        else if (matches(node, "br")) {
-          run.push({ node: null, data: " ", from: size });
-          size++;
-        } else flush();
+        // Form fields and masked elements keep their place, not their content.
+        const tag = read(node, "localName");
+        if (ignored.has(tag) || isGraphic(node)) continue;
+        if (
+          privateRoots.has(node) ||
+          (read(node, "assignedSlot") && isPrivate(node))
+        )
+          append(run, null, " ");
+        else if (tag === "br") append(run, null, "\n");
+        else if (isInline(node)) {
+          const own = run,
+            start = run.text.length;
+          visit(node);
+          if (run === own)
+            run.elements.push({ el: node, from: start, to: run.text.length });
+        } else flush(node);
       }
     }
   }
-  visit(el);
-  flush();
+  visit(from);
+  flush(null);
 }
 
 const regions = [
@@ -381,7 +614,7 @@ function markChanges(data, entries, history) {
   }
 }
 
-export function indexDOM(data) {
+export function indexDOM(data, guard) {
   // Chrome's isolated world lasts for the document. Only weak handles and compact change hints survive
   // a scan. No text, URLs, snapshots or page attributes are retained here.
   const key = Symbol.for("axo.collector.1.1.handles");
@@ -412,34 +645,26 @@ export function indexDOM(data) {
   const entries = [],
     byElement = new Map(),
     controlled = new Map();
-  const id = (el) => byElement.get(el)?.nodeId ?? null;
   const nodes = (data.nodes = {});
   const phrases = new WeakMap();
   let omitted = 0;
-  function mask(node, parentId, replacement) {
+  const id = (el) => byElement.get(el)?.nodeId ?? null;
+  function mask(node, replacement) {
     if (masked.has(node)) return;
+    const known = fragments.has(node);
     mark(node, replacement);
+    if (known) return;
     omitted++;
-    const owner = nodes[parentId];
+    const owner = nodes[id(parent(node))];
     if (owner) owner.omitted = (owner.omitted ?? 0) + 1;
   }
-  const nonEmpty = (el) => read(el, "textContent").trim();
-  function maskContents(el) {
-    for (const child of read(el, "childNodes"))
-      if (nonEmpty(child)) mask(child, id(el));
-  }
   function register(root, prefix, parentId, contact = false) {
-    let i = 0,
-      pending = null;
+    let i = 0;
     for (const el of read(root, "childNodes")) {
       const type = read(el, "nodeType");
       if (type === Node.TEXT_NODE) {
         if (el.assignedSlot && isPrivate(el.assignedSlot)) continue;
-        const value = el.data.trim();
-        if (!value) continue;
-        if (contact) mask(el, parentId);
-        else if (pending && isSecret(pending, value)) mask(el, parentId);
-        else pending = pendingLabel(el.data);
+        if (contact && el.data.trim()) mask(el);
         continue;
       }
       if (type !== Node.ELEMENT_NODE) continue;
@@ -451,14 +676,10 @@ export function indexDOM(data) {
         continue;
       }
       const property = propertyKind(el);
-      if (
-        property === "secret" ||
-        (pending && matches(el, inline) && isSecret(pending, nonEmpty(el)))
-      ) {
-        mask(el, parentId);
+      if (property === "secret") {
+        mask(el);
         continue;
       }
-      pending = null;
       // CSS can make script/style source participate in an ancestor's innerText.
       // Keep markup extraction (especially JSON-LD) independent of text evidence.
       if (matches(el, nonText)) {
@@ -486,16 +707,17 @@ export function indexDOM(data) {
       const shadow = read(el, "shadowRoot");
       const personal = contact || property === "contact";
       if (shadow) register(shadow, path + " › shadow", nodeId, personal);
-      const label = register(el, path, nodeId, personal);
-      pending = matches(el, inline) ? label : null;
+      register(el, path, nodeId, personal);
     }
-    return pending;
   }
   register(document, "", null);
+  const pairs = relations(guard, mask);
   for (const { el } of entries) {
     if (!omitted || !isPrivate(el)) {
-      pairedValue(el, maskContents);
-      indexInline(el, (node, value) => mask(node, id(parent(node)), value), phrases);
+      pairedValue(el, pairs);
+      const shadow = read(el, "shadowRoot");
+      if (shadow || !isInline(el)) indexInline(el, el, guard, pairs, phrases);
+      if (shadow) indexInline(el, shadow, guard, pairs, phrases);
     }
   }
   if (omitted) {

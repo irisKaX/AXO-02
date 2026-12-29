@@ -5,97 +5,47 @@
 // Names are classified by their words (x-api-key, userPassword, new_password),
 // numbers by their published structure (IBAN and card check digits). Neither an
 // exact list of names nor a loose pattern over a whole paragraph is sufficient.
+import {
+  classify as classifyName,
+  classifyLabel,
+  embedded as disclosed,
+  publicValue,
+  secretValue,
+  separateLine,
+} from "./labels.js";
+
 export const marker = "⟦AXO-skryto⟧";
+export const classify = (key) => classifyName(key, decode);
+export const sensitive = (key) => classify(key) !== "";
 const identifier =
   /^(?:sku|gtin\d*|productID|identifier|price|highPrice|lowPrice|mpn|isbn|assetId|id)$/i;
 const numericName = /(?:[_-]id|Id|ID|sku|ean|^v|^ver|timestamp)$/;
 
-// "strong" names always hide their value. "weak" ones are ordinary words too
-// (code, key, session): in prose the value itself must look like a credential.
-// "contact" values in prose are recognized by their own format.
-const strongName =
-  /token|passw(?:or)?d|heslo|passphrase|passcode|secret(?!ar)|jwt|credential|apikey|accesskey|privatekey|subscriptionkey|signingkey|encryptionkey|sess(?:ion)?(?:id|key)|authcode|authorization|csrf|xsrf|saml(?:response|request)|clientassertion|codeverifier|oauthverifier|verificationcode|securitycode|accesscode|onetimecode|pristupovykod|overovacikod|jednorazovykod|bezpecnostnikod|rodnecislo|birthnumber|cardnumber|cislokarty|^pwd$/;
-const weakWords = new Set(
-  "sid sig signature auth oauth otp totp cvv cvc iban session sessid pwd pass bearer".split(
-    " ",
-  ),
-);
-const weakNames = new Set(
-  "key code pin puk pinkod pukkod ticket nonce cookie setcookie login username loginhint".split(
-    " ",
-  ),
-);
-const contactNames =
-  /^(?:(?:user|contact|customer|kontaktni)?(?:email|mail|phone|telephone|telefon|mobile|mobil|tel|msisdn|fax)(?:number|address|cislo)?|faxnumber)$/;
-const classes = new Map();
-export function classify(key) {
-  if (classes.has(key)) return classes.get(key);
-  // Brackets delimit path components. Classify them independently (including
-  // weak names like pin) without concatenating unrelated parent and child keys.
-  const path = key.includes("%") ? decode(key) : key;
-  if (path.includes("[") || path.includes("]")) {
-    const kinds = path.split(/[\[\]]/).filter(Boolean).map(classify);
-    return ["strong", "weak", "contact"].find((k) => kinds.includes(k)) || "";
+// Runs of spaces read as one. `map` leads back to the source positions.
+export function collapse(text, space = false) {
+  if (!space && !/[^\S\n]{2}/.test(text)) return { text, map: null };
+  let result = "";
+  const map = [];
+  for (let i = 0; i < text.length; i++) {
+    const blank = text[i] !== "\n" && /\s/.test(text[i]);
+    if (blank && space) continue;
+    space = blank;
+    result += text[i];
+    map.push(i);
   }
-  const words = path
-    .normalize("NFKD")
-    .replace(/\p{M}|[\t\r\n]/gu, "")
-    .replace(/([a-z\d])([A-Z])/g, "$1 $2")
-    .toLowerCase()
-    .split(/[^a-z\d]+/)
-    .map((w) => w.replace(/\d+$/, ""))
-    .filter(Boolean);
-  const name = words.join("");
-  const result =
-    strongName.test(name) || words.includes("pwd")
-      ? "strong"
-      : weakNames.has(name) || words.some((w) => weakWords.has(w))
-        ? "weak"
-        : contactNames.test(name)
-          ? "contact"
-          : "";
-  if (classes.size < 5000) classes.set(key, result);
-  return result;
-}
-export const sensitive = (key) => classify(key) !== "";
-
-// Classify the end of a human label. "Heslo roku" is not a password label,
-// "Uživatelské heslo" and "Přístupový kód" are.
-export function classifyLabel(text) {
-  const words = text
-    .trim()
-    .split(/[ \u00a0]+/)
-    .slice(-2);
-  // "Vaše heslo je: …"
-  if (words.length > 1 && /^(?:je|zní|is)$/i.test(words[1])) words.pop();
-  const last = classify(words.at(-1));
-  if (last === "strong" || words.length < 2) return last;
-  return classify(words.join("")) === "strong" &&
-    !strongName.test(words[0].toLowerCase())
-    ? "strong"
-    : last || (/^p(?:in|uk) k[oó]d$/i.test(words.join(" ")) ? "weak" : "");
-}
-
-export function secretValue(text, name = "") {
-  const token = text.trim();
-  if (!token || /\s/.test(token)) return false;
-  if (/^(?:p(?:in|uk)(?: k[oó]d)?|otp|totp|code|cvv|cvc)$/i.test(name.trim()))
-    if (/^\d{3,}$/.test(token)) return true;
-  return (
-    (token.length >= 6 && /\p{L}/u.test(token) && /\d/.test(token)) ||
-    (token.length >= 20 && !/^https?:/i.test(token)) ||
-    (token.length >= 6 && token.includes("_"))
-  );
+  return { text: result, map };
 }
 
 const separator = String.raw`(?:[ ./\u00a0\u2009\u2010-\u2014\u202f-]|&nbsp;|&#160;)`;
+// Markup can glue a number to the preceding currency: 199 Kč<a>777 123 456</a>.
+const glued = String.raw`(?<=Kč|CZK|EUR|korun)`;
 const phone = new RegExp(
-  String.raw`(?<![\p{L}\d]|\d[.,])(?:(?:\+|00)42[01]${separator}?|42[01](?=\d{9}))?` +
+  String.raw`(?:(?<![\p{L}\d]|\d[.,])|${glued})(?:(?:\+|00)42[01]${separator}?|42[01](?=\d{9}))?` +
     String.raw`(?:[2-9]\d{2}${separator}?\d{3}${separator}?\d{3}|[2-9]\d{2}(${separator})\d{2}\1\d{2}\1\d{2})(?!\d)`,
   "gu",
 );
 const international = new RegExp(
-  String.raw`(?<![\p{L}\d])\+[1-9]\d{0,2}(?:${separator}{0,2}\(?\d{1,4}\)?){2,8}(?!\d)`,
+  String.raw`(?:(?<![\p{L}\d])|${glued})\+[1-9]\d{0,2}(?:${separator}{0,2}\(?\d{1,4}\)?){2,8}(?!\d)`,
   "gu",
 );
 const email =
@@ -111,8 +61,10 @@ const opaque =
   /(?<![\w-])eyJ[\w-]{6,}\.[\w-]{6,}(?:\.[\w-]*)?|\b(?:AKIA|ASIA)[\dA-Z]{16}\b|\bgh[pousr]_\w{20,}|\bxox[abprs]-[\w-]{10,}|\bsk[-_](?:live|test|ant|proj)[-_][\w-]{10,}|\bAIza[\w-]{30,}/g;
 const quantity =
   /^(?:\s|&nbsp;)*(?:Kč|CZK|€|EUR|korun|[kMGT]?b(?:it)?\/s|[kMGT]bps|[KMGT]B\b|mAh|mm\b|cm\b|km\b|px\b|kg\b|ks\b|Hz\b)/i;
+// "Kč 777 123 456" is an amount. In "199 Kč 777 123 456" the currency already
+// belongs to the preceding amount and says nothing about the next number.
 const labelledNumber =
-  /(?:\b(?:sku|id|ean|asset|isbn|gtin|model)\s*[:#-]?|Kč|CZK|€|EUR)\s*$/i;
+  /(?:\b(?:sku|id|ean|asset|isbn|gtin|model)\s*[:#-]?|(?<!\d(?:[.,][-–—])?\s*)(?:Kč|CZK|€|EUR))\s*$/i;
 
 function iban(text) {
   const plain = text.replace(/\s/g, "").toUpperCase();
@@ -183,7 +135,8 @@ export function personalSpans(text, { phones = true, numbers = true } = {}) {
   }
   for (const m of text.matchAll(birth)) push(m.index, m[0].length);
   if (!phones) return spans;
-  for (const m of text.matchAll(phone)) {
+  phone.lastIndex = 0;
+  for (let m; (m = phone.exec(text)); ) {
     const before = text.slice(Math.max(0, m.index - 32), m.index);
     const after = text.slice(m.index + m[0].length, m.index + m[0].length + 24);
     if (
@@ -192,6 +145,8 @@ export function personalSpans(text, { phones = true, numbers = true } = {}) {
       !/^\.(?:jpg|jpeg|png|gif|webp|svg|avif)\b/i.test(after)
     )
       push(m.index, m[0].length);
+    // "€299 777 123 456": a rejected amount must not consume the number.
+    else phone.lastIndex = m.index + 3;
   }
   for (const m of text.matchAll(international)) {
     const count = m[0].replace(/\D/g, "").length;
@@ -229,21 +184,46 @@ function decode(value) {
 // JSON quote. Inspect a bounded window so long documents stay linear.
 const nameBefore =
   /((?:[\p{L}\p{M}\p{N}_.$-]{1,60}[ \u00a0])?[\p{L}\p{M}\p{N}_.$-]{1,60}(?:\[[^\[\]\n]{0,60}\])*)\)?(\\*["'])?([ \t\u00a0]*)$/u;
-export function labelBefore(text, at) {
-  const match = text.slice(Math.max(0, at - 130), at).match(nameBefore);
-  return (
-    match && {
-      name: match[1],
-      quoted: Boolean(match[2]),
-      spaced: Boolean(match[3]),
-      kind: classifyLabel(match[1]),
-    }
-  );
+function labelBefore(text, at) {
+  const window = text.slice(Math.max(0, at - 130), at);
+  const match = window.match(nameBefore);
+  if (!match) return null;
+  // The whole phrase up to the previous sentence: "Cena za milion tokenů" or
+  // "Heslo k síti Wi-Fi" cannot be understood from the last two words.
+  const phrase = match[2]
+    ? match[1]
+    : window
+        .split(/[.!?;,|"“”„](?=\s)|[\r\n<>{}]/)
+        .at(-1)
+        .trim()
+        .split(/\s+/)
+        .slice(-8)
+        .join(" ");
+  const kind = classifyLabel(match[1]) || classifyLabel(phrase);
+  return {
+    name: match[1],
+    phrase,
+    quoted: Boolean(match[2]),
+    spaced: Boolean(match[3]),
+    kind,
+  };
 }
 
-function labelSpans(text, remember) {
+// How line breaks in the text relate to the source:
+//   run     one paragraph of the page. Every line break is a real <br>.
+//   layout  text assembled by the browser from blocks. Label/value pairs were
+//           already decided on the DOM. A line break may separate two blocks.
+//   string  an attribute, metadata or structured data. No other evidence exists.
+const numbered = /(?:číslo|cislo|number|karty)$/i;
+function labelSpans(text, remember, mode = "string") {
   const spans = [];
   let covered = 0;
+  const hide = (start, end, name) => {
+    const value = text.slice(start, end);
+    if (!value.includes(marker))
+      for (const [word] of value.matchAll(/[^\s"'\\<>]+/g)) remember(word, name);
+    spans.push([start, end, marker, true]);
+  };
   for (const { index: at, 0: operator } of text.matchAll(/[:=：＝]/g)) {
     if (at < covered) continue;
     if (text.startsWith("://", at)) continue;
@@ -253,44 +233,62 @@ function labelSpans(text, remember) {
     const start = at + 1 + gap[0].length;
     const strict =
       label.quoted || (operator === "=" && !label.spaced && !gap[1]);
+    const below = /[\r\n]/.test(gap[1]);
     if (label.kind === "strong") {
       // Where a delimiter is ambiguous, protect the rest of the line. In HTML
       // source the element boundary is reliable.
-      let end = text.slice(start).search(/[\r\n]|<\/|<br/i);
-      end = end < 0 ? text.length : start + end;
+      const lineEnd = (from) => {
+        const at = text.slice(from).search(/[\r\n]|<\/|<br/i);
+        return at < 0 ? text.length : from + at;
+      };
+      let end = lineEnd(start);
       const value = text.slice(start, end);
-      // A heading followed by a paragraph is not a label with its value.
-      if (/[\r\n]/.test(gap[1]) && /\s/.test(value.trim())) continue;
       if (!value.trim() || value.trim() === marker) continue;
-      // "1M tokenů: 10 Kč" and "Victoria's Secret: parfém" are product text.
-      if (
-        !strict &&
-        /(?:^|[ \u00a0])(?:token\p{L}*|secrets?|credentials?)$/iu.test(
-          label.name,
-        ) &&
-        /\d\s*(?:Kč|CZK|€|EUR)/.test(value) &&
-        !secretValue(value.trim().split(/\s/)[0], label.name)
-      )
+      // The digits after "Číslo karty:" were already hidden on the DOM.
+      if (numbered.test(label.name) && value.startsWith(marker)) continue;
+      if (below && mode === "layout" && /\s/.test(value.trim())) continue;
+      // "Heslo:<br>Tarif Komfort 199 Kč" is an empty label and another line.
+      if (below && separateLine(value)) {
+        for (const [a, b] of disclosed(value)) hide(start + a, start + b, label.name);
         continue;
-      if (!value.includes(marker))
-        remember(value.match(/^[^\s"'\\<>]*/)[0], label.name);
-      spans.push([start, end]);
+      }
+      if (!strict && publicValue(label.phrase, value)) {
+        for (const [a, b] of disclosed(value)) hide(start + a, start + b, label.name);
+        covered = end;
+        continue;
+      }
+      // A value may continue below. Stop at an empty line or at own content.
+      while (mode === "run" && text[end] === "\n") {
+        const next = lineEnd(end + 1);
+        const line = text.slice(end + 1, next);
+        if (!line.trim() || separateLine(line)) break;
+        end = next;
+      }
+      // A card or birth number ends with its last digit. Text may follow.
+      const digits =
+        numbered.test(label.name) &&
+        text.slice(start, end).match(/^\d(?:\s{0,3}[/-]?\s?\d){7,}(?![\p{L}\d])/u);
+      if (digits) end = start + digits[0].length;
+      hide(start, end, label.name);
       covered = end;
       continue;
     }
+    const pin = /^p(?:in|uk)(?: k[oó]d)?$/i.test(label.name.trim());
     const value = text
       .slice(start)
-      .match(/^[^\s"'\\<>&]*/)[0]
+      .match(pin ? /^(?:\d(?: ?\d)+|[^\s"'\\<>&]*)/ : /^[^\s"'\\<>&]*/)[0]
       .replace(/[.,;:!?)]+$/, "");
     if (!value || value.startsWith(marker)) continue;
     if (
       strict ||
       (label.kind === "weak" &&
-        !/[\r\n]/.test(gap[1]) &&
-        secretValue(value, label.name))
+        (!below || mode === "run") &&
+        secretValue(value, label.name) &&
+        // "Code: 199 Kč" is an offer, not a one-time code.
+        !quantity.test(text.slice(start + value.length)))
     ) {
       remember(value, label.name);
-      spans.push([start, start + value.length]);
+      spans.push([start, start + value.length, marker, label.kind === "weak"]);
     }
   }
   return spans;
@@ -449,7 +447,8 @@ const embedded =
   /(?<=url\(")data:(?:[^"\\]|\\.)*|(?<=url\(')data:(?:[^'\\]|\\.)*|\bdata:[\w.+-]+\/[\w.+-]+[;,][^\s"'<>)]*|\bhttps?:\/\/[^\s"'<>()\\]+|(?<=^|[\s"'(,])(?:\.{0,2}\/|\?)[^\s"'<>()\\]+/giu;
 
 // Return replacement ranges of a string that may mix prose, markup and URLs.
-function textSpans(text, remember, identifiers) {
+// The fourth item marks a labelled credential (as opposed to a contact).
+function textSpans(text, remember, identifiers, mode, inTag) {
   const result = [],
     addresses = [];
   for (const m of text.matchAll(embedded)) {
@@ -459,33 +458,92 @@ function textSpans(text, remember, identifiers) {
       : sanitizeURL(m[0], remember);
     if (safe === null) continue;
     addresses.push([m.index, end]);
-    if (safe !== m[0]) result.push([m.index, end, safe]);
+    if (safe !== m[0]) result.push([m.index, end, safe, false]);
   }
   const outside = ([start]) =>
     !addresses.some(([from, to]) => start >= from && start < to);
+  let labelled = labelSpans(text, remember, mode);
+  if (inTag) labelled = labelled.filter(([start]) => inTag(start));
+  // A single <br> may split a number, it does not end it.
+  const line = mode === "run" ? text.replace(/\n/g, " ") : text;
+  const view = collapse(line);
+  const source = ([a, b]) => (view.map ? [view.map[a], view.map[b - 1] + 1] : [a, b]);
   for (const span of [
-    ...labelSpans(text, remember),
-    ...schemeSpans(text),
-    ...personalSpans(text, { phones: !identifiers, numbers: !identifiers }),
+    ...labelled,
+    ...schemeSpans(line),
+    ...personalSpans(view.text, { phones: !identifiers, numbers: !identifiers }).map(source),
   ])
-    if (outside(span)) result.push([...span, marker]);
-  result.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+    if (outside(span)) result.push([span[0], span[1], marker, Boolean(span[3])]);
+  return merge(result);
+}
+function merge(spans) {
+  spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
   const merged = [];
-  for (const span of result) {
+  for (const span of spans) {
     const last = merged.at(-1);
     if (!last || span[0] >= last[1]) merged.push(span);
     else {
       last[1] = Math.max(last[1], span[1]);
       last[2] = marker;
+      last[3] ||= span[3];
     }
   }
   return merged;
 }
 
-function redactText(text, remember, identifiers) {
+// HTML inside a string (an FAQ answer in JSON-LD) splits labels, values and
+// numbers just like nodes on the page do. Read it the same way: as the text of
+// its paragraphs, with every character mapped back to the source.
+const tags =
+  /<\/?([a-z][\w:-]*)(?:\s[^<>]*)?\/?>|<!--[^<>]*-->|&(?:nbsp|#160);/gi;
+const phrasing =
+  /^(?:span|strong|b|em|i|label|code|kbd|samp|a|small|u|s|ins|del|mark|sub|sup|abbr|data|font|bdi|bdo|q|cite|var|time|output|wbr|img|tt|big)$/i;
+function markupSpans(text, found, remember) {
+  let flat = "",
+    from = 0;
+  const starts = [];
+  const put = (value, at, step) => {
+    for (let i = 0; i < value.length; i++) starts.push(at + i * step);
+    flat += value;
+  };
+  for (const m of found) {
+    put(text.slice(from, m.index).replace(/[\t\n\r\f]/g, " "), from, 1);
+    from = m.index + m[0].length;
+    if (m[0][0] === "&") put("\u00a0", m.index, 0);
+    else if (/^br$/i.test(m[1] ?? "")) put("\n", m.index, 0);
+    else if (m[1] && !phrasing.test(m[1])) put("\n\n", m.index, 0);
+  }
+  put(text.slice(from).replace(/[\t\n\r\f]/g, " "), from, 1);
+  const result = [];
+  for (const [a, b, , secret] of textSpans(flat, remember, false, "run")) {
+    // Keep the tags themselves, hide only the text between them.
+    let start = starts[a];
+    const end = starts[b - 1] + 1;
+    for (const m of found) {
+      if (m.index + m[0].length <= start || m[0][0] === "&") continue;
+      if (m.index >= end) break;
+      if (text.slice(start, m.index).trim()) result.push([start, m.index, marker, secret]);
+      start = m.index + m[0].length;
+    }
+    if (text.slice(start, end).trim()) result.push([start, end, marker, secret]);
+  }
+  return result;
+}
+
+function redactText(text, remember, identifiers, mode) {
   let result = "",
     from = 0;
-  const spans = textSpans(text, remember, identifiers);
+  const found =
+    !identifiers && /<[a-z!/]/i.test(text) ? [...text.matchAll(tags)] : [];
+  const isMarkup = found.some((m) => m[0][0] === "<");
+  const spans = !isMarkup
+    ? textSpans(text, remember, identifiers, mode)
+    : merge([
+        ...textSpans(text, remember, identifiers, mode, (at) =>
+          found.some((m) => m.index < at && at < m.index + m[0].length),
+        ),
+        ...markupSpans(text, found, remember),
+      ]);
   for (const [start, end, value] of spans) {
     result += text.slice(from, start) + value;
     from = end;
@@ -497,8 +555,8 @@ function redactText(text, remember, identifiers) {
     /^data:/i.test(part) ? "" : part,
   );
   const plain = decode(rest);
-  if (plain !== rest && textSpans(plain, remember, identifiers).length)
-    return { value: marker, spans: [[0, text.length, marker]] };
+  if (plain !== rest && textSpans(plain, remember, identifiers, mode).length)
+    return { value: marker, spans: [[0, text.length, marker, true]] };
   return { value: result, spans };
 }
 
@@ -540,16 +598,18 @@ export function privacy() {
   }
 
   // Price extraction and sealing read the same strings.
-  const ranges = new Map(),
+  // Text of the page and standalone strings differ only in what a line break means.
+  const ranges = { layout: new Map(), string: new Map() },
     cache = new Map();
-  function redacted(text) {
-    if (!ranges.has(text)) ranges.set(text, redactText(text, remember, false));
-    return ranges.get(text);
+  function redacted(text, mode = "layout") {
+    const known = ranges[mode];
+    if (!known.has(text)) known.set(text, redactText(text, remember, false, mode));
+    return known.get(text);
   }
-  function clean(text, id = false, address = false) {
+  function clean(text, id = false, address = false, mode = "string") {
     if (!text || !candidate.test(text)) return text;
     if (id && /^[-+\d\s.,]+$/.test(text)) return text;
-    const key = (id ? "i" : "") + (address ? "u" : "") + ":" + text;
+    const key = mode[0] + (id ? "i" : "") + (address ? "u" : "") + ":" + text;
     if (cache.has(key)) return cache.get(key);
     let value = null;
     if (/^\s*data:/i.test(text)) {
@@ -562,14 +622,22 @@ export function privacy() {
       (urlLike.test(text) && !/\s/.test(text) && !text.includes("<"))
     )
       value = sanitizeURL(text, remember);
-    value ??= (id ? redactText(text, remember, true) : redacted(text)).value;
+    value ??= (
+      id ? redactText(text, remember, true, mode) : redacted(text, mode)
+    ).value;
     cache.set(key, value);
     return value;
   }
 
+  // {"Cena za token": "5 Kč"}. Machine names keep the unconditional rule.
+  const isUnit = (key, value) =>
+    /\s/.test(key) &&
+    typeof value !== "object" &&
+    classify(key) === "strong" &&
+    publicValue(key, String(value));
   // Copy decoded JSON: property names can be personal data as well.
   function typed(value, key, state) {
-    if (sensitive(key) && value !== null && value !== "") {
+    if (sensitive(key) && value !== null && value !== "" && !isUnit(key, value)) {
       state.redacted = true;
       state.properties += properties(value);
       return remember(value, key);
@@ -582,6 +650,12 @@ export function privacy() {
     if (!value || typeof value !== "object") return value;
     if (Array.isArray(value)) return value.map((v) => typed(v, "", state));
     const names = new Set();
+    // schema.org PropertyValue: the label is a value of its own.
+    const labelled =
+      typeof value.name === "string" &&
+      ["string", "number"].includes(typeof value.value) &&
+      classifyLabel(value.name) === "strong" &&
+      !publicValue(value.name, String(value.value));
     return Object.fromEntries(
       Object.entries(value).map(([name, v]) => {
         state.properties++;
@@ -593,7 +667,7 @@ export function privacy() {
             safe = base + " " + i;
         }
         names.add(safe);
-        return [safe, typed(v, name, state)];
+        return [safe, typed(v, labelled && name === "value" ? "password" : name, state)];
       }),
     );
   }
@@ -630,7 +704,8 @@ export function privacy() {
     // Traverse shared objects once. Queue source strings so that an earlier
     // text copy can be protected after a later URL labels the same credential.
     const pending = [];
-    function walk(obj) {
+    const standalone = new Set(["meta", "images", "imageValues", "links", "blocks"]);
+    function walk(obj, mode) {
       if (visited.has(obj)) return;
       visited.add(obj);
       for (const [key, val] of Object.entries(obj)) {
@@ -653,16 +728,17 @@ export function privacy() {
           const address =
             ((key === "raw" || key === "url") && "url" in obj && val !== "") ||
             (key === "href" && "targetId" in obj);
-          const safe = clean(val, Boolean(numeric), address);
+          const safe = clean(val, Boolean(numeric), address, mode);
           if (safe !== val) {
             obj[key] = safe;
             applied = true;
           }
           if (safe.length >= 6) pending.push([obj, key]);
-        } else if (val && typeof val === "object") walk(val);
+        } else if (val && typeof val === "object")
+          walk(val, obj === data && standalone.has(key) ? "string" : mode);
       }
     }
-    walk(data);
+    walk(data, "layout");
     function copies(text) {
       for (const secret of secrets)
         if (text.includes(secret)) text = text.replaceAll(secret, marker);
@@ -694,13 +770,27 @@ export function privacy() {
     };
     return data;
   }
-  // Prices must come from a range that remains public.
-  function isPublic(text, start, length) {
-    return !redacted(text).spans.some(
-      ([from, to]) => start < to && start + length > from,
-    );
+  // Prices must come from a range that remains public. Replace hidden parts by
+  // characters that are neither digits nor letters and keep every position.
+  function visibleText(text) {
+    if (!candidate.test(text)) return text;
+    let result = "",
+      cursor = 0;
+    for (const [from, to] of redacted(text).spans) {
+      result += text.slice(cursor, from) + "\ufffc".repeat(to - from);
+      cursor = to;
+    }
+    return result + text.slice(cursor);
   }
-  return { seal, addressId, remember, isPublic };
+  // One paragraph of the page as [start, end, isCredential] ranges.
+  const runSpans = (text) =>
+    candidate.test(text)
+      ? textSpans(text, remember, false, "run").map(([a, b, , secret]) => [a, b, secret])
+      : [];
+  // Does sealing this string on its own already hide the range?
+  const hides = (text, start, end) =>
+    redacted(text).spans.some(([from, to]) => from <= start && to >= end);
+  return { seal, addressId, remember, visibleText, runSpans, hides };
 }
 function properties(value) {
   if (!value || typeof value !== "object") return 0;

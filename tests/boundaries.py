@@ -6,6 +6,7 @@ Values are synthetic. The exact shipped bundle runs in Chromium's isolated world
 """
 import itertools
 import json
+import random
 import re
 import shutil
 import subprocess
@@ -241,7 +242,9 @@ class Boundaries(unittest.TestCase):
         answer = "Nové vám <b>nastavíme</b> na <a href=/p>prodejně</a> za <strong>50 Kč</strong>."
         for pair in self.pairs:
             with self.subTest(pair=pair):
-                d = self.scan(pair.format("Zapomenuté heslo", answer), show=(ANSWER,), prices=["50"])
+                # A dd is recorded by its direct fragments, other containers as a whole.
+                show = ("Nové vám", "nastavíme", "50 Kč") if "<dd>" in pair else (ANSWER,)
+                d = self.scan(pair.format("Zapomenuté heslo", answer), show=show, prices=["50"])
                 self.assertFalse(d["redaction"]["applied"])
                 self.assertEqual([x["text"] for x in d["links"]], ["prodejně"])
 
@@ -379,6 +382,55 @@ class Boundaries(unittest.TestCase):
         ):
             with self.subTest(html=html):
                 self.scan(html, prices=prices)
+
+    # Invariant ----------------------------------------------------------
+    sentences = (
+        ("Heslo: bluefox lemonfox", SECRETS, []),
+        ("Uživatelské heslo k síti Wi-Fi: bluefox a b lemonfox", SECRETS, []),
+        ("Tarif Komfort za 199 Kč 777 123 456 dnes", (PHONE,), ["199"]),
+        ("Cena 1 299 Kč, tel. +420 777 123 456", (PHONE,), ["1299"]),
+        ("Pište na bluefox@lemonfox.cz a volejte, cena 99 Kč", SECRETS, ["99"]),
+        ("Cena za token: 5 Kč a počet tokenů: 1000", (), ["5"]),
+        ("Zapomenuté heslo: " + ANSWER, (), ["50"]),
+        ("Cena od 200 do 400 Kč nebo samostatně 400 Kč", (), [("200", "400", "CZK"), "400"]),
+        ("API token: 482913", ("482913",), []),
+        ("Číslo karty: 4111 1111 1111 1111 a cena 199 Kč", ("4111", "1111"), ["199"]),
+    )
+
+    def test_markup_never_changes_the_decision(self):
+        """Split the same sentence at random. Text, masks and prices must not move."""
+        rng = random.Random(114)
+        tags = ("b", "span", "i", "a href=/k", "font", "bdi", "em", "x-part", "time")
+
+        # A number split by markup is ambiguous (<s>599</s><b>399 Kč</b> are two
+        # amounts). Keep it whole. Phones, cards and words are split anywhere.
+        units = re.compile(r"\d[\d ]*(?= Kč)|.")
+
+        def source(unit):
+            return "".join(rng.choice((" ", "\n", "\n  ")) if c == " " and rng.random() < 0.4 else c for c in unit)
+
+        def markup(items, depth=0):
+            result, at = "", 0
+            while at < len(items):
+                part = items[at:at + rng.randint(1, 9)]
+                at += len(part)
+                nested = depth < 2 and rng.random() < 0.3
+                part = markup(part, depth + 1) if nested else "".join(map(source, part))
+                if rng.random() < 0.5:
+                    tag = rng.choice(tags)
+                    part = f"<{tag}>{part}</{tag.split()[0]}>"
+                result += part + ("<!-- x -->" if rng.random() < 0.1 else "")
+            return result
+
+        for text, hide, prices in self.sentences:
+            plain = re.sub(r"\s+", " ", texts(self.scan(f"<p>{text}</p>", hide=hide, prices=prices))[0]).strip()
+            for wrap in ("<p>{}</p>", "<table><tr><td>{}</td></tr></table>", "<ul><li>{}</li></ul>", "<p hidden>{}</p>"):
+                for _ in range(12):
+                    html = wrap.format(markup(units.findall(text)))
+                    with self.subTest(html=html):
+                        d = self.scan(html, hide=hide, prices=prices)
+                        whole = max((re.sub(r"\s+", " ", t).strip() for t in texts(d)), key=len)
+                        self.assertEqual(whole.replace(" ", ""), plain.replace(" ", ""))
 
     # Combinations -------------------------------------------------------
     combined = (
