@@ -12,11 +12,11 @@ Všech deset nálezů je opravených a hlídaných testem. Připraveno k nezávi
 
 ```
 git checkout 3fed0475039405519f9ffabd759574a4897ff936
-npm ci && npm ci --prefix tests/reference
+npm ci && npm install --no-package-lock --prefix tests/reference
 npm run check:final -- --out /tmp/axo
 ```
 
-S `--offline` vynechá živý web. Kód 0 úspěch, 1 chyba, 2 nečistý strom, 3 něco nešlo změřit. Potřebuje Python s Playwrightem a Chrome, jiný zadáte přes `AXO_CHROMIUM`.
+S `--offline` vynechá živý web. Kód 0 úspěch, 1 chyba, 2 nečistý strom, 3 něco nešlo změřit. Ověřeno i z čistého klonu (`--offline`, kód 0, stejný ZIP). Potřebuje příkaz `python` s Playwrightem a Chrome, jiný zadáte přes `AXO_CHROMIUM`.
 
 ## Nálezy 01–10
 
