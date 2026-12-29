@@ -856,6 +856,22 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .ht-code pre:before{content:'1';color:#a59fba;user-select:none;border-right:1px solid #ffffff20;padding-right:15px}
 .ht-code .br{color:#c6bedc}.ht-code .tn{color:#ff97bc}.ht-code .attr{color:#c6acff}
 @media(max-width:650px){.ht-code{margin-inline:0}.ht-code pre{padding:10px;gap:8px;font-size:13px}.ht-code pre:before{padding-right:7px}.ht-code .ht-code-top{padding:6px 8px;gap:6px}.ht-code-top button{padding:5px;flex:none}}
+</style><style>
+#lk-results th:last-child{width:192px}
+#lk-results .lk-acts{grid-template-columns:repeat(5,31px)}
+#lk-results .lk-acts [data-action=detail]{grid-column:5}
+#lk-results .lk-acts [data-action=detail]:first-child{grid-column:1}
+#lk-results .lk-acts:has([data-action=detail]:first-child){grid-template-columns:repeat(3,31px)}
+#lk-results [data-action=source][aria-expanded=true]{background:#eee8ff;color:#6332d4}
+#lk-results tr.lk-snippet{display:table-row;height:auto;cursor:auto;border:0}
+#lk-results tr.lk-snippet td{padding:0 12px 12px;display:table-cell}
+#lk-screen .ht-code{margin:0;text-align:left;white-space:normal}
+#lk-screen .ht-code pre{margin:0;border-radius:0;font:14px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#lk-screen .ht-code code{white-space:pre-wrap;overflow-wrap:anywhere;color:#f4f1ff}
+#lk-screen .ht-code .val{color:#abe3af}
+#lk-screen .ht-code .ht-code-top button{white-space:nowrap;color:#ece8ff;background:transparent;border:0}
+#lk-screen .ht-code .ht-code-top button:hover{background:#ffffff20}
+@media(max-width:650px){#lk-results tr.lk-snippet,#lk-results tr.lk-snippet td{display:block;padding:0 0 6px}#lk-screen .ht-code pre{font-size:12px}#lk-results .lk-acts{gap:0;grid-template-columns:repeat(5,29px)}}
 </style><script>
 /* Lucide icons 0.468.0
 ISC License
@@ -876,7 +892,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
 // Links in prototype 27. Deterministic examples only. No requests are made by the checker.
 const axoLinks = (() => {
-  const paths = {download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',code:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',"link-2": "<path d=\"M9 17H7A5 5 0 0 1 7 7h2\" />  <path d=\"M15 7h2a5 5 0 1 1 0 10h-2\" />  <line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\" />", "arrow-up-right": "<path d=\"M7 7h10v10\" />  <path d=\"M7 17 17 7\" />", "hash": "<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\" />  <line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\" />  <line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\" />  <line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\" />", "phone": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\" />", "mail": "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />  <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" />", "mouse-pointer-click": "<path d=\"M14 4.1 12 6\" />  <path d=\"m5.1 8-2.9-.8\" />  <path d=\"m6 12-1.9 2\" />  <path d=\"M7.2 2.2 8 5.1\" />  <path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\" />", "unlink": "<path d=\"m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71\" />  <path d=\"m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71\" />  <line x1=\"8\" x2=\"8\" y1=\"2\" y2=\"5\" />  <line x1=\"2\" x2=\"5\" y1=\"8\" y2=\"8\" />  <line x1=\"16\" x2=\"16\" y1=\"19\" y2=\"22\" />  <line x1=\"19\" x2=\"22\" y1=\"16\" y2=\"16\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" />  <path d=\"m9 12 2 2 4-4\" />", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\" />  <path d=\"m15 9-6 6\" />  <path d=\"m9 9 6 6\" />", "corner-up-right": "<polyline points=\"15 14 20 9 15 4\" />  <path d=\"M4 20v-7a4 4 0 0 1 4-4h12\" />", "circle-dashed": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" />  <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" />  <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" />  <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" />  <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" />  <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" />  <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" />  <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />  <path d=\"M12 9v4\" />  <path d=\"M12 17h.01\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" />  <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "external-link": "<path d=\"M15 3h6v6\" />  <path d=\"M10 14 21 3\" />  <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />", "list": "<path d=\"M3 12h.01\" />  <path d=\"M3 18h.01\" />  <path d=\"M3 6h.01\" />  <path d=\"M8 12h13\" />  <path d=\"M8 18h13\" />  <path d=\"M8 6h13\" />", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />", "sliders-horizontal": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" />  <line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" />  <line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" />  <line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" />  <line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" />  <line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" />  <line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" />  <line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" />  <line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" />", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />  <path d=\"M3 3v5h5\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" />  <path d=\"m21 21-4.3-4.3\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" />  <path d=\"M19 12H5\" />", "x": "<path d=\"M18 6 6 18\" />  <path d=\"m6 6 12 12\" />", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\" />  <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" />  <path d=\"M2 12h20\" />", "locate-fixed": "<line x1=\"2\" x2=\"5\" y1=\"12\" y2=\"12\" />  <line x1=\"19\" x2=\"22\" y1=\"12\" y2=\"12\" />  <line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"5\" />  <line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\" />  <circle cx=\"12\" cy=\"12\" r=\"7\" />  <circle cx=\"12\" cy=\"12\" r=\"3\" />", "flask-conical": "<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\" />  <path d=\"M6.453 15h11.094\" />  <path d=\"M8.5 2h7\" />", "square": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />", "rotate-cw": "<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\" />  <path d=\"M21 3v5h-5\" />", "circle-play": "<circle cx=\"12\" cy=\"12\" r=\"10\" />  <polygon points=\"10 8 16 12 10 16 10 8\" />"};
+  const paths = {panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',code:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',"link-2": "<path d=\"M9 17H7A5 5 0 0 1 7 7h2\" />  <path d=\"M15 7h2a5 5 0 1 1 0 10h-2\" />  <line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\" />", "arrow-up-right": "<path d=\"M7 7h10v10\" />  <path d=\"M7 17 17 7\" />", "hash": "<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\" />  <line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\" />  <line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\" />  <line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\" />", "phone": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\" />", "mail": "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />  <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" />", "mouse-pointer-click": "<path d=\"M14 4.1 12 6\" />  <path d=\"m5.1 8-2.9-.8\" />  <path d=\"m6 12-1.9 2\" />  <path d=\"M7.2 2.2 8 5.1\" />  <path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\" />", "unlink": "<path d=\"m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71\" />  <path d=\"m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71\" />  <line x1=\"8\" x2=\"8\" y1=\"2\" y2=\"5\" />  <line x1=\"2\" x2=\"5\" y1=\"8\" y2=\"8\" />  <line x1=\"16\" x2=\"16\" y1=\"19\" y2=\"22\" />  <line x1=\"19\" x2=\"22\" y1=\"16\" y2=\"16\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" />  <path d=\"m9 12 2 2 4-4\" />", "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\" />  <path d=\"m15 9-6 6\" />  <path d=\"m9 9 6 6\" />", "corner-up-right": "<polyline points=\"15 14 20 9 15 4\" />  <path d=\"M4 20v-7a4 4 0 0 1 4-4h12\" />", "circle-dashed": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" />  <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" />  <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" />  <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" />  <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" />  <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" />  <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" />  <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />  <path d=\"M12 9v4\" />  <path d=\"M12 17h.01\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" />  <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "external-link": "<path d=\"M15 3h6v6\" />  <path d=\"M10 14 21 3\" />  <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />", "list": "<path d=\"M3 12h.01\" />  <path d=\"M3 18h.01\" />  <path d=\"M3 6h.01\" />  <path d=\"M8 12h13\" />  <path d=\"M8 18h13\" />  <path d=\"M8 6h13\" />", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />", "sliders-horizontal": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" />  <line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" />  <line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" />  <line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" />  <line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" />  <line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" />  <line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" />  <line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" />  <line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" />", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />  <path d=\"M3 3v5h5\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" />  <path d=\"m21 21-4.3-4.3\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" />  <path d=\"M19 12H5\" />", "x": "<path d=\"M18 6 6 18\" />  <path d=\"m6 6 12 12\" />", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\" />  <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" />  <path d=\"M2 12h20\" />", "locate-fixed": "<line x1=\"2\" x2=\"5\" y1=\"12\" y2=\"12\" />  <line x1=\"19\" x2=\"22\" y1=\"12\" y2=\"12\" />  <line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"5\" />  <line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\" />  <circle cx=\"12\" cy=\"12\" r=\"7\" />  <circle cx=\"12\" cy=\"12\" r=\"3\" />", "flask-conical": "<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\" />  <path d=\"M6.453 15h11.094\" />  <path d=\"M8.5 2h7\" />", "square": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />", "rotate-cw": "<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\" />  <path d=\"M21 3v5h-5\" />", "circle-play": "<circle cx=\"12\" cy=\"12\" r=\"10\" />  <polygon points=\"10 8 16 12 10 16 10 8\" />"};
   const icon = key => `<svg class="lk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${paths[key]}</svg>`;
   const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const base = 'https://www.o2.cz/osobni/oneplay';
@@ -1075,10 +1091,11 @@ const axoLinks = (() => {
         return `<tr data-row="${r.id}"><td><button class="lk-line" data-action="detail"><span class="lk-text"><strong title="${escape(title)}">${escape(title)}</strong><small title="${escape(sub)}">${escape(sub)}</small><small class="lk-mobile-meta">${kind} · ${grouped?set.length+'×':r.area}</small></span></button></td>
         <td><span class="lk-kind" data-kind="${kind}" title="${r.type}">${kind}</span></td><td>${grouped?`<b>${set.length}×</b>`:r.area}</td>
         <td>${badge(r)}${set.some(x=>x.local==='Bez názvu')?'<small class="lk-warn">Bez názvu</small>':''}</td>
-        <td><div class="lk-acts">${grouped?btn('detail','Zobrazit výskyty','layers'):btn('locate','Ukázat na stránce','locate-fixed')}${actions(r)}${grouped?'':btn('source','Zobrazit HTML','code')}</div></td></tr>`;
+        <td><div class="lk-acts">${grouped?btn('detail','Zobrazit výskyty','layers'):btn('locate','Ukázat na stránce','locate-fixed')}${actions(r)}${grouped?'':sourceToggle(r)+btn('detail',r.cta?'Zobrazit detail CTA':'Zobrazit detail odkazu','panel')}</div></td></tr>${!grouped&&expanded.has(r.id)?snippet(r):''}`;
       }).join('')}</tbody></table>`;
   }
-  let timer,toastTimer,focusRow,selection,page,backTo,groupId;
+  let timer,toastTimer,focusRow,selection,page;
+  const drawerHistory=[];
   function notice(msg){
     const t=find('drawer').open?find('inside'):find('toast');
     t.textContent=msg;clearTimeout(toastTimer);
@@ -1095,6 +1112,28 @@ const axoLinks = (() => {
       if(!ok){notice('Kopírování není dostupné. Vyber text v detailu.');return}
     }
     if(d.isConnected)notice('Zkopírováno');
+  }
+
+  const expanded=new Set();
+  function colorHTML(r){
+    const src=html(r);
+    return src.split(/(<[^>]+>)/g).map((part,i)=>{
+      if(i%2===0)return escape(part);
+      const [,start,name,attributes]=part.match(/^(<\/?)(\w+)(.*)>$/);
+      return '<span class="br">'+escape(start)+'</span><span class="tn">'+name+'</span>'+
+        attributes.split(/([\w-]+)="([^"]*)"/g).map((v,j)=>j%3===0?escape(v):j%3===1?
+        '<span class="attr">'+escape(v)+'</span>=':'<span class="val">"'+escape(v)+'"</span>').join('')+'<span class="br">&gt;</span>';
+    }).join('');
+  }
+  function codeBox(r){
+    return '<div class="ht-code"><div class="ht-code-top"><b>HTML</b><span>'+escape(r.area)+' · '+escape(r.visible)+'</span><button data-action="code">'+icon('copy')+'Kopírovat HTML</button></div><pre><code>'+colorHTML(r)+'</code></pre></div>';
+  }
+  function snippet(r){
+    return '<tr class="lk-snippet" id="src-'+r.id+'"><td colspan="'+(find('results').classList.contains('checked')?5:4)+'"><div data-row="'+r.id+'">'+codeBox(r)+'</div></td></tr>';
+  }
+  function sourceToggle(r){
+    const open=expanded.has(r.id);
+    return btn('source',open?'Skrýt HTML':'Zobrazit HTML','code').replace('<button ','<button aria-expanded="'+open+'" '+(open?'aria-controls="src-'+r.id+'" ':''));
   }
   function html(r){
     if(r.button)return '<button type="button">'+escape(r.text)+'</button>';
@@ -1116,10 +1155,10 @@ const axoLinks = (() => {
   function drawer(view,id){
     const d=find('drawer'),r=rows[id];
     selection=id;page=view;
-    if(view==='group')groupId=id;
+
     const set=r.href?byUrl(r.href).filter(inScope):[r];
     const title=view==='group'?'Výskyty cílové URL':view==='preview'?'Ukázat na stránce':r.cta?'Detail CTA':'Detail odkazu';
-    const back=view==='preview'||(view==='detail'&&backTo);
+    const back=drawerHistory.length>0||view==='preview';
     let body;
     if(view==='group'){
       body=`<h2>${escape(display(r))}</h2><p>Výskyty ve zvoleném rozsahu bez dalších filtrů · ${set.length}</p>
@@ -1144,7 +1183,7 @@ const axoLinks = (() => {
         ])}
         ${r.href?btn('allForUrl','Zobrazit všechny výskyty','layers','Zobrazit všechny výskyty ('+set.length+')','lk-link'):''}</section>
         <section><h3>SEO a přístupnost</h3>${descriptions([['Zdroj názvu',r.source],['rel',r.rel||'—'],['title',r.title||'—'],['aria-label',r.source==='aria-label'?r.alt:'—'],['Alt obrázku',r.source==='img.alt'?r.alt:'—']])}</section>
-        <details class="lk-source"><summary>HTML zdroj ${icon('chevron-down')}</summary><pre><code>${escape(html(r))}</code></pre>${btn('code','Kopírovat HTML','copy','Kopírovat HTML')}</details>`;
+        <section class="lk-source" aria-label="HTML zdroj">${codeBox(r)}</section>`;
     }
     d.innerHTML=`<div class="lk-d-top">${back?btn('back','Zpět','arrow-left'):''}<b id="lk-title">${title}</b>${btn('close','Zavřít detail','x')}</div>
       <div class="lk-body" data-row="${id}"><div class="lk-demo">${icon('flask-conical')} Ukázková data</div>${body}</div><div class="lk-toast" id="lk-inside" role="status"></div>`;
@@ -1190,26 +1229,35 @@ const axoLinks = (() => {
     const tr=e.target.closest('tr[data-row]');
     const id=Number(e.target.closest('[data-row]')?.dataset.row);
     const action=button?.dataset.action;
-    if(action==='locate'||action==='source'){
-      focusRow=id;backTo=false;
-      drawer(action==='locate'?'preview':'detail',id);
-      if(action==='source'){
-        const source=find('drawer').querySelector('.lk-source');
-        source.open=true;source.querySelector('summary').focus();source.scrollIntoView({block:'nearest'});
+
+    if(action==='source'){
+      const open=!expanded.has(id);
+      if(open){expanded.add(id);tr.insertAdjacentHTML('afterend',snippet(rows[id]))}
+      else{expanded.delete(id);tr.nextElementSibling.remove()}
+      button.outerHTML=sourceToggle(rows[id]);
+      tr.querySelector('[data-action=source]').focus({preventScroll:true});
+      if(open){
+        const list=find('scroll'),bounds=list.getBoundingClientRect();
+        const extra=tr.nextElementSibling.getBoundingClientRect().bottom-bounds.bottom;
+        if(extra>0)list.scrollTop+=Math.max(0,Math.min(extra+6,tr.getBoundingClientRect().top-bounds.top-find('results').querySelector('thead').offsetHeight));
       }
       return;
     }
+    if(action==='locate'){focusRow=id;drawerHistory.length=0;return drawer('preview',id)}
     if(action==='copy')return copy(rows[id].href);
     if(action==='code')return copy(html(rows[id]));
     if(action==='export')return exportLinks();
     if(action==='check')return verify();
     if(action==='close')return find('drawer').close();
     if(action==='back')return viewBack();
+    if(['preview','allForUrl','pick'].includes(action)){
+      drawerHistory.push({view:page,id:selection,top:find('drawer').querySelector('.lk-body').scrollTop,action,pick:button.dataset.pick});
+    }
     if(action==='preview')return drawer('preview',selection);
     if(action==='allForUrl')return drawer('group',selection);
-    if(action==='pick'){backTo=true;return drawer('detail',Number(button.dataset.pick))}
+    if(action==='pick'){return drawer('detail',Number(button.dataset.pick))}
     if(tr){
-      focusRow=id;backTo=false;
+      focusRow=id;drawerHistory.length=0;
       return drawer(state.group?'group':'detail',id);
     }
     if(!button||button.closest('aside')) return;
@@ -1241,10 +1289,16 @@ const axoLinks = (() => {
     next?.focus({preventScroll:true});
   }
   function viewBack(){
-    if(page==='preview')drawer('detail',selection);
-    else drawer('group',groupId);
+    const prev=drawerHistory.pop();
+    if(!prev)return drawer('detail',selection);
+    drawer(prev.view,prev.id);
+    const body=find('drawer').querySelector('.lk-body');
+    body.scrollTop=prev.top;
+    const target=prev.pick?'[data-pick="'+prev.pick+'"]':'[data-action="'+prev.action+'"]';
+    body.querySelector(target)?.focus({preventScroll:true});
   }
   function mount(){
+    expanded.clear();
     section='Odkazy a CTA';
     app.innerHTML=`<div class="layout ov im-screen lk" id="lk-screen">${sideNav(section)}
       <div class="ovmain">
@@ -1265,8 +1319,14 @@ const axoLinks = (() => {
     find('q').value=state.q;
     find('q').oninput=e=>{state.q=e.target.value;renderTable()};
     find('screen').addEventListener('click',click);
+    find('results').addEventListener('keydown',e=>{
+      if(e.key!=='Escape')return;
+      const row=e.target.closest('tr');
+      (row?.matches('.lk-snippet')?row.previousElementSibling:row)?.querySelector('[data-action=source][aria-expanded=true]')?.click();
+    });
     find('drawer').onclick=e=>{if(e.target===find('drawer')&&e.clientX<e.target.getBoundingClientRect().left)e.target.close()};
     find('drawer').onclose=()=>{
+      drawerHistory.length=0;
       find('drawer').innerHTML='';
       (find('results')?.querySelector('[data-row="'+focusRow+'"] .lk-line')||find('q'))?.focus({preventScroll:true});
     };
