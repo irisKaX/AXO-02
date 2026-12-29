@@ -22,7 +22,7 @@ O tomtéž odstavci se rozhodovalo pětkrát, pokaždé nad jiným textem: nad j
 
 ### Zvolená změna
 
-Rozhoduje se jednou nad odstavcem tak, jak ho čte člověk, a výsledek se promítne zpět do uzlů. Tečkové opravy jednotlivých vrstev by ponechaly stejný zdroj regresí.
+Rozhoduje se jednou nad odstavcem tak, jak ho čte člověk, a výsledek se promítne zpět do uzlů. Bodové opravy jednotlivých vrstev by ponechaly stejný zdroj regresí.
 
 | Pravidlo | Místo |
 |---|---|
