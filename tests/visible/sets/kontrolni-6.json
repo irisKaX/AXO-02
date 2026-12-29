@@ -213,6 +213,144 @@
    ]
   },
   {
+   "page": "internet-ceske-budejovice",
+   "url": "https://www.o2.cz/osobni/internet/ceske-budejovice",
+   "area": "internet",
+   "template": "místní stránka, jedna karta s modrou a šedou cenou",
+   "note": "Pod cenami stojí „sleva platí na prvních 6 měsíců“. Odměna 300 Kč s Unity není cena nabídky.",
+   "prices": [
+    {
+     "id": "internet-ceske-budejovice.1",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "intro:6M",
+     "from": false
+    },
+    {
+     "id": "internet-ceske-budejovice.2",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "internet-ceske-budejovice.3",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "intro:6M",
+     "from": false
+    },
+    {
+     "id": "internet-ceske-budejovice.4",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    }
+   ]
+  },
+  {
+   "page": "internet-jihlava",
+   "url": "https://www.o2.cz/osobni/internet/jihlava",
+   "area": "internet",
+   "template": "místní stránka, jedna karta s modrou a šedou cenou",
+   "note": "Pod cenami stojí „sleva platí na prvních 6 měsíců“. Odměna 300 Kč s Unity není cena nabídky.",
+   "prices": [
+    {
+     "id": "internet-jihlava.1",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "intro:6M",
+     "from": false
+    },
+    {
+     "id": "internet-jihlava.2",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "internet-jihlava.3",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null,
+     "period": "intro:6M",
+     "from": false
+    },
+    {
+     "id": "internet-jihlava.4",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    }
+   ]
+  },
+  {
    "page": "roaming-japonsko",
    "url": "https://www.o2.cz/osobni/volani/roaming/japonsko",
    "area": "mobilní služby",
@@ -1572,56 +1710,6 @@
    ]
   },
   {
-   "page": "pevna-ip",
-   "url": "https://www.o2.cz/osobni/internet/pevna-ip-adresa-pro-internet-na-doma",
-   "area": "internet",
-   "template": "dvě karty doplňkové služby",
-   "note": "Věta „zvýhodněná měsíční cena 1,20 Kč“ patří jen zákazníkům z doby do 31. 8. 2012, není to cena nabídky.",
-   "prices": [
-    {
-     "id": "pevna-ip.1",
-     "product": "Pevná IPv6 adresa",
-     "variant": null,
-     "amount": 119.8,
-     "currency": "CZK",
-     "role": "current",
-     "kind": "tariff",
-     "views": [
-      "desktop",
-      "mobile"
-     ],
-     "declared": null,
-     "tax": "included",
-     "period": "billing:1M",
-     "from": false
-    },
-    {
-     "id": "pevna-ip.2",
-     "product": "Pevná IP adresa",
-     "variant": null,
-     "amount": 254.1,
-     "currency": "CZK",
-     "role": "current",
-     "kind": "tariff",
-     "views": [
-      "desktop",
-      "mobile"
-     ],
-     "declared": null,
-     "tax": "included",
-     "period": "billing:1M",
-     "from": false
-    }
-   ]
-  },
-  {
-   "page": "bonding",
-   "url": "https://www.o2.cz/osobni/internet/bonding",
-   "area": "internet",
-   "template": "služba, cena jen ve zavřeném FAQ",
-   "prices": []
-  },
-  {
    "page": "oneplay-pruvodce",
    "url": "https://www.o2.cz/osobni/oneplay/pruvodce",
    "area": "televize",
@@ -1643,16 +1731,30 @@
    "prices": []
   },
   {
-   "page": "firmy-5g",
-   "url": "https://www.o2.cz/podnikatele-a-firmy/5g",
+   "page": "cloud-ai",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/cloud/ai-reseni",
    "area": "firmy",
    "template": "služba bez ceny",
    "prices": []
   },
   {
-   "page": "ai-eva",
-   "url": "https://www.o2.cz/osobni/ai-eva",
-   "area": "mobilní služby",
+   "page": "cloud-pruvodce",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/cloud/pruvodce",
+   "area": "firmy",
+   "template": "rozcestník bez ceny",
+   "prices": []
+  },
+  {
+   "page": "co-je-cloud",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/cloud/pruvodce/co-je-cloud-a-cloud-computing",
+   "area": "firmy",
+   "template": "článek bez ceny",
+   "prices": []
+  },
+  {
+   "page": "firmy-5g",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/5g",
+   "area": "firmy",
    "template": "služba bez ceny",
    "prices": []
   }
