@@ -620,7 +620,80 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .lk #lk-cta[aria-pressed=true] b{color:#fff;background:#7047eb}
 @media(max-width:650px){.lk-title-group{width:100%;justify-content:space-between;gap:6px}.lk-tools h2{font-size:16px}.lk #lk-cta{padding-inline:6px}}
 </style>
-<script>
+<style>.social-screen .ovmain{display:flex;flex-direction:column;padding-block:clamp(14px,2.4vh,30px)}
+.social-screen .ovhead{align-items:center;margin-bottom:clamp(12px,2vh,20px)}
+.size-switch{display:flex;background:#f2f1f7;padding:4px;border-radius:12px;gap:3px}
+.size-switch button{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:#545160;font-size:13px;font-weight:550;cursor:pointer}
+.size-switch button[aria-pressed=true]{color:#5224bc;background:white;box-shadow:0 2px 6px #17123818}
+.social-screen .og-grid{flex:1;min-height:400px;max-height:650px;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+.og-grid .og-tags{display:flex;flex-direction:column;justify-content:space-between}
+.og-tags .og-field{padding-block:clamp(6px,1.1vh,15px)}
+.og-tags .og-field:last-of-type{padding-bottom:0}
+.og-grid .og-preview{display:flex;flex-direction:column;min-width:0;position:relative;padding:14px 18px;isolation:isolate}
+.og-toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:none}
+.og-toolbar h2{border:0;padding:0;font-size:1.04em;gap:.45em;white-space:nowrap}
+.og-preview .social-tabs{background:#f2f2f7;gap:10px;padding:13px 13px 8px;border-radius:15px}
+.social-tabs button{width:clamp(27px,2.14vw,36px);transition:transform .18s}
+.social-tabs button:hover{transform:translateY(-2px)}
+.social-tabs button[aria-selected=true]::before{width:5px;height:5px;top:-9px}
+.social-tabs button:focus-visible::after{bottom:-5px;border-width:2px}
+.og-preview .og-stage{flex:1;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;padding:0;background:none;border:none}
+.og-grid .og-note{flex:none;padding-top:12px;margin:0;border-top:1px solid #e8e7ef;gap:8px;font-size:clamp(13px,.9em,15px)}
+.og-message{margin:auto;border-radius:13px}
+.og-message:after{display:none}
+.og-wa{padding:14px;background:#efeae2}
+.og-stage .og-fb{border-radius:10px}
+.size-switch{display:none}
+.social-screen .og-preview{background:linear-gradient(145deg,#faf9ff,#f1effb 62%,#faf9ff);overflow:hidden}
+.social-screen .og-preview:after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#47317724 .85px,transparent 1px) 0 0/14px 14px;mask-image:linear-gradient(transparent,#000 22%,#000 75%,transparent)}
+.social-screen .og-toolbar h2{display:none}
+.social-screen .og-toolbar{justify-content:center;gap:14px}
+.social-screen .social-tabs{background:#ffffffed;border:1px solid white;box-shadow:0 4px 14px #35257715;border-radius:30px;gap:14px;padding-inline:17px}
+.social-screen .social-tabs button{width:clamp(30px,2.55vw,42px)}
+.social-screen .size-switch{display:flex;background:#ffffffa8;border:1px solid #ffffff;border-radius:24px}
+.size-switch button{padding:8px;border-radius:50%}
+.size-switch svg{stroke:currentColor;fill:none;stroke-width:1.7}
+.social-screen .og-note{justify-content:center;border:0;padding:8px;background:#ffffffdf;border-radius:11px}
+.social-screen #social-body{background:white;border-radius:18px;box-shadow:0 3px 14px #25293f12,0 0 0 1px #2320390b;overflow:hidden}
+.og-sender,.og-reactions{display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:600;line-height:1.15}
+.og-sender .avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:white;background:#0741b3}
+.og-sender small{font-weight:400;margin-top:3px}
+.og-sender i{font-style:normal;font-size:20px}
+.og-sender i:last-child{margin-left:auto;font-size:15px;color:#535363}
+[data-net=WhatsApp] .og-sender{background:#075e54;color:white}
+[data-net=WhatsApp] .og-sender .avatar,[data-net=Instagram] .og-sender .avatar{background:linear-gradient(135deg,#673c99,#d74684)}
+[data-net=WhatsApp] .og-sender i:last-child,[data-net=WhatsApp] #social-body .og-sender small{color:white}
+.og-reactions{border-top:1px solid #eee;justify-content:center;color:#55606d;font-size:13px}
+.social-screen .og-wa,.social-screen .og-fb{border-radius:0;border:0}
+.social-screen .og-message{border-top-right-radius:2px}
+.social-screen .og-ig,.social-screen .og-li,.social-screen .og-x{margin:10px}
+.social-screen .og-ig{max-width:none;padding:0 10px 10px}
+.social-screen .og-ig-card{background:#f1f1f2;box-shadow:none}
+@media(max-height:810px),(max-width:1120px){
+.social-screen .ovhead p{display:none}
+.social-screen .ovhead h1{margin:0;font-size:27px}
+.social-screen .ovmain{padding-block:14px}
+.og-grid .og-tags{padding:14px 17px;font-size:14px}
+.og-tags .og-field{padding-block:6px}
+.og-tags .og-label{margin-bottom:4px}
+.og-grid .og-tags h2{padding-bottom:10px}
+.og-file img{width:6.5em}
+.og-grid .og-note{padding-top:7px}
+}
+@media(max-width:900px){.social-screen .ovhead p{display:none}.social-screen .ovmain{padding-block:10px}.social-screen .og-grid{min-height:435px}}
+@media(max-width:720px){.social-screen .og-grid{display:flex;flex-direction:column;max-height:none;min-height:auto;flex:none}.og-grid .og-preview{order:-1;height:480px;flex:none}.social-screen .ovhead h1{font-size:22px}.social-screen .og-toolbar{gap:5px}.social-screen .social-tabs{padding-inline:8px;gap:7px}.size-switch button{padding:5px}.social-screen .social-tabs button{width:26px}}
+.social-screen .og-sender i{display:flex;align-items:center}
+.social-screen .og-sender i svg{width:18px;height:18px}
+@media(min-width:721px) and (max-height:865px){
+.social-screen .ovhead p{display:none}
+.social-screen .ovhead h1{margin:0;font-size:27px}
+}
+@media(min-width:721px) and (max-height:740px){
+.social-screen .ovmain{padding-block:10px}
+.og-field .og-value{line-height:1.35}
+}
+.social-screen .og-sender .avatar.axo-photo{width:39px;height:39px;background:#231560 url(data:image/webp;base64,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) center/cover no-repeat}
+</style><script>
 /* Lucide icons 0.468.0
 ISC License
 
@@ -1011,7 +1084,7 @@ const axoLinks = (() => {
   return {mount};
 })();
 
-let demoPrice='Akční cena',demoOffer='Samostatně';const socialBrandPaths={"Instagram":"M8 2h8q6 0 6 6v8q0 6-6 6H8q-6 0-6-6V8q0-6 6-6ZM16 4H8Q4 4 4 8v8q0 4 4 4h8q4 0 4-4V8q0-4-4-4ZM12 6.8a5.2 5.2 0 1 1 0 10.4 5.2 5.2 0 1 1 0-10.4ZM12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 1 0 0-6.4ZM17.45 5.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 1 1 0-2.4Z","Facebook":"M10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.97H15.83c-1.49 0-1.955.93-1.955 1.885v2.266h3.328l-.532 3.49h-2.796V24Z","LinkedIn":"M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.94v5.666H9.351V9h3.414v1.561h.047c.476-.9 1.637-1.85 3.37-1.85 3.602 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zM7.119 20.452H3.555V9h3.564z","X":"M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.488 3.24H4.3z","WhatsApp":"M12.04 0a11.9 11.9 0 0 0-10.3 17.88L0 24l6.29-1.65A11.96 11.96 0 1 0 12.04 0zm0 21.9a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.63-.24-.38A9.9 9.9 0 1 1 12.04 21.9zm5.45-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"};let socialPlatform='Facebook';const metaTitle='Oneplay – televize, filmy, seriály a sport online',metaDescription='Sledujte oblíbené filmy, seriály, televizní pořady a sportovní přenosy na Oneplay. Užijte si nejlepší zábavu na jednom místě, kdykoliv a kdekoliv na svých zařízeních.';let sdOffer='Samostatně',sdPrice='Akční cena';
+let demoPrice='Akční cena',demoOffer='Samostatně';const socialBrandPaths={"Instagram":"M8 2h8q6 0 6 6v8q0 6-6 6H8q-6 0-6-6V8q0-6 6-6ZM16 4H8Q4 4 4 8v8q0 4 4 4h8q4 0 4-4V8q0-4-4-4ZM12 6.8a5.2 5.2 0 1 1 0 10.4 5.2 5.2 0 1 1 0-10.4ZM12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 1 0 0-6.4ZM17.45 5.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 1 1 0-2.4Z","Facebook":"M10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.97H15.83c-1.49 0-1.955.93-1.955 1.885v2.266h3.328l-.532 3.49h-2.796V24Z","LinkedIn":"M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.94v5.666H9.351V9h3.414v1.561h.047c.476-.9 1.637-1.85 3.37-1.85 3.602 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zM7.119 20.452H3.555V9h3.564z","X":"M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.488 3.24H4.3z","WhatsApp":"M12.04 0a11.9 11.9 0 0 0-10.3 17.88L0 24l6.29-1.65A11.96 11.96 0 1 0 12.04 0zm0 21.9a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.63-.24-.38A9.9 9.9 0 1 1 12.04 21.9zm5.45-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"};let socialPlatform='WhatsApp';const metaTitle='Oneplay – televize, filmy, seriály a sport online',metaDescription='Sledujte oblíbené filmy, seriály, televizní pořady a sportovní přenosy na Oneplay. Užijte si nejlepší zábavu na jednom místě, kdykoliv a kdekoliv na svých zařízeních.';let sdOffer='Samostatně',sdPrice='Akční cena';
 let pgSelected=0;
 function pgSelect(i){pgSelected=i;document.querySelectorAll('.pg-node').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)});const n=tariffs[i],channels=[69,108,104,156][i];const groups=[['Identita produktu',[['Název (name)','Oneplay tarif '+n],['Typ','Product'],['Popis (description)','Tarif '+n+' zahrnuje televizní kanály a videotéku Oneplay.'],['Typ tarifu',i===0?'Základní tarif internetové televize Oneplay.':'Tarif internetové televize Oneplay.']]],['Obsah a služby',[['Počet kanálů',channels+' televizních kanálů'],['Sportovní obsah',i===0?'Součástí jsou základní sportovní kanály.':''],['Videotéka Oneplay','Videotéka originální tvorby Oneplay.'],['Zpětné přehrávání','Pořady lze sledovat až 7 dní zpětně.']]],['Sledování a dostupnost',[['Sledování na zařízeních','Televize, mobil, tablet i počítač.'],['Rodinné sledování','Po aktivaci doplňku lze sledovat na více zařízeních současně.'],['Dostupnost','V České republice s internetovým připojením.'],['Změna tarifu','Tarif lze změnit nebo zrušit v aplikaci Moje O2.']]]];document.querySelector('#pg-detail').innerHTML=`<div class="pg-detailhead"><div><small>VLASTNOSTI PRODUKTU</small><h3>${n}</h3></div><span>Product</span></div>${groups.map(([g,rows])=>`<div class="pg-group"><h4>${g}</h4>${rows.filter(r=>r[1]).map(([k,v])=>`<div class="pg-row"><span>${k}</span><div>${v}${k==='Počet kanálů'?`<small class="${i===1?'red':'green'}">${i===1?'! Na webu 110 kanálů':'<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg> Shoda s webem'}</small>`:''}</div></div>`).join('')}</div>`).join('')}`;}
 function structuredScreen(){section='Strukturovaná data';const old=app.querySelector('.sd-screen .ovmain')?.scrollTop||0;const seg=(label,values,current,key)=>`<div><label>${label}</label><div class="price-seg">${values.map(x=>`<button class="${x===current?'selected':''}" aria-pressed="${x===current}" onclick="${key}='${x}';structuredScreen()">${x}</button>`).join('')}</div></div>`;const data=tariffs.map((name,i)=>{const p=prices[i]+(sdPrice==='Běžná cena'?50:0)-(sdOffer==='O2 Spolu'?50:0);return {name,p,q:i===3?null:p+(i===2?50:0),rows:[['TV kanály',[69,110,104,156][i],[69,108,104,156][i]],['Počet zařízení',i===3?3:1,i===3?3:1],['Platnost nabídky','31. 12.','31. 12.']]}});const schema={'@context':'https://schema.org','@type':'ProductGroup',name:'Oneplay',productGroupID:'oneplay',brand:{'@type':'Brand',name:'O2'},hasVariant:data.map(x=>({'@type':'Product',name:x.name,...(x.q===null?{}:{offers:{'@type':'Offer',price:x.q,priceCurrency:'CZK'}})}))};const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');app.innerHTML=`<div class="layout ov sd-screen"><!-- shared navigation -->${sideNav(section)}<div class="ovmain"><div class="ovhead"><div><h1>Strukturovaná data</h1><p>Porovnej informace o produktech a nabídkách<br>s údaji ve strukturovaných datech.</p></div><div class="ovdate"><small>Analyzováno</small>22. 12. 2026, 13:34</div></div><div class="price-filters">${seg('Typ nabídky',['Samostatně','O2 Spolu'],sdOffer,'sdOffer')}${seg('Typ ceny',['Běžná cena','Akční cena'],sdPrice,'sdPrice')}</div><div class="sd-grid">${data.map(({name,p,q,rows})=>{let c=q===null?'orange':q!==p?'red':'green';let issue=rows.find(r=>r[1]!==r[2]);return `<article class="sd-card"><div class="sd-cardhead"><h2>${name}</h2><small>Product / Offer</small></div><div class="sd-pair"><div><small>Na stránce</small><b>${p} Kč</b><div class="${c}">${q===null?'! Chybí cena':p===q?'<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg> Shoda ceny':'! Nesoulad ceny'}</div></div><div><small>Strukturovaná data</small><b class="${q===null?'missing':q!==p?'red':''}">${q===null?'Nenalezeno':q+' Kč'}</b></div></div><table><thead><tr><th>Parametr</th><th>Web</th><th>Data</th><th></th></tr></thead><tbody>${rows.map(([k,a,b])=>`<tr><td>${k}</td><td>${a}</td><td class="${a!==b?'red':''}">${b}</td><td class="${a===b?'green':'red'}">${a===b?'<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>':'<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>'}</td></tr>`).join('')}</tbody></table><div class="sd-result ${c!=='green'?c:issue?'red':'green'}">${q===null?'! Chybí cena ve strukturovaných datech':p!==q?'! Nesoulad ceny – rozdíl '+Math.abs(q-p)+' Kč':issue?'<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg> Nesoulad v počtu TV kanálů':'<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg> Všechny porovnané údaje se shodují'}</div></article>`}).join('')}</div><section class="sd-section pg-section"><div class="pg-heading"><div><h2>ProductGroup</h2><p>Oneplay <span>·</span> O2 <span>·</span> 4 varianty <span>·</span> ID: oneplay</p></div><span class="green"><svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg> 4/4 propojeno</span></div><div class="pg-root">Oneplay <small>ProductGroup</small></div><div class="pg-tree">${tariffs.map((n,i)=>`<button class="pg-node ${i===pgSelected?'on':''}" aria-pressed="${i===pgSelected}" onclick="pgSelect(${i})"><b>${n}</b><small><svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg> Propojeno</small></button>`).join('')}</div><div id="pg-detail"></div></section><section class="sd-section sd-types"><h2>Další strukturovaná data</h2><p>FAQPage, BreadcrumbList a další nalezené typy.</p><details><summary>FAQPage</summary><p>Otázky a odpovědi</p></details><details><summary>BreadcrumbList</summary><p>O2 › Oneplay</p></details><details><summary>JSON-LD · ProductGroup</summary><pre>${esc(JSON.stringify(schema,null,2))}</pre></details></section></div></div>`;pgSelect(pgSelected);app.querySelector('.sd-screen .ovmain').scrollTop=old;}
@@ -1144,19 +1217,20 @@ function socialScreen(){
   app.innerHTML = `<div class="layout ov md social-screen">${sideNav('OG Social')}
     <div class="ovmain">
       <div class="ovhead">
-        <div><h1>OG Social</h1><p>Podívej se, jak může odkaz vypadat při sdílení na sociálních sítích.</p></div>
+        <div><h1>OG Social</h1><p>Porovnej, jak se odkaz zobrazí při sdílení.</p></div>
         <div class="ovdate"><small>Analyzováno</small>22. 12. 2026, 13:34</div>
       </div>
       <div class="md-grid og-grid">
         ${left}
         <section class="md-panel og-preview" aria-label="Náhled sdílení">
-          <h2>${icon("eye")}Náhled sdílení<small id="og-kind"></small></h2>
+          <div class="og-toolbar"><h2>${icon("eye")}Náhled sdílení</h2>
           <div class="social-tabs" role="tablist" aria-label="Sociální síť">
             ${Object.entries(networks).map(([name,color])=>`
               <button type="button" role="tab" id="og-${name}" aria-label="${name}" title="${name==='Instagram'?'Instagram · soukromá zpráva':name}" aria-controls="social-body" style="--brand:${color}">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="${socialBrandPaths[name]}"/></svg>
               </button>`).join('')}
           </div>
+          <div class="size-switch" role="group" aria-label="Šířka náhledu"><button aria-label="Plná šířka" title="Plná šířka" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/></svg></button><button aria-label="Mobilní šířka" title="Mobilní šířka" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg></button></div></div>
           <div class="og-stage"><div id="social-body" role="tabpanel" tabindex="0"></div></div>
           <div class="og-note">${icon("info")}<span aria-live="polite"></span></div>
         </section>
@@ -1165,6 +1239,26 @@ function socialScreen(){
   </div>`;
   const tabs = Array.from(app.querySelectorAll('.social-tabs button'));
   const panel = app.querySelector('#social-body');
+  const stage=app.querySelector('.og-stage');
+  const preview=app.querySelector('.og-preview');
+  const sizes=[...app.querySelectorAll('.size-switch button')];
+  sizes.forEach((bt,i)=>bt.onclick=()=>{
+    sizes.forEach(b=>b.setAttribute('aria-pressed',bt===b));
+    preview.classList.toggle('phone',i===1);fit();
+  });
+  function fit(){
+    panel.style.zoom=1;
+    const h=stage.clientHeight-20;
+    const w=stage.clientWidth-24;
+    const maxW=preview.classList.contains('phone')?300:365;
+    panel.style.width=Math.min(w,maxW)+'px';
+    if(panel.offsetHeight>h && socialPlatform==='Facebook'){
+      panel.style.width=Math.max(Math.min(w,310),Math.min(w,maxW,Math.floor(maxW-(panel.offsetHeight-h)*1.9)))+'px';
+    }
+    const ratio=Math.min(1,h/panel.offsetHeight);
+    panel.style.zoom=ratio;
+    measure();
+  }
   const feedback=app.querySelector('.og-feedback');
   let timer;
   function notify(message){
@@ -1207,15 +1301,15 @@ function socialScreen(){
   const note=app.querySelector('.og-note span');
   function measure(){
     const clipped=el=>el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1;
-    const desc=panel.querySelector('span');
+    const desc=panel.querySelector('.og-fb span,.og-attachment span');
     const titleShort=clipped(panel.querySelector('strong'));
     note.textContent=titleShort&&desc&&clipped(desc)?'V náhledu se zkracuje titulek i popis.':
       titleShort?'Titulek se zkracuje.'+(desc?'':' Popis se nezobrazuje.'):
-      !desc?'V tomto náhledu se zobrazuje jen titulek bez popisu.':
+      !desc?'V tomto náhledu se popis nezobrazuje.':
       clipped(desc)?'Titulek se vejde celý. Popis se zkracuje.':'Titulek i popis se vejdou celé.';
   }
-  const observer=new ResizeObserver(()=>{if(panel.isConnected)measure();else observer.disconnect()});
-  observer.observe(panel);
+  const observer=new ResizeObserver(()=>{if(panel.isConnected)fit();else observer.disconnect()});
+  observer.observe(stage);
   function select(tab){
     socialPlatform = tab.getAttribute('aria-label');
     tabs.forEach(button=>{
@@ -1223,9 +1317,13 @@ function socialScreen(){
       button.tabIndex = button===tab ? 0 : -1;
     });
     panel.setAttribute('aria-labelledby',tab.id);
-    panel.innerHTML = previews[socialPlatform];
-    app.querySelector("#og-kind").textContent=["Instagram","WhatsApp"].includes(socialPlatform)?"Soukromá zpráva":"Příspěvek";
-    measure();
+    const chat=['Instagram','WhatsApp'].includes(socialPlatform);
+    preview.dataset.net=socialPlatform;
+    const sender=chat?'Axo':'O2 CZ';
+    const head=`<div class="og-sender">${chat?'<i>‹</i>':''}<div class="avatar ${chat?'axo-photo':''}">${chat?'':'O2'}</div><div>${sender}<small>${chat?'Soukromá zpráva':socialPlatform==='X'?'@O2_CZ · 2 h':'2 h · Veřejné'}</small></div><i>${chat?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h4l2 5-2 2q2 4 6 6l2-2 5 2v4q0 2-4 1C9 19 5 15 3 7Q2 3 4 3Z"/></svg>':'•••'}</i></div>`;
+    const footer=chat?'':`<div class="og-reactions">${socialPlatform==='X'?'♡ &nbsp; &nbsp; ↻ &nbsp; &nbsp; ↗':socialPlatform==='LinkedIn'?'Líbí se mi　 Komentář　 Sdílet':'To se mi líbí　 Komentář　 Sdílet'}</div>`;
+    panel.innerHTML=head+previews[socialPlatform]+footer;
+    fit();
   }
   tabs.forEach((tab,i)=>{
     tab.onclick = ()=>select(tab);
