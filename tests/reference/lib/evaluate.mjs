@@ -508,13 +508,14 @@ export const ratio = ({ numerator, denominator }) =>
     ? `${numerator}/${denominator} (${Math.round((100 * numerator) / denominator)} %)`
     : "nepoužitelné (0/0)";
 
-/** ID by ID comparison. Never a comparison of totals. */
-export function compareRows(before, after) {
+/** ID by ID comparison. Never a comparison of totals. A documented change needs
+ * its ID, the stated reason code and UNKNOWN: any other loss stays a loss. */
+export function compareRows(before, after, documented = []) {
   const left = new Map(before.map((row) => [row.id, row]));
   const right = new Map(after.map((row) => [row.id, row]));
   const good = (row) => ["correct", "justifiedUnknown", "notApplicable"].includes(row.outcome);
   const bad = (row) => ["falseMatch", "falseError"].includes(row.outcome);
-  const change = { fixed: [], lost: [], newErrors: [], other: [], added: [], removed: [] };
+  const change = { fixed: [], lost: [], documented: [], newErrors: [], other: [], added: [], removed: [] };
   for (const [id, a] of left) {
     const b = right.get(id);
     if (!b) change.removed.push({ id, before: a.outcome });
@@ -528,7 +529,8 @@ export function compareRows(before, after) {
       };
       if (a.outcome === "pageChanged" || b.outcome === "pageChanged") change.other.push(item);
       else if (bad(b) && !bad(a)) change.newErrors.push(item);
-      else if (good(a) && !good(b)) change.lost.push(item);
+      else if (good(a) && !good(b))
+        change[documented.some((d) => d.id === id && d.reasonCode === b.reasonCode && b.outcome === "needlessUnknown") ? "documented" : "lost"].push(item);
       else if (!good(a) && good(b)) change.fixed.push(item);
       else if (b.duplicates > a.duplicates) change.newErrors.push(item);
       else change.other.push(item);

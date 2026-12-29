@@ -21,6 +21,12 @@
       "Načteny jen zdroje z www.o2.cz. Ostatní domény, měření a chat byly blokované."
     ]
   },
+  "changed": [
+    {"id": "datamanie.neo.akcni.amount", "reasonCode": "PAST_PRICE", "why": "Strukturovaná data uvádějí konec platnosti 30. 9. 2026. Prošlá deklarace nesmí dnešní cenu potvrdit (#13, 05)."},
+    {"id": "datamanie.neo.akcni.currency", "reasonCode": "PAST_PRICE", "why": "Strukturovaná data uvádějí konec platnosti 30. 9. 2026. Prošlá deklarace nesmí dnešní cenu potvrdit (#13, 05)."},
+    {"id": "datamanie.100gb.akcni.amount", "reasonCode": "PAST_PRICE", "why": "Strukturovaná data uvádějí konec platnosti 30. 9. 2026. Prošlá deklarace nesmí dnešní cenu potvrdit (#13, 05)."},
+    {"id": "datamanie.100gb.akcni.currency", "reasonCode": "PAST_PRICE", "why": "Strukturovaná data uvádějí konec platnosti 30. 9. 2026. Prošlá deklarace nesmí dnešní cenu potvrdit (#13, 05)."}
+  ],
   "products": [
     {
       "id": "neo",

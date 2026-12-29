@@ -1,6 +1,6 @@
 // The packed extension in a real Chrome: unpacked from the ZIP, real service
 // worker, real activeTab grant, real panel.
-//   node tests/native.mjs [--browser path] [--zip AXO-x.y.z.zip] [--out file.json] [public address …]
+//   node tests/native/run.mjs [--browser path] [--zip AXO-x.y.z.zip] [--out file.json] [public address …]
 // Without an address only the local checks run. No page of the web is needed.
 // Exit: 0 all right, 1 the product failed, 2 the test itself failed,
 // 3 the environment did not allow the check (no browser, no extension, no page).
@@ -11,9 +11,9 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { isPublicUrl } from "./reference/lib/browser.mjs";
-import { analyzeSnapshot, loadAnalyzer } from "./reference/lib/candidate.mjs";
-import { asServed, finish } from "./issue13/component.mjs";
+import { isPublicUrl } from "../reference/lib/browser.mjs";
+import { analyzeSnapshot, loadAnalyzer } from "../reference/lib/candidate.mjs";
+import { asServed, finish } from "../issue13/component.mjs";
 
 class Environment extends Error {}
 class Product extends Error {}

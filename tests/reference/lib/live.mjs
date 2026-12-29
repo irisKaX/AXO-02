@@ -59,7 +59,7 @@ async function visit(browser, reference, viewport, candidates, alias, keep) {
         results[name] = evaluate(reference, state, snapshots.get(collector), report, probes);
       }
       if (state === "settled") keep?.(reference, viewport, snapshots.get(candidates[0].collector), probes);
-      runs.push({ page: reference.page, holdout: !!reference.holdout, viewport, state, at, ...(opened ? { faqOpened: opened } : {}), blockedHosts: [...blocked.keys()].sort(), results });
+      runs.push({ page: reference.page, holdout: !!reference.holdout, viewport, state, at, ...(reference.changed ? { changed: reference.changed } : {}), ...(opened ? { faqOpened: opened } : {}), blockedHosts: [...blocked.keys()].sort(), results });
     }
   } catch (error) {
     runs.push({ page: reference.page, holdout: !!reference.holdout, viewport, state: "load", toolError: String(error.message).split("\n")[0].slice(0, 200) });

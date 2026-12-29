@@ -31,6 +31,8 @@ export function validate(page) {
     for (const variant of [claim, ...Object.values(claim.states ?? {})])
       if (!EXPECTED.includes(variant.expected)) fail(`${claim.id}: neplatné očekávání ${variant.expected}`);
   }
+  for (const change of page.changed ?? [])
+    if (!seen.has(change.id) || !change.reasonCode || !change.why) fail(`neúplná doložená změna ${change.id}`);
   return { ...page, products };
 }
 

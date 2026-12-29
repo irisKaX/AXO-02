@@ -112,7 +112,7 @@ try {
   const last = candidates.at(-1).name;
   const totals = summarize(runs.flatMap((run) => run.results?.[last].rows ?? []));
   const change = candidates.length === 2 ? compareRuns(runs, base.name, last) : null;
-  console.error(`Běhy: ${runs.length}, selhání nástroje: ${broken}, falešné shody: ${totals.falseMatch}, falešné chyby: ${totals.falseError}` + (change ? `, nové chyby: ${change.newErrors}, ztracené: ${change.lost}, opravené: ${change.fixed}` : ""));
+  console.error(`Běhy: ${runs.length}, selhání nástroje: ${broken}, falešné shody: ${totals.falseMatch}, falešné chyby: ${totals.falseError}` + (change ? `, nové chyby: ${change.newErrors}, ztracené: ${change.lost}, doložené změny: ${change.documented}, opravené: ${change.fixed}` : ""));
   process.exitCode = broken ? 2 : (change ? change.newErrors + change.lost : totals.falseMatch + totals.falseError) ? 1 : 0;
 } catch (error) {
   console.error("Selhání nástroje: " + error.message);

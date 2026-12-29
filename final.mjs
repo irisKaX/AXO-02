@@ -1,5 +1,5 @@
 // Every check of a candidate at one clean commit, in one command.
-// node tests/final.mjs --out /tmp/axo [--offline] [--base git:c1fea316]
+// node final.mjs --out /tmp/axo [--offline] [--base git:c1fea316]
 // Exit: 0 all passed, 1 a failure, 2 not a clean commit, 3 something could not be measured.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -15,16 +15,18 @@ const { values: args } = parseArgs({
     offline: { type: "boolean", default: false },
   },
 });
-const root = fileURLToPath(new URL("..", import.meta.url));
+const root = fileURLToPath(new URL(".", import.meta.url));
 const out = resolve(args.out);
 mkdirSync(out, { recursive: true });
 const git = (...a) => spawnSync("git", a, { cwd: root, encoding: "utf8" }).stdout.trim();
-const version = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
+// The Inspector test redraws its screenshots, so evidence/ is no input.
+const dirty = () => git("status", "--porcelain", "--", ".", ":!evidence");
+const version = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version;
 const zip = `AXO-${version}.zip`;
 const sha = (file) => createHash("sha256").update(readFileSync(resolve(root, file))).digest("hex");
 const fingerprint = () => ({ zip: sha(zip), collect: sha("extension/collect.js"), src: git("rev-parse", "HEAD:src"), tests: git("rev-parse", "HEAD:tests") });
 
-if (git("status", "--porcelain")) {
+if (dirty()) {
   console.error("Pracovní strom není čistý. Nejdřív commit, potom měření.");
   process.exit(2);
 }
@@ -40,7 +42,7 @@ const steps = [
   ...["security", "dom", "context", "collector", "prices", "images", "live_guard", "run", "compare"]
     .map((n) => ["python-" + n, `python -B tests/${n}.py`]),
   ["performance", "node tests/reference/performance.mjs"],
-  ["native", `node tests/native.mjs --zip ${zip} --out ${out}/native.json${args.offline ? "" : " https://www.o2.cz/osobni/oneplay https://www.o2.cz/osobni/volani/mobilni-tarify https://www.o2.cz/podnikatele-a-firmy/internet/internet-v-notebooku"}`],
+  ["native", `node tests/native/run.mjs --zip ${zip} --out ${out}/native.json${args.offline ? "" : " https://www.o2.cz/osobni/oneplay https://www.o2.cz/osobni/volani/mobilni-tarify https://www.o2.cz/podnikatele-a-firmy/internet/internet-v-notebooku"}`],
   ["reference-offline", `node tests/reference/run.mjs offline --base ${args.base} --candidate . --out ${out}/reference`],
 ];
 if (!args.offline) {
@@ -60,7 +62,7 @@ for (const [name, command] of steps) {
   results.push({ name, command: command ?? "sestavený ZIP a collect.js mají stejný SHA-256 jako v commitu", exit, seconds: Math.round((Date.now() - started) / 1000) });
   console.log(`${exit === 0 ? "OK  " : "KÓD " + exit} ${name} (${results.at(-1).seconds} s)`);
 }
-const clean = git("status", "--porcelain") === "" && git("rev-parse", "HEAD") === commit;
+const clean = !dirty() && git("rev-parse", "HEAD") === commit;
 if (!clean) console.log("KÓD 1 strom se během měření změnil");
 const code = !clean || results.some((r) => r.exit !== 0 && r.exit !== 3) ? 1 : results.some((r) => r.exit === 3) ? 3 : 0;
 writeFileSync(`${out}/final.json`, JSON.stringify({ commit, clean, sha256: before, zip, node: process.version, at: new Date().toISOString(), code, results }, null, 1) + "\n");

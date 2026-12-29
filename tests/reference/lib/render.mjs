@@ -60,11 +60,11 @@ function prices(rows) {
 
 function comparison(runs, before, after) {
   const parts = [];
-  const totals = { fixed: 0, lost: 0, newErrors: 0, other: 0, added: 0, removed: 0 };
-  const names = { newErrors: "Nové chyby", lost: "Ztracené správné výsledky", fixed: "Opravené případy", other: "Jiné změny", added: "Nová ID", removed: "Chybějící ID" };
+  const totals = { fixed: 0, lost: 0, documented: 0, newErrors: 0, other: 0, added: 0, removed: 0 };
+  const names = { newErrors: "Nové chyby", lost: "Ztracené správné výsledky", documented: "Doložené změny", fixed: "Opravené případy", other: "Jiné změny", added: "Nová ID", removed: "Chybějící ID" };
   for (const run of runs) {
     if (!run.results) continue;
-    const change = compareRows(run.results[before].rows, run.results[after].rows);
+    const change = compareRows(run.results[before].rows, run.results[after].rows, run.changed);
     for (const key of Object.keys(totals)) {
       totals[key] += change[key].length;
       for (const item of change[key]) parts.push([names[key], `${run.page} ${run.viewport ?? ""} ${run.state ?? ""}`, item.id, OUTCOMES[item.before] ?? "", OUTCOMES[item.after] ?? "", item.reasonCode ?? ""]);

@@ -127,6 +127,15 @@ test("comparison lists new errors, fixes and losses by ID even when totals agree
   );
 });
 
+test("a documented change hides neither another reason nor a false result", () => {
+  const known = [{ id: "a", reasonCode: "PAST_PRICE" }];
+  const run = (outcome, reasonCode, id = "a") => compareRows([{ id, outcome: "correct" }], [{ id, outcome, reasonCode }], known);
+  assert.equal(run("needlessUnknown", "PAST_PRICE").documented.length, 1);
+  assert.equal(run("needlessUnknown", "OTHER").lost.length, 1);
+  assert.equal(run("needlessUnknown", "PAST_PRICE", "b").lost.length, 1);
+  assert.equal(run("falseError", "PAST_PRICE").newErrors.length, 1);
+});
+
 test("a tool failure is separate from AXO results", () => {
   const candidate = { name: "x", collector: { version: "1" }, analyzer: { version: "1" } };
   const markdown = renderMarkdown({
