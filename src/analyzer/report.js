@@ -26,7 +26,10 @@ const strings = (list, fallback = []) =>
 
 // Producer releases are admitted individually. Transport, rules and policy
 // are independent contracts. Both tested producers use the same schema.
-const formats = new Map([["1.1.2","1.0"],["1.1.3","1.0"]])
+const formats = new Map([
+  ["1.1.2", "1.0"],
+  ["1.1.3", "1.0"],
+]);
 function supported(request) {
   const d = request?.snapshot;
   if (
@@ -85,7 +88,7 @@ export function visibility(row, width, panels) {
     v.state === "offscreen" &&
     v.viewport === false &&
     !row.areas?.carousel &&
-    (!row.areas?.panel||panels?.has(row.areas.panel)) &&
+    (!row.areas?.panel || panels?.has(row.areas.panel)) &&
     Array.isArray(v.rect)
   ) {
     const [x, y, w, h] = v.rect;
@@ -203,8 +206,16 @@ export function context(request) {
   const masked = (value) => text(value) && value.includes(raw.redaction.marker);
   // Only a rendered, linked panel in vertical flow is eligible. Hidden,
   // clipped and displaced content still fails the common visibility checks.
-  const tabs=new Set(Object.values(raw.nodes).filter(n=>n.role==="tab"&&n.controls&&n.expanded!==false).map(n=>n.controls))
-  const panels=new Set(Object.entries(raw.nodes).filter(([,n])=>n.role==="tabpanel"&&n.idUnique&&tabs.has(n.domId)).map(([id])=>id))
+  const tabs = new Set(
+    Object.values(raw.nodes)
+      .filter((n) => n.role === "tab" && n.controls && n.expanded !== false)
+      .map((n) => n.controls),
+  );
+  const panels = new Set(
+    Object.entries(raw.nodes)
+      .filter(([, n]) => n.role === "tabpanel" && n.idUnique && tabs.has(n.domId))
+      .map(([id]) => id),
+  );
   const view = (row) => visibility(row, raw.snapshot.viewport?.width, panels);
   const complete = (group) => report.coverage[group]?.status === "complete";
   function evidence(collection, row, details = {}) {
@@ -343,12 +354,18 @@ export function context(request) {
         }),
       );
   }
-  for(const row of raw.priceSources){
-    const o=row.offer
-    if([o.cardId,o.headingId,o.labelId,o.periodId].some(id=>id!=null&&!raw.nodes[id])||
-       (row.kind==="range"&&!text(row.endAmount))||
-       (o.cardId&&row.areas.product&&o.cardId!==row.areas.product)){
-      diagnostic("INVALID_PRICE_REFERENCE","priceSources",evidence("priceSources",row,{field:"offer"}))
+  for (const row of raw.priceSources) {
+    const o = row.offer;
+    if (
+      [o.cardId, o.headingId, o.labelId, o.periodId].some((id) => id != null && !raw.nodes[id]) ||
+      (row.kind === "range" && !text(row.endAmount)) ||
+      (o.cardId && row.areas.product && o.cardId !== row.areas.product)
+    ) {
+      diagnostic(
+        "INVALID_PRICE_REFERENCE",
+        "priceSources",
+        evidence("priceSources", row, { field: "offer" }),
+      );
     }
   }
   for (const row of raw.images) {
@@ -377,7 +394,7 @@ export function context(request) {
           (ref.sourceId != null &&
             (!byOccurrence.has(ref.sourceId) || !String(ref.sourceId).startsWith("priceSources:")))
         ) {
-          diagnostic("INVALID_PRICE_REFERENCE","priceSources");
+          diagnostic("INVALID_PRICE_REFERENCE", "priceSources");
           diagnostic(
             "INVALID_PRICE_REFERENCE",
             group,

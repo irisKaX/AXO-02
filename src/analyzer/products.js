@@ -11,9 +11,17 @@ function aliases(name, pageTitle) {
   const parts = key.split(" tarif ");
   // Admit a family only as a full token, independently qualified by
   // the page title. Never shorten a number or a model suffix.
-  const tokens=key.split(" ")
-  if(parts.length===1 && tokens.length>1 && /^\p{L}{3,}$/u.test(tokens[0]) &&
-     (" "+pageTitle+" ").includes(" "+tokens[0]+" tarif "))return [key,tokens.slice(1).join(" ")]
+  const tokens = key.split(" ");
+  if (
+    parts.length === 1 &&
+    tokens.length > 1 &&
+    /^\p{L}{3,}$/u.test(tokens[0]) &&
+    pageTitle.split(/[^\p{L}\d]+/u).includes(tokens[0]) &&
+    (pageTitle.endsWith(" na " + tokens[0]) ||
+      pageTitle === tokens[0] ||
+      (" " + pageTitle.replace(/[^\p{L}\d ]/gu, " ") + " ").includes(" " + tokens[0] + " tarif "))
+  )
+    return [key, tokens.slice(1).join(" ")];
   return parts.length === 2 &&
     parts[0] &&
     parts[1] &&
@@ -118,11 +126,13 @@ export function compareProducts(ctx, entities) {
       .flatMap((e) => aliases(scalar(e, "name"), title))
       .filter(Boolean),
   );
-  if(names.size){
-    const primary=new Set(cards.filter(c=>c.eligibility==="eligible"&&c.prices.length).map(c=>c.key))
-    for(const table of tableCards(ctx,names)){
-      if(table.savingsTable && primary.has(table.key))continue
-      cards.push(table)
+  if (names.size) {
+    const primary = new Set(
+      cards.filter((c) => c.eligibility === "eligible" && c.prices.length).map((c) => c.key),
+    );
+    for (const table of tableCards(ctx, names)) {
+      if (table.savingsTable && primary.has(table.key)) continue;
+      cards.push(table);
     }
   }
   for (const card of cards) {
@@ -135,13 +145,24 @@ export function compareProducts(ctx, entities) {
     });
     append(byName, card.key, card);
     // A quantity heading may have a separate, explicit tariff subtitle.
-    if(/^\d+(?:[,.]\d+)? (?:[mg]b|mb\/s)\b/u.test(card.key)){
-      const labels=(ctx.proofs.byCard.get(card.nodeId)??[]).filter(r=>r.headingId===card.headingId&&
-         !r.aggregates?.length && /^tarif /u.test(clean(r.value)) && ctx.visibility(r)==="eligible"&&!ctx.masked(r.value))
-      if(labels.length===1){
-        const label=labels[0]
-        card.evidenceIds.push(ctx.evidence(label.occurrenceId.split(":")[0],label,{field:"value",excerpt:label.value}))
-        append(byName,nameKey(label.value),card)
+    if (/^\d+(?:[,.]\d+)? (?:[mg]b|mb\/s)\b/u.test(card.key)) {
+      const labels = (ctx.proofs.byCard.get(card.nodeId) ?? []).filter(
+        (r) =>
+          r.headingId === card.headingId &&
+          !r.aggregates?.length &&
+          /^tarif /u.test(clean(r.value)) &&
+          ctx.visibility(r) === "eligible" &&
+          !ctx.masked(r.value),
+      );
+      if (labels.length === 1) {
+        const label = labels[0];
+        card.evidenceIds.push(
+          ctx.evidence(label.occurrenceId.split(":")[0], label, {
+            field: "value",
+            excerpt: label.value,
+          }),
+        );
+        append(byName, nameKey(label.value), card);
       }
     }
     if (card.skus?.size === 1) {
@@ -201,18 +222,49 @@ export function compareProducts(ctx, entities) {
     const card = identity(ctx, p, options, same, identified.has(p), conflicts.has(p));
     if (!card) {
       // Preserve a bounded, per-declaration reason even before a card exists.
-      const blocked=p.relations.filter(edge=>edge.property==="offers"&&byId.has(edge.to))
-      if(blocked.length>64)ctx.diagnostic("LIMIT_REACHED","offers",p.evidenceIds[0])
-      else for(const {to} of blocked){
-        const sd=byId.get(to)
-        for(const [axis,field] of [["AMOUNT","price"],["CURRENCY","priceCurrency"],["PERIOD","period"],["ROLE","role"],["CONDITIONS","conditions"]]){
-          ctx.result({ruleId:"OFFER."+axis,status:"UNKNOWN",basis:"consistency",severity:"info",subjectId:to,productId:p.id,offerId:to,propertyKey:field,
-          reasonCode:options.length?"AMBIGUOUS_PRODUCT":"MISSING_HTML_PRODUCT",
-          explanation:"Bez ověřené identity produktu nelze vybrat protějšek nabídky.",
-          expected:{state:"unavailable"},actual:{state:"unavailable"},context:{paired:false,productName:scalar(p,"name")},
-          evidenceIds:[...p.evidenceIds,...sd.evidenceIds,...options.flatMap(c=>c.evidenceIds)],sections:["offers","structuredData"]})
+      const blocked = p.relations.filter((edge) => edge.property === "offers" && byId.has(edge.to));
+      if (blocked.length > 64) ctx.diagnostic("LIMIT_REACHED", "offers", p.evidenceIds[0]);
+      else
+        for (const { to } of blocked) {
+          const sd = byId.get(to);
+          for (const [axis, field] of [
+            ["AMOUNT", "price"],
+            ["CURRENCY", "priceCurrency"],
+            ["PERIOD", "period"],
+            ["ROLE", "role"],
+            ["CONDITIONS", "conditions"],
+          ]) {
+            ctx.result({
+              ruleId: "OFFER." + axis,
+              status: "UNKNOWN",
+              basis: "consistency",
+              severity: "info",
+              subjectId: to,
+              productId: p.id,
+              offerId: to,
+              propertyKey: field,
+              reasonCode:
+                options.length === 1 && options[0].blockedBy
+                  ? options[0].blockedBy
+                  : options.length
+                    ? "AMBIGUOUS_PRODUCT"
+                    : "MISSING_HTML_PRODUCT",
+              explanation:
+                options.length === 1 && options[0].blockedBy
+                  ? "Není doložena účinnost tabulky v okamžiku snímku."
+                  : "Bez ověřené identity produktu nelze vybrat protějšek nabídky.",
+              expected: { state: "unavailable" },
+              actual: { state: "unavailable" },
+              context: { paired: false, productName: scalar(p, "name") },
+              evidenceIds: [
+                ...p.evidenceIds,
+                ...sd.evidenceIds,
+                ...options.flatMap((c) => c.evidenceIds),
+              ],
+              sections: ["offers", "structuredData"],
+            });
+          }
         }
-      }
       // A single candidate with incomplete evidence can still explain why a
       // requested comparison is unknown. Do not select among alternatives.
       if (options.length === 1 && used.get(options[0]) === 1)

@@ -1,4 +1,4 @@
-import {parseDate,parseCzechDate,compareTime} from "./dates.js";
+import { parseDate, parseCzechDate, compareTime } from "./dates.js";
 import { clean, nameKey, propertyKey, quantities, typedValue, channelReadings } from "./values.js";
 
 export function append(map, key, value) {
@@ -28,8 +28,8 @@ function rowState(ctx, row) {
 }
 
 function record(ctx, card, fact, rows, original) {
-  const restriction=fact.key==="channels.total" && ctx.proofs.restriction(rows)
-  if(restriction && !rows.includes(restriction.row))rows=[...rows,restriction.row]
+  const restriction = fact.key === "channels.total" && ctx.proofs.restriction(rows);
+  if (restriction && !rows.includes(restriction.row)) rows = [...rows, restriction.row];
   const flags = rows.map((r) => rowState(ctx, r));
   const eligibility = flags.includes("excluded")
     ? "excluded"
@@ -56,7 +56,7 @@ function record(ctx, card, fact, rows, original) {
     eligibility,
     sourceKind: "html",
   });
-  append(card.values, fact.key, { value, eligibility, restriction:restriction?.reason });
+  append(card.values, fact.key, { value, eligibility, restriction: restriction?.reason });
 }
 
 // A short qualifier may be outside the element containing both the
@@ -265,20 +265,20 @@ export function tableCards(ctx, names) {
   }
   // Index shared column qualifiers once. A date attached to one heading
   // can constrain a neighbouring mode column in the same tariff table.
-  const groups=new Map()
-  for(const p of ctx.raw.priceSources){
-    const t=p.table
-    if(!t?.tableId)continue
-    const col=header(t,"column")
-    if(!col)continue
-    const g=groups.get(t.tableId)??{dates:new Set(),proofs:new Set()}
-    groups.set(t.tableId,g)
-    const label=clean(col.value)
-    if(/^úspor/u.test(label))g.savings=true
-    if(/cena od /u.test(label)){
-      const date=parseCzechDate(label.split("cena od ")[1])
-      g.dates.add(date?.normalized)
-      g.proofs.add(ctx.evidence(groupOf(col),col,{field:"value",excerpt:col.value}))
+  const groups = new Map();
+  for (const p of ctx.raw.priceSources) {
+    const t = p.table;
+    if (!t?.tableId) continue;
+    const col = header(t, "column");
+    if (!col) continue;
+    const g = groups.get(t.tableId) ?? { dates: new Set(), proofs: new Set() };
+    groups.set(t.tableId, g);
+    const label = clean(col.value);
+    if (/^úspor/u.test(label)) g.savings = true;
+    if (/cena od /u.test(label)) {
+      const date = parseCzechDate(label.split("cena od ")[1]);
+      g.dates.add(date?.normalized);
+      g.proofs.add(ctx.evidence(groupOf(col), col, { field: "value", excerpt: col.value }));
     }
   }
   for (const p of ctx.raw.priceSources) {
@@ -320,13 +320,17 @@ export function tableCards(ctx, names) {
       });
     }
     const card = found.get(subject.nodeId);
-    const group=groups.get(t.tableId)
-    card.savingsTable=group?.savings
-    if(group?.dates.size){
-      const start=[...group.dates][0]
-      const relation=compareTime(parseDate(ctx.raw.time),parseDate(start))
-      if(group.dates.size!==1||relation===null||relation<0)card.eligibility="unknown"
-      card.evidenceIds.push(...group.proofs)
+    const group = groups.get(t.tableId);
+    card.savingsTable = group?.savings;
+    if (group?.dates.size) {
+      const start = [...group.dates][0];
+      const relation = compareTime(parseDate(ctx.raw.time), parseDate(start));
+      if (group.dates.size !== 1 || relation === null || relation < 0) {
+        card.eligibility = "unknown";
+        card.blockedBy =
+          group.dates.size === 1 && relation < 0 ? "FUTURE_PRICE_TABLE" : "UNVERIFIED_TABLE_PERIOD";
+      }
+      card.evidenceIds.push(...group.proofs);
     }
     card.evidenceIds.push(
       ctx.evidence(groupOf(label), label, { field: "value", excerpt: label.value }),

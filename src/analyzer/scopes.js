@@ -51,8 +51,9 @@ function classify(family, before, modifier, after, hint) {
   const keys = new Set();
   const fallback = defaults[family];
   if (hint?.startsWith(family + ".") && hint !== fallback) keys.add(hint);
-  if(family==="data")after=after.replace(/ na měsíc\s*$/u,"")
-  if(family==="channels")before=before.replace(/(?:internetová )?televize v čr se?\s*$/u," ")
+  if (family === "data") after = after.replace(/ na měsíc\s*$/u, "");
+  if (family === "channels")
+    before = before.replace(/(?:internetová )?televize v čr se?\s*$/u, " ");
   const pieces = [before, modifier ?? "", after];
   let subset = false;
   for (let piece of pieces) {

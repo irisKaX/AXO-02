@@ -167,9 +167,12 @@ export function compareFact(
   if (partial || !card || card.eligibility !== "eligible") {
     explanation = "Propojení produktu nebo úplnost podkladů nelze ověřit.";
     reasonCode = "UNVERIFIED_CONTEXT";
-  } else if (html.some(x=>x.restriction) && !eligible.length) {
-    reasonCode=html.find(x=>x.restriction).restriction
-    explanation=reasonCode==="UNSETTLED_COUNTER"?"Chybí doklad o dokončení animovaného počítadla.":"Kontext položky omezuje rozsah počtu."
+  } else if (html.some((x) => x.restriction) && !eligible.length) {
+    reasonCode = html.find((x) => x.restriction).restriction;
+    explanation =
+      reasonCode === "UNSETTLED_COUNTER"
+        ? "Chybí doklad o dokončení animovaného počítadla."
+        : "Kontext položky omezuje rozsah počtu.";
   } else if (
     htmlScopes.length ||
     (family && (key.endsWith(".unknown") || actual.qualifier === "ambiguous"))
@@ -199,9 +202,9 @@ export function compareFact(
   } else if (ctx.sharedText(reference.evidenceIds, actual.evidenceIds)) {
     reasonCode = "SHARED_TEXT_SOURCE";
     explanation = "Deklarace i HTML vycházejí ze stejného textového uzlu.";
-  } else if(missing && family && context.unresolvedScopes?.length){
-    reasonCode="UNVERIFIED_SCOPE"
-    explanation="Deklarace uvádí příbuznou veličinu s jiným nebo nejasným rozsahem."
+  } else if (missing && family && context.unresolvedScopes?.length) {
+    reasonCode = "UNVERIFIED_SCOPE";
+    explanation = "Deklarace uvádí příbuznou veličinu s jiným nebo nejasným rozsahem.";
   } else if (missing) {
     status = required ? "FAIL" : "NOT_APPLICABLE";
     reasonCode = required ? "MISSING_REQUIRED_PROPERTY" : "MISSING_OPTIONAL_PROPERTY";
@@ -308,7 +311,13 @@ export function compareProperties(ctx, product, card, byId, parents, shared) {
       product,
       subjectId: product.id,
       actual,
-      context:missing?{unresolvedScopes:[...values.keys()].filter(k=>k!==key&&k.split(".")[0]===key.split(".")[0])}:{},
+      context: missing
+        ? {
+            unresolvedScopes: [...values.keys()].filter(
+              (k) => k !== key && k.split(".")[0] === key.split(".")[0],
+            ),
+          }
+        : {},
       required,
       partial: product.uncertain || !textsComplete || (missing && !ctx.complete("blocks")),
     });
