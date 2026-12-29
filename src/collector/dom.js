@@ -50,9 +50,9 @@ const fragments = new WeakMap();
 export const publicText = (node) => fragments.get(node) ?? node.data;
 const nonText = "script,style,noscript,template";
 // Elements that continue a sentence. Known names decide without a style lookup.
-// Others (font, bdi, time, custom elements) follow their computed display.
+// Others (buttons, custom elements) follow their computed display.
 const inline = new Set(
-  "span strong b em i label code kbd samp a small u s ins del mark sub sup abbr data".split(
+  "span strong b em i label code kbd samp a small u s ins del mark sub sup abbr data font bdi bdo time cite q var dfn".split(
     " ",
   ),
 );
@@ -64,16 +64,48 @@ const ignored = new Set(
 );
 const inlineCache = new WeakMap();
 const isGraphic = (el) => el instanceof SVGElement;
+// A button or an inline-block reads as a word when text or a phrase stands
+// beside it. Side by side tabs, menu items and tiles remain separate blocks.
+function insideSentence(el, tag) {
+  if (tag !== "button")
+    for (const child of Element.prototype.querySelectorAll.call(el, "*"))
+      if (
+        /^(?:block|flex|grid|flow-root|list-item|table)/.test(
+          getComputedStyle(child).display,
+        )
+      )
+        return false;
+  // Wrappers without any text of their own do not decide, their neighbours do.
+  for (let inner = el, box = parent(el); box; inner = box, box = parent(box)) {
+    for (const node of read(box, "childNodes")) {
+      if (node === inner) continue;
+      const type = read(node, "nodeType");
+      if (type === Node.TEXT_NODE ? node.data.trim() : isPhrase(node, type))
+        return true;
+    }
+    if (!isInline(box)) return false;
+  }
+  return false;
+}
+const isPhrase = (node, type) =>
+  type === Node.ELEMENT_NODE &&
+  !!read(node, "textContent").trim() &&
+  !matches(node, skip + "," + nonText) &&
+  (inline.has(read(node, "localName")) ||
+    /^(?:inline|contents)$/.test(getComputedStyle(node).display));
 export function isInline(el) {
   const tag = read(el, "localName");
   if (inline.has(tag) && !isGraphic(el)) return true;
   if (tag === "br" || ignored.has(tag) || isGraphic(el)) return false;
-  if (!inlineCache.has(el))
+  if (!inlineCache.has(el)) {
+    const display = matches(el, skip) ? "" : getComputedStyle(el).display;
     inlineCache.set(
       el,
-      !matches(el, skip) &&
-        /^(?:inline|contents|ruby.*)$/.test(getComputedStyle(el).display),
+      /^(?:inline|contents|ruby.*)$/.test(display) ||
+        ((tag === "button" ? !!display : display.startsWith("inline-")) &&
+          insideSentence(el, tag)),
     );
+  }
   return inlineCache.get(el);
 }
 function propertyKind(el) {

@@ -131,6 +131,43 @@ class Boundaries(unittest.TestCase):
                 self.cases([f"<p>{body}</p><p>Komfort 199 Kč</p>"], hide=SECRETS,
                            show=("Heslo", "Komfort 199 Kč"), prices=["199"])
 
+    def test_a_inline_boxes(self):
+        # A button or an inline-block in a sentence looks like any other word.
+        ib = "style='display:inline-block'"
+        boxes = ("<button>{}</button>", "<button><span>{}</span></button>", "<i><button>{}</button></i>", "<button style='display:block'>{}</button>",
+                 "<button style='display:inline-flex'>{}</button>", f"<bdi {ib}>{{}}</bdi>", f"<x-copy {ib}>{{}}</x-copy>",
+                 "<x-copy style='display:inline-flex'>{}</x-copy>", f"<x-copy {ib}><bdi {ib}>{{}}</bdi></x-copy>")
+        for box in boxes:
+            for body in ("Heslo: bluefox {}", "<b>Heslo:</b> bluefox {}", "Heslo: <i>bluefox</i> {}", "Heslo:<br>bluefox {}",
+                         "<x-part>Heslo: bluefox</x-part> {}"):
+                for tag in ("<p>{}</p>", "<div>{}</div>", "<ul><li>{}</li></ul>", "<table><tr><td>{}</td></tr></table>"):
+                    self.cases([tag.format(body.format(box.format("lemonfox"))) + "<p>Komfort 199 Kč</p>"],
+                               hide=SECRETS, show=("Komfort 199 Kč",), prices=["199"])
+            self.cases(["<p>Heslo: " + box.format("bluefox lemonfox") + "</p>",
+                        "<p><b>Heslo:</b> " + box.format("bluefox lemonfox") + "</p>"], hide=SECRETS, show=("Heslo",))
+            self.cases(["<p>Cena 199 Kč 777 " + box.format("123") + " 456</p>",
+                        "<p>Cena 199 Kč " + box.format("777 123 456") + "</p>"],
+                       hide=(r"777[\s-]*123", r"123[\s-]*456"), prices=["199"])
+            self.cases(["<p>od " + box.format("200") + " do 400 Kč</p>"], prices=[("200", "400", "CZK")])
+
+    def test_a_flex_row(self):
+        # Items of a flex row compute to display: block and still read as one line.
+        for tag in ("bdi", "time", "font", "q", "span", "button"):
+            self.cases([f"<p style='display:flex'>Heslo: bluefox <{tag}>lemonfox</{tag}></p>",
+                        f"<p>Heslo: bluefox <{tag} style='float:right'>lemonfox</{tag}></p>"], hide=SECRETS, show=("Heslo",))
+
+    def test_a_inline_box_controls(self):
+        ib = "style='display:inline-block'"
+        # Menus, tabs and tiles set side by side are not one sentence.
+        self.scan("<div><button>Heslo</button><button>Internet</button><button>Televize</button></div>",
+                  show=("Heslo", "Internet", "Televize"))
+        self.scan(f"<ul><li {ib}>Heslo</li><li {ib}>Internet</li></ul>", show=("Heslo", "Internet"))
+        self.scan(f"<div><div {ib}><h3>Start</h3><p>199 Kč</p></div><div {ib}><h3>Plus</h3><p>299 Kč</p></div></div>",
+                  show=("Start", "Plus"), prices=["199", "299"])
+        self.scan("<p>Komfort 199 Kč <button>Objednat</button></p>", show=("Objednat",), prices=["199"])
+        self.scan("<p>Zapomenuté heslo? <button>Obnovit přístup</button></p>", show=("Zapomenuté heslo?", "Obnovit přístup"))
+        self.scan("<p>Heslo: bluefox</p><button>Objednat</button>", hide=("bluefox",), show=("Objednat",))
+
     def test_a_containers(self):
         for body in ("Heslo: bluefox <strong>lemonfox</strong>", "<b>Heslo</b>: bluefox <b>lemonfox</b>",
                      "Heslo:<br>bluefox lemonfox", "Uživatelské heslo: blue<i>fox</i>bluefox <u>lemonfox</u>",
@@ -401,6 +438,8 @@ class Boundaries(unittest.TestCase):
         """Split the same sentence at random. Text, masks and prices must not move."""
         rng = random.Random(114)
         tags = ("b", "span", "i", "a href=/k", "font", "bdi", "em", "x-part", "time")
+        # Spaces at the edge of an inline box are not rendered: keep them outside.
+        boxes = ("button", "x-box style=display:inline-block")
 
         # A number split by markup is ambiguous (<s>599</s><b>399 Kč</b> are two
         # amounts). Keep it whole. Phones, cards and words are split anywhere.
@@ -417,7 +456,8 @@ class Boundaries(unittest.TestCase):
                 nested = depth < 2 and rng.random() < 0.3
                 part = markup(part, depth + 1) if nested else "".join(map(source, part))
                 if rng.random() < 0.5:
-                    tag = rng.choice(tags)
+                    plain_part = re.sub(r"<[^>]*>", "", part)
+                    tag = rng.choice(tags + boxes if plain_part == plain_part.strip() != "" else tags)
                     part = f"<{tag}>{part}</{tag.split()[0]}>"
                 result += part + ("<!-- x -->" if rng.random() < 0.1 else "")
             return result

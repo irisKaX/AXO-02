@@ -1221,7 +1221,7 @@ var snapshot = (() => {
   var publicText = (node) => fragments.get(node) ?? node.data;
   var nonText = "script,style,noscript,template";
   var inline = new Set(
-    "span strong b em i label code kbd samp a small u s ins del mark sub sup abbr data".split(
+    "span strong b em i label code kbd samp a small u s ins del mark sub sup abbr data font bdi bdo time cite q var dfn".split(
       " "
     )
   );
@@ -1232,15 +1232,37 @@ var snapshot = (() => {
   );
   var inlineCache = /* @__PURE__ */ new WeakMap();
   var isGraphic = (el) => el instanceof SVGElement;
+  function insideSentence(el, tag) {
+    if (tag !== "button") {
+      for (const child of Element.prototype.querySelectorAll.call(el, "*"))
+        if (/^(?:block|flex|grid|flow-root|list-item|table)/.test(
+          getComputedStyle(child).display
+        ))
+          return false;
+    }
+    for (let inner = el, box = parent(el); box; inner = box, box = parent(box)) {
+      for (const node of read(box, "childNodes")) {
+        if (node === inner) continue;
+        const type = read(node, "nodeType");
+        if (type === Node.TEXT_NODE ? node.data.trim() : isPhrase(node, type))
+          return true;
+      }
+      if (!isInline(box)) return false;
+    }
+    return false;
+  }
+  var isPhrase = (node, type) => type === Node.ELEMENT_NODE && !!read(node, "textContent").trim() && !matches(node, skip + "," + nonText) && (inline.has(read(node, "localName")) || /^(?:inline|contents)$/.test(getComputedStyle(node).display));
   function isInline(el) {
     const tag = read(el, "localName");
     if (inline.has(tag) && !isGraphic(el)) return true;
     if (tag === "br" || ignored.has(tag) || isGraphic(el)) return false;
-    if (!inlineCache.has(el))
+    if (!inlineCache.has(el)) {
+      const display = matches(el, skip) ? "" : getComputedStyle(el).display;
       inlineCache.set(
         el,
-        !matches(el, skip) && /^(?:inline|contents|ruby.*)$/.test(getComputedStyle(el).display)
+        /^(?:inline|contents|ruby.*)$/.test(display) || (tag === "button" ? !!display : display.startsWith("inline-")) && insideSentence(el, tag)
       );
+    }
     return inlineCache.get(el);
   }
   function propertyKind(el) {
