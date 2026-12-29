@@ -40,7 +40,7 @@ const steps = [
   ...["security", "dom", "context", "collector", "prices", "images", "live_guard", "run", "compare"]
     .map((n) => ["python-" + n, `python -B tests/${n}.py`]),
   ["performance", "node tests/reference/performance.mjs"],
-  ["native", `node tests/native.mjs --zip ${zip} --out ${out}/native`],
+  ["native", `node tests/native.mjs --zip ${zip} --out ${out}/native.json${args.offline ? "" : " https://www.o2.cz/osobni/oneplay https://www.o2.cz/osobni/volani/mobilni-tarify https://www.o2.cz/podnikatele-a-firmy/internet/internet-v-notebooku"}`],
   ["reference-offline", `node tests/reference/run.mjs offline --base ${args.base} --candidate . --out ${out}/reference`],
 ];
 if (!args.offline) {
