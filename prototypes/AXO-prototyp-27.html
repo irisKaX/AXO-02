@@ -447,6 +447,56 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .md:not(.social-screen) .md-unified .md-result{font-size:16px}
 }
 @media(min-width:721px) and (max-width:1100px) and (max-height:750px){.md:not(.social-screen) .ovmain{padding-bottom:6px}}
+
+.layout.ov .analysis-tools{display:flex;align-items:center;gap:14px;flex:none}
+.layout.ov .analysis-tools .ovdate{width:auto;white-space:nowrap;display:block}
+.history-open{display:grid;place-items:center;cursor:pointer;background:white;color:#373743;border:1px solid #dedde5;border-radius:9px;width:40px;height:40px;padding:0}
+.history-open:hover{color:#6634dc;border-color:#7848ef}
+
+#app:has(>.archive)>:not(.archive){display:none!important}
+.layout.ov.archive{display:block;min-height:0;color:#24242e;font-size:14px}
+.home,.archive-main{width:90%;max-width:1400px;margin-inline:auto}
+.archive-main{height:100%;padding-block:20px 14px}
+.ar-list,.ar-details{height:100%;min-height:0;overflow:auto}
+.ar-list:not([hidden]){display:flex;flex-direction:column;overflow:clip}.ar-list>*:not(.ar-scroll){flex:none}
+.archive .ar-back{display:flex;align-items:center;gap:7px;align-self:start;border:none;background:none;padding:2px 0;color:#6635d6;font-weight:600;font-size:14px;margin-bottom:16px}
+.archive h1:focus{outline:none}
+.ar-tools,.ar-tools .ht-toggle,.ar-reset,.ar-name{display:flex;align-items:center;gap:12px}
+.ar-tools .ht-toggle{gap:2px}.ar-tools .lk-icon{width:18px;height:18px}
+.ar-reset{border:1px solid #dedde5;border-radius:9px;background:white;width:42px;height:42px;justify-content:center}
+.ar-count{color:#696974;font-size:13px;margin:14px 0 10px}
+.ar-scroll{scrollbar-gutter:stable;overflow:auto;min-height:0;flex:1;overscroll-behavior:contain}
+.ar-line{display:grid;grid-template-columns:minmax(0,1fr) 185px 85px 124px 85px 24px;align-items:center;gap:12px;border:0;border-bottom:1px solid #e8e8ed;padding:14px 16px;width:100%;background:white;font-size:14px;text-align:left;color:#343442;font-variant-numeric:tabular-nums}
+.ar-line>:nth-child(n+3){text-align:center}
+.ar-header{scrollbar-gutter:stable;overflow:hidden;background:#f5f5f8;color:#60606c;font-size:13px;padding-block:11px;font-weight:600;border:0;border-radius:8px}
+.ar-name b{font-size:15px;display:block;margin-bottom:4px}
+.ar-name small{font-size:13px;overflow-wrap:anywhere;color:#676773}
+.ar-name .pi-globe{color:#6b3be5;background:#f2effe}
+.ar-name .lk-icon{width:19px;height:19px}
+.ar-go{transform:rotate(180deg);color:#7243db;display:flex}
+button.ar-line:hover,.ar-reset:hover{background:#f8f8fb}
+.ar-empty{text-align:center;padding:24px}
+.ar-cards,.ar-summary{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 18px;padding:5px}
+.ar-cards>div,.ar-summary section{padding:18px 20px;box-shadow:var(--axo-card-shadow);border-radius:13px}
+.ar-cards b{display:block;margin-top:6px;font-size:24px}
+.ar-summary{grid-template-columns:1.2fr 1fr}
+.ar-summary h2{font-size:17px;margin:0 0 14px}
+.ar-summary section>div{border-top:1px solid #e5e5ea;padding:14px 0;line-height:1.5}
+.ar-summary small{color:#62626e;font-size:13px}.ar-summary p{margin:4px 0 0;font-size:15px}
+.ar-summary b{float:right}
+@media(max-width:950px){.ar-line{grid-template-columns:1fr 150px 20px}.ar-line>:nth-child(n+3):not(:last-child){display:none}.ar-tools{flex-wrap:wrap}.ar-tools .lk-search{flex:1 1 100%}}
+@media(max-width:650px){.ar-line{grid-template-columns:minmax(0,1fr) 18px;gap:6px}.ar-line>:nth-child(2){grid-area:2/1;font-size:12px}.ar-header,.ar-name .pi-globe{display:none}.ar-cards,.ar-summary{grid-template-columns:1fr;gap:8px}.ar-cards>div{display:flex;align-items:center;justify-content:space-between;padding:10px 14px}.ar-cards b{font-size:18px;margin:0}.ar-tools .ht-toggle{flex:1}.ar-tools .ht-toggle button{font-size:12px;padding:0 6px;flex:auto}.archive-main{padding-block:14px}.archive .ovhead p{overflow-wrap:anywhere}.archive .ovhead{flex-wrap:wrap}.archive .ar-details .ovdate{display:block;width:auto;border:0;padding:0}.archive .ar-details .ovdate small{display:inline;margin-right:6px}}
+
+.ar-scroll{scroll-snap-type:y mandatory}
+.ar-items .ar-line{height:var(--row-height,62px);padding-block:0;scroll-snap-align:start}
+.ar-name>span:last-child{min-width:0}
+.ar-name b,.ar-name small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar-name .pi-globe{flex:none}
+@media(min-width:1100px){.ar-line{grid-template-columns:minmax(0,1fr) 21% 10% 12% 10% 24px}}
+@media(max-height:570px){.archive-main{padding-block:8px}.archive .ar-back{margin-bottom:4px}.archive .ovhead{margin-bottom:8px;padding-bottom:8px}.archive .ovhead p{display:none}.ar-count{margin:5px 0}}
+.ar-list>.ar-space:not(.ar-scroll){flex:1;min-height:0}
+@media(max-width:760px){.layout.ov .analysis-tools .ovdate{display:none}.layout.ov .analysis-tools{align-self:flex-start;margin-left:8px}}
+
 </style>
 <style id="axo-social">
 .og-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
@@ -2174,7 +2224,7 @@ const app=document.querySelector('#app'), names=['Metadata','Nadpisy','Odkazy a 
       </g>
     </g>
   </svg>
-</div></div></div><div class="pi-history"><div class="pi-history-head"><div><h2>Historie analýz</h2><p>Vrať se k výsledkům předchozích kontrol.</p></div><div class="pi-controls"><div class="pi-tabs"><button class="selected" onclick="piFilter(false,this)">Všechny stránky</button><button onclick="piFilter(true,this)">Aktuální stránka</button></div><button class="pi-all" onclick="piFilter(false,document.querySelector('.pi-tabs button'))">Zobrazit vše <svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></div></div><div class="panel pi-list">${[['HBO Max k Oneplay','/hbo-max','Dnes, 13:12'],['Oneplay','','Dnes, 10:45'],['Sport na Oneplay','/sport','Včera, 15:20']].map(([n,path,time])=>`<button class="pi-row" data-current="${!path}" onclick="show('Přehled')"><span class="pi-globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg></span><span><b>${n}</b><small>o2.cz/osobni/oneplay${path}</small></span><span class="pi-time">${time}</span><span class="pi-chevron">›</span></button>`).join('')}</div></div></div>`}function piFilter(current,b){document.querySelectorAll('.pi-tabs button').forEach(x=>x.classList.toggle('selected',x===b));document.querySelectorAll('.pi-row').forEach(x=>x.hidden=current&&x.dataset.current!=='true')}function run(b){const preparing=prepareViews();
+</div></div></div><div class="pi-history"><div class="pi-history-head"><div><h2>Historie analýz</h2><p>Vrať se k výsledkům předchozích kontrol.</p></div><div class="pi-controls"><div class="pi-tabs"><button class="selected" onclick="piFilter(false,this)">Všechny stránky</button><button onclick="piFilter(true,this)">Aktuální stránka</button></div><button class="pi-all" onclick="openArchive(this,-1,!!document.querySelector('.pi-tabs button:last-child.selected'))">Zobrazit vše <svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></div></div><div class="panel pi-list">${historyRows.slice(0,3).map(([n,path,time],i)=>`<button class="pi-row" data-current="${!path}" onclick="openArchive(this,${i})"><span class="pi-globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg></span><span><b>${n}</b><small>o2.cz/osobni/oneplay${path}</small></span><span class="pi-time">${time}</span><span class="pi-chevron">›</span></button>`).join('')}</div></div></div>`}function piFilter(current,b){document.querySelectorAll('.pi-tabs button').forEach(x=>x.classList.toggle('selected',x===b));document.querySelectorAll('.pi-row').forEach(x=>x.hidden=current&&x.dataset.current!=='true')}function run(b){const preparing=prepareViews();
   b.disabled=true;
   const scan=b.closest('.hero').querySelector('.scan');
   const duration=900;
@@ -2184,7 +2234,74 @@ const app=document.querySelector('#app'), names=['Metadata','Nadpisy','Odkazy a 
     motion.playbackRate=motion.effect.getTiming().duration/duration;
   }
   Promise.all([preparing,new Promise(resolve=>setTimeout(resolve,duration))]).then(()=>{if(b.isConnected)show('Přehled')})
-}function overview(){section='Přehled';const phone=`<div class="ovphone"><div class="brand">O2</div><div class="banner">oneplay<i></i></div>${[0,1,0,0].map(x=>`<div class="ovblock ${x?'dark':''}"><b></b><span></span><i></i></div>`).join('')}</div>`;app.innerHTML=`<div class="layout ov">${sideNav('Přehled')}<div class="ovmain">${inspectorHeader('Přehled analýzy')}<div class="ovgrid"><button class="ovcard" onclick="show('Metadata')"><h2>Metadata <span>›</span></h2><p>Titulek a popis stránky</p><hr>${['Title','Meta description'].map(x=>`<div class="ovmeta">${x}<em>Vyplněno <svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg></em></div>`).join('')}</button><button class="ovcard" onclick="show('Nadpisy')"><h2>Nadpisy <span>›</span></h2><p>Hierarchie a struktura nadpisů</p><hr><div class="ovnum">40</div><p>Nadpisů celkem</p><hr><p>Hlavní nadpis (H1)</p><h2 style="margin-top:5px">Oneplay</h2></button><div class="ovcard ovmobile"><h2>Mobilní náhled</h2><p>Snímek celé stránky</p><hr><div class="ovphonebg">${phone}</div><button class="ovzoom" onclick="document.querySelector('.ovdialog').showModal()">Zvětšit náhled <svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div><button class="ovcard" onclick="show('Ceny a nabídky')"><h2>Obsah a ceny <span>›</span></h2><p>Textový obsah a cenové údaje</p><hr><div class="ovpair"><div><div class="ovnum">697</div><p>Textových prvků</p></div><div><div class="ovnum">43</div><p>Cenových údajů</p></div></div></button><button class="ovcard" onclick="show('Obrázky')"><h2>Obrázky <span>›</span></h2><p>Assety a alternativní texty</p><hr><div class="ovpair"><div><div class="ovnum">385</div><p>Obrázků celkem</p></div><div><div class="ovnum">12</div><p>Bez ALT textu</p></div></div></button></div></div><dialog class="ovdialog"><button onclick="this.parentElement.close()">Zavřít ×</button>${phone}</dialog></div>`}function inspectorHeader(title){
+}function overview(){section='Přehled';const phone=`<div class="ovphone"><div class="brand">O2</div><div class="banner">oneplay<i></i></div>${[0,1,0,0].map(x=>`<div class="ovblock ${x?'dark':''}"><b></b><span></span><i></i></div>`).join('')}</div>`;app.innerHTML=`<div class="layout ov">${sideNav('Přehled')}<div class="ovmain">${inspectorHeader('Přehled analýzy')}<div class="ovgrid"><button class="ovcard" onclick="show('Metadata')"><h2>Metadata <span>›</span></h2><p>Titulek a popis stránky</p><hr>${['Title','Meta description'].map(x=>`<div class="ovmeta">${x}<em>Vyplněno <svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg></em></div>`).join('')}</button><button class="ovcard" onclick="show('Nadpisy')"><h2>Nadpisy <span>›</span></h2><p>Hierarchie a struktura nadpisů</p><hr><div class="ovnum">40</div><p>Nadpisů celkem</p><hr><p>Hlavní nadpis (H1)</p><h2 style="margin-top:5px">Oneplay</h2></button><div class="ovcard ovmobile"><h2>Mobilní náhled</h2><p>Snímek celé stránky</p><hr><div class="ovphonebg">${phone}</div><button class="ovzoom" onclick="document.querySelector('.ovdialog').showModal()">Zvětšit náhled <svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div><button class="ovcard" onclick="show('Ceny a nabídky')"><h2>Obsah a ceny <span>›</span></h2><p>Textový obsah a cenové údaje</p><hr><div class="ovpair"><div><div class="ovnum">697</div><p>Textových prvků</p></div><div><div class="ovnum">43</div><p>Cenových údajů</p></div></div></button><button class="ovcard" onclick="show('Obrázky')"><h2>Obrázky <span>›</span></h2><p>Assety a alternativní texty</p><hr><div class="ovpair"><div><div class="ovnum">385</div><p>Obrázků celkem</p></div><div><div class="ovnum">12</div><p>Bez ALT textu</p></div></div></button></div></div><dialog class="ovdialog"><button onclick="this.parentElement.close()">Zavřít ×</button>${phone}</dialog></div>`}const historyRows=[
+ ['HBO Max k Oneplay','/hbo-max','Dnes, 13:12',80,195,49,'O2 | HBO Max k Oneplay – filmy a seriály online','Přidejte si HBO Max k tarifu Oneplay a sledujte oblíbené filmy, exkluzivní seriály HBO, dokumenty i hollywoodské trháky online.','HBO Max k Oneplay: ještě více filmů a seriálů',4,2],
+ ['Oneplay','','Dnes, 10:45',40,47,9,metaTitle,metaDescription,'Oneplay',3,2],
+ ['Sport na Oneplay','/sport','Včera, 15:20',28,86,32,'Sport na Oneplay | O2','Fotbal, hokej, tenis a další sporty živě i ze záznamu na Oneplay.','Sport na Oneplay',1,0],
+ ['Oneplay','','Včera, 09:16',39,46,9,'Oneplay – televize, filmy a sport online','Televizní pořady, sportovní přenosy a filmy na jednom místě.','Oneplay',2,1],
+ ['HBO Max k Oneplay','/hbo-max','22. 12. 2026, 14:50',78,192,48,'HBO Max k Oneplay | O2','Filmy a seriály HBO Max s televizí Oneplay.','HBO Max k Oneplay',3,1],
+ ['Oneplay','','22. 12. 2026, 13:34',40,47,9,metaTitle,metaDescription,'Oneplay',3,2]
+];
+function openArchive(origin,initial=-1,current=false){
+ const previous=app.firstElementChild,src=previous.querySelector('.ovmain')||previous;
+ const prevTop=src.scrollTop;
+ const panel=document.createElement('div');
+ panel.className='layout ov archive';
+ app.append(panel);
+ const url=r=>'o2.cz/osobni/oneplay'+r[1];
+ const back=`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg>`;
+ const esc=axoLinks.escape;
+ const fold=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const label=previous.querySelector('aside .active')?.innerText.trim()||'Page Inspector';
+ panel.innerHTML=`<div class="archive-main"><div class="ar-list"><button class="ar-back">${back}${esc(label)}</button>
+ <div class="ovhead"><div><h1 tabindex="-1">Historie analýz</h1><p>Výsledky předchozích analýz podle stránky a času.</p></div></div>
+ <div class="ar-tools"><label class="lk-search">${axoLinks.icon('search')}<input type="search" aria-label="Hledat stránku" placeholder="Hledat podle názvu nebo URL"></label>
+ <div class="ht-toggle" role="group" aria-label="Rozsah historie"><button>Všechny stránky</button><button>Aktuální stránka</button></div>
+ <button class="ar-reset" title="Reset filtrů" aria-label="Reset filtrů"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11a9 9 0 1 1 2.8 7.5M3 4v7h7"/></svg></button></div>
+ <div class="ar-count" role="status"></div><div class="ar-line ar-header"><span>Stránka a adresa</span><span>Analyzováno</span><span>Nadpisy</span><span>Odkazy a CTA</span><span>Obrázky</span><span></span></div><div class="ar-space"><div class="ar-items ar-scroll"></div></div></div><div class="ar-details" hidden></div></div>`;
+ const q=s=>panel.querySelector(s),list=q('.ar-list'),detail=q('.ar-details'),input=q('input'),sc=q('.ar-scroll'),filters=[...panel.querySelectorAll('.ht-toggle button')];
+ function fitRows(){
+  const height=sc.parentElement.clientHeight;
+  if(!height)return;
+  const min=matchMedia('(max-width:650px)').matches?72:56;
+  const slots=Math.max(1,Math.floor(height/min));
+  const size=Math.max(min,Math.min(min+14,Math.floor(height/slots)));
+  sc.style.height=slots*size+"px";
+  sc.style.setProperty('--row-height',size+'px');
+ }
+ const observer=new ResizeObserver(fitRows);
+ observer.observe(sc.parentElement);
+ fitRows();
+ function close(){observer.disconnect();panel.remove();src.scrollTop=prevTop;origin?.focus({preventScroll:true})}
+ q('.ar-back').onclick=close;
+ function filter(){
+ filters.forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(current)));
+ const items=historyRows.map((r,i)=>({r,i})).filter(({r})=>(!current||!r[1])&&fold(r[0]+' '+url(r)).includes(fold(input.value.trim())));
+ q('.ar-count').textContent='Zobrazeno '+items.length+' z '+historyRows.length+' analýz';
+ q('.ar-items').innerHTML=items.map(({r,i})=>`<button class="ar-line" data-id="${i}"><span class="ar-name"><span class="pi-globe">${axoLinks.icon('globe')}</span><span><b>${r[0]}</b><small>${url(r)}</small></span></span><span>${r[2]}</span><span>${r[3]}</span><span>${r[4]}</span><span>${r[5]}</span><span class="ar-go">${back}</span></button>`).join('')||'<p class="ar-empty">Žádná analýza neodpovídá filtrům.</p>';
+ sc.scrollTop=0;
+ }
+ filters.forEach((b,i)=>b.onclick=()=>{current=!!i;filter()});
+ input.oninput=filter;q('.ar-reset').onclick=()=>{current=false;input.value='';filter();input.focus()};
+ q('.ar-items').onclick=ev=>{const b=ev.target.closest('button');if(b)openDetail(+b.dataset.id)};
+ function openDetail(id){
+ const r=historyRows[id],top=sc.scrollTop;
+ list.hidden=true;detail.hidden=false;
+ detail.innerHTML=`<button class="ar-back">${back}Historie analýz</button>
+ <div class="ovhead"><div><h1 tabindex="-1">${r[0]}</h1><p>${url(r)}</p></div><div class="ovdate"><small>Analyzováno</small>${r[2]}</div></div>
+ <div class="ar-cards">${['Nadpisy','Odkazy a CTA','Obrázky'].map((l,i)=>`<div>${l}<b>${r[3+i]}</b></div>`).join('')}</div>
+ <div class="ar-summary"><section><h2>Metadata</h2>${['Title','Description'].map((k,i)=>`<div><small>${k} · ${Array.from(r[6+i]).length} znaků</small><p>${esc(r[6+i])}</p></div>`).join('')}</section>
+ <section><h2>Obsah stránky</h2><div><small>Hlavní nadpis · H1</small><p>${esc(r[8])}</p></div><div>Odkazy s problémem <b>${r[9]}</b></div><div>Obrázky bez alternativního textu <b>${r[10]}</b></div></section></div>`;
+ detail.scrollTop=0;
+ detail.querySelector('.ar-back').onclick=()=>{detail.hidden=true;list.hidden=false;sc.scrollTop=top;q('[data-id="'+id+'"]')?.focus({preventScroll:true})};
+ detail.querySelector('h1').focus({preventScroll:true});
+ }
+ panel.onkeydown=ev=>{if(ev.key==='Escape'){if(ev.target===input&&input.value)return;ev.stopPropagation();if(detail.hidden)close();else detail.querySelector('.ar-back').click()}};
+ filter();
+ if(initial>=0)openDetail(initial);else q('h1').focus({preventScroll:true})
+}
+
+function inspectorHeader(title){
  const descriptions={
  'Responzivní náhledy':'Zobrazení stránky na desktopu, tabletu a mobilu v době analýzy.',
  'Přehled analýzy':'Souhrn výsledků analýzy a mobilní náhled stránky.',
@@ -2195,7 +2312,10 @@ const app=document.querySelector('#app'), names=['Metadata','Nadpisy','Odkazy a 
  'Odkazy a CTA':'Texty odkazů, cílové adresy a akce tlačítek na stránce.',
  'Obrázky':'Náhledy obrázků, formáty, rozměry, velikosti souborů a alternativní texty.'
  };
- return `<div class="ovhead"><div><h1>${title}</h1><p>${descriptions[title]}</p></div><div class="ovdate"><small>Analyzováno</small>22. 12. 2026, 13:34</div></div>`;
+ return `<div class="ovhead"><div><h1>${title}</h1><p>${descriptions[title]}</p></div><div class="analysis-tools"><div class="ovdate"><small>Analyzováno</small>22. 12. 2026, 13:34</div>
+<button type="button" class="history-open" onclick="openArchive(this)" aria-label="Historie analýz" title="Historie analýz">
+<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.8 7.5M3 4v7h7M12 7v5l3 2"/></svg></button>
+</div></div>`;
 }
 function sideNav(n){return `<aside><h3>Page Inspector</h3><button class="${n==='Přehled'?'active':''}" onclick="show('Přehled')"><svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> <span>Přehled</span></button><label>OBLASTI ANALÝZY</label>${names.map((x,i)=>`<button class="${n===x?'active':''}" onclick="show('${x}')">${['<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6M8 13h8m-8 4h8"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12M6 20V4m12 16V4"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17H3a1 1 0 0 1-1-1V5q0-1 1-1h16q1 0 1 1v2M9 17v4M5 21h7"/><rect x="15" y="10" width="7" height="12" rx="1.5"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>'][i]} <span>${x}</span></button>`).join('')}</aside>`}function headingPreview(){
  section='Nadpisy';
