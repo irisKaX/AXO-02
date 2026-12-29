@@ -5,6 +5,7 @@ import { launch } from "./lib/browser.mjs";
 import { loadAnalyzer, loadCollector, describe } from "./lib/candidate.mjs";
 import { runOffline } from "./lib/offline.mjs";
 import { compareRows, summarize } from "./lib/evaluate.mjs";
+import protectedIds from "./protected-103.json" with { type: "json" };
 import { CASES } from "./cases.mjs";
 
 const current = await loadAnalyzer(".");
@@ -64,13 +65,20 @@ try {
       }
     }
     const diff = compareRows(previous, actual);
+    // The historic comparator must still see the four disputed losses.
+    // Also protect the new correct and justified IDs against later substitution.
+    const regressed = protectedIds.filter(
+      (id) => !["correct", "justifiedUnknown"].includes(byID.get(id)?.outcome),
+    );
     const missing = actual.filter((r) => !r.resultId || r.conflict);
     console.log({
       lost: diff.lost.map((x) => x.id),
+      regressed,
       fixed: diff.fixed.length,
       missing: missing.map((x) => x.id),
     });
     if (
+      regressed.length ||
       diff.lost.length ||
       diff.newErrors.length ||
       diff.removed.length ||
