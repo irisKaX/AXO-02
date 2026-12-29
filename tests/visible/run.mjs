@@ -174,6 +174,6 @@ console.log(`\nZměřeno ${pages.length * views.length * STATES.length - blocked
 if (args.out) {
   mkdirSync(args.out, { recursive: true });
   const meta = candidates.map(({ name, collector, analyzer }) => ({ name, collector: describe(collector), analyzer: describe(analyzer) }));
-  writeFileSync(`${args.out}/${args.set}.json`, JSON.stringify({ set: args.set, candidates: meta, blocked, errors, code, runs }, null, 1));
+  writeFileSync(`${args.out}/${args.set}.json`, JSON.stringify({ set: args.set, candidates: meta, blocked, errors, code, runs }));
 }
 process.exitCode = code;
