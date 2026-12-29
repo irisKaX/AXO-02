@@ -217,3 +217,9 @@ test("a conflicting end date blocks amount too", async () => {
   const s = await capture(sample("n10-contradiction").html);
   assert.equal(amounts(s).find((x) => x.offerId).reasonCode, "CONFLICTING_VALIDITY");
 });
+test("phase linkage cannot itself prove the commercial meaning of regular", async () => {
+  const snapshot = await capture(sample("n5-price-after-discount").html);
+  const roles = run(snapshot).results.filter((r) => r.ruleId === "OFFER.ROLE");
+  assert.equal(roles.length, 2);
+  assert.ok(roles.every((r) => r.status === "UNKNOWN"));
+});

@@ -49,6 +49,20 @@ try {
     const totals = summarize(actual);
     console.log(name, describe(collector), describe(analyzer), totals);
     if (name === "baseline") continue;
+    // A new error outside the annotated target set also needs review.
+    for (const run of runs) {
+      const fingerprint = (x) =>
+        JSON.stringify([x.rule, x.product, x.offer, x.property, x.reasonCode]);
+      const known = new Set(
+        run.results.baseline.unreferenced.filter((x) => x.status === "FAIL").map(fingerprint),
+      );
+      for (const row of run.results[name].unreferenced) {
+        if (row.status === "FAIL" && !known.has(fingerprint(row))) {
+          console.error("New unannotated failure", run.page, row.rule);
+          process.exitCode = 1;
+        }
+      }
+    }
     const diff = compareRows(previous, actual);
     const missing = actual.filter((r) => !r.resultId || r.conflict);
     console.log({

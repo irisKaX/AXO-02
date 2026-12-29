@@ -459,7 +459,7 @@ function phasePairs(ctx, html, sd) {
     !base.context.boxId ||
     base.context.boxId !== intro.context.boxId ||
     base.values.period.state !== "absent" ||
-    !/^sleva platí na prvních \d+ měsíců$/u.test(fold(intro.context.period)) ||
+    !/^sleva (?:platí )?na prvn/u.test(fold(intro.context.period)) ||
     html.some((r) => r.values.conditions.normalized !== "standalone")
   )
     return;
@@ -762,9 +762,17 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         ctx.evidence("blocks", null, { field: "offers" }),
         ...structured.flatMap((r) => r.values.conditions.evidenceIds),
       ]);
-    const [status, reasonCode, explanation] = inactive.has(sd)
-      ? ["UNKNOWN", "INACTIVE_OFFER", "Platnost této nabídky nezahrnuje okamžik snímku."]
-      : verdict(ctx, key, h, sd, actual, paired, complete, linked && pairs.phase);
+    const phase = pairs?.phase && pairs.matches.has(sd);
+    const [status, reasonCode, explanation] =
+      phase && key === "role"
+        ? [
+            "UNKNOWN",
+            "AMBIGUOUS_PHASE_ROLE",
+            "Běžná cena v jednotlivých obdobích neurčuje, zda jde o akční cenu.",
+          ]
+        : inactive.has(sd)
+          ? ["UNKNOWN", "INACTIVE_OFFER", "Platnost této nabídky nezahrnuje okamžik snímku."]
+          : verdict(ctx, key, h, sd, actual, paired, complete, linked && pairs.phase);
     ctx.result({
       ruleId: "OFFER." + key.toUpperCase(),
       status,
@@ -815,7 +823,10 @@ export function compareOffers(ctx, product, offers, sources, byId) {
       const monetary = ["amount", "currency"].includes(key);
       const linked = monetary && pairs?.matches.get(sd);
       const lookup = (r, index) => (monetary ? monetaryCandidates(r, index) : index(r, key));
-      const matched = linked ? [linked] : lookup(sd, findHTML);
+      // Do not display evidence from a different phase when checking
+      // an axis that was itself required to establish the assignment.
+      const inferred = pairs?.phase && pairs.matches.get(sd);
+      const matched = inferred ? [inferred] : linked ? [linked] : lookup(sd, findHTML);
       const h = matched[0];
       const unique =
         matched.length === 1 &&
@@ -824,7 +835,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         (!monetary ||
           (linked && pairs.phase) ||
           periodRelation(h.values.period, sd.values.period) === "equal");
-      const reverse = !unique ? [] : linked ? [sd] : lookup(h, findSD);
+      const reverse = !unique || (inferred && !monetary) ? [] : linked ? [sd] : lookup(h, findSD);
       const candidates = matched.length ? matched : prices;
       if (key === "amount") {
         for (const candidate of candidates) covered.add(candidate);
