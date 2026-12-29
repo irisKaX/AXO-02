@@ -1,0 +1,8 @@
+table | 1.1.6 | verified 1800 | median 392.0 ms | p95 476.2 | IQR 361.4-424.5 | min 285.5 max 555
+table | 1.1.7 | verified 1800 | median 404.8 ms | p95 534.0 | IQR 387.8-477.0 | min 342.8 max 607.7
+cards | 1.1.6 | verified 2000 | median 509.5 ms | p95 673.0 | IQR 472.9-566.4 | min 431.5 max 673.9
+cards | 1.1.7 | verified 2000 | median 629.0 ms | p95 780.2 | IQR 567.9-678.4 | min 475.1 max 910.6
+2000 ranges in one paragraph | 1.1.6 | verified 2000 | median 515.9 ms | p95 634.1 | IQR 469.0-590.7 | min 404.7 max 646.1
+2000 ranges in one paragraph | 1.1.7 | verified 2000 | median 541.4 ms | p95 699.3 | IQR 493.9-587.7 | min 456.5 max 819
+500 ranges split by markup | 1.1.6 | verified 500 | median 150.9 ms | p95 175.8 | IQR 142.1-162.5 | min 132 max 181.5
+500 ranges split by markup | 1.1.7 | verified 500 | median 155.8 ms | p95 221.6 | IQR 147.7-185.9 | min 119.1 max 231.5

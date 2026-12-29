@@ -1,0 +1,4057 @@
+
+> axo-page-inspector@1.1.7 check:analyzer
+> npm test && node --test tests/reference/selftest.mjs tests/reference/regression.mjs tests/reference/joint.mjs tests/reference/hbo.mjs tests/visible/regression.mjs && node tests/reference/check.mjs && npm run check:issue13
+
+
+> axo-page-inspector@1.1.7 test
+> node --test tests/*.mjs && npm run check:collector
+
+TAP version 13
+# Subtest: Total 110 never proves 25 kanálů v HD in either direction
+ok 1 - Total 110 never proves 25 kanálů v HD in either direction
+  ---
+  duration_ms: 34.323539
+  type: 'test'
+  ...
+# Subtest: Total 110 never proves 110 kanálů v HD in either direction
+ok 2 - Total 110 never proves 110 kanálů v HD in either direction
+  ---
+  duration_ms: 6.416406
+  type: 'test'
+  ...
+# Subtest: Equal or changed 25 kanálů v HD can only match its own scope
+ok 3 - Equal or changed 25 kanálů v HD can only match its own scope
+  ---
+  duration_ms: 5.522157
+  type: 'test'
+  ...
+# Subtest: Total 110 never proves 30 kanálů ve 4K in either direction
+ok 4 - Total 110 never proves 30 kanálů ve 4K in either direction
+  ---
+  duration_ms: 4.059856
+  type: 'test'
+  ...
+# Subtest: Total 110 never proves 110 kanálů ve 4K in either direction
+ok 5 - Total 110 never proves 110 kanálů ve 4K in either direction
+  ---
+  duration_ms: 4.542028
+  type: 'test'
+  ...
+# Subtest: Equal or changed 30 kanálů ve 4K can only match its own scope
+ok 6 - Equal or changed 30 kanálů ve 4K can only match its own scope
+  ---
+  duration_ms: 4.094677
+  type: 'test'
+  ...
+# Subtest: Total 110 never proves 30 kanálů pro děti in either direction
+ok 7 - Total 110 never proves 30 kanálů pro děti in either direction
+  ---
+  duration_ms: 4.645273
+  type: 'test'
+  ...
+# Subtest: Total 110 never proves 110 kanálů pro děti in either direction
+ok 8 - Total 110 never proves 110 kanálů pro děti in either direction
+  ---
+  duration_ms: 3.284974
+  type: 'test'
+  ...
+# Subtest: Equal or changed 30 kanálů pro děti can only match its own scope
+ok 9 - Equal or changed 30 kanálů pro děti can only match its own scope
+  ---
+  duration_ms: 4.788586
+  type: 'test'
+  ...
+# Subtest: Total 110 never proves alespoň 100 kanálů in either direction
+ok 10 - Total 110 never proves alespoň 100 kanálů in either direction
+  ---
+  duration_ms: 3.966712
+  type: 'test'
+  ...
+# Subtest: Total 110 never proves alespoň 110 kanálů in either direction
+ok 11 - Total 110 never proves alespoň 110 kanálů in either direction
+  ---
+  duration_ms: 4.985429
+  type: 'test'
+  ...
+# Subtest: Equal or changed alespoň 100 kanálů can only match its own scope
+ok 12 - Equal or changed alespoň 100 kanálů can only match its own scope
+  ---
+  duration_ms: 3.426541
+  type: 'test'
+  ...
+# Subtest: Exact totals 110/110 retain direction and one result per change
+ok 13 - Exact totals 110/110 retain direction and one result per change
+  ---
+  duration_ms: 6.988652
+  type: 'test'
+  ...
+# Subtest: Exact totals 110/108 retain direction and one result per change
+ok 14 - Exact totals 110/108 retain direction and one result per change
+  ---
+  duration_ms: 4.431394
+  type: 'test'
+  ...
+# Subtest: Exact totals 150/140 retain direction and one result per change
+ok 15 - Exact totals 150/140 retain direction and one result per change
+  ---
+  duration_ms: 5.689196
+  type: 'test'
+  ...
+# Subtest: A change to the subset alone cannot obscure or change the total
+ok 16 - A change to the subset alone cannot obscure or change the total
+  ---
+  duration_ms: 2.512366
+  type: 'test'
+  ...
+# Subtest: A split HTML label, a structured label and a prose qualifier agree on scope
+ok 17 - A split HTML label, a structured label and a prose qualifier agree on scope
+  ---
+  duration_ms: 8.344304
+  type: 'test'
+  ...
+# Subtest: Unresolved subsets and bounds cannot establish exact channel counts
+ok 18 - Unresolved subsets and bounds cannot establish exact channel counts
+  ---
+  duration_ms: 23.901737
+  type: 'test'
+  ...
+# Subtest: Split leaves cannot erase a bound or a subset stated by the aggregate
+ok 19 - Split leaves cannot erase a bound or a subset stated by the aggregate
+  ---
+  duration_ms: 4.849082
+  type: 'test'
+  ...
+# Subtest: A labelled sentence can contain both a total and a changed subset
+ok 20 - A labelled sentence can contain both a total and a changed subset
+  ---
+  duration_ms: 2.368952
+  type: 'test'
+  ...
+# Subtest: unsupported versions, source, address and missing identity fail closed
+ok 21 - unsupported versions, source, address and missing identity fail closed
+  ---
+  duration_ms: 1.915572
+  type: 'test'
+  ...
+# Subtest: incomplete evidence is not proof of absence and does not erase unrelated checks
+ok 22 - incomplete evidence is not proof of absence and does not erase unrelated checks
+  ---
+  duration_ms: 6.073815
+  type: 'test'
+  ...
+# Subtest: isolated image transport issues, index zero, broken price links and traces
+ok 23 - isolated image transport issues, index zero, broken price links and traces
+  ---
+  duration_ms: 4.31491
+  type: 'test'
+  ...
+# Subtest: all evidence and section ids are resolvable without mutating frozen input or accessing IO
+ok 24 - all evidence and section ids are resolvable without mutating frozen input or accessing IO
+  ---
+  duration_ms: 2.797406
+  type: 'test'
+  ...
+# Subtest: two incomplete stages retain separate evidence on the same collection
+ok 25 - two incomplete stages retain separate evidence on the same collection
+  ---
+  duration_ms: 0.58322
+  type: 'test'
+  ...
+# Subtest: a document still loading does not establish missing metadata or H1
+ok 26 - a document still loading does not establish missing metadata or H1
+  ---
+  duration_ms: 0.42398
+  type: 'test'
+  ...
+# Subtest: an occurrence from a different Collector document stays invalid even with an injected node
+ok 27 - an occurrence from a different Collector document stays invalid even with an injected node
+  ---
+  duration_ms: 0.773753
+  type: 'test'
+  ...
+# Subtest: ISO calendar dates remain days, including leap years, without overflow normalization
+ok 28 - ISO calendar dates remain days, including leap years, without overflow normalization
+  ---
+  duration_ms: 1.65063
+  type: 'test'
+  ...
+# Subtest: ISO instants normalize the written offset, preserving millisecond precision
+ok 29 - ISO instants normalize the written offset, preserving millisecond precision
+  ---
+  duration_ms: 2.043808
+  type: 'test'
+  ...
+# Subtest: Missing zones, impossible times, truncated timestamps or offsets never use the machine zone
+ok 30 - Missing zones, impossible times, truncated timestamps or offsets never use the machine zone
+  ---
+  duration_ms: 0.202208
+  type: 'test'
+  ...
+# Subtest: Offer day boundaries include the complete Prague day, in winter, summer and on DST transitions
+ok 31 - Offer day boundaries include the complete Prague day, in winter, summer and on DST transitions
+  ---
+  duration_ms: 12.646853
+  type: 'test'
+  ...
+# Subtest: Instant boundaries compare absolute times, including both occurrences of a repeated local hour
+ok 32 - Instant boundaries compare absolute times, including both occurrences of a repeated local hour
+  ---
+  duration_ms: 0.221731
+  type: 'test'
+  ...
+# Subtest: Czech full dates support month names, ordinals and non-breaking spaces
+ok 33 - Czech full dates support month names, ordinals and non-breaking spaces
+  ---
+  duration_ms: 1.233291
+  type: 'test'
+  ...
+# Subtest: No Czech endpoint is inferred from a missing year, adjacent text, interval or invalid date
+ok 34 - No Czech endpoint is inferred from a missing year, adjacent text, interval or invalid date
+  ---
+  duration_ms: 0.15111
+  type: 'test'
+  ...
+# Subtest: complete regular/discount pairs carry proof independent of all amounts and ordering
+ok 35 - complete regular/discount pairs carry proof independent of all amounts and ordering
+  ---
+  duration_ms: 68.549701
+  type: 'test'
+  ...
+# Subtest: no conjecture from role, a missing label, an unrelated campaign or a lone strong
+ok 36 - no conjecture from role, a missing label, an unrelated campaign or a lone strong
+  ---
+  duration_ms: 29.838944
+  type: 'test'
+  ...
+# Subtest: an empty old-price and a text-only benefit are not numeric sources
+ok 37 - an empty old-price and a text-only benefit are not numeric sources
+  ---
+  duration_ms: 2.411726
+  type: 'test'
+  ...
+# Subtest: weak or contradictory box, negation or period evidence cannot justify a mismatch
+ok 38 - weak or contradictory box, negation or period evidence cannot justify a mismatch
+  ---
+  duration_ms: 8.606895
+  type: 'test'
+  ...
+# Subtest: Main head, hidden H1 and responsive IMG are checked in one pass with traceable evidence
+ok 39 - Main head, hidden H1 and responsive IMG are checked in one pass with traceable evidence
+  ---
+  duration_ms: 9.675561
+  type: 'test'
+  ...
+# Subtest: Absence requires complete scope, no invented occurrences for missing values
+ok 40 - Absence requires complete scope, no invented occurrences for missing values
+  ---
+  duration_ms: 1.557264
+  type: 'test'
+  ...
+# Subtest: Out-of-scope metadata cannot prove document presence or duplicates
+ok 41 - Out-of-scope metadata cannot prove document presence or duplicates
+  ---
+  duration_ms: 0.755188
+  type: 'test'
+  ...
+# Subtest: Preserve all metadata values, exact duplicate equality, null, empty and whitespace
+ok 42 - Preserve all metadata values, exact duplicate equality, null, empty and whitespace
+  ---
+  duration_ms: 0.824838
+  type: 'test'
+  ...
+# Subtest: Only affected fields are redacted; a remaining fragment proves presence but no length
+ok 43 - Only affected fields are redacted; a remaining fragment proves presence but no length
+  ---
+  duration_ms: 0.976159
+  type: 'test'
+  ...
+# Subtest: Title measurement is external, integer CSS px, matching profile and occurrence only
+ok 44 - Title measurement is external, integer CSS px, matching profile and occurrence only
+  ---
+  duration_ms: 4.860906
+  type: 'test'
+  ...
+# Subtest: Description recommendation uses trimmed UTF-16 units with inclusive boundaries
+ok 45 - Description recommendation uses trimmed UTF-16 units with inclusive boundaries
+  ---
+  duration_ms: 0.962917
+  type: 'test'
+  ...
+# Subtest: H1 presence is independent of text, one result per tag even for empty H1
+ok 46 - H1 presence is independent of text, one result per tag even for empty H1
+  ---
+  duration_ms: 0.422393
+  type: 'test'
+  ...
+# Subtest: Recorded order is local to each tree, retains clipped neighbors and both evidence IDs
+ok 47 - Recorded order is local to each tree, retains clipped neighbors and both evidence IDs
+  ---
+  duration_ms: 0.804079
+  type: 'test'
+  ...
+# Subtest: Image source alternatives do not inflate IMG results; disputed or missing fields stay unknown
+ok 48 - Image source alternatives do not inflate IMG results; disputed or missing fields stay unknown
+  ---
+  duration_ms: 0.880495
+  type: 'test'
+  ...
+# Subtest: CSS, data backgrounds, SVG, poster and object are outside IMG rules
+ok 49 - CSS, data backgrounds, SVG, poster and object are outside IMG rules
+  ---
+  duration_ms: 0.528311
+  type: 'test'
+  ...
+# Subtest: Interactive labels and presentation role are clues, not conclusive decoration
+ok 50 - Interactive labels and presentation role are clues, not conclusive decoration
+  ---
+  duration_ms: 0.566598
+  type: 'test'
+  ...
+# Subtest: Disabling editorial recommendations preserves presence and text checks
+ok 51 - Disabling editorial recommendations preserves presence and text checks
+  ---
+  duration_ms: 1.015873
+  type: 'test'
+  ...
+# Subtest: Only explicit, unambiguous human review requires text for an empty alt
+ok 52 - Only explicit, unambiguous human review requires text for an empty alt
+  ---
+  duration_ms: 0.439392
+  type: 'test'
+  ...
+# Subtest: An interrupted pass preserves observed positives and never fabricates adjacent headings
+ok 53 - An interrupted pass preserves observed positives and never fabricates adjacent headings
+  ---
+  duration_ms: 0.430991
+  type: 'test'
+  ...
+# Subtest: Attributes do not lose their value because unrelated child text was omitted
+ok 54 - Attributes do not lose their value because unrelated child text was omitted
+  ---
+  duration_ms: 0.276139
+  type: 'test'
+  ...
+# Subtest: Missing owner information and incomplete IMG capture do not prove absence
+ok 55 - Missing owner information and incomplete IMG capture do not prove absence
+  ---
+  duration_ms: 0.374663
+  type: 'test'
+  ...
+# Subtest: An omitted body subtree does not prove a missing H1 or affect the head
+ok 56 - An omitted body subtree does not prove a missing H1 or affect the head
+  ---
+  duration_ms: 0.214991
+  type: 'test'
+  ...
+# Subtest: An unavailable IMG record retains its actual node ID without inventing an occurrence
+ok 57 - An unavailable IMG record retains its actual node ID without inventing an occurrence
+  ---
+  duration_ms: 0.214571
+  type: 'test'
+  ...
+# Subtest: ProductGroup keeps distinct variants, repeated properties and exact JSON pointers
+ok 58 - ProductGroup keeps distinct variants, repeated properties and exact JSON pointers
+  ---
+  duration_ms: 5.859493
+  type: 'test'
+  ...
+# Subtest: IDs merge across blocks with @graph, inverse edges collapse and cycles terminate
+ok 59 - IDs merge across blocks with @graph, inverse edges collapse and cycles terminate
+  ---
+  duration_ms: 1.295808
+  type: 'test'
+  ...
+# Subtest: No product from a price, no invented binding by order or relative URL
+ok 60 - No product from a price, no invented binding by order or relative URL
+  ---
+  duration_ms: 0.804774
+  type: 'test'
+  ...
+# Subtest: Unsupported context, incompatible same-ID claims and invalid references never assert a match
+ok 61 - Unsupported context, incompatible same-ID claims and invalid references never assert a match
+  ---
+  duration_ms: 0.816577
+  type: 'test'
+  ...
+# Subtest: Unreadable Collector blocks, damaged JSON and shadowed keys are distinct
+ok 62 - Unreadable Collector blocks, damaged JSON and shadowed keys are distinct
+  ---
+  duration_ms: 1.124361
+  type: 'test'
+  ...
+# Subtest: Microdata evidence, itemref and two offers are preserved independently of parentScopeId
+ok 63 - Microdata evidence, itemref and two offers are preserved independently of parentScopeId
+  ---
+  duration_ms: 1.173376
+  type: 'test'
+  ...
+# Subtest: RDFa vocabulary, repeated values, unsupported prefix and OG stay separate
+ok 64 - RDFa vocabulary, repeated values, unsupported prefix and OG stay separate
+  ---
+  duration_ms: 1.434303
+  type: 'test'
+  ...
+# Subtest: Bounded parsing, safe dictionaries, RFC 6901 escaping and exact decimal literals
+ok 65 - Bounded parsing, safe dictionaries, RFC 6901 escaping and exact decimal literals
+  ---
+  duration_ms: 1.446198
+  type: 'test'
+  ...
+# Subtest: Explicitly wrong relation fails, dangling price specification only prevents an offer comparison
+ok 66 - Explicitly wrong relation fails, dangling price specification only prevents an offer comparison
+  ---
+  duration_ms: 2.122239
+  type: 'test'
+  ...
+# Subtest: Cross-vocabulary scope collisions, foreign node IDs and bare nesting cannot add edges
+ok 67 - Cross-vocabulary scope collisions, foreign node IDs and bare nesting cannot add edges
+  ---
+  duration_ms: 0.556305
+  type: 'test'
+  ...
+# Subtest: RDFa explicit inverse offer edge with repeated properties, no parsing of arbitrary HTML
+ok 68 - RDFa explicit inverse offer edge with repeated properties, no parsing of arbitrary HTML
+  ---
+  duration_ms: 0.479684
+  type: 'test'
+  ...
+# Subtest: Unsupported or masked references stay isolated, no network context lookup
+ok 69 - Unsupported or masked references stay isolated, no network context lookup
+  ---
+  duration_ms: 0.386247
+  type: 'test'
+  ...
+# Subtest: Duplicate forward and reversed links, repeated values and a genuine object graph cycle stay bounded
+ok 70 - Duplicate forward and reversed links, repeated values and a genuine object graph cycle stay bounded
+  ---
+  duration_ms: 0.441182
+  type: 'test'
+  ...
+# Subtest: Malformed structural keywords cannot turn arbitrary data into an offer or a price
+ok 71 - Malformed structural keywords cannot turn arbitrary data into an offer or a price
+  ---
+  duration_ms: 0.361728
+  type: 'test'
+  ...
+# Subtest: An unsupported named graph is inventory only, keeping language and nested values
+ok 72 - An unsupported named graph is inventory only, keeping language and nested values
+  ---
+  duration_ms: 0.233964
+  type: 'test'
+  ...
+# Subtest: A global limit keeps earlier evidence and explicitly counts unexamined blocks
+ok 73 - A global limit keeps earlier evidence and explicitly counts unexamined blocks
+  ---
+  duration_ms: 45.975834
+  type: 'test'
+  ...
+# Subtest: HTML reference, exact decimals, zero, sign and same numeric amount in a different currency
+ok 74 - HTML reference, exact decimals, zero, sign and same numeric amount in a different currency
+  ---
+  duration_ms: 7.790295
+  type: 'test'
+  ...
+# Subtest: only policy-required and verifiably absent fields fail
+ok 75 - only policy-required and verifiably absent fields fail
+  ---
+  duration_ms: 1.337614
+  type: 'test'
+  ...
+# Subtest: ranges are distinct from point prices and uncertain values
+ok 76 - ranges are distinct from point prices and uncertain values
+  ---
+  duration_ms: 1.765802
+  type: 'test'
+  ...
+# Subtest: roles and modes disambiguate independently of price and order
+ok 77 - roles and modes disambiguate independently of price and order
+  ---
+  duration_ms: 16.479957
+  type: 'test'
+  ...
+# Subtest: single independent dimension mismatch, eligibility, no unsupported time equivalence
+ok 78 - single independent dimension mismatch, eligibility, no unsupported time equivalence
+  ---
+  duration_ms: 1.488582
+  type: 'test'
+  ...
+# Subtest: priceSpecification evidence, duplicates, invalid or masked counterparts
+ok 79 - priceSpecification evidence, duplicates, invalid or masked counterparts
+  ---
+  duration_ms: 1.932571
+  type: 'test'
+  ...
+# Subtest: actual graph references retain evidence through two matching specifications
+ok 80 - actual graph references retain evidence through two matching specifications
+  ---
+  duration_ms: 19.727602
+  type: 'test'
+  ...
+# Subtest: explicit lower and upper bounds stay separate from a single price
+ok 81 - explicit lower and upper bounds stay separate from a single price
+  ---
+  duration_ms: 2.935943
+  type: 'test'
+  ...
+# Subtest: do not treat a reward, add-on or a lower bound as the selling price
+ok 82 - do not treat a reward, add-on or a lower bound as the selling price
+  ---
+  duration_ms: 15.150162
+  type: 'test'
+  ...
+# Subtest: unsupported structures, unrelated units and dissimilar billing terms remain uncertain
+ok 83 - unsupported structures, unrelated units and dissimilar billing terms remain uncertain
+  ---
+  duration_ms: 2.744672
+  type: 'test'
+  ...
+# Subtest: a local candidate budget returns a single unknown per dimension without choosing a subset
+ok 84 - a local candidate budget returns a single unknown per dimension without choosing a subset
+  ---
+  duration_ms: 4.104652
+  type: 'test'
+  ...
+# Subtest: a single referenced ancestor preserves a qualified price and mode
+ok 85 - a single referenced ancestor preserves a qualified price and mode
+  ---
+  duration_ms: 3.516575
+  type: 'test'
+  ...
+# Subtest: one foreign variant in ordinary pairing, price 210, reversed false
+ok 86 - one foreign variant in ordinary pairing, price 210, reversed false
+  ---
+  duration_ms: 24.532485
+  type: 'test'
+  ...
+# Subtest: one foreign variant in ordinary pairing, price 211, reversed false
+ok 87 - one foreign variant in ordinary pairing, price 211, reversed false
+  ---
+  duration_ms: 4.025137
+  type: 'test'
+  ...
+# Subtest: joint discounts reject rename of variants, reversed false
+ok 88 - joint discounts reject rename of variants, reversed false
+  ---
+  duration_ms: 25.108523
+  type: 'test'
+  ...
+# Subtest: joint discounts reject swap of variants, reversed false
+ok 89 - joint discounts reject swap of variants, reversed false
+  ---
+  duration_ms: 6.080088
+  type: 'test'
+  ...
+# Subtest: joint discounts reject one of variants, reversed false
+ok 90 - joint discounts reject one of variants, reversed false
+  ---
+  duration_ms: 8.569578
+  type: 'test'
+  ...
+# Subtest: one foreign variant in ordinary pairing, price 210, reversed true
+ok 91 - one foreign variant in ordinary pairing, price 210, reversed true
+  ---
+  duration_ms: 1.967104
+  type: 'test'
+  ...
+# Subtest: one foreign variant in ordinary pairing, price 211, reversed true
+ok 92 - one foreign variant in ordinary pairing, price 211, reversed true
+  ---
+  duration_ms: 2.10864
+  type: 'test'
+  ...
+# Subtest: joint discounts reject rename of variants, reversed true
+ok 93 - joint discounts reject rename of variants, reversed true
+  ---
+  duration_ms: 4.745167
+  type: 'test'
+  ...
+# Subtest: joint discounts reject swap of variants, reversed true
+ok 94 - joint discounts reject swap of variants, reversed true
+  ---
+  duration_ms: 4.877592
+  type: 'test'
+  ...
+# Subtest: joint discounts reject one of variants, reversed true
+ok 95 - joint discounts reject one of variants, reversed true
+  ---
+  duration_ms: 4.475102
+  type: 'test'
+  ...
+# Subtest: a private offer label, a legitimate short name and a generic role are not conflicting owners
+ok 96 - a private offer label, a legitimate short name and a generic role are not conflicting owners
+  ---
+  duration_ms: 16.730083
+  type: 'test'
+  ...
+# Subtest: variant names are complete token sequences, not number prefixes or campaign text
+ok 97 - variant names are complete token sequences, not number prefixes or campaign text
+  ---
+  duration_ms: 6.366553
+  type: 'test'
+  ...
+# Subtest: multiple names or two explicit owners cannot prove one offer by order or amount
+ok 98 - multiple names or two explicit owners cannot prove one offer by order or amount
+  ---
+  duration_ms: 6.021557
+  type: 'test'
+  ...
+# Subtest: a competing heading alone still blocks a conflict after removal of its declaration
+ok 99 - a competing heading alone still blocks a conflict after removal of its declaration
+  ---
+  duration_ms: 1.141933
+  type: 'test'
+  ...
+# Subtest: a missing discriminating suffix is ambiguous for an incomplete shared name
+ok 100 - a missing discriminating suffix is ambiguous for an incomplete shared name
+  ---
+  duration_ms: 1.50211
+  type: 'test'
+  ...
+# Subtest: an explicit competing SKU is a veto, not an instruction to reassign an offer
+ok 101 - an explicit competing SKU is a veto, not an instruction to reassign an offer
+  ---
+  duration_ms: 1.971047
+  type: 'test'
+  ...
+# Subtest: a name conflict blocks page validity matching, while the independent clock still works
+ok 102 - a name conflict blocks page validity matching, while the independent clock still works
+  ---
+  duration_ms: 12.560941
+  type: 'test'
+  ...
+# Subtest: commercial clauses do not swallow an explicit variant or a model number
+ok 103 - commercial clauses do not swallow an explicit variant or a model number
+  ---
+  duration_ms: 7.729536
+  type: 'test'
+  ...
+# Subtest: distinguish a full product from the shortened heading of its bundle
+ok 104 - distinguish a full product from the shortened heading of its bundle
+  ---
+  duration_ms: 0.920418
+  type: 'test'
+  ...
+# Subtest: repeating a SKU cannot increase certainty, missing or conflicting codes are distinct
+ok 105 - repeating a SKU cannot increase certainty, missing or conflicting codes are distinct
+  ---
+  duration_ms: 9.926992
+  type: 'test'
+  ...
+# Subtest: explicit variants include declared alternative names, but never names of price specifications
+ok 106 - explicit variants include declared alternative names, but never names of price specifications
+  ---
+  duration_ms: 1.930646
+  type: 'test'
+  ...
+# Subtest: failed joint proof preserves a separately identifiable offer on the same card
+ok 107 - failed joint proof preserves a separately identifiable offer on the same card
+  ---
+  duration_ms: 47.998278
+  type: 'test'
+  ...
+# Subtest: an explicit SKU for a different visible variant cannot overrule the matching name
+ok 108 - an explicit SKU for a different visible variant cannot overrule the matching name
+  ---
+  duration_ms: 2.6902
+  type: 'test'
+  ...
+# Subtest: model names in scoped offer titles remain distinct from beneficiaries and price clauses
+ok 109 - model names in scoped offer titles remain distinct from beneficiaries and price clauses
+  ---
+  duration_ms: 8.873848
+  type: 'test'
+  ...
+# Subtest: Bez O2 Spolu 199 vs V O2 Spolu 199 cannot be the same price context
+ok 110 - Bez O2 Spolu 199 vs V O2 Spolu 199 cannot be the same price context
+  ---
+  duration_ms: 32.654137
+  type: 'test'
+  ...
+# Subtest: Bez O2 Spolu 199 vs V O2 Spolu 299 cannot be the same price context
+ok 111 - Bez O2 Spolu 199 vs V O2 Spolu 299 cannot be the same price context
+  ---
+  duration_ms: 4.502674
+  type: 'test'
+  ...
+# Subtest: V O2 Spolu 199 vs Bez O2 Spolu 199 cannot be the same price context
+ok 112 - V O2 Spolu 199 vs Bez O2 Spolu 199 cannot be the same price context
+  ---
+  duration_ms: 2.537363
+  type: 'test'
+  ...
+# Subtest: V O2 Spolu 199 vs Bez O2 Spolu 299 cannot be the same price context
+ok 113 - V O2 Spolu 199 vs Bez O2 Spolu 299 cannot be the same price context
+  ---
+  duration_ms: 2.400735
+  type: 'test'
+  ...
+# Subtest: Bez O₂ Spolu 199 vs V O₂ Spolu 199 cannot be the same price context
+ok 114 - Bez O₂ Spolu 199 vs V O₂ Spolu 199 cannot be the same price context
+  ---
+  duration_ms: 2.480984
+  type: 'test'
+  ...
+# Subtest: Bez O₂ Spolu 199 vs V O₂ Spolu 299 cannot be the same price context
+ok 115 - Bez O₂ Spolu 199 vs V O₂ Spolu 299 cannot be the same price context
+  ---
+  duration_ms: 1.468573
+  type: 'test'
+  ...
+# Subtest: V O₂ Spolu 199 vs Bez O₂ Spolu 199 cannot be the same price context
+ok 116 - V O₂ Spolu 199 vs Bez O₂ Spolu 199 cannot be the same price context
+  ---
+  duration_ms: 1.321694
+  type: 'test'
+  ...
+# Subtest: V O₂ Spolu 199 vs Bez O₂ Spolu 299 cannot be the same price context
+ok 117 - V O₂ Spolu 199 vs Bez O₂ Spolu 299 cannot be the same price context
+  ---
+  duration_ms: 1.197376
+  type: 'test'
+  ...
+# Subtest: opposite modes on one card pair independently of order and equal numeric values
+ok 118 - opposite modes on one card pair independently of order and equal numeric values
+  ---
+  duration_ms: 11.558804
+  type: 'test'
+  ...
+# Subtest: one absent declaration is explicit and evidenced alongside the matched offer
+ok 119 - one absent declaration is explicit and evidenced alongside the matched offer
+  ---
+  duration_ms: 2.767742
+  type: 'test'
+  ...
+# Subtest: adding the second declaration removes the missing finding
+ok 120 - adding the second declaration removes the missing finding
+  ---
+  duration_ms: 3.071643
+  type: 'test'
+  ...
+# Subtest: hidden, partial, unresolved and ambiguous cases never prove a missing declaration
+ok 121 - hidden, partial, unresolved and ambiguous cases never prove a missing declaration
+  ---
+  duration_ms: 7.680912
+  type: 'test'
+  ...
+# Subtest: no declarations produce only one missing finding per distinguishable visible price
+ok 122 - no declarations produce only one missing finding per distinguishable visible price
+  ---
+  duration_ms: 0.917291
+  type: 'test'
+  ...
+# Subtest: incomplete text coverage or a missing mode cannot establish absence
+ok 123 - incomplete text coverage or a missing mode cannot establish absence
+  ---
+  duration_ms: 3.440679
+  type: 'test'
+  ...
+# Subtest: independent period conflict na první rok vs na první měsíc with SD price 199
+ok 124 - independent period conflict na první rok vs na první měsíc with SD price 199
+  ---
+  duration_ms: 41.749423
+  type: 'test'
+  ...
+# Subtest: independent period conflict na první rok vs na první měsíc with SD price 249
+ok 125 - independent period conflict na první rok vs na první měsíc with SD price 249
+  ---
+  duration_ms: 7.19332
+  type: 'test'
+  ...
+# Subtest: independent period conflict na první měsíc vs na první rok with SD price 199
+ok 126 - independent period conflict na první měsíc vs na první rok with SD price 199
+  ---
+  duration_ms: 2.961733
+  type: 'test'
+  ...
+# Subtest: independent period conflict na první měsíc vs na první rok with SD price 249
+ok 127 - independent period conflict na první měsíc vs na první rok with SD price 249
+  ---
+  duration_ms: 2.610817
+  type: 'test'
+  ...
+# Subtest: independent period conflict na prvních šest měsíců vs na první měsíc with SD price 199
+ok 128 - independent period conflict na prvních šest měsíců vs na první měsíc with SD price 199
+  ---
+  duration_ms: 3.577296
+  type: 'test'
+  ...
+# Subtest: independent period conflict na prvních šest měsíců vs na první měsíc with SD price 249
+ok 129 - independent period conflict na prvních šest měsíců vs na první měsíc with SD price 249
+  ---
+  duration_ms: 1.584453
+  type: 'test'
+  ...
+# Subtest: independent period conflict na první měsíc vs na prvních šest měsíců with SD price 199
+ok 130 - independent period conflict na první měsíc vs na prvních šest měsíců with SD price 199
+  ---
+  duration_ms: 1.587764
+  type: 'test'
+  ...
+# Subtest: independent period conflict na první měsíc vs na prvních šest měsíců with SD price 249
+ok 131 - independent period conflict na první měsíc vs na prvních šest měsíců with SD price 249
+  ---
+  duration_ms: 2.160674
+  type: 'test'
+  ...
+# Subtest: equivalent terms and a real isolated mismatch outside Oneplay: na prvních šest měsíců
+ok 132 - equivalent terms and a real isolated mismatch outside Oneplay: na prvních šest měsíců
+  ---
+  duration_ms: 4.194735
+  type: 'test'
+  ...
+# Subtest: equivalent terms and a real isolated mismatch outside Oneplay: na první rok
+ok 133 - equivalent terms and a real isolated mismatch outside Oneplay: na první rok
+  ---
+  duration_ms: 2.249884
+  type: 'test'
+  ...
+# Subtest: equivalent terms and a real isolated mismatch outside Oneplay: na první 2 týdny
+ok 134 - equivalent terms and a real isolated mismatch outside Oneplay: na první 2 týdny
+  ---
+  duration_ms: 4.022946
+  type: 'test'
+  ...
+# Subtest: equivalent terms and a real isolated mismatch outside Oneplay: na prvních deset dnů
+ok 135 - equivalent terms and a real isolated mismatch outside Oneplay: na prvních deset dnů
+  ---
+  duration_ms: 1.835914
+  type: 'test'
+  ...
+# Subtest: equivalent terms and a real isolated mismatch outside Oneplay: na prvních dvanáct měsíců
+ok 136 - equivalent terms and a real isolated mismatch outside Oneplay: na prvních dvanáct měsíců
+  ---
+  duration_ms: 1.781051
+  type: 'test'
+  ...
+# Subtest: equivalent terms and a real isolated mismatch outside Oneplay: měsíčně
+ok 137 - equivalent terms and a real isolated mismatch outside Oneplay: měsíčně
+  ---
+  duration_ms: 2.041095
+  type: 'test'
+  ...
+# Subtest: missing, unreadable and contradictory terms on either side cannot authorise a price
+ok 138 - missing, unreadable and contradictory terms on either side cannot authorise a price
+  ---
+  duration_ms: 13.267911
+  type: 'test'
+  ...
+# Subtest: billing, commitment, activation and validity are not the duration of a benefit
+ok 139 - billing, commitment, activation and validity are not the duration of a benefit
+  ---
+  duration_ms: 26.922848
+  type: 'test'
+  ...
+# Subtest: duration separates equal-priced alternatives even after reordering, without elimination
+ok 140 - duration separates equal-priced alternatives even after reordering, without elimination
+  ---
+  duration_ms: 15.296767
+  type: 'test'
+  ...
+# Subtest: monthly billing does not conceal incompatible duration or create an introductory period
+ok 141 - monthly billing does not conceal incompatible duration or create an introductory period
+  ---
+  duration_ms: 8.529777
+  type: 'test'
+  ...
+# Subtest: period evidence in another declared field can substantiate or contradict a title
+ok 142 - period evidence in another declared field can substantiate or contradict a title
+  ---
+  duration_ms: 2.598094
+  type: 'test'
+  ...
+# Subtest: duration in a verified mode label is evidence, including disagreement with another HTML note
+ok 143 - duration in a verified mode label is evidence, including disagreement with another HTML note
+  ---
+  duration_ms: 4.892431
+  type: 'test'
+  ...
+# Subtest: metadata cannot compare a plain price with a time-limited or recurring price
+ok 144 - metadata cannot compare a plain price with a time-limited or recurring price
+  ---
+  duration_ms: 6.889306
+  type: 'test'
+  ...
+# Subtest: a recognized temporal prefix is not a complete duration
+ok 145 - a recognized temporal prefix is not a complete duration
+  ---
+  duration_ms: 43.260922
+  type: 'test'
+  ...
+# Subtest: Review: total is not comparable to \# kanálů (HD)
+ok 146 - Review: total is not comparable to \# kanálů (HD)
+  ---
+  duration_ms: 38.78548
+  type: 'test'
+  ...
+# Subtest: Review: total is not comparable to \# kanálů dostupných v HD
+ok 147 - Review: total is not comparable to \# kanálů dostupných v HD
+  ---
+  duration_ms: 9.980753
+  type: 'test'
+  ...
+# Subtest: Review: total is not comparable to \# kanálů s českým dabingem
+ok 148 - Review: total is not comparable to \# kanálů s českým dabingem
+  ---
+  duration_ms: 8.39479
+  type: 'test'
+  ...
+# Subtest: Review: total is not comparable to \# kanálů navíc
+ok 149 - Review: total is not comparable to \# kanálů navíc
+  ---
+  duration_ms: 7.038493
+  type: 'test'
+  ...
+# Subtest: Review: total is not comparable to o \# kanálů více
+ok 150 - Review: total is not comparable to o \# kanálů více
+  ---
+  duration_ms: 7.452902
+  type: 'test'
+  ...
+# Subtest: Unclassified restrictions and changes in either direction are not totals
+ok 151 - Unclassified restrictions and changes in either direction are not totals
+  ---
+  duration_ms: 136.996208
+  type: 'test'
+  ...
+# Subtest: Scope can be stated before or after a count, in parentheses or by a matching field label
+ok 152 - Scope can be stated before or after a count, in parentheses or by a matching field label
+  ---
+  duration_ms: 43.211953
+  type: 'test'
+  ...
+# Subtest: A change of the subtotal, total or word order changes only the relevant result
+ok 153 - A change of the subtotal, total or word order changes only the relevant result
+  ---
+  duration_ms: 15.727987
+  type: 'test'
+  ...
+# Subtest: Total controls survive distinct positive wording without requiring the word celkem
+ok 154 - Total controls survive distinct positive wording without requiring the word celkem
+  ---
+  duration_ms: 9.753457
+  type: 'test'
+  ...
+# Subtest: Split HTML proof is required even if a different leaf contains the entire number and noun
+ok 155 - Split HTML proof is required even if a different leaf contains the entire number and noun
+  ---
+  duration_ms: 13.580917
+  type: 'test'
+  ...
+# Subtest: Removing the distinguishing proof cannot strengthen a match with a different subtotal
+ok 156 - Removing the distinguishing proof cannot strengthen a match with a different subtotal
+  ---
+  duration_ms: 8.045146
+  type: 'test'
+  ...
+# Subtest: Data allowance is not a top-up, a regional allowance, a cap or a subscriber benefit
+ok 157 - Data allowance is not a top-up, a regional allowance, a cap or a subscriber benefit
+  ---
+  duration_ms: 20.216074
+  type: 'test'
+  ...
+# Subtest: Speed direction, increase and cap must not be inferred from equal values
+ok 158 - Speed direction, increase and cap must not be inferred from equal values
+  ---
+  duration_ms: 16.165767
+  type: 'test'
+  ...
+# Subtest: Only a verified subject can be factored out of an unpunctuated clause
+ok 159 - Only a verified subject can be factored out of an unpunctuated clause
+  ---
+  duration_ms: 9.149543
+  type: 'test'
+  ...
+# Subtest: A split quantity needs all of its siblings in the same recorded phrase
+ok 160 - A split quantity needs all of its siblings in the same recorded phrase
+  ---
+  duration_ms: 12.032973
+  type: 'test'
+  ...
+# Subtest: Combined clauses, caps and data scopes remain independent of clause order
+ok 161 - Combined clauses, caps and data scopes remain independent of clause order
+  ---
+  duration_ms: 3.107623
+  type: 'test'
+  ...
+# Subtest: Unknown, contradictory or comparative qualifiers stay attached to their own number
+ok 162 - Unknown, contradictory or comparative qualifiers stay attached to their own number
+  ---
+  duration_ms: 20.534235
+  type: 'test'
+  ...
+# Subtest: A scope rejection cites both the actual declaration and the competing HTML evidence
+ok 163 - A scope rejection cites both the actual declaration and the competing HTML evidence
+  ---
+  duration_ms: 8.281575
+  type: 'test'
+  ...
+# Subtest: A number on an increment label does not prove a shared baseline
+ok 164 - A number on an increment label does not prove a shared baseline
+  ---
+  duration_ms: 1.837309
+  type: 'test'
+  ...
+# Subtest: An explicit unit label retains its own restrictions
+ok 165 - An explicit unit label retains its own restrictions
+  ---
+  duration_ms: 0.985339
+  type: 'test'
+  ...
+# Subtest: Punctuation alone does not turn a qualifier into an independent claim
+ok 166 - Punctuation alone does not turn a qualifier into an independent claim
+  ---
+  duration_ms: 13.253351
+  type: 'test'
+  ...
+# Subtest: A narrow condition on the label constrains an otherwise plain number
+ok 167 - A narrow condition on the label constrains an otherwise plain number
+  ---
+  duration_ms: 2.404296
+  type: 'test'
+  ...
+# Subtest: a measured interval has two endpoints and cannot turn into a point or ceiling
+ok 168 - a measured interval has two endpoints and cannot turn into a point or ceiling
+  ---
+  duration_ms: 69.871065
+  type: 'test'
+  ...
+# Subtest: a prefix qualifier is not discarded at a dash, comma or abbreviation
+ok 169 - a prefix qualifier is not discarded at a dash, comma or abbreviation
+  ---
+  duration_ms: 52.315304
+  type: 'test'
+  ...
+# Subtest: a number in a sibling qualifier is not a second measurement
+ok 170 - a number in a sibling qualifier is not a second measurement
+  ---
+  duration_ms: 17.035133
+  type: 'test'
+  ...
+# Subtest: offer endpoints have independent references and one mismatch leaves price alone
+ok 171 - offer endpoints have independent references and one mismatch leaves price alone
+  ---
+  duration_ms: 56.037417
+  type: 'test'
+  ...
+# Subtest: snapshot time uses Prague calendar day and explicit instants, independently of HTML
+ok 172 - snapshot time uses Prague calendar day and explicit instants, independently of HTML
+  ---
+  duration_ms: 28.090351
+  type: 'test'
+  ...
+# Subtest: activation in December is not the offer's end in April
+ok 173 - activation in December is not the offer's end in April
+  ---
+  duration_ms: 8.61993
+  type: 'test'
+  ...
+# Subtest: no borrowing from metadata, collapsed FAQ or invalid date, expanded local proof may qualify
+ok 174 - no borrowing from metadata, collapsed FAQ or invalid date, expanded local proof may qualify
+  ---
+  duration_ms: 14.806821
+  type: 'test'
+  ...
+# Subtest: invalid or reversed declarations and missing counterpart are not discrepancies
+ok 175 - invalid or reversed declarations and missing counterpart are not discrepancies
+  ---
+  duration_ms: 13.78314
+  type: 'test'
+  ...
+# Subtest: priceValidity is separate from Offer, duration, and linked UnitPriceSpecification limits
+ok 176 - priceValidity is separate from Offer, duration, and linked UnitPriceSpecification limits
+  ---
+  duration_ms: 7.647528
+  type: 'test'
+  ...
+# Subtest: different campaigns, detached terms and multiple offers cannot substantiate a comparison
+ok 177 - different campaigns, detached terms and multiple offers cannot substantiate a comparison
+  ---
+  duration_ms: 11.033609
+  type: 'test'
+  ...
+# Subtest: ordinary price with no date is not a missing promotion
+ok 178 - ordinary price with no date is not a missing promotion
+  ---
+  duration_ms: 2.735718
+  type: 'test'
+  ...
+# Subtest: a time or condition after a date cannot corroborate a bare day
+ok 179 - a time or condition after a date cannot corroborate a bare day
+  ---
+  duration_ms: 11.564802
+  type: 'test'
+  ...
+# Subtest: never combine dates on unrelated specifications or select the first campaign name
+ok 180 - never combine dates on unrelated specifications or select the first campaign name
+  ---
+  duration_ms: 9.228854
+  type: 'test'
+  ...
+# Subtest: campaign or heading mismatch within a card is unresolved
+ok 181 - campaign or heading mismatch within a card is unresolved
+  ---
+  duration_ms: 4.204402
+  type: 'test'
+  ...
+# Subtest: one snapshot from HTML to product and editorial results 110/110
+ok 182 - one snapshot from HTML to product and editorial results 110/110
+  ---
+  duration_ms: 20.447459
+  type: 'test'
+  ...
+# Subtest: one snapshot from HTML to product and editorial results 110/108
+ok 183 - one snapshot from HTML to product and editorial results 110/108
+  ---
+  duration_ms: 3.898148
+  type: 'test'
+  ...
+# Subtest: one snapshot from HTML to product and editorial results 150/140
+ok 184 - one snapshot from HTML to product and editorial results 150/140
+  ---
+  duration_ms: 2.034013
+  type: 'test'
+  ...
+# Subtest: one snapshot from HTML to product and editorial results 108/110
+ok 185 - one snapshot from HTML to product and editorial results 108/110
+  ---
+  duration_ms: 1.782071
+  type: 'test'
+  ...
+# Subtest: missing is distinct from optional, required and incomplete
+ok 186 - missing is distinct from optional, required and incomplete
+  ---
+  duration_ms: 2.933675
+  type: 'test'
+  ...
+# Subtest: hidden or collapsed sole HTML and parent copies do not prove a discrepancy
+ok 187 - hidden or collapsed sole HTML and parent copies do not prove a discrepancy
+  ---
+  duration_ms: 5.416065
+  type: 'test'
+  ...
+# Subtest: ordinary vertical scrolling is not exclusion
+ok 188 - ordinary vertical scrolling is not exclusion
+  ---
+  duration_ms: 0.946437
+  type: 'test'
+  ...
+# Subtest: metadata is compared against HTML independently from JSON-LD
+ok 189 - metadata is compared against HTML independently from JSON-LD
+  ---
+  duration_ms: 1.249539
+  type: 'test'
+  ...
+# Subtest: a claim about another period, service or sentence is not a mismatch
+ok 190 - a claim about another period, service or sentence is not a mismatch
+  ---
+  duration_ms: 5.004553
+  type: 'test'
+  ...
+# Subtest: equal suffixes across two families do not prove identity
+ok 191 - equal suffixes across two families do not prove identity
+  ---
+  duration_ms: 1.440079
+  type: 'test'
+  ...
+# Subtest: a group marketing description and variation dimension do not supply a variant value
+ok 192 - a group marketing description and variation dimension do not supply a variant value
+  ---
+  duration_ms: 1.959474
+  type: 'test'
+  ...
+# Subtest: redaction or conflicting structured readings cannot establish absence
+ok 193 - redaction or conflicting structured readings cannot establish absence
+  ---
+  duration_ms: 2.361486
+  type: 'test'
+  ...
+# Subtest: internet: distinguish speed, bytes, ceilings, and units
+ok 194 - internet: distinguish speed, bytes, ceilings, and units
+  ---
+  duration_ms: 4.995651
+  type: 'test'
+  ...
+# Subtest: mobile: domestic, roaming, non-numeric and unfamiliar properties
+ok 195 - mobile: domestic, roaming, non-numeric and unfamiliar properties
+  ---
+  duration_ms: 6.060087
+  type: 'test'
+  ...
+# Subtest: a second visible HTML value conflicts; a hidden copy does not
+ok 196 - a second visible HTML value conflicts; a hidden copy does not
+  ---
+  duration_ms: 1.573995
+  type: 'test'
+  ...
+# Subtest: multiple schema candidates cannot be chosen by amount or position
+ok 197 - multiple schema candidates cannot be chosen by amount or position
+  ---
+  duration_ms: 2.075131
+  type: 'test'
+  ...
+# Subtest: internet table: require visible, unambiguous product and price headers
+ok 198 - internet table: require visible, unambiguous product and price headers
+  ---
+  duration_ms: 27.457393
+  type: 'test'
+  ...
+# Subtest: an explicit case-sensitive SKU can identify a card, DOM IDs and conflicting codes cannot
+ok 199 - an explicit case-sensitive SKU can identify a card, DOM IDs and conflicting codes cannot
+  ---
+  duration_ms: 2.430242
+  type: 'test'
+  ...
+# Subtest: metadata: compare only explicit activation dates, never supply a missing year
+ok 200 - metadata: compare only explicit activation dates, never supply a missing year
+  ---
+  duration_ms: 5.791151
+  type: 'test'
+  ...
+# Subtest: a nearby heading alone does not extend the card to subsequent content
+ok 201 - a nearby heading alone does not extend the card to subsequent content
+  ---
+  duration_ms: 0.902651
+  type: 'test'
+  ...
+# Subtest: only the newly expanded product detail can supply the reference
+ok 202 - only the newly expanded product detail can supply the reference
+  ---
+  duration_ms: 1.953818
+  type: 'test'
+  ...
+# Subtest: Microdata textContent cannot corroborate itself, an explicit value can
+ok 203 - Microdata textContent cannot corroborate itself, an explicit value can
+  ---
+  duration_ms: 2.696549
+  type: 'test'
+  ...
+# Subtest: A a value on the next line belongs to its label
+ok 204 - A a value on the next line belongs to its label
+  ---
+  duration_ms: 31.080337
+  type: 'test'
+  ...
+# Subtest: B public units and credentials
+ok 205 - B public units and credentials
+  ---
+  duration_ms: 10.458179
+  type: 'test'
+  ...
+# Subtest: C prose after a credential word
+ok 206 - C prose after a credential word
+  ---
+  duration_ms: 17.018595
+  type: 'test'
+  ...
+# Subtest: E a phone directly after an amount
+ok 207 - E a phone directly after an amount
+  ---
+  duration_ms: 1.844381
+  type: 'test'
+  ...
+# Subtest: split names in brackets and name/value pairs
+ok 208 - split names in brackets and name/value pairs
+  ---
+  duration_ms: 4.534441
+  type: 'test'
+  ...
+# Subtest: return from H3 to H2 and empty/missing metadata
+ok 209 - return from H3 to H2 and empty/missing metadata
+  ---
+  duration_ms: 1.299758
+  type: 'test'
+  ...
+# Subtest: untrusted, external, and action URLs
+ok 210 - untrusted, external, and action URLs
+  ---
+  duration_ms: 1.648328
+  type: 'test'
+  ...
+# Subtest: bounded requests, deduplication, timeout and blocked status
+ok 211 - bounded requests, deduplication, timeout and blocked status
+  ---
+  duration_ms: 35.612638
+  type: 'test'
+  ...
+# Subtest: activation opens the inspector for the clicked tab
+ok 212 - activation opens the inspector for the clicked tab
+  ---
+  duration_ms: 0.576119
+  type: 'test'
+  ...
+# Subtest: N13 only exact O2 permissions and link targets
+ok 213 - N13 only exact O2 permissions and link targets
+  ---
+  duration_ms: 3.288122
+  type: 'test'
+  ...
+# Subtest: N13 direct calls, every redirect, opaque redirects and loops fail closed
+ok 214 - N13 direct calls, every redirect, opaque redirects and loops fail closed
+  ---
+  duration_ms: 18.434909
+  type: 'test'
+  ...
+# Subtest: legacy URL fields and access_token use the same policy across sources
+ok 215 - legacy URL fields and access_token use the same policy across sources
+  ---
+  duration_ms: 21.258765
+  type: 'test'
+  ...
+# Subtest: private addresses get scan-local aliases, not hashes or URL-derived identifiers
+ok 216 - private addresses get scan-local aliases, not hashes or URL-derived identifiers
+  ---
+  duration_ms: 0.64368
+  type: 'test'
+  ...
+# Subtest: redact before serializing all source and derived fields; preserve valid raw JSON
+ok 217 - redact before serializing all source and derived fields; preserve valid raw JSON
+  ---
+  duration_ms: 5.307259
+  type: 'test'
+  ...
+# Subtest: price matches keep spelling and units, including Czech non-breaking separators
+ok 218 - price matches keep spelling and units, including Czech non-breaking separators
+  ---
+  duration_ms: 11.232695
+  type: 'test'
+  ...
+# Subtest: typed JSON preserves offers and IDs, protects encoded keys, duplicates and nested credentials
+ok 219 - typed JSON preserves offers and IDs, protects encoded keys, duplicates and nested credentials
+  ---
+  duration_ms: 1.346099
+  type: 'test'
+  ...
+# Subtest: sensitive fragments, nonstandard URL forms, and embedded URLs are not copied
+ok 220 - sensitive fragments, nonstandard URL forms, and embedded URLs are not copied
+  ---
+  duration_ms: 10.295744
+  type: 'test'
+  ...
+# Subtest: URLs with a private query retain the site for safe internal classification
+ok 221 - URLs with a private query retain the site for safe internal classification
+  ---
+  duration_ms: 1.364084
+  type: 'test'
+  ...
+# Subtest: an opaque credential learned from a later JSON URL cannot leak through earlier fields
+ok 222 - an opaque credential learned from a later JSON URL cannot leak through earlier fields
+  ---
+  duration_ms: 0.200248
+  type: 'test'
+  ...
+# Subtest: N2 compound credential names are protected in URLs, text and JSON
+ok 223 - N2 compound credential names are protected in URLs, text and JSON
+  ---
+  duration_ms: 40.375826
+  type: 'test'
+  ...
+# Subtest: N3 ordinary names that merely resemble credentials are kept
+ok 224 - N3 ordinary names that merely resemble credentials are kept
+  ---
+  duration_ms: 1.746282
+  type: 'test'
+  ...
+# Subtest: N2 tokens, contacts and identifiers without a label
+ok 225 - N2 tokens, contacts and identifiers without a label
+  ---
+  duration_ms: 35.524454
+  type: 'test'
+  ...
+# Subtest: N3 public text, models and identifiers survive unchanged
+ok 226 - N3 public text, models and identifiers survive unchanged
+  ---
+  duration_ms: 5.281379
+  type: 'test'
+  ...
+# Subtest: N3 only the sensitive part of longer text is hidden
+ok 227 - N3 only the sensitive part of longer text is hidden
+  ---
+  duration_ms: 2.175966
+  type: 'test'
+  ...
+# Subtest: N3 addresses keep every public part
+ok 228 - N3 addresses keep every public part
+  ---
+  duration_ms: 0.602187
+  type: 'test'
+  ...
+# Subtest: N3 image data is binary, not prose
+ok 229 - N3 image data is binary, not prose
+  ---
+  duration_ms: 42.301839
+  type: 'test'
+  ...
+# Subtest: N2 personal data in JSON-LD property names
+ok 230 - N2 personal data in JSON-LD property names
+  ---
+  duration_ms: 0.344304
+  type: 'test'
+  ...
+# Subtest: N8 a dash is a range only when it can be one
+ok 231 - N8 a dash is a range only when it can be one
+  ---
+  duration_ms: 5.846929
+  type: 'test'
+  ...
+# Subtest: adversarial repetitions stay fast
+ok 232 - adversarial repetitions stay fast
+  ---
+  duration_ms: 545.282821
+  type: 'test'
+  ...
+# Subtest: nested paths protect values across text, JSON and URLs
+ok 233 - nested paths protect values across text, JSON and URLs
+  ---
+  duration_ms: 1.220755
+  type: 'test'
+  ...
+# Subtest: word ranges respect units, direction and boundaries
+ok 234 - word ranges respect units, direction and boundaries
+  ---
+  duration_ms: 1.339345
+  type: 'test'
+  ...
+1..234
+# tests 234
+# suites 0
+# pass 234
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1719.005639
+
+> axo-page-inspector@1.1.7 check:collector
+> python tests/check.py
+
+test_1_segments (contracts.Contracts.test_1_segments) ... ok
+test_2_numbers (contracts.Contracts.test_2_numbers) ... ok
+test_3_phrases (contracts.Contracts.test_3_phrases) ... ok
+test_4_intervals (contracts.Contracts.test_4_intervals) ... ok
+test_5_identity (contracts.Contracts.test_5_identity) ... ok
+test_6_bounds (contracts.Contracts.test_6_bounds) ... ok
+test_combined_inspector (contracts.Contracts.test_combined_inspector) ... ok
+test_controls (contracts.Contracts.test_controls) ... ok
+test_endpoint_is_not_a_second_price (contracts.Contracts.test_endpoint_is_not_a_second_price) ... ok
+test_inline_range_owner (contracts.Contracts.test_inline_range_owner) ... ok
+test_nested_boundaries (contracts.Contracts.test_nested_boundaries) ... ok
+test_nested_products (contracts.Contracts.test_nested_products) ... ok
+test_one_more_section_does_not_change_the_first (contracts.Contracts.test_one_more_section_does_not_change_the_first) ... ok
+test_a_containers (boundaries.Boundaries.test_a_containers) ... ok
+test_a_controls (boundaries.Boundaries.test_a_controls) ... ok
+test_a_derived_copies (boundaries.Boundaries.test_a_derived_copies) ... ok
+test_a_flex_row (boundaries.Boundaries.test_a_flex_row) ... ok
+test_a_html_inside_structured_data (boundaries.Boundaries.test_a_html_inside_structured_data) ... ok
+test_a_inline_box_controls (boundaries.Boundaries.test_a_inline_box_controls) ... ok
+test_a_inline_boxes (boundaries.Boundaries.test_a_inline_boxes) ... ok
+test_a_markup_matrix (boundaries.Boundaries.test_a_markup_matrix) ... ok
+test_a_separate_blocks (boundaries.Boundaries.test_a_separate_blocks) ... ok
+test_b_credentials (boundaries.Boundaries.test_b_credentials) ... ok
+test_b_public_units (boundaries.Boundaries.test_b_public_units) ... ok
+test_c_public_answers (boundaries.Boundaries.test_c_public_answers) ... ok
+test_c_real_values (boundaries.Boundaries.test_c_real_values) ... ok
+test_c_split_answers (boundaries.Boundaries.test_c_split_answers) ... ok
+test_c_value_inside_an_answer (boundaries.Boundaries.test_c_value_inside_an_answer) ... ok
+test_combined_inspector (boundaries.Boundaries.test_combined_inspector) ... ok
+test_d_offers_under_a_shared_heading (boundaries.Boundaries.test_d_offers_under_a_shared_heading) ... ok
+test_d_sections_are_not_products (boundaries.Boundaries.test_d_sections_are_not_products) ... ok
+test_d_starting_price_and_three_offers (boundaries.Boundaries.test_d_starting_price_and_three_offers) ... ok
+test_e_controls (boundaries.Boundaries.test_e_controls) ... ok
+test_e_other_positions (boundaries.Boundaries.test_e_other_positions) ... ok
+test_e_phone_after_price (boundaries.Boundaries.test_e_phone_after_price) ... ok
+test_every_pair_of_findings (boundaries.Boundaries.test_every_pair_of_findings) ... ok
+test_f_breaks_and_views (boundaries.Boundaries.test_f_breaks_and_views) ... ok
+test_f_controls (boundaries.Boundaries.test_f_controls) ... ok
+test_f_wrapped_ranges (boundaries.Boundaries.test_f_wrapped_ranges) ... ok
+test_letter_password_controls (boundaries.Boundaries.test_letter_password_controls) ... ok
+test_letter_passwords (boundaries.Boundaries.test_letter_passwords) ... ok
+test_markup_never_changes_the_decision (boundaries.Boundaries.test_markup_never_changes_the_decision)
+Split the same sentence at random. Text, masks and prices must not move. ... ok
+test_sentence_controls (boundaries.Boundaries.test_sentence_controls) ... ok
+test_sentence_credentials (boundaries.Boundaries.test_sentence_credentials) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 39.150s
+
+OK
+TAP version 13
+# Subtest: HBO Max 14/14, desktop, "199 Kč", and 14 isolated changes
+ok 1 - HBO Max 14/14, desktop, "199 Kč", and 14 isolated changes
+  ---
+  duration_ms: 535.865758
+  type: 'test'
+  ...
+# Subtest: HBO Max 14/14, desktop, "199Kč", and 14 isolated changes
+ok 2 - HBO Max 14/14, desktop, "199Kč", and 14 isolated changes
+  ---
+  duration_ms: 455.343007
+  type: 'test'
+  ...
+# Subtest: HBO Max 14/14, mobile, "199 Kč", and 14 isolated changes
+ok 3 - HBO Max 14/14, mobile, "199 Kč", and 14 isolated changes
+  ---
+  duration_ms: 398.2294
+  type: 'test'
+  ...
+# Subtest: HBO Max 14/14, mobile, "199Kč", and 14 isolated changes
+ok 4 - HBO Max 14/14, mobile, "199Kč", and 14 isolated changes
+  ---
+  duration_ms: 369.939206
+  type: 'test'
+  ...
+# Subtest: four places of a card match four declarations, each amount on its own
+ok 5 - four places of a card match four declarations, each amount on its own
+  ---
+  duration_ms: 402.282984
+  type: 'test'
+  ...
+# Subtest: one changed visible amount is one difference
+ok 6 - one changed visible amount is one difference
+  ---
+  duration_ms: 1001.43475
+  type: 'test'
+  ...
+# Subtest: equal amounts and declaration order never decide the pairing
+ok 7 - equal amounts and declaration order never decide the pairing
+  ---
+  duration_ms: 256.916457
+  type: 'test'
+  ...
+# Subtest: swapped modes, phases and products are differences, not matches
+ok 8 - swapped modes, phases and products are differences, not matches
+  ---
+  duration_ms: 268.390762
+  type: 'test'
+  ...
+# Subtest: an incomplete or foreign group proves nothing
+ok 9 - an incomplete or foreign group proves nothing
+  ---
+  duration_ms: 492.417451
+  type: 'test'
+  ...
+# Subtest: a wrong discount base is reported without touching the price
+ok 10 - a wrong discount base is reported without touching the price
+  ---
+  duration_ms: 233.720849
+  type: 'test'
+  ...
+# Subtest: a shorter card name needs every omitted word proven
+ok 11 - a shorter card name needs every omitted word proven
+  ---
+  duration_ms: 1530.151658
+  type: 'test'
+  ...
+# Subtest: a product line next to the heading is a name only as a whole
+ok 12 - a product line next to the heading is a name only as a whole
+  ---
+  duration_ms: 423.673906
+  type: 'test'
+  ...
+# Subtest: one rate behind both amounts, or a limit of the discount only
+ok 13 - one rate behind both amounts, or a limit of the discount only
+  ---
+  duration_ms: 620.556303
+  type: 'test'
+  ...
+# Subtest: a price block ends at a second current price or at any other word
+ok 14 - a price block ends at a second current price or at any other word
+  ---
+  duration_ms: 858.968705
+  type: 'test'
+  ...
+# Subtest: a fee for using the card is not its price
+ok 15 - a fee for using the card is not its price
+  ---
+  duration_ms: 407.358181
+  type: 'test'
+  ...
+# Subtest: a rate stated elsewhere must name the product and repeat its amount
+ok 16 - a rate stated elsewhere must name the product and repeat its amount
+  ---
+  duration_ms: 1367.539703
+  type: 'test'
+  ...
+# Subtest: a counter is decided only after its animation was seen to end
+ok 17 - a counter is decided only after its animation was seen to end
+  ---
+  duration_ms: 4959.078154
+  type: 'test'
+  ...
+# Subtest: a still or once changed number proves no animation
+ok 18 - a still or once changed number proves no animation
+  ---
+  duration_ms: 5052.622007
+  type: 'test'
+  ...
+# Subtest: a real zero without an animation stays decidable
+ok 19 - a real zero without an animation stays decidable
+  ---
+  duration_ms: 169.698481
+  type: 'test'
+  ...
+# Subtest: allowances are compared by meaning and to the end of the statement
+ok 20 - allowances are compared by meaning and to the end of the statement
+  ---
+  duration_ms: 961.709998
+  type: 'test'
+  ...
+# Subtest: an offer that contradicts its own end date is reported
+ok 21 - an offer that contradicts its own end date is reported
+  ---
+  duration_ms: 310.782704
+  type: 'test'
+  ...
+# Subtest: a starting price in metadata is the lowest price of the whole offer
+ok 22 - a starting price in metadata is the lowest price of the whole offer
+  ---
+  duration_ms: 292.309023
+  type: 'test'
+  ...
+# Subtest: n1-running-counter
+ok 23 - n1-running-counter
+  ---
+  duration_ms: 269.581046
+  type: 'test'
+  ...
+# Subtest: n2-before-wrapper-25
+ok 24 - n2-before-wrapper-25
+  ---
+  duration_ms: 163.017604
+  type: 'test'
+  ...
+# Subtest: n2-increment-list-110
+ok 25 - n2-increment-list-110
+  ---
+  duration_ms: 210.648277
+  type: 'test'
+  ...
+# Subtest: n3-brand-prefix-210
+ok 26 - n3-brand-prefix-210
+  ---
+  duration_ms: 260.385813
+  type: 'test'
+  ...
+# Subtest: n6-optional-199
+ok 27 - n6-optional-199
+  ---
+  duration_ms: 188.391057
+  type: 'test'
+  ...
+# Subtest: n10-contradiction
+ok 28 - n10-contradiction
+  ---
+  duration_ms: 183.619286
+  type: 'test'
+  ...
+# Subtest: n5-family-alias-changed
+ok 29 - n5-family-alias-changed
+  ---
+  duration_ms: 215.371316
+  type: 'test'
+  ...
+# Subtest: n5-subheading-name
+ok 30 - n5-subheading-name
+  ---
+  duration_ms: 210.86859
+  type: 'test'
+  ...
+# Subtest: n7-future-price-table
+ok 31 - n7-future-price-table
+  ---
+  duration_ms: 220.553884
+  type: 'test'
+  ...
+# Subtest: n8-open-panel-below-fold
+ok 32 - n8-open-panel-below-fold
+  ---
+  duration_ms: 205.671896
+  type: 'test'
+  ...
+# Subtest: n4-valid-for-249
+ok 33 - n4-valid-for-249
+  ---
+  duration_ms: 180.436147
+  type: 'test'
+  ...
+# Subtest: n9-unit-price-changed
+ok 34 - n9-unit-price-changed
+  ---
+  duration_ms: 208.671011
+  type: 'test'
+  ...
+# Subtest: a counter can pass through the declared value
+ok 35 - a counter can pass through the declared value
+  ---
+  duration_ms: 187.75895
+  type: 'test'
+  ...
+# Subtest: version and range with masked context
+ok 36 - version and range with masked context
+  ---
+  duration_ms: 265.025322
+  type: 'test'
+  ...
+# Subtest: future table cannot establish current discrepancy
+ok 37 - future table cannot establish current discrepancy
+  ---
+  duration_ms: 180.864847
+  type: 'test'
+  ...
+# Subtest: missing price owner invalidates the dependent group
+ok 38 - missing price owner invalidates the dependent group
+  ---
+  duration_ms: 201.869171
+  type: 'test'
+  ...
+# Subtest: voucher benefits do not compete with plan price
+ok 39 - voucher benefits do not compete with plan price
+  ---
+  duration_ms: 203.734861
+  type: 'test'
+  ...
+# Subtest: standalone and bundle survive equal amounts and reversed declarations
+ok 40 - standalone and bundle survive equal amounts and reversed declarations
+  ---
+  duration_ms: 191.487737
+  type: 'test'
+  ...
+# Subtest: HBO desktop gap 0
+ok 41 - HBO desktop gap 0
+  ---
+  duration_ms: 370.470333
+  type: 'test'
+  ...
+# Subtest: HBO mobile gap 0
+ok 42 - HBO mobile gap 0
+  ---
+  duration_ms: 395.5088
+  type: 'test'
+  ...
+# Subtest: HBO desktop gap 1
+ok 43 - HBO desktop gap 1
+  ---
+  duration_ms: 346.997022
+  type: 'test'
+  ...
+# Subtest: HBO mobile gap 1
+ok 44 - HBO mobile gap 1
+  ---
+  duration_ms: 304.516699
+  type: 'test'
+  ...
+# Subtest: two phases require consecutive terms and independent source roles
+ok 45 - two phases require consecutive terms and independent source roles
+  ---
+  duration_ms: 190.375377
+  type: 'test'
+  ...
+# Subtest: an arbitrary wrapper cannot detach an HD qualifier
+ok 46 - an arbitrary wrapper cannot detach an HD qualifier
+  ---
+  duration_ms: 182.284583
+  type: 'test'
+  ...
+# Subtest: optional use is not a requirement
+ok 47 - optional use is not a requirement
+  ---
+  duration_ms: 195.230377
+  type: 'test'
+  ...
+# Subtest: local candidate limit and repeated offer names
+ok 48 - local candidate limit and repeated offer names
+  ---
+  duration_ms: 205.434952
+  type: 'test'
+  ...
+# Subtest: an independently named family works without the word tarif, not another variant
+ok 49 - an independently named family works without the word tarif, not another variant
+  ---
+  duration_ms: 335.65277
+  type: 'test'
+  ...
+# Subtest: a conflicting end date blocks amount too
+ok 50 - a conflicting end date blocks amount too
+  ---
+  duration_ms: 174.483704
+  type: 'test'
+  ...
+# Subtest: phase linkage cannot itself prove the commercial meaning of regular
+ok 51 - phase linkage cannot itself prove the commercial meaning of regular
+  ---
+  duration_ms: 188.50223
+  type: 'test'
+  ...
+# Subtest: undamaged control is fully correct
+ok 52 - undamaged control is fully correct
+  ---
+  duration_ms: 663.657727
+  type: 'test'
+  ...
+# Subtest: a changed price is reported as a changed page, or as a false error without the probe
+ok 53 - a changed price is reported as a changed page, or as a false error without the probe
+  ---
+  duration_ms: 207.677157
+  type: 'test'
+  ...
+# Subtest: a changed visible price is noticed by the probe
+ok 54 - a changed visible price is noticed by the probe
+  ---
+  duration_ms: 166.208665
+  type: 'test'
+  ...
+# Subtest: a dropped pair stays in the denominator
+ok 55 - a dropped pair stays in the denominator
+  ---
+  duration_ms: 1.387998
+  type: 'test'
+  ...
+# Subtest: a duplicated result is counted
+ok 56 - a duplicated result is counted
+  ---
+  duration_ms: 2.497032
+  type: 'test'
+  ...
+# Subtest: PASS reached from other values is a false match
+ok 57 - PASS reached from other values is a false match
+  ---
+  duration_ms: 2.353159
+  type: 'test'
+  ...
+# Subtest: an empty report is zero coverage and never 100 %
+ok 58 - an empty report is zero coverage and never 100 %
+  ---
+  duration_ms: 6.449091
+  type: 'test'
+  ...
+# Subtest: outcomes follow the reference, not the status alone
+ok 59 - outcomes follow the reference, not the status alone
+  ---
+  duration_ms: 0.28385
+  type: 'test'
+  ...
+# Subtest: comparison lists new errors, fixes and losses by ID even when totals agree
+ok 60 - comparison lists new errors, fixes and losses by ID even when totals agree
+  ---
+  duration_ms: 0.623551
+  type: 'test'
+  ...
+# Subtest: a documented change hides neither another reason nor a false result
+ok 61 - a documented change hides neither another reason nor a false result
+  ---
+  duration_ms: 0.280378
+  type: 'test'
+  ...
+# Subtest: a tool failure is separate from AXO results
+ok 62 - a tool failure is separate from AXO results
+  ---
+  duration_ms: 2.210101
+  type: 'test'
+  ...
+# Subtest: every stored page reference is valid and holds out at least one page
+ok 63 - every stored page reference is valid and holds out at least one page
+  ---
+  duration_ms: 13.535344
+  type: 'test'
+  ...
+# Subtest: the same tariff offer on two pages counts as one offer with the worse outcome
+ok 64 - the same tariff offer on two pages counts as one offer with the worse outcome
+  ---
+  duration_ms: 0.271977
+  type: 'test'
+  ...
+# Subtest: strict measurement binds money to the card, currency and evidence
+ok 65 - strict measurement binds money to the card, currency and evidence
+  ---
+  duration_ms: 12.19357
+  type: 'test'
+  ...
+# Subtest: one result cannot satisfy two claims and uncertainty cannot replace coverage
+ok 66 - one result cannot satisfy two claims and uncertainty cannot replace coverage
+  ---
+  duration_ms: 1.837462
+  type: 'test'
+  ...
+# Subtest: equal amounts with swapped card ownership and altered SD are caught
+ok 67 - equal amounts with swapped card ownership and altered SD are caught
+  ---
+  duration_ms: 1.766258
+  type: 'test'
+  ...
+# Subtest: the card price is the same before, during and after an open FAQ
+ok 68 - the card price is the same before, during and after an open FAQ
+  ---
+  duration_ms: 481.862411
+  type: 'test'
+  ...
+# Subtest: without FAQ and without structured data the card price is still read
+ok 69 - without FAQ and without structured data the card price is still read
+  ---
+  duration_ms: 854.65397
+  type: 'test'
+  ...
+# Subtest: a change in the FAQ alone is one difference against the FAQ
+ok 70 - a change in the FAQ alone is one difference against the FAQ
+  ---
+  duration_ms: 239.56965
+  type: 'test'
+  ...
+# Subtest: a change in structured data alone is one difference against the data
+ok 71 - a change in structured data alone is one difference against the data
+  ---
+  duration_ms: 222.52054
+  type: 'test'
+  ...
+# Subtest: a change in the card alone is caught by both sources
+ok 72 - a change in the card alone is caught by both sources
+  ---
+  duration_ms: 187.370944
+  type: 'test'
+  ...
+# Subtest: two modes stay apart and a swap is two differences
+ok 73 - two modes stay apart and a swap is two differences
+  ---
+  duration_ms: 406.77901
+  type: 'test'
+  ...
+# Subtest: a hidden copy, a hidden mobile card and an inactive tab never speak for the card
+ok 74 - a hidden copy, a hidden mobile card and an inactive tab never speak for the card
+  ---
+  duration_ms: 806.00573
+  type: 'test'
+  ...
+# Subtest: the visible one of two responsive copies is read in both widths
+ok 75 - the visible one of two responsive copies is read in both widths
+  ---
+  duration_ms: 336.271597
+  type: 'test'
+  ...
+# Subtest: switching a variant changes the read price
+ok 76 - switching a variant changes the read price
+  ---
+  duration_ms: 241.201352
+  type: 'test'
+  ...
+# Subtest: struck, promotional, following, one-time, usage and savings amounts are not the current price
+ok 77 - struck, promotional, following, one-time, usage and savings amounts are not the current price
+  ---
+  duration_ms: 172.722654
+  type: 'test'
+  ...
+# Subtest: the lowest price of a range is marked as a starting price
+ok 78 - the lowest price of a range is marked as a starting price
+  ---
+  duration_ms: 164.676171
+  type: 'test'
+  ...
+# Subtest: two amounts of one card without a word between them stay unassigned
+ok 79 - two amounts of one card without a word between them stay unassigned
+  ---
+  duration_ms: 175.956647
+  type: 'test'
+  ...
+# Subtest: a table names the product in one header and the variant in the other
+ok 80 - a table names the product in one header and the variant in the other
+  ---
+  duration_ms: 148.028845
+  type: 'test'
+  ...
+# Subtest: a price of a block without a card class belongs to its only heading
+ok 81 - a price of a block without a card class belongs to its only heading
+  ---
+  duration_ms: 151.051772
+  type: 'test'
+  ...
+# Subtest: a price without a heading of its own is not given a product
+ok 82 - a price without a heading of its own is not given a product
+  ---
+  duration_ms: 153.9088
+  type: 'test'
+  ...
+# Subtest: a declared name split between the heading and the line beside it is one product
+ok 83 - a declared name split between the heading and the line beside it is one product
+  ---
+  duration_ms: 317.210302
+  type: 'test'
+  ...
+# Subtest: two cards that fit the same declared name are not paired by price
+ok 84 - two cards that fit the same declared name are not paired by price
+  ---
+  duration_ms: 142.500289
+  type: 'test'
+  ...
+# Subtest: a monthly rate equals a monthly rate, a yearly one does not
+ok 85 - a monthly rate equals a monthly rate, a yearly one does not
+  ---
+  duration_ms: 271.355322
+  type: 'test'
+  ...
+# Subtest: several offers that only a period tells apart stay undecided
+ok 86 - several offers that only a period tells apart stay undecided
+  ---
+  duration_ms: 137.046677
+  type: 'test'
+  ...
+# Subtest: contradictory validity keeps the card price and reports both sources
+ok 87 - contradictory validity keeps the card price and reports both sources
+  ---
+  duration_ms: 159.155725
+  type: 'test'
+  ...
+# Subtest: only the top one of stacked slides is shown
+ok 88 - only the top one of stacked slides is shown
+  ---
+  duration_ms: 440.953118
+  type: 'test'
+  ...
+# Subtest: a cell whose padding is cut is shown, a cell whose words are cut is not
+ok 89 - a cell whose padding is cut is shown, a cell whose words are cut is not
+  ---
+  duration_ms: 267.547042
+  type: 'test'
+  ...
+# Subtest: an invitation to a bundle is not a condition of the price
+ok 90 - an invitation to a bundle is not a condition of the price
+  ---
+  duration_ms: 122.44296
+  type: 'test'
+  ...
+# Subtest: instalments, a deposit and an outright price of one device keep their roles
+ok 91 - instalments, a deposit and an outright price of one device keep their roles
+  ---
+  duration_ms: 137.069068
+  type: 'test'
+  ...
+# Subtest: a summary of savings offers nothing
+ok 92 - a summary of savings offers nothing
+  ---
+  duration_ms: 136.293087
+  type: 'test'
+  ...
+# Subtest: a reduced price beside a struck one in a plain block is promotional
+ok 93 - a reduced price beside a struck one in a plain block is promotional
+  ---
+  duration_ms: 147.833888
+  type: 'test'
+  ...
+# Subtest: a heading can name a thing with its price, an appeal cannot
+ok 94 - a heading can name a thing with its price, an appeal cannot
+  ---
+  duration_ms: 405.091666
+  type: 'test'
+  ...
+# Subtest: a monthly fee without a price block is a price
+ok 95 - a monthly fee without a price block is a price
+  ---
+  duration_ms: 128.859212
+  type: 'test'
+  ...
+# Subtest: two tax notes tell two amounts of one card apart
+ok 96 - two tax notes tell two amounts of one card apart
+  ---
+  duration_ms: 134.971441
+  type: 'test'
+  ...
+# Subtest: the label of a neighbouring box is not borrowed
+ok 97 - the label of a neighbouring box is not borrowed
+  ---
+  duration_ms: 138.809619
+  type: 'test'
+  ...
+# Subtest: a first payment and its rate are not the price of a device
+ok 98 - a first payment and its rate are not the price of a device
+  ---
+  duration_ms: 286.498788
+  type: 'test'
+  ...
+# Subtest: rates of calls and messages in a table are not tariff prices
+ok 99 - rates of calls and messages in a table are not tariff prices
+  ---
+  duration_ms: 138.230465
+  type: 'test'
+  ...
+# Subtest: a box that opens with the closing words of the only H1 is the offer of the page
+ok 100 - a box that opens with the closing words of the only H1 is the offer of the page
+  ---
+  duration_ms: 280.236197
+  type: 'test'
+  ...
+# Subtest: a sentence can name the tariff of a following price
+ok 101 - a sentence can name the tariff of a following price
+  ---
+  duration_ms: 142.159895
+  type: 'test'
+  ...
+# Subtest: the first box of a detail page is sold under its only H1
+ok 102 - the first box of a detail page is sold under its only H1
+  ---
+  duration_ms: 590.317554
+  type: 'test'
+  ...
+# Subtest: a price tag stays a price when its line adds what it pays for
+ok 103 - a price tag stays a price when its line adds what it pays for
+  ---
+  duration_ms: 133.945874
+  type: 'test'
+  ...
+# Subtest: seven visible prices are read and the word instead of an eighth is kept
+ok 104 - seven visible prices are read and the word instead of an eighth is kept
+  ---
+  duration_ms: 480.421154
+  type: 'test'
+  ...
+# Subtest: a number for a variant without a visible amount is recorded apart
+ok 105 - a number for a variant without a visible amount is recorded apart
+  ---
+  duration_ms: 153.748237
+  type: 'test'
+  ...
+# Subtest: an announced price is no difference until its day comes (folded FAQ)
+ok 106 - an announced price is no difference until its day comes (folded FAQ)
+  ---
+  duration_ms: 321.945643
+  type: 'test'
+  ...
+# Subtest: from that midnight on the card is compared with the new price (folded FAQ)
+ok 107 - from that midnight on the card is compared with the new price (folded FAQ)
+  ---
+  duration_ms: 347.469206
+  type: 'test'
+  ...
+# Subtest: an announced price is no difference until its day comes (open FAQ)
+ok 108 - an announced price is no difference until its day comes (open FAQ)
+  ---
+  duration_ms: 366.353695
+  type: 'test'
+  ...
+# Subtest: from that midnight on the card is compared with the new price (open FAQ)
+ok 109 - from that midnight on the card is compared with the new price (open FAQ)
+  ---
+  duration_ms: 376.139778
+  type: 'test'
+  ...
+# Subtest: the date can stand in the question, above a list, beside the amount or nowhere
+ok 110 - the date can stand in the question, above a list, beside the amount or nowhere
+  ---
+  duration_ms: 1370.530321
+  type: 'test'
+  ...
+# Subtest: a true difference of today is 50 Kč against the FAQ, the data and both
+ok 111 - a true difference of today is 50 Kč against the FAQ, the data and both
+  ---
+  duration_ms: 505.426998
+  type: 'test'
+  ...
+# Subtest: a declared price of the future does not contradict the card of today
+ok 112 - a declared price of the future does not contradict the card of today
+  ---
+  duration_ms: 468.287408
+  type: 'test'
+  ...
+# Subtest: an ordinary page without a notice and a FAQ reads the card at any time
+ok 113 - an ordinary page without a notice and a FAQ reads the card at any time
+  ---
+  duration_ms: 490.58565
+  type: 'test'
+  ...
+# Subtest: a price without tax is not held against one that does not say so
+ok 114 - a price without tax is not held against one that does not say so
+  ---
+  duration_ms: 649.337264
+  type: 'test'
+  ...
+# Subtest: an announced column on the page itself is not the price of today
+ok 115 - an announced column on the page itself is not the price of today
+  ---
+  duration_ms: 164.642544
+  type: 'test'
+  ...
+# Subtest: the counter of n1-finished-counter is decided once its animation was seen to end
+ok 116 - the counter of n1-finished-counter is decided once its animation was seen to end
+  ---
+  duration_ms: 1988.837109
+  type: 'test'
+  ...
+# Subtest: the counter of n1-finished-counter-changed is decided once its animation was seen to end
+ok 117 - the counter of n1-finished-counter-changed is decided once its animation was seen to end
+  ---
+  duration_ms: 1910.891057
+  type: 'test'
+  ...
+# Subtest: the counter of control-campaign is decided once its animation was seen to end
+ok 118 - the counter of control-campaign is decided once its animation was seen to end
+  ---
+  duration_ms: 1944.795998
+  type: 'test'
+  ...
+# Subtest: the counter of control-campaign-changed is decided once its animation was seen to end
+ok 119 - the counter of control-campaign-changed is decided once its animation was seen to end
+  ---
+  duration_ms: 1946.005425
+  type: 'test'
+  ...
+# Subtest: a real zero of the server is decided as zero
+ok 120 - a real zero of the server is decided as zero
+  ---
+  duration_ms: 992.956201
+  type: 'test'
+  ...
+1..120
+# tests 120
+# suites 0
+# pass 120
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28112.211945
+baseline {
+  spec: 'git:50071564433da9672383527525a92081609f3201',
+  commit: '50071564433da9672383527525a92081609f3201',
+  version: '1.1.2',
+  sha256: '3f8fa035be209a3c916188cfc6d41b791807caa71bf88d69f88417a69e98894f'
+} {
+  spec: 'git:0745cf2418ae9b0798190bdc8e7e9548221633e1',
+  commit: '0745cf2418ae9b0798190bdc8e7e9548221633e1',
+  version: '1.0.2'
+} {
+  claims: 111,
+  correct: 32,
+  falseMatch: 21,
+  falseError: 15,
+  needlessUnknown: 16,
+  omitted: 12,
+  justifiedUnknown: 12,
+  silent: 3,
+  notApplicable: 0,
+  pageChanged: 0,
+  duplicates: 0,
+  coverage: { numerator: 32, denominator: 60 },
+  precision: { numerator: 32, denominator: 68 }
+}
+1.1.2 {
+  spec: 'git:50071564433da9672383527525a92081609f3201',
+  commit: '50071564433da9672383527525a92081609f3201',
+  version: '1.1.2',
+  sha256: '3f8fa035be209a3c916188cfc6d41b791807caa71bf88d69f88417a69e98894f'
+} {
+  spec: '.',
+  commit: '3fed0475039405519f9ffabd759574a4897ff936',
+  version: '1.2.0'
+} {
+  claims: 111,
+  correct: 56,
+  falseMatch: 0,
+  falseError: 0,
+  needlessUnknown: 4,
+  omitted: 0,
+  justifiedUnknown: 51,
+  silent: 0,
+  notApplicable: 0,
+  pageChanged: 0,
+  duplicates: 0,
+  coverage: { numerator: 56, denominator: 60 },
+  precision: { numerator: 56, denominator: 56 }
+}
+{ unproven: 4, lost: [], regressed: [], fixed: 67, missing: [] }
+1.1.3 {
+  spec: 'git:45f025125c061d5dd826544187ee02f8784afd77',
+  commit: '45f025125c061d5dd826544187ee02f8784afd77',
+  version: '1.1.3',
+  sha256: 'f607302bcbb4f3580dfd3e042528f1454b59330a4e1d40172d34488bb0888c7e'
+} {
+  spec: '.',
+  commit: '3fed0475039405519f9ffabd759574a4897ff936',
+  version: '1.2.0'
+} {
+  claims: 111,
+  correct: 56,
+  falseMatch: 0,
+  falseError: 0,
+  needlessUnknown: 4,
+  omitted: 0,
+  justifiedUnknown: 51,
+  silent: 0,
+  notApplicable: 0,
+  pageChanged: 0,
+  duplicates: 0,
+  coverage: { numerator: 56, denominator: 60 },
+  precision: { numerator: 56, denominator: 56 }
+}
+{ unproven: 4, lost: [], regressed: [], fixed: 0, missing: [] }
+1.1.4 {
+  spec: 'git:2de9a48e0197b460651b05bdfe51813edd84adef',
+  commit: '2de9a48e0197b460651b05bdfe51813edd84adef',
+  version: '1.1.4',
+  sha256: '9e5bef97aec938ad9816cf7e6e6b5340e234cfd26b44fb5a48c7dd17cf2b6ce3'
+} {
+  spec: '.',
+  commit: '3fed0475039405519f9ffabd759574a4897ff936',
+  version: '1.2.0'
+} {
+  claims: 111,
+  correct: 56,
+  falseMatch: 0,
+  falseError: 0,
+  needlessUnknown: 4,
+  omitted: 0,
+  justifiedUnknown: 51,
+  silent: 0,
+  notApplicable: 0,
+  pageChanged: 0,
+  duplicates: 0,
+  coverage: { numerator: 56, denominator: 60 },
+  precision: { numerator: 56, denominator: 56 }
+}
+{ unproven: 4, lost: [], regressed: [], fixed: 0, missing: [] }
+1.1.7 {
+  spec: '.',
+  commit: '3fed0475039405519f9ffabd759574a4897ff936',
+  version: '1.1.7',
+  sha256: '7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc'
+} {
+  spec: '.',
+  commit: '3fed0475039405519f9ffabd759574a4897ff936',
+  version: '1.2.0'
+} {
+  claims: 111,
+  correct: 56,
+  falseMatch: 0,
+  falseError: 0,
+  needlessUnknown: 4,
+  omitted: 0,
+  justifiedUnknown: 51,
+  silent: 0,
+  notApplicable: 0,
+  pageChanged: 0,
+  duplicates: 0,
+  coverage: { numerator: 56, denominator: 60 },
+  precision: { numerator: 56, denominator: 56 }
+}
+{ unproven: 4, lost: [], regressed: [], fixed: 0, missing: [] }
+Doložený konec control-campaign.kanaly PASS { source: 'PASS', completed: 'PASS' } v pořádku
+Doložený konec control-campaign-changed.kanaly FAIL { source: 'FAIL', completed: 'FAIL' } v pořádku
+Doložený konec n1-finished-counter.kanaly PASS { source: 'PASS', completed: 'PASS' } v pořádku
+Doložený konec n1-finished-counter-changed.kanaly FAIL { source: 'FAIL', completed: 'FAIL' } v pořádku
+
+> axo-page-inspector@1.1.7 check:issue13
+> node acceptance.mjs && node --test tests/issue13/privacy.mjs tests/issue13/prices.mjs tests/issue13/visibility.mjs tests/issue13/terms.mjs tests/issue13/counters.mjs tests/issue13/contract.mjs tests/issue13/evaluator.mjs tests/issue13/oneplay.mjs
+
+desktop genuine OK
+desktop mismatch OK
+desktop faqMismatch OK
+desktop started OK
+desktop strikeDel OK
+desktop strikeOther OK
+desktop control OK
+desktop secret OK
+desktop strike OK
+desktop annual OK
+desktop annualDiff OK
+desktop usage OK
+desktop future OK
+desktop expired OK
+desktop label OK
+desktop inline OK
+desktop split OK
+mobile genuine OK
+mobile mismatch OK
+mobile faqMismatch OK
+mobile started OK
+mobile strikeDel OK
+mobile strikeOther OK
+mobile control OK
+mobile secret OK
+mobile strike OK
+mobile annual OK
+mobile annualDiff OK
+mobile usage OK
+mobile future OK
+mobile expired OK
+mobile label OK
+mobile inline OK
+mobile split OK
+{ total: 34, failures: 0 }
+TAP version 13
+# Subtest: 07 card: a reference that leads nowhere names nothing
+ok 1 - 07 card: a reference that leads nowhere names nothing
+  ---
+  duration_ms: 348.539626
+  type: 'test'
+  ...
+# Subtest: 07 table: a reference that leads nowhere names nothing
+ok 2 - 07 table: a reference that leads nowhere names nothing
+  ---
+  duration_ms: 204.377055
+  type: 'test'
+  ...
+# Subtest: 07 block: a reference that leads nowhere names nothing
+ok 3 - 07 block: a reference that leads nowhere names nothing
+  ---
+  duration_ms: 225.824962
+  type: 'test'
+  ...
+# Subtest: 07 a table inside a card cannot borrow a foreign row
+ok 4 - 07 a table inside a card cannot borrow a foreign row
+  ---
+  duration_ms: 177.020104
+  type: 'test'
+  ...
+# Subtest: 07 an unusable rectangle decides nowhere
+ok 5 - 07 an unusable rectangle decides nowhere
+  ---
+  duration_ms: 179.917923
+  type: 'test'
+  ...
+# Subtest: 07 an unknown producer version is refused
+ok 6 - 07 an unknown producer version is refused
+  ---
+  duration_ms: 182.865433
+  type: 'test'
+  ...
+# Subtest: 09 one contradiction of the FAQ is one result, counted and traceable
+ok 7 - 09 one contradiction of the FAQ is one result, counted and traceable
+  ---
+  duration_ms: 205.215348
+  type: 'test'
+  ...
+# Subtest: 09 two independent sources are two contradictions of one price
+ok 8 - 09 two independent sources are two contradictions of one price
+  ---
+  duration_ms: 199.667557
+  type: 'test'
+  ...
+# Subtest: 09 a repeated statement is one finding with all its evidence
+ok 9 - 09 a repeated statement is one finding with all its evidence
+  ---
+  duration_ms: 182.103126
+  type: 'test'
+  ...
+# Subtest: 09 an offer shown in a card and in a table is contradicted once
+ok 10 - 09 an offer shown in a card and in a table is contradicted once
+  ---
+  duration_ms: 232.738408
+  type: 'test'
+  ...
+# Subtest: 09 statements that disagree with each other are no contradiction of the card
+ok 11 - 09 statements that disagree with each other are no contradiction of the card
+  ---
+  duration_ms: 219.195134
+  type: 'test'
+  ...
+# Subtest: 09 a confirmation and an announcement are results as well
+ok 12 - 09 a confirmation and an announcement are results as well
+  ---
+  duration_ms: 223.072433
+  type: 'test'
+  ...
+# Subtest: 09 the state of the answer changes no count
+ok 13 - 09 the state of the answer changes no count
+  ---
+  duration_ms: 410.344669
+  type: 'test'
+  ...
+# Subtest: 06 as the server sent it: 110 against 110
+ok 14 - 06 as the server sent it: 110 against 110
+  ---
+  duration_ms: 260.863439
+  type: 'test'
+  ...
+# Subtest: 06 two reads of one context around the animation: 110 against 110
+ok 15 - 06 two reads of one context around the animation: 110 against 110
+  ---
+  duration_ms: 1869.964756
+  type: 'test'
+  ...
+# Subtest: 06 first read while it is running: 110 against 110
+ok 16 - 06 first read while it is running: 110 against 110
+  ---
+  duration_ms: 5288.696795
+  type: 'test'
+  ...
+# Subtest: 06 as the server sent it: 108 against 110
+ok 17 - 06 as the server sent it: 108 against 110
+  ---
+  duration_ms: 244.801857
+  type: 'test'
+  ...
+# Subtest: 06 two reads of one context around the animation: 108 against 110
+ok 18 - 06 two reads of one context around the animation: 108 against 110
+  ---
+  duration_ms: 1917.821996
+  type: 'test'
+  ...
+# Subtest: 06 first read while it is running: 108 against 110
+ok 19 - 06 first read while it is running: 108 against 110
+  ---
+  duration_ms: 5283.501526
+  type: 'test'
+  ...
+# Subtest: 06 as the server sent it: 3 against 3
+ok 20 - 06 as the server sent it: 3 against 3
+  ---
+  duration_ms: 219.606284
+  type: 'test'
+  ...
+# Subtest: 06 two reads of one context around the animation: 3 against 3
+ok 21 - 06 two reads of one context around the animation: 3 against 3
+  ---
+  duration_ms: 1896.850384
+  type: 'test'
+  ...
+# Subtest: 06 first read while it is running: 3 against 3
+ok 22 - 06 first read while it is running: 3 against 3
+  ---
+  duration_ms: 5290.017413
+  type: 'test'
+  ...
+# Subtest: 06 as the server sent it: 1 against 2
+ok 23 - 06 as the server sent it: 1 against 2
+  ---
+  duration_ms: 224.770098
+  type: 'test'
+  ...
+# Subtest: 06 two reads of one context around the animation: 1 against 2
+ok 24 - 06 two reads of one context around the animation: 1 against 2
+  ---
+  duration_ms: 1868.812947
+  type: 'test'
+  ...
+# Subtest: 06 as the server sent it: 640 against 640
+ok 25 - 06 as the server sent it: 640 against 640
+  ---
+  duration_ms: 206.071403
+  type: 'test'
+  ...
+# Subtest: 06 two reads of one context around the animation: 640 against 640
+ok 26 - 06 two reads of one context around the animation: 640 against 640
+  ---
+  duration_ms: 1892.245118
+  type: 'test'
+  ...
+# Subtest: 06 first read while it is running: 640 against 640
+ok 27 - 06 first read while it is running: 640 against 640
+  ---
+  duration_ms: 5236.119642
+  type: 'test'
+  ...
+# Subtest: 06 as the server sent it: 641 against 640
+ok 28 - 06 as the server sent it: 641 against 640
+  ---
+  duration_ms: 220.27948
+  type: 'test'
+  ...
+# Subtest: 06 two reads of one context around the animation: 641 against 640
+ok 29 - 06 two reads of one context around the animation: 641 against 640
+  ---
+  duration_ms: 1889.178341
+  type: 'test'
+  ...
+# Subtest: 06 first read while it is running: 641 against 640
+ok 30 - 06 first read while it is running: 641 against 640
+  ---
+  duration_ms: 5271.134965
+  type: 'test'
+  ...
+# Subtest: 06 a real zero: from the server, after the component, against 110 and 0
+ok 31 - 06 a real zero: from the server, after the component, against 110 and 0
+  ---
+  duration_ms: 1067.22976
+  type: 'test'
+  ...
+# Subtest: 06 a zero before the animation is no zero
+ok 32 - 06 a zero before the animation is no zero
+  ---
+  duration_ms: 1229.798675
+  type: 'test'
+  ...
+# Subtest: 06 a pause of the component at 58 decides nothing, the end does
+ok 33 - 06 a pause of the component at 58 decides nothing, the end does
+  ---
+  duration_ms: 4016.451882
+  type: 'test'
+  ...
+# Subtest: 06 another animation: 58, pause, 110, long rest
+ok 34 - 06 another animation: 58, pause, 110, long rest
+  ---
+  duration_ms: 6658.793506
+  type: 'test'
+  ...
+# Subtest: 06 the same text written again and again is no movement
+ok 35 - 06 the same text written again and again is no movement
+  ---
+  duration_ms: 1321.806748
+  type: 'test'
+  ...
+# Subtest: 06 a new context has no history and says so
+ok 36 - 06 a new context has no history and says so
+  ---
+  duration_ms: 1839.541222
+  type: 'test'
+  ...
+# Subtest: 06 a new document starts from the beginning
+ok 37 - 06 a new document starts from the beginning
+  ---
+  duration_ms: 1925.525798
+  type: 'test'
+  ...
+# Subtest: 06 a change after the end and a replaced element lose the proof
+ok 38 - 06 a change after the end and a replaced element lose the proof
+  ---
+  duration_ms: 2132.690496
+  type: 'test'
+  ...
+# Subtest: 06 more counters than can be watched are reported
+ok 39 - 06 more counters than can be watched are reported
+  ---
+  duration_ms: 279.359979
+  type: 'test'
+  ...
+# Subtest: 06 a snapshot of 1.1.6 that only saw a pause decides nothing
+ok 40 - 06 a snapshot of 1.1.6 that only saw a pause decides nothing
+  ---
+  duration_ms: 187.722182
+  type: 'test'
+  ...
+# Subtest: 08 the same price of another offer is not the expected one
+ok 41 - 08 the same price of another offer is not the expected one
+  ---
+  duration_ms: 3.300254
+  type: 'test'
+  ...
+# Subtest: 08 every offer is counted once and what nobody expected is reported
+ok 42 - 08 every offer is counted once and what nobody expected is reported
+  ---
+  duration_ms: 0.509507
+  type: 'test'
+  ...
+# Subtest: 08 a missing label is listed, a foreign one fails
+ok 43 - 08 a missing label is listed, a foreign one fails
+  ---
+  duration_ms: 0.518024
+  type: 'test'
+  ...
+# Subtest: 08 the verdict is judged apart from the reading
+ok 44 - 08 the verdict is judged apart from the reading
+  ---
+  duration_ms: 0.635682
+  type: 'test'
+  ...
+# Subtest: 08 a correct verdict that became unknown is a regression by ID
+ok 45 - 08 a correct verdict that became unknown is a regression by ID
+  ---
+  duration_ms: 0.443491
+  type: 'test'
+  ...
+# Subtest: 08 an unmeasured page never ends like a success
+ok 46 - 08 an unmeasured page never ends like a success
+  ---
+  duration_ms: 0.103253
+  type: 'test'
+  ...
+# Subtest: 08 two cards that swapped their equal prices are found by their place
+ok 47 - 08 two cards that swapped their equal prices are found by their place
+  ---
+  duration_ms: 347.418167
+  type: 'test'
+  ...
+# Subtest: 3.1 desktop, FAQ closed, without structured data: 199 is valid and the bundle has no amount
+ok 48 - 3.1 desktop, FAQ closed, without structured data: 199 is valid and the bundle has no amount
+  ---
+  duration_ms: 306.425074
+  type: 'test'
+  ...
+# Subtest: 3.1 desktop, FAQ closed, with structured data: 199 is valid and the bundle has no amount
+ok 49 - 3.1 desktop, FAQ closed, with structured data: 199 is valid and the bundle has no amount
+  ---
+  duration_ms: 203.939845
+  type: 'test'
+  ...
+# Subtest: 3.1 desktop, FAQ open, without structured data: 199 is valid and the bundle has no amount
+ok 50 - 3.1 desktop, FAQ open, without structured data: 199 is valid and the bundle has no amount
+  ---
+  duration_ms: 176.756223
+  type: 'test'
+  ...
+# Subtest: 3.1 desktop, FAQ open, with structured data: 199 is valid and the bundle has no amount
+ok 51 - 3.1 desktop, FAQ open, with structured data: 199 is valid and the bundle has no amount
+  ---
+  duration_ms: 206.381164
+  type: 'test'
+  ...
+# Subtest: 3.1 desktop, FAQ missing, without structured data: 199 is valid and the bundle has no amount
+ok 52 - 3.1 desktop, FAQ missing, without structured data: 199 is valid and the bundle has no amount
+  ---
+  duration_ms: 210.673878
+  type: 'test'
+  ...
+# Subtest: 3.1 desktop, FAQ missing, with structured data: 199 is valid and the bundle has no amount
+ok 53 - 3.1 desktop, FAQ missing, with structured data: 199 is valid and the bundle has no amount
+  ---
+  duration_ms: 183.602142
+  type: 'test'
+  ...
+# Subtest: 3.1 mobile, FAQ closed, without structured data: 199 is valid and the bundle has no amount
+ok 54 - 3.1 mobile, FAQ closed, without structured data: 199 is valid and the bundle has no amount
+  ---
+  duration_ms: 232.697557
+  type: 'test'
+  ...
+# Subtest: 3.1 mobile, FAQ closed, with structured data: 199 is valid and the bundle has no amount
+ok 55 - 3.1 mobile, FAQ closed, with structured data: 199 is valid and the bundle has no amount
+  ---
+  duration_ms: 214.439406
+  type: 'test'
+  ...
+# Subtest: 3.1 mobile, FAQ open, without structured data: 199 is valid and the bundle has no amount
+ok 56 - 3.1 mobile, FAQ open, without structured data: 199 is valid and the bundle has no amount
+  ---
+  duration_ms: 193.470985
+  type: 'test'
+  ...
+# Subtest: 3.1 mobile, FAQ open, with structured data: 199 is valid and the bundle has no amount
+ok 57 - 3.1 mobile, FAQ open, with structured data: 199 is valid and the bundle has no amount
+  ---
+  duration_ms: 217.320555
+  type: 'test'
+  ...
+# Subtest: 3.1 mobile, FAQ missing, without structured data: 199 is valid and the bundle has no amount
+ok 58 - 3.1 mobile, FAQ missing, without structured data: 199 is valid and the bundle has no amount
+  ---
+  duration_ms: 178.989066
+  type: 'test'
+  ...
+# Subtest: 3.1 mobile, FAQ missing, with structured data: 199 is valid and the bundle has no amount
+ok 59 - 3.1 mobile, FAQ missing, with structured data: 199 is valid and the bundle has no amount
+  ---
+  duration_ms: 189.501068
+  type: 'test'
+  ...
+# Subtest: 3.1 the announced price becomes a contradiction exactly at midnight in Prague
+ok 60 - 3.1 the announced price becomes a contradiction exactly at midnight in Prague
+  ---
+  duration_ms: 442.587091
+  type: 'test'
+  ...
+# Subtest: 3.1 the card moved to 249 and the structured data stayed behind
+ok 61 - 3.1 the card moved to 249 and the structured data stayed behind
+  ---
+  duration_ms: 205.821251
+  type: 'test'
+  ...
+# Subtest: 3.1 two wrong declarations at once are both found and change nothing on the card
+ok 62 - 3.1 two wrong declarations at once are both found and change nothing on the card
+  ---
+  duration_ms: 201.045411
+  type: 'test'
+  ...
+# Subtest: 02 s, own strong, desktop
+ok 63 - 02 s, own strong, desktop
+  ---
+  duration_ms: 275.941229
+  type: 'test'
+  ...
+# Subtest: 02 del, own strong, desktop
+ok 64 - 02 del, own strong, desktop
+  ---
+  duration_ms: 199.624798
+  type: 'test'
+  ...
+# Subtest: 02 class without a style, desktop
+ok 65 - 02 class without a style, desktop
+  ---
+  duration_ms: 225.006043
+  type: 'test'
+  ...
+# Subtest: 02 one strong, desktop
+ok 66 - 02 one strong, desktop
+  ---
+  duration_ms: 194.445104
+  type: 'test'
+  ...
+# Subtest: 02 one strong, no space, desktop
+ok 67 - 02 one strong, no space, desktop
+  ---
+  duration_ms: 235.677469
+  type: 'test'
+  ...
+# Subtest: 02 one strong, del, desktop
+ok 68 - 02 one strong, del, desktop
+  ---
+  duration_ms: 175.689156
+  type: 'test'
+  ...
+# Subtest: 02 hard space, desktop
+ok 69 - 02 hard space, desktop
+  ---
+  duration_ms: 233.528473
+  type: 'test'
+  ...
+# Subtest: 02 both have a currency, desktop
+ok 70 - 02 both have a currency, desktop
+  ---
+  duration_ms: 174.015258
+  type: 'test'
+  ...
+# Subtest: 02 block around the old one, desktop
+ok 71 - 02 block around the old one, desktop
+  ---
+  duration_ms: 209.853675
+  type: 'test'
+  ...
+# Subtest: 02 two digits, desktop
+ok 72 - 02 two digits, desktop
+  ---
+  duration_ms: 186.116625
+  type: 'test'
+  ...
+# Subtest: 02 thousands, desktop
+ok 73 - 02 thousands, desktop
+  ---
+  duration_ms: 185.806176
+  type: 'test'
+  ...
+# Subtest: 02 thousands, one strong, desktop
+ok 74 - 02 thousands, one strong, desktop
+  ---
+  duration_ms: 177.801166
+  type: 'test'
+  ...
+# Subtest: 02 thousands both, desktop
+ok 75 - 02 thousands both, desktop
+  ---
+  duration_ms: 178.907596
+  type: 'test'
+  ...
+# Subtest: 02 style only, own currencies, desktop
+ok 76 - 02 style only, own currencies, desktop
+  ---
+  duration_ms: 186.951869
+  type: 'test'
+  ...
+# Subtest: 02 style only, one currency, desktop
+ok 77 - 02 style only, one currency, desktop
+  ---
+  duration_ms: 180.44786
+  type: 'test'
+  ...
+# Subtest: 02 style on a parent, desktop
+ok 78 - 02 style on a parent, desktop
+  ---
+  duration_ms: 189.10488
+  type: 'test'
+  ...
+# Subtest: 02 style from a class, desktop
+ok 79 - 02 style from a class, desktop
+  ---
+  duration_ms: 193.036641
+  type: 'test'
+  ...
+# Subtest: 02 new price first, desktop
+ok 80 - 02 new price first, desktop
+  ---
+  duration_ms: 193.165593
+  type: 'test'
+  ...
+# Subtest: 02 old number split, desktop
+ok 81 - 02 old number split, desktop
+  ---
+  duration_ms: 184.813618
+  type: 'test'
+  ...
+# Subtest: 02 really one number, desktop
+ok 82 - 02 really one number, desktop
+  ---
+  duration_ms: 255.515869
+  type: 'test'
+  ...
+# Subtest: 02 one number in two elements, desktop
+ok 83 - 02 one number in two elements, desktop
+  ---
+  duration_ms: 248.645269
+  type: 'test'
+  ...
+# Subtest: 02 digits in two elements, desktop
+ok 84 - 02 digits in two elements, desktop
+  ---
+  duration_ms: 183.598335
+  type: 'test'
+  ...
+# Subtest: 02 s, own strong, mobile
+ok 85 - 02 s, own strong, mobile
+  ---
+  duration_ms: 176.723698
+  type: 'test'
+  ...
+# Subtest: 02 del, own strong, mobile
+ok 86 - 02 del, own strong, mobile
+  ---
+  duration_ms: 195.776793
+  type: 'test'
+  ...
+# Subtest: 02 class without a style, mobile
+ok 87 - 02 class without a style, mobile
+  ---
+  duration_ms: 181.816653
+  type: 'test'
+  ...
+# Subtest: 02 one strong, mobile
+ok 88 - 02 one strong, mobile
+  ---
+  duration_ms: 191.735978
+  type: 'test'
+  ...
+# Subtest: 02 one strong, no space, mobile
+ok 89 - 02 one strong, no space, mobile
+  ---
+  duration_ms: 185.151093
+  type: 'test'
+  ...
+# Subtest: 02 one strong, del, mobile
+ok 90 - 02 one strong, del, mobile
+  ---
+  duration_ms: 184.380666
+  type: 'test'
+  ...
+# Subtest: 02 hard space, mobile
+ok 91 - 02 hard space, mobile
+  ---
+  duration_ms: 215.184662
+  type: 'test'
+  ...
+# Subtest: 02 both have a currency, mobile
+ok 92 - 02 both have a currency, mobile
+  ---
+  duration_ms: 209.00446
+  type: 'test'
+  ...
+# Subtest: 02 block around the old one, mobile
+ok 93 - 02 block around the old one, mobile
+  ---
+  duration_ms: 227.952942
+  type: 'test'
+  ...
+# Subtest: 02 two digits, mobile
+ok 94 - 02 two digits, mobile
+  ---
+  duration_ms: 215.992987
+  type: 'test'
+  ...
+# Subtest: 02 thousands, mobile
+ok 95 - 02 thousands, mobile
+  ---
+  duration_ms: 190.761191
+  type: 'test'
+  ...
+# Subtest: 02 thousands, one strong, mobile
+ok 96 - 02 thousands, one strong, mobile
+  ---
+  duration_ms: 190.73428
+  type: 'test'
+  ...
+# Subtest: 02 thousands both, mobile
+ok 97 - 02 thousands both, mobile
+  ---
+  duration_ms: 189.332609
+  type: 'test'
+  ...
+# Subtest: 02 style only, own currencies, mobile
+ok 98 - 02 style only, own currencies, mobile
+  ---
+  duration_ms: 184.398326
+  type: 'test'
+  ...
+# Subtest: 02 style only, one currency, mobile
+ok 99 - 02 style only, one currency, mobile
+  ---
+  duration_ms: 203.174587
+  type: 'test'
+  ...
+# Subtest: 02 style on a parent, mobile
+ok 100 - 02 style on a parent, mobile
+  ---
+  duration_ms: 175.574631
+  type: 'test'
+  ...
+# Subtest: 02 style from a class, mobile
+ok 101 - 02 style from a class, mobile
+  ---
+  duration_ms: 194.842192
+  type: 'test'
+  ...
+# Subtest: 02 new price first, mobile
+ok 102 - 02 new price first, mobile
+  ---
+  duration_ms: 190.168842
+  type: 'test'
+  ...
+# Subtest: 02 old number split, mobile
+ok 103 - 02 old number split, mobile
+  ---
+  duration_ms: 176.188243
+  type: 'test'
+  ...
+# Subtest: 02 really one number, mobile
+ok 104 - 02 really one number, mobile
+  ---
+  duration_ms: 170.785808
+  type: 'test'
+  ...
+# Subtest: 02 one number in two elements, mobile
+ok 105 - 02 one number in two elements, mobile
+  ---
+  duration_ms: 175.947791
+  type: 'test'
+  ...
+# Subtest: 02 digits in two elements, mobile
+ok 106 - 02 digits in two elements, mobile
+  ---
+  duration_ms: 177.996453
+  type: 'test'
+  ...
+# Subtest: 02 an old price keeps its evidence in every text that repeats it
+ok 107 - 02 an old price keeps its evidence in every text that repeats it
+  ---
+  duration_ms: 164.296341
+  type: 'test'
+  ...
+# Subtest: 01-a every phrasing with every value is hidden
+ok 108 - 01-a every phrasing with every value is hidden
+  ---
+  duration_ms: 128.246836
+  type: 'test'
+  ...
+# Subtest: 01-b instructions about passwords and offers stay word for word
+ok 109 - 01-b instructions about passwords and offers stay word for word
+  ---
+  duration_ms: 8.649079
+  type: 'test'
+  ...
+# Subtest: 01-c one text: no part of the value in the snapshot or the report, the price stays
+ok 110 - 01-c one text: no part of the value in the snapshot or the report, the price stays
+  ---
+  duration_ms: 9582.576796
+  type: 'test'
+  ...
+# Subtest: 01-c value in bold: no part of the value in the snapshot or the report, the price stays
+ok 111 - 01-c value in bold: no part of the value in the snapshot or the report, the price stays
+  ---
+  duration_ms: 9849.063943
+  type: 'test'
+  ...
+# Subtest: 01-c value in two elements: no part of the value in the snapshot or the report, the price stays
+ok 112 - 01-c value in two elements: no part of the value in the snapshot or the report, the price stays
+  ---
+  duration_ms: 9869.700673
+  type: 'test'
+  ...
+# Subtest: 01-c value with a soft break: no part of the value in the snapshot or the report, the price stays
+ok 113 - 01-c value with a soft break: no part of the value in the snapshot or the report, the price stays
+  ---
+  duration_ms: 9581.718969
+  type: 'test'
+  ...
+# Subtest: 01-c value in nested spans: no part of the value in the snapshot or the report, the price stays
+ok 114 - 01-c value in nested spans: no part of the value in the snapshot or the report, the price stays
+  ---
+  duration_ms: 9987.538634
+  type: 'test'
+  ...
+# Subtest: 01-c every word its own element: no part of the value in the snapshot or the report, the price stays
+ok 115 - 01-c every word its own element: no part of the value in the snapshot or the report, the price stays
+  ---
+  duration_ms: 10204.061586
+  type: 'test'
+  ...
+# Subtest: 01-c after a line break: no part of the value in the snapshot or the report, the price stays
+ok 116 - 01-c after a line break: no part of the value in the snapshot or the report, the price stays
+  ---
+  duration_ms: 9680.722931
+  type: 'test'
+  ...
+# Subtest: 01-c source wrapped: no part of the value in the snapshot or the report, the price stays
+ok 117 - 01-c source wrapped: no part of the value in the snapshot or the report, the price stays
+  ---
+  duration_ms: 8192.618808
+  type: 'test'
+  ...
+# Subtest: 01-c hard spaces: no part of the value in the snapshot or the report, the price stays
+ok 118 - 01-c hard spaces: no part of the value in the snapshot or the report, the price stays
+  ---
+  duration_ms: 8180.115807
+  type: 'test'
+  ...
+# Subtest: 01-c list item, cell and heading: no part of the value in the snapshot or the report, the price stays
+ok 119 - 01-c list item, cell and heading: no part of the value in the snapshot or the report, the price stays
+  ---
+  duration_ms: 8651.539884
+  type: 'test'
+  ...
+# Subtest: 01-d label and value in separate blocks
+ok 120 - 01-d label and value in separate blocks
+  ---
+  duration_ms: 1888.990573
+  type: 'test'
+  ...
+# Subtest: 01-e metadata, structured data, alt, links and attributes, desktop
+ok 121 - 01-e metadata, structured data, alt, links and attributes, desktop
+  ---
+  duration_ms: 9341.07173
+  type: 'test'
+  ...
+# Subtest: 01-e metadata, structured data, alt, links and attributes, mobile
+ok 122 - 01-e metadata, structured data, alt, links and attributes, mobile
+  ---
+  duration_ms: 9339.443291
+  type: 'test'
+  ...
+# Subtest: 01-f public sentences keep their words and prices on the page
+ok 123 - 01-f public sentences keep their words and prices on the page
+  ---
+  duration_ms: 198.160488
+  type: 'test'
+  ...
+# Subtest: 04 FAQ per month, desktop
+ok 124 - 04 FAQ per month, desktop
+  ---
+  duration_ms: 458.483692
+  type: 'test'
+  ...
+# Subtest: 04 FAQ per month, one more, desktop
+ok 125 - 04 FAQ per month, one more, desktop
+  ---
+  duration_ms: 398.546351
+  type: 'test'
+  ...
+# Subtest: 04 FAQ without a period, desktop
+ok 126 - 04 FAQ without a period, desktop
+  ---
+  duration_ms: 370.313662
+  type: 'test'
+  ...
+# Subtest: 04 FAQ per year, same number, desktop
+ok 127 - 04 FAQ per year, same number, desktop
+  ---
+  duration_ms: 392.133871
+  type: 'test'
+  ...
+# Subtest: 04 FAQ per year, twelve times, desktop
+ok 128 - 04 FAQ per year, twelve times, desktop
+  ---
+  duration_ms: 412.785619
+  type: 'test'
+  ...
+# Subtest: 04 FAQ for a message, desktop
+ok 129 - 04 FAQ for a message, desktop
+  ---
+  duration_ms: 484.807938
+  type: 'test'
+  ...
+# Subtest: 04 FAQ from another tax basis, desktop
+ok 130 - 04 FAQ from another tax basis, desktop
+  ---
+  duration_ms: 388.714582
+  type: 'test'
+  ...
+# Subtest: 04 FAQ of the same tax basis, desktop
+ok 131 - 04 FAQ of the same tax basis, desktop
+  ---
+  duration_ms: 391.976246
+  type: 'test'
+  ...
+# Subtest: 04 FAQ in another currency, desktop
+ok 132 - 04 FAQ in another currency, desktop
+  ---
+  duration_ms: 405.58183
+  type: 'test'
+  ...
+# Subtest: 04 FAQ starting price, desktop
+ok 133 - 04 FAQ starting price, desktop
+  ---
+  duration_ms: 441.805334
+  type: 'test'
+  ...
+# Subtest: 04 FAQ from a day to come, day first, desktop
+ok 134 - 04 FAQ from a day to come, day first, desktop
+  ---
+  duration_ms: 435.08525
+  type: 'test'
+  ...
+# Subtest: 04 FAQ from a day to come, day last, desktop
+ok 135 - 04 FAQ from a day to come, day last, desktop
+  ---
+  duration_ms: 356.083697
+  type: 'test'
+  ...
+# Subtest: 04 month and year side by side, desktop
+ok 136 - 04 month and year side by side, desktop
+  ---
+  duration_ms: 375.06657
+  type: 'test'
+  ...
+# Subtest: 04 data per month, desktop
+ok 137 - 04 data per month, desktop
+  ---
+  duration_ms: 179.736361
+  type: 'test'
+  ...
+# Subtest: 04 data per month, one more, desktop
+ok 138 - 04 data per month, one more, desktop
+  ---
+  duration_ms: 174.49808
+  type: 'test'
+  ...
+# Subtest: 04 data per year, desktop
+ok 139 - 04 data per year, desktop
+  ---
+  duration_ms: 175.04736
+  type: 'test'
+  ...
+# Subtest: 04 data for the whole, card per GB, desktop
+ok 140 - 04 data for the whole, card per GB, desktop
+  ---
+  duration_ms: 208.444389
+  type: 'test'
+  ...
+# Subtest: 04 data for the whole, card per SMS, desktop
+ok 141 - 04 data for the whole, card per SMS, desktop
+  ---
+  duration_ms: 168.032836
+  type: 'test'
+  ...
+# Subtest: 04 data per month, card once, desktop
+ok 142 - 04 data per month, card once, desktop
+  ---
+  duration_ms: 168.212996
+  type: 'test'
+  ...
+# Subtest: 04 data from a day to come, desktop
+ok 143 - 04 data from a day to come, desktop
+  ---
+  duration_ms: 171.429585
+  type: 'test'
+  ...
+# Subtest: 04 data to a past day, desktop
+ok 144 - 04 data to a past day, desktop
+  ---
+  duration_ms: 184.820748
+  type: 'test'
+  ...
+# Subtest: 04 the same amount from a day to come, desktop
+ok 145 - 04 the same amount from a day to come, desktop
+  ---
+  duration_ms: 183.106876
+  type: 'test'
+  ...
+# Subtest: 04 data from a past day, desktop
+ok 146 - 04 data from a past day, desktop
+  ---
+  duration_ms: 196.871976
+  type: 'test'
+  ...
+# Subtest: 04 data of another service, desktop
+ok 147 - 04 data of another service, desktop
+  ---
+  duration_ms: 185.912485
+  type: 'test'
+  ...
+# Subtest: 04 card from a day to come, desktop
+ok 148 - 04 card from a day to come, desktop
+  ---
+  duration_ms: 192.661373
+  type: 'test'
+  ...
+# Subtest: 04 card to a past day, desktop
+ok 149 - 04 card to a past day, desktop
+  ---
+  duration_ms: 177.810887
+  type: 'test'
+  ...
+# Subtest: 04 FAQ per month, mobile
+ok 150 - 04 FAQ per month, mobile
+  ---
+  duration_ms: 323.898406
+  type: 'test'
+  ...
+# Subtest: 04 FAQ per month, one more, mobile
+ok 151 - 04 FAQ per month, one more, mobile
+  ---
+  duration_ms: 331.41161
+  type: 'test'
+  ...
+# Subtest: 04 FAQ without a period, mobile
+ok 152 - 04 FAQ without a period, mobile
+  ---
+  duration_ms: 370.038236
+  type: 'test'
+  ...
+# Subtest: 04 FAQ per year, same number, mobile
+ok 153 - 04 FAQ per year, same number, mobile
+  ---
+  duration_ms: 364.481802
+  type: 'test'
+  ...
+# Subtest: 04 FAQ per year, twelve times, mobile
+ok 154 - 04 FAQ per year, twelve times, mobile
+  ---
+  duration_ms: 417.331503
+  type: 'test'
+  ...
+# Subtest: 04 FAQ for a message, mobile
+ok 155 - 04 FAQ for a message, mobile
+  ---
+  duration_ms: 444.139961
+  type: 'test'
+  ...
+# Subtest: 04 FAQ from another tax basis, mobile
+ok 156 - 04 FAQ from another tax basis, mobile
+  ---
+  duration_ms: 410.01685
+  type: 'test'
+  ...
+# Subtest: 04 FAQ of the same tax basis, mobile
+ok 157 - 04 FAQ of the same tax basis, mobile
+  ---
+  duration_ms: 367.007684
+  type: 'test'
+  ...
+# Subtest: 04 FAQ in another currency, mobile
+ok 158 - 04 FAQ in another currency, mobile
+  ---
+  duration_ms: 371.671514
+  type: 'test'
+  ...
+# Subtest: 04 FAQ starting price, mobile
+ok 159 - 04 FAQ starting price, mobile
+  ---
+  duration_ms: 383.90414
+  type: 'test'
+  ...
+# Subtest: 04 FAQ from a day to come, day first, mobile
+ok 160 - 04 FAQ from a day to come, day first, mobile
+  ---
+  duration_ms: 446.733021
+  type: 'test'
+  ...
+# Subtest: 04 FAQ from a day to come, day last, mobile
+ok 161 - 04 FAQ from a day to come, day last, mobile
+  ---
+  duration_ms: 411.68306
+  type: 'test'
+  ...
+# Subtest: 04 month and year side by side, mobile
+ok 162 - 04 month and year side by side, mobile
+  ---
+  duration_ms: 382.368567
+  type: 'test'
+  ...
+# Subtest: 04 data per month, mobile
+ok 163 - 04 data per month, mobile
+  ---
+  duration_ms: 165.590335
+  type: 'test'
+  ...
+# Subtest: 04 data per month, one more, mobile
+ok 164 - 04 data per month, one more, mobile
+  ---
+  duration_ms: 162.684817
+  type: 'test'
+  ...
+# Subtest: 04 data per year, mobile
+ok 165 - 04 data per year, mobile
+  ---
+  duration_ms: 157.139172
+  type: 'test'
+  ...
+# Subtest: 04 data for the whole, card per GB, mobile
+ok 166 - 04 data for the whole, card per GB, mobile
+  ---
+  duration_ms: 174.768617
+  type: 'test'
+  ...
+# Subtest: 04 data for the whole, card per SMS, mobile
+ok 167 - 04 data for the whole, card per SMS, mobile
+  ---
+  duration_ms: 188.33179
+  type: 'test'
+  ...
+# Subtest: 04 data per month, card once, mobile
+ok 168 - 04 data per month, card once, mobile
+  ---
+  duration_ms: 206.623874
+  type: 'test'
+  ...
+# Subtest: 04 data from a day to come, mobile
+ok 169 - 04 data from a day to come, mobile
+  ---
+  duration_ms: 201.069405
+  type: 'test'
+  ...
+# Subtest: 04 data to a past day, mobile
+ok 170 - 04 data to a past day, mobile
+  ---
+  duration_ms: 161.344184
+  type: 'test'
+  ...
+# Subtest: 04 the same amount from a day to come, mobile
+ok 171 - 04 the same amount from a day to come, mobile
+  ---
+  duration_ms: 198.717764
+  type: 'test'
+  ...
+# Subtest: 04 data from a past day, mobile
+ok 172 - 04 data from a past day, mobile
+  ---
+  duration_ms: 200.201755
+  type: 'test'
+  ...
+# Subtest: 04 data of another service, mobile
+ok 173 - 04 data of another service, mobile
+  ---
+  duration_ms: 189.579107
+  type: 'test'
+  ...
+# Subtest: 04 card from a day to come, mobile
+ok 174 - 04 card from a day to come, mobile
+  ---
+  duration_ms: 177.318164
+  type: 'test'
+  ...
+# Subtest: 04 card to a past day, mobile
+ok 175 - 04 card to a past day, mobile
+  ---
+  duration_ms: 193.097368
+  type: 'test'
+  ...
+# Subtest: 04 every statement that decides nothing keeps its reason
+ok 176 - 04 every statement that decides nothing keeps its reason
+  ---
+  duration_ms: 1418.412309
+  type: 'test'
+  ...
+# Subtest: 04 a declared price decides from midnight in Prague
+ok 177 - 04 a declared price decides from midnight in Prague
+  ---
+  duration_ms: 202.660006
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: one line, desktop
+ok 178 - 05 first 317, then 490: one line, desktop
+  ---
+  duration_ms: 188.389435
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: one line, no comma, desktop
+ok 179 - 05 first 317, then 490: one line, no comma, desktop
+  ---
+  duration_ms: 186.260207
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: one line, a pak, desktop
+ok 180 - 05 first 317, then 490: one line, a pak, desktop
+  ---
+  duration_ms: 149.562524
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: line break, desktop
+ok 181 - 05 first 317, then 490: line break, desktop
+  ---
+  duration_ms: 182.066369
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: spans, desktop
+ok 182 - 05 first 317, then 490: spans, desktop
+  ---
+  duration_ms: 175.239297
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: paragraphs, desktop
+ok 183 - 05 first 317, then 490: paragraphs, desktop
+  ---
+  duration_ms: 145.566222
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: paragraphs in one box, desktop
+ok 184 - 05 first 317, then 490: paragraphs in one box, desktop
+  ---
+  duration_ms: 163.991223
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: bold amounts, desktop
+ok 185 - 05 first 317, then 490: bold amounts, desktop
+  ---
+  duration_ms: 165.104505
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: two boxes, desktop
+ok 186 - 05 first 317, then 490: two boxes, desktop
+  ---
+  duration_ms: 159.142704
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: two boxes, words in labels, desktop
+ok 187 - 05 first 317, then 490: two boxes, words in labels, desktop
+  ---
+  duration_ms: 152.810855
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: two boxes, from a month, desktop
+ok 188 - 05 first 317, then 490: two boxes, from a month, desktop
+  ---
+  duration_ms: 169.775332
+  type: 'test'
+  ...
+# Subtest: 05 399 from February: date in the line, desktop
+ok 189 - 05 399 from February: date in the line, desktop
+  ---
+  duration_ms: 182.530535
+  type: 'test'
+  ...
+# Subtest: 05 399 from February: date in the label, desktop
+ok 190 - 05 399 from February: date in the label, desktop
+  ---
+  duration_ms: 206.287938
+  type: 'test'
+  ...
+# Subtest: 05 399 from February: date in the label with words, desktop
+ok 191 - 05 399 from February: date in the label with words, desktop
+  ---
+  duration_ms: 234.448234
+  type: 'test'
+  ...
+# Subtest: 05 399 from February: date below, desktop
+ok 192 - 05 399 from February: date below, desktop
+  ---
+  duration_ms: 215.209881
+  type: 'test'
+  ...
+# Subtest: 05 399 from February: date above, desktop
+ok 193 - 05 399 from February: date above, desktop
+  ---
+  duration_ms: 209.534874
+  type: 'test'
+  ...
+# Subtest: 05 399 from February: paragraphs, desktop
+ok 194 - 05 399 from February: paragraphs, desktop
+  ---
+  duration_ms: 204.403867
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: one line, mobile
+ok 195 - 05 first 317, then 490: one line, mobile
+  ---
+  duration_ms: 181.974047
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: one line, no comma, mobile
+ok 196 - 05 first 317, then 490: one line, no comma, mobile
+  ---
+  duration_ms: 189.296682
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: one line, a pak, mobile
+ok 197 - 05 first 317, then 490: one line, a pak, mobile
+  ---
+  duration_ms: 168.181906
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: line break, mobile
+ok 198 - 05 first 317, then 490: line break, mobile
+  ---
+  duration_ms: 175.064772
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: spans, mobile
+ok 199 - 05 first 317, then 490: spans, mobile
+  ---
+  duration_ms: 204.001887
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: paragraphs, mobile
+ok 200 - 05 first 317, then 490: paragraphs, mobile
+  ---
+  duration_ms: 173.994972
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: paragraphs in one box, mobile
+ok 201 - 05 first 317, then 490: paragraphs in one box, mobile
+  ---
+  duration_ms: 240.811785
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: bold amounts, mobile
+ok 202 - 05 first 317, then 490: bold amounts, mobile
+  ---
+  duration_ms: 189.38108
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: two boxes, mobile
+ok 203 - 05 first 317, then 490: two boxes, mobile
+  ---
+  duration_ms: 191.306117
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: two boxes, words in labels, mobile
+ok 204 - 05 first 317, then 490: two boxes, words in labels, mobile
+  ---
+  duration_ms: 219.685385
+  type: 'test'
+  ...
+# Subtest: 05 first 317, then 490: two boxes, from a month, mobile
+ok 205 - 05 first 317, then 490: two boxes, from a month, mobile
+  ---
+  duration_ms: 190.0962
+  type: 'test'
+  ...
+# Subtest: 05 399 from February: date in the line, mobile
+ok 206 - 05 399 from February: date in the line, mobile
+  ---
+  duration_ms: 205.877086
+  type: 'test'
+  ...
+# Subtest: 05 399 from February: date in the label, mobile
+ok 207 - 05 399 from February: date in the label, mobile
+  ---
+  duration_ms: 193.925208
+  type: 'test'
+  ...
+# Subtest: 05 399 from February: date in the label with words, mobile
+ok 208 - 05 399 from February: date in the label with words, mobile
+  ---
+  duration_ms: 206.189412
+  type: 'test'
+  ...
+# Subtest: 05 399 from February: date below, mobile
+ok 209 - 05 399 from February: date below, mobile
+  ---
+  duration_ms: 196.976134
+  type: 'test'
+  ...
+# Subtest: 05 399 from February: date above, mobile
+ok 210 - 05 399 from February: date above, mobile
+  ---
+  duration_ms: 187.819222
+  type: 'test'
+  ...
+# Subtest: 05 399 from February: paragraphs, mobile
+ok 211 - 05 399 from February: paragraphs, mobile
+  ---
+  duration_ms: 176.20166
+  type: 'test'
+  ...
+# Subtest: 05 a table keeps its meaning under a group header
+ok 212 - 05 a table keeps its meaning under a group header
+  ---
+  duration_ms: 726.135017
+  type: 'test'
+  ...
+# Subtest: 05 a group header with a date keeps the whole group for later
+ok 213 - 05 a group header with a date keeps the whole group for later
+  ---
+  duration_ms: 197.448445
+  type: 'test'
+  ...
+# Subtest: 05 a heading that explains something is no product
+ok 214 - 05 a heading that explains something is no product
+  ---
+  duration_ms: 162.92261
+  type: 'test'
+  ...
+# Subtest: 04 a number of messages in the name of a tariff is no unit
+ok 215 - 04 a number of messages in the name of a tariff is no unit
+  ---
+  duration_ms: 184.026529
+  type: 'test'
+  ...
+# Subtest: 04 two amounts of one cell explain each other's tax, but only at a rate of VAT
+ok 216 - 04 two amounts of one cell explain each other's tax, but only at a rate of VAT
+  ---
+  duration_ms: 785.916048
+  type: 'test'
+  ...
+# Subtest: 05 a prize in a table of results is no price of an offer
+ok 217 - 05 a prize in a table of results is no price of an offer
+  ---
+  duration_ms: 510.848178
+  type: 'test'
+  ...
+# Subtest: 04 a trial next to a monthly price without tax does not block the comparison
+ok 218 - 04 a trial next to a monthly price without tax does not block the comparison
+  ---
+  duration_ms: 383.357562
+  type: 'test'
+  ...
+# Subtest: 05 the contents of a tariff named by its card title stay its price
+ok 219 - 05 the contents of a tariff named by its card title stay its price
+  ---
+  duration_ms: 362.479511
+  type: 'test'
+  ...
+# Subtest: 05 both ends of a range in words
+ok 220 - 05 both ends of a range in words
+  ---
+  duration_ms: 171.905262
+  type: 'test'
+  ...
+# Subtest: 03 covered: z-index 1 and 2, desktop
+ok 221 - 03 covered: z-index 1 and 2, desktop
+  ---
+  duration_ms: 875.365348
+  type: 'test'
+  ...
+# Subtest: 03 covered: another first class, desktop
+ok 222 - 03 covered: another first class, desktop
+  ---
+  duration_ms: 854.577301
+  type: 'test'
+  ...
+# Subtest: 03 covered: z-index auto, desktop
+ok 223 - 03 covered: z-index auto, desktop
+  ---
+  duration_ms: 735.100499
+  type: 'test'
+  ...
+# Subtest: 03 covered: reversed in the DOM, desktop
+ok 224 - 03 covered: reversed in the DOM, desktop
+  ---
+  duration_ms: 769.37512
+  type: 'test'
+  ...
+# Subtest: 03 covered: no class in common, desktop
+ok 225 - 03 covered: no class in common, desktop
+  ---
+  duration_ms: 798.75524
+  type: 'test'
+  ...
+# Subtest: 03 covered: background on a child, desktop
+ok 226 - 03 covered: background on a child, desktop
+  ---
+  duration_ms: 783.492632
+  type: 'test'
+  ...
+# Subtest: 03 covered: wrapped twice, desktop
+ok 227 - 03 covered: wrapped twice, desktop
+  ---
+  duration_ms: 867.448953
+  type: 'test'
+  ...
+# Subtest: 03 covered: one grid cell, desktop
+ok 228 - 03 covered: one grid cell, desktop
+  ---
+  duration_ms: 879.311891
+  type: 'test'
+  ...
+# Subtest: 03 covered: pulled up by a margin, desktop
+ok 229 - 03 covered: pulled up by a margin, desktop
+  ---
+  duration_ms: 787.081223
+  type: 'test'
+  ...
+# Subtest: 03 covered: pointer-events none, desktop
+ok 230 - 03 covered: pointer-events none, desktop
+  ---
+  duration_ms: 799.837484
+  type: 'test'
+  ...
+# Subtest: 03 covered: opacity zero, desktop
+ok 231 - 03 covered: opacity zero, desktop
+  ---
+  duration_ms: 766.845213
+  type: 'test'
+  ...
+# Subtest: 03 covered: almost transparent, desktop
+ok 232 - 03 covered: almost transparent, desktop
+  ---
+  duration_ms: 738.307864
+  type: 'test'
+  ...
+# Subtest: 03 covered: transparent ink, desktop
+ok 233 - 03 covered: transparent ink, desktop
+  ---
+  duration_ms: 788.084833
+  type: 'test'
+  ...
+# Subtest: 03 covered: transparent colour, desktop
+ok 234 - 03 covered: transparent colour, desktop
+  ---
+  duration_ms: 777.093607
+  type: 'test'
+  ...
+# Subtest: 03 seen: an empty transparent layer on top, desktop
+ok 235 - 03 seen: an empty transparent layer on top, desktop
+  ---
+  duration_ms: 372.895736
+  type: 'test'
+  ...
+# Subtest: 03 seen: a transparent slide on top, desktop
+ok 236 - 03 seen: a transparent slide on top, desktop
+  ---
+  duration_ms: 427.665888
+  type: 'test'
+  ...
+# Subtest: 03 seen: gradient ink, desktop
+ok 237 - 03 seen: gradient ink, desktop
+  ---
+  duration_ms: 409.713571
+  type: 'test'
+  ...
+# Subtest: 03 seen: gradient ink of the box, desktop
+ok 238 - 03 seen: gradient ink of the box, desktop
+  ---
+  duration_ms: 353.831903
+  type: 'test'
+  ...
+# Subtest: 03 seen: outlined letters, desktop
+ok 239 - 03 seen: outlined letters, desktop
+  ---
+  duration_ms: 366.580752
+  type: 'test'
+  ...
+# Subtest: 03 seen: aria-hidden, desktop
+ok 240 - 03 seen: aria-hidden, desktop
+  ---
+  duration_ms: 419.45523
+  type: 'test'
+  ...
+# Subtest: 03 seen: aria-hidden card, desktop
+ok 241 - 03 seen: aria-hidden card, desktop
+  ---
+  duration_ms: 440.333608
+  type: 'test'
+  ...
+# Subtest: 03 seen: a background below, desktop
+ok 242 - 03 seen: a background below, desktop
+  ---
+  duration_ms: 390.057582
+  type: 'test'
+  ...
+# Subtest: 03 seen: a negative layer, desktop
+ok 243 - 03 seen: a negative layer, desktop
+  ---
+  duration_ms: 379.96223
+  type: 'test'
+  ...
+# Subtest: 03 seen: side by side, desktop
+ok 244 - 03 seen: side by side, desktop
+  ---
+  duration_ms: 349.846836
+  type: 'test'
+  ...
+# Subtest: 03 seen: a badge over the corner, desktop
+ok 245 - 03 seen: a badge over the corner, desktop
+  ---
+  duration_ms: 411.439575
+  type: 'test'
+  ...
+# Subtest: 03 seen: a fixed bar, desktop
+ok 246 - 03 seen: a fixed bar, desktop
+  ---
+  duration_ms: 382.962941
+  type: 'test'
+  ...
+# Subtest: 03 scrolling changes nothing, desktop
+ok 247 - 03 scrolling changes nothing, desktop
+  ---
+  duration_ms: 814.618205
+  type: 'test'
+  ...
+# Subtest: 03 the active variant decides, desktop
+ok 248 - 03 the active variant decides, desktop
+  ---
+  duration_ms: 508.256077
+  type: 'test'
+  ...
+# Subtest: 03 a sheet over the whole screen, desktop
+ok 249 - 03 a sheet over the whole screen, desktop
+  ---
+  duration_ms: 214.0863
+  type: 'test'
+  ...
+# Subtest: 03 covered: z-index 1 and 2, mobile
+ok 250 - 03 covered: z-index 1 and 2, mobile
+  ---
+  duration_ms: 735.020935
+  type: 'test'
+  ...
+# Subtest: 03 covered: another first class, mobile
+ok 251 - 03 covered: another first class, mobile
+  ---
+  duration_ms: 676.601801
+  type: 'test'
+  ...
+# Subtest: 03 covered: z-index auto, mobile
+ok 252 - 03 covered: z-index auto, mobile
+  ---
+  duration_ms: 806.178645
+  type: 'test'
+  ...
+# Subtest: 03 covered: reversed in the DOM, mobile
+ok 253 - 03 covered: reversed in the DOM, mobile
+  ---
+  duration_ms: 799.684853
+  type: 'test'
+  ...
+# Subtest: 03 covered: no class in common, mobile
+ok 254 - 03 covered: no class in common, mobile
+  ---
+  duration_ms: 782.163584
+  type: 'test'
+  ...
+# Subtest: 03 covered: background on a child, mobile
+ok 255 - 03 covered: background on a child, mobile
+  ---
+  duration_ms: 687.654796
+  type: 'test'
+  ...
+# Subtest: 03 covered: wrapped twice, mobile
+ok 256 - 03 covered: wrapped twice, mobile
+  ---
+  duration_ms: 717.36332
+  type: 'test'
+  ...
+# Subtest: 03 covered: one grid cell, mobile
+ok 257 - 03 covered: one grid cell, mobile
+  ---
+  duration_ms: 794.693909
+  type: 'test'
+  ...
+# Subtest: 03 covered: pulled up by a margin, mobile
+ok 258 - 03 covered: pulled up by a margin, mobile
+  ---
+  duration_ms: 717.588831
+  type: 'test'
+  ...
+# Subtest: 03 covered: pointer-events none, mobile
+ok 259 - 03 covered: pointer-events none, mobile
+  ---
+  duration_ms: 786.269375
+  type: 'test'
+  ...
+# Subtest: 03 covered: opacity zero, mobile
+ok 260 - 03 covered: opacity zero, mobile
+  ---
+  duration_ms: 692.31003
+  type: 'test'
+  ...
+# Subtest: 03 covered: almost transparent, mobile
+ok 261 - 03 covered: almost transparent, mobile
+  ---
+  duration_ms: 727.887418
+  type: 'test'
+  ...
+# Subtest: 03 covered: transparent ink, mobile
+ok 262 - 03 covered: transparent ink, mobile
+  ---
+  duration_ms: 722.252712
+  type: 'test'
+  ...
+# Subtest: 03 covered: transparent colour, mobile
+ok 263 - 03 covered: transparent colour, mobile
+  ---
+  duration_ms: 795.330857
+  type: 'test'
+  ...
+# Subtest: 03 seen: an empty transparent layer on top, mobile
+ok 264 - 03 seen: an empty transparent layer on top, mobile
+  ---
+  duration_ms: 354.440303
+  type: 'test'
+  ...
+# Subtest: 03 seen: a transparent slide on top, mobile
+ok 265 - 03 seen: a transparent slide on top, mobile
+  ---
+  duration_ms: 356.864639
+  type: 'test'
+  ...
+# Subtest: 03 seen: gradient ink, mobile
+ok 266 - 03 seen: gradient ink, mobile
+  ---
+  duration_ms: 371.517471
+  type: 'test'
+  ...
+# Subtest: 03 seen: gradient ink of the box, mobile
+ok 267 - 03 seen: gradient ink of the box, mobile
+  ---
+  duration_ms: 401.069616
+  type: 'test'
+  ...
+# Subtest: 03 seen: outlined letters, mobile
+ok 268 - 03 seen: outlined letters, mobile
+  ---
+  duration_ms: 391.949922
+  type: 'test'
+  ...
+# Subtest: 03 seen: aria-hidden, mobile
+ok 269 - 03 seen: aria-hidden, mobile
+  ---
+  duration_ms: 391.045386
+  type: 'test'
+  ...
+# Subtest: 03 seen: aria-hidden card, mobile
+ok 270 - 03 seen: aria-hidden card, mobile
+  ---
+  duration_ms: 386.693574
+  type: 'test'
+  ...
+# Subtest: 03 seen: a background below, mobile
+ok 271 - 03 seen: a background below, mobile
+  ---
+  duration_ms: 362.493642
+  type: 'test'
+  ...
+# Subtest: 03 seen: a negative layer, mobile
+ok 272 - 03 seen: a negative layer, mobile
+  ---
+  duration_ms: 367.242923
+  type: 'test'
+  ...
+# Subtest: 03 seen: side by side, mobile
+ok 273 - 03 seen: side by side, mobile
+  ---
+  duration_ms: 383.171852
+  type: 'test'
+  ...
+# Subtest: 03 seen: a badge over the corner, mobile
+ok 274 - 03 seen: a badge over the corner, mobile
+  ---
+  duration_ms: 360.968372
+  type: 'test'
+  ...
+# Subtest: 03 seen: a fixed bar, mobile
+ok 275 - 03 seen: a fixed bar, mobile
+  ---
+  duration_ms: 371.730823
+  type: 'test'
+  ...
+# Subtest: 03 scrolling changes nothing, mobile
+ok 276 - 03 scrolling changes nothing, mobile
+  ---
+  duration_ms: 773.301894
+  type: 'test'
+  ...
+# Subtest: 03 the active variant decides, mobile
+ok 277 - 03 the active variant decides, mobile
+  ---
+  duration_ms: 446.10414
+  type: 'test'
+  ...
+# Subtest: 03 a sheet over the whole screen, mobile
+ok 278 - 03 a sheet over the whole screen, mobile
+  ---
+  duration_ms: 181.581373
+  type: 'test'
+  ...
+# Subtest: 03 pages that differ only in classes and z-index are one picture
+ok 279 - 03 pages that differ only in classes and z-index are one picture
+  ---
+  duration_ms: 666.145829
+  type: 'test'
+  ...
+1..279
+# tests 279
+# suites 0
+# pass 279
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 120122.785228

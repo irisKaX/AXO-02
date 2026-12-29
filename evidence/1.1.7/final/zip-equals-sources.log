@@ -1,0 +1,51 @@
+AXO-1.1.7.zip: 9 files match extension/
+test_1_segments (contracts.Contracts.test_1_segments) ... ok
+test_2_numbers (contracts.Contracts.test_2_numbers) ... ok
+test_3_phrases (contracts.Contracts.test_3_phrases) ... ok
+test_4_intervals (contracts.Contracts.test_4_intervals) ... ok
+test_5_identity (contracts.Contracts.test_5_identity) ... ok
+test_6_bounds (contracts.Contracts.test_6_bounds) ... ok
+test_combined_inspector (contracts.Contracts.test_combined_inspector) ... ok
+test_controls (contracts.Contracts.test_controls) ... ok
+test_endpoint_is_not_a_second_price (contracts.Contracts.test_endpoint_is_not_a_second_price) ... ok
+test_inline_range_owner (contracts.Contracts.test_inline_range_owner) ... ok
+test_nested_boundaries (contracts.Contracts.test_nested_boundaries) ... ok
+test_nested_products (contracts.Contracts.test_nested_products) ... ok
+test_one_more_section_does_not_change_the_first (contracts.Contracts.test_one_more_section_does_not_change_the_first) ... ok
+test_a_containers (boundaries.Boundaries.test_a_containers) ... ok
+test_a_controls (boundaries.Boundaries.test_a_controls) ... ok
+test_a_derived_copies (boundaries.Boundaries.test_a_derived_copies) ... ok
+test_a_flex_row (boundaries.Boundaries.test_a_flex_row) ... ok
+test_a_html_inside_structured_data (boundaries.Boundaries.test_a_html_inside_structured_data) ... ok
+test_a_inline_box_controls (boundaries.Boundaries.test_a_inline_box_controls) ... ok
+test_a_inline_boxes (boundaries.Boundaries.test_a_inline_boxes) ... ok
+test_a_markup_matrix (boundaries.Boundaries.test_a_markup_matrix) ... ok
+test_a_separate_blocks (boundaries.Boundaries.test_a_separate_blocks) ... ok
+test_b_credentials (boundaries.Boundaries.test_b_credentials) ... ok
+test_b_public_units (boundaries.Boundaries.test_b_public_units) ... ok
+test_c_public_answers (boundaries.Boundaries.test_c_public_answers) ... ok
+test_c_real_values (boundaries.Boundaries.test_c_real_values) ... ok
+test_c_split_answers (boundaries.Boundaries.test_c_split_answers) ... ok
+test_c_value_inside_an_answer (boundaries.Boundaries.test_c_value_inside_an_answer) ... ok
+test_combined_inspector (boundaries.Boundaries.test_combined_inspector) ... ok
+test_d_offers_under_a_shared_heading (boundaries.Boundaries.test_d_offers_under_a_shared_heading) ... ok
+test_d_sections_are_not_products (boundaries.Boundaries.test_d_sections_are_not_products) ... ok
+test_d_starting_price_and_three_offers (boundaries.Boundaries.test_d_starting_price_and_three_offers) ... ok
+test_e_controls (boundaries.Boundaries.test_e_controls) ... ok
+test_e_other_positions (boundaries.Boundaries.test_e_other_positions) ... ok
+test_e_phone_after_price (boundaries.Boundaries.test_e_phone_after_price) ... ok
+test_every_pair_of_findings (boundaries.Boundaries.test_every_pair_of_findings) ... ok
+test_f_breaks_and_views (boundaries.Boundaries.test_f_breaks_and_views) ... ok
+test_f_controls (boundaries.Boundaries.test_f_controls) ... ok
+test_f_wrapped_ranges (boundaries.Boundaries.test_f_wrapped_ranges) ... ok
+test_letter_password_controls (boundaries.Boundaries.test_letter_password_controls) ... ok
+test_letter_passwords (boundaries.Boundaries.test_letter_passwords) ... ok
+test_markup_never_changes_the_decision (boundaries.Boundaries.test_markup_never_changes_the_decision)
+Split the same sentence at random. Text, masks and prices must not move. ... ok
+test_sentence_controls (boundaries.Boundaries.test_sentence_controls) ... ok
+test_sentence_credentials (boundaries.Boundaries.test_sentence_credentials) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 39.804s
+
+OK

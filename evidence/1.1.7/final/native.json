@@ -1,0 +1,195 @@
+{
+ "checks": [
+  {
+   "id": "N0",
+   "what": "ZIP má jen povolená oprávnění a správnou verzi",
+   "result": "PASS"
+  },
+  {
+   "id": "N1",
+   "what": "01 smyšlené heslo není v panelu, v konzoli, ve snímku ani ve výsledku",
+   "panel": "https://www.o2.cz/axo-native/secretHotovo · 29. 12. 2026 19:39:27 · Živý DOMPůvodní HTML není dostupné. Bez nového stažení, nenačteného obsahu a uzavřených shadow roots. Vynechané rámce: 0Citlivé hodnoty označeny ⟦AXO-skryto⟧Snímek a identita prvků{\n  \"version\": \"1.1.7\",\n  \"documentId\": \"wzodhrnxqfpmqyawarob\",\n  \"frames\": \"top-only\",\n  \"id\": \"opwkghztkwnyjzlyfuac\",\n  \"identity\": {\n    \"acrossDocuments\": \"unknown\",\n    \"addressId\": \"snapshot\",\n    \"contentChanged\": \"sealed content hint vs last observation of this node; null or absent if unknown\",\n    \"occurrenceId\": \"snapshot\",\n    \"replacement\": \"unknown\",\n    \"sameNode\": \"same documentId and nodeId only\"\n  },\n  \"readyState\": \"complete\",\n  \"scroll\": {\n    \"x\": 0,\n    \"y\": 0\n  },\n  \"viewport\": {\n    \"dpr\": 1,\n    \"height\": 900,\n    \"width\": 1048\n  },\n  \"nodes\": {\n    \"wzodhrnxqfpmqyawarob-n1\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": null,\n      \"tag\": \"html\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n10\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n8\",\n      \"tag\": \"p\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n11\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"omitted\": 2,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n8\",\n      \"tag\": \"p\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n14\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n8\",\n      \"tag\": \"p\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n15\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n8\",\n      \"tag\": \"img\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n16\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n8\",\n      \"tag\": \"p\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n17\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n8\",\n      \"tag\": \"a\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n18\": {\n      \"classes\": [\n        \"d3-tariff\"\n      ],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n8\",\n      \"tag\": \"div\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n19\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n18\",\n      \"tag\": \"h3\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n2\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n1\",\n      \"tag\": \"head\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n20\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n18\",\n      \"tag\": \"p\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n21\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n8\",\n      \"tag\": \"p\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n3\": {\n      \"classes\": [],\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n2\",\n      \"tag\": \"meta\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n4\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n2\",\n      \"tag\": \"title\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n5\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n2\",\n      \"tag\": \"meta\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n6\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n2\",\n      \"tag\": \"script\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n7\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n1\",\n      \"tag\": \"body\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n8\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n7\",\n      \"tag\": \"main\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    },\n    \"wzodhrnxqfpmqyawarob-n9\": {\n      \"classes\": [],\n      \"contentChanged\": null,\n      \"parentId\": \"wzodhrnxqfpmqyawarob-n8\",\n      \"tag\": \"h1\",\n      \"domId\": null,\n      \"role\": null,\n      \"controls\": null,\n      \"expanded\": null\n    }\n  }\n}",
+   "tabs": [
+    "Metadata · 2",
+    "Strukturovaná data · 1",
+    "Nadpisy · 2",
+    "Odkazy · 1",
+    "Obrázky · 1"
+   ],
+   "result": "PASS"
+  },
+  {
+   "id": "N2",
+   "what": "02 vedle přeškrtnuté ceny platí jen současná, každá částka samostatně",
+   "got": [
+    "Jantar 317 platí",
+    "Jantar 417 neplatí",
+    "Onyx 489 platí",
+    "Onyx 589 neplatí"
+   ],
+   "result": "PASS"
+  },
+  {
+   "id": "N3",
+   "what": "06 pauza počítadla na 58 nehlásí rozdíl, doložený konec ano, dokument i kontext se obnoví",
+   "paused": [],
+   "after": [
+    "PASS"
+   ],
+   "result": "PASS"
+  },
+  {
+   "id": "N4",
+   "what": "https://www.o2.cz/osobni/oneplay",
+   "url": "https://www.o2.cz/osobni/oneplay",
+   "tabs": [
+    "Metadata · 2",
+    "Strukturovaná data · 11",
+    "Nadpisy · 45",
+    "Odkazy · 203",
+    "Obrázky · 426"
+   ],
+   "current": [
+    "Komfort samostatně 199",
+    "Extra Zábava samostatně 399",
+    "Extra Zábava v O₂ Spolu 349",
+    "Extra Sport samostatně 599",
+    "Extra Sport v O₂ Spolu 499",
+    "Maximum samostatně 799",
+    "Maximum v O₂ Spolu 699",
+    "Extra Zábava Samostatně 399",
+    "Extra Zábava S O₂ Spolu 349",
+    "Extra Sport Samostatně 599",
+    "Extra Sport S O₂ Spolu 499",
+    "Maximum Samostatně 799",
+    "Maximum S O₂ Spolu 699"
+   ],
+   "priceSummary": {
+    "version": "1.0",
+    "visible": 18,
+    "current": 13,
+    "read": 13,
+    "compared": 13,
+    "confirmed": 13,
+    "contradicted": 0,
+    "contradictions": [],
+    "bySource": {
+     "structured": 0,
+     "faq": 0
+    }
+   },
+   "result": "PASS"
+  },
+  {
+   "id": "N4",
+   "what": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+   "url": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+   "tabs": [
+    "Metadata · 2",
+    "Strukturovaná data · 12",
+    "Nadpisy · 43",
+    "Odkazy · 192",
+    "Obrázky · 352"
+   ],
+   "current": [
+    "10 GB dat  349",
+    "6 GB dat v balíčku O₂ Spolu 529",
+    "6 GB dat samostatně 629",
+    "Neomezeně s 15 Mb/s v balíčku O₂ Spolu 799",
+    "Neomezeně s 15 Mb/s samostatně 999",
+    "Neomezeně s MAX 5G v balíčku O₂ Spolu 1199",
+    "Neomezeně s MAX 5G samostatně 1399"
+   ],
+   "priceSummary": {
+    "version": "1.0",
+    "visible": 15,
+    "current": 7,
+    "read": 7,
+    "compared": 6,
+    "confirmed": 6,
+    "contradicted": 0,
+    "contradictions": [],
+    "bySource": {
+     "structured": 0,
+     "faq": 0
+    }
+   },
+   "result": "PASS"
+  },
+  {
+   "id": "N4",
+   "what": "https://www.o2.cz/podnikatele-a-firmy/internet/internet-v-notebooku",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/internet/internet-v-notebooku",
+   "tabs": [
+    "Metadata · 2",
+    "Strukturovaná data · 11",
+    "Nadpisy · 14",
+    "Odkazy · 185",
+    "Obrázky · 196"
+   ],
+   "current": [
+    "Neomezená data bez DPH 826",
+    "30 GB bez DPH 536",
+    "10 GB bez DPH 330",
+    "2 GB bez DPH 164"
+   ],
+   "priceSummary": {
+    "version": "1.0",
+    "visible": 4,
+    "current": 4,
+    "read": 4,
+    "compared": 4,
+    "confirmed": 3,
+    "contradicted": 1,
+    "contradictions": [
+     {
+      "visibleIds": [
+       "v2"
+      ],
+      "resultIds": [
+       "r334"
+      ]
+     }
+    ],
+    "bySource": {
+     "structured": 1,
+     "faq": 0
+    }
+   },
+   "result": "PASS"
+  }
+ ],
+ "environment": {
+  "distribution": "Google Chrome for Testing 159.0.8154.112",
+  "version": "159.0.8154.112",
+  "path": "/opt/pw-browsers/chromium",
+  "headless": true,
+  "installed": "CDP Extensions.loadUnpacked",
+  "refused": [],
+  "system": "linux x64",
+  "node": "v22.24.0"
+ },
+ "package": {
+  "zip": "AXO-1.1.7.zip",
+  "sha256": "1018c0c8a4c023235d6e79b674951302295ceb52a62a93665810ee6e0498d877",
+  "version": "1.1.7",
+  "permissions": [
+   "activeTab",
+   "scripting"
+  ],
+  "optional": [
+   "https://www.o2.cz/*",
+   "http://www.o2.cz/*"
+  ],
+  "granted": {
+   "origins": [],
+   "permissions": [
+    "activeTab",
+    "scripting"
+   ]
+  },
+  "analyzer": "1.2.0",
+  "note": "Panel používá vlastní extension/analyze.js. Nový Analyzer běží mimo rozšíření nad snímkem ze ZIP."
+ },
+ "code": 0
+}

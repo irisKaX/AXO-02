@@ -1,0 +1,172 @@
+{
+ "commit": "3fed0475039405519f9ffabd759574a4897ff936",
+ "clean": true,
+ "sha256": {
+  "zip": "1018c0c8a4c023235d6e79b674951302295ceb52a62a93665810ee6e0498d877",
+  "collect": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+  "src": "707b80dca10bc0ad5a034ba9fb2ff490c43b059c",
+  "tests": "e976fd1cc068888db8f4c785a3dcbe5314573a92"
+ },
+ "zip": "AXO-1.1.7.zip",
+ "node": "v22.24.0",
+ "at": "2026-12-29T19:57:18.659Z",
+ "code": 0,
+ "results": [
+  {
+   "name": "build",
+   "command": "npm run build",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "name": "package",
+   "command": "python -B tests/package.py",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "name": "same-zip",
+   "command": "sestavený ZIP a collect.js mají stejný SHA-256 jako v commitu",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "name": "zip-equals-sources",
+   "command": "python -B tests/check.py --zip",
+   "exit": 0,
+   "seconds": 40
+  },
+  {
+   "name": "analyzer",
+   "command": "npm run check:analyzer",
+   "exit": 0,
+   "seconds": 214
+  },
+  {
+   "name": "python-security",
+   "command": "python -B tests/security.py",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "name": "python-dom",
+   "command": "python -B tests/dom.py",
+   "exit": 0,
+   "seconds": 4
+  },
+  {
+   "name": "python-context",
+   "command": "python -B tests/context.py",
+   "exit": 0,
+   "seconds": 16
+  },
+  {
+   "name": "python-collector",
+   "command": "python -B tests/collector.py",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "name": "python-prices",
+   "command": "python -B tests/prices.py",
+   "exit": 0,
+   "seconds": 4
+  },
+  {
+   "name": "python-images",
+   "command": "python -B tests/images.py",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "name": "python-live_guard",
+   "command": "python -B tests/live_guard.py",
+   "exit": 0,
+   "seconds": 6
+  },
+  {
+   "name": "python-run",
+   "command": "python -B tests/run.py",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "name": "python-compare",
+   "command": "python -B tests/compare.py",
+   "exit": 0,
+   "seconds": 82
+  },
+  {
+   "name": "performance",
+   "command": "node tests/reference/performance.mjs",
+   "exit": 0,
+   "seconds": 21
+  },
+  {
+   "name": "native",
+   "command": "node tests/native/run.mjs --zip AXO-1.1.7.zip --out /tmp/axo/native.json https://www.o2.cz/osobni/oneplay https://www.o2.cz/osobni/volani/mobilni-tarify https://www.o2.cz/podnikatele-a-firmy/internet/internet-v-notebooku",
+   "exit": 0,
+   "seconds": 42
+  },
+  {
+   "name": "reference-offline",
+   "command": "node tests/reference/run.mjs offline --base git:c1fea316 --candidate . --out /tmp/axo/reference",
+   "exit": 0,
+   "seconds": 9
+  },
+  {
+   "name": "reference-live",
+   "command": "node tests/reference/run.mjs live --base git:c1fea316 --candidate . --out /tmp/axo/reference-live",
+   "exit": 0,
+   "seconds": 100
+  },
+  {
+   "name": "plus-one-crown",
+   "command": "node tests/reference/isolated.mjs --all",
+   "exit": 0,
+   "seconds": 105
+  },
+  {
+   "name": "live-puvodni-15",
+   "command": "node tests/visible/run.mjs --set puvodni-15 --before git:c1fea316 --after . --out /tmp/axo/visible",
+   "exit": 0,
+   "seconds": 89
+  },
+  {
+   "name": "live-kontrolni-1",
+   "command": "node tests/visible/run.mjs --set kontrolni-1 --before git:c1fea316 --after . --out /tmp/axo/visible",
+   "exit": 0,
+   "seconds": 102
+  },
+  {
+   "name": "live-kontrolni-2",
+   "command": "node tests/visible/run.mjs --set kontrolni-2 --before git:c1fea316 --after . --out /tmp/axo/visible",
+   "exit": 0,
+   "seconds": 111
+  },
+  {
+   "name": "live-kontrolni-3",
+   "command": "node tests/visible/run.mjs --set kontrolni-3 --before git:c1fea316 --after . --out /tmp/axo/visible",
+   "exit": 0,
+   "seconds": 114
+  },
+  {
+   "name": "live-kontrolni-4",
+   "command": "node tests/visible/run.mjs --set kontrolni-4 --before git:c1fea316 --after . --out /tmp/axo/visible",
+   "exit": 0,
+   "seconds": 132
+  },
+  {
+   "name": "live-kontrolni-5",
+   "command": "node tests/visible/run.mjs --set kontrolni-5 --before git:c1fea316 --after . --out /tmp/axo/visible",
+   "exit": 0,
+   "seconds": 137
+  },
+  {
+   "name": "live-kontrolni-6",
+   "command": "node tests/visible/run.mjs --set kontrolni-6 --before git:c1fea316 --after . --out /tmp/axo/visible",
+   "exit": 0,
+   "seconds": 130
+  }
+ ]
+}

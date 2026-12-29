@@ -1,0 +1,42 @@
+{
+ "environment": {
+  "distribution": "Google Chrome for Testing 159.0.8154.112",
+  "version": "159.0.8154.112",
+  "path": "/opt/pw-browsers/chromium",
+  "headless": true,
+  "installed": "CDP Extensions.loadUnpacked",
+  "refused": [],
+  "system": "linux x64",
+  "node": "v22.24.0"
+ },
+ "package": {
+  "zip": "AXO-1.1.7.zip",
+  "sha256": "1018c0c8a4c023235d6e79b674951302295ceb52a62a93665810ee6e0498d877",
+  "version": "1.1.7",
+  "permissions": [
+   "activeTab",
+   "scripting"
+  ],
+  "optional": [
+   "https://www.o2.cz/*",
+   "http://www.o2.cz/*"
+  ],
+  "granted": {
+   "origins": [],
+   "permissions": [
+    "activeTab",
+    "scripting"
+   ]
+  },
+  "analyzer": "1.2.0",
+  "note": "Panel používá vlastní extension/analyze.js. Nový Analyzer běží mimo rozšíření nad snímkem ze ZIP."
+ }
+}
+PASS        N0 ZIP má jen povolená oprávnění a správnou verzi
+PASS        N1 01 smyšlené heslo není v panelu, v konzoli, ve snímku ani ve výsledku
+PASS        N2 02 vedle přeškrtnuté ceny platí jen současná, každá částka samostatně
+PASS        N3 06 pauza počítadla na 58 nehlásí rozdíl, doložený konec ano, dokument i kontext se obnoví
+PASS        N4 https://www.o2.cz/osobni/oneplay
+PASS        N4 https://www.o2.cz/osobni/volani/mobilni-tarify
+PASS        N4 https://www.o2.cz/podnikatele-a-firmy/internet/internet-v-notebooku
+kód 0
