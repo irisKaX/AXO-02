@@ -211,7 +211,7 @@ function nearbyText(ctx, row) {
   return texts;
 }
 const notSellingPrice =
-  /odměn|bonus|kredit|úspor|ušetř|příplat|doplatek|doplněk|doplňku|poplatek za aktivaci|smluvní pokut|(?:^|\s)(?:až|do) (?![1-9]\d{0,2}\. měsíce|\d{1,2}\. ?\d{1,2}\. ?\d{4}(?!\d))[€+−\d-]/u;
+  /odměn|bonus|kredit|úspor|ušetř|příplat|doplatek|doplněk|doplňku|poplatek za aktivaci|smluvní pokut|(?:^|\s)(?:až|do) (?!\d+ ?(?:licenc|uživatel|zařízení|osob|[gm]b(?!\p{L})|sms|kanál|minut))(?![1-9]\d{0,2}\. měsíce|\d{1,2}\. ?\d{1,2}\. ?\d{4}(?!\d))[€+−\d-]/u;
 // "Od 386 Kč" is the lowest price of an offer. Two lowest prices can be compared,
 // a lowest and a fixed one cannot.
 const lowerBound =
@@ -556,7 +556,9 @@ function structuredRecord(ctx, offer, byId) {
     [values.conditions, values.role].some((v) => ["ambiguous", "masked"].includes(v.state)) ||
     get("priceSpecification").length > 0 ||
     specs.some((s) => !s.kind.endsWith("PriceSpecification")) ||
-    texts.some((e) => ctx.masked(e.value) || notSellingPrice.test(fold(e.value)));
+    texts.some(
+      (e) => ctx.masked(e.value) || notSellingPrice.test(fold(e.value).replace(addOn, "")),
+    );
   return {
     id: offer.id,
     names,
@@ -577,6 +579,9 @@ function structuredRecord(ctx, offer, byId) {
     extra: texts.some((e) => typeof e.value === "string" && unfit(e.value)),
     lowest: starts.length > 0,
     floor: starts.length > 0 && starts.every((x) => x === values.amount.normalized),
+    addOn: texts
+      .map((e) => (typeof e.value === "string" ? addOn.exec(fold(e.value))?.[1] : null))
+      .find(Boolean),
     texts,
     ids,
     context: {
@@ -776,7 +781,49 @@ function missingTerm(html, sd, relation) {
   );
 }
 
-function verdict(ctx, key, html, sd, actual, paired, complete, phase, grouped) {
+// Why no single pair exists, in the terms that the two sides state, and which
+// statement would decide it.
+const axisNames = { role: "role ceny", conditions: "podmínky", period: "období" };
+const quoted = (list) =>
+  list
+    .filter((x) => typeof x === "string" && x.length <= 80)
+    .slice(0, 2)
+    .map((x) => "„" + x.trim() + "“")
+    .join(", ");
+function split(list, side) {
+  const differ = axes.filter((k) => new Set(list.map((r) => r.values[k].normalized)).size > 1);
+  return differ.length
+    ? ` Liší se v údajích: ${differ.map((k) => axisNames[k]).join(", ")}. Rozhodlo by, kdyby je uváděla i ${side}.`
+    : ` Ve svých podmínkách se neliší. Rozhodlo by jejich vlastní označení.`;
+}
+function unpaired(html, sd, matched, reverse) {
+  const parts = [];
+  if (matched.length > 1)
+    parts.push(
+      `Deklaraci vyhovuje více cen na kartě (${matched.length}).` + split(matched, "deklarace"),
+    );
+  if (reverse.length > 1)
+    parts.push(
+      `Stejné ceně na kartě vyhovuje více deklarací (${reverse.length}).` + split(reverse, "karta"),
+    );
+  if (sd.extra)
+    parts.push(
+      "Text deklarované nabídky mluví o doplňku, příplatku nebo hraniční částce, karta ne: " +
+        quoted(sd.texts.map((t) => t.value)) +
+        ". Rozhodlo by stejné určení na kartě.",
+    );
+  else if (sd.eligibility !== "eligible")
+    parts.push("Deklarovaná nabídka má nejasný údaj o ceně, roli nebo podmínkách.");
+  if (html && html.eligibility !== "eligible")
+    parts.push(
+      html.context.label
+        ? `Popisek ceny na kartě „${html.context.label}“ neurčuje známou podmínku.`
+        : "Text u ceny na kartě neurčuje, že jde o prodejní cenu nabídky.",
+    );
+  return parts.length ? " " + parts.join(" ") : "";
+}
+
+function verdict(ctx, key, html, sd, actual, paired, complete, phase, grouped, around) {
   const expected = html?.values[key];
   const unknown = (reason, code = "UNCERTAIN_OFFER") => ["UNKNOWN", code, reason];
   if (sd && ctx.proofs?.timing?.get(sd.id)?.reason === "CONFLICTING_VALIDITY")
@@ -805,7 +852,11 @@ function verdict(ctx, key, html, sd, actual, paired, complete, phase, grouped) {
       return unknown("Protějšek nabídky nelze v neúplných datech ověřit.", "INCOMPLETE_SCOPE");
     return unknown("Není jisté, zda jde o další nabídku bez protějšku.", "AMBIGUOUS_OFFER");
   }
-  if (!html) return unknown("V HTML nelze určit jednu odpovídající cenu.", "AMBIGUOUS_OFFER");
+  if (!html)
+    return unknown(
+      "V HTML nelze určit jednu odpovídající cenu." + unpaired(null, sd, ...around),
+      "AMBIGUOUS_OFFER",
+    );
   // A price of another day decides nothing, whatever its other terms are.
   const other = ["amount", "currency"].includes(key) && phaseOf(ctx, sd);
   if (other) {
@@ -830,9 +881,7 @@ function verdict(ctx, key, html, sd, actual, paired, complete, phase, grouped) {
   if (!paired)
     return unknown(
       "Bez jednoznačné vazby na stejnou nabídku nelze hodnoty porovnat." +
-        (sd.extra
-          ? " Text deklarované nabídky mluví o doplňku, příplatku nebo hraniční částce, karta ne."
-          : ""),
+        unpaired(html, sd, ...around),
     );
   if (!present(expected))
     return unknown("HTML nedokládá jednoznačnou hodnotu.", "UNAVAILABLE_HTML");
@@ -928,6 +977,31 @@ function statedRate(ctx, h, sd, names) {
     );
   }
   return proofs.length ? proofs : null;
+}
+
+// "Cena doplňku k licencím Microsoft 365" is the price of a card that says itself
+// "Zahrnuto v ceně u většiny firemních licencí Microsoft 365". Without such a line
+// the declaration speaks about an add-on that the card does not mention.
+const addOn = /(?:^| )cena (?:doplňku|doplnění) k (.{3,80})$/u;
+const included = /^(?:zahrnut|součást|doplněk k|doplňte)/u;
+const stems = (text) =>
+  text
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((w) => w.length > 2 || /\d/u.test(w))
+    .map((w) => (/\d/u.test(w) ? w : w.slice(0, 6)));
+function mentionsAddOn(ctx, sources, wanted) {
+  const cardId = sources[0]?.offer.cardId;
+  if (!cardId) return null;
+  const row = (ctx.proofs.byCard.get(cardId) ?? []).find((r) => {
+    if (ctx.masked(r.value) || r.value.length > 160 || ctx.visibility(r) !== "eligible")
+      return false;
+    const text = fold(r.value);
+    const words = new Set(stems(text));
+    return included.test(text) && stems(wanted).every((w) => words.has(w));
+  });
+  return row
+    ? ctx.evidence(row.occurrenceId.split(":")[0], row, { field: "value", excerpt: row.value })
+    : null;
 }
 
 // One price in the card and one offer in the declaration leave nothing to
@@ -1056,6 +1130,13 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   for (const [first, ...copies] of alike(offers, byId)) {
     const record = structuredRecord(ctx, first, byId);
     record.product = product.fields.name?.[0]?.value;
+    if (record.addOn) {
+      const proof = mentionsAddOn(ctx, sources, record.addOn);
+      if (proof) {
+        record.ids.push(proof);
+        record.extra = false;
+      } else if (record.eligibility === "eligible") record.eligibility = "unknown";
+    }
     // The same declaration twice is one declaration with more evidence.
     if (copies.length) {
       record.ids = distinct([...record.ids, ...copies.flatMap((o) => o.evidenceIds)]);
@@ -1134,6 +1215,8 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         evidenceIds: v.evidenceIds,
       });
   }
+  const lookupAll = (key, h) =>
+    ["amount", "currency"].includes(key) ? monetaryCandidates(h, findSD) : findSD(h, key);
   function emit(key, sd, matched, reverse = [], missing = false) {
     const paired = reverse.length === 1 && reverse[0] === sd;
     const linked =
@@ -1177,6 +1260,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
               complete,
               (linked && (pairs.phase || pairs.timed?.has(sd))) || rates.has(sd),
               linked && (pairs.phase || pairs.timed?.has(sd)),
+              [matched, h && sd ? lookupAll(key, h) : []],
             );
     const time = sd && timingOf(ctx, sd.id);
     ctx.result({

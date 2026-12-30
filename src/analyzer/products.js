@@ -1,6 +1,7 @@
 import { ownershipIndex } from "./ownership.js";
 import { htmlCards, tableCards, append } from "./html.js";
 import { compareProperties, scalar } from "./properties.js";
+import { chosenVariant } from "./switches.js";
 import { compareOffers } from "./offers.js";
 import { composedNames, shortenedNames } from "./identity.js";
 import { clean, nameKey } from "./values.js";
@@ -272,6 +273,17 @@ export function compareProducts(ctx, entities) {
     // An offer may name the same product by the whole line and heading.
     if (label) card.labels.push(label + " " + card.name);
     else card.labels = [...(card.labels ?? []), scalar(p, "name")];
+  }
+  for (const { product, card, evidenceIds } of chosenVariant(ctx, products, cards, {
+    matches,
+    used,
+    parents,
+    nameOf: (p) => scalar(p, "name"),
+  })) {
+    matches.set(product, [card]);
+    used.set(card, 1);
+    card.labels = [...(card.labels ?? []), scalar(product, "name")];
+    card.evidenceIds.push(...evidenceIds);
   }
   const paired = new Map();
   for (const [p, options] of matches) {

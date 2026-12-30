@@ -159,28 +159,31 @@ const joint =
 const quiet = /^(?:\s*včetně)?\s*(?:[.;,)!]|$)/u;
 function alternatives(text, limits) {
   const found = [];
-  for (const l of limits) {
+  for (const [k, l] of limits.entries()) {
+    const next = limits[k + 1];
     const last = found.at(-1);
     const between = last && text.slice(last.to, l.from);
     const closed = (x) => x.intervals.every((i) => i.start && i.end);
-    const a = last?.intervals.at(-1),
-      [b] = l.intervals;
+    const [b] = l.intervals;
+    const before = (x, y) =>
+      x.end && y.start && boundaryDay(y.start, "start") > boundaryDay(x.end, "end");
     const apart =
       !!last &&
       !last.problem &&
       !l.problem &&
-      a.end &&
-      b.start &&
-      boundaryDay(b.start, "start") > boundaryDay(a.end, "end");
+      last.intervals.every((x) => before(x, b) || (before(b, x) && closed(l)));
     const joins =
       apart &&
       joint.test(between) &&
       (!/[.;]/u.test(between) || (closed(last) && closed(l))) &&
       last.meaning === l.meaning &&
-      quiet.test(text.slice(l.to));
+      (quiet.test(text.slice(l.to)) || (next && joint.test(text.slice(l.to, next.from))));
     if (joins) {
-      last.intervals.push(...l.intervals);
-      last.end = l.end;
+      last.intervals.push(b);
+      // Whatever order the sentence uses, the first one starts first.
+      last.intervals.sort((x, y) => (!x.start || before(x, y) ? -1 : 1));
+      last.start = last.intervals[0].start;
+      last.end = last.intervals.at(-1).end;
       last.amounts = [...new Set([...last.amounts, ...l.amounts])];
       last.text = text.slice(last.from, l.to);
       last.to = l.to;
@@ -279,13 +282,17 @@ export function withoutGifts(value, price) {
     );
   };
   const kept = [];
-  for (const sentence of value.split(/(?<!(?:^|\D)\d{1,2}\.)(?<=[.!?;])\s+/u)) {
+  // "Cena a bonus platí do 4. 1.": the gift stands beside the price, not in it.
+  const beside = /((?:^|\s)cena) (?:a|i) (?:bonus|dárek)(?=\s|[.,;]|$)/giu;
+  for (const sentence of value
+    .replace(beside, "$1")
+    .split(/(?<!(?:^|\D)\d{1,2}\.)(?<=[.!?;])\s+/u)) {
     const clause = lastClause(clean(sentence));
     const whole = clause === clean(sentence);
     if (!remark(whole ? sentence : clause)) kept.push(sentence);
     else if (!whole)
       kept.push(clean(sentence).slice(0, -clause.length).replace(conjunctionEnd, "") + ".");
   }
-  return kept.length === 0 ? "" : kept.join(" ");
+  return kept.join(" ");
 }
 const conjunctionEnd = / (?:a|ale|avšak|zatímco|přičemž|ovšem) $/u;
