@@ -761,6 +761,43 @@ main.quick-intro>.ed-empty{min-height:340px}
 @media(min-width:901px) and (min-height:821px) and (max-height:855px){
  #qrapp .qcard,#cv:not(.filled) .cvset{padding:22px}
 }
+
+/* Společná úprava nástrojů včetně editoru, PDF a snímků v Shadow DOM. */
+:is(#cv:not(.filled),#cv.filled,#qrapp,main.quick-intro,main.active){
+  --ac:#6d29d9;--under:calc(.72 * var(--r));--between:var(--axo-gap);
+  --axo-card-shadow:none;--panel-line:1px solid #16161729;
+  width:92%;max-width:calc(96 * var(--r));margin-inline:auto;
+  padding:var(--axo-gap) 0 calc(1.12 * var(--r));gap:var(--between);
+  font-family:AxInter,Arial,sans-serif;color:#161617
+}
+:is(#cv:not(.filled),#cv.filled,#qrapp,main.quick-intro,main.active) h1{
+  font:700 calc(2.6 * var(--r))/1.06 AxBig,sans-serif;letter-spacing:-.022em;color:#161617
+}
+:is(#cv:not(.filled),#cv.filled,#qrapp,main.quick-intro,main.active) h1+p{
+  margin-top:4px;font:400 clamp(13px,calc(.91 * var(--r)),16px)/1.4 AxInter,Arial,sans-serif;color:#56565e
+}
+:is(#cv:not(.filled),#cv.filled,#qrapp,main.quick-intro,main.active) :is(input,textarea,button),
+#qrapp #qstyles button{font-family:AxInter,Arial,sans-serif}
+:is(#cv:not(.filled),#cv.filled,#qrapp,main.quick-intro,main.active)>:is(.cvgrid,.qcols,.cols){gap:var(--between)}
+:is(#cv:not(.filled),#cv.filled,#qrapp,main.quick-intro,main.active) :is(.cvcard,.qcard,.widget,.ed-actions,.panel,article){
+  border:var(--panel-line);border-radius:var(--r);box-shadow:none
+}
+:is(#cv:not(.filled),#cv.filled,#qrapp,main.quick-intro,main.active) :is(.paper,.ed-drop,.qpaper,#intro,#cvdrop:not(:hover)){
+  background:radial-gradient(ellipse at center,#fff 15%,transparent 84%),radial-gradient(#16161723 1px,transparent 1.15px) center/17px 17px,#fbfbfb
+}
+:is(main.quick-intro,main.active) .modes button[aria-pressed=true]{
+  color:#fff;background:#0050ff;box-shadow:none;border-color:#0050ff
+}
+:is(#cv:not(.filled),#cv.filled,#qrapp,main.quick-intro,main.active) :is(.primary,.ui-button-primary,#start,#qsave,#cvgo):enabled{
+  border-radius:11px;box-shadow:none;background:#6d29d9;color:white;font-weight:700
+}
+:is(#cv:not(.filled),#cv.filled,#qrapp,main.quick-intro,main.active) :is(.primary,.ui-button-primary,#start,#qsave,#cvgo):enabled:hover{background:#4b13bf}
+#cv #cvdrop .blue{border-radius:11px;box-shadow:none;background:#0050ff}
+#cv #cvdrop:hover .blue{background:#00008c}
+:is(#cv:not(.filled),#cv.filled,#qrapp,main.quick-intro,main.active) :is(.segment,.qseg,#cvformat) [aria-pressed=true]{
+  color:#0050ff;box-shadow:0 1px 3px #16161724
+}
+
 </style><footer class="axo-bar">
 <strong>AXO rychlé nástroje</strong><i class="sep" aria-hidden="true"></i>
 <div class="dock fast" role="group" aria-label="Rychlé nástroje"><div id="axo-tools"></div><div id="axo-quick"></div></div>
@@ -16237,7 +16274,7 @@ else address(source)
 })()
 
 }
-function placeholder(n){if(n==='Screenshot')return openShot();if(n==='PDF')return axoPdf();if(n==='QR')return axoQR();app.innerHTML=`<div class="intro"><h1>${n}</h1><p>Tato obrazovka zatím není navržena.</p><button onclick="home()">Zpět domů</button></div>`}function intro(){app.innerHTML=`<div class="intro pi-start"><div class="pi-glow"><span class="pi-glow-ring" aria-hidden="true"></span><span class="pi-glow-ring" aria-hidden="true"></span><div class="panel hero"><div class="pi-copy"><small>PAGE INSPECTOR</small><h1>Poznej svou stránku</h1><p>Prozkoumej obsah, strukturu a technická data<br>aktuální webové stránky na jednom místě.</p><p class="pi-message" role="status"></p><button class="primary" type="button" onclick="axoDashboard.inspectPage(this)">
+function placeholder(n){if(n==='Screenshot')return openShot();if(n==='PDF')return axoPdf();if(n==='QR')return axoQR();app.innerHTML=`<div class="intro"><h1>${n}</h1><p>Tato obrazovka zatím není navržena.</p><button onclick="home()">Zpět domů</button></div>`}function intro(){app.innerHTML=`<div class="intro pi-start"><div class="pi-glow"><span class="pi-glow-ring" aria-hidden="true"></span><span class="pi-glow-ring" aria-hidden="true"></span><div class="panel hero"><div class="pi-copy"><h1>Page Inspector</h1><p>Prozkoumej obsah, strukturu a technická data<br>aktuální webové stránky na jednom místě.</p><p class="pi-message" role="status"></p><button class="primary" type="button" onclick="axoDashboard.inspectPage(this)">
   <span class="pi-dots" aria-hidden="true">${[0.4,1.8,0.9,1.45,0.16,2.1,1.3,0.65,1.6,0.34,2,1.1,0.75,1.52,0.2].map((delay,i)=>`<i style="left:${5+i*6.4}%;animation-delay:-${delay}s"></i>`).join('')}</span>
   <span class="pi-action"><span class="pi-action-label">Spustit analýzu</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 12h16"/><path pathLength="1" d="m13 5 7 7-7 7"/></svg></span>
   <span class="pi-progress">Analyzuji…</span>
@@ -17584,7 +17621,193 @@ Error generating stack: `+o.message+`
   return document.getElementById("axo-quick").openTool(e,dB.querySelector('[data-tool="'+e+'"]'))
  }
  if(e==="convert"||e==="edit")return picTool(e,[...picked]);let t={qr:"QR",pdf:"PDF",screen:"Screenshot"};t[e]&&placeholder(t[e])}var yq=document.getElementById("axo-tools"),dB=yq.attachShadow({mode:"open"});dB.append(document.getElementById("dock-css").content.cloneNode(!0));(0,fB.createRoot)(dB.appendChild(document.createElement("div"))).render((0,cB.jsx)(nB,{onSelect:Sq}))});Cq();})();
-</script><template id="axo-dashboard">
+</script><style id="axo-inspector-ui">
+/* Prototyp 27 | Stejné okraje a písmo jako na ploše. */
+#app > :is(.intro,.layout.ov){
+  --ink:#161617;--blue:#0050ff;--violet:#6d29d9;--rule:#16161729;
+  --axo-card-shadow:none;--axo-small-shadow:0 1px 3px #16161718;
+  --axo-raised-shadow:0 8px 26px #16161720;
+  --round:var(--r);--space:var(--axo-gap);
+  width:92%;max-width:calc(96 * var(--r));margin:0 auto;
+  padding:var(--space) 0 calc(1.12 * var(--r));
+  font-family:AxInter,Arial,sans-serif;color:var(--ink);
+}
+#app :is(.layout.ov,.intro) :is(button,input,textarea,summary){font-family:AxInter,Arial,sans-serif}
+#app :is(.layout.ov,.intro) :where(button,a,summary):focus-visible{outline:2px solid #6d29d9;outline-offset:-2px}
+#app .layout.ov *{scrollbar-width:thin;scrollbar-color:#96969d transparent}
+#app .intro:not(.pi-start) h1{font:700 calc(3 * var(--r))/1.1 AxBig,sans-serif}
+#app .intro:not(.pi-start) button{font-weight:700;background:var(--blue);color:white;border:0;border-radius:10px}
+
+/* Vstup do Inspectoru a historie */
+#app .pi-start .pi-glow{border-radius:var(--round);box-shadow:none;background:var(--ink)}
+#app .pi-start .pi-glow-ring,#app .pi-start .pi-dots,#app .pi-copy .primary:before{display:none}
+#app .pi-start .hero{
+  border:none;box-shadow:none;border-radius:inherit;color:white;background:var(--ink);
+  padding:calc(1.95 * var(--r)) calc(2.2 * var(--r));align-items:center;
+  min-height:clamp(222px,34vh,360px)
+}
+#app .pi-copy h1{font:700 calc(4.3 * var(--r))/.99 AxBig,sans-serif;text-transform:uppercase;letter-spacing:-.03em;margin:0 0 calc(.8 * var(--r))}
+#app .pi-copy p{font-size:max(14px,var(--r));color:#e1e1e4}
+#app .pi-copy .pi-message{color:white}
+#app .pi-copy .primary{
+  background:white;color:var(--ink);font-weight:700;font-size:max(14px,calc(.95 * var(--r)));
+  height:max(41px,calc(2.85 * var(--r)));padding-inline:1.35em;margin-top:calc(1.3 * var(--r));
+  border:0;border-radius:.78em;box-shadow:none;text-shadow:none;transition:background .16s,color .16s
+}
+#app .pi-copy .primary:is(:hover,:disabled,:focus-visible){background:var(--blue);color:white}
+#app .pi-copy .primary:focus-visible{outline-color:white}
+#app .pi-start .scan{color:#fff;right:4%;width:43%}
+#app .scan svg>circle,#app .scan svg>g[stroke="currentColor"]{opacity:.55}
+#app .scan svg>rect{fill:#303036;stroke:#626269;filter:none}
+#app .scan svg>use{color:white}
+#app .scan .pi-scan-tint{color:#fff}
+#app .scan .pi-scan-tint rect{fill:var(--blue);stroke:var(--blue)}
+#app .scan #pi-ray stop{stop-color:#a37aff}
+#app .pi-history{margin-top:calc(1.7 * var(--r))}
+#app .pi-history-head{align-items:center;margin-bottom:var(--space)}
+#app .pi-history h2{font:700 calc(2.2 * var(--r))/1.1 AxBig,sans-serif;letter-spacing:-.02em}
+#app .pi-history p{font-size:max(13px,calc(.93 * var(--r)));color:#56565e}
+#app .pi-controls{gap:calc(1.5 * var(--r))}
+#app .pi-tabs{padding:4px;border-radius:12px;background:#f3f3f4}
+#app .pi-tabs button{font-size:max(13px,calc(.9 * var(--r)));padding:.64em 1.08em;color:var(--ink);border-radius:9px}
+#app .pi-tabs button.selected{background:var(--blue);color:white;box-shadow:none;font-weight:700}
+#app .pi-tabs button:not(.selected):hover{background:white}
+#app .pi-all,#app .archive .ar-back{font-weight:700;color:var(--blue);font-size:max(14px,calc(.94 * var(--r)))}
+#app :is(.pi-all,.ar-back):hover{text-decoration:underline;text-underline-offset:.2em}
+#app .pi-list{border:1px solid var(--rule);border-radius:var(--round);padding:0 calc(1.3 * var(--r));box-shadow:none}
+#app .pi-row{gap:var(--space);padding:calc(.68 * var(--r)) 0;min-height:calc(4.4 * var(--r))}
+#app .pi-row b{font-size:max(14px,var(--r))}
+#app .pi-row :is(small,.pi-time){font-size:max(13px,calc(.87 * var(--r)));color:#56565e}
+#app .pi-row .pi-globe{color:var(--violet);background:transparent}
+#app .pi-row .pi-chevron{margin-right:0;background:#f5f5f6;width:calc(2 * var(--r));aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:var(--ink);line-height:1;font-size:calc(1.45 * var(--r))}
+#app .pi-row:hover b{color:var(--blue)}
+#app .pi-row:hover .pi-chevron{background:var(--blue);color:white}
+#app .archive-main{width:100%;max-width:none;padding:0}
+@media(max-height:730px){
+  #app .pi-start .hero{padding-block:calc(1.35 * var(--r));min-height:194px}
+  #app .pi-copy h1{font-size:calc(3.75 * var(--r))}
+  #app .pi-history{margin-top:calc(1.25 * var(--r))}
+}
+
+/* Navigace mezi výsledky. Obsah a lišta se posouvají nezávisle. */
+@media(min-width:761px){
+  #app .layout.ov:not(.archive){
+    display:grid;grid-template-columns:clamp(200px,calc(15 * var(--r)),255px) minmax(0,1fr);
+    gap:0 calc(1.3 * var(--r));grid-template-rows:minmax(0,1fr);height:100%;min-height:0
+  }
+  #app .layout.ov>aside{
+    overflow:auto;min-width:0;background:var(--ink);border:none;border-radius:var(--round);color:white;
+    padding:calc(1.4 * var(--r)) calc(.8 * var(--r));scrollbar-color:#747478 transparent
+  }
+  #app .layout.ov>aside h3{
+    margin:0 0 calc(1.4 * var(--r));padding-inline:calc(.5 * var(--r));text-transform:uppercase;
+    color:white;font:700 min(38px,calc(2.15 * var(--r)))/1.05 AxBig,sans-serif;letter-spacing:-.026em
+  }
+  #app .layout.ov>aside label{display:block;color:#b9b9be;letter-spacing:.13em;font-weight:700;font-size:max(10px,calc(.66 * var(--r)));padding-inline:calc(.7 * var(--r));margin:calc(1.5 * var(--r)) 0 calc(.55 * var(--r))}
+  #app .layout.ov>aside button{
+    display:flex;align-items:center;gap:calc(.68 * var(--r));width:100%;margin:4px 0;
+    height:clamp(36px,5.8vh,54px);font-size:clamp(13px,calc(.91 * var(--r)),16px);
+    background:none;color:#f5f5f6;border-radius:calc(.75 * var(--r));padding:0 calc(.72 * var(--r));font-weight:400;
+    transition:background .15s
+  }
+  #app .layout.ov>aside button svg{width:1.22em;height:1.22em;flex:none;color:inherit}
+  #app .layout.ov>aside button:hover{background:#ffffff1a}
+  #app .layout.ov>aside button.active{background:var(--blue)!important;color:white;font-weight:700}
+  #app .layout.ov>aside button:focus-visible{outline-color:white}
+  #app .layout.ov>.ovmain{padding:0;scrollbar-gutter:auto}
+}
+#app .layout.ov .ovhead{
+  align-items:center;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:calc(.72 * var(--r));margin-bottom:var(--space)
+}
+#app .layout.ov .ovhead h1{
+  color:var(--ink);font:700 calc(2.6 * var(--r))/1.06 AxBig,sans-serif;letter-spacing:-.022em;margin:0 0 4px
+}
+#app .layout.ov .ovhead p{font-size:clamp(13px,calc(.91 * var(--r)),16px);color:#56565e;line-height:1.4}
+#app .layout.ov .ovdate{font-size:clamp(13px,calc(.9 * var(--r)),16px);color:var(--ink);font-weight:700}
+#app .layout.ov .ovdate small{font-weight:400;color:#56565e}
+#app .layout.ov .history-open{border-radius:50%;background:#f5f5f5;border:0;color:var(--ink)}
+#app .layout.ov .history-open:hover{background:var(--blue);color:white}
+#app .ov :is(.sumCard,.md-panel,.price-card,.rpgrid>article,.tiles article,.ar-cards>div,.ar-summary section){
+  background:white;border:1px solid var(--rule);border-radius:var(--round);box-shadow:none;color:var(--ink)
+}
+#app .ov :is(.sumGrid,.md-grid,.md-right,.rpgrid,.tiles){gap:var(--space)}
+#app .ov :is(.sumGrid button.sumCard,.tiles article):hover{border-color:var(--blue);box-shadow:none}
+#app .ov .sumGrid:not(.sampleGrid) .sumCard{padding:clamp(12px,calc(.95 * var(--r)),20px)}
+#app .ov .sumTop{font-size:clamp(14px,var(--r),18px);line-height:1.25;text-transform:none;letter-spacing:-.02em}
+#app .ov .sumDesc{font-size:clamp(12.5px,calc(.87 * var(--r)),15.5px);padding:4px 0 calc(.55 * var(--r));color:#56565e}
+#app .ov .sumTop svg,#app .ov .sumFoot button{color:var(--blue)}
+#app .ov .sumLevel{font-family:AxBig,sans-serif;font-size:calc(2.4 * var(--r));color:var(--blue);line-height:1}
+#app .ov .sumH1 strong{color:var(--ink);font-size:calc(1.28 * var(--r))}
+#app .ov .sumStats>span{background:#f5f5f5;color:#46464d;border-radius:calc(.54 * var(--r))}
+#app .ov .sumBento>span:first-child{background:var(--blue);color:white}
+#app .ov .sumBento>span:first-child b{color:inherit}
+#app .ov .sumShot{gap:var(--space)}
+@container(min-width:921px){
+  #app .ov .sumGrid:not(.sampleGrid){grid-template-rows:repeat(3,minmax(133px,1fr))}
+}
+#app .ov :is(#lk-stats,#ht-stats,#pic-stats,#cost-stats) button{
+  border:1px solid var(--rule);box-shadow:none;border-radius:calc(.78 * var(--r));transition:background .16s,color .16s,border-color .16s
+}
+#app .ov :is(#lk-stats,#ht-stats,#pic-stats,#cost-stats) button:enabled:not(.sel):hover{border-color:var(--blue);background:white}
+#app .ov :is(#lk-stats,#ht-stats,#pic-stats,#cost-stats) button.sel{background:var(--blue);border-color:var(--blue);color:white}
+#app .ov :is(#lk-stats,#ht-stats,#pic-stats,#cost-stats) button.sel :is(b,span,svg){color:white}
+#app .ov :is(.ht-toggle,#lk-scope){background:#f3f3f4;border-radius:11px}
+#app .ov :is(.ht-toggle,#lk-scope) button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 3px #16161724}
+#app .ov :is(.lk-search,.axo-dd summary,.lk-btn:not(.lk-primary)){border-radius:10px}
+#app .ov .lk-btn.lk-primary{background:var(--violet);color:white;border:none;box-shadow:none;border-radius:10px}
+#app .ov .lk-btn.lk-primary:hover{background:#4b13bf}
+#app .ov :is(.md-heading h2,.rph h2){color:var(--ink)}
+#app .archive .pi-globe{color:var(--violet);background:none}
+#app .ov .axo-dd-menu button.active{background:var(--blue)!important;color:white}
+#app .ov .axo-dd-menu button:not(.active):hover{background:#f4f4f4;color:var(--ink)}
+#app .ov .ovmain>:is(#costrows,#pic-scroll){padding-inline:0;margin-inline:0}
+#app .ov .rpinfo{padding:7px 16px;margin-top:var(--space);background:#f5f5f5}
+#app .ov .rpinfo code{margin-top:4px}
+/* U užších oken zůstane náhled vedle statistik, pokud mají prostor. */
+@container(min-width:710px) and (max-width:920px){
+  #app .ov .sumGrid:not(.sampleGrid){
+    grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.92fr);
+    grid-template-rows:repeat(3,minmax(132px,1fr))
+  }
+  #app .ov .sumShot{grid-column:3;grid-row:1/4;height:auto}
+  #app .ov .sumFoot{font-size:12px}
+  #app .ov .sumStats.sumBento{grid-template-columns: minmax(0,.8fr) minmax(115px,1.2fr)}
+  #app .ov .sumBento>span{padding-inline:7px}
+  #app .ov .sumStats small{font-size:13px}
+}
+@media(min-width:761px) and (max-height:740px){
+  #app .ov .rpshot{height:clamp(195px,min(30cqw,39vh),290px)}
+}
+#app :is(.layout.ov, #qrapp) dialog, #app .im-dialog{font-family:AxInter,Arial,sans-serif}
+#app :is(.pdtop h2,.lk-d-top b,#imDialog h2,dialog.rpd .rph h2,#qedit h2){
+  font:700 clamp(26px,calc(2.1 * var(--r)),36px)/1.1 AxBig,sans-serif;letter-spacing:-.02em;color:#161617
+}
+#app .ov :is(.lk-glyph,.ht-detail strong){background:#f5f5f5;color:var(--ink)}
+#app .ov :is(.pdtop button,.lk-d-top .lk-btn){border-radius:50%;background:#f5f5f5;color:var(--ink)}
+#app .ov :is(.pdtop button,.lk-d-top .lk-btn):hover{background:var(--blue);color:white}
+#app .ov .ar-cards b{font:700 calc(2.3 * var(--r))/1.1 AxBig,sans-serif;color:var(--blue)}
+#app .ov .ar-summary h2{color:var(--ink)}
+#app .ov .im-stats button:focus-visible,#app .ov .ht-toggle button:focus-visible{outline-offset:-3px}
+#app .ov .im-stats button.sel:focus-visible{outline-color:white}
+@media(min-width:761px){
+  #app #lk-screen .lk-searchbar{
+    grid-template-columns:minmax(0,1fr) max(220px,calc((100% - 20px) / 3)) max(154px,calc((100% - 50px) / 6))
+  }
+  #app #lk-screen :is(.lk-search,#lk-scope){grid-column:auto}
+}
+#app .ov #lk-issues:hover{color:var(--blue);background:#f5f5f5}
+#app .ov #lk-issues[aria-pressed=true]{color:white;background:var(--blue)}
+#app .ov :is(.og-action,.lk-acts .lk-btn,.lk-search .lk-btn,.picactions button,.bulk button:enabled,.rph button,.rpf a):hover{
+  color:var(--violet);background:#f3f3f3
+}
+#app .ov :is(.ht-bar .lk-btn[aria-pressed=true],[data-do=html][aria-expanded=true],[data-action=source][aria-expanded=true]){
+  color:white;background:var(--blue);border-color:var(--blue)
+}
+#app .ov .lk-cta-tag{color:white;background:var(--violet);font-family:AxInter,Arial,sans-serif}
+#app .ov :is(.lk-acts,.picactions) button:focus-visible{outline-offset:0}
+
+</style>
+<template id="axo-dashboard">
 <style>
 /* AXO Hybrid */
 :host{display:block;height:100%;font:calc(1 * var(--r))/1.43 AxInter,Arial,sans-serif;color:#161617;--black:#161617;--dim:#61606c;--blue:#0050ff;--violet:#6d29d9;--pad:calc(1.55 * var(--r));--radius:calc(.9 * var(--r))}
@@ -17807,6 +18030,67 @@ dialog .forecast{margin-block:calc(1.6 * var(--r))}
  .brainForm input{font-size:calc(.8 * var(--r))}
  .brainForm button{width:calc(2 * var(--r));height:calc(2 * var(--r))}
 }
+
+/* Samostatné obrazovky Web Brain a Workspace. */
+.module:is(#brain,#workspace){
+ width:min(92%,calc(96 * var(--r)));padding:var(--axo-gap) 0 calc(1.12 * var(--r));gap:var(--axo-gap);
+ --inset:calc(1.7 * var(--r));--line:1px solid #16161729;
+}
+.module .link{color:var(--blue);text-underline-offset:.2em}
+#brain:not([hidden]){
+ display:grid;grid-template-columns:auto minmax(0,1fr) max-content;
+ grid-template-rows:auto auto minmax(0,1fr);column-gap:calc(2.4 * var(--r))
+}
+#brain>.split{display:contents}
+#brain:before{content:'';grid-area:1/1/2/-1;background:var(--blue);border-radius:var(--r)}
+#brain h1{
+ grid-area:1/1;align-self:center;color:white;text-transform:uppercase;letter-spacing:-.03em;
+ padding:var(--inset) 0 var(--inset) var(--inset);font-size:calc(3.9 * var(--r))
+}
+#brain .link{grid-area:1/3;align-self:center;margin-right:var(--inset);color:white}
+#brain .link:focus-visible{outline-color:white}
+#brain .brainForm{
+ grid-area:1/2;align-self:center;min-height:calc(3.45 * var(--r));border:0;
+ padding-right:calc(.42 * var(--r));border-radius:var(--r)
+}
+#brain .brainForm:focus-within{box-shadow:0 0 0 2px var(--blue),0 0 0 4px white}
+#brain .brainForm input{font-size:max(var(--r),15px)}
+#brain .brainForm button{width:calc(2.56 * var(--r));height:calc(2.56 * var(--r))}
+#brain #count{grid-area:2/1/3/-1;padding:calc(.55 * var(--r)) 0;font-size:max(14px,calc(.95 * var(--r)))}
+#brain:has(.list:empty) #count{border-left:4px solid #ff7900;padding-left:1em;color:var(--black)}
+#brain .list{
+ grid-area:3/1/4/-1;align-self:start;max-height:100%;margin:0;border:var(--line);border-radius:var(--r);
+ padding:0 var(--inset);overflow:auto;scrollbar-width:thin;scrollbar-color:#96969e transparent
+}
+#brain .list:empty{display:none}
+#brain .result{padding:calc(.96 * var(--r)) 0;gap:calc(1.25 * var(--r));justify-content:start}
+#brain .result:first-child{border-top:none}
+#brain .result .pText{flex-direction:column;align-items:start;gap:0;flex:1}
+#brain .result .pText small{opacity:1;color:#57575e;line-height:1.35;margin-top:.18em;font-size:max(13px,calc(.91 * var(--r)))}
+#brain .result .pText b{font-size:max(16px,calc(1.08 * var(--r)));white-space:normal;overflow-wrap:anywhere}
+#brain .result .pDot{flex:none}
+#brain .result:after{content:"";width:.47em;height:.47em;transform:rotate(45deg);border-right:2px solid currentColor;border-top:2px solid currentColor;margin-right:.45em;flex:none}
+#brain .result:hover :is(b),#brain .result:hover:after{color:var(--blue)}
+#workspace:not([hidden]){display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+#workspace:before{content:'';grid-area:1/1/5/2;border-radius:var(--r);border:var(--line);pointer-events:none}
+#workspace>*{margin-inline:var(--inset)}
+#workspace>.split:first-child{grid-area:1/1;padding:var(--inset) 0 calc(1.7 * var(--r));position:relative}
+#workspace>.split:first-child:after{
+ content:'';position:absolute;inset:auto 0 0;height:calc(.54 * var(--r));
+ background:radial-gradient(circle,var(--black) 0 calc(.24 * var(--r)),transparent calc(.26 * var(--r))) 0 50% / calc(1.48 * var(--r)) 100% round no-repeat
+}
+#workspace>.split:nth-child(2){grid-area:2/1;padding-top:calc(.5 * var(--r))}
+#workspace h2{font-size:max(16px,calc(1.2 * var(--r)));letter-spacing:-.03em}
+#workspace textarea{
+ grid-area:3/1;width:auto;height:100%;min-height:0;line-height:calc(2.3 * var(--r));font-size:max(15px,calc(1.05 * var(--r)));
+ background:linear-gradient(transparent calc(100% - 1px),#16161729 0) 0 0/100% calc(2.3 * var(--r)) local;caret-color:var(--violet)
+}
+#workspace #noteState{grid-area:4/1;margin-bottom:calc(1.25 * var(--r));min-height:1.45em;color:var(--blue)}
+@media(max-height:740px){
+ #brain .result{padding:calc(.76 * var(--r)) 0}
+ #brain h1{padding-block:calc(1.2 * var(--r))}
+}
+
 </style>
 <div class="board">
 
@@ -18470,6 +18754,15 @@ dd{color:var(--ac);margin:0;font-size:clamp(24px,5vw,32px);font-weight:700;lette
 #alarm:not(:empty){margin:0 26px 22px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;font-weight:bold;color:var(--blue)}
 @media(max-width:665px){#badge{position:fixed;right:10px;bottom:65px}.head{margin-inline:17px}section{padding:18px}.group button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}button{transition:none}}
+
+:host{font-family:AxInter,Arial,sans-serif}
+dialog{border:1px solid #16161729;border-radius:var(--r);box-shadow:0 14px 54px #16161726}
+.head h2{font:700 34px/1.1 AxBig,sans-serif;letter-spacing:-.022em}
+#close:hover,.group [aria-pressed=true]{background:var(--blue);color:white;box-shadow:none}
+.group [aria-pressed=true]:enabled:hover{color:white;background:#00008c}
+#readout{font-family:AxBig,sans-serif;font-size:clamp(46px,10vw,62px);letter-spacing:-.02em}
+.stats dd{font:700 38px/1.15 AxBig,sans-serif;letter-spacing:-.02em}
+
 </style>
 <button id="badge" hidden aria-label="Otevřít časovač"></button>
 <div id="notice" role="status"></div>
