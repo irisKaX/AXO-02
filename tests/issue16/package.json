@@ -1,0 +1,10 @@
+{
+  "name": "axo-issue16-inspector-contract",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node run.mjs",
+    "verify": "node verify.mjs"
+  },
+  "devDependencies": { "playwright": "1.66.1" }
+}
