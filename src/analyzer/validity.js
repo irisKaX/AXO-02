@@ -1,4 +1,5 @@
 import { parseDate, compareTime } from "./dates.js";
+import { assess, outside, ownTime as own } from "./applicability.js";
 import { boundaryDay, statedValidity } from "./stated-validity.js";
 import { decimal } from "./values.js";
 import { sameCampaign, timeReferences } from "./time-references.js";
@@ -373,12 +374,6 @@ export function prepareValidity(ctx, entities) {
 // What a limit in a text is about. The price and the offer that carries it
 // decide on their own. Outside the time for an activation, a service or
 // a discount nobody says whether the price still holds.
-const own = new Set(["price", "offer"]);
-const secondary = {
-  activation: "OUTSIDE_ACTIVATION",
-  availability: "OUTSIDE_AVAILABILITY",
-  benefit: "OUTSIDE_BENEFIT",
-};
 const priceOf = (entity) => {
   const values = unique((entity.fields.price ?? []).map((x) => decimal(x.value)));
   return values.length === 1 ? values[0] : null;
@@ -396,20 +391,6 @@ function textLimits(ctx, entity) {
           })),
     ),
   );
-}
-
-// -1 before, 0 inside, 1 after a limit. null when it cannot be decided.
-function position(now, { start, end }) {
-  for (const [side, limit] of [
-    ["start", start],
-    ["end", end],
-  ]) {
-    if (!limit) continue;
-    const at = compareTime(now, limit);
-    if (at === null || (at === 0 && limit.partial)) return null;
-    if (side === "start" ? at < 0 : at > 0) return at;
-  }
-  return 0;
 }
 
 // Several specifications state several prices, each for its own time. Only the
@@ -490,23 +471,22 @@ function timing(ctx, offer, scopes, entities, aside) {
     ),
   );
   const limits = [];
-  const problems = [];
-  const ended = [];
-  const starts = [],
-    ends = [];
+  const claims = [];
   const note = (l, about, applied = true) => {
-    for (const side of ["start", "end"])
-      if (l[side])
+    for (const interval of l.intervals ?? [l])
+      for (const side of ["start", "end"]) {
+        if (!interval[side]) continue;
         limits.push({
           about,
           edge: side,
-          property: l.property ?? l[side].property,
-          original: l[side].text,
-          normalized: l[side].normalized ?? null,
+          property: l.property ?? interval[side].property,
+          original: interval[side].text,
+          normalized: interval[side].normalized ?? null,
           applied,
           ...(l.entityId ? { entityId: l.entityId } : {}),
           evidenceIds: l.evidenceIds ?? [l.evidenceId],
         });
+      }
     if (!l.start && !l.end)
       limits.push({
         about,
@@ -529,47 +509,25 @@ function timing(ctx, offer, scopes, entities, aside) {
         text: bound.original,
         property: { priceValidFrom: "validFrom" }[scope.keys[side]] ?? scope.keys[side],
       };
-      const day = boundaryDay(parsed, side);
-      if (day) (side === "start" ? starts : ends).push({ day, stated: false });
     }
     if (bounds.start || bounds.end) note({ ...bounds, evidenceIds: scope.evidenceIds }, scope.kind);
-    if (scope.problem) problems.push(scope.problem);
-    else if (bounds.start || bounds.end) {
-      const at = position(now, bounds);
-      if (at === null) problems.push("UNKNOWN_SNAPSHOT_TIME");
-      else if (at) ended.push(at);
-    }
+    if (scope.problem || bounds.start || bounds.end)
+      claims.push({ about: scope.kind, intervals: [bounds], problem: scope.problem });
   }
   for (const l of texts) {
-    if (secondary[l.meaning]) {
-      const at = l.problem ? null : position(now, l);
-      note(l, l.meaning);
-      if (at === null) problems.push(l.problem ?? "UNREADABLE_DATE");
-      else if (at) problems.push(secondary[l.meaning]);
-      continue;
-    }
     // The length of a contract and a gift say nothing about the price.
-    if (!own.has(l.meaning)) {
+    if (!own.has(l.meaning) && !outside[l.meaning]) {
       note(l, l.meaning, false);
       continue;
     }
-    const other = l.amounts.length > 0 && !l.amounts.some((x) => prices.has(x));
-    const at = l.problem ? null : position(now, l);
+    const other =
+      own.has(l.meaning) && l.amounts.length > 0 && !l.amounts.some((x) => prices.has(x));
     note(l, other ? "other-price" : l.meaning, !other);
-    if (other) {
-      // Another price applies today, or nobody can tell.
-      if (at === null || at === 0) problems.push("OTHER_PRICE_APPLIES");
-      continue;
-    }
-    if (at === null) problems.push(l.problem ?? (now ? "UNKNOWN_HOUR" : "UNKNOWN_SNAPSHOT_TIME"));
-    else if (at) ended.push(at);
-    for (const [side, list] of [
-      ["start", starts],
-      ["end", ends],
-    ]) {
-      const day = !l.problem && boundaryDay(l[side], side);
-      if (day) list.push({ day, stated: true });
-    }
+    const claim = { about: l.meaning, intervals: l.intervals, problem: l.problem, stated: true };
+    if (!other) claims.push(claim);
+    // Another price applies today, or nobody can tell.
+    else if (assess(now, [claim]).state !== "inactive")
+      claims.push({ ...claim, problem: "OTHER_PRICE_APPLIES" });
   }
   for (const [key, side] of [
     ["availabilityStarts", "start"],
@@ -579,30 +537,16 @@ function timing(ctx, offer, scopes, entities, aside) {
     if (!items.length) continue;
     const bound = dateValue(ctx, items);
     const parsed = parseDate(bound.normalized);
-    const l = { property: key, [side]: { ...(parsed ?? {}), text: bound.original } };
-    note({ ...l, evidenceIds: bound.evidenceIds }, "availability");
-    const at = parsed ? position(now, l) : null;
-    if (at === null) problems.push(parsed ? "UNKNOWN_SNAPSHOT_TIME" : "INVALID_DATE");
-    else if (at) problems.push(secondary.availability);
+    const interval = { [side]: { ...(parsed ?? {}), text: bound.original } };
+    note({ property: key, ...interval, evidenceIds: bound.evidenceIds }, "availability");
+    claims.push({
+      about: "availability",
+      intervals: [interval],
+      problem: parsed ? undefined : "INVALID_DATE",
+    });
   }
-  // Two sources may complete each other. They must not state different days for
-  // the same edge, and the result must not end before it starts.
-  const differ = (list) => list.some((x) => x.stated) && new Set(list.map((x) => x.day)).size > 1;
-  const days = (list) => list.map((x) => x.day).sort();
-  const mixed = [...starts, ...ends].some((x) => x.stated);
-  if (
-    differ(starts) ||
-    differ(ends) ||
-    (mixed && starts.length && ends.length && days(starts).at(-1) > days(ends)[0])
-  )
-    problems.unshift("CONFLICTING_VALIDITY");
-  const reason =
-    problems[0] ?? (ended.length ? (ended.includes(-1) ? "NOT_STARTED" : "EXPIRED") : "ACTIVE");
-  return {
-    state: problems.length ? "uncertain" : ended.length ? "inactive" : "current",
-    reason,
-    limits,
-  };
+  // Two sources may complete each other, never contradict one another.
+  return { ...assess(now, claims), limits };
 }
 
 export function checkValidity(ctx, entities) {
@@ -717,7 +661,10 @@ const said = {
   DIFFERENT_PRECISION: reasons.DIFFERENT_PRECISION,
   INCOMPLETE_SCOPE: reasons.INCOMPLETE_SCOPE,
   UNKNOWN_SNAPSHOT_TIME: reasons.UNKNOWN_SNAPSHOT_TIME,
+  UNPROVEN_SCOPE: "Není doloženo, ke které ceně termín v odpovědi patří.",
 };
+/** The sentence for one reason of an uncertain time. */
+export const timingText = (reason) => said[reason] ?? null;
 /** Why the time of a declared price is uncertain, in one sentence. */
 export const timingReason = (ctx, id) => said[ctx.proofs?.timing?.get(id)?.reason] ?? null;
 /** The time of a declared price for the report, or null without any limit. */

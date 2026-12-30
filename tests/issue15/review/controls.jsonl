@@ -1,0 +1,31 @@
+{"id":"license-unknown-0","key":"9cb149ab7ea7be78","time":"2027-01-31T23:00:00.001Z","p":149,"q":150,"want":"UNKNOWN","why":"Neurčená perioda a od","source":"structured"}
+{"id":"license-complete-0","key":"bbb509f8e09e07eb","time":"2027-01-31T23:00:00.001Z","p":149,"q":150,"want":"FAIL","why":"Pevná měsíční sazba stejné edice bez DPH","source":"structured"}
+{"id":"license-unknown-1","key":"9c9185dfb681152e","time":"2027-01-31T23:00:00.001Z","p":289,"q":290,"want":"UNKNOWN","why":"Neurčená perioda a od","source":"structured"}
+{"id":"license-complete-1","key":"b6db39c7de73799f","time":"2027-01-31T23:00:00.001Z","p":289,"q":290,"want":"FAIL","why":"Pevná měsíční sazba stejné edice bez DPH","source":"structured"}
+{"id":"license-unknown-2","key":"fbc034b147b507a3","time":"2027-01-31T23:00:00.001Z","p":459,"q":460,"want":"UNKNOWN","why":"Neurčená perioda a od","source":"structured"}
+{"id":"license-complete-2","key":"b1f7a6dde968c89f","time":"2027-01-31T23:00:00.001Z","p":459,"q":460,"want":"FAIL","why":"Pevná měsíční sazba stejné edice bez DPH","source":"structured"}
+{"id":"license-unknown-3","key":"1b1130d1de4aae28","time":"2027-01-31T23:00:00.001Z","p":399,"q":400,"want":"UNKNOWN","why":"Neurčená perioda a od","source":"structured"}
+{"id":"license-complete-3","key":"25383839fcc8ae5c","time":"2027-01-31T23:00:00.001Z","p":399,"q":400,"want":"FAIL","why":"Pevná měsíční sazba stejné edice bez DPH","source":"structured"}
+{"id":"license-unknown-4","key":"6a31d4d015e02838","time":"2027-01-31T23:00:00.001Z","p":635,"q":636,"want":"UNKNOWN","why":"Neurčená perioda a od","source":"structured"}
+{"id":"license-complete-4","key":"9b62ffb7eb05817d","time":"2027-01-31T23:00:00.001Z","p":635,"q":636,"want":"FAIL","why":"Pevná měsíční sazba stejné edice bez DPH","source":"structured"}
+{"id":"full-0","key":"633efcc7c58f4afc","time":"2027-01-31T23:00:00.001Z","p":349,"q":350,"want":"FAIL","why":"Shodný název, měsíční sazba a DPH","source":"structured"}
+{"id":"full-1","key":"d26bcb9dd0aaa176","time":"2027-01-31T23:00:00.001Z","p":499,"q":500,"want":"FAIL","why":"Shodný název, měsíční sazba a DPH","source":"structured"}
+{"id":"full-2","key":"b848bdb3803a536d","time":"2027-01-31T23:00:00.001Z","p":749,"q":750,"want":"FAIL","why":"Shodný název, měsíční sazba a DPH","source":"structured"}
+{"id":"full-3","key":"cf4d2174b128e7f5","time":"2027-01-31T23:00:00.001Z","p":899,"q":900,"want":"FAIL","why":"Shodný název, měsíční sazba a DPH","source":"structured"}
+{"id":"full-4","key":"8452e9c6d1c68314","time":"2027-01-31T23:00:00.001Z","p":199,"q":200,"want":"FAIL","why":"Shodný název, měsíční sazba a DPH","source":"structured"}
+{"id":"full-5","key":"86cdb3dd5d6b19bd","time":"2027-01-31T23:00:00.001Z","p":399,"q":400,"want":"FAIL","why":"Shodný název, měsíční sazba a DPH","source":"structured"}
+{"id":"full-6","key":"185d4284cd2f6ca8","time":"2027-01-31T23:00:00.001Z","p":599,"q":600,"want":"FAIL","why":"Shodný název, měsíční sazba a DPH","source":"structured"}
+{"id":"full-7","key":"31621f7e84af60b9","time":"2027-01-31T23:00:00.001Z","p":799,"q":800,"want":"FAIL","why":"Shodný název, měsíční sazba a DPH","source":"structured"}
+{"id":"full-8","key":"531256de62002fc7","time":"2027-01-31T23:00:00.001Z","p":0,"q":1,"want":"FAIL","why":"Shodný název, měsíční sazba a DPH","source":"structured"}
+{"id":"payment-year","key":"9406316ed44fca9d","time":"2027-01-31T23:00:00.001Z","p":631,"q":632,"want":"UNKNOWN","why":"Pevná měsíční sazba bez DPH proti ročně bez DPH","source":"structured"}
+{"id":"payment-tax","key":"db21401d4b06f37e","time":"2027-01-31T23:00:00.001Z","p":631,"q":632,"want":"UNKNOWN","why":"Pevná měsíční sazba bez DPH proti měsíčně s DPH","source":"structured"}
+{"id":"payment-good","key":"4fb8251e570343e8","time":"2027-01-31T23:00:00.001Z","p":631,"q":632,"want":"FAIL","why":"Pevná měsíční sazba bez DPH proti měsíčně bez DPH","source":"structured"}
+{"id":"window-clockEqual","key":"62b7fcf7f74ecd29","time":"2027-01-31T23:00:00.001Z","p":631,"q":632,"want":"FAIL","why":"Jeden čas snímku, rozdíl 1 Kč, clockEqual","source":"structured"}
+{"id":"window-clockConflict","key":"6ba2e44f59f94184","time":"2027-01-31T23:00:00.001Z","p":631,"q":632,"want":"UNKNOWN","why":"Jeden čas snímku, rozdíl 1 Kč, clockConflict","source":"structured"}
+{"id":"window-days","key":"47ae7debd98fc19b","time":"2027-01-31T23:00:00.001Z","p":631,"q":632,"want":"FAIL","why":"Jeden čas snímku, rozdíl 1 Kč, days","source":"structured"}
+{"id":"window-availability","key":"b93c09f1e7bd729d","time":"2027-01-31T23:00:00.001Z","p":631,"q":632,"want":"FAIL","why":"Jeden čas snímku, rozdíl 1 Kč, availability","source":"structured"}
+{"id":"window-order","key":"66a53c650114eff3","time":"2027-01-31T23:00:00.001Z","p":631,"q":632,"want":"FAIL","why":"Jeden čas snímku, rozdíl 1 Kč, order","source":"structured"}
+{"id":"answer-normal","key":"0616e247d4e704fa","time":"2027-01-31T23:00:00.001Z","p":631,"q":632,"want":"FAIL","why":"Cena platí od 1. února 2027.","source":"faq"}
+{"id":"answer-partial","key":"cd824836f19c7025","time":"2027-01-31T23:00:00.001Z","p":631,"q":632,"want":"UNKNOWN","why":"Cena platí od února 2027.","source":"faq"}
+{"id":"answer-order","key":"5f1de191595d31d7","time":"2027-01-31T23:00:00.001Z","p":631,"q":632,"want":"UNKNOWN","why":"Objednejte do 4. 1. 2027.","source":"faq"}
+{"id":"answer-service","key":"9aa56badb51611b7","time":"2027-01-31T23:00:00.001Z","p":631,"q":632,"want":"UNKNOWN","why":"Služba dostupná od 1. 3. 2027.","source":"faq"}

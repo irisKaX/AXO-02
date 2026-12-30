@@ -13,7 +13,7 @@ const day = String.raw`\d{4}-\d{2}-\d{2}(?:t[\d:.]*\d(?:z|[+-]\d{2}:?\d{2})?)?|\
 const hour = String.raw`(?:,? (?:od |do |v )?(\d{1,2})[:.](\d{2})(?!\d|\.)(?: ?(?:hodin|hod\.?|h)(?!\p{L}))?)?`;
 const lead = String.raw`(?:v (?:období|termínu|době|čase|rozmezí) )?`;
 const until = String.raw`(?:až |nejdéle |nejpozději )?do(?: konce)?(?: dne| data)?`;
-const since = String.raw`(?:od|ode|počínaje|začíná|začátek)(?: dne| data)?`;
+const since = String.raw`(?:od|ode|počínaje|začíná|začátek)(?: dne| dnem| data| datem)?`;
 const edge = String.raw`(?<![\p{L}\d])`;
 const last = String.raw`(?: včetně)?`;
 // "od 1. do 30. 4. 2027", "1. 2. – 31. 3. 2027", "od … do …", "od …", "do …".
@@ -114,12 +114,31 @@ export function calendarIn(value) {
 // is about the price, "cena při aktivaci" about the time of the activation.
 const subject = String.raw`(?<activation>aktiv\p{L}*|objedn\p{L}*|sjedn\p{L}*|uzavř\p{L}*|nákup\p{L}*|(?:za)?koup\p{L}*|poří[dz]\p{L}*|registr\p{L}*|přihl\p{L}*|převod\p{L}*)|(?<price>cen(?:a|y|u|ou|ě)|sazb\p{L}*|částk\p{L}*|paušál\p{L}*)|(?<offer>nabídk\p{L}*|akce|akci|akcí|kampa\p{L}*)|(?<availability>dostupn\p{L}*|k dispozici|prodej\p{L}*|provoz\p{L}*|spuštěn\p{L}*|vysíl\p{L}*|služb\p{L}*)|(?<benefit>čerp\p{L}*|uplatn\p{L}*|využ\p{L}*|výhod\p{L}*|slev\p{L}*|úspor\p{L}*|ušetř\p{L}*)|(?<contract>závaz\p{L}*|smlouv\p{L}*|vázan\p{L}*)|(?<gift>bonus\p{L}*|dár\p{L}*|zdarma|poukaz\p{L}*|soutěž\p{L}*)`;
 const subjects = new RegExp(`(?<!\\p{L})(?:${subject})(?!\\p{L})`, "gu");
+// A clause with a verb of its own is complete. What follows its conjunction has
+// its own subject: "Cena je stálá a bonus získáte do 4. 1." limits the bonus,
+// "cena a bonus platí do 4. 1." limits both.
+const predicate =
+  /(?<!\p{L})(?:je|jsou|bude|budou|zůst\p{L}+|plat(?:í|it)|činí|stojí|\p{L}{3,}(?:áte|íte|ete|eme|íme))(?!\p{L})/u;
+const conjunction = / (?:a|ale|avšak|zatímco|přičemž|ovšem) /gu;
+function lastClause(text) {
+  for (const m of [...text.matchAll(conjunction)].reverse()) {
+    const next = text.slice(m.index + m[0].length);
+    if (predicate.test(text.slice(0, m.index)) && next.search(subjects) >= 0) return next;
+  }
+  return text;
+}
+// "Do 4. 1. získáte k ceně bonus": what one receives is the gift.
+const receiving = /(?<!\p{L})(?:získ|dostan|obdrž|daruj|přidá)\p{L}*/u;
 function meaning(before, after) {
   const read = (text) =>
     [...text.matchAll(subjects)].map((m) => Object.entries(m.groups).find(([, v]) => v)[0]);
-  const ahead = read(before);
+  const clause = lastClause(before);
+  const ahead = read(clause);
+  const behind = read(after);
+  const own = ahead.length ? clause : after;
+  if (receiving.test(own) && (ahead.length ? ahead : behind).includes("gift")) return "gift";
   const strong = ahead.filter((x) => ["activation", "price", "offer"].includes(x));
-  return strong.at(-1) ?? ahead.at(-1) ?? read(after)[0] ?? null;
+  return strong.at(-1) ?? ahead.at(-1) ?? behind[0] ?? null;
 }
 const negated =
   /(?<!\p{L})(?:(?:neplat\p{L}*|není|nelze|nebude)(?!\p{L})|(?:ne|nikoli|kromě|mimo|vyjma|výjimkou)(?: (?:v |pro )?(?:období|termínu|doby|dobu|dny|dnů))? *$)/u;
@@ -131,6 +150,44 @@ const document =
 const amounts =
   /(?<![\d.,])(\d{1,3}(?: \d{3})+|\d+)(?:,(\d{1,2}|[-–]))? ?(?:kč|czk|€|eur)(?!\p{L})/gu;
 const boundary = /[;()!?]|,(?= )|\.(?= |$)| [–—-] | (?=(?:poté|potom|pak|následně)(?!\p{L}))/gu;
+
+// "Od 1. 1. do 31. 1. nebo od 1. 3. do 31. 3.": one price with two intervals. It
+// applies in either of them. Only words that join, and no other price or verb of
+// change behind the last interval, prove it. Anything else stays two statements.
+const joint =
+  /^(?<stop>[\s,;.]*)(?:(?:a|i|či|nebo|anebo|dále|znovu|opět|také|poté|potom|pak|v|cena|platí|bude|platit|období|termínu)(?=[\s,]|$)[\s,]*)*$/u;
+const quiet = /^(?:\s*včetně)?\s*(?:[.;,)!]|$)/u;
+function alternatives(text, limits) {
+  const found = [];
+  for (const l of limits) {
+    const last = found.at(-1);
+    const between = last && text.slice(last.to, l.from);
+    const closed = (x) => x.intervals.every((i) => i.start && i.end);
+    const a = last?.intervals.at(-1),
+      [b] = l.intervals;
+    const apart =
+      !!last &&
+      !last.problem &&
+      !l.problem &&
+      a.end &&
+      b.start &&
+      boundaryDay(b.start, "start") > boundaryDay(a.end, "end");
+    const joins =
+      apart &&
+      joint.test(between) &&
+      (!/[.;]/u.test(between) || (closed(last) && closed(l))) &&
+      last.meaning === l.meaning &&
+      quiet.test(text.slice(l.to));
+    if (joins) {
+      last.intervals.push(...l.intervals);
+      last.end = l.end;
+      last.amounts = [...new Set([...last.amounts, ...l.amounts])];
+      last.text = text.slice(last.from, l.to);
+      last.to = l.to;
+    } else found.push({ ...l, intervals: [...l.intervals] });
+  }
+  return found;
+}
 
 const glue =
   /(?:[,:]? ?(?<!\p{L})(?:a |která |který |je |s )?(?:plat(?:í|nost|nosti|ná|né|ný|it)|účinn\p{L}*)(?: (?:pouze|jen))?(?: (?:v|na))?:?) ?$/u;
@@ -179,6 +236,7 @@ export function statedValidity(value) {
       meaning: sense,
       start: f.start,
       end: f.end,
+      intervals: [{ start: f.start, end: f.end }],
       problem: negated.test(before)
         ? "UNSUPPORTED_CONDITION"
         : (f.problem ?? f.start?.problem ?? f.end?.problem),
@@ -186,8 +244,11 @@ export function statedValidity(value) {
         decimal(m[1].replaceAll(" ", "") + (/^\d+$/u.test(m[2] ?? "") ? "." + m[2] : "")),
       ),
       text: f.text,
+      from: f.index,
+      to: f.index + f.length,
     });
   }
+  const joined = alternatives(text, limits);
   let rest = "",
     position = 0;
   for (const f of found) {
@@ -200,5 +261,5 @@ export function statedValidity(value) {
     .replace(/(?: [–—-]| ?[,;:])+ ?$/u, "")
     .replace(/ ([,.;)])/gu, "$1")
     .trim();
-  return { rest, limits };
+  return { rest, limits: joined };
 }
