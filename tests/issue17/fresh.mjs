@@ -52,7 +52,9 @@ data("hours: from eight to twenty", (q) => offer("měsíčně", q, { validFrom: 
 data("hours: another zone for the same instants", (q) => offer("měsíčně", q, { validFrom: "2027-02-01T02:00:00-05:00", validThrough: "2027-03-01T03:00:00+08:00" }), {
   "2027-02-01T06:59:59.000Z": "FUTURE", "2027-02-01T07:00:00.000Z": "NOW", "2027-02-28T19:00:00.000Z": "NOW", "2027-02-28T19:00:01.000Z": "PAST",
 });
-text("hours: written without a zone", "Cena platí od 1. 2. 2027 8:00 do 28. 2. 2027 20:00.", { mid: "UNKNOWN" });
+// First written as UNKNOWN for the middle of February. That was wrong: no zone
+// moves the 15th out of the interval. Only the two days of the edges stay open.
+text("hours: written without a zone", "Cena platí od 1. 2. 2027 8:00 do 28. 2. 2027 20:00.", { jan: "FUTURE", feb: "UNKNOWN", mid: "NOW", feb28: "UNKNOWN", mar: "PAST" });
 data("a last day in the field", (q) => offer("měsíčně", q, { priceValidUntil: "2027-02-28" }), { feb28: "NOW", mar: "PAST" });
 text("a named weekday and včetně", "Tato cena je platná do neděle 28. 2. 2027 včetně.", { feb: "NOW", feb28: "NOW", mar: "PAST" });
 text("a month without days", "Cena platí v únoru 2027.", { jan: "UNKNOWN", mid: "UNKNOWN" });
@@ -107,7 +109,11 @@ for (const [id, description] of Object.entries({
 data("same amount: two offers that differ in their number", (q) => [offer("měsíčně", q, { sku: "a1" }), offer("měsíčně", q, { sku: "b2" })], { feb: "UNKNOWN" });
 data("same amount: one of them for students", (q) => [offer("měsíčně", q), offer("měsíčně", q, { description: "Pouze pro studenty." })], { feb: "NOW" });
 data("same amount: a fee once", (q) => [offer("měsíčně", q), offer("jednorázový aktivační poplatek", P)], { feb: "NOW" });
-data("same amount: another product", (q) => [offer("Skála – měsíčně", P), offer("Vřes – měsíčně", q)], { feb: "NOW" });
+// First written as NOW. The page of that case declares "Skála" among the offers of
+// "Vřes", so its data contradict themselves and nothing can be said. The case that
+// was meant has a product of its own for each name.
+data("same amount: a foreign offer in the same product", (q) => [offer("Skála – měsíčně", P), offer("Vřes – měsíčně", q)], { feb: "UNKNOWN" });
+check("same amount: another product", (q) => [heath(), ld("Skála", offer("Skála – měsíčně", P)) + ld("Vřes", offer("Vřes – měsíčně", q))], { feb: "NOW" });
 data("same amount: a copy of the same offer", (q) => [offer("měsíčně", q), offer("měsíčně", q)], { feb: "NOW" });
 
 // Oneplay: the card says 199, 249 is announced for February.
@@ -128,3 +134,25 @@ for (const place of ["an answer", "the data", "both"])
       }
     }
   });
+
+// Second round, written after the first run, around the errors that it found.
+text("an end by a denial: skončí", "Od 1. 2. 2027 tato nabídka končí.", { jan: "UNKNOWN", feb: "UNKNOWN" });
+text("an end by a denial: přestane platit", "Od 1. 2. 2027 cena přestane platit.", { feb: "UNKNOWN" });
+text("an end and what follows", "Cena platí do 28. 2. 2027, poté končí.", { feb: "NOW", feb28: "NOW", mar: "PAST" });
+text("a named weekday at the start", "Cena platí od pondělí 1. 2. 2027.", { jan: "FUTURE", feb: "NOW" });
+text("a weekday alone", "Cena platí do neděle.", { feb: "UNKNOWN" });
+text("condition: in the case of", "Cena platí v případě sjednání na dva roky.", { feb: "UNKNOWN" });
+text("condition: with an order", "Cena platí při objednání přes aplikaci.", { feb: "UNKNOWN" });
+text("condition: from an age", "Pouze pro zákazníky od 60 let.", { feb: "UNKNOWN" });
+text("no condition: how it is ordered", "Cena platí při objednání.", { feb: "NOW" });
+text("no condition: a gift with an activation", "Při aktivaci získáte dárek.", { feb: "NOW" });
+text("no condition: what the service offers", "Tarif při cestách funguje v celé EU.", { feb: "NOW" });
+check("condition: the card repeats it", (q) => [card("<p>Platí pouze pro zákazníky do 26 let</p>" + monthly(P), "Vřes"), ld("Vřes", offer("měsíčně", q, { description: "Pouze pro zákazníky do 26 let." }))], { feb: "NOW" });
+answer("a condition above the list", (q) => `<p>Pouze pro studenty:</p><p>${line(q)}</p>`, { feb: "OPEN" });
+answer("a condition of another list", (q) => `<p>Pouze pro studenty:</p><p>${line(400, "Skála")}</p><p>Pro všechny:</p><p>${line(q)}</p>`, { feb: "NOW" });
+answer("a condition of another tariff", (q) => `<p>${line(400, "Skála")} jen pro studenty</p><p>${line(q)}</p>`, { feb: "NOW" });
+data("a restricted offer is the only one", (q) => offer("měsíčně", q, { description: "Pouze pro studenty." }), { feb: "UNKNOWN" });
+check("a fee on both sides", (q) => [card(box(`${P} Kč`, "jednorázově za aktivaci"), "Vřes"), ld("Vřes", offer("měsíčně", 999), offer("jednorázový aktivační poplatek", q))], { feb: "MISSING" }); // a single payment is no current price of the card
+check("tax: only the card says bez DPH", (q) => [heath(box(`${P} Kč / měsíc`, "bez DPH")), ld("Vřes", offer("měsíčně", q))], { feb: "UNKNOWN" });
+check("tax: both say bez DPH", (q) => [heath(box(`${P} Kč / měsíc`, "bez DPH")), ld("Vřes", offer("měsíčně bez DPH", q))], { feb: "NOW" });
+check("tax: with and without", (q) => [heath(box(`${P} Kč / měsíc`, "bez DPH")), ld("Vřes", offer("měsíčně s DPH", q))], { feb: "UNKNOWN" });

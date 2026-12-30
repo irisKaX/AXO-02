@@ -132,3 +132,11 @@ export function withoutGift(text) {
   const rest = text.replace(gift, " ").trim();
   return /\p{L}/u.test(rest) ? rest : text;
 }
+
+const taxWords = /(?:ceny? )?(?:bez|s|vč\.?|včetně) dph/gu;
+/** What a label says besides the tax and the unit. Empty: nothing. */
+export function withoutUnits(text) {
+  let rest = clean(text).replace(taxWords, " ");
+  for (const [, pattern] of counted) rest = rest.replace(pattern, " ");
+  return rest.replace(/[\s,.;:()|/·–—-]+/gu, " ").trim();
+}

@@ -10,7 +10,7 @@ const names =
   "leden|únor|březen|duben|květen|červen|červenec|srpen|říjen|listopad|prosinec";
 const located = "lednu|únoru|březnu|dubnu|květnu|červnu|červenci|srpnu|říjnu|prosinci";
 const day = String.raw`\d{4}-\d{2}-\d{2}(?:t[\d:.]*\d(?:z|[+-]\d{2}:?\d{2})?)?|\d{1,2}\. ?(?:\d{1,2}\.|(?:${names})(?!\p{L}))(?: ?\d{4}(?!\d))?`;
-const hour = String.raw`(?:,? (?:od |do |v )?(\d{1,2})[:.](\d{2})(?!\d|\.)(?: ?(?:hodin|hod\.?|h)(?!\p{L}))?)?`;
+const hour = String.raw`(?:,? (?:od |do |v )?(\d{1,2})[:.](\d{2})(?!\d|\. ?\d)(?: ?(?:hodin|hod\.?|h)(?!\p{L}))?)?`;
 const lead = String.raw`(?:v (?:období|termínu|době|čase|rozmezí) )?`;
 const until = String.raw`(?:až |nejdéle |nejpozději )?do(?: konce)?(?: dne| data)?`;
 const since = String.raw`(?:od|ode|počínaje|začíná|začátek)(?: dne| dnem| data| datem)?`;
@@ -36,6 +36,10 @@ const loose = new RegExp(
     `|${edge}(?:od|do) (?:(?:konce|začátku|poloviny) )?(?:jara|podzimu|zimy|pondělí|úterý|středy|čtvrtka|pátku|soboty|neděle|vánoc|velikonoc|silvestra|prázdnin|zítřka|zítra|dneška|dnešního|příštího|tohoto|nového roku|konce (?:roku|měsíce|týdne)|${names}(?! \\d))(?!\\p{L})`,
   "gu",
 );
+
+// "Do neděle 28. 2. 2027": the date says it all.
+const weekday =
+  /((?:od|do|ode?\s+dne|dne)\s+)(?:ponděl(?:í|ka)|úter(?:ý|ka)|střed[ay]|čtvrt(?:ek|ka)|pát(?:ek|ku)|sobot[ay]|neděl[ei]),?\s+(?=\d{1,2}\.\s?(?:\d|\p{L}))/giu;
 
 /** The day in Prague that an instant belongs to, as YYYY-MM-DD. */
 function dayOf(ms) {
@@ -144,6 +148,9 @@ const negated =
   /(?<!\p{L})(?:(?:neplat\p{L}*|není|nelze|nebude)(?!\p{L})|(?:ne|nikoli|kromě|mimo|vyjma|výjimkou)(?: (?:v |pro )?(?:období|termínu|doby|dobu|dny|dnů))? *$)/u;
 const about =
   /(?<!\p{L})(?:plat\p{L}*|neplat\p{L}*|cen(?:a|y|u|ou|ě)|nabídk\p{L}*|akc[ei]|účinn\p{L}*|aktiv\p{L}*|objedn\p{L}*)(?!\p{L})/u;
+// "Od 1. 2. už cena neplatí": the day ends the price instead of starting it.
+const ended =
+  /(?<!\p{L})(?:neplat\p{L}*|(?:s|u)?končí|skončila?|zaniká|(?:přestan|přestáv)\p{L}* platit|(?:není|nebude|nejsou|nebudou) (?:\p{L}+ )?(?:platn|dostupn|v platnosti|k dispozici)\p{L}*)(?!\p{L})/u;
 // The date of a document is no limit of a price.
 const document =
   /(?:vydan\p{L}*|vydán\p{L}*|aktualizov\p{L}*|aktualizace|ze dne|zveřejněn\p{L}*|stav k)[^\p{L}]*$/u;
@@ -210,7 +217,7 @@ const glue =
 export function statedValidity(source) {
   if (typeof source !== "string") return { rest: source, limits: [] };
   const value = plain(source);
-  const { text, found } = calendarIn(value);
+  const { text, found } = calendarIn(value.replace(weekday, "$1"));
   if (!found.length) return { rest: value, limits: [] };
   // Dates hold dots and dashes of their own. Cut the sentence without them.
   let masked = text;
@@ -249,9 +256,10 @@ export function statedValidity(source) {
       start: f.start,
       end: f.end,
       intervals: [{ start: f.start, end: f.end }],
-      problem: negated.test(before)
-        ? "UNSUPPORTED_CONDITION"
-        : (f.problem ?? f.start?.problem ?? f.end?.problem),
+      problem:
+        negated.test(before) || (f.start && ended.test(after))
+          ? "UNSUPPORTED_CONDITION"
+          : (f.problem ?? f.start?.problem ?? f.end?.problem),
       amounts: [...whole.matchAll(amounts)].map((m) =>
         decimal(m[1].replaceAll(" ", "") + (/^\d+$/u.test(m[2] ?? "") ? "." + m[2] : "")),
       ),

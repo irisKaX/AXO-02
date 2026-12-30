@@ -7,6 +7,7 @@ import { parseDate } from "./dates.js";
 import { calendarIn, statedValidity } from "./stated-validity.js";
 import { timingText } from "./validity.js";
 import { clean, decimal, nameKey } from "./values.js";
+import { mentioned, restrictionIn } from "./restrictions.js";
 import { incomparable, taxOf, unitOf, withoutGift } from "./terms.js";
 
 // What a customer sees. The price of a card is an observation of its own: it is
@@ -795,6 +796,17 @@ function introduced(ctx, row) {
   return null;
 }
 
+// "Pouze pro studenty:" restricts the prices below it in the same way.
+function restrictionAbove(ctx, row) {
+  const place = answerOf(ctx, row);
+  for (let i = (place?.at ?? 0) - 1; i >= 0; i--) {
+    const { text } = place.lines[i];
+    if (/:$/u.test(text) && !priced(text)) return restrictionIn(text);
+    if (/\?$/u.test(text)) return null;
+  }
+  return null;
+}
+
 const present = /(?:^|[^\p{L}])(?:stávající|současn\p{L}+|aktuáln\p{L}+|nyní|dnes|teď)(?!\p{L})/iu;
 const bygone = /(?:^|[^\p{L}])(?:původní|minul\p{L}+|předchozí|dřívější|dříve)(?!\p{L})/iu;
 
@@ -1008,6 +1020,7 @@ function statedTerms(ctx, row, place, words = wording(ctx, row, row.table?.cellI
     role: once.test(text) ? "one-time" : "current",
     period: column ? { state: "present", normalized: column } : own,
     from: lowest.test(clean(words.before)),
+    restriction: restrictionIn(line) ?? restrictionAbove(ctx, row),
   };
 }
 
@@ -1393,7 +1406,10 @@ function compareAll(ctx, cards) {
         incomparable(
           { ...item, tax: item.variant.tax ?? "included" },
           { ...s, tax: s.tax ?? "included" },
-        ),
+        ) ??
+          (s.restriction && !mentioned(ctx, item.product.cardId, s.restriction, restrictionIn)
+            ? "DIFFERENT_QUALIFICATION"
+            : null),
       ]),
     );
     const now = stated.filter((s) => !barred.get(s));
@@ -1417,6 +1433,11 @@ function compareAll(ctx, cards) {
         reasonCode,
         ...statedValue(s),
         ...(status === "FAIL" ? gap(item, decimal(s.row.amount), s.row.currency) : {}),
+        ...(s.restriction && reasonCode === "DIFFERENT_QUALIFICATION"
+          ? {
+              explanation: `Odpověď uvádí cenu jen za podmínky („${s.restriction.trim().slice(0, 80)}“), karta ji neuvádí.`,
+            }
+          : {}),
         ...(reasonCode === "UNCERTAIN_VALIDITY" && timingText(s.reason)
           ? { explanation: timingText(s.reason) }
           : {}),
