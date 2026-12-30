@@ -8,11 +8,12 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
           ref: 3fed0475039405519f9ffabd759574a4897ff936
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -23,6 +24,13 @@ jobs:
           curl -fsSL --retry 2 https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-linux64.zip -o /tmp/cft.zip
           unzip -q /tmp/cft.zip -d /tmp/
           export NODE_PATH="$PWD/tests/reference/node_modules"
-          node tests/native/run.mjs --browser /tmp/chrome-linux64/chrome --out /tmp/axo-native.json https://www.o2.cz/osobni/oneplay https://www.o2.cz/osobni/volani/mobilni-tarify
+          npm ci
+          python -m pip install playwright
+          export AXO_CHROMIUM=/tmp/chrome-linux64/chrome
+          ln -s "$AXO_CHROMIUM" /tmp/chrome-linux64/chromium
+          export PATH="/tmp/chrome-linux64:$PATH"
+          npm run check:final -- --offline --out /tmp/axo
       - if: always()
-        run: cat /tmp/axo-native.json
+        run: |
+          cat /tmp/axo/final.json
+          for f in /tmp/axo/*.log; do echo "$f"; tail -n 10 "$f" | cut -c1-220; done
