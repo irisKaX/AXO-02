@@ -22,6 +22,7 @@ jobs:
           npm install --ignore-scripts --no-package-lock --prefix tests/reference
           curl -fsSL --retry 2 https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-linux64.zip -o /tmp/cft.zip
           unzip -q /tmp/cft.zip -d /tmp/
+          export NODE_PATH="$PWD/tests/reference/node_modules"
           node tests/native/run.mjs --browser /tmp/chrome-linux64/chrome --out /tmp/axo-native.json https://www.o2.cz/osobni/oneplay https://www.o2.cz/osobni/volani/mobilni-tarify
       - if: always()
         run: cat /tmp/axo-native.json
