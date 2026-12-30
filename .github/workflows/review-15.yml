@@ -1,4 +1,4 @@
-name: AXO 15 visible price regions
+name: AXO 15 native action after navigation
 on:
   push:
     branches: [codex/review-15-4bf61ec]
@@ -9,10 +9,6 @@ jobs:
   views:
     runs-on: ubuntu-latest
     timeout-minutes: 23
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,11 +24,11 @@ jobs:
           unzip -q /tmp/cft.zip -d /tmp/
           export AXO_CHROMIUM=/tmp/chrome-linux64/chrome
           "$AXO_CHROMIUM" --version
-          node reviews/issue-15-4bf61ec/web.mjs ${{ matrix.part }}
+          node reviews/issue-15-4bf61ec/chrome.mjs
       - uses: actions/upload-artifact@v4
         with:
-          name: safe-${{ matrix.part }}
-          path: out/web-*.json
+          name: safe-chrome
+          path: out/
           retention-days: 3
           if-no-files-found: error
   record:
@@ -46,18 +42,23 @@ jobs:
           ref: codex/review-15-4bf61ec
       - uses: actions/download-artifact@v4
         with:
-          pattern: safe-*
+          pattern: safe-chrome
           merge-multiple: true
           path: /tmp/safe
       - run: |
           dest=reviews/issue-15-4bf61ec/evidence
           mkdir -p "$dest"
-          for p in 0 1 2; do
-            jq -e 'type=="array" and length>0' "/tmp/safe/web-$p.json" >/dev/null
-            cp "/tmp/safe/web-$p.json" "$dest/web-$p.json"
-            git add -- "$dest/web-$p.json"
+          jq -e '.checks|length>0' /tmp/safe/chrome.json >/dev/null
+          cp /tmp/safe/chrome.json "$dest/"
+          git add -- "$dest/chrome.json"
+          for image in /tmp/safe/*.png; do
+            test -f "$image" || continue
+            base=$(basename "$image")
+            [[ "$base" =~ ^(status|panel|tabs|detail1|detail3|price)-[0-9]+\.png$ ]] || exit 1
+            cp "$image" "$dest/$base"
+            git add -- "$dest/$base"
           done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Review 15: public price measurements, run $GITHUB_RUN_ID"
+          git commit -m "Review 15: public extension evidence, run $GITHUB_RUN_ID"
           git push origin HEAD:refs/heads/codex/review-15-4bf61ec

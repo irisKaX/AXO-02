@@ -27,20 +27,24 @@ const data={digest,distribution:execFileSync(path,['--version'],{encoding:'utf8'
 const wait=async panel=>panel.waitForFunction(()=>/Hotovo|Částečně|selhala/.test(document.querySelector('#status')?.innerText??''),null,{timeout:35000});
 const status=async panel=>({ok:await panel.locator('#status p').first().innerText().then(s=>s.includes('Hotovo')),counts:await panel.locator('nav button').allInnerTexts().then(ts=>ts.map(t=>Number(t.match(/\d+/)?.[0])))});
 let switched=false,answered=false,other;
+const pathOnly=value=>value.split(/[?#]/)[0].replace(/\/$/,'');
 async function alternate(page,kind){
  const target=await page.evaluateHandle(kind=>{
   const options=kind==='faq'?'.d3-faq__question button, .d3-faq__question__inner, .d3-faq__question [aria-expanded], .d3-faq summary':
    '[role="tab"],button[role="switch"],.d3-tabs button,.d3-switch button,.d3-tab__header button,button';
   for(const el of document.querySelectorAll(options)){
    if(el.closest('a,form,nav,header,footer,dialog')||!el.checkVisibility({opacityProperty:true,visibilityProperty:true})||!el.offsetWidth)continue;
-   if(kind==='faq'){if(el.getAttribute('aria-expanded')!=='true')return el;continue}
-   if(el.closest('.d3-faq')||el.getAttribute('aria-selected')==='true'||el.matches('.active, [disabled]'))continue;
-   const safe=/^(?:s |v |bez )?o[2₂] spolu$|^samostatně$|^bez dph$|^s dph$|^měsíčně$|^ročně$|^pro jednotlivce$|^pro rodinu$|^\d+ (?:gb|mb\/s)$|^pro nové zákazníky$|^pro stávající zákazníky$/i;
-   if(safe.test(el.innerText?.trim())||el.matches('[role="tab"][aria-controls]'))return el;
+   if(kind==='faq'){
+    const q=el.closest('.d3-faq__question');
+    const topic=q?.querySelector('.d3-faq__question__inner')?.innerText||'';
+    if(q&&q.querySelector('.d3-faq__question__content')?.offsetHeight===0&&(!location.pathname.endsWith('/oneplay')||/cen|zdraž|2027/i.test(topic)))return el;
+    continue;
+   }
+   if(el.matches('button.d3-tariff__switch:not(.d3-tariff__switch--active),button.d3-switcher__btn:not(.d3-switcher__btn--active)'))return el;
   }
  },kind);
  const el=target.asElement();if(!el)return null;
- const state=()=>el.evaluate(e=>[e.getAttribute('aria-expanded'),e.getAttribute('aria-selected'),e.getAttribute('aria-checked'),e.className,e.closest('details')?.open]).catch(()=>[]);
+ const state=()=>el.evaluate(e=>[e.getAttribute('aria-expanded'),e.getAttribute('aria-selected'),e.getAttribute('aria-checked'),e.className,e.closest('details')?.open,e.closest('.d3-faq__question')?.querySelector('.d3-faq__question__content')?.offsetHeight]).catch(()=>[]);
  const start=await state();
  await el.click({timeout:2200});
  await page.waitForTimeout(1200);
@@ -66,10 +70,10 @@ try{
    await cdp.send('Extensions.triggerAction',{id,targetId:target.targetId});
    panel=await created;await wait(panel);
    const tabId=Number(new URL(panel.url()).hash.slice(1));assert(tabId>0);
-   const right=async()=>await panel.locator('#status h2').innerText()===job.url;
+   const right=async()=>pathOnly(await panel.locator('#status h2').innerText())===job.url;
    assert(await right());t.first={...await status(panel),amounts:initial.amounts};assert(t.first.ok);
    if(other){
-    t.isolated=await other.panel.locator('#status h2').innerText()===other.url&&other.tabId!==tabId;
+    t.isolated=pathOnly(await other.panel.locator('#status h2').innerText())===other.url&&other.tabId!==tabId;
     await other.panel.close();await other.tab.close();other=null;
    }
    // Read the *actual* frame at the existing call site, without replacing an API or changing the ZIP.
@@ -77,7 +81,7 @@ try{
    await debug.send('Debugger.enable');
    await debug.send('Debugger.setBreakpointByUrl',{url:'chrome-extension://'+id+'/ui.js',lineNumber:line});
    const scan=async phase=>{
-    step=phase;assert.equal(tab.url(),job.url);
+    step=phase+'-path';assert.equal(pathOnly(tab.url()),job.url);
     const ref=await inspect(tab,job);
     let resolve;const captured=new Promise(r=>resolve=r);
     debug.once('Debugger.paused',async e=>{
@@ -88,29 +92,41 @@ try{
     let timer;
     await panel.bringToFront();await panel.locator('#reload').click({timeout:8000});
     const s=await Promise.race([captured,new Promise(r=>timer=setTimeout(()=>r(null),16000))]);clearTimeout(timer);
-    assert(s&&s.version==='1.1.7'&&s.url===job.url&&!s.errors.length);
+    step=phase+'-frame';assert(s&&s.version==='1.1.7');
+    step=phase+'-source';assert(pathOnly(s.url)===job.url);
+    step=phase+'-errors';assert(!s.errors.length);
+    step=phase+'-panel';
     await wait(panel);assert(await right());const ui=await status(panel);
     assert(ui.ok);
     const counts=['meta','blocks','headings','links','images'].map(k=>s[k].filter(x=>x.path).length);
     assert.deepEqual(ui.counts,counts);
-    const row={phase,ref,ui,...both(s,job,'desktop')};t.checks.push(row);
+    const row={phase,ref,ui,fragment:tab.url().includes("#"),...both(s,job,'desktop')};t.checks.push(row);
     return row;
    };
    await tab.bringToFront();await settle(tab);const ready=await scan('settled');
    step='screenshots';
+   await panel.locator('nav button').nth(1).click();
+   await panel.locator('section > details > summary').first().waitFor();
+   const texts=await panel.locator('section > details > summary').allInnerTexts();
+   if(texts.length>=4&&texts.slice(0,4).every(t=>/^(Texty a ceny|Původ cen|Další skryté texty|Odpovědi) · [0-9 ()a-zá-ž]+$/iu.test(t))){
+    for(const n of [1,3])await panel.locator('section > details > summary').nth(n).screenshot({path:out+'/detail'+n+'-'+i+'.png',timeout:4500}).catch(()=>{});
+   }
    const header=panel.locator('#status h2');
    if(await right())await header.screenshot({path:out+'/panel-'+i+'.png',timeout:6000});
    await panel.locator('nav').screenshot({path:out+'/tabs-'+i+'.png',timeout:6000});
    await panel.locator('#status p').first().screenshot({path:out+'/status-'+i+'.png',timeout:6000});
+   await tab.bringToFront();
+   const price=tab.locator('.d3-tariff strong:visible,.d3-tariff__price-comparison__box:visible').filter({hasText:/^\s*(?:od\s*)?\d[\s\d]*Kč(?:\s*\/\s*měsíc)?\s*$/iu}).first();
+   if(await price.count()&&/^\s*(?:od\s*)?[\d\s]{1,9}Kč(?:\s*\/\s*měsíc)?\s*$/iu.test(await price.innerText()))await price.screenshot({path:out+'/price-'+i+'.png',timeout:3500}).catch(()=>{});
    for(const kind of ['faq','variant']){
-    if(kind==='faq'?answered:switched)continue;
+    if(kind==='faq'?answered:!([3,12].includes(i)))continue;
     await tab.bringToFront();const changed=await alternate(tab,kind).catch(()=>null);
     if(changed===null)continue;
     const updated=await scan(kind);
     updated.stateChanged=changed;
     updated.pricesChanged=JSON.stringify(ready.ref.amounts)!==JSON.stringify(updated.ref.amounts);
     if(kind==='faq')answered=changed||ready.ref.faq[1]!==updated.ref.faq[1];
-    if(kind==='variant')switched=updated.pricesChanged;
+    if(kind==='variant')switched||=changed&&updated.pricesChanged;
    }
    if(i===0||i===2||i===3||i===70){
     step='reload';await tab.bringToFront();await tab.reload({waitUntil:'domcontentloaded',timeout:40000});await settle(tab);
@@ -119,7 +135,7 @@ try{
    await debug.detach();
    t.complete=true;
    other={tab,panel,url:job.url,tabId};
-  }catch(e){t.blocked=step;t.error=e.name;if(smoke)console.error(e.message.slice(0,200));await panel?.close().catch(()=>{});await tab.close().catch(()=>{});}
+  }catch(e){t.blocked=step;t.error=e.name;t.line=Number(e.stack?.match(/chrome.mjs:(\d+):/)?.[1]);if(smoke)console.error(e.message.slice(0,200));await panel?.close().catch(()=>{});await tab.close().catch(()=>{});}
   console.log('::notice title=Chrome '+i+'::'+JSON.stringify({result:t.blocked??'OK',reads:t.checks.length,answered,switched}));
  }
  data.after=await grants();data.answered=answered;data.switched=switched;
