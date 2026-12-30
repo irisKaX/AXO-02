@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - prototypes/AXO-prototyp-27.html
+      - katalog/index.html
       - .github/workflows/axo-pages.yml
   workflow_dispatch:
 
@@ -23,13 +24,16 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Prepare only the standalone prototype
+      - name: Prepare the standalone prototype and catalogue
         run: |
           file=prototypes/AXO-prototyp-27.html
           test -s "$file" && test ! -L "$file" || exit 1
           mkdir -p "$RUNNER_TEMP/site/prototypes"
           cp "$file" "$RUNNER_TEMP/site/index.html"
           cp "$file" "$RUNNER_TEMP/site/$file"
+          test -s katalog/index.html && test ! -L katalog/index.html || exit 1
+          mkdir -p "$RUNNER_TEMP/site/katalog"
+          cp katalog/index.html "$RUNNER_TEMP/site/katalog/index.html"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/site
