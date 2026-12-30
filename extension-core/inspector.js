@@ -4246,7 +4246,7 @@ function compareBasis(ctx, { product, prices, structured, pairs, findHTML, mode:
 }
 
 // src/analyzer/restrictions.js
-var restriction = new RegExp("(?<!\\p{L})(?:(?:pouze|jen|výhradně) (?:pro|při|ve?|se?|o|na) (?!nov|stávající|\\d+ (?!měs|rok|let|dn|týd)|prvn|(?:rámci |balíčku |balíčkem )*o2 spolu|dph)|o víkendech|ve všední|pokud |při splnění|za předpokladu|v případě|podmín(?:kou|ky|ek) |(?<=(?<!\\p{L})(?:cena|platí|nabídka)(?: \\p{L}+){0,3} )při (?!(?:objedn|aktiv|sjedn|nákup|koup|registr)\\p{L}*\\s*(?:[.,;]|$)))[^.;!?]*", "u");
+var restriction = new RegExp("(?<!\\p{L})(?:(?:pouze|jen|výhradně) (?:pro|při|ve?|se?|o|na) (?!nov|stávající|\\d+ (?!měs|rok|let|dn|týd)|prvn|(?:rámci |balíčku |balíčkem )*o2 spolu|dph)|o víkendech|ve všední|pokud |při splnění|za předpokladu|v případě|podmín(?:kou|ky|ek) |(?<=(?<!\\p{L})platí(?: \\p{L}+){0,3} )při (?!(?:objedn|aktiv|sjedn|nákup|koup|registr)\\p{L}*\\s*(?:[.,;]|$)))[^.;!?]*", "u");
 var restrictionIn = (text2) => typeof text2 === "string" ? restriction.exec(clean(text2))?.[0] ?? null : null;
 var stems = (text2) => text2.split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2 || /\d/u.test(w)).map((w) => /\d/u.test(w) ? w : w.slice(0, 6));
 function mentioned(ctx, cardId, wanted, form) {

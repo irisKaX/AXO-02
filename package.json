@@ -12,7 +12,10 @@
     "check:issue14": "node --test tests/issue14/validity.mjs tests/issue14/coverage.mjs",
     "check:issue15": "node --test tests/issue15/new.mjs && node tests/issue15/replay.mjs --list",
     "check:issue17": "node --test tests/issue17/fresh.mjs",
-    "check:interface": "node --test tests/inspector/contract.mjs",
+    "build:core": "node build-core.mjs",
+    "package:core": "python tests/package-core.py",
+    "check:interface": "node --test tests/inspector/contract.mjs tests/inspector/session.mjs",
+    "check:core": "node build-core.mjs --check && npm run check:interface && npm run package:core && node tests/native/core.mjs --from extension-core && node tests/native/core.mjs --from AXO-1.2.0-test.1.zip",
     "check:final": "node final.mjs",
     "check:package": "python tests/package.py && python tests/check.py --zip && node tests/native/run.mjs"
   },

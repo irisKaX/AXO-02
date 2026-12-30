@@ -5,7 +5,7 @@ import { clean } from "./values.js";
 // Structured data and answers on the page ask here. New and existing customers and
 // O2 Spolu are variants and are read elsewhere.
 const restriction =
-  /(?<!\p{L})(?:(?:pouze|jen|výhradně) (?:pro|při|ve?|se?|o|na) (?!nov|stávající|\d+ (?!měs|rok|let|dn|týd)|prvn|(?:rámci |balíčku |balíčkem )*o2 spolu|dph)|o víkendech|ve všední|pokud |při splnění|za předpokladu|v případě|podmín(?:kou|ky|ek) |(?<=(?<!\p{L})(?:cena|platí|nabídka)(?: \p{L}+){0,3} )při (?!(?:objedn|aktiv|sjedn|nákup|koup|registr)\p{L}*\s*(?:[.,;]|$)))[^.;!?]*/u;
+  /(?<!\p{L})(?:(?:pouze|jen|výhradně) (?:pro|při|ve?|se?|o|na) (?!nov|stávající|\d+ (?!měs|rok|let|dn|týd)|prvn|(?:rámci |balíčku |balíčkem )*o2 spolu|dph)|o víkendech|ve všední|pokud |při splnění|za předpokladu|v případě|podmín(?:kou|ky|ek) |(?<=(?<!\p{L})platí(?: \p{L}+){0,3} )při (?!(?:objedn|aktiv|sjedn|nákup|koup|registr)\p{L}*\s*(?:[.,;]|$)))[^.;!?]*/u;
 export const restrictionIn = (text) =>
   typeof text === "string" ? (restriction.exec(clean(text))?.[0] ?? null) : null;
 

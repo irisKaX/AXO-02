@@ -8,7 +8,7 @@ UI dostává od jádra jeden objekt **stav** a jen ho vykresluje. Samo nic nemě
 | [examples/](examples) | Ukázkové stavy jako JSON, použitelné bez Chromu |
 | [sample.js](sample.js) | Stejné volání jako ostrý modul, ale nad ukázkami |
 
-Ukázky vytvořil skutečný Collector 1.1.7 a Analyzer 1.4.0 ze smyšlené stránky. Mají `example: true` a pevné identifikátory. Ostrá data mají vždy `example: false`. Shodu ukázek s jádrem i schématem hlídá `npm run check:interface`.
+Ukázky vytvořil skutečný Collector 1.1.7 a Analyzer 1.4.1 ze smyšlené stránky. Mají `example: true` a pevné identifikátory. Ostrá data mají vždy `example: false`. Shodu ukázek s jádrem i schématem hlídá `npm run check:interface`.
 
 ## Rychlý začátek bez Chromu
 
