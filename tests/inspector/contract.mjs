@@ -1,0 +1,112 @@
+// The examples of interface/ are what the core gives today, and both obey the schema.
+import assert from "node:assert/strict";
+import { readFile, readdir } from "node:fs/promises";
+import test from "node:test";
+import Ajv from "ajv/dist/2020.js";
+import { analyze } from "../../src/analyzer/index.js";
+import { buildData, INTERFACE_VERSION, pair, SECTIONS } from "../../src/inspector/model.js";
+import { makeState, REASONS, STATUSES } from "../../src/inspector/states.js";
+import { createInspector, examples } from "../../interface/sample.js";
+import { folder, make } from "./examples.mjs";
+
+const json = async (at) => JSON.parse(await readFile(at, "utf8"));
+const schema = await json(new URL("../state.schema.json", folder));
+const valid = new Ajv.default({ strict: true, allowUnionTypes: true }).compile(schema);
+const obeys = (state, name) => assert.ok(valid(state), name + " " + JSON.stringify(valid.errors?.slice(0, 3)));
+const stored = Object.fromEntries(await Promise.all(examples.map(async (n) => [n, await json(new URL(n + ".json", folder))])));
+
+test("every example obeys the schema and every status has one", async () => {
+  for (const [name, state] of Object.entries(stored)) {
+    obeys(state, name);
+    assert.equal(state.example, true);
+    assert.equal(state.interfaceVersion, INTERFACE_VERSION);
+    assert.equal(state.data === null, state.display === "none", name);
+  }
+  assert.deepEqual([...new Set(Object.values(stored).map((s) => s.status))].sort(), [...STATUSES].sort());
+  assert.deepEqual((await readdir(folder)).sort(), examples.map((n) => n + ".json").sort());
+  assert.deepEqual(schema.properties.reason.anyOf[0].properties.code.enum, Object.keys(REASONS));
+  assert.deepEqual(Object.keys(stored.done.data.sections), SECTIONS);
+});
+test("the examples are the output of today's Collector and Analyzer", async () => {
+  assert.deepEqual(JSON.parse(JSON.stringify(await make())), stored);
+});
+test("the example shows a difference with both amounts and the way to both sources", () => {
+  const { sections, evidence, findings } = stored.done.data;
+  const [alfa, beta, gama] = sections.prices.items;
+  assert.deepEqual([alfa.amount, alfa.verdict.state, beta.verdict.state, gama.verdict.state], ["317", "mismatch", "match", "unverified"]);
+  const c = alfa.comparisons.find((x) => x.field === "price");
+  assert.deepEqual([c.declared, c.visible, c.difference], ["324", "317", 7]);
+  const offer = sections.prices.declared.find((o) => o.offerId === c.offerId);
+  assert.equal(evidence[offer.priceEvidenceId].pointer, "/@graph/0/offers/0/price");
+  assert.ok(findings[c.resultId].evidenceIds.some((id) => evidence[id].occurrenceId === alfa.id));
+  assert.deepEqual(offer.comparedWith, [alfa.priceId]);
+  assert.ok(findings[c.resultId].evidenceIds.includes(offer.priceEvidenceId));
+});
+test("every link between items, findings and evidence leads somewhere", () => {
+  for (const name of ["done", "empty", "partial"]) {
+    const { sections, evidence, findings } = stored[name].data;
+    const known = (map, ids) => ids.forEach((id) => assert.ok(map[id], `${name} ${id}`));
+    for (const f of Object.values(findings)) known(evidence, f.evidenceIds);
+    for (const s of Object.values(sections)) {
+      known(findings, s.findingIds);
+      for (const item of s.items) known(findings, item.findingIds ?? []);
+    }
+  }
+});
+test("no example carries a script, an e-mail or a web that is not made up", () => {
+  const text = JSON.stringify(stored);
+  assert.doesNotMatch(text, /@(?!type|context|graph)[a-z]+\.[a-z]|<script/i);
+  for (const [, host] of text.matchAll(/https?:\/\/([^/"\\]+)/g)) assert.match(host, /^(?:www\.o2\.cz|example\.com|schema\.org)$/);
+});
+
+test("a snapshot and a report that do not belong together are refused", async () => {
+  const source = await json(new URL("./fixture.json", import.meta.url));
+  const report = () => structuredClone(analyze({ inputVersion: "1.0", snapshot: structuredClone(source) }));
+  assert.ok(buildData(source, report()));
+  const cases = {
+    "another snapshot": (s) => (s.snapshot.id = "jinysnimekaaaaaaaaaa"),
+    "another document": (s) => (s.snapshot.documentId = "jinydokumentaaaaaaaa"),
+    "another time": (s) => (s.time = "2027-01-15T09:00:01.000Z"),
+    "another producer": (s) => (s.version = "1.1.6"),
+    "a lost price": (s) => s.priceSources.shift(),
+    "a lost node": (s, r) => delete s.nodes[r.evidence.find((e) => e.nodeId).nodeId],
+  };
+  for (const [name, change] of Object.entries(cases)) {
+    const [s, r] = [structuredClone(source), report()];
+    change(s, r);
+    assert.throws(() => pair(s, r), { code: "INCONSISTENT_RESULT" }, name);
+  }
+  const changed = {
+    "an orphan evidence": (r) => r.results[0].evidenceIds.push("e99999"),
+    "an evidence of another snapshot": (r) => (r.evidence[0].snapshotId = "x"),
+    "a price of another place": (r) => (r.visiblePrices[0].sourceId = r.visiblePrices[1].sourceId),
+    "an unknown comparison": (r) => (r.visiblePrices[0].comparisons[0].resultId = "r99999"),
+  };
+  for (const [name, change] of Object.entries(changed)) {
+    const r = report();
+    change(r);
+    assert.throws(() => pair(source, r), { code: "INCONSISTENT_RESULT" }, name);
+  }
+  assert.throws(() => pair(source, { ...source, results: [] }), { code: "UNSUPPORTED_REPORT" });
+  assert.throws(() => pair(source, analyze({ inputVersion: "1.0", snapshot: { ...source, url: "https://example.com/" } })), { code: "UNSUPPORTED_INPUT" });
+});
+test("a state cannot say one thing and carry another", () => {
+  const { data } = stored.done;
+  assert.throws(() => makeState({ status: "loading", data }));
+  assert.throws(() => makeState({ status: "stale", data }));
+  assert.throws(() => makeState({ status: "done", reason: "TIMEOUT", data }));
+  assert.equal(makeState({ status: "done", data }).display, "unconfirmed");
+  assert.equal(makeState({ status: "stale", reason: "CONTENT_CHANGED", data, freshness: {} }).display, "outdated");
+});
+test("the sample inspector has the calls of the real one", async () => {
+  const inspector = createInspector({ load: "done", delay: 5 });
+  const seen = [];
+  const leave = inspector.subscribe((s) => seen.push([s.status, s.requestId]));
+  await Promise.all([inspector.start(), inspector.refresh()]);
+  await inspector.show("stale-content");
+  leave();
+  await inspector.refresh();
+  inspector.stop();
+  assert.deepEqual(seen, [["loading", 2], ["done", 2], ["stale", 3]]);
+  obeys(inspector.getState(), "sample");
+});

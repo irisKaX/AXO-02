@@ -1,0 +1,4255 @@
+{
+ "interfaceVersion": "1.0",
+ "example": true,
+ "sequence": 0,
+ "requestId": 1,
+ "status": "done",
+ "display": "unconfirmed",
+ "reason": null,
+ "can": {
+  "refresh": true,
+  "reopenFromIcon": false
+ },
+ "freshness": {
+  "state": "unknown",
+  "reason": "SOURCE_NOT_RESPONDING",
+  "areas": [],
+  "checkedAt": "2027-01-15T09:00:00.000Z",
+  "since": null
+ },
+ "source": {
+  "tabId": 1,
+  "url": "https://www.o2.cz/osobni/ukazka",
+  "title": "Tarify Alfa",
+  "collectedAt": "2027-01-15T09:00:00.000Z"
+ },
+ "identity": {
+  "snapshotId": "ukazkovysnimekaaaaaa",
+  "documentId": "ukazkovydokumentaaaa",
+  "chromeDocumentId": "UKAZKA"
+ },
+ "versions": {
+  "collector": "1.1.7",
+  "analyzer": "1.4.0",
+  "output": "1.0",
+  "ruleset": "1.0",
+  "policy": "1.0"
+ },
+ "data": {
+  "completeness": "full",
+  "page": {
+   "url": "https://www.o2.cz/osobni/ukazka",
+   "title": "Tarify Alfa",
+   "collectedAt": "2027-01-15T09:00:00.000Z",
+   "source": "live-dom",
+   "readyState": "complete",
+   "viewportCssPx": {
+    "width": 1048,
+    "height": 900,
+    "dpr": 1
+   },
+   "scrollCssPx": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "limits": {
+   "never": [
+    "ORIGINAL_HTML",
+    "CLOSED_SHADOW_ROOTS",
+    "CONTENT_NOT_LOADED_YET"
+   ],
+   "skippedFrames": 0,
+   "collectorErrors": 0,
+   "protected": {
+    "applied": true,
+    "marker": "⟦AXO-skryto⟧",
+    "omitted": 0
+   }
+  },
+  "totals": {
+   "PASS": 30,
+   "FAIL": 4,
+   "UNKNOWN": 7,
+   "NOT_APPLICABLE": 4
+  },
+  "diagnostics": [],
+  "sections": {
+   "metadata": {
+    "state": "ready",
+    "count": 2,
+    "items": [
+     {
+      "id": "meta:1",
+      "nodeId": "ukazkovydokumentaaaa-n4",
+      "path": "> html:nth-child(1) > head:nth-child(1) > title:nth-child(2)",
+      "visibility": "hidden",
+      "collapsed": null,
+      "key": "title",
+      "value": "Tarify Alfa",
+      "lengthUtf16": 11,
+      "findingIds": [
+       "r3",
+       "r4",
+       "r1",
+       "r2",
+       "r44"
+      ]
+     },
+     {
+      "id": "meta:2",
+      "nodeId": "ukazkovydokumentaaaa-n5",
+      "path": "> html:nth-child(1) > head:nth-child(1) > meta:nth-child(3)",
+      "visibility": "hidden",
+      "collapsed": null,
+      "key": "description",
+      "value": "Ukázkové tarify Alfa pro vývoj rozhraní.",
+      "lengthUtf16": 40,
+      "findingIds": [
+       "r7",
+       "r8",
+       "r5",
+       "r6",
+       "r45"
+      ]
+     }
+    ],
+    "findingIds": [
+     "r1",
+     "r2",
+     "r3",
+     "r4",
+     "r5",
+     "r6",
+     "r7",
+     "r8",
+     "r44",
+     "r45"
+    ],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "meta": {
+       "status": "complete",
+       "observed": 2,
+       "eligible": 0,
+       "excluded": 2,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "unavailable": [
+     {
+      "key": "canonical",
+      "state": "unavailable",
+      "reason": "NOT_COLLECTED"
+     },
+     {
+      "key": "keywords",
+      "state": "unavailable",
+      "reason": "NOT_COLLECTED"
+     },
+     {
+      "key": "viewport",
+      "state": "unavailable",
+      "reason": "NOT_COLLECTED"
+     },
+     {
+      "key": "hreflang",
+      "state": "unavailable",
+      "reason": "NOT_COLLECTED"
+     },
+     {
+      "key": "twitter",
+      "state": "unavailable",
+      "reason": "NOT_COLLECTED"
+     }
+    ],
+    "missing": []
+   },
+   "openGraph": {
+    "state": "ready",
+    "count": 2,
+    "items": [
+     {
+      "id": "blocks:1",
+      "nodeId": "ukazkovydokumentaaaa-n8",
+      "path": "> html:nth-child(1) > head:nth-child(1) > meta:nth-child(6)",
+      "visibility": "hidden",
+      "collapsed": null,
+      "property": "og:title",
+      "value": "Sdílení Alfa",
+      "absoluteUrl": null,
+      "evidenceId": "e35"
+     },
+     {
+      "id": "blocks:2",
+      "nodeId": "ukazkovydokumentaaaa-n9",
+      "path": "> html:nth-child(1) > head:nth-child(1) > meta:nth-child(7)",
+      "visibility": "hidden",
+      "collapsed": null,
+      "property": "og:image",
+      "value": "/ukazka/sdileni.png",
+      "absoluteUrl": "https://www.o2.cz/ukazka/sdileni.png",
+      "evidenceId": "e37"
+     }
+    ],
+    "findingIds": [],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "blocks": {
+       "status": "complete",
+       "observed": 3,
+       "eligible": 0,
+       "excluded": 3,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "unavailable": [
+     {
+      "key": "renderedPreview",
+      "state": "unavailable",
+      "reason": "REQUIRES_EXTERNAL_SERVICE"
+     },
+     {
+      "key": "remoteImage",
+      "state": "unavailable",
+      "reason": "REQUIRES_EXTERNAL_SERVICE"
+     }
+    ],
+    "missing": [
+     "og:description",
+     "og:url",
+     "og:type"
+    ]
+   },
+   "robots": {
+    "state": "unavailable",
+    "count": 0,
+    "items": [],
+    "findingIds": [],
+    "coverage": null,
+    "directive": {
+     "state": "unavailable",
+     "reason": "NOT_COLLECTED",
+     "index": null,
+     "follow": null
+    },
+    "indexed": {
+     "state": "unavailable",
+     "reason": "REQUIRES_SEARCH_ENGINE",
+     "value": null
+    }
+   },
+   "headings": {
+    "state": "ready",
+    "count": 5,
+    "items": [
+     {
+      "id": "headings:1",
+      "nodeId": "ukazkovydokumentaaaa-n13",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > h1:nth-child(1)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "level": 1,
+      "text": "Tarify Alfa",
+      "findingIds": [
+       "r10",
+       "r11",
+       "r9"
+      ]
+     },
+     {
+      "id": "headings:2",
+      "nodeId": "ukazkovydokumentaaaa-n15",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > h3:nth-child(1)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "level": 3,
+      "text": "Atlas Alfa",
+      "findingIds": [
+       "r12",
+       "r13"
+      ]
+     },
+     {
+      "id": "headings:3",
+      "nodeId": "ukazkovydokumentaaaa-n23",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > h3:nth-child(1)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "level": 3,
+      "text": "Atlas Beta",
+      "findingIds": [
+       "r14",
+       "r15"
+      ]
+     },
+     {
+      "id": "headings:4",
+      "nodeId": "ukazkovydokumentaaaa-n31",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(4) > h3:nth-child(1)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "level": 3,
+      "text": "Atlas Gama",
+      "findingIds": [
+       "r16",
+       "r17"
+      ]
+     },
+     {
+      "id": "headings:5",
+      "nodeId": "ukazkovydokumentaaaa-n38",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > h4:nth-child(5)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "level": 4,
+      "text": "Další možnosti",
+      "findingIds": [
+       "r18",
+       "r19"
+      ]
+     }
+    ],
+    "findingIds": [
+     "r9",
+     "r10",
+     "r11",
+     "r12",
+     "r13",
+     "r14",
+     "r15",
+     "r16",
+     "r17",
+     "r18",
+     "r19"
+    ],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "headings": {
+       "status": "complete",
+       "observed": 5,
+       "eligible": 5,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "missingH1": false
+   },
+   "links": {
+    "state": "ready",
+    "count": 6,
+    "items": [
+     {
+      "id": "links:1",
+      "nodeId": "ukazkovydokumentaaaa-n40",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > a:nth-child(7)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "text": "Zjistit více",
+      "kind": "internal",
+      "href": "/osobni/ukazka-detail",
+      "url": "https://www.o2.cz/osobni/ukazka-detail",
+      "addressId": "ukazkaadresy-u1",
+      "action": false,
+      "masked": false,
+      "target": null,
+      "rel": null,
+      "http": {
+       "state": "unavailable",
+       "reason": "NOT_CHECKED"
+      },
+      "findingIds": []
+     },
+     {
+      "id": "links:2",
+      "nodeId": "ukazkovydokumentaaaa-n41",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > a:nth-child(8)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "text": "Partner",
+      "kind": "external",
+      "href": "https://example.com/partner",
+      "url": "https://example.com/partner",
+      "addressId": "ukazkaadresy-u2",
+      "action": false,
+      "masked": false,
+      "target": "_blank",
+      "rel": "noopener",
+      "http": {
+       "state": "unavailable",
+       "reason": "NOT_CHECKED"
+      },
+      "findingIds": []
+     },
+     {
+      "id": "links:3",
+      "nodeId": "ukazkovydokumentaaaa-n42",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > a:nth-child(9)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "text": "Ceník",
+      "kind": "anchor",
+      "href": "#cenik",
+      "url": "https://www.o2.cz/osobni/ukazka#cenik",
+      "addressId": "ukazkaadresy-u3",
+      "action": false,
+      "masked": false,
+      "target": null,
+      "rel": null,
+      "http": {
+       "state": "unavailable",
+       "reason": "NOT_CHECKED"
+      },
+      "findingIds": []
+     },
+     {
+      "id": "links:4",
+      "nodeId": "ukazkovydokumentaaaa-n43",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > a:nth-child(10)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "text": "Zavolat",
+      "kind": "phone",
+      "href": "tel:⟦AXO-skryto⟧",
+      "url": "tel:⟦AXO-skryto⟧",
+      "addressId": "ukazkaadresy-u4",
+      "action": false,
+      "masked": true,
+      "target": null,
+      "rel": null,
+      "http": {
+       "state": "unavailable",
+       "reason": "NOT_CHECKED"
+      },
+      "findingIds": []
+     },
+     {
+      "id": "links:5",
+      "nodeId": "ukazkovydokumentaaaa-n44",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > a:nth-child(11)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "text": "Objednat",
+      "kind": "internal",
+      "href": "/osobni/ukazka-objednat",
+      "url": "https://www.o2.cz/osobni/ukazka-objednat",
+      "addressId": "ukazkaadresy-u5",
+      "action": true,
+      "masked": false,
+      "target": null,
+      "rel": null,
+      "http": {
+       "state": "unavailable",
+       "reason": "NOT_CHECKED"
+      },
+      "findingIds": []
+     },
+     {
+      "id": "links:6",
+      "nodeId": "ukazkovydokumentaaaa-n45",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > a:nth-child(12)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "text": "Bez cíle",
+      "kind": "empty",
+      "href": "",
+      "url": "https://www.o2.cz/osobni/ukazka",
+      "addressId": "ukazkaadresy-u6",
+      "action": false,
+      "masked": false,
+      "target": null,
+      "rel": null,
+      "http": {
+       "state": "unavailable",
+       "reason": "NOT_CHECKED"
+      },
+      "findingIds": []
+     }
+    ],
+    "findingIds": [],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "links": {
+       "status": "complete",
+       "observed": 6,
+       "eligible": 6,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "uniqueAddresses": 6
+   },
+   "actions": {
+    "state": "ready",
+    "count": 2,
+    "items": [
+     {
+      "id": "links:5",
+      "nodeId": "ukazkovydokumentaaaa-n44",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > a:nth-child(11)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "text": "Objednat",
+      "kind": "internal",
+      "href": "/osobni/ukazka-objednat",
+      "url": "https://www.o2.cz/osobni/ukazka-objednat",
+      "addressId": "ukazkaadresy-u5",
+      "action": true,
+      "masked": false,
+      "target": null,
+      "rel": null,
+      "http": {
+       "state": "unavailable",
+       "reason": "NOT_CHECKED"
+      },
+      "findingIds": [],
+      "element": "link",
+      "linkId": "links:5"
+     },
+     {
+      "id": "additionalTexts:2",
+      "nodeId": "ukazkovydokumentaaaa-n46",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(13)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "element": "button",
+      "linkId": null,
+      "text": "Zvolit Alfa",
+      "url": null,
+      "purpose": {
+       "state": "unavailable",
+       "reason": "NOT_COLLECTED"
+      },
+      "findingIds": []
+     }
+    ],
+    "findingIds": [],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "links": {
+       "status": "complete",
+       "observed": 6,
+       "eligible": 6,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      },
+      "additionalTexts": {
+       "status": "complete",
+       "observed": 2,
+       "eligible": 2,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "limits": [
+     "BUTTONS_WITH_TEXT_ONLY"
+    ]
+   },
+   "images": {
+    "state": "ready",
+    "count": 3,
+    "items": [
+     {
+      "id": "images:1",
+      "nodeId": "ukazkovydokumentaaaa-n47",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(14)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "kind": "currentSrc",
+      "url": "https://www.o2.cz/ukazka/signal.png",
+      "declared": "/ukazka/signal.png",
+      "selected": true,
+      "descriptor": null,
+      "media": null,
+      "alt": {
+       "state": "present",
+       "value": "Signál Alfa"
+      },
+      "format": {
+       "value": "png",
+       "basis": "url"
+      },
+      "availability": "loaded",
+      "loading": null,
+      "naturalSizePx": {
+       "width": 1,
+       "height": 1
+      },
+      "renderedSizeCssPx": {
+       "width": 96,
+       "height": 48
+      },
+      "findingIds": [
+       "r20",
+       "r21"
+      ]
+     },
+     {
+      "id": "images:2",
+      "nodeId": "ukazkovydokumentaaaa-n48",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(15)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "kind": "currentSrc",
+      "url": "https://www.o2.cz/ukazka/pozadi.png",
+      "declared": "/ukazka/pozadi.png",
+      "selected": true,
+      "descriptor": null,
+      "media": null,
+      "alt": {
+       "state": "empty",
+       "value": ""
+      },
+      "format": {
+       "value": "png",
+       "basis": "url"
+      },
+      "availability": "loaded",
+      "loading": null,
+      "naturalSizePx": {
+       "width": 1,
+       "height": 1
+      },
+      "renderedSizeCssPx": {
+       "width": 40,
+       "height": 20
+      },
+      "findingIds": [
+       "r22",
+       "r23"
+      ]
+     },
+     {
+      "id": "images:3",
+      "nodeId": "ukazkovydokumentaaaa-n49",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(16)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "kind": "currentSrc",
+      "url": "https://www.o2.cz/ukazka/bez-popisu.png",
+      "declared": "/ukazka/bez-popisu.png",
+      "selected": true,
+      "descriptor": null,
+      "media": null,
+      "alt": {
+       "state": "missing",
+       "value": null
+      },
+      "format": {
+       "value": "png",
+       "basis": "url"
+      },
+      "availability": "loaded",
+      "loading": null,
+      "naturalSizePx": {
+       "width": 1,
+       "height": 1
+      },
+      "renderedSizeCssPx": {
+       "width": 40,
+       "height": 20
+      },
+      "findingIds": [
+       "r24",
+       "r25"
+      ]
+     }
+    ],
+    "findingIds": [
+     "r20",
+     "r21",
+     "r22",
+     "r23",
+     "r24",
+     "r25"
+    ],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "images": {
+       "status": "complete",
+       "observed": 3,
+       "eligible": 3,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "elements": 3
+   },
+   "structuredData": {
+    "state": "ready",
+    "count": 3,
+    "items": [
+     {
+      "id": "blocks:1",
+      "nodeId": "ukazkovydokumentaaaa-n8",
+      "path": "> html:nth-child(1) > head:nth-child(1) > meta:nth-child(6)",
+      "visibility": "hidden",
+      "collapsed": null,
+      "kind": "RDFa",
+      "type": null,
+      "property": "og:title",
+      "raw": "<meta property=\"og:title\" content=\"Sdílení Alfa\">",
+      "findingIds": [
+       "r26"
+      ],
+      "readable": true
+     },
+     {
+      "id": "blocks:2",
+      "nodeId": "ukazkovydokumentaaaa-n9",
+      "path": "> html:nth-child(1) > head:nth-child(1) > meta:nth-child(7)",
+      "visibility": "hidden",
+      "collapsed": null,
+      "kind": "RDFa",
+      "type": null,
+      "property": "og:image",
+      "raw": "<meta property=\"og:image\" content=\"/ukazka/sdileni.png\">",
+      "findingIds": [
+       "r27"
+      ],
+      "readable": true
+     },
+     {
+      "id": "blocks:3",
+      "nodeId": "ukazkovydokumentaaaa-n10",
+      "path": "> html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+      "visibility": "hidden",
+      "collapsed": null,
+      "kind": "JSON-LD",
+      "type": null,
+      "property": null,
+      "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Product\",\"name\":\"Atlas Alfa\",\"offers\":[{\"@type\":\"Offer\",\"name\":\"Atlas Alfa – měsíčně\",\"price\":\"324\",\"priceCurrency\":\"CZK\"}]},{\"@type\":\"Product\",\"name\":\"Atlas Beta\",\"offers\":[{\"@type\":\"Offer\",\"name\":\"Atlas Beta – měsíčně\",\"price\":\"562\",\"priceCurrency\":\"CZK\"}]}]}",
+      "findingIds": [
+       "r28",
+       "r29",
+       "r30",
+       "r31",
+       "r32",
+       "r33",
+       "r34",
+       "r35",
+       "r36",
+       "r37",
+       "r38",
+       "r39",
+       "r40",
+       "r41",
+       "r42"
+      ],
+      "readable": true
+     }
+    ],
+    "findingIds": [
+     "r26",
+     "r27",
+     "r28",
+     "r29",
+     "r30",
+     "r31",
+     "r32",
+     "r33",
+     "r34",
+     "r35",
+     "r36",
+     "r37",
+     "r38",
+     "r39",
+     "r40",
+     "r41",
+     "r42",
+     "r43"
+    ],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "blocks": {
+       "status": "complete",
+       "observed": 3,
+       "eligible": 0,
+       "excluded": 3,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "entities": [
+     {
+      "id": "sd:1",
+      "kind": "OpenGraph",
+      "fields": {
+       "og:title": [
+        {
+         "value": "Sdílení Alfa",
+         "evidenceId": "e35",
+         "via": "content",
+         "text": ""
+        }
+       ]
+      },
+      "evidenceIds": [
+       "e34"
+      ],
+      "uncertain": false
+     },
+     {
+      "id": "sd:2",
+      "kind": "OpenGraph",
+      "fields": {
+       "og:image": [
+        {
+         "value": "/ukazka/sdileni.png",
+         "evidenceId": "e37",
+         "via": "content",
+         "text": ""
+        }
+       ]
+      },
+      "evidenceIds": [
+       "e36"
+      ],
+      "uncertain": false
+     },
+     {
+      "id": "sd:3",
+      "kind": "Product",
+      "fields": {
+       "@type": [
+        {
+         "value": "Product",
+         "evidenceId": "e40"
+        }
+       ],
+       "name": [
+        {
+         "value": "Atlas Alfa",
+         "evidenceId": "e41"
+        }
+       ]
+      },
+      "evidenceIds": [
+       "e39"
+      ],
+      "uncertain": false
+     },
+     {
+      "id": "sd:4",
+      "kind": "Offer",
+      "fields": {
+       "@type": [
+        {
+         "value": "Offer",
+         "evidenceId": "e43"
+        }
+       ],
+       "name": [
+        {
+         "value": "Atlas Alfa – měsíčně",
+         "evidenceId": "e44"
+        }
+       ],
+       "price": [
+        {
+         "value": "324",
+         "evidenceId": "e45"
+        }
+       ],
+       "priceCurrency": [
+        {
+         "value": "CZK",
+         "evidenceId": "e46"
+        }
+       ]
+      },
+      "evidenceIds": [
+       "e42"
+      ],
+      "uncertain": false
+     },
+     {
+      "id": "sd:5",
+      "kind": "Product",
+      "fields": {
+       "@type": [
+        {
+         "value": "Product",
+         "evidenceId": "e48"
+        }
+       ],
+       "name": [
+        {
+         "value": "Atlas Beta",
+         "evidenceId": "e49"
+        }
+       ]
+      },
+      "evidenceIds": [
+       "e47"
+      ],
+      "uncertain": false
+     },
+     {
+      "id": "sd:6",
+      "kind": "Offer",
+      "fields": {
+       "@type": [
+        {
+         "value": "Offer",
+         "evidenceId": "e51"
+        }
+       ],
+       "name": [
+        {
+         "value": "Atlas Beta – měsíčně",
+         "evidenceId": "e52"
+        }
+       ],
+       "price": [
+        {
+         "value": "562",
+         "evidenceId": "e53"
+        }
+       ],
+       "priceCurrency": [
+        {
+         "value": "CZK",
+         "evidenceId": "e54"
+        }
+       ]
+      },
+      "evidenceIds": [
+       "e50"
+      ],
+      "uncertain": false
+     },
+     {
+      "id": "html:ukazkovydokumentaaaa-n15",
+      "kind": "HtmlProduct",
+      "nodeId": "ukazkovydokumentaaaa-n14",
+      "name": "Atlas Alfa",
+      "evidenceIds": [
+       "e7"
+      ]
+     },
+     {
+      "id": "html:ukazkovydokumentaaaa-n23",
+      "kind": "HtmlProduct",
+      "nodeId": "ukazkovydokumentaaaa-n22",
+      "name": "Atlas Beta",
+      "evidenceIds": [
+       "e14"
+      ]
+     },
+     {
+      "id": "html:ukazkovydokumentaaaa-n31",
+      "kind": "HtmlProduct",
+      "nodeId": "ukazkovydokumentaaaa-n30",
+      "name": "Atlas Gama",
+      "evidenceIds": [
+       "e21"
+      ]
+     }
+    ],
+    "relations": [
+     {
+      "from": "sd:3",
+      "relation": "offers",
+      "to": "sd:4",
+      "evidenceIds": [
+       "e42"
+      ],
+      "resolution": "explicit"
+     },
+     {
+      "from": "sd:5",
+      "relation": "offers",
+      "to": "sd:6",
+      "evidenceIds": [
+       "e50"
+      ],
+      "resolution": "explicit"
+     },
+     {
+      "from": "html:ukazkovydokumentaaaa-n15",
+      "to": "sd:3",
+      "relation": "sameProduct",
+      "resolution": "name-and-scope",
+      "evidenceIds": [
+       "e39",
+       "e41",
+       "e7"
+      ]
+     },
+     {
+      "from": "html:ukazkovydokumentaaaa-n23",
+      "to": "sd:5",
+      "relation": "sameProduct",
+      "resolution": "name-and-scope",
+      "evidenceIds": [
+       "e47",
+       "e49",
+       "e14"
+      ]
+     }
+    ]
+   },
+   "prices": {
+    "state": "ready",
+    "count": 3,
+    "items": [
+     {
+      "id": "priceSources:1",
+      "nodeId": "ukazkovydokumentaaaa-n19",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "priceId": "v1",
+      "raw": "317 Kč",
+      "amount": "317",
+      "endAmount": null,
+      "currency": "CZK",
+      "from": false,
+      "kind": "card",
+      "current": true,
+      "role": "current",
+      "read": {
+       "status": "READ",
+       "reasonCode": "VISIBLE_PRICE"
+      },
+      "product": {
+       "name": "Atlas Alfa",
+       "cardId": "ukazkovydokumentaaaa-n14",
+       "headingId": "ukazkovydokumentaaaa-n15",
+       "evidenceId": "e7"
+      },
+      "subject": null,
+      "variant": {
+       "state": "present",
+       "text": "samostatně s DPH",
+       "mode": "standalone",
+       "tax": "included"
+      },
+      "period": {
+       "state": "present",
+       "text": "/ měsíc",
+       "normalized": "billing:1M",
+       "via": "line"
+      },
+      "unit": null,
+      "label": null,
+      "previousId": null,
+      "verdict": {
+       "state": "mismatch",
+       "reasonCode": "OFFER_MISMATCH",
+       "explanation": "Částka ve strukturovaných datech se liší od HTML. Ověřte aktuálnost údaje."
+      },
+      "comparisons": [
+       {
+        "source": "structured",
+        "field": "price",
+        "status": "FAIL",
+        "reasonCode": "OFFER_MISMATCH",
+        "resultId": "r33",
+        "offerId": "sd:4",
+        "declared": "324",
+        "visible": "317",
+        "difference": 7
+       },
+       {
+        "source": "structured",
+        "field": "priceCurrency",
+        "status": "PASS",
+        "reasonCode": "OFFER_MATCH",
+        "resultId": "r34",
+        "offerId": "sd:4",
+        "declared": "CZK"
+       },
+       {
+        "source": "structured",
+        "field": "priceType",
+        "status": "UNKNOWN",
+        "reasonCode": "UNAVAILABLE_HTML",
+        "resultId": "r35",
+        "offerId": "sd:4",
+        "declared": null
+       },
+       {
+        "source": "structured",
+        "field": "period",
+        "status": "PASS",
+        "reasonCode": "OFFER_MATCH",
+        "resultId": "r36",
+        "offerId": "sd:4",
+        "declared": "billing:1M"
+       },
+       {
+        "source": "structured",
+        "field": "conditions",
+        "status": "UNKNOWN",
+        "reasonCode": "UNAVAILABLE_DECLARATION",
+        "resultId": "r37",
+        "offerId": "sd:4",
+        "declared": null
+       }
+      ],
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "findingIds": [
+       "r33",
+       "r34",
+       "r35",
+       "r36",
+       "r37"
+      ]
+     },
+     {
+      "id": "priceSources:2",
+      "nodeId": "ukazkovydokumentaaaa-n27",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "priceId": "v2",
+      "raw": "562 Kč",
+      "amount": "562",
+      "endAmount": null,
+      "currency": "CZK",
+      "from": false,
+      "kind": "card",
+      "current": true,
+      "role": "current",
+      "read": {
+       "status": "READ",
+       "reasonCode": "VISIBLE_PRICE"
+      },
+      "product": {
+       "name": "Atlas Beta",
+       "cardId": "ukazkovydokumentaaaa-n22",
+       "headingId": "ukazkovydokumentaaaa-n23",
+       "evidenceId": "e14"
+      },
+      "subject": null,
+      "variant": {
+       "state": "present",
+       "text": "samostatně s DPH",
+       "mode": "standalone",
+       "tax": "included"
+      },
+      "period": {
+       "state": "present",
+       "text": "/ měsíc",
+       "normalized": "billing:1M",
+       "via": "line"
+      },
+      "unit": null,
+      "label": null,
+      "previousId": null,
+      "verdict": {
+       "state": "match",
+       "reasonCode": "OFFER_MATCH",
+       "explanation": "Částka odpovídá HTML."
+      },
+      "comparisons": [
+       {
+        "source": "structured",
+        "field": "price",
+        "status": "PASS",
+        "reasonCode": "OFFER_MATCH",
+        "resultId": "r38",
+        "offerId": "sd:6",
+        "declared": "562"
+       },
+       {
+        "source": "structured",
+        "field": "priceCurrency",
+        "status": "PASS",
+        "reasonCode": "OFFER_MATCH",
+        "resultId": "r39",
+        "offerId": "sd:6",
+        "declared": "CZK"
+       },
+       {
+        "source": "structured",
+        "field": "priceType",
+        "status": "UNKNOWN",
+        "reasonCode": "UNAVAILABLE_HTML",
+        "resultId": "r40",
+        "offerId": "sd:6",
+        "declared": null
+       },
+       {
+        "source": "structured",
+        "field": "period",
+        "status": "PASS",
+        "reasonCode": "OFFER_MATCH",
+        "resultId": "r41",
+        "offerId": "sd:6",
+        "declared": "billing:1M"
+       },
+       {
+        "source": "structured",
+        "field": "conditions",
+        "status": "UNKNOWN",
+        "reasonCode": "UNAVAILABLE_DECLARATION",
+        "resultId": "r42",
+        "offerId": "sd:6",
+        "declared": null
+       }
+      ],
+      "evidenceIds": [
+       "e8",
+       "e9",
+       "e10",
+       "e11",
+       "e12",
+       "e13"
+      ],
+      "findingIds": [
+       "r38",
+       "r39",
+       "r40",
+       "r41",
+       "r42"
+      ]
+     },
+     {
+      "id": "priceSources:3",
+      "nodeId": "ukazkovydokumentaaaa-n35",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(4) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "priceId": "v3",
+      "raw": "641 Kč",
+      "amount": "641",
+      "endAmount": null,
+      "currency": "CZK",
+      "from": false,
+      "kind": "card",
+      "current": true,
+      "role": "current",
+      "read": {
+       "status": "READ",
+       "reasonCode": "VISIBLE_PRICE"
+      },
+      "product": {
+       "name": "Atlas Gama",
+       "cardId": "ukazkovydokumentaaaa-n30",
+       "headingId": "ukazkovydokumentaaaa-n31",
+       "evidenceId": "e21"
+      },
+      "subject": null,
+      "variant": {
+       "state": "present",
+       "text": "samostatně s DPH",
+       "mode": "standalone",
+       "tax": "included"
+      },
+      "period": {
+       "state": "present",
+       "text": "/ měsíc",
+       "normalized": "billing:1M",
+       "via": "line"
+      },
+      "unit": null,
+      "label": null,
+      "previousId": null,
+      "verdict": {
+       "state": "unverified",
+       "reasonCode": "NO_CONFIRMED_COUNTERPART",
+       "explanation": "Žádná deklarovaná nabídka nemá s kartou doloženou vazbu."
+      },
+      "comparisons": [
+       {
+        "source": "structured",
+        "status": "UNKNOWN",
+        "reasonCode": "NO_CONFIRMED_COUNTERPART"
+       }
+      ],
+      "evidenceIds": [
+       "e15",
+       "e16",
+       "e17",
+       "e18",
+       "e19",
+       "e20"
+      ],
+      "findingIds": []
+     }
+    ],
+    "findingIds": [
+     "r31",
+     "r32",
+     "r33",
+     "r34",
+     "r35",
+     "r36",
+     "r37",
+     "r38",
+     "r39",
+     "r40",
+     "r41",
+     "r42",
+     "r43"
+    ],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "priceSources": {
+       "status": "complete",
+       "observed": 3,
+       "eligible": 3,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      },
+      "visible": {
+       "status": "complete",
+       "observed": 27,
+       "eligible": 27,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "declared": [
+     {
+      "offerId": "sd:4",
+      "kind": "Offer",
+      "name": "Atlas Alfa – měsíčně",
+      "products": [
+       {
+        "id": "sd:3",
+        "name": "Atlas Alfa"
+       }
+      ],
+      "price": "324",
+      "lowPrice": null,
+      "highPrice": null,
+      "currency": "CZK",
+      "priceEvidenceId": "e45",
+      "evidenceIds": [
+       "e42"
+      ],
+      "comparedWith": [
+       "v1"
+      ],
+      "findingIds": [
+       "r33",
+       "r34",
+       "r35",
+       "r36",
+       "r37"
+      ]
+     },
+     {
+      "offerId": "sd:6",
+      "kind": "Offer",
+      "name": "Atlas Beta – měsíčně",
+      "products": [
+       {
+        "id": "sd:5",
+        "name": "Atlas Beta"
+       }
+      ],
+      "price": "562",
+      "lowPrice": null,
+      "highPrice": null,
+      "currency": "CZK",
+      "priceEvidenceId": "e53",
+      "evidenceIds": [
+       "e50"
+      ],
+      "comparedWith": [
+       "v2"
+      ],
+      "findingIds": [
+       "r38",
+       "r39",
+       "r40",
+       "r41",
+       "r42"
+      ]
+     }
+    ],
+    "withoutAmount": [],
+    "summary": {
+     "version": "1.0",
+     "visible": 3,
+     "current": 3,
+     "read": 3,
+     "compared": 2,
+     "confirmed": 1,
+     "contradicted": 1,
+     "contradictions": [
+      {
+       "visibleIds": [
+        "v1"
+       ],
+       "resultIds": [
+        "r33"
+       ]
+      }
+     ],
+     "bySource": {
+      "structured": 1,
+      "faq": 0
+     }
+    }
+   }
+  },
+  "findings": {
+   "r1": {
+    "id": "r1",
+    "ruleId": "META.PRESENT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "html",
+    "reasonCode": "HAS_META",
+    "explanation": "Hlavička dokumentu obsahuje title.",
+    "property": "title",
+    "expected": {
+     "min": 1
+    },
+    "actual": {
+     "state": "present",
+     "count": 1
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e22"
+    ]
+   },
+   "r2": {
+    "id": "r2",
+    "ruleId": "META.UNIQUE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "html",
+    "reasonCode": "UNIQUE_META",
+    "explanation": "Prvek title se v hlavičce vyskytuje jednou.",
+    "property": "title",
+    "expected": {
+     "max": 1
+    },
+    "actual": {
+     "state": "present",
+     "count": 1
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e22"
+    ]
+   },
+   "r3": {
+    "id": "r3",
+    "ruleId": "META.TEXT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "html",
+    "reasonCode": "HAS_TEXT",
+    "explanation": "Prvek obsahuje neprázdný text.",
+    "property": "title",
+    "expected": {
+     "state": "present",
+     "nonEmpty": true
+    },
+    "actual": {
+     "state": "present",
+     "original": "Tarify Alfa",
+     "normalized": "Tarify Alfa"
+    },
+    "context": {},
+    "subjectId": "ukazkovydokumentaaaa-n4",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e22"
+    ]
+   },
+   "r4": {
+    "id": "r4",
+    "ruleId": "META.LENGTH",
+    "status": "UNKNOWN",
+    "severity": "info",
+    "basis": "recommendation",
+    "reasonCode": "WIDTH_UNKNOWN",
+    "explanation": "Pro titulek chybí jednoznačné měření šířky v daném profilu.",
+    "property": "title",
+    "expected": {
+     "max": 600,
+     "unit": "CSS px"
+    },
+    "actual": {
+     "state": "present",
+     "original": "Tarify Alfa",
+     "unit": "UTF-16",
+     "length": 11
+    },
+    "context": {
+     "profile": "AXO-editorial-1"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n4",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e22"
+    ]
+   },
+   "r5": {
+    "id": "r5",
+    "ruleId": "META.PRESENT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_META",
+    "explanation": "Hlavička dokumentu obsahuje description.",
+    "property": "description",
+    "expected": {
+     "min": 1
+    },
+    "actual": {
+     "state": "present",
+     "count": 1
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e23"
+    ]
+   },
+   "r6": {
+    "id": "r6",
+    "ruleId": "META.UNIQUE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "html",
+    "reasonCode": "UNIQUE_META",
+    "explanation": "Prvek description se v hlavičce vyskytuje jednou.",
+    "property": "description",
+    "expected": {
+     "max": 1
+    },
+    "actual": {
+     "state": "present",
+     "count": 1
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e23"
+    ]
+   },
+   "r7": {
+    "id": "r7",
+    "ruleId": "META.TEXT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_TEXT",
+    "explanation": "Prvek obsahuje neprázdný text.",
+    "property": "description",
+    "expected": {
+     "state": "present",
+     "nonEmpty": true
+    },
+    "actual": {
+     "state": "present",
+     "original": "Ukázkové tarify Alfa pro vývoj rozhraní.",
+     "normalized": "Ukázkové tarify Alfa pro vývoj rozhraní."
+    },
+    "context": {},
+    "subjectId": "ukazkovydokumentaaaa-n5",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e23"
+    ]
+   },
+   "r8": {
+    "id": "r8",
+    "ruleId": "META.LENGTH",
+    "status": "FAIL",
+    "severity": "info",
+    "basis": "recommendation",
+    "reasonCode": "SHORT_DESCRIPTION",
+    "explanation": "Délka popisu v jednotkách UTF-16 je 40. Doporučené rozmezí je 121–156. Zvažte doplnění popisu.",
+    "property": "description",
+    "expected": {
+     "min": 121,
+     "max": 156,
+     "unit": "UTF-16"
+    },
+    "actual": {
+     "state": "present",
+     "original": "Ukázkové tarify Alfa pro vývoj rozhraní.",
+     "unit": "UTF-16",
+     "length": 40
+    },
+    "context": {
+     "profile": "AXO-editorial-1"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n5",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e23"
+    ]
+   },
+   "r9": {
+    "id": "r9",
+    "ruleId": "H1.PRESENT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_H1",
+    "explanation": "Ve snímku je nadpis H1.",
+    "property": "h1",
+    "expected": {
+     "min": 1
+    },
+    "actual": {
+     "state": "present",
+     "count": 1
+    },
+    "context": {
+     "complete": true,
+     "states": [
+      "in-viewport"
+     ]
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e24"
+    ]
+   },
+   "r10": {
+    "id": "r10",
+    "ruleId": "H1.TEXT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_TEXT",
+    "explanation": "Prvek obsahuje neprázdný text.",
+    "property": "text",
+    "expected": {
+     "state": "present",
+     "nonEmpty": true
+    },
+    "actual": {
+     "state": "present",
+     "original": "Tarify Alfa",
+     "normalized": "Tarify Alfa"
+    },
+    "context": {
+     "level": 1,
+     "state": "in-viewport",
+     "accessibleName": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n13",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e25"
+    ]
+   },
+   "r11": {
+    "id": "r11",
+    "ruleId": "HEADING.ORDER",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "recommendation",
+    "reasonCode": "FIRST_HEADING",
+    "explanation": "První nadpis v tomto stromu nemá předchůdce.",
+    "property": "level",
+    "expected": null,
+    "actual": 1,
+    "context": {
+     "tree": "document",
+     "previous": null,
+     "states": [
+      "in-viewport"
+     ]
+    },
+    "subjectId": "ukazkovydokumentaaaa-n13",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e24"
+    ]
+   },
+   "r12": {
+    "id": "r12",
+    "ruleId": "HEADING.TEXT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_TEXT",
+    "explanation": "Prvek obsahuje neprázdný text.",
+    "property": "text",
+    "expected": {
+     "state": "present",
+     "nonEmpty": true
+    },
+    "actual": {
+     "state": "present",
+     "original": "Atlas Alfa",
+     "normalized": "Atlas Alfa"
+    },
+    "context": {
+     "level": 3,
+     "state": "in-viewport",
+     "accessibleName": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n15",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e7"
+    ]
+   },
+   "r13": {
+    "id": "r13",
+    "ruleId": "HEADING.ORDER",
+    "status": "FAIL",
+    "severity": "warning",
+    "basis": "recommendation",
+    "reasonCode": "SKIPPED_LEVEL",
+    "explanation": "Po H1 následuje H3. Zkontrolujte přeskočenou úroveň nadpisu.",
+    "property": "level",
+    "expected": {
+     "max": 2
+    },
+    "actual": 3,
+    "context": {
+     "tree": "document",
+     "previous": 1,
+     "states": [
+      "in-viewport",
+      "in-viewport"
+     ]
+    },
+    "subjectId": "ukazkovydokumentaaaa-n15",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e24",
+     "e26"
+    ]
+   },
+   "r14": {
+    "id": "r14",
+    "ruleId": "HEADING.TEXT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_TEXT",
+    "explanation": "Prvek obsahuje neprázdný text.",
+    "property": "text",
+    "expected": {
+     "state": "present",
+     "nonEmpty": true
+    },
+    "actual": {
+     "state": "present",
+     "original": "Atlas Beta",
+     "normalized": "Atlas Beta"
+    },
+    "context": {
+     "level": 3,
+     "state": "in-viewport",
+     "accessibleName": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n23",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e14"
+    ]
+   },
+   "r15": {
+    "id": "r15",
+    "ruleId": "HEADING.ORDER",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "recommendation",
+    "reasonCode": "HEADING_SEQUENCE",
+    "explanation": "Přechod z H3 na H3 nepřeskakuje úroveň směrem do hloubky.",
+    "property": "level",
+    "expected": {
+     "max": 4
+    },
+    "actual": 3,
+    "context": {
+     "tree": "document",
+     "previous": 3,
+     "states": [
+      "in-viewport",
+      "in-viewport"
+     ]
+    },
+    "subjectId": "ukazkovydokumentaaaa-n23",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e26",
+     "e27"
+    ]
+   },
+   "r16": {
+    "id": "r16",
+    "ruleId": "HEADING.TEXT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_TEXT",
+    "explanation": "Prvek obsahuje neprázdný text.",
+    "property": "text",
+    "expected": {
+     "state": "present",
+     "nonEmpty": true
+    },
+    "actual": {
+     "state": "present",
+     "original": "Atlas Gama",
+     "normalized": "Atlas Gama"
+    },
+    "context": {
+     "level": 3,
+     "state": "in-viewport",
+     "accessibleName": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n31",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e21"
+    ]
+   },
+   "r17": {
+    "id": "r17",
+    "ruleId": "HEADING.ORDER",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "recommendation",
+    "reasonCode": "HEADING_SEQUENCE",
+    "explanation": "Přechod z H3 na H3 nepřeskakuje úroveň směrem do hloubky.",
+    "property": "level",
+    "expected": {
+     "max": 4
+    },
+    "actual": 3,
+    "context": {
+     "tree": "document",
+     "previous": 3,
+     "states": [
+      "in-viewport",
+      "in-viewport"
+     ]
+    },
+    "subjectId": "ukazkovydokumentaaaa-n31",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e27",
+     "e28"
+    ]
+   },
+   "r18": {
+    "id": "r18",
+    "ruleId": "HEADING.TEXT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_TEXT",
+    "explanation": "Prvek obsahuje neprázdný text.",
+    "property": "text",
+    "expected": {
+     "state": "present",
+     "nonEmpty": true
+    },
+    "actual": {
+     "state": "present",
+     "original": "Další možnosti",
+     "normalized": "Další možnosti"
+    },
+    "context": {
+     "level": 4,
+     "state": "in-viewport",
+     "accessibleName": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n38",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e29"
+    ]
+   },
+   "r19": {
+    "id": "r19",
+    "ruleId": "HEADING.ORDER",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "recommendation",
+    "reasonCode": "HEADING_SEQUENCE",
+    "explanation": "Přechod z H3 na H4 nepřeskakuje úroveň směrem do hloubky.",
+    "property": "level",
+    "expected": {
+     "max": 4
+    },
+    "actual": 4,
+    "context": {
+     "tree": "document",
+     "previous": 3,
+     "states": [
+      "in-viewport",
+      "in-viewport"
+     ]
+    },
+    "subjectId": "ukazkovydokumentaaaa-n38",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e28",
+     "e30"
+    ]
+   },
+   "r20": {
+    "id": "r20",
+    "ruleId": "IMG.ALT_ATTRIBUTE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_ALT",
+    "explanation": "Prvek IMG má atribut alt.",
+    "property": "alt",
+    "expected": {
+     "state": "present"
+    },
+    "actual": {
+     "state": "present",
+     "original": "Signál Alfa",
+     "normalized": "Signál Alfa"
+    },
+    "context": {
+     "role": null,
+     "interactive": null,
+     "purpose": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n47",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "images"
+    ],
+    "evidenceIds": [
+     "e31"
+    ]
+   },
+   "r21": {
+    "id": "r21",
+    "ruleId": "IMG.ALT_USE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_ALT_TEXT",
+    "explanation": "Atribut alt obsahuje text. Jeho výstižnost vyžaduje ruční kontrolu.",
+    "property": "alt",
+    "expected": {
+     "nonEmptyUnlessDecorative": true
+    },
+    "actual": {
+     "state": "present",
+     "original": "Signál Alfa",
+     "normalized": "Signál Alfa"
+    },
+    "context": {
+     "role": null,
+     "interactive": null,
+     "purpose": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n47",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "images"
+    ],
+    "evidenceIds": [
+     "e31"
+    ]
+   },
+   "r22": {
+    "id": "r22",
+    "ruleId": "IMG.ALT_ATTRIBUTE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_ALT",
+    "explanation": "Prvek IMG má atribut alt.",
+    "property": "alt",
+    "expected": {
+     "state": "present"
+    },
+    "actual": {
+     "state": "empty",
+     "original": "",
+     "normalized": ""
+    },
+    "context": {
+     "role": null,
+     "interactive": null,
+     "purpose": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n48",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "images"
+    ],
+    "evidenceIds": [
+     "e32"
+    ]
+   },
+   "r23": {
+    "id": "r23",
+    "ruleId": "IMG.ALT_USE",
+    "status": "UNKNOWN",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "IMAGE_PURPOSE_UNKNOWN",
+    "explanation": "Atribut alt je prázdný. Ověřte účel obrázku a případný popisek ovládacího prvku.",
+    "property": "alt",
+    "expected": {
+     "nonEmptyUnlessDecorative": true
+    },
+    "actual": {
+     "state": "empty",
+     "original": "",
+     "normalized": ""
+    },
+    "context": {
+     "role": null,
+     "interactive": null,
+     "purpose": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n48",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "images"
+    ],
+    "evidenceIds": [
+     "e32"
+    ]
+   },
+   "r24": {
+    "id": "r24",
+    "ruleId": "IMG.ALT_ATTRIBUTE",
+    "status": "FAIL",
+    "severity": "error",
+    "basis": "axo",
+    "reasonCode": "MISSING_ALT",
+    "explanation": "Prvku IMG chybí atribut alt.",
+    "property": "alt",
+    "expected": {
+     "state": "present"
+    },
+    "actual": {
+     "state": "absent",
+     "original": null
+    },
+    "context": {
+     "role": null,
+     "interactive": null,
+     "purpose": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n49",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "images"
+    ],
+    "evidenceIds": [
+     "e33"
+    ]
+   },
+   "r25": {
+    "id": "r25",
+    "ruleId": "IMG.ALT_USE",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "NO_ATTRIBUTE",
+    "explanation": "Bez atributu alt nelze posoudit jeho obsah.",
+    "property": "alt",
+    "expected": {
+     "nonEmptyUnlessDecorative": true
+    },
+    "actual": {
+     "state": "absent",
+     "original": null
+    },
+    "context": {
+     "role": null,
+     "interactive": null,
+     "purpose": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n49",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "images"
+    ],
+    "evidenceIds": [
+     "e33"
+    ]
+   },
+   "r26": {
+    "id": "r26",
+    "ruleId": "SD.READABLE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "READABLE",
+    "explanation": "Vydané údaje bloku jsou čitelné.",
+    "property": null,
+    "expected": null,
+    "actual": null,
+    "context": {
+     "occurrenceId": "blocks:1",
+     "kind": "RDFa"
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e34"
+    ]
+   },
+   "r27": {
+    "id": "r27",
+    "ruleId": "SD.READABLE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "READABLE",
+    "explanation": "Vydané údaje bloku jsou čitelné.",
+    "property": null,
+    "expected": null,
+    "actual": null,
+    "context": {
+     "occurrenceId": "blocks:2",
+     "kind": "RDFa"
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e36"
+    ]
+   },
+   "r28": {
+    "id": "r28",
+    "ruleId": "SD.READABLE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "READABLE",
+    "explanation": "Vydané údaje bloku jsou čitelné.",
+    "property": null,
+    "expected": null,
+    "actual": null,
+    "context": {
+     "occurrenceId": "blocks:3",
+     "kind": "JSON-LD"
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e38"
+    ]
+   },
+   "r29": {
+    "id": "r29",
+    "ruleId": "SD.RELATION",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "RELATION_CONFIRMED",
+    "explanation": "Oba konce deklarované vazby jsou doloženy.",
+    "property": "offers",
+    "expected": null,
+    "actual": {
+     "state": "present",
+     "from": "Product",
+     "to": "Offer",
+     "distinct": true
+    },
+    "context": {
+     "targetId": "sd:4"
+    },
+    "subjectId": "sd:3",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e42",
+     "e39"
+    ]
+   },
+   "r30": {
+    "id": "r30",
+    "ruleId": "SD.RELATION",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "RELATION_CONFIRMED",
+    "explanation": "Oba konce deklarované vazby jsou doloženy.",
+    "property": "offers",
+    "expected": null,
+    "actual": {
+     "state": "present",
+     "from": "Product",
+     "to": "Offer",
+     "distinct": true
+    },
+    "context": {
+     "targetId": "sd:6"
+    },
+    "subjectId": "sd:5",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e50",
+     "e47"
+    ]
+   },
+   "r31": {
+    "id": "r31",
+    "ruleId": "PRODUCT.IDENTITY",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "IDENTITY_MATCH",
+    "explanation": "Produkt má jednoznačný protějšek v obsahu stránky.",
+    "property": "identity",
+    "expected": {
+     "state": "present",
+     "original": "Atlas Alfa",
+     "evidenceIds": [
+      "e7"
+     ]
+    },
+    "actual": {
+     "state": "present",
+     "original": "Atlas Alfa",
+     "evidenceIds": [
+      "e39"
+     ]
+    },
+    "context": {
+     "productName": "Atlas Alfa",
+     "cardId": "ukazkovydokumentaaaa-n14"
+    },
+    "subjectId": "sd:3",
+    "productId": "sd:3",
+    "offerId": null,
+    "sections": [
+     "structuredData",
+     "offers"
+    ],
+    "evidenceIds": [
+     "e39",
+     "e41",
+     "e7"
+    ]
+   },
+   "r32": {
+    "id": "r32",
+    "ruleId": "PRODUCT.IDENTITY",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "IDENTITY_MATCH",
+    "explanation": "Produkt má jednoznačný protějšek v obsahu stránky.",
+    "property": "identity",
+    "expected": {
+     "state": "present",
+     "original": "Atlas Beta",
+     "evidenceIds": [
+      "e14"
+     ]
+    },
+    "actual": {
+     "state": "present",
+     "original": "Atlas Beta",
+     "evidenceIds": [
+      "e47"
+     ]
+    },
+    "context": {
+     "productName": "Atlas Beta",
+     "cardId": "ukazkovydokumentaaaa-n22"
+    },
+    "subjectId": "sd:5",
+    "productId": "sd:5",
+    "offerId": null,
+    "sections": [
+     "structuredData",
+     "offers"
+    ],
+    "evidenceIds": [
+     "e47",
+     "e49",
+     "e14"
+    ]
+   },
+   "r33": {
+    "id": "r33",
+    "ruleId": "OFFER.AMOUNT",
+    "status": "FAIL",
+    "severity": "error",
+    "basis": "consistency",
+    "reasonCode": "OFFER_MISMATCH",
+    "explanation": "Částka ve strukturovaných datech se liší od HTML. Ověřte aktuálnost údaje.",
+    "property": "price",
+    "expected": {
+     "state": "present",
+     "original": "317",
+     "normalized": "317",
+     "evidenceIds": [
+      "e1"
+     ]
+    },
+    "actual": {
+     "state": "present",
+     "original": "324",
+     "normalized": "324",
+     "evidenceIds": [
+      "e45"
+     ]
+    },
+    "context": {
+     "productName": "Atlas Alfa",
+     "sourceId": "priceSources:1",
+     "boxId": "ukazkovydokumentaaaa-n18",
+     "previousId": null,
+     "headingId": "ukazkovydokumentaaaa-n15",
+     "cardId": "ukazkovydokumentaaaa-n14",
+     "mode": "standalone",
+     "label": "samostatně s DPH",
+     "role": "unknown",
+     "basis": null,
+     "period": "",
+     "raw": "317 Kč",
+     "offerId": "sd:4",
+     "specificationIds": [],
+     "time": {},
+     "ownership": {
+      "state": "present",
+      "cardName": "Atlas Alfa",
+      "subjects": [
+       "atlas alfa"
+      ],
+      "offerNames": [
+       "Atlas Alfa – měsíčně"
+      ],
+      "evidenceIds": [
+       "e44"
+      ]
+     },
+     "paired": true,
+     "resolution": "explicit-context"
+    },
+    "subjectId": "sd:4",
+    "productId": "sd:3",
+    "offerId": "sd:4",
+    "sections": [
+     "offers",
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e39",
+     "e7",
+     "e41",
+     "e44",
+     "e42",
+     "e45",
+     "e46",
+     "e2",
+     "e3",
+     "e4",
+     "e1",
+     "e57",
+     "e55",
+     "e56",
+     "e58",
+     "e59",
+     "e60"
+    ]
+   },
+   "r34": {
+    "id": "r34",
+    "ruleId": "OFFER.CURRENCY",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "OFFER_MATCH",
+    "explanation": "Měna odpovídá HTML.",
+    "property": "priceCurrency",
+    "expected": {
+     "state": "present",
+     "original": "CZK",
+     "normalized": "CZK",
+     "evidenceIds": [
+      "e57"
+     ]
+    },
+    "actual": {
+     "state": "present",
+     "original": "CZK",
+     "normalized": "CZK",
+     "evidenceIds": [
+      "e46"
+     ]
+    },
+    "context": {
+     "productName": "Atlas Alfa",
+     "sourceId": "priceSources:1",
+     "boxId": "ukazkovydokumentaaaa-n18",
+     "previousId": null,
+     "headingId": "ukazkovydokumentaaaa-n15",
+     "cardId": "ukazkovydokumentaaaa-n14",
+     "mode": "standalone",
+     "label": "samostatně s DPH",
+     "role": "unknown",
+     "basis": null,
+     "period": "",
+     "raw": "317 Kč",
+     "offerId": "sd:4",
+     "specificationIds": [],
+     "time": {},
+     "ownership": {
+      "state": "present",
+      "cardName": "Atlas Alfa",
+      "subjects": [
+       "atlas alfa"
+      ],
+      "offerNames": [
+       "Atlas Alfa – měsíčně"
+      ],
+      "evidenceIds": [
+       "e44"
+      ]
+     },
+     "paired": true,
+     "resolution": "explicit-context"
+    },
+    "subjectId": "sd:4",
+    "productId": "sd:3",
+    "offerId": "sd:4",
+    "sections": [
+     "offers",
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e39",
+     "e7",
+     "e41",
+     "e44",
+     "e42",
+     "e45",
+     "e46",
+     "e2",
+     "e3",
+     "e4",
+     "e1",
+     "e57",
+     "e55",
+     "e56",
+     "e58",
+     "e59",
+     "e60"
+    ]
+   },
+   "r35": {
+    "id": "r35",
+    "ruleId": "OFFER.ROLE",
+    "status": "UNKNOWN",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "UNAVAILABLE_HTML",
+    "explanation": "HTML nedokládá jednoznačnou hodnotu.",
+    "property": "priceType",
+    "expected": {
+     "state": "absent",
+     "original": "unknown",
+     "normalized": null,
+     "evidenceIds": [
+      "e55",
+      "e56"
+     ]
+    },
+    "actual": {
+     "state": "absent",
+     "original": null,
+     "normalized": null,
+     "evidenceIds": [
+      "e44",
+      "e42"
+     ]
+    },
+    "context": {
+     "productName": "Atlas Alfa",
+     "sourceId": "priceSources:1",
+     "boxId": "ukazkovydokumentaaaa-n18",
+     "previousId": null,
+     "headingId": "ukazkovydokumentaaaa-n15",
+     "cardId": "ukazkovydokumentaaaa-n14",
+     "mode": "standalone",
+     "label": "samostatně s DPH",
+     "role": "unknown",
+     "basis": null,
+     "period": "",
+     "raw": "317 Kč",
+     "offerId": "sd:4",
+     "specificationIds": [],
+     "time": {},
+     "ownership": {
+      "state": "present",
+      "cardName": "Atlas Alfa",
+      "subjects": [
+       "atlas alfa"
+      ],
+      "offerNames": [
+       "Atlas Alfa – měsíčně"
+      ],
+      "evidenceIds": [
+       "e44"
+      ]
+     },
+     "paired": true,
+     "resolution": "explicit-context"
+    },
+    "subjectId": "sd:4",
+    "productId": "sd:3",
+    "offerId": "sd:4",
+    "sections": [
+     "offers",
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e39",
+     "e7",
+     "e41",
+     "e44",
+     "e42",
+     "e45",
+     "e46",
+     "e2",
+     "e3",
+     "e4",
+     "e1",
+     "e57",
+     "e55",
+     "e56",
+     "e58",
+     "e59",
+     "e60"
+    ]
+   },
+   "r36": {
+    "id": "r36",
+    "ruleId": "OFFER.PERIOD",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "OFFER_MATCH",
+    "explanation": "Období odpovídá HTML.",
+    "property": "period",
+    "expected": {
+     "state": "present",
+     "original": [
+      "317 Kč / měsíc",
+      "317 Kč / měsíc\n\nsamostatně s DPH",
+      "317 Kč / měsíc\n\nsamostatně s DPH"
+     ],
+     "normalized": "billing:1M",
+     "evidenceIds": [
+      "e60",
+      "e2",
+      "e3",
+      "e4"
+     ]
+    },
+    "actual": {
+     "state": "present",
+     "original": "měsíčně",
+     "normalized": "billing:1M",
+     "evidenceIds": [
+      "e44"
+     ]
+    },
+    "context": {
+     "productName": "Atlas Alfa",
+     "sourceId": "priceSources:1",
+     "boxId": "ukazkovydokumentaaaa-n18",
+     "previousId": null,
+     "headingId": "ukazkovydokumentaaaa-n15",
+     "cardId": "ukazkovydokumentaaaa-n14",
+     "mode": "standalone",
+     "label": "samostatně s DPH",
+     "role": "unknown",
+     "basis": null,
+     "period": "",
+     "raw": "317 Kč",
+     "offerId": "sd:4",
+     "specificationIds": [],
+     "time": {},
+     "ownership": {
+      "state": "present",
+      "cardName": "Atlas Alfa",
+      "subjects": [
+       "atlas alfa"
+      ],
+      "offerNames": [
+       "Atlas Alfa – měsíčně"
+      ],
+      "evidenceIds": [
+       "e44"
+      ]
+     },
+     "paired": true,
+     "resolution": "explicit-context"
+    },
+    "subjectId": "sd:4",
+    "productId": "sd:3",
+    "offerId": "sd:4",
+    "sections": [
+     "offers",
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e39",
+     "e7",
+     "e41",
+     "e44",
+     "e42",
+     "e45",
+     "e46",
+     "e2",
+     "e3",
+     "e4",
+     "e1",
+     "e57",
+     "e55",
+     "e56",
+     "e58",
+     "e59",
+     "e60"
+    ]
+   },
+   "r37": {
+    "id": "r37",
+    "ruleId": "OFFER.CONDITIONS",
+    "status": "UNKNOWN",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "UNAVAILABLE_DECLARATION",
+    "explanation": "Údaj ve strukturovaných datech chybí nebo není jednoznačný.",
+    "property": "conditions",
+    "expected": {
+     "state": "present",
+     "original": "samostatně s DPH",
+     "normalized": "standalone",
+     "evidenceIds": [
+      "e58",
+      "e59"
+     ]
+    },
+    "actual": {
+     "state": "absent",
+     "original": null,
+     "normalized": null,
+     "evidenceIds": [
+      "e44",
+      "e42"
+     ]
+    },
+    "context": {
+     "productName": "Atlas Alfa",
+     "sourceId": "priceSources:1",
+     "boxId": "ukazkovydokumentaaaa-n18",
+     "previousId": null,
+     "headingId": "ukazkovydokumentaaaa-n15",
+     "cardId": "ukazkovydokumentaaaa-n14",
+     "mode": "standalone",
+     "label": "samostatně s DPH",
+     "role": "unknown",
+     "basis": null,
+     "period": "",
+     "raw": "317 Kč",
+     "offerId": "sd:4",
+     "specificationIds": [],
+     "time": {},
+     "ownership": {
+      "state": "present",
+      "cardName": "Atlas Alfa",
+      "subjects": [
+       "atlas alfa"
+      ],
+      "offerNames": [
+       "Atlas Alfa – měsíčně"
+      ],
+      "evidenceIds": [
+       "e44"
+      ]
+     },
+     "paired": true,
+     "resolution": "explicit-context"
+    },
+    "subjectId": "sd:4",
+    "productId": "sd:3",
+    "offerId": "sd:4",
+    "sections": [
+     "offers",
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e39",
+     "e7",
+     "e41",
+     "e44",
+     "e42",
+     "e45",
+     "e46",
+     "e2",
+     "e3",
+     "e4",
+     "e1",
+     "e57",
+     "e55",
+     "e56",
+     "e58",
+     "e59",
+     "e60"
+    ]
+   },
+   "r38": {
+    "id": "r38",
+    "ruleId": "OFFER.AMOUNT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "OFFER_MATCH",
+    "explanation": "Částka odpovídá HTML.",
+    "property": "price",
+    "expected": {
+     "state": "present",
+     "original": "562",
+     "normalized": "562",
+     "evidenceIds": [
+      "e8"
+     ]
+    },
+    "actual": {
+     "state": "present",
+     "original": "562",
+     "normalized": "562",
+     "evidenceIds": [
+      "e53"
+     ]
+    },
+    "context": {
+     "productName": "Atlas Beta",
+     "sourceId": "priceSources:2",
+     "boxId": "ukazkovydokumentaaaa-n26",
+     "previousId": null,
+     "headingId": "ukazkovydokumentaaaa-n23",
+     "cardId": "ukazkovydokumentaaaa-n22",
+     "mode": "standalone",
+     "label": "samostatně s DPH",
+     "role": "unknown",
+     "basis": null,
+     "period": "",
+     "raw": "562 Kč",
+     "offerId": "sd:6",
+     "specificationIds": [],
+     "time": {},
+     "ownership": {
+      "state": "present",
+      "cardName": "Atlas Beta",
+      "subjects": [
+       "atlas beta"
+      ],
+      "offerNames": [
+       "Atlas Beta – měsíčně"
+      ],
+      "evidenceIds": [
+       "e52"
+      ]
+     },
+     "paired": true,
+     "resolution": "explicit-context"
+    },
+    "subjectId": "sd:6",
+    "productId": "sd:5",
+    "offerId": "sd:6",
+    "sections": [
+     "offers",
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e47",
+     "e14",
+     "e49",
+     "e52",
+     "e50",
+     "e53",
+     "e54",
+     "e9",
+     "e10",
+     "e11",
+     "e8",
+     "e63",
+     "e61",
+     "e62",
+     "e64",
+     "e65",
+     "e66"
+    ]
+   },
+   "r39": {
+    "id": "r39",
+    "ruleId": "OFFER.CURRENCY",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "OFFER_MATCH",
+    "explanation": "Měna odpovídá HTML.",
+    "property": "priceCurrency",
+    "expected": {
+     "state": "present",
+     "original": "CZK",
+     "normalized": "CZK",
+     "evidenceIds": [
+      "e63"
+     ]
+    },
+    "actual": {
+     "state": "present",
+     "original": "CZK",
+     "normalized": "CZK",
+     "evidenceIds": [
+      "e54"
+     ]
+    },
+    "context": {
+     "productName": "Atlas Beta",
+     "sourceId": "priceSources:2",
+     "boxId": "ukazkovydokumentaaaa-n26",
+     "previousId": null,
+     "headingId": "ukazkovydokumentaaaa-n23",
+     "cardId": "ukazkovydokumentaaaa-n22",
+     "mode": "standalone",
+     "label": "samostatně s DPH",
+     "role": "unknown",
+     "basis": null,
+     "period": "",
+     "raw": "562 Kč",
+     "offerId": "sd:6",
+     "specificationIds": [],
+     "time": {},
+     "ownership": {
+      "state": "present",
+      "cardName": "Atlas Beta",
+      "subjects": [
+       "atlas beta"
+      ],
+      "offerNames": [
+       "Atlas Beta – měsíčně"
+      ],
+      "evidenceIds": [
+       "e52"
+      ]
+     },
+     "paired": true,
+     "resolution": "explicit-context"
+    },
+    "subjectId": "sd:6",
+    "productId": "sd:5",
+    "offerId": "sd:6",
+    "sections": [
+     "offers",
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e47",
+     "e14",
+     "e49",
+     "e52",
+     "e50",
+     "e53",
+     "e54",
+     "e9",
+     "e10",
+     "e11",
+     "e8",
+     "e63",
+     "e61",
+     "e62",
+     "e64",
+     "e65",
+     "e66"
+    ]
+   },
+   "r40": {
+    "id": "r40",
+    "ruleId": "OFFER.ROLE",
+    "status": "UNKNOWN",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "UNAVAILABLE_HTML",
+    "explanation": "HTML nedokládá jednoznačnou hodnotu.",
+    "property": "priceType",
+    "expected": {
+     "state": "absent",
+     "original": "unknown",
+     "normalized": null,
+     "evidenceIds": [
+      "e61",
+      "e62"
+     ]
+    },
+    "actual": {
+     "state": "absent",
+     "original": null,
+     "normalized": null,
+     "evidenceIds": [
+      "e52",
+      "e50"
+     ]
+    },
+    "context": {
+     "productName": "Atlas Beta",
+     "sourceId": "priceSources:2",
+     "boxId": "ukazkovydokumentaaaa-n26",
+     "previousId": null,
+     "headingId": "ukazkovydokumentaaaa-n23",
+     "cardId": "ukazkovydokumentaaaa-n22",
+     "mode": "standalone",
+     "label": "samostatně s DPH",
+     "role": "unknown",
+     "basis": null,
+     "period": "",
+     "raw": "562 Kč",
+     "offerId": "sd:6",
+     "specificationIds": [],
+     "time": {},
+     "ownership": {
+      "state": "present",
+      "cardName": "Atlas Beta",
+      "subjects": [
+       "atlas beta"
+      ],
+      "offerNames": [
+       "Atlas Beta – měsíčně"
+      ],
+      "evidenceIds": [
+       "e52"
+      ]
+     },
+     "paired": true,
+     "resolution": "explicit-context"
+    },
+    "subjectId": "sd:6",
+    "productId": "sd:5",
+    "offerId": "sd:6",
+    "sections": [
+     "offers",
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e47",
+     "e14",
+     "e49",
+     "e52",
+     "e50",
+     "e53",
+     "e54",
+     "e9",
+     "e10",
+     "e11",
+     "e8",
+     "e63",
+     "e61",
+     "e62",
+     "e64",
+     "e65",
+     "e66"
+    ]
+   },
+   "r41": {
+    "id": "r41",
+    "ruleId": "OFFER.PERIOD",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "OFFER_MATCH",
+    "explanation": "Období odpovídá HTML.",
+    "property": "period",
+    "expected": {
+     "state": "present",
+     "original": [
+      "562 Kč / měsíc",
+      "562 Kč / měsíc\n\nsamostatně s DPH",
+      "562 Kč / měsíc\n\nsamostatně s DPH"
+     ],
+     "normalized": "billing:1M",
+     "evidenceIds": [
+      "e66",
+      "e9",
+      "e10",
+      "e11"
+     ]
+    },
+    "actual": {
+     "state": "present",
+     "original": "měsíčně",
+     "normalized": "billing:1M",
+     "evidenceIds": [
+      "e52"
+     ]
+    },
+    "context": {
+     "productName": "Atlas Beta",
+     "sourceId": "priceSources:2",
+     "boxId": "ukazkovydokumentaaaa-n26",
+     "previousId": null,
+     "headingId": "ukazkovydokumentaaaa-n23",
+     "cardId": "ukazkovydokumentaaaa-n22",
+     "mode": "standalone",
+     "label": "samostatně s DPH",
+     "role": "unknown",
+     "basis": null,
+     "period": "",
+     "raw": "562 Kč",
+     "offerId": "sd:6",
+     "specificationIds": [],
+     "time": {},
+     "ownership": {
+      "state": "present",
+      "cardName": "Atlas Beta",
+      "subjects": [
+       "atlas beta"
+      ],
+      "offerNames": [
+       "Atlas Beta – měsíčně"
+      ],
+      "evidenceIds": [
+       "e52"
+      ]
+     },
+     "paired": true,
+     "resolution": "explicit-context"
+    },
+    "subjectId": "sd:6",
+    "productId": "sd:5",
+    "offerId": "sd:6",
+    "sections": [
+     "offers",
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e47",
+     "e14",
+     "e49",
+     "e52",
+     "e50",
+     "e53",
+     "e54",
+     "e9",
+     "e10",
+     "e11",
+     "e8",
+     "e63",
+     "e61",
+     "e62",
+     "e64",
+     "e65",
+     "e66"
+    ]
+   },
+   "r42": {
+    "id": "r42",
+    "ruleId": "OFFER.CONDITIONS",
+    "status": "UNKNOWN",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "UNAVAILABLE_DECLARATION",
+    "explanation": "Údaj ve strukturovaných datech chybí nebo není jednoznačný.",
+    "property": "conditions",
+    "expected": {
+     "state": "present",
+     "original": "samostatně s DPH",
+     "normalized": "standalone",
+     "evidenceIds": [
+      "e64",
+      "e65"
+     ]
+    },
+    "actual": {
+     "state": "absent",
+     "original": null,
+     "normalized": null,
+     "evidenceIds": [
+      "e52",
+      "e50"
+     ]
+    },
+    "context": {
+     "productName": "Atlas Beta",
+     "sourceId": "priceSources:2",
+     "boxId": "ukazkovydokumentaaaa-n26",
+     "previousId": null,
+     "headingId": "ukazkovydokumentaaaa-n23",
+     "cardId": "ukazkovydokumentaaaa-n22",
+     "mode": "standalone",
+     "label": "samostatně s DPH",
+     "role": "unknown",
+     "basis": null,
+     "period": "",
+     "raw": "562 Kč",
+     "offerId": "sd:6",
+     "specificationIds": [],
+     "time": {},
+     "ownership": {
+      "state": "present",
+      "cardName": "Atlas Beta",
+      "subjects": [
+       "atlas beta"
+      ],
+      "offerNames": [
+       "Atlas Beta – měsíčně"
+      ],
+      "evidenceIds": [
+       "e52"
+      ]
+     },
+     "paired": true,
+     "resolution": "explicit-context"
+    },
+    "subjectId": "sd:6",
+    "productId": "sd:5",
+    "offerId": "sd:6",
+    "sections": [
+     "offers",
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e47",
+     "e14",
+     "e49",
+     "e52",
+     "e50",
+     "e53",
+     "e54",
+     "e9",
+     "e10",
+     "e11",
+     "e8",
+     "e63",
+     "e61",
+     "e62",
+     "e64",
+     "e65",
+     "e66"
+    ]
+   },
+   "r43": {
+    "id": "r43",
+    "ruleId": "PRODUCT.IDENTITY",
+    "status": "UNKNOWN",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "NO_CONFIRMED_COUNTERPART",
+    "explanation": "Pro kartu nelze potvrdit protějšek ve strukturovaných datech.",
+    "property": "identity",
+    "expected": {
+     "state": "present",
+     "original": "Atlas Gama",
+     "evidenceIds": [
+      "e21"
+     ]
+    },
+    "actual": {
+     "state": "unavailable"
+    },
+    "context": {
+     "productName": "Atlas Gama",
+     "cardId": "ukazkovydokumentaaaa-n30"
+    },
+    "subjectId": "html:ukazkovydokumentaaaa-n31",
+    "productId": "html:ukazkovydokumentaaaa-n31",
+    "offerId": null,
+    "sections": [
+     "structuredData",
+     "offers"
+    ],
+    "evidenceIds": [
+     "e21",
+     "e67"
+    ]
+   },
+   "r44": {
+    "id": "r44",
+    "ruleId": "META.MATCH",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "NO_SUPPORTED_CLAIM",
+    "explanation": "Text neobsahuje rozpoznané tvrzení pro porovnání.",
+    "property": "title",
+    "expected": null,
+    "actual": null,
+    "context": {
+     "metadataKey": "title"
+    },
+    "subjectId": "meta:1",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e22"
+    ]
+   },
+   "r45": {
+    "id": "r45",
+    "ruleId": "META.MATCH",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "NO_SUPPORTED_CLAIM",
+    "explanation": "Text neobsahuje rozpoznané tvrzení pro porovnání.",
+    "property": "description",
+    "expected": null,
+    "actual": null,
+    "context": {
+     "metadataKey": "description"
+    },
+    "subjectId": "meta:2",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e23"
+    ]
+   }
+  },
+  "evidence": {
+   "e1": {
+    "id": "e1",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "priceSources",
+    "sourceKind": "html",
+    "occurrenceId": "priceSources:1",
+    "nodeId": "ukazkovydokumentaaaa-n19",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "amount",
+    "excerpt": "317 Kč",
+    "redacted": false
+   },
+   "e2": {
+    "id": "e2",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:7",
+    "nodeId": "ukazkovydokumentaaaa-n19",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "317 Kč / měsíc",
+    "redacted": false
+   },
+   "e3": {
+    "id": "e3",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:6",
+    "nodeId": "ukazkovydokumentaaaa-n18",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "317 Kč / měsíc\n\nsamostatně s DPH",
+    "redacted": false
+   },
+   "e4": {
+    "id": "e4",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:5",
+    "nodeId": "ukazkovydokumentaaaa-n17",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "317 Kč / měsíc\n\nsamostatně s DPH",
+    "redacted": false
+   },
+   "e5": {
+    "id": "e5",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:4",
+    "nodeId": "ukazkovydokumentaaaa-n16",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "317 Kč / měsíc\n\nsamostatně s DPH",
+    "redacted": false
+   },
+   "e6": {
+    "id": "e6",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:2",
+    "nodeId": "ukazkovydokumentaaaa-n14",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "Atlas Alfa\n317 Kč / měsíc\n\nsamostatně s DPH",
+    "redacted": false
+   },
+   "e7": {
+    "id": "e7",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "headings",
+    "sourceKind": "html",
+    "occurrenceId": "headings:2",
+    "nodeId": "ukazkovydokumentaaaa-n15",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > h3:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "text",
+    "excerpt": "Atlas Alfa",
+    "redacted": false
+   },
+   "e8": {
+    "id": "e8",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "priceSources",
+    "sourceKind": "html",
+    "occurrenceId": "priceSources:2",
+    "nodeId": "ukazkovydokumentaaaa-n27",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "amount",
+    "excerpt": "562 Kč",
+    "redacted": false
+   },
+   "e9": {
+    "id": "e9",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:15",
+    "nodeId": "ukazkovydokumentaaaa-n27",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "562 Kč / měsíc",
+    "redacted": false
+   },
+   "e10": {
+    "id": "e10",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:14",
+    "nodeId": "ukazkovydokumentaaaa-n26",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "562 Kč / měsíc\n\nsamostatně s DPH",
+    "redacted": false
+   },
+   "e11": {
+    "id": "e11",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:13",
+    "nodeId": "ukazkovydokumentaaaa-n25",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > div:nth-child(2) > div:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "562 Kč / měsíc\n\nsamostatně s DPH",
+    "redacted": false
+   },
+   "e12": {
+    "id": "e12",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:12",
+    "nodeId": "ukazkovydokumentaaaa-n24",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > div:nth-child(2)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "562 Kč / měsíc\n\nsamostatně s DPH",
+    "redacted": false
+   },
+   "e13": {
+    "id": "e13",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:10",
+    "nodeId": "ukazkovydokumentaaaa-n22",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "Atlas Beta\n562 Kč / měsíc\n\nsamostatně s DPH",
+    "redacted": false
+   },
+   "e14": {
+    "id": "e14",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "headings",
+    "sourceKind": "html",
+    "occurrenceId": "headings:3",
+    "nodeId": "ukazkovydokumentaaaa-n23",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > h3:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "text",
+    "excerpt": "Atlas Beta",
+    "redacted": false
+   },
+   "e15": {
+    "id": "e15",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "priceSources",
+    "sourceKind": "html",
+    "occurrenceId": "priceSources:3",
+    "nodeId": "ukazkovydokumentaaaa-n35",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(4) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "amount",
+    "excerpt": "641 Kč",
+    "redacted": false
+   },
+   "e16": {
+    "id": "e16",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:23",
+    "nodeId": "ukazkovydokumentaaaa-n35",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(4) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "641 Kč / měsíc",
+    "redacted": false
+   },
+   "e17": {
+    "id": "e17",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:22",
+    "nodeId": "ukazkovydokumentaaaa-n34",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(4) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "641 Kč / měsíc\n\nsamostatně s DPH",
+    "redacted": false
+   },
+   "e18": {
+    "id": "e18",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:21",
+    "nodeId": "ukazkovydokumentaaaa-n33",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(4) > div:nth-child(2) > div:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "641 Kč / měsíc\n\nsamostatně s DPH",
+    "redacted": false
+   },
+   "e19": {
+    "id": "e19",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:20",
+    "nodeId": "ukazkovydokumentaaaa-n32",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(4) > div:nth-child(2)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "641 Kč / měsíc\n\nsamostatně s DPH",
+    "redacted": false
+   },
+   "e20": {
+    "id": "e20",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:18",
+    "nodeId": "ukazkovydokumentaaaa-n30",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(4)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "Atlas Gama\n641 Kč / měsíc\n\nsamostatně s DPH",
+    "redacted": false
+   },
+   "e21": {
+    "id": "e21",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "headings",
+    "sourceKind": "html",
+    "occurrenceId": "headings:4",
+    "nodeId": "ukazkovydokumentaaaa-n31",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(4) > h3:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "text",
+    "excerpt": "Atlas Gama",
+    "redacted": false
+   },
+   "e22": {
+    "id": "e22",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "meta",
+    "sourceKind": "metadata",
+    "occurrenceId": "meta:1",
+    "nodeId": "ukazkovydokumentaaaa-n4",
+    "path": " > html:nth-child(1) > head:nth-child(1) > title:nth-child(2)",
+    "visibility": "hidden",
+    "field": "value",
+    "excerpt": "Tarify Alfa",
+    "redacted": false
+   },
+   "e23": {
+    "id": "e23",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "meta",
+    "sourceKind": "metadata",
+    "occurrenceId": "meta:2",
+    "nodeId": "ukazkovydokumentaaaa-n5",
+    "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(3)",
+    "visibility": "hidden",
+    "field": "value",
+    "excerpt": "Ukázkové tarify Alfa pro vývoj rozhraní.",
+    "redacted": false
+   },
+   "e24": {
+    "id": "e24",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "headings",
+    "sourceKind": "html",
+    "occurrenceId": "headings:1",
+    "nodeId": "ukazkovydokumentaaaa-n13",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > h1:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "level",
+    "redacted": false
+   },
+   "e25": {
+    "id": "e25",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "headings",
+    "sourceKind": "html",
+    "occurrenceId": "headings:1",
+    "nodeId": "ukazkovydokumentaaaa-n13",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > h1:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "text",
+    "excerpt": "Tarify Alfa",
+    "redacted": false
+   },
+   "e26": {
+    "id": "e26",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "headings",
+    "sourceKind": "html",
+    "occurrenceId": "headings:2",
+    "nodeId": "ukazkovydokumentaaaa-n15",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > h3:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "level",
+    "redacted": false
+   },
+   "e27": {
+    "id": "e27",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "headings",
+    "sourceKind": "html",
+    "occurrenceId": "headings:3",
+    "nodeId": "ukazkovydokumentaaaa-n23",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > h3:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "level",
+    "redacted": false
+   },
+   "e28": {
+    "id": "e28",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "headings",
+    "sourceKind": "html",
+    "occurrenceId": "headings:4",
+    "nodeId": "ukazkovydokumentaaaa-n31",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(4) > h3:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "level",
+    "redacted": false
+   },
+   "e29": {
+    "id": "e29",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "headings",
+    "sourceKind": "html",
+    "occurrenceId": "headings:5",
+    "nodeId": "ukazkovydokumentaaaa-n38",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > h4:nth-child(5)",
+    "visibility": "in-viewport",
+    "field": "text",
+    "excerpt": "Další možnosti",
+    "redacted": false
+   },
+   "e30": {
+    "id": "e30",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "headings",
+    "sourceKind": "html",
+    "occurrenceId": "headings:5",
+    "nodeId": "ukazkovydokumentaaaa-n38",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > h4:nth-child(5)",
+    "visibility": "in-viewport",
+    "field": "level",
+    "redacted": false
+   },
+   "e31": {
+    "id": "e31",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "images",
+    "sourceKind": "html",
+    "occurrenceId": "images:1",
+    "nodeId": "ukazkovydokumentaaaa-n47",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(14)",
+    "visibility": "in-viewport",
+    "field": "alt",
+    "excerpt": "Signál Alfa",
+    "redacted": false
+   },
+   "e32": {
+    "id": "e32",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "images",
+    "sourceKind": "html",
+    "occurrenceId": "images:2",
+    "nodeId": "ukazkovydokumentaaaa-n48",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(15)",
+    "visibility": "in-viewport",
+    "field": "alt",
+    "excerpt": "",
+    "redacted": false
+   },
+   "e33": {
+    "id": "e33",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "images",
+    "sourceKind": "html",
+    "occurrenceId": "images:3",
+    "nodeId": "ukazkovydokumentaaaa-n49",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(16)",
+    "visibility": "in-viewport",
+    "field": "alt",
+    "redacted": false
+   },
+   "e34": {
+    "id": "e34",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "RDFa",
+    "occurrenceId": "blocks:1",
+    "nodeId": "ukazkovydokumentaaaa-n8",
+    "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(6)",
+    "visibility": "hidden",
+    "field": "type",
+    "redacted": false
+   },
+   "e35": {
+    "id": "e35",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "RDFa",
+    "occurrenceId": "blocks:1",
+    "nodeId": "ukazkovydokumentaaaa-n8",
+    "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(6)",
+    "visibility": "hidden",
+    "field": "evidence",
+    "evidenceIndex": 0,
+    "scopeId": null,
+    "via": "content",
+    "excerpt": "Sdílení Alfa",
+    "redacted": false
+   },
+   "e36": {
+    "id": "e36",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "RDFa",
+    "occurrenceId": "blocks:2",
+    "nodeId": "ukazkovydokumentaaaa-n9",
+    "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(7)",
+    "visibility": "hidden",
+    "field": "type",
+    "redacted": false
+   },
+   "e37": {
+    "id": "e37",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "RDFa",
+    "occurrenceId": "blocks:2",
+    "nodeId": "ukazkovydokumentaaaa-n9",
+    "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(7)",
+    "visibility": "hidden",
+    "field": "evidence",
+    "evidenceIndex": 0,
+    "scopeId": null,
+    "via": "content",
+    "excerpt": "/ukazka/sdileni.png",
+    "redacted": false
+   },
+   "e38": {
+    "id": "e38",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "redacted": false
+   },
+   "e39": {
+    "id": "e39",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/0",
+    "redacted": false
+   },
+   "e40": {
+    "id": "e40",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/0/@type",
+    "excerpt": "Product",
+    "redacted": false
+   },
+   "e41": {
+    "id": "e41",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/0/name",
+    "excerpt": "Atlas Alfa",
+    "redacted": false
+   },
+   "e42": {
+    "id": "e42",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/0/offers/0",
+    "redacted": false
+   },
+   "e43": {
+    "id": "e43",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/0/offers/0/@type",
+    "excerpt": "Offer",
+    "redacted": false
+   },
+   "e44": {
+    "id": "e44",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/0/offers/0/name",
+    "excerpt": "Atlas Alfa – měsíčně",
+    "redacted": false
+   },
+   "e45": {
+    "id": "e45",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/0/offers/0/price",
+    "excerpt": "324",
+    "redacted": false
+   },
+   "e46": {
+    "id": "e46",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/0/offers/0/priceCurrency",
+    "excerpt": "CZK",
+    "redacted": false
+   },
+   "e47": {
+    "id": "e47",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/1",
+    "redacted": false
+   },
+   "e48": {
+    "id": "e48",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/1/@type",
+    "excerpt": "Product",
+    "redacted": false
+   },
+   "e49": {
+    "id": "e49",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/1/name",
+    "excerpt": "Atlas Beta",
+    "redacted": false
+   },
+   "e50": {
+    "id": "e50",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/1/offers/0",
+    "redacted": false
+   },
+   "e51": {
+    "id": "e51",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/1/offers/0/@type",
+    "excerpt": "Offer",
+    "redacted": false
+   },
+   "e52": {
+    "id": "e52",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/1/offers/0/name",
+    "excerpt": "Atlas Beta – měsíčně",
+    "redacted": false
+   },
+   "e53": {
+    "id": "e53",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/1/offers/0/price",
+    "excerpt": "562",
+    "redacted": false
+   },
+   "e54": {
+    "id": "e54",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "JSON-LD",
+    "occurrenceId": "blocks:3",
+    "nodeId": "ukazkovydokumentaaaa-n10",
+    "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+    "visibility": "hidden",
+    "field": "raw",
+    "pointer": "/@graph/1/offers/0/priceCurrency",
+    "excerpt": "CZK",
+    "redacted": false
+   },
+   "e55": {
+    "id": "e55",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "priceSources",
+    "sourceKind": "html",
+    "occurrenceId": "priceSources:1",
+    "nodeId": "ukazkovydokumentaaaa-n19",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "offer.role",
+    "excerpt": "unknown",
+    "redacted": false
+   },
+   "e56": {
+    "id": "e56",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "priceSources",
+    "sourceKind": "html",
+    "occurrenceId": "priceSources:1",
+    "nodeId": "ukazkovydokumentaaaa-n19",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "offer.basis",
+    "excerpt": null,
+    "redacted": false
+   },
+   "e57": {
+    "id": "e57",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "priceSources",
+    "sourceKind": "html",
+    "occurrenceId": "priceSources:1",
+    "nodeId": "ukazkovydokumentaaaa-n19",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "currency",
+    "excerpt": "CZK",
+    "redacted": false
+   },
+   "e58": {
+    "id": "e58",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "priceSources",
+    "sourceKind": "html",
+    "occurrenceId": "priceSources:1",
+    "nodeId": "ukazkovydokumentaaaa-n19",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "offer.label",
+    "excerpt": "samostatně s DPH",
+    "redacted": false
+   },
+   "e59": {
+    "id": "e59",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:8",
+    "nodeId": "ukazkovydokumentaaaa-n20",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "samostatně s DPH",
+    "redacted": false
+   },
+   "e60": {
+    "id": "e60",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "priceSources",
+    "sourceKind": "html",
+    "occurrenceId": "priceSources:1",
+    "nodeId": "ukazkovydokumentaaaa-n19",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "offer.period",
+    "excerpt": "",
+    "redacted": false
+   },
+   "e61": {
+    "id": "e61",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "priceSources",
+    "sourceKind": "html",
+    "occurrenceId": "priceSources:2",
+    "nodeId": "ukazkovydokumentaaaa-n27",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "offer.role",
+    "excerpt": "unknown",
+    "redacted": false
+   },
+   "e62": {
+    "id": "e62",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "priceSources",
+    "sourceKind": "html",
+    "occurrenceId": "priceSources:2",
+    "nodeId": "ukazkovydokumentaaaa-n27",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "offer.basis",
+    "excerpt": null,
+    "redacted": false
+   },
+   "e63": {
+    "id": "e63",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "priceSources",
+    "sourceKind": "html",
+    "occurrenceId": "priceSources:2",
+    "nodeId": "ukazkovydokumentaaaa-n27",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "currency",
+    "excerpt": "CZK",
+    "redacted": false
+   },
+   "e64": {
+    "id": "e64",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "priceSources",
+    "sourceKind": "html",
+    "occurrenceId": "priceSources:2",
+    "nodeId": "ukazkovydokumentaaaa-n27",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "offer.label",
+    "excerpt": "samostatně s DPH",
+    "redacted": false
+   },
+   "e65": {
+    "id": "e65",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "visible",
+    "sourceKind": "html",
+    "occurrenceId": "visible:16",
+    "nodeId": "ukazkovydokumentaaaa-n28",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2)",
+    "visibility": "in-viewport",
+    "field": "value",
+    "excerpt": "samostatně s DPH",
+    "redacted": false
+   },
+   "e66": {
+    "id": "e66",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "priceSources",
+    "sourceKind": "html",
+    "occurrenceId": "priceSources:2",
+    "nodeId": "ukazkovydokumentaaaa-n27",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(3) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "offer.period",
+    "excerpt": "",
+    "redacted": false
+   },
+   "e67": {
+    "id": "e67",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "structured",
+    "observed": 3,
+    "field": "Product",
+    "redacted": false
+   }
+  }
+ }
+}

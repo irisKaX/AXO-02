@@ -1,0 +1,728 @@
+{
+ "interfaceVersion": "1.0",
+ "example": true,
+ "sequence": 0,
+ "requestId": 1,
+ "status": "empty",
+ "display": "current",
+ "reason": null,
+ "can": {
+  "refresh": true,
+  "reopenFromIcon": false
+ },
+ "freshness": {
+  "state": "current",
+  "reason": null,
+  "areas": [],
+  "checkedAt": "2027-01-15T09:00:00.000Z",
+  "since": null
+ },
+ "source": {
+  "tabId": 1,
+  "url": "https://www.o2.cz/osobni/prazdna",
+  "title": null,
+  "collectedAt": "2027-01-15T09:00:00.000Z"
+ },
+ "identity": {
+  "snapshotId": "ukazkovysnimekaaaaaa",
+  "documentId": "ukazkovydokumentaaaa",
+  "chromeDocumentId": "UKAZKA"
+ },
+ "versions": {
+  "collector": "1.1.7",
+  "analyzer": "1.4.0",
+  "output": "1.0",
+  "ruleset": "1.0",
+  "policy": "1.0"
+ },
+ "data": {
+  "completeness": "empty",
+  "page": {
+   "url": "https://www.o2.cz/osobni/prazdna",
+   "title": null,
+   "collectedAt": "2027-01-15T09:00:00.000Z",
+   "source": "live-dom",
+   "readyState": "complete",
+   "viewportCssPx": {
+    "width": 1048,
+    "height": 900,
+    "dpr": 1
+   },
+   "scrollCssPx": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "limits": {
+   "never": [
+    "ORIGINAL_HTML",
+    "CLOSED_SHADOW_ROOTS",
+    "CONTENT_NOT_LOADED_YET"
+   ],
+   "skippedFrames": 0,
+   "collectorErrors": 0,
+   "protected": {
+    "applied": false,
+    "marker": "⟦AXO-skryto⟧",
+    "omitted": 0
+   }
+  },
+  "totals": {
+   "PASS": 0,
+   "FAIL": 3,
+   "UNKNOWN": 0,
+   "NOT_APPLICABLE": 9
+  },
+  "diagnostics": [],
+  "sections": {
+   "metadata": {
+    "state": "empty",
+    "count": 0,
+    "items": [],
+    "findingIds": [
+     "r1",
+     "r2",
+     "r3",
+     "r4",
+     "r5",
+     "r6",
+     "r7",
+     "r8"
+    ],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "meta": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "unavailable": [
+     {
+      "key": "canonical",
+      "state": "unavailable",
+      "reason": "NOT_COLLECTED"
+     },
+     {
+      "key": "keywords",
+      "state": "unavailable",
+      "reason": "NOT_COLLECTED"
+     },
+     {
+      "key": "viewport",
+      "state": "unavailable",
+      "reason": "NOT_COLLECTED"
+     },
+     {
+      "key": "hreflang",
+      "state": "unavailable",
+      "reason": "NOT_COLLECTED"
+     },
+     {
+      "key": "twitter",
+      "state": "unavailable",
+      "reason": "NOT_COLLECTED"
+     }
+    ],
+    "missing": [
+     "title",
+     "description"
+    ]
+   },
+   "openGraph": {
+    "state": "empty",
+    "count": 0,
+    "items": [],
+    "findingIds": [],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "blocks": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "unavailable": [
+     {
+      "key": "renderedPreview",
+      "state": "unavailable",
+      "reason": "REQUIRES_EXTERNAL_SERVICE"
+     },
+     {
+      "key": "remoteImage",
+      "state": "unavailable",
+      "reason": "REQUIRES_EXTERNAL_SERVICE"
+     }
+    ],
+    "missing": [
+     "og:title",
+     "og:description",
+     "og:image",
+     "og:url",
+     "og:type"
+    ]
+   },
+   "robots": {
+    "state": "unavailable",
+    "count": 0,
+    "items": [],
+    "findingIds": [],
+    "coverage": null,
+    "directive": {
+     "state": "unavailable",
+     "reason": "NOT_COLLECTED",
+     "index": null,
+     "follow": null
+    },
+    "indexed": {
+     "state": "unavailable",
+     "reason": "REQUIRES_SEARCH_ENGINE",
+     "value": null
+    }
+   },
+   "headings": {
+    "state": "empty",
+    "count": 0,
+    "items": [],
+    "findingIds": [
+     "r9",
+     "r10"
+    ],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "headings": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "missingH1": true
+   },
+   "links": {
+    "state": "empty",
+    "count": 0,
+    "items": [],
+    "findingIds": [],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "links": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "uniqueAddresses": 0
+   },
+   "actions": {
+    "state": "empty",
+    "count": 0,
+    "items": [],
+    "findingIds": [],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "links": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      },
+      "additionalTexts": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "limits": [
+     "BUTTONS_WITH_TEXT_ONLY"
+    ]
+   },
+   "images": {
+    "state": "empty",
+    "count": 0,
+    "items": [],
+    "findingIds": [],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "images": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "elements": 0
+   },
+   "structuredData": {
+    "state": "empty",
+    "count": 0,
+    "items": [],
+    "findingIds": [
+     "r11",
+     "r12"
+    ],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "blocks": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "entities": [],
+    "relations": []
+   },
+   "prices": {
+    "state": "empty",
+    "count": 0,
+    "items": [],
+    "findingIds": [],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "priceSources": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      },
+      "visible": {
+       "status": "complete",
+       "observed": 1,
+       "eligible": 1,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "declared": [],
+    "withoutAmount": [],
+    "summary": {
+     "version": "1.0",
+     "visible": 0,
+     "current": 0,
+     "read": 0,
+     "compared": 0,
+     "confirmed": 0,
+     "contradicted": 0,
+     "contradictions": [],
+     "bySource": {
+      "structured": 0,
+      "faq": 0
+     }
+    }
+   }
+  },
+  "findings": {
+   "r1": {
+    "id": "r1",
+    "ruleId": "META.PRESENT",
+    "status": "FAIL",
+    "severity": "error",
+    "basis": "html",
+    "reasonCode": "MISSING_META",
+    "explanation": "V hlavičce dokumentu chybí title.",
+    "property": "title",
+    "expected": {
+     "min": 1
+    },
+    "actual": {
+     "state": "absent",
+     "count": 0
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e1"
+    ]
+   },
+   "r2": {
+    "id": "r2",
+    "ruleId": "META.UNIQUE",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "html",
+    "reasonCode": "NO_ELEMENT",
+    "explanation": "Pro kontrolu chybí doložený výskyt title.",
+    "property": "title",
+    "expected": {
+     "max": 1
+    },
+    "actual": {
+     "state": "absent",
+     "count": 0
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e1"
+    ]
+   },
+   "r3": {
+    "id": "r3",
+    "ruleId": "META.TEXT",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "html",
+    "reasonCode": "NO_ELEMENT",
+    "explanation": "Pro kontrolu chybí doložený výskyt title.",
+    "property": "title",
+    "expected": null,
+    "actual": {
+     "state": "absent",
+     "count": 0
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e1"
+    ]
+   },
+   "r4": {
+    "id": "r4",
+    "ruleId": "META.LENGTH",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "recommendation",
+    "reasonCode": "NO_ELEMENT",
+    "explanation": "Pro kontrolu chybí doložený výskyt title.",
+    "property": "title",
+    "expected": null,
+    "actual": {
+     "state": "absent",
+     "count": 0
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e1"
+    ]
+   },
+   "r5": {
+    "id": "r5",
+    "ruleId": "META.PRESENT",
+    "status": "FAIL",
+    "severity": "error",
+    "basis": "axo",
+    "reasonCode": "MISSING_META",
+    "explanation": "V hlavičce dokumentu chybí description.",
+    "property": "description",
+    "expected": {
+     "min": 1
+    },
+    "actual": {
+     "state": "absent",
+     "count": 0
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e2"
+    ]
+   },
+   "r6": {
+    "id": "r6",
+    "ruleId": "META.UNIQUE",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "html",
+    "reasonCode": "NO_ELEMENT",
+    "explanation": "Pro kontrolu chybí doložený výskyt description.",
+    "property": "description",
+    "expected": {
+     "max": 1
+    },
+    "actual": {
+     "state": "absent",
+     "count": 0
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e2"
+    ]
+   },
+   "r7": {
+    "id": "r7",
+    "ruleId": "META.TEXT",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "NO_ELEMENT",
+    "explanation": "Pro kontrolu chybí doložený výskyt description.",
+    "property": "description",
+    "expected": null,
+    "actual": {
+     "state": "absent",
+     "count": 0
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e2"
+    ]
+   },
+   "r8": {
+    "id": "r8",
+    "ruleId": "META.LENGTH",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "recommendation",
+    "reasonCode": "NO_ELEMENT",
+    "explanation": "Pro kontrolu chybí doložený výskyt description.",
+    "property": "description",
+    "expected": null,
+    "actual": {
+     "state": "absent",
+     "count": 0
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e2"
+    ]
+   },
+   "r9": {
+    "id": "r9",
+    "ruleId": "H1.PRESENT",
+    "status": "FAIL",
+    "severity": "error",
+    "basis": "axo",
+    "reasonCode": "MISSING_H1",
+    "explanation": "V dokumentu chybí nadpis H1.",
+    "property": "h1",
+    "expected": {
+     "min": 1
+    },
+    "actual": {
+     "state": "absent",
+     "count": 0
+    },
+    "context": {
+     "complete": true,
+     "states": []
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e3"
+    ]
+   },
+   "r10": {
+    "id": "r10",
+    "ruleId": "H1.TEXT",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "NO_ELEMENT",
+    "explanation": "Pro kontrolu textu chybí doložený nadpis H1.",
+    "property": "text",
+    "expected": null,
+    "actual": null,
+    "context": {},
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e3"
+    ]
+   },
+   "r11": {
+    "id": "r11",
+    "ruleId": "SD.READABLE",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "NO_DECLARATION",
+    "explanation": "V kontrolovaném rozsahu není taková deklarace.",
+    "property": null,
+    "expected": null,
+    "actual": null,
+    "context": {},
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e4"
+    ]
+   },
+   "r12": {
+    "id": "r12",
+    "ruleId": "SD.RELATION",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "NO_DECLARATION",
+    "explanation": "V kontrolovaném rozsahu není taková deklarace.",
+    "property": null,
+    "expected": null,
+    "actual": null,
+    "context": {},
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e4"
+    ]
+   }
+  },
+  "evidence": {
+   "e1": {
+    "id": "e1",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "meta",
+    "sourceKind": "metadata",
+    "observed": 0,
+    "field": "title",
+    "scope": "html > head",
+    "complete": true,
+    "redacted": false
+   },
+   "e2": {
+    "id": "e2",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "meta",
+    "sourceKind": "metadata",
+    "observed": 0,
+    "field": "description",
+    "scope": "html > head",
+    "complete": true,
+    "redacted": false
+   },
+   "e3": {
+    "id": "e3",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "headings",
+    "sourceKind": "html",
+    "observed": 0,
+    "field": "h1",
+    "complete": true,
+    "redacted": false
+   },
+   "e4": {
+    "id": "e4",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "structured",
+    "observed": 0,
+    "field": "blocks",
+    "redacted": false
+   }
+  }
+ }
+}

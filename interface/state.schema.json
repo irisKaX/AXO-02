@@ -1,0 +1,2465 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "axo-inspector-state-1.0",
+ "title": "AXO · stav a data pro uživatelské rozhraní",
+ "type": "object",
+ "properties": {
+  "interfaceVersion": {
+   "const": "1.0"
+  },
+  "example": {
+   "type": "boolean",
+   "description": "true: ukázková data. V rozšíření vždy false."
+  },
+  "sequence": {
+   "type": "integer",
+   "description": "Roste s každou změnou stavu."
+  },
+  "requestId": {
+   "type": "integer",
+   "description": "Pořadí spuštěné analýzy."
+  },
+  "status": {
+   "enum": [
+    "idle",
+    "loading",
+    "done",
+    "empty",
+    "partial",
+    "stale",
+    "unavailable",
+    "error"
+   ]
+  },
+  "display": {
+   "enum": [
+    "none",
+    "current",
+    "outdated",
+    "unconfirmed"
+   ],
+   "description": "Jak smí UI s daty zacházet. none: nezobrazovat žádná."
+  },
+  "reason": {
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "code": {
+       "enum": [
+        "CONTENT_CHANGED",
+        "ADDRESS_CHANGED",
+        "VIEWPORT_CHANGED",
+        "DOCUMENT_REPLACED",
+        "TAB_CLOSED",
+        "TAB_DISCARDED",
+        "PERMISSION_REQUIRED",
+        "UNSUPPORTED_PAGE",
+        "NO_SOURCE_TAB",
+        "COLLECTION_FAILED",
+        "ANALYSIS_FAILED",
+        "INCONSISTENT_RESULT",
+        "TIMEOUT"
+       ]
+      },
+      "message": {
+       "type": "string",
+       "description": "Hotová česká věta."
+      }
+     },
+     "required": [
+      "code",
+      "message"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "can": {
+   "type": "object",
+   "properties": {
+    "refresh": {
+     "type": "boolean",
+     "description": "Obnova má smysl."
+    },
+    "reopenFromIcon": {
+     "type": "boolean",
+     "description": "Je nutné kliknout na ikonu AXO na zdrojové stránce."
+    }
+   },
+   "required": [
+    "refresh",
+    "reopenFromIcon"
+   ],
+   "additionalProperties": false
+  },
+  "freshness": {
+   "type": "object",
+   "properties": {
+    "state": {
+     "enum": [
+      "current",
+      "outdated",
+      "unknown",
+      "not-applicable"
+     ]
+    },
+    "reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "areas": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "metadata",
+       "structuredData",
+       "headings",
+       "links",
+       "images",
+       "prices",
+       "text",
+       "visibility"
+      ]
+     },
+     "description": "Co se na stránce změnilo."
+    },
+    "checkedAt": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "since": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "state",
+    "reason",
+    "areas",
+    "checkedAt",
+    "since"
+   ],
+   "additionalProperties": false
+  },
+  "source": {
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "tabId": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "url": {
+       "type": "string"
+      },
+      "title": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "collectedAt": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "tabId",
+      "url",
+      "title",
+      "collectedAt"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "identity": {
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "snapshotId": {
+       "type": "string"
+      },
+      "documentId": {
+       "type": "string"
+      },
+      "chromeDocumentId": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "snapshotId",
+      "documentId",
+      "chromeDocumentId"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "versions": {
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "collector": {
+       "type": "string"
+      },
+      "analyzer": {
+       "type": "string"
+      },
+      "output": {
+       "type": "string"
+      },
+      "ruleset": {
+       "type": "string"
+      },
+      "policy": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "collector",
+      "analyzer",
+      "output",
+      "ruleset",
+      "policy"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "data": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/data"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  }
+ },
+ "required": [
+  "interfaceVersion",
+  "example",
+  "sequence",
+  "requestId",
+  "status",
+  "display",
+  "reason",
+  "can",
+  "freshness",
+  "source",
+  "identity",
+  "versions",
+  "data"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "visibility": {
+   "enum": [
+    "in-viewport",
+    "partial",
+    "offscreen",
+    "hidden",
+    "unknown",
+    "clipped",
+    "collapsed"
+   ],
+   "description": "Viditelnost při sběru. offscreen je běžný obsah mimo výřez, není skrytý."
+  },
+  "sectionState": {
+   "enum": [
+    "ready",
+    "empty",
+    "partial",
+    "unavailable"
+   ],
+   "description": "empty: zkontrolováno a nic tam není. partial: část se nepodařilo přečíst. unavailable: tento údaj jádro nezískává."
+  },
+  "coverage": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "enum": [
+      "complete",
+      "partial"
+     ]
+    },
+    "groups": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object"
+     }
+    },
+    "reasons": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Kódy, proč pokrytí není úplné."
+    }
+   },
+   "required": [
+    "status",
+    "groups",
+    "reasons"
+   ],
+   "additionalProperties": false
+  },
+  "finding": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "ruleId": {
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "PASS",
+      "FAIL",
+      "UNKNOWN",
+      "NOT_APPLICABLE",
+      "INFO"
+     ],
+     "description": "UNKNOWN: chybí důkaz. Nikdy nezobrazovat jako chybu ani jako v pořádku."
+    },
+    "severity": {
+     "enum": [
+      "error",
+      "warning",
+      "info"
+     ]
+    },
+    "basis": {
+     "type": "string",
+     "description": "html, axo, recommendation, consistency…"
+    },
+    "reasonCode": {
+     "type": "string"
+    },
+    "explanation": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Hotová česká věta pro uživatele."
+    },
+    "property": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "expected": {},
+    "actual": {},
+    "context": {
+     "type": "object"
+    },
+    "subjectId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "productId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "offerId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sections": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "evidenceIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "ruleId",
+    "status",
+    "severity",
+    "basis",
+    "reasonCode",
+    "explanation",
+    "property",
+    "expected",
+    "actual",
+    "context",
+    "subjectId",
+    "productId",
+    "offerId",
+    "sections",
+    "evidenceIds"
+   ],
+   "additionalProperties": false
+  },
+  "evidence": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "snapshotId": {
+     "type": "string"
+    },
+    "collection": {
+     "type": "string"
+    },
+    "sourceKind": {
+     "type": "string"
+    },
+    "redacted": {
+     "type": "boolean"
+    },
+    "occurrenceId": {
+     "type": "string"
+    },
+    "nodeId": {
+     "type": "string"
+    },
+    "path": {
+     "type": "string"
+    },
+    "visibility": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "field": {
+     "type": "string"
+    },
+    "pointer": {
+     "type": "string",
+     "description": "JSON Pointer uvnitř JSON-LD."
+    },
+    "excerpt": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Nejvýše 240 znaků. null: údaj na stránce není."
+    },
+    "observed": {
+     "type": "integer",
+     "description": "Důkaz nepřítomnosti: kolik položek se prošlo."
+    }
+   },
+   "required": [
+    "id",
+    "snapshotId",
+    "collection",
+    "sourceKind",
+    "redacted"
+   ],
+   "additionalProperties": true
+  },
+  "metadata": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Výskyt ve snímku, např. headings:2. Platí jen uvnitř jednoho snapshotId."
+    },
+    "nodeId": {
+     "type": "string",
+     "description": "Prvek stránky. Platí jen s identity.documentId."
+    },
+    "path": {
+     "type": "string",
+     "description": "Cesta v DOM pro dohledání člověkem."
+    },
+    "visibility": {
+     "$ref": "#/$defs/visibility"
+    },
+    "collapsed": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "true: obsah je ve sbalené části. null: prvek není v rozbalovací části."
+    },
+    "key": {
+     "enum": [
+      "title",
+      "description"
+     ]
+    },
+    "value": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "null: prvek existuje, ale nemá obsah."
+    },
+    "lengthUtf16": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "Jednotky UTF-16, ne pixely."
+    },
+    "findingIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "nodeId",
+    "path",
+    "visibility",
+    "collapsed",
+    "key",
+    "value",
+    "lengthUtf16",
+    "findingIds"
+   ],
+   "additionalProperties": false
+  },
+  "openGraph": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Výskyt ve snímku, např. headings:2. Platí jen uvnitř jednoho snapshotId."
+    },
+    "nodeId": {
+     "type": "string",
+     "description": "Prvek stránky. Platí jen s identity.documentId."
+    },
+    "path": {
+     "type": "string",
+     "description": "Cesta v DOM pro dohledání člověkem."
+    },
+    "visibility": {
+     "$ref": "#/$defs/visibility"
+    },
+    "collapsed": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "true: obsah je ve sbalené části. null: prvek není v rozbalovací části."
+    },
+    "property": {
+     "type": "string"
+    },
+    "value": {},
+    "absoluteUrl": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Úplná adresa u og:image, og:url apod."
+    },
+    "evidenceId": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "nodeId",
+    "path",
+    "visibility",
+    "collapsed",
+    "property",
+    "value",
+    "absoluteUrl",
+    "evidenceId"
+   ],
+   "additionalProperties": false
+  },
+  "heading": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Výskyt ve snímku, např. headings:2. Platí jen uvnitř jednoho snapshotId."
+    },
+    "nodeId": {
+     "type": "string",
+     "description": "Prvek stránky. Platí jen s identity.documentId."
+    },
+    "path": {
+     "type": "string",
+     "description": "Cesta v DOM pro dohledání člověkem."
+    },
+    "visibility": {
+     "$ref": "#/$defs/visibility"
+    },
+    "collapsed": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "true: obsah je ve sbalené části. null: prvek není v rozbalovací části."
+    },
+    "level": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 6
+    },
+    "text": {
+     "type": "string"
+    },
+    "findingIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "nodeId",
+    "path",
+    "visibility",
+    "collapsed",
+    "level",
+    "text",
+    "findingIds"
+   ],
+   "additionalProperties": false
+  },
+  "link": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Výskyt ve snímku, např. headings:2. Platí jen uvnitř jednoho snapshotId."
+    },
+    "nodeId": {
+     "type": "string",
+     "description": "Prvek stránky. Platí jen s identity.documentId."
+    },
+    "path": {
+     "type": "string",
+     "description": "Cesta v DOM pro dohledání člověkem."
+    },
+    "visibility": {
+     "$ref": "#/$defs/visibility"
+    },
+    "collapsed": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "true: obsah je ve sbalené části. null: prvek není v rozbalovací části."
+    },
+    "text": {
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "internal",
+      "external",
+      "anchor",
+      "phone",
+      "email",
+      "other",
+      "empty",
+      "invalid"
+     ]
+    },
+    "href": {
+     "type": "string",
+     "description": "Zápis v HTML po ochraně citlivých hodnot."
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Úplná adresa. null: prázdná nebo nečitelná."
+    },
+    "addressId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "action": {
+     "type": "boolean",
+     "description": "Odkaz se chová jako tlačítko."
+    },
+    "masked": {
+     "type": "boolean",
+     "description": "Adresa obsahovala chráněnou hodnotu."
+    },
+    "target": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rel": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "http": {
+     "type": "object",
+     "properties": {
+      "state": {
+       "const": "unavailable"
+      },
+      "reason": {
+       "const": "NOT_CHECKED"
+      }
+     },
+     "required": [
+      "state",
+      "reason"
+     ],
+     "additionalProperties": false,
+     "description": "Jádro odkazy nenavštěvuje."
+    },
+    "findingIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "nodeId",
+    "path",
+    "visibility",
+    "collapsed",
+    "text",
+    "kind",
+    "href",
+    "url",
+    "addressId",
+    "action",
+    "masked",
+    "target",
+    "rel",
+    "http",
+    "findingIds"
+   ],
+   "additionalProperties": false
+  },
+  "action": {
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "description": "Výskyt ve snímku, např. headings:2. Platí jen uvnitř jednoho snapshotId."
+      },
+      "nodeId": {
+       "type": "string",
+       "description": "Prvek stránky. Platí jen s identity.documentId."
+      },
+      "path": {
+       "type": "string",
+       "description": "Cesta v DOM pro dohledání člověkem."
+      },
+      "visibility": {
+       "$ref": "#/$defs/visibility"
+      },
+      "collapsed": {
+       "type": [
+        "boolean",
+        "null"
+       ],
+       "description": "true: obsah je ve sbalené části. null: prvek není v rozbalovací části."
+      },
+      "text": {
+       "type": "string"
+      },
+      "kind": {
+       "enum": [
+        "internal",
+        "external",
+        "anchor",
+        "phone",
+        "email",
+        "other",
+        "empty",
+        "invalid"
+       ]
+      },
+      "href": {
+       "type": "string",
+       "description": "Zápis v HTML po ochraně citlivých hodnot."
+      },
+      "url": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Úplná adresa. null: prázdná nebo nečitelná."
+      },
+      "addressId": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "action": {
+       "type": "boolean",
+       "description": "Odkaz se chová jako tlačítko."
+      },
+      "masked": {
+       "type": "boolean",
+       "description": "Adresa obsahovala chráněnou hodnotu."
+      },
+      "target": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "rel": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "http": {
+       "type": "object",
+       "properties": {
+        "state": {
+         "const": "unavailable"
+        },
+        "reason": {
+         "const": "NOT_CHECKED"
+        }
+       },
+       "required": [
+        "state",
+        "reason"
+       ],
+       "additionalProperties": false,
+       "description": "Jádro odkazy nenavštěvuje."
+      },
+      "findingIds": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "element": {
+       "const": "link"
+      },
+      "linkId": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "nodeId",
+      "path",
+      "visibility",
+      "collapsed",
+      "text",
+      "kind",
+      "href",
+      "url",
+      "addressId",
+      "action",
+      "masked",
+      "target",
+      "rel",
+      "http",
+      "findingIds",
+      "element",
+      "linkId"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "description": "Výskyt ve snímku, např. headings:2. Platí jen uvnitř jednoho snapshotId."
+      },
+      "nodeId": {
+       "type": "string",
+       "description": "Prvek stránky. Platí jen s identity.documentId."
+      },
+      "path": {
+       "type": "string",
+       "description": "Cesta v DOM pro dohledání člověkem."
+      },
+      "visibility": {
+       "$ref": "#/$defs/visibility"
+      },
+      "collapsed": {
+       "type": [
+        "boolean",
+        "null"
+       ],
+       "description": "true: obsah je ve sbalené části. null: prvek není v rozbalovací části."
+      },
+      "element": {
+       "const": "button"
+      },
+      "linkId": {
+       "type": "null"
+      },
+      "text": {
+       "type": "string"
+      },
+      "url": {
+       "type": "null"
+      },
+      "purpose": {
+       "type": "object",
+       "properties": {
+        "state": {
+         "const": "unavailable"
+        },
+        "reason": {
+         "const": "NOT_COLLECTED"
+        }
+       },
+       "required": [
+        "state",
+        "reason"
+       ],
+       "additionalProperties": false
+      },
+      "findingIds": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "id",
+      "nodeId",
+      "path",
+      "visibility",
+      "collapsed",
+      "element",
+      "linkId",
+      "text",
+      "url",
+      "purpose",
+      "findingIds"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "image": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Výskyt ve snímku, např. headings:2. Platí jen uvnitř jednoho snapshotId."
+    },
+    "nodeId": {
+     "type": "string",
+     "description": "Prvek stránky. Platí jen s identity.documentId."
+    },
+    "path": {
+     "type": "string",
+     "description": "Cesta v DOM pro dohledání člověkem."
+    },
+    "visibility": {
+     "$ref": "#/$defs/visibility"
+    },
+    "collapsed": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "true: obsah je ve sbalené části. null: prvek není v rozbalovací části."
+    },
+    "kind": {
+     "type": "string",
+     "description": "currentSrc, src, srcset, picture srcset, CSS, SVG, img"
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "declared": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "selected": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "true: tento zdroj prohlížeč právě zobrazuje."
+    },
+    "descriptor": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "media": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "alt": {
+     "type": "object",
+     "properties": {
+      "state": {
+       "enum": [
+        "present",
+        "empty",
+        "missing",
+        "not-applicable"
+       ],
+       "description": "empty je alt=\"\", missing je chybějící atribut."
+      },
+      "value": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "state",
+      "value"
+     ],
+     "additionalProperties": false
+    },
+    "format": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "string"
+        },
+        "basis": {
+         "enum": [
+          "mime",
+          "url",
+          "element"
+         ],
+         "description": "url: jen odhad podle přípony."
+        }
+       },
+       "required": [
+        "value",
+        "basis"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "availability": {
+     "enum": [
+      "loaded",
+      "failed",
+      "pending",
+      "unknown",
+      "inline"
+     ]
+    },
+    "loading": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "naturalSizePx": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "width": {
+         "type": "number"
+        },
+        "height": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "width",
+        "height"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Skutečné rozměry souboru. null: neznámé."
+    },
+    "renderedSizeCssPx": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "width": {
+         "type": "number"
+        },
+        "height": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "width",
+        "height"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Zobrazené rozměry v CSS px."
+    },
+    "findingIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "nodeId",
+    "path",
+    "visibility",
+    "collapsed",
+    "kind",
+    "url",
+    "declared",
+    "selected",
+    "descriptor",
+    "media",
+    "alt",
+    "format",
+    "availability",
+    "loading",
+    "naturalSizePx",
+    "renderedSizeCssPx",
+    "findingIds"
+   ],
+   "additionalProperties": false
+  },
+  "block": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Výskyt ve snímku, např. headings:2. Platí jen uvnitř jednoho snapshotId."
+    },
+    "nodeId": {
+     "type": "string",
+     "description": "Prvek stránky. Platí jen s identity.documentId."
+    },
+    "path": {
+     "type": "string",
+     "description": "Cesta v DOM pro dohledání člověkem."
+    },
+    "visibility": {
+     "$ref": "#/$defs/visibility"
+    },
+    "collapsed": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "true: obsah je ve sbalené části. null: prvek není v rozbalovací části."
+    },
+    "kind": {
+     "enum": [
+      "JSON-LD",
+      "Microdata",
+      "RDFa"
+     ]
+    },
+    "type": {},
+    "property": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "raw": {
+     "type": "string",
+     "description": "Zdroj po ochraně citlivých hodnot."
+    },
+    "readable": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "null: obsah se nedal vydat ani posoudit."
+    },
+    "findingIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "nodeId",
+    "path",
+    "visibility",
+    "collapsed",
+    "kind",
+    "type",
+    "property",
+    "raw",
+    "readable",
+    "findingIds"
+   ],
+   "additionalProperties": false
+  },
+  "comparison": {
+   "type": "object",
+   "properties": {
+    "source": {
+     "enum": [
+      "structured",
+      "faq"
+     ]
+    },
+    "status": {
+     "enum": [
+      "PASS",
+      "FAIL",
+      "UNKNOWN",
+      "INFO",
+      "NOT_APPLICABLE"
+     ]
+    },
+    "reasonCode": {
+     "type": "string"
+    },
+    "field": {
+     "type": "string"
+    },
+    "resultId": {
+     "type": "string"
+    },
+    "offerId": {
+     "type": "string"
+    },
+    "declared": {},
+    "visible": {
+     "type": "string"
+    },
+    "difference": {
+     "type": "number",
+     "description": "Deklarace minus viditelná cena."
+    },
+    "explanation": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "source",
+    "status",
+    "reasonCode"
+   ],
+   "additionalProperties": true
+  },
+  "price": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Výskyt ve snímku, např. headings:2. Platí jen uvnitř jednoho snapshotId."
+    },
+    "nodeId": {
+     "type": "string",
+     "description": "Prvek stránky. Platí jen s identity.documentId."
+    },
+    "path": {
+     "type": "string",
+     "description": "Cesta v DOM pro dohledání člověkem."
+    },
+    "visibility": {
+     "$ref": "#/$defs/visibility"
+    },
+    "collapsed": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "true: obsah je ve sbalené části. null: prvek není v rozbalovací části."
+    },
+    "priceId": {
+     "type": "string",
+     "description": "Na toto ID odkazuje declared[].comparedWith a summary."
+    },
+    "raw": {
+     "type": "string",
+     "description": "Text na stránce."
+    },
+    "amount": {
+     "type": "string",
+     "description": "Desetinné číslo jako text s tečkou, bez měny."
+    },
+    "endAmount": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "currency": {
+     "type": "string"
+    },
+    "from": {
+     "type": "boolean",
+     "description": "Cena „od“."
+    },
+    "kind": {
+     "enum": [
+      "card",
+      "table",
+      "text",
+      "block"
+     ]
+    },
+    "current": {
+     "type": "boolean",
+     "description": "Platná viditelná cena nabídky. Jen tyto se porovnávají."
+    },
+    "role": {
+     "type": "string",
+     "description": "current, promotional, previous, savings, one-time, instalment, usage, limit, mention, following"
+    },
+    "read": {
+     "type": "object",
+     "properties": {
+      "status": {
+       "type": "string"
+      },
+      "reasonCode": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "status",
+      "reasonCode"
+     ],
+     "additionalProperties": false
+    },
+    "product": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "cardId": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "headingId": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "evidenceId": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "name"
+     ],
+     "additionalProperties": true
+    },
+    "subject": {},
+    "variant": {
+     "type": "object",
+     "properties": {
+      "state": {
+       "type": "string"
+      },
+      "text": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "mode": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "tax": {
+       "enum": [
+        "included",
+        "without",
+        null
+       ],
+       "description": "null: stránka DPH neuvádí."
+      }
+     },
+     "required": [
+      "state",
+      "text",
+      "mode",
+      "tax"
+     ],
+     "additionalProperties": true
+    },
+    "period": {
+     "type": "object",
+     "properties": {
+      "state": {
+       "type": "string"
+      },
+      "text": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "normalized": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "billing:1M = za měsíc, intro:6M = prvních 6 měsíců."
+      }
+     },
+     "required": [
+      "state",
+      "text",
+      "normalized"
+     ],
+     "additionalProperties": true
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "label": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "previousId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "verdict": {
+     "type": "object",
+     "properties": {
+      "state": {
+       "enum": [
+        "match",
+        "mismatch",
+        "unverified",
+        "not-compared"
+       ],
+       "description": "Výsledek pro částku. unverified: chybí důkaz."
+      },
+      "reasonCode": {
+       "type": "string"
+      },
+      "explanation": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "state",
+      "reasonCode",
+      "explanation"
+     ],
+     "additionalProperties": false
+    },
+    "comparisons": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/comparison"
+     }
+    },
+    "evidenceIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "findingIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "nodeId",
+    "path",
+    "visibility",
+    "collapsed",
+    "priceId",
+    "raw",
+    "amount",
+    "endAmount",
+    "currency",
+    "from",
+    "kind",
+    "current",
+    "role",
+    "read",
+    "product",
+    "subject",
+    "variant",
+    "period",
+    "unit",
+    "label",
+    "previousId",
+    "verdict",
+    "comparisons",
+    "evidenceIds",
+    "findingIds"
+   ],
+   "additionalProperties": false
+  },
+  "offer": {
+   "type": "object",
+   "properties": {
+    "offerId": {
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "Offer",
+      "AggregateOffer"
+     ]
+    },
+    "name": {},
+    "products": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "name": {}
+      },
+      "required": [
+       "id",
+       "name"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "price": {},
+    "lowPrice": {},
+    "highPrice": {},
+    "currency": {},
+    "priceEvidenceId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "evidenceIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "comparedWith": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "priceId viditelných cen. Prázdné: vazba na kartu není doložená."
+    },
+    "findingIds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "offerId",
+    "kind",
+    "name",
+    "products",
+    "price",
+    "lowPrice",
+    "highPrice",
+    "currency",
+    "priceEvidenceId",
+    "evidenceIds",
+    "comparedWith",
+    "findingIds"
+   ],
+   "additionalProperties": false,
+   "description": "Nabídka deklarovaná ve strukturovaných datech."
+  },
+  "data": {
+   "type": "object",
+   "properties": {
+    "completeness": {
+     "enum": [
+      "full",
+      "partial",
+      "empty"
+     ]
+    },
+    "page": {
+     "type": "object",
+     "properties": {
+      "url": {
+       "type": "string"
+      },
+      "title": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "collectedAt": {
+       "type": "string"
+      },
+      "source": {
+       "const": "live-dom"
+      },
+      "readyState": {
+       "type": "string",
+       "description": "interactive: stránka se při sběru ještě načítala."
+      },
+      "viewportCssPx": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "width": {
+           "type": "number"
+          },
+          "height": {
+           "type": "number"
+          },
+          "dpr": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "width",
+          "height",
+          "dpr"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "scrollCssPx": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "x": {
+           "type": "number"
+          },
+          "y": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "x",
+          "y"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "required": [
+      "url",
+      "title",
+      "collectedAt",
+      "source",
+      "readyState",
+      "viewportCssPx",
+      "scrollCssPx"
+     ],
+     "additionalProperties": false
+    },
+    "limits": {
+     "type": "object",
+     "properties": {
+      "never": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "skippedFrames": {
+       "type": "integer"
+      },
+      "collectorErrors": {
+       "type": "integer"
+      },
+      "protected": {
+       "type": "object",
+       "properties": {
+        "applied": {
+         "type": "boolean"
+        },
+        "marker": {
+         "type": "string",
+         "description": "Značka na místě skryté citlivé hodnoty."
+        },
+        "omitted": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "applied",
+        "marker",
+        "omitted"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "never",
+      "skippedFrames",
+      "collectorErrors",
+      "protected"
+     ],
+     "additionalProperties": false
+    },
+    "totals": {
+     "type": "object",
+     "properties": {
+      "PASS": {
+       "type": "integer"
+      },
+      "FAIL": {
+       "type": "integer"
+      },
+      "UNKNOWN": {
+       "type": "integer"
+      },
+      "NOT_APPLICABLE": {
+       "type": "integer"
+      },
+      "INFO": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "PASS",
+      "FAIL",
+      "UNKNOWN",
+      "NOT_APPLICABLE"
+     ],
+     "additionalProperties": false
+    },
+    "diagnostics": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "collection": {
+        "type": "string"
+       },
+       "evidenceId": {
+        "type": "string"
+       },
+       "unwatched": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "code"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "sections": {
+     "type": "object",
+     "properties": {
+      "metadata": {
+       "type": "object",
+       "properties": {
+        "state": {
+         "$ref": "#/$defs/sectionState"
+        },
+        "count": {
+         "type": "integer",
+         "description": "Počet položek v items."
+        },
+        "items": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/metadata"
+         }
+        },
+        "findingIds": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Všechny nálezy oblasti, i ty bez konkrétní položky (např. chybí H1)."
+        },
+        "coverage": {
+         "$ref": "#/$defs/coverage"
+        },
+        "unavailable": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "key": {
+            "type": "string"
+           },
+           "state": {
+            "const": "unavailable"
+           },
+           "reason": {
+            "enum": [
+             "NOT_COLLECTED",
+             "REQUIRES_EXTERNAL_SERVICE"
+            ]
+           }
+          },
+          "required": [
+           "key",
+           "state",
+           "reason"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "missing": {
+         "type": "array",
+         "items": {
+          "enum": [
+           "title",
+           "description"
+          ]
+         }
+        }
+       },
+       "required": [
+        "state",
+        "count",
+        "items",
+        "findingIds",
+        "coverage",
+        "unavailable",
+        "missing"
+       ],
+       "additionalProperties": false
+      },
+      "openGraph": {
+       "type": "object",
+       "properties": {
+        "state": {
+         "$ref": "#/$defs/sectionState"
+        },
+        "count": {
+         "type": "integer",
+         "description": "Počet položek v items."
+        },
+        "items": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/openGraph"
+         }
+        },
+        "findingIds": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Všechny nálezy oblasti, i ty bez konkrétní položky (např. chybí H1)."
+        },
+        "coverage": {
+         "$ref": "#/$defs/coverage"
+        },
+        "unavailable": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "key": {
+            "type": "string"
+           },
+           "state": {
+            "const": "unavailable"
+           },
+           "reason": {
+            "enum": [
+             "NOT_COLLECTED",
+             "REQUIRES_EXTERNAL_SERVICE"
+            ]
+           }
+          },
+          "required": [
+           "key",
+           "state",
+           "reason"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "missing": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "state",
+        "count",
+        "items",
+        "findingIds",
+        "coverage",
+        "unavailable",
+        "missing"
+       ],
+       "additionalProperties": false
+      },
+      "robots": {
+       "type": "object",
+       "properties": {
+        "state": {
+         "const": "unavailable"
+        },
+        "count": {
+         "const": 0
+        },
+        "items": {
+         "type": "array",
+         "maxItems": 0
+        },
+        "findingIds": {
+         "type": "array",
+         "maxItems": 0
+        },
+        "coverage": {
+         "type": "null"
+        },
+        "directive": {
+         "type": "object",
+         "properties": {
+          "state": {
+           "const": "unavailable"
+          },
+          "reason": {
+           "const": "NOT_COLLECTED"
+          },
+          "index": {
+           "type": "null"
+          },
+          "follow": {
+           "type": "null"
+          }
+         },
+         "required": [
+          "state",
+          "reason",
+          "index",
+          "follow"
+         ],
+         "additionalProperties": false,
+         "description": "Pokyn stránky vyhledávačům (index/noindex)."
+        },
+        "indexed": {
+         "type": "object",
+         "properties": {
+          "state": {
+           "const": "unavailable"
+          },
+          "reason": {
+           "const": "REQUIRES_SEARCH_ENGINE"
+          },
+          "value": {
+           "type": "null"
+          }
+         },
+         "required": [
+          "state",
+          "reason",
+          "value"
+         ],
+         "additionalProperties": false,
+         "description": "Skutečné zařazení ve vyhledávači. Z pokynu se neodvozuje."
+        }
+       },
+       "required": [
+        "state",
+        "count",
+        "items",
+        "findingIds",
+        "coverage",
+        "directive",
+        "indexed"
+       ],
+       "additionalProperties": false
+      },
+      "headings": {
+       "type": "object",
+       "properties": {
+        "state": {
+         "$ref": "#/$defs/sectionState"
+        },
+        "count": {
+         "type": "integer",
+         "description": "Počet položek v items."
+        },
+        "items": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/heading"
+         }
+        },
+        "findingIds": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Všechny nálezy oblasti, i ty bez konkrétní položky (např. chybí H1)."
+        },
+        "coverage": {
+         "$ref": "#/$defs/coverage"
+        },
+        "missingH1": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "state",
+        "count",
+        "items",
+        "findingIds",
+        "coverage",
+        "missingH1"
+       ],
+       "additionalProperties": false
+      },
+      "links": {
+       "type": "object",
+       "properties": {
+        "state": {
+         "$ref": "#/$defs/sectionState"
+        },
+        "count": {
+         "type": "integer",
+         "description": "Počet položek v items."
+        },
+        "items": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/link"
+         }
+        },
+        "findingIds": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Všechny nálezy oblasti, i ty bez konkrétní položky (např. chybí H1)."
+        },
+        "coverage": {
+         "$ref": "#/$defs/coverage"
+        },
+        "uniqueAddresses": {
+         "type": "integer"
+        }
+       },
+       "required": [
+        "state",
+        "count",
+        "items",
+        "findingIds",
+        "coverage",
+        "uniqueAddresses"
+       ],
+       "additionalProperties": false
+      },
+      "actions": {
+       "type": "object",
+       "properties": {
+        "state": {
+         "$ref": "#/$defs/sectionState"
+        },
+        "count": {
+         "type": "integer",
+         "description": "Počet položek v items."
+        },
+        "items": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/action"
+         }
+        },
+        "findingIds": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Všechny nálezy oblasti, i ty bez konkrétní položky (např. chybí H1)."
+        },
+        "coverage": {
+         "$ref": "#/$defs/coverage"
+        },
+        "limits": {
+         "type": "array",
+         "items": {
+          "const": "BUTTONS_WITH_TEXT_ONLY"
+         }
+        }
+       },
+       "required": [
+        "state",
+        "count",
+        "items",
+        "findingIds",
+        "coverage",
+        "limits"
+       ],
+       "additionalProperties": false
+      },
+      "images": {
+       "type": "object",
+       "properties": {
+        "state": {
+         "$ref": "#/$defs/sectionState"
+        },
+        "count": {
+         "type": "integer",
+         "description": "Počet položek v items."
+        },
+        "items": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/image"
+         }
+        },
+        "findingIds": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Všechny nálezy oblasti, i ty bez konkrétní položky (např. chybí H1)."
+        },
+        "coverage": {
+         "$ref": "#/$defs/coverage"
+        },
+        "elements": {
+         "type": "integer",
+         "description": "Počet prvků. Jeden prvek může mít víc zdrojů."
+        }
+       },
+       "required": [
+        "state",
+        "count",
+        "items",
+        "findingIds",
+        "coverage",
+        "elements"
+       ],
+       "additionalProperties": false
+      },
+      "structuredData": {
+       "type": "object",
+       "properties": {
+        "state": {
+         "$ref": "#/$defs/sectionState"
+        },
+        "count": {
+         "type": "integer",
+         "description": "Počet položek v items."
+        },
+        "items": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/block"
+         }
+        },
+        "findingIds": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Všechny nálezy oblasti, i ty bez konkrétní položky (např. chybí H1)."
+        },
+        "coverage": {
+         "$ref": "#/$defs/coverage"
+        },
+        "entities": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        },
+        "relations": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       },
+       "required": [
+        "state",
+        "count",
+        "items",
+        "findingIds",
+        "coverage",
+        "entities",
+        "relations"
+       ],
+       "additionalProperties": false
+      },
+      "prices": {
+       "type": "object",
+       "properties": {
+        "state": {
+         "$ref": "#/$defs/sectionState"
+        },
+        "count": {
+         "type": "integer",
+         "description": "Počet položek v items."
+        },
+        "items": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/price"
+         }
+        },
+        "findingIds": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Všechny nálezy oblasti, i ty bez konkrétní položky (např. chybí H1)."
+        },
+        "coverage": {
+         "$ref": "#/$defs/coverage"
+        },
+        "declared": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/offer"
+         }
+        },
+        "withoutAmount": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        },
+        "summary": {
+         "anyOf": [
+          {
+           "type": "object",
+           "properties": {
+            "visible": {
+             "type": "integer"
+            },
+            "current": {
+             "type": "integer"
+            },
+            "read": {
+             "type": "integer"
+            },
+            "compared": {
+             "type": "integer"
+            },
+            "confirmed": {
+             "type": "integer"
+            },
+            "contradicted": {
+             "type": "integer",
+             "description": "Počet nabídek s rozporem."
+            },
+            "contradictions": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "visibleIds": {
+                "type": "array",
+                "items": {
+                 "type": "string"
+                }
+               },
+               "resultIds": {
+                "type": "array",
+                "items": {
+                 "type": "string"
+                }
+               }
+              },
+              "required": [
+               "visibleIds",
+               "resultIds"
+              ],
+              "additionalProperties": false
+             }
+            },
+            "version": {
+             "type": "string"
+            },
+            "bySource": {
+             "type": "object"
+            }
+           },
+           "required": [
+            "visible",
+            "current",
+            "read",
+            "compared",
+            "confirmed",
+            "contradicted",
+            "contradictions"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "null"
+          }
+         ]
+        }
+       },
+       "required": [
+        "state",
+        "count",
+        "items",
+        "findingIds",
+        "coverage",
+        "declared",
+        "withoutAmount",
+        "summary"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "metadata",
+      "openGraph",
+      "robots",
+      "headings",
+      "links",
+      "actions",
+      "images",
+      "structuredData",
+      "prices"
+     ],
+     "additionalProperties": false
+    },
+    "findings": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/finding"
+     }
+    },
+    "evidence": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/evidence"
+     }
+    }
+   },
+   "required": [
+    "completeness",
+    "page",
+    "limits",
+    "totals",
+    "diagnostics",
+    "sections",
+    "findings",
+    "evidence"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

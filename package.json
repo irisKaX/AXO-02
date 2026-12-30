@@ -11,10 +11,12 @@
     "check:issue13": "node acceptance.mjs && node --test tests/issue13/privacy.mjs tests/issue13/prices.mjs tests/issue13/visibility.mjs tests/issue13/terms.mjs tests/issue13/counters.mjs tests/issue13/contract.mjs tests/issue13/evaluator.mjs tests/issue13/oneplay.mjs",
     "check:issue14": "node --test tests/issue14/validity.mjs tests/issue14/coverage.mjs",
     "check:issue15": "node --test tests/issue15/new.mjs && node tests/issue15/replay.mjs --list",
+    "check:interface": "node --test tests/inspector/contract.mjs",
     "check:final": "node final.mjs",
     "check:package": "python tests/package.py && python tests/check.py --zip && node tests/native/run.mjs"
   },
   "devDependencies": {
+    "ajv": "^8.21.0",
     "esbuild": "0.28.2",
     "postcss-value-parser": "4.2.0"
   }
