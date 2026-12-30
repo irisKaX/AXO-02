@@ -798,13 +798,26 @@ const bygone = /(?:^|[^\p{L}])(?:původní|minul\p{L}+|předchozí|dřívější
 
 // "Od 1. 3. 2027 se ceny změní" below a list ends its prices, "Cena platí od
 // 1. 3. 2027" says when they begin.
-const change = /(?<!\p{L})(?:změn|zdraž|zvýš|zlevn|sníž|uprav|nov(?:á|é|ý|ou))\p{L}*/iu;
+const change =
+  /(?<!\p{L})(?:změn|zdraž|zvýš|zlevn|sníž|uprav|měn(?:í|it)|mění|nov(?:á|é|ý|ou))\p{L}*/iu;
+const fresh = /(?<!\p{L})(?:nov(?:ě|á|é|ý|ou)|budouc\p{L}*|poté|následně)(?!\p{L})/iu;
 const meanwhile = /(?<!\p{L})(?:do té (?:doby|chvíle)|mezitím|předtím|dosud)(?!\p{L})/iu;
 const unproven = { state: "uncertain", reason: "UNPROVEN_SCOPE", claims: [] };
 const dayBefore = (limit) => {
   const day = limit && !limit.problem && !limit.partial && limit.day && limit.ms - 864e5;
   return day ? parseDate(new Date(day).toISOString().slice(0, 10)) : null;
 };
+const dayAfter = (limit) => {
+  const day = limit && !limit.problem && !limit.partial && limit.day && limit.ms + 864e5;
+  return day ? parseDate(new Date(day).toISOString().slice(0, 10)) : null;
+};
+// "Od 1. 4. 2027 měníme ceny.": the only day of a sentence about a change.
+function changeIn(text) {
+  const [claim, ...more] = claimsIn(text).filter((c) => ownTime.has(c.about));
+  const start =
+    !more.length && !claim?.problem && claim?.intervals.length === 1 && claim.intervals[0];
+  return start && start.start && !start.end && change.test(text) ? start.start : null;
+}
 const until = (start) =>
   timed([
     {
@@ -853,12 +866,19 @@ function surrounding(ctx, row) {
       if (about.length) {
         // "Od 1. 2.: Komfort – 249 Kč. Ostatní tarify: Maxi – 675 Kč": nobody says
         // whether the date still counts below the second heading.
-        if (crossed || meanwhile.test(line.text)) return unproven;
+        const next = crossed && fresh.test(heading.text) && changeIn(line.text);
+        if ((crossed && !next) || meanwhile.test(line.text)) return unproven;
         own.push(...about);
-      } else if (/:$/u.test(line.text) && present.test(line.text)) return result();
-      else if (/:$/u.test(line.text) && bygone.test(line.text))
-        return { state: "past", claims: [] };
-      else if (!question && isHeading(ctx, line) && !modeOf(line.text)) heading ??= line;
+      } else if (
+        !crossed &&
+        isHeading(ctx, line) &&
+        (present.test(line.text) || bygone.test(line.text))
+      ) {
+        // "Od 1. 4. měníme ceny. Původní cena: …" still applies until that day.
+        const day = changeAbove(lines, i);
+        if (day) return until(day);
+        return bygone.test(line.text) ? { state: "past", claims: [] } : result();
+      } else if (!question && isHeading(ctx, line) && !modeOf(line.text)) heading ??= line;
       if (!crossed) others.push(...claims.filter((c) => !ownTime.has(c.about)));
     } else if (!question) {
       // Two lines above one list complete each other: a beginning and an end.
@@ -877,6 +897,14 @@ function surrounding(ctx, row) {
   }
   if (own.length) return result();
   return below(ctx, lines, at, row, result);
+}
+function changeAbove(lines, at) {
+  for (let i = at - 1; i >= 0 && !priced(lines[i].text); i--) {
+    const day = changeIn(lines[i].text);
+    if (day) return day;
+    if (/\?$/u.test(lines[i].text)) break;
+  }
+  return null;
 }
 // Without any statement above, the one right below the list may limit it.
 function below(ctx, lines, at, row, result) {
@@ -914,6 +942,12 @@ function columnOf(ctx, row, tables) {
       .filter(Boolean);
     tables.set(tableId, {
       starts,
+      // An old and a new price side by side, without a date in either header.
+      paired:
+        !starts.length &&
+        columns.size === 2 &&
+        [...columns].some((c) => fresh.test(c ?? "")) &&
+        [...columns].some((c) => present.test(c ?? "") || bygone.test(c ?? "")),
       mixed: starts.length > 0 || [...columns].some((c) => present.test(c ?? "")),
     });
   }
@@ -921,22 +955,40 @@ function columnOf(ctx, row, tables) {
   const text = clean(undated(column)).trim();
   if (!/^(?:\p{L}+ )?(?:cen[ay]|samostatně|(?:s|v) o2 spolu)(?: |$)/u.test(text)) return null;
   const mode = modeOf(text);
-  if (bygone.test(text)) return { mode, limits: { state: "past", claims: [] } };
+  const around = surrounding(ctx, row);
+  // "Stávající cena | Nová cena" below "Od 1. 4. 2027 měníme ceny."
+  const starts = around?.claims?.length === 1 && around.claims[0].intervals;
+  const day =
+    starts?.length === 1 && !starts[0].end && !around.claims[0].problem && starts[0].start;
+  if (bygone.test(text))
+    return { mode, limits: day && table.paired ? until(day) : { state: "past", claims: [] } };
   const own = datesIn(column);
   if (own) return { mode, limits: own };
   if (present.test(text))
-    return { mode, limits: table.starts.length === 1 ? until(table.starts[0]) : null };
+    return {
+      mode,
+      limits:
+        table.starts.length === 1
+          ? until(table.starts[0])
+          : day && table.paired
+            ? until(day)
+            : null,
+    };
   // "Cena v O2 Spolu" next to an old and a new price: which one is unsaid.
   if (table.mixed || /^nová/u.test(text)) {
-    const around = table.mixed ? null : surrounding(ctx, row);
-    return { mode, limits: around ?? unproven };
+    const own = table.paired ? fresh.test(text) && day : !table.mixed;
+    return { mode, limits: (own && around) || unproven };
   }
-  return { mode, limits: surrounding(ctx, row) };
+  return { mode, limits: around };
 }
 
 const adverbs = /(?:^|\s)(?:aktuálně|nyní|nově|dnes|teď|už|již|bude|je)(?=\s|$)/giu;
 function nameIn(before) {
-  const text = undated(before).replace(adverbs, " ").replace(/\s+/gu, " ").trim();
+  const text = undated(before)
+    .replace(/\(\s*\)/gu, " ")
+    .replace(adverbs, " ")
+    .replace(/\s+/gu, " ")
+    .trim();
   return (/^(?:tarif )?(.{2,80}?)\s*(?:[–—:-]\s*)?(?:[–—:-]|stojí|stát|za)$/iu.exec(text) ??
     /^(?:stojí|stát) (?:tarif )?(.{2,80}?)$/iu.exec(text))?.[1];
 }
@@ -975,12 +1027,56 @@ function ownLine(ctx, row, words) {
   );
   return { ...words, before: before.trim(), after: after.trim() };
 }
+// "Fjord – 611 Kč měsíčně, od 1. 4. 2027 640 Kč měsíčně": one product, two
+// prices, and the second one begins where the first one ends. Any other word
+// between them starts a statement of its own.
+function gapInLine(ctx, row, other) {
+  const place = answerOf(ctx, row);
+  const line = place?.lines[place.at];
+  const at = (x) => line?.row.priceRefs.find((r) => r?.sourceId === x.occurrenceId);
+  const [a, b] = [at(row), at(other)];
+  if (!a || !b || b.offset >= line.to || b.offset <= a.offset || typeof a.raw !== "string")
+    return null;
+  const text = line.row.value.slice(a.offset + a.raw.length, b.offset);
+  return foreign(undated(text)).length || priced(text) ? null : text;
+}
+function nextPhaseIn(ctx, row) {
+  const place = answerOf(ctx, row);
+  const refs = (place?.lines[place.at].row.priceRefs ?? [])
+    .filter((r) => Number.isInteger(r?.offset))
+    .sort((a, b) => a.offset - b.offset);
+  const next = refs[refs.findIndex((r) => r.sourceId === row.occurrenceId) + 1];
+  const text = next && gapInLine(ctx, row, { occurrenceId: next.sourceId });
+  const [claim, ...more] = text ? claimsIn(text).filter((c) => ownTime.has(c.about)) : [];
+  if (!claim || more.length || claim.intervals.length !== 1 || claim.intervals[0].end) return null;
+  return claim.intervals[0].start ?? null;
+}
+function phaseBefore(ctx, last, row) {
+  const text = gapInLine(ctx, last.row, row);
+  if (text === null) return null;
+  if (claimsIn(text).some((c) => c.intervals[0].start)) return last;
+  // "… do 31. 3. 2027, poté 640 Kč": the day after the end of the first price.
+  const end = later.test(clean(text)) && last.limits?.claims?.[0]?.intervals.at(-1).end;
+  const start = dayAfter(end);
+  return start
+    ? {
+        ...last,
+        start: {
+          about: "price",
+          intervals: [{ start: { ...start, text: end.text } }],
+          stated: true,
+          text: end.text,
+        },
+      }
+    : null;
+}
 const joinLimits = (own, around) =>
   !own.length ? around : around?.state ? around : timed([...own, ...(around?.claims ?? [])]);
 
 function statements(ctx) {
   const found = [];
   const tables = new Map();
+  let last = null;
   for (const row of ctx.raw.priceSources) {
     if (!row.areas.faq || row.amountStatus === "ambiguous" || row.kind === "range") continue;
     const add = (name, mode, limits, place, words) =>
@@ -1002,18 +1098,23 @@ function statements(ctx) {
     }
     // A hidden answer is one string without line breaks. Its own paragraph is not.
     const words = ownLine(ctx, row, wording(ctx, row, null, true));
-    const name = nameIn(words.before);
+    const prior = last && phaseBefore(ctx, last, row);
+    const name = nameIn(words.before) ?? prior?.name;
     if (!name || saving.test(clean(words.after)) || later.test(clean(undated(words.after))))
       continue;
     const line = `${words.before} # ${words.after}`;
     const own = claimsIn(line);
+    const next = nextPhaseIn(ctx, row);
+    if (next && !own.some((c) => ownTime.has(c.about))) own.push(...until(next).claims);
+    if (prior?.start && !own.some((c) => ownTime.has(c.about))) own.push(prior.start);
     const limits = own.some((c) => ownTime.has(c.about))
       ? timed(own)
       : bygone.test(line)
         ? { state: "past", claims: [] }
         : joinLimits(own, present.test(line) ? null : surrounding(ctx, row));
     const mode = modeOf(words.after) ?? introduced(ctx, row);
-    add(name, mode, limits, line.replace("#", row.raw), words);
+    add(name, mode ?? prior?.mode ?? null, limits, line.replace("#", row.raw), words);
+    last = { row, name, mode, limits };
   }
   return found;
 }

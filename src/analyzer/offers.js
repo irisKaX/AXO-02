@@ -462,6 +462,25 @@ const remarks = (ctx, e, prices) => {
 };
 const empty = (e) => /^(?:cena|nabídka|akce)?[ .,:]*$/u.test(fold(e.value));
 
+// "eligibleQuantity": 5 is a price for five, whatever the name says. A quantity
+// of time (MON, ANN) is an interval of payment and no count.
+const timeUnit = /^(?:sec|min|hur|day|wee|mon|ann|p\d|měs|rok|den)/iu;
+function structuredQuantity(offer, specs, byId) {
+  const read = (e, key) => e?.fields[key]?.[0]?.value;
+  for (const e of [offer, ...specs])
+    for (const key of ["eligibleQuantity", "referenceQuantity"]) {
+      const held = e.relations.filter((r) => r.property === key).map((r) => byId.get(r.to));
+      const plain = (e.fields[key] ?? []).map((x) => ({ fields: { value: [x] } }));
+      for (const q of [...held, ...plain]) {
+        const unit = read(q, "unitText") ?? read(q, "unitCode") ?? "";
+        if (!q || timeUnit.test(unit)) continue;
+        const n = decimal(read(q, "value") ?? read(q, "minValue"));
+        if (n !== null && n !== "1") return unitOf(`za ${n} ${unit}`) ?? "quantity:" + n;
+      }
+    }
+  return null;
+}
+
 function structuredRecord(ctx, offer, byId) {
   // Prices that apply at another time than the snapshot were told apart before.
   const aside = setAside(ctx, offer.id);
@@ -579,6 +598,10 @@ function structuredRecord(ctx, offer, byId) {
     extra: texts.some((e) => typeof e.value === "string" && unfit(e.value)),
     lowest: starts.length > 0,
     floor: starts.length > 0 && starts.every((x) => x === values.amount.normalized),
+    restriction: texts
+      .map((e) => (typeof e.value === "string" ? restriction.exec(fold(e.value))?.[0] : null))
+      .find(Boolean),
+    quantity: structuredQuantity(offer, specs, byId),
     addOn: texts
       .map((e) => (typeof e.value === "string" ? addOn.exec(fold(e.value))?.[1] : null))
       .find(Boolean),
@@ -739,13 +762,15 @@ function barrier(ctx, html, sd, grouped) {
   const names = sd.names.map((n) => (ctx.masked(n.value) ? "" : n.value));
   const declared = {
     phase: phaseOf(ctx, sd),
-    unit: unitOf(
-      ...names,
-      ...sd.texts
-        .filter((t) => typeof t.value === "string" && !ctx.masked(t.value))
-        .map((t) => t.value),
-      sd.product,
-    ),
+    unit:
+      sd.quantity ??
+      unitOf(
+        ...names,
+        ...sd.texts
+          .filter((t) => typeof t.value === "string" && !ctx.masked(t.value))
+          .map((t) => t.value),
+        sd.product,
+      ),
     role: /akontac|jednorázov|aktivac|zřízen|instalac/u.test(names.map(fold).join(" "))
       ? "one-time"
       : "current",
@@ -811,6 +836,10 @@ function unpaired(html, sd, matched, reverse) {
       "Text deklarované nabídky mluví o doplňku, příplatku nebo hraniční částce, karta ne: " +
         quoted(sd.texts.map((t) => t.value)) +
         ". Rozhodlo by stejné určení na kartě.",
+    );
+  else if (sd.restriction && sd.eligibility !== "eligible")
+    parts.push(
+      `Deklarace omezuje nabídku („${sd.restriction.trim().slice(0, 80)}“), karta to neuvádí. Rozhodlo by stejné omezení na kartě.`,
     );
   else if (sd.eligibility !== "eligible")
     parts.push("Deklarovaná nabídka má nejasný údaj o ceně, roli nebo podmínkách.");
@@ -983,13 +1012,17 @@ function statedRate(ctx, h, sd, names) {
 // "Zahrnuto v ceně u většiny firemních licencí Microsoft 365". Without such a line
 // the declaration speaks about an add-on that the card does not mention.
 const addOn = /(?:^| )cena (?:doplňku|doplnění) k (.{3,80})$/u;
+// "Platí pouze pro studenty", "o víkendech": a restriction that the card does not
+// repeat makes it another offer. New and existing customers are read elsewhere.
+const restriction =
+  /(?<!\p{L})(?:(?:pouze|jen|výhradně) (?:pro (?!nové|stávající)|při |v |ve |s |se |o |na )|o víkendech|ve všední|pokud |při splnění|za předpokladu|podmínkou)[^.;!?]*/u;
 const included = /^(?:zahrnut|součást|doplněk k|doplňte)/u;
 const stems = (text) =>
   text
     .split(/[^\p{L}\p{N}]+/u)
     .filter((w) => w.length > 2 || /\d/u.test(w))
     .map((w) => (/\d/u.test(w) ? w : w.slice(0, 6)));
-function mentionsAddOn(ctx, sources, wanted) {
+function mentioned(ctx, sources, wanted, form) {
   const cardId = sources[0]?.offer.cardId;
   if (!cardId) return null;
   const row = (ctx.proofs.byCard.get(cardId) ?? []).find((r) => {
@@ -997,7 +1030,7 @@ function mentionsAddOn(ctx, sources, wanted) {
       return false;
     const text = fold(r.value);
     const words = new Set(stems(text));
-    return included.test(text) && stems(wanted).every((w) => words.has(w));
+    return form.test(text) && stems(wanted).every((w) => words.has(w));
   });
   return row
     ? ctx.evidence(row.occurrenceId.split(":")[0], row, { field: "value", excerpt: row.value })
@@ -1130,8 +1163,12 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   for (const [first, ...copies] of alike(offers, byId)) {
     const record = structuredRecord(ctx, first, byId);
     record.product = product.fields.name?.[0]?.value;
-    if (record.addOn) {
-      const proof = mentionsAddOn(ctx, sources, record.addOn);
+    for (const [wanted, form] of [
+      [record.addOn, included],
+      [record.restriction, restriction],
+    ]) {
+      if (!wanted) continue;
+      const proof = mentioned(ctx, sources, wanted, form);
       if (proof) {
         record.ids.push(proof);
         record.extra = false;

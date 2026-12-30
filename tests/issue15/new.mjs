@@ -151,6 +151,26 @@ answer("no year", (q) => `<p>Cena platí od 1. 4.</p><p>${line(q)}</p>`, { feb: 
 answer("two intervals", (q) => `<p>Cena platí do 31. 1. 2027 a znovu od 1. 3. 2027.</p><p>${line(q)}</p>`, { jan: "NOW", feb: "FUTURE", mar: "NOW" });
 answer("a table below a dated line", (q) => `<p>Od 1. 4. 2027 platí nové ceny.</p><table><tr><th>Tarif</th><th>Cena měsíčně</th></tr><tr><td>Skála</td><td>499 Kč</td></tr><tr><td>Fjord</td><td>${q} Kč</td></tr></table>`, APR);
 
+// Found by probing the first version of this round.
+answer("two prices in one line", (q) => `<p>Fjord – ${q} Kč měsíčně, od 1. 4. 2027 900 Kč měsíčně</p>`, { jan: "NOW", mar: "NOW" });
+answer("a following price without a date", (q) => `<p>Fjord – ${q} Kč měsíčně do 31. 3. 2027, poté 900 Kč měsíčně</p>`, { jan: "NOW", mar: "NOW" });
+answer("the second price has begun", (q) => `<p>Fjord – 499 Kč měsíčně, od 1. 4. 2027 ${q} Kč měsíčně</p>`, { apr: "NOW" });
+answer("a date in brackets behind the name", (q) => `<p>Fjord (od 1. 4. 2027) – ${q} Kč měsíčně</p>`, APR);
+answer("an old and a new list below one date", (q) => `<p>Od 1. 4. 2027 měníme ceny.</p><p>Původní cena:</p><p>${line(q)}</p><p>Nová cena:</p><p>${line(900)}</p>`, { jan: "NOW", mar: "NOW" });
+answer("the new list below one date", (q) => `<p>Od 1. 4. 2027 měníme ceny.</p><p>Původní cena:</p><p>${line(499)}</p><p>Nová cena:</p><p>${line(q)}</p>`, { apr: "NOW" });
+answer("two columns below one date", (q) => `<p>Od 1. 4. 2027 měníme ceny.</p><table><tr><th>Tarif</th><th>Stávající cena</th><th>Nová cena</th></tr><tr><td>Fjord</td><td>${q} Kč</td><td>900 Kč</td></tr></table>`, { jan: "NOW", mar: "NOW" });
+answer("a heading for today", (q) => `<h4>Od 1. 4. 2027</h4><p>${line(499, "Skála")}</p><h4>Dnes</h4><p>${line(q)}</p>`, { feb: "NOW" });
+answer("prices until then", (q) => `<p>Nové ceny platí od 1. 4. 2027, do té doby platí:</p><p>${line(q)}</p>`, { feb: "UNKNOWN" });
+answer("the date of the article", (q) => `<p>Článek jsme aktualizovali 5. 1. 2027.</p><p>${line(q)}</p>`, { feb: "NOW" });
+answer("five licences", (q) => `<p>${line(q)} za 5 licencí</p>`, { feb: "UNKNOWN" });
+answer("without tax", (q) => `<p>${line(q)} bez DPH</p>`, { feb: "UNKNOWN" });
+const field = (id, more, want) => text("field: " + id, undefined, { feb: want }, more);
+field("five pieces", { eligibleQuantity: { "@type": "QuantitativeValue", value: 5 } }, "UNKNOWN");
+field("one piece", { eligibleQuantity: { "@type": "QuantitativeValue", value: 1 } }, "NOW");
+text("only for students", "Platí pouze pro studenty.", { feb: "UNKNOWN" });
+text("only at weekends", "Cena platí o víkendech.", { feb: "UNKNOWN" });
+text("except for a time", "Cena platí trvale kromě období od 1. 2. 2027 do 28. 2. 2027.", { feb: "UNKNOWN" });
+
 // A card that shows one of two variants.
 const switched = (active, more = "") => `<div class="d3-tariff"><h3>Neomezená data</h3><div class="d3-tariff__switcher">${["10 Mb/s", "Max"].map((t, i) => `<button class="d3-tariff__switch${i === active ? " d3-tariff__switch--active" : ""}">rychlost ${t}</button>`).join("")}</div><div class="d3-tariff__price-container"><div class="d3-tariff__price-comparison">${monthly(P)}</div></div></div>${more}`;
 const group = (...variants) => '<script type="application/ld+json">' + JSON.stringify({ "@context": "https://schema.org", "@type": "ProductGroup", name: "Tarify", hasVariant: variants.map(([name, price]) => ({ "@type": "Product", name, offers: [offer(name + " – běžná cena na měsíc", price)] })) }) + "</script>";
