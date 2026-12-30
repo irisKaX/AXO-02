@@ -588,6 +588,10 @@ function loneFacts(sources, list) {
   }
 }
 
+// The label of a box and the name of the offer state only a number of licences.
+// "100 GB" or "120 SMS" there describe the contents.
+const licensed = (...texts) => texts.filter((t) => /licenc|uživatel/iu.test(t ?? ""));
+
 export function observePrices(ctx) {
   const width = ctx.raw.snapshot.viewport?.width;
   const coverage = { shown: 0, notShown: {}, outsideContent: 0 };
@@ -639,6 +643,7 @@ export function observePrices(ctx) {
     const pays = unitOf(
       `${words.before} # ${words.after}`.replace(" # ", " "),
       told === "usage" ? table?.product : null,
+      ...(told === "usage" ? [] : licensed(row.offer.label, table?.variant, offer.name)),
     );
     const kind = table ? "table" : carded ? "card" : block || byPage ? "block" : "text";
     const title = headline(ctx, row, carded ? offer.headingId : block?.headingId);
@@ -944,7 +949,7 @@ function statedTerms(ctx, row, place, words = wording(ctx, row, row.table?.cellI
   const text = clean(line);
   return {
     tax: taxOf(place, row.table?.column),
-    unit: unitOf(line.replace(" # ", " "), row.table?.row),
+    unit: unitOf(line.replace(" # ", " "), row.table?.row, ...licensed(row.table?.column)),
     role: once.test(text) ? "one-time" : "current",
     period: column ? { state: "present", normalized: column } : own,
     from: lowest.test(clean(words.before)),
@@ -1184,7 +1189,7 @@ function unassigned(report) {
   const used = new Set(
     report.results
       .filter((r) => r.ruleId === "OFFER.AMOUNT" && r.context?.sourceId)
-      .map((r) => r.offerId),
+      .flatMap((r) => [r.offerId, ...(r.context.duplicates ?? [])]),
   );
   const products = new Map(
     report.relations

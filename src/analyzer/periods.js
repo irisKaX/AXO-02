@@ -50,7 +50,8 @@ const inflected = [
   "deseti",
 ];
 
-function number(text) {
+/** A count written in digits or in words, -1 when it is none. */
+export function number(text) {
   if (!text) return -1;
   if (/^\d{1,4}$/.test(text)) return Number(text);
   if (/^(?:jedna|jedno|jednu)$/.test(text)) return 1;

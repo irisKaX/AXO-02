@@ -1,5 +1,5 @@
 import { applicability, setAside, startsLater, timingOf, timingReason } from "./validity.js";
-import { statedValidity } from "./stated-validity.js";
+import { statedValidity, withoutGifts } from "./stated-validity.js";
 import { discountPairs } from "./discounts.js";
 import { slotPairs } from "./slots.js";
 import { compareBasis } from "./basis.js";
@@ -211,13 +211,21 @@ function nearbyText(ctx, row) {
   return texts;
 }
 const notSellingPrice =
-  /odměn|bonus|kredit|úspor|ušetř|příplat|doplatek|doplněk|doplňku|poplatek za aktivaci|smluvní pokut|(?:^|\s)(?:od|až|do) (?![1-9]\d{0,2}\. měsíce|\d{1,2}\. ?\d{1,2}\. ?\d{4}(?!\d))[€+−\d-]/u;
+  /odměn|bonus|kredit|úspor|ušetř|příplat|doplatek|doplněk|doplňku|poplatek za aktivaci|smluvní pokut|(?:^|\s)(?:až|do) (?![1-9]\d{0,2}\. měsíce|\d{1,2}\. ?\d{1,2}\. ?\d{4}(?!\d))[€+−\d-]/u;
+// "Od 386 Kč" is the lowest price of an offer. Two lowest prices can be compared,
+// a lowest and a fixed one cannot.
+const lowerBound =
+  /(?:^|\s)od (?![1-9]\d{0,2}\. měsíce|\d{1,2}\. ?\d{1,2}\. ?\d{4}(?!\d))(?=[€+−\d-])(\d{1,3}(?: \d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)?/gu;
+const startingAt = (text) => [...fold(text).matchAll(lowerBound)].map((m) => money(m[1] ?? "?"));
+const unfit = (text) => notSellingPrice.test(fold(text)) || startingAt(text).length > 0;
 // The metadata route only supports an unconditional, single price. Test
 // the same temporal grammar on both sides, including wrapper text.
 export function plainPriceContext(ctx, row, metadata) {
   const texts = nearbyText(ctx, row);
   return (
     !unsafePriceContext(ctx, row, texts) &&
+    !texts.some((t) => startingAt(t.value).length) &&
+    !startingAt(row.offer.label).length &&
     !period(metadata) &&
     !texts.some((t) => period(fold(t.value)))
   );
@@ -260,6 +268,34 @@ const withoutTrial = (text) =>
       (line) => !/(?:^|\s)zdarma(?:\s|$)/u.test(fold(line)) || /\d\s*(?:kč|czk)/u.test(fold(line)),
     )
     .join("\n");
+// "591 Kč 462 Kč / na 12 měsíců": the only line of the box that is no amount says
+// how long the reduced price lasts, whether or not the Collector named it. More
+// lines about time, or a hidden or longer text, prove nothing.
+function boxTerm(ctx, row) {
+  const { offer } = row;
+  const text = (ctx.byNode.get(offer.boxId) ?? []).find(
+    (t) =>
+      typeof t.value === "string" &&
+      t.value.length <= 240 &&
+      ctx.visibility(t) === "eligible" &&
+      !ctx.masked(t.value) &&
+      t.priceRefs?.some((r) => r?.sourceId === row.occurrenceId),
+  );
+  if (!text || text.priceRefs.length !== 2) return null;
+  const terms = text.value
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && !/\d\s*(?:kč|czk|€|eur)/iu.test(line) && period(fold(line)));
+  if (terms.length !== 1) return null;
+  if (!/^(?:sleva |cena )?(?:platí )?(?:na |po dobu )/u.test(fold(terms[0]))) return null;
+  return {
+    value: terms[0],
+    evidenceId: ctx.evidence(text.occurrenceId.split(":")[0], text, {
+      field: "value",
+      excerpt: text.value,
+    }),
+  };
+}
 function htmlRecord(ctx, row, oldPrices, shared, boxed) {
   const { offer } = row;
   const evidence = (field, excerpt) => ctx.evidence("priceSources", row, { field, excerpt });
@@ -314,6 +350,13 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
     conditions: htmlLabel(ctx, row, "label", conditions),
     period: htmlLabel(ctx, row, "period", period),
   };
+  const term = promo && !offer.period ? boxTerm(ctx, row) : null;
+  if (term) {
+    values.period = timeClaim(ctx, [term], value("absent", values.period.evidenceIds));
+    // A label that holds the term only is no unknown condition.
+    if (values.conditions.state === "ambiguous" && fold(offer.label) === fold(term.value))
+      values.conditions = value("absent", values.conditions.evidenceIds);
+  }
   const nearby = nearbyText(ctx, row);
   const auxiliary =
     incidental(ctx, row, nearby, boxed) ||
@@ -363,6 +406,7 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
     values.period,
   );
   let eligibility = ctx.visibility(row);
+  const starts = [offer.label, ...nearby.map((t) => t.value)].flatMap(startingAt);
   if (
     eligibility === "eligible" &&
     (unsafePriceContext(ctx, row, nearby) ||
@@ -380,7 +424,9 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
     eligibility,
     savings,
     auxiliary,
-    lowest: nearby.some((t) => /(?:^|\s)od (?=\d)/u.test(fold(t.value))),
+    lowest: starts.length > 0,
+    // The lowest price itself, not another amount mentioned beside it.
+    floor: starts.length > 0 && starts.every((x) => x === amount.normalized),
     ids: entries.map((e) => e.evidenceId),
     context: {
       sourceId: row.occurrenceId,
@@ -409,6 +455,11 @@ const undated = (ctx, e) => {
   const { rest } = statedValidity(e.value);
   return rest === e.value ? e : { ...e, value: rest };
 };
+const remarks = (ctx, e, prices) => {
+  if (typeof e.value !== "string" || ctx.masked(e.value)) return e;
+  const rest = withoutGifts(e.value, money(prices[0]?.value));
+  return rest === e.value ? e : { ...e, value: rest };
+};
 const empty = (e) => /^(?:cena|nabídka|akce)?[ .,:]*$/u.test(fold(e.value));
 
 function structuredRecord(ctx, offer, byId) {
@@ -431,6 +482,7 @@ function structuredRecord(ctx, offer, byId) {
   const names = get("name").map((e) => undated(ctx, e));
   const descriptions = get("description")
     .map((e) => [e, undated(ctx, e)])
+    .map(([e, rest]) => [e, remarks(ctx, rest, get("price"))])
     .filter(([e, rest]) => e === rest || !empty(rest))
     .map(([, rest]) => rest);
   const read = (key, convert) => scalar(ctx, get(key), convert, ids);
@@ -490,6 +542,7 @@ function structuredRecord(ctx, offer, byId) {
   }
   // Keep dates and contractual fields in context, never as a substitute
   // for the stated benefit or billing interval.
+  const starts = texts.flatMap((e) => (typeof e.value === "string" ? startingAt(e.value) : []));
   const uncertain =
     (offer.ownership && offer.ownership.state !== "present") ||
     entities.some(
@@ -521,7 +574,10 @@ function structuredRecord(ctx, offer, byId) {
     values,
     eligibility: uncertain ? "unknown" : "eligible",
     aggregate,
-    extra: texts.some((e) => typeof e.value === "string" && notSellingPrice.test(fold(e.value))),
+    extra: texts.some((e) => typeof e.value === "string" && unfit(e.value)),
+    lowest: starts.length > 0,
+    floor: starts.length > 0 && starts.every((x) => x === values.amount.normalized),
+    texts,
     ids,
     context: {
       offerId: offer.id,
@@ -678,7 +734,13 @@ function barrier(ctx, html, sd, grouped) {
   const names = sd.names.map((n) => (ctx.masked(n.value) ? "" : n.value));
   const declared = {
     phase: phaseOf(ctx, sd),
-    unit: unitOf(...names),
+    unit: unitOf(
+      ...names,
+      ...sd.texts
+        .filter((t) => typeof t.value === "string" && !ctx.masked(t.value))
+        .map((t) => t.value),
+      sd.product,
+    ),
     role: /akontac|jednorázov|aktivac|zřízen|instalac/u.test(names.map(fold).join(" "))
       ? "one-time"
       : "current",
@@ -693,7 +755,10 @@ function barrier(ctx, html, sd, grouped) {
       { phase, unit, tax: variant.tax },
       { ...declared, role: undefined, period: undefined },
     );
-  return incomparable({ phase, role, unit, tax: variant.tax, period }, declared);
+  return incomparable(
+    { phase, role, unit, tax: variant.tax, period, from: html.lowest },
+    { ...declared, from: sd.lowest },
+  );
 }
 
 // Which side leaves the period out, so that the missing proof can be supplied.
@@ -915,6 +980,30 @@ function sameTerms(left, right) {
   );
 }
 
+// Offers that state exactly the same, apart from their place in the data. A
+// different product number, address, time or any other field keeps them apart.
+function alike(offers, byId) {
+  const content = (entity, depth = 0) =>
+    entity && depth < 6
+      ? [
+          entity.kind,
+          !!entity.uncertain,
+          Object.entries(entity.fields)
+            .map(([key, list]) => [key, list.map((x) => x.value).sort()])
+            .sort(([a], [b]) => (a < b ? -1 : 1)),
+          entity.relations
+            .map((r) => JSON.stringify([r.property, content(byId.get(r.to), depth + 1) ?? r.to]))
+            .sort(),
+        ]
+      : null;
+  const groups = new Map();
+  for (const o of new Map(offers.map((x) => [x.id, x])).values()) {
+    const key = JSON.stringify([content(o), o.ownership?.state, o.ownership?.subjects]);
+    groups.set(key, [...(groups.get(key) ?? []), o]);
+  }
+  return [...groups.values()];
+}
+
 export function compareOffers(ctx, product, offers, sources, byId) {
   // A bounded local comparison also limits fan-out of repeated evidence in
   // the report. Never compare a truncated subset as if it were complete.
@@ -963,9 +1052,21 @@ export function compareOffers(ctx, product, offers, sources, byId) {
     (r) => r.offer.boxId && r.offer.role !== "savings" && ctx.visibility(r) === "eligible",
   );
   const html = sources.map((s) => htmlRecord(ctx, s, oldPrices, shared, boxed));
-  const structured = [...new Map(offers.map((o) => [o.id, o])).values()].map((o) =>
-    structuredRecord(ctx, o, byId),
-  );
+  const structured = [];
+  for (const [first, ...copies] of alike(offers, byId)) {
+    const record = structuredRecord(ctx, first, byId);
+    record.product = product.fields.name?.[0]?.value;
+    // The same declaration twice is one declaration with more evidence.
+    if (copies.length) {
+      record.ids = distinct([...record.ids, ...copies.flatMap((o) => o.evidenceIds)]);
+      record.context.duplicates = copies.map((o) => o.id);
+    }
+    structured.push(record);
+  }
+  // A lowest price takes part only when both sides state one.
+  const floors = [html, structured].every((list) => list.some((r) => r.floor));
+  for (const r of [...html, ...structured])
+    if (r.lowest && !(floors && r.floor) && r.eligibility === "eligible") r.eligibility = "unknown";
   const prices = html.filter((h) => !h.savings && !h.auxiliary && h.eligibility !== "excluded");
   for (const r of structured) r.applicability = applicability(ctx, r.id);
   const current = structured.filter((r) => r.applicability === "current");
@@ -991,11 +1092,15 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   for (const r of structured)
     if (r.applicability === "inactive" && current.some((c) => sameTerms(r, c))) inactive.add(r);
   const active = structured.filter((r) => !inactive.has(r));
-  const pairs =
-    discountPairs(ctx, prices, active) ??
-    slotPairs(ctx, prices, active) ??
-    modePairs(ctx, prices, active) ??
-    phasePairs(ctx, prices, active);
+  // A group is read from places that are filled once. A whole block repeated on
+  // the page fills them evenly, a single repeated member may be meant otherwise.
+  const even = new Set(structured.map((r) => (r.context.duplicates?.length ?? 0) + 1)).size < 2;
+  const pairs = even
+    ? (discountPairs(ctx, prices, active) ??
+      slotPairs(ctx, prices, active) ??
+      modePairs(ctx, prices, active) ??
+      phasePairs(ctx, prices, active))
+    : null;
   const names = new Set(
     [product.fields.name?.[0]?.value, ...sources.map((s) => s.offer.name)]
       .filter((x) => typeof x === "string" && !ctx.masked(x))

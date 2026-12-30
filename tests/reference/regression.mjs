@@ -192,7 +192,8 @@ test("local candidate limit and repeated offer names", async () => {
   const s = await capture(sample("n9-no-other-amount").html);
   for (const count of [64, 65]) {
     const r = run(
-      edit(s, (v) => (v[0].offers = Array.from({ length: count }, () => ({ ...v[0].offers[0] })))),
+      // Offers with a number of their own. Identical ones are one declaration (#15, P2-2).
+      edit(s, (v) => (v[0].offers = Array.from({ length: count }, (_, i) => ({ ...v[0].offers[0], sku: "n" + i })))),
     );
     const rows = r.results.filter((x) => x.ruleId === "OFFER.AMOUNT");
     assert.equal(rows.length, count === 64 ? 64 : 1);
@@ -202,6 +203,9 @@ test("local candidate limit and repeated offer names", async () => {
       count === 65,
     );
   }
+  const same = run(edit(s, (v) => (v[0].offers = Array.from({ length: 64 }, () => ({ ...v[0].offers[0] })))));
+  const [row, ...more] = same.results.filter((x) => x.ruleId === "OFFER.AMOUNT");
+  assert.deepEqual([row.status, more.length, row.context.duplicates.length], ["PASS", 0, 63]);
 });
 test("an independently named family works without the word tarif, not another variant", async () => {
   const html = sample("n5-family-alias-changed").html.replaceAll(

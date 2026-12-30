@@ -1,5 +1,5 @@
 import { clean } from "./values.js";
-import { periodRelation } from "./periods.js";
+import { number, periodRelation } from "./periods.js";
 
 // The one gate in front of every price comparison. Structured data and FAQ
 // answers may confirm or contradict the price of a card only when both speak
@@ -20,13 +20,60 @@ const units = [
   ["call", /(?:za|\/) ?hovor\p{L}*(?!\p{L})/u],
   ["piece", /(?:za|\/) ?(?:1 ?)?(?:kus|ks)(?!\p{L})/u],
 ];
-/** What one amount pays for, when it is not the offer as a whole. */
+// How many of them one amount pays for. "Za 5 licencí", "/ 12 měsíců" is time and
+// belongs to periods.js. "Pro 300 uživatelů" and "až 5 licencí" say how many may
+// use the offer, not what the amount pays for.
+const count = String.raw`(?:(?<n>\d{1,5}|\p{L}+) ?[×x]? ?)?`;
+const counted = [
+  ["licence", "licenc\\p{L}*|licencí"],
+  ["user", "uživatel\\p{L}*"],
+  ["sms", "sms|zpráv\\p{L}*"],
+  ["mms", "mms"],
+  ["min", "min(?:ut\\p{L}*|\\.)?"],
+  ["piece", "kus\\p{L}*|ks"],
+  ["GB", "gb"],
+  ["MB", "mb"],
+].map(([unit, words]) => [
+  unit,
+  new RegExp(
+    `(?<!\\p{L})(?<lead>(?:za|\\/|pro|až|max\\p{L}*|min\\p{L}*|do|nejvýše|alespoň) ?)?${count}(?:každ\\p{L}+ |další\\p{L}* )*(?:${words})(?!\\p{L})`,
+    "gu",
+  ),
+]);
+function quantities(text) {
+  const found = new Set();
+  for (const [unit, pattern] of counted)
+    for (const { groups } of text.matchAll(pattern)) {
+      const lead = groups.lead?.trim();
+      const n = groups.n ? number(groups.n) : null;
+      const paid =
+        lead === "za" ||
+        lead === "/" ||
+        // "Samostatně, 5 licencí" is what the box sells.
+        (unit === "licence" && n > 0 && (!lead || lead === "pro"));
+      if (!paid || n === 0 || (n === -1 && !/^každ|^další/u.test(groups.n))) continue;
+      found.add(n === null || n === -1 || n === 1 ? unit : unit + ":" + n);
+    }
+  return found;
+}
+/** What one amount pays for, when it is not the offer as a whole: "sms",
+ * "licence" or "licence:5". Two different ones in one text prove nothing. */
 export function unitOf(...texts) {
   for (const text of texts) {
     const t = clean(text);
+    const found = quantities(t);
+    if (found.size > 1) return "several";
+    if (found.size) return [...found][0];
     for (const [unit, pattern] of units) if (pattern.test(t)) return unit;
   }
   return null;
+}
+const volume = /^[GM]B:/u;
+function sameUnit(left, right) {
+  if (left === "several" || right === "several") return false;
+  if ((left ?? null) === (right ?? null)) return true;
+  // "349 Kč za 10 GB" next to "349 Kč": the contents of the offer, not a rate.
+  return (!left && volume.test(right ?? "")) || (!right && volume.test(left ?? ""));
 }
 
 /** "without", "included" or null when the text says nothing or both. */
@@ -55,7 +102,7 @@ export function incomparable(visible, declared) {
   if (declared.phase === "past") return "PAST_PRICE";
   if (declared.phase === "uncertain") return "UNCERTAIN_VALIDITY";
   if (visible.role === "following") return "DIFFERENT_TIME";
-  if ((visible.unit ?? null) !== (declared.unit ?? null)) return "DIFFERENT_SUBJECT";
+  if (!sameUnit(visible.unit, declared.unit)) return "DIFFERENT_SUBJECT";
   if (visible.role === "usage" && !visible.unit) return "DIFFERENT_SUBJECT";
   if (elsewhere.has(visible.role) || elsewhere.has(declared.role)) return "DIFFERENT_SUBJECT";
   const [left, right] = [billed(visible.period), billed(declared.period)];

@@ -263,3 +263,29 @@ export function statedValidity(value) {
     .trim();
   return { rest, limits: joined };
 }
+
+/** A description without its remarks about a gift: "Bonus získáte na kartu." and
+ * "… a bonus získáte." say nothing about the price of the offer. A remark that
+ * names the price of the offer itself stays. */
+export function withoutGifts(value, price) {
+  if (typeof value !== "string") return value;
+  const about = (text) => [...clean(text).matchAll(subjects)].map((m) => m.groups);
+  const remark = (text) => {
+    const words = about(text);
+    if (!words.some((g) => g.gift)) return false;
+    if (words.some((g) => g.price) && !receiving.test(clean(text))) return false;
+    return ![...clean(text).matchAll(amounts)].some(
+      (m) => decimal(m[1].replaceAll(" ", "")) === price,
+    );
+  };
+  const kept = [];
+  for (const sentence of value.split(/(?<!(?:^|\D)\d{1,2}\.)(?<=[.!?;])\s+/u)) {
+    const clause = lastClause(clean(sentence));
+    const whole = clause === clean(sentence);
+    if (!remark(whole ? sentence : clause)) kept.push(sentence);
+    else if (!whole)
+      kept.push(clean(sentence).slice(0, -clause.length).replace(conjunctionEnd, "") + ".");
+  }
+  return kept.length === 0 ? "" : kept.join(" ");
+}
+const conjunctionEnd = / (?:a|ale|avšak|zatímco|přičemž|ovšem) $/u;
