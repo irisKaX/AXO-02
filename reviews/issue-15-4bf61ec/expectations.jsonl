@@ -1,0 +1,542 @@
+{"id":"old-0","key":"cfc744ca018cddb4","time":"2026-09-10T09:00:00.000Z","p":273,"q":274,"want":"FUTURE","why":"od 01.02.2027 do 31.03.2027","source":"structured","spolu":false}
+{"id":"old-0","key":"cfc744ca018cddb4","time":"2026-12-30T09:00:00.000Z","p":273,"q":274,"want":"FUTURE","why":"od 01.02.2027 do 31.03.2027","source":"structured","spolu":false}
+{"id":"old-0","key":"cfc744ca018cddb4","time":"2027-02-02T09:00:00.000Z","p":273,"q":274,"want":"FAIL","why":"od 01.02.2027 do 31.03.2027","source":"structured","spolu":false}
+{"id":"old-0","key":"cfc744ca018cddb4","time":"2027-04-02T09:00:00.000Z","p":273,"q":274,"want":"PAST","why":"od 01.02.2027 do 31.03.2027","source":"structured","spolu":false}
+{"id":"old-1","key":"bc64ba5382245d73","time":"2026-09-10T09:00:00.000Z","p":273,"q":274,"want":"FUTURE","why":"od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"old-1","key":"bc64ba5382245d73","time":"2026-12-30T09:00:00.000Z","p":273,"q":274,"want":"FUTURE","why":"od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"old-1","key":"bc64ba5382245d73","time":"2027-02-02T09:00:00.000Z","p":273,"q":274,"want":"FAIL","why":"od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"old-1","key":"bc64ba5382245d73","time":"2027-04-02T09:00:00.000Z","p":273,"q":274,"want":"PAST","why":"od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"old-2","key":"be52e850ccb9e055","time":"2026-09-10T09:00:00.000Z","p":273,"q":274,"want":"FAIL","why":"do 30. 9. 2026","source":"structured","spolu":false}
+{"id":"old-2","key":"be52e850ccb9e055","time":"2026-12-30T09:00:00.000Z","p":273,"q":274,"want":"PAST","why":"do 30. 9. 2026","source":"structured","spolu":false}
+{"id":"old-2","key":"be52e850ccb9e055","time":"2027-02-02T09:00:00.000Z","p":273,"q":274,"want":"PAST","why":"do 30. 9. 2026","source":"structured","spolu":false}
+{"id":"old-2","key":"be52e850ccb9e055","time":"2027-04-02T09:00:00.000Z","p":273,"q":274,"want":"PAST","why":"do 30. 9. 2026","source":"structured","spolu":false}
+{"id":"old-3","key":"22c69d7f03a33249","time":"2026-09-10T09:00:00.000Z","p":273,"q":274,"want":"FUTURE","why":"od 1. 2. 2027","source":"structured","spolu":false}
+{"id":"old-3","key":"22c69d7f03a33249","time":"2026-12-30T09:00:00.000Z","p":273,"q":274,"want":"FUTURE","why":"od 1. 2. 2027","source":"structured","spolu":false}
+{"id":"old-3","key":"22c69d7f03a33249","time":"2027-02-02T09:00:00.000Z","p":273,"q":274,"want":"FAIL","why":"od 1. 2. 2027","source":"structured","spolu":false}
+{"id":"old-3","key":"22c69d7f03a33249","time":"2027-04-02T09:00:00.000Z","p":273,"q":274,"want":"FAIL","why":"od 1. 2. 2027","source":"structured","spolu":false}
+{"id":"old-4","key":"8559e3485d736419","time":"2026-09-10T09:00:00.000Z","p":273,"q":274,"want":"FUTURE","why":"od 1. února 2027","source":"structured","spolu":false}
+{"id":"old-4","key":"8559e3485d736419","time":"2026-12-30T09:00:00.000Z","p":273,"q":274,"want":"FUTURE","why":"od 1. února 2027","source":"structured","spolu":false}
+{"id":"old-4","key":"8559e3485d736419","time":"2027-02-02T09:00:00.000Z","p":273,"q":274,"want":"FAIL","why":"od 1. února 2027","source":"structured","spolu":false}
+{"id":"old-4","key":"8559e3485d736419","time":"2027-04-02T09:00:00.000Z","p":273,"q":274,"want":"FAIL","why":"od 1. února 2027","source":"structured","spolu":false}
+{"id":"old-5","key":"1ec020762112238d","time":"2026-09-10T09:00:00.000Z","p":273,"q":274,"want":"FAIL","why":"do 30. září 2026","source":"structured","spolu":false}
+{"id":"old-5","key":"1ec020762112238d","time":"2026-12-30T09:00:00.000Z","p":273,"q":274,"want":"PAST","why":"do 30. září 2026","source":"structured","spolu":false}
+{"id":"old-5","key":"1ec020762112238d","time":"2027-02-02T09:00:00.000Z","p":273,"q":274,"want":"PAST","why":"do 30. září 2026","source":"structured","spolu":false}
+{"id":"old-5","key":"1ec020762112238d","time":"2027-04-02T09:00:00.000Z","p":273,"q":274,"want":"PAST","why":"do 30. září 2026","source":"structured","spolu":false}
+{"id":"jantar-0","key":"eabd0b6043f6d099","time":"2027-01-31T22:59:59.999Z","p":273,"q":273,"want":"FUTURE","why":"měsíčně – cena platí od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"jantar-0","key":"eabd0b6043f6d099","time":"2027-01-31T23:00:00.000Z","p":273,"q":273,"want":"PASS","why":"měsíčně – cena platí od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"jantar-0","key":"eabd0b6043f6d099","time":"2027-01-31T23:00:00.001Z","p":273,"q":273,"want":"PASS","why":"měsíčně – cena platí od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"jantar-0","key":"eabd0b6043f6d099","time":"2027-03-31T21:59:59.999Z","p":273,"q":273,"want":"PASS","why":"měsíčně – cena platí od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"jantar-0","key":"eabd0b6043f6d099","time":"2027-03-31T22:00:00.000Z","p":273,"q":273,"want":"PAST","why":"měsíčně – cena platí od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"jantar-0","key":"eabd0b6043f6d099","time":"2027-03-31T22:00:00.001Z","p":273,"q":273,"want":"PAST","why":"měsíčně – cena platí od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"words-0","key":"e0b6452930913220","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"words-0","key":"e0b6452930913220","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"words-0","key":"e0b6452930913220","time":"2027-01-31T23:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"words-0","key":"e0b6452930913220","time":"2027-03-31T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"words-0","key":"e0b6452930913220","time":"2027-03-31T22:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"words-0","key":"e0b6452930913220","time":"2027-03-31T22:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"fields-0","key":"f8d5d619b764adc7","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"fields-0","key":"f8d5d619b764adc7","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"fields-0","key":"f8d5d619b764adc7","time":"2027-01-31T23:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"fields-0","key":"f8d5d619b764adc7","time":"2027-03-31T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"fields-0","key":"f8d5d619b764adc7","time":"2027-03-31T22:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"fields-0","key":"f8d5d619b764adc7","time":"2027-03-31T22:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nested-0","key":"eb7a3edab8fe563d","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nested-0","key":"eb7a3edab8fe563d","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nested-0","key":"eb7a3edab8fe563d","time":"2027-01-31T23:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nested-0","key":"eb7a3edab8fe563d","time":"2027-03-31T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nested-0","key":"eb7a3edab8fe563d","time":"2027-03-31T22:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nested-0","key":"eb7a3edab8fe563d","time":"2027-03-31T22:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nestedText-0","key":"27f11c4c256c2ef0","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nestedText-0","key":"27f11c4c256c2ef0","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nestedText-0","key":"27f11c4c256c2ef0","time":"2027-01-31T23:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nestedText-0","key":"27f11c4c256c2ef0","time":"2027-03-31T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nestedText-0","key":"27f11c4c256c2ef0","time":"2027-03-31T22:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nestedText-0","key":"27f11c4c256c2ef0","time":"2027-03-31T22:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"intersection-0","key":"26f542480269bb43","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"intersection-0","key":"26f542480269bb43","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"intersection-0","key":"26f542480269bb43","time":"2027-01-31T23:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"intersection-0","key":"26f542480269bb43","time":"2027-03-31T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"intersection-0","key":"26f542480269bb43","time":"2027-03-31T22:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"intersection-0","key":"26f542480269bb43","time":"2027-03-31T22:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"same-0","key":"312715f81bc67487","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"same-0","key":"312715f81bc67487","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"same-0","key":"312715f81bc67487","time":"2027-01-31T23:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"same-0","key":"312715f81bc67487","time":"2027-03-31T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"same-0","key":"312715f81bc67487","time":"2027-03-31T22:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"same-0","key":"312715f81bc67487","time":"2027-03-31T22:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document-0","key":"3e52e927cc795a94","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document-0","key":"3e52e927cc795a94","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document-0","key":"3e52e927cc795a94","time":"2027-01-31T23:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document-0","key":"3e52e927cc795a94","time":"2027-03-31T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document-0","key":"3e52e927cc795a94","time":"2027-03-31T22:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document-0","key":"3e52e927cc795a94","time":"2027-03-31T22:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document2-0","key":"ffe5f01a94934275","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document2-0","key":"ffe5f01a94934275","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document2-0","key":"ffe5f01a94934275","time":"2027-01-31T23:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document2-0","key":"ffe5f01a94934275","time":"2027-03-31T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document2-0","key":"ffe5f01a94934275","time":"2027-03-31T22:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document2-0","key":"ffe5f01a94934275","time":"2027-03-31T22:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"offset-0","key":"13d698abd422e64e","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"offset-0","key":"13d698abd422e64e","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"offset-0","key":"13d698abd422e64e","time":"2027-01-31T23:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"offset-0","key":"13d698abd422e64e","time":"2027-03-31T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"offset-0","key":"13d698abd422e64e","time":"2027-03-31T22:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"offset-0","key":"13d698abd422e64e","time":"2027-03-31T22:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"textOffset-0","key":"4aac6a873af19a67","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"textOffset-0","key":"4aac6a873af19a67","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"textOffset-0","key":"4aac6a873af19a67","time":"2027-01-31T23:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"textOffset-0","key":"4aac6a873af19a67","time":"2027-03-31T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"textOffset-0","key":"4aac6a873af19a67","time":"2027-03-31T22:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"textOffset-0","key":"4aac6a873af19a67","time":"2027-03-31T22:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"priceValidUntil-0","key":"055dad4c80a62d0c","time":"2027-03-31T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Celý poslední den","source":"structured","spolu":false}
+{"id":"priceValidUntil-0","key":"055dad4c80a62d0c","time":"2027-03-31T22:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Celý poslední den","source":"structured","spolu":false}
+{"id":"priceValidUntil-0","key":"055dad4c80a62d0c","time":"2027-03-31T22:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Celý poslední den","source":"structured","spolu":false}
+{"id":"validThrough-0","key":"f99f1bcddedc24f5","time":"2027-03-31T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Celý poslední den","source":"structured","spolu":false}
+{"id":"validThrough-0","key":"f99f1bcddedc24f5","time":"2027-03-31T22:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Celý poslední den","source":"structured","spolu":false}
+{"id":"validThrough-0","key":"f99f1bcddedc24f5","time":"2027-03-31T22:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Celý poslední den","source":"structured","spolu":false}
+{"id":"validFrom-0","key":"460d3ec6950e38fc","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Jen začátek","source":"structured","spolu":false}
+{"id":"validFrom-0","key":"460d3ec6950e38fc","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Jen začátek","source":"structured","spolu":false}
+{"id":"validFrom-0","key":"460d3ec6950e38fc","time":"2027-01-31T23:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Jen začátek","source":"structured","spolu":false}
+{"id":"spring-0","key":"5856a17c78d953f4","time":"2027-03-27T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-0","key":"5856a17c78d953f4","time":"2027-03-27T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-0","key":"5856a17c78d953f4","time":"2027-03-27T23:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-0","key":"5856a17c78d953f4","time":"2027-03-28T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-0","key":"5856a17c78d953f4","time":"2027-03-28T22:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-0","key":"5856a17c78d953f4","time":"2027-03-28T22:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-0","key":"5856a17c78d953f4","time":"2027-03-28T00:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-0","key":"5856a17c78d953f4","time":"2027-03-28T01:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-0","key":"5856a17c78d953f4","time":"2027-03-28T01:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"fall-0","key":"93368f0206eddd9b","time":"2027-10-30T21:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-0","key":"93368f0206eddd9b","time":"2027-10-30T22:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-0","key":"93368f0206eddd9b","time":"2027-10-30T22:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-0","key":"93368f0206eddd9b","time":"2027-10-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-0","key":"93368f0206eddd9b","time":"2027-10-31T23:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-0","key":"93368f0206eddd9b","time":"2027-10-31T23:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-0","key":"93368f0206eddd9b","time":"2027-10-31T00:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-0","key":"93368f0206eddd9b","time":"2027-10-31T01:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-0","key":"93368f0206eddd9b","time":"2027-10-31T01:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"leap-0","key":"3c615df14a8bf647","time":"2028-02-28T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-0","key":"3c615df14a8bf647","time":"2028-02-28T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-0","key":"3c615df14a8bf647","time":"2028-02-28T23:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-0","key":"3c615df14a8bf647","time":"2028-02-29T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-0","key":"3c615df14a8bf647","time":"2028-02-29T23:00:00.000Z","p":386,"q":386,"want":"PAST","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-0","key":"3c615df14a8bf647","time":"2028-02-29T23:00:00.001Z","p":386,"q":386,"want":"PAST","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-0","key":"3c615df14a8bf647","time":"2028-02-29T11:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-0","key":"3c615df14a8bf647","time":"2028-02-29T12:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-0","key":"3c615df14a8bf647","time":"2028-02-29T12:00:00.001Z","p":386,"q":386,"want":"PASS","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"invalid-0","key":"ab8f4d8969bbd3f1","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"UNKNOWN","why":"Neexistující den","source":"structured","spolu":false}
+{"id":"yearless-0","key":"d5ac49d38976e58d","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"UNKNOWN","why":"Bez roku","source":"structured","spolu":false}
+{"id":"noOffset-0","key":"40bce52750e33ff1","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"UNKNOWN","why":"Bez pásma","source":"structured","spolu":false}
+{"id":"invalidField-0","key":"a4624ab2a5ff0908","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"UNKNOWN","why":"Neexistující den","source":"structured","spolu":false}
+{"id":"conflict-0","key":"aa980be906f2f011","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"UNKNOWN","why":"Dva začátky","source":"structured","spolu":false}
+{"id":"contradiction-0","key":"5f71b2ae6b85b49f","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"UNKNOWN","why":"Prázdný průnik","source":"structured","spolu":false}
+{"id":"activation-0","key":"eb898b358a3e8b42","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"UNKNOWN","why":"Mimo dobu objednání","source":"structured","spolu":false}
+{"id":"available-0","key":"d3bfa2c633717483","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"UNKNOWN","why":"Mimo dostupnost","source":"structured","spolu":false}
+{"id":"availableBefore-0","key":"2aab967895b11e4c","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"UNKNOWN","why":"Mimo dostupnost","source":"structured","spolu":false}
+{"id":"availableAfter-0","key":"1b5ce442adf87008","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"UNKNOWN","why":"Mimo dostupnost","source":"structured","spolu":false}
+{"id":"limited-0","key":"03ffbb13b4c0bb41","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"UNKNOWN","why":"Datum není přesné","source":"structured","spolu":false}
+{"id":"negated-0","key":"7dadc5ce44ea1fda","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"UNKNOWN","why":"Výluka","source":"structured","spolu":false}
+{"id":"missingDay-0","key":"1db09b4d63238d06","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"UNKNOWN","why":"Chybí konkrétní den","source":"structured","spolu":false}
+{"id":"noDate-0","key":"db0142abb333cfb3","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Žádná mez","source":"structured","spolu":false}
+{"id":"possible-0","key":"b667c51a729bb113","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Uvnitř obou dob","source":"structured","spolu":false}
+{"id":"after-0","key":"1845b62a6fc2ff03","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Od 1. února 2027 bude platit tato cena.","source":"structured","spolu":false}
+{"id":"after-0","key":"1845b62a6fc2ff03","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Od 1. února 2027 bude platit tato cena.","source":"structured","spolu":false}
+{"id":"effective-0","key":"f02b0ffe2b7feeb2","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Cena je účinná od 1. února 2027.","source":"structured","spolu":false}
+{"id":"effective-0","key":"f02b0ffe2b7feeb2","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Cena je účinná od 1. února 2027.","source":"structured","spolu":false}
+{"id":"start-0","key":"26863a1226faa140","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Cena platí počínaje dnem 1. února 2027.","source":"structured","spolu":false}
+{"id":"start-0","key":"26863a1226faa140","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Cena platí počínaje dnem 1. února 2027.","source":"structured","spolu":false}
+{"id":"only-0","key":"fc0b13bffd6d6433","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Cena platí až od 1. února 2027.","source":"structured","spolu":false}
+{"id":"only-0","key":"fc0b13bffd6d6433","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Cena platí až od 1. února 2027.","source":"structured","spolu":false}
+{"id":"from-0","key":"2cec67037bea2b06","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Platnost ceny od 1. 2. 2027.","source":"structured","spolu":false}
+{"id":"from-0","key":"2cec67037bea2b06","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Platnost ceny od 1. 2. 2027.","source":"structured","spolu":false}
+{"id":"futureTime-0","key":"5c0ccebbbedcaff6","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Cena platí od 1. 2. 2027 v 00:00.","source":"structured","spolu":false}
+{"id":"futureTime-0","key":"5c0ccebbbedcaff6","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Cena platí od 1. 2. 2027 v 00:00.","source":"structured","spolu":false}
+{"id":"suffix-0","key":"375dd6c20c9a9448","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"FUTURE","why":"Cena platí od 1. 2. 2027 včetně. Bonus obdržíte do 7. 1. 2027.","source":"structured","spolu":false}
+{"id":"suffix-0","key":"375dd6c20c9a9448","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Cena platí od 1. 2. 2027 včetně. Bonus obdržíte do 7. 1. 2027.","source":"structured","spolu":false}
+{"id":"twice-0","key":"facb89153eb20e8c","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Cena platí od 1. 1. 2027 do 31. 1. 2027 nebo od 1. 3. 2027 do 31. 3. 2027.","source":"structured","spolu":false}
+{"id":"twice-0","key":"facb89153eb20e8c","time":"2027-03-31T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Cena platí od 1. 1. 2027 do 31. 1. 2027 nebo od 1. 3. 2027 do 31. 3. 2027.","source":"structured","spolu":false}
+{"id":"twice-0","key":"facb89153eb20e8c","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"INACTIVE","why":"Mezera mezi obdobími","source":"structured","spolu":false}
+{"id":"twiceAmount-0","key":"2c4d0a437e4f56cd","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Cena 386 Kč platí od 1. 1. 2027 do 31. 1. 2027 a znovu od 1. 3. 2027 do 31. 3. 2027.","source":"structured","spolu":false}
+{"id":"twiceAmount-0","key":"2c4d0a437e4f56cd","time":"2027-03-31T21:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Cena 386 Kč platí od 1. 1. 2027 do 31. 1. 2027 a znovu od 1. 3. 2027 do 31. 3. 2027.","source":"structured","spolu":false}
+{"id":"twiceAmount-0","key":"2c4d0a437e4f56cd","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"INACTIVE","why":"Mezera mezi obdobími","source":"structured","spolu":false}
+{"id":"bonus-0","key":"3720f2c90b581497","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Cena je stálá a bonus získáte do 4. 1. 2027.","source":"structured","spolu":false}
+{"id":"contract-0","key":"d8ab6f064e9a8d1f","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Cena je stejná i pro smlouvy uzavřené do 1. 3. 2027.","source":"structured","spolu":false}
+{"id":"gift-0","key":"ee5d8a4fb0398200","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Dárek do 3. 1. 2027. Cena je stálá.","source":"structured","spolu":false}
+{"id":"order-0-0","key":"7bd28f6503b7c542","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"order-0-0","key":"7bd28f6503b7c542","time":"2027-01-31T23:00:00.000Z","p":386,"q":519,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"specOrder-0-0","key":"13cc85858d921d93","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"specOrder-0-0","key":"13cc85858d921d93","time":"2027-01-31T23:00:00.000Z","p":386,"q":519,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"wordsOrder-0-0","key":"773180e611d7bc92","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"wordsOrder-0-0","key":"773180e611d7bc92","time":"2027-01-31T23:00:00.000Z","p":386,"q":519,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"adjacent-0-0","key":"49d23143ea364886","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"other-0-0","key":"49d23143ea364886","time":"2027-01-31T22:59:59.999Z","p":521,"q":519,"want":"FUTURE","why":"Sousední produkt má vlastní čas","source":"structured","spolu":false}
+{"id":"adjacent-0-0","key":"49d23143ea364886","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"other-0-0","key":"49d23143ea364886","time":"2027-01-31T23:00:00.000Z","p":521,"q":519,"want":"FAIL","why":"Sousední produkt má vlastní čas","source":"structured","spolu":false}
+{"id":"variant-0-0","key":"bc0bc9e8363a237c","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Rozhoduje varianta, ne shodná částka","source":"structured","spolu":false}
+{"id":"order-1-0","key":"66e951570cff1569","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"order-1-0","key":"66e951570cff1569","time":"2027-01-31T23:00:00.000Z","p":386,"q":519,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"specOrder-1-0","key":"fccb90538864278e","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"specOrder-1-0","key":"fccb90538864278e","time":"2027-01-31T23:00:00.000Z","p":386,"q":519,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"wordsOrder-1-0","key":"ec1c8e9926bff713","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"wordsOrder-1-0","key":"ec1c8e9926bff713","time":"2027-01-31T23:00:00.000Z","p":386,"q":519,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"adjacent-1-0","key":"c990c680a23ef51c","time":"2027-01-31T22:59:59.999Z","p":386,"q":386,"want":"PASS","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"other-1-0","key":"c990c680a23ef51c","time":"2027-01-31T22:59:59.999Z","p":521,"q":519,"want":"FUTURE","why":"Sousední produkt má vlastní čas","source":"structured","spolu":false}
+{"id":"adjacent-1-0","key":"c990c680a23ef51c","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"other-1-0","key":"c990c680a23ef51c","time":"2027-01-31T23:00:00.000Z","p":521,"q":519,"want":"FAIL","why":"Sousední produkt má vlastní čas","source":"structured","spolu":false}
+{"id":"variant-1-0","key":"40c64036351e4a46","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Rozhoduje varianta, ne shodná částka","source":"structured","spolu":false}
+{"id":"annual-0","key":"ad5eed906c999c0d","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"UNKNOWN","why":"Roční proti měsíční","source":"structured","spolu":false}
+{"id":"annual12-0","key":"db14398d46ad640b","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"UNKNOWN","why":"Roční proti měsíční","source":"structured","spolu":false}
+{"id":"net-0","key":"15504a60b4d0a77e","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"UNKNOWN","why":"Jiná DPH","source":"structured","spolu":false}
+{"id":"unit-0","key":"fe4e27c88eff8a44","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"UNKNOWN","why":"Počet licencí","source":"structured","spolu":false}
+{"id":"discount-0","key":"80fbcd1936c60c31","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"UNKNOWN","why":"Cena bez doložené slevy","source":"structured","spolu":false}
+{"id":"starting-0","key":"1f307417039a4589","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"UNKNOWN","why":"Pevná proti nejnižší ceně","source":"structured","spolu":false}
+{"id":"license-0","key":"2887ee65287caa6d","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"samostatně s DPH za 1 licenci × měsíčně s DPH za 1 licenci","source":"structured","spolu":false}
+{"id":"seats-0","key":"d70b9decc088c88b","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"UNKNOWN","why":"samostatně s DPH za 1 licenci × měsíčně s DPH za 5 licencí","source":"structured","spolu":false}
+{"id":"bothFloor-0","key":"d1e72b5ee688910e","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"samostatně s DPH × měsíčně s DPH od 386 Kč","source":"structured","spolu":false}
+{"id":"floor-0","key":"ee444112578f30fc","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"UNKNOWN","why":"samostatně s DPH × měsíčně s DPH","source":"structured","spolu":false}
+{"id":"bothNet-0","key":"e252a4691c6b87f4","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"samostatně bez DPH × měsíčně bez DPH","source":"structured","spolu":false}
+{"id":"bothGross-0","key":"f41b2ef75fa58bd6","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"samostatně s DPH × měsíčně s DPH","source":"structured","spolu":false}
+{"id":"promo-0","key":"0290647c43a3165a","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"PASS","why":"Délka akce na kartě 12 měsíců","source":"structured","spolu":false}
+{"id":"short-0","key":"04819eb085fb34fa","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"UNKNOWN","why":"Délka akce na kartě 12 měsíců","source":"structured","spolu":false}
+{"id":"missing-0","key":"49613aa58a030875","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"UNKNOWN","why":"Délka akce na kartě 12 měsíců","source":"structured","spolu":false}
+{"id":"wrong-0","key":"3771dd32e2f6fe21","time":"2027-01-31T23:00:00.000Z","p":386,"q":386,"want":"UNKNOWN","why":"Pouze jiná varianta","source":"structured","spolu":false}
+{"id":"jantar-1","key":"f2bc50a23218d294","time":"2027-01-31T22:59:59.999Z","p":273,"q":274,"want":"FUTURE","why":"měsíčně – cena platí od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"jantar-1","key":"f2bc50a23218d294","time":"2027-01-31T23:00:00.000Z","p":273,"q":274,"want":"FAIL","why":"měsíčně – cena platí od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"jantar-1","key":"f2bc50a23218d294","time":"2027-01-31T23:00:00.001Z","p":273,"q":274,"want":"FAIL","why":"měsíčně – cena platí od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"jantar-1","key":"f2bc50a23218d294","time":"2027-03-31T21:59:59.999Z","p":273,"q":274,"want":"FAIL","why":"měsíčně – cena platí od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"jantar-1","key":"f2bc50a23218d294","time":"2027-03-31T22:00:00.000Z","p":273,"q":274,"want":"PAST","why":"měsíčně – cena platí od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"jantar-1","key":"f2bc50a23218d294","time":"2027-03-31T22:00:00.001Z","p":273,"q":274,"want":"PAST","why":"měsíčně – cena platí od 1. 2. 2027 do 31. 3. 2027","source":"structured","spolu":false}
+{"id":"words-1","key":"3fb6f29323edb6ec","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"words-1","key":"3fb6f29323edb6ec","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"words-1","key":"3fb6f29323edb6ec","time":"2027-01-31T23:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"words-1","key":"3fb6f29323edb6ec","time":"2027-03-31T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"words-1","key":"3fb6f29323edb6ec","time":"2027-03-31T22:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"words-1","key":"3fb6f29323edb6ec","time":"2027-03-31T22:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"fields-1","key":"b6e4f4c73ce442c3","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"fields-1","key":"b6e4f4c73ce442c3","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"fields-1","key":"b6e4f4c73ce442c3","time":"2027-01-31T23:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"fields-1","key":"b6e4f4c73ce442c3","time":"2027-03-31T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"fields-1","key":"b6e4f4c73ce442c3","time":"2027-03-31T22:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"fields-1","key":"b6e4f4c73ce442c3","time":"2027-03-31T22:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nested-1","key":"2fc70f01b4cd7305","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nested-1","key":"2fc70f01b4cd7305","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nested-1","key":"2fc70f01b4cd7305","time":"2027-01-31T23:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nested-1","key":"2fc70f01b4cd7305","time":"2027-03-31T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nested-1","key":"2fc70f01b4cd7305","time":"2027-03-31T22:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nested-1","key":"2fc70f01b4cd7305","time":"2027-03-31T22:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nestedText-1","key":"7ca4beb60355cfe9","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nestedText-1","key":"7ca4beb60355cfe9","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nestedText-1","key":"7ca4beb60355cfe9","time":"2027-01-31T23:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nestedText-1","key":"7ca4beb60355cfe9","time":"2027-03-31T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nestedText-1","key":"7ca4beb60355cfe9","time":"2027-03-31T22:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"nestedText-1","key":"7ca4beb60355cfe9","time":"2027-03-31T22:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"intersection-1","key":"508c11be5bc7be0d","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"intersection-1","key":"508c11be5bc7be0d","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"intersection-1","key":"508c11be5bc7be0d","time":"2027-01-31T23:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"intersection-1","key":"508c11be5bc7be0d","time":"2027-03-31T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"intersection-1","key":"508c11be5bc7be0d","time":"2027-03-31T22:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"intersection-1","key":"508c11be5bc7be0d","time":"2027-03-31T22:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"same-1","key":"a6e06280adbc8f30","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"same-1","key":"a6e06280adbc8f30","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"same-1","key":"a6e06280adbc8f30","time":"2027-01-31T23:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"same-1","key":"a6e06280adbc8f30","time":"2027-03-31T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"same-1","key":"a6e06280adbc8f30","time":"2027-03-31T22:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"same-1","key":"a6e06280adbc8f30","time":"2027-03-31T22:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document-1","key":"a3ae138e5af975d2","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document-1","key":"a3ae138e5af975d2","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document-1","key":"a3ae138e5af975d2","time":"2027-01-31T23:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document-1","key":"a3ae138e5af975d2","time":"2027-03-31T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document-1","key":"a3ae138e5af975d2","time":"2027-03-31T22:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document-1","key":"a3ae138e5af975d2","time":"2027-03-31T22:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document2-1","key":"48cc3818233080ff","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document2-1","key":"48cc3818233080ff","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document2-1","key":"48cc3818233080ff","time":"2027-01-31T23:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document2-1","key":"48cc3818233080ff","time":"2027-03-31T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document2-1","key":"48cc3818233080ff","time":"2027-03-31T22:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"document2-1","key":"48cc3818233080ff","time":"2027-03-31T22:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"offset-1","key":"cd1259aeab2e1ed7","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"offset-1","key":"cd1259aeab2e1ed7","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"offset-1","key":"cd1259aeab2e1ed7","time":"2027-01-31T23:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"offset-1","key":"cd1259aeab2e1ed7","time":"2027-03-31T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"offset-1","key":"cd1259aeab2e1ed7","time":"2027-03-31T22:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"offset-1","key":"cd1259aeab2e1ed7","time":"2027-03-31T22:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"textOffset-1","key":"edb8776cd7cac94b","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"textOffset-1","key":"edb8776cd7cac94b","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"textOffset-1","key":"edb8776cd7cac94b","time":"2027-01-31T23:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"textOffset-1","key":"edb8776cd7cac94b","time":"2027-03-31T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"textOffset-1","key":"edb8776cd7cac94b","time":"2027-03-31T22:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"textOffset-1","key":"edb8776cd7cac94b","time":"2027-03-31T22:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Praha 1. 2. až 31. 3. včetně","source":"structured","spolu":false}
+{"id":"priceValidUntil-1","key":"8ccf497fa9426d1c","time":"2027-03-31T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Celý poslední den","source":"structured","spolu":false}
+{"id":"priceValidUntil-1","key":"8ccf497fa9426d1c","time":"2027-03-31T22:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Celý poslední den","source":"structured","spolu":false}
+{"id":"priceValidUntil-1","key":"8ccf497fa9426d1c","time":"2027-03-31T22:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Celý poslední den","source":"structured","spolu":false}
+{"id":"validThrough-1","key":"ea0a0354062ec4fd","time":"2027-03-31T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Celý poslední den","source":"structured","spolu":false}
+{"id":"validThrough-1","key":"ea0a0354062ec4fd","time":"2027-03-31T22:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Celý poslední den","source":"structured","spolu":false}
+{"id":"validThrough-1","key":"ea0a0354062ec4fd","time":"2027-03-31T22:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Celý poslední den","source":"structured","spolu":false}
+{"id":"validFrom-1","key":"45f768d3cdcdaae6","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Jen začátek","source":"structured","spolu":false}
+{"id":"validFrom-1","key":"45f768d3cdcdaae6","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Jen začátek","source":"structured","spolu":false}
+{"id":"validFrom-1","key":"45f768d3cdcdaae6","time":"2027-01-31T23:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Jen začátek","source":"structured","spolu":false}
+{"id":"spring-1","key":"998fd140ccabd8d6","time":"2027-03-27T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-1","key":"998fd140ccabd8d6","time":"2027-03-27T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-1","key":"998fd140ccabd8d6","time":"2027-03-27T23:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-1","key":"998fd140ccabd8d6","time":"2027-03-28T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-1","key":"998fd140ccabd8d6","time":"2027-03-28T22:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-1","key":"998fd140ccabd8d6","time":"2027-03-28T22:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-1","key":"998fd140ccabd8d6","time":"2027-03-28T00:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-1","key":"998fd140ccabd8d6","time":"2027-03-28T01:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"spring-1","key":"998fd140ccabd8d6","time":"2027-03-28T01:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2027-03-28","source":"structured","spolu":false}
+{"id":"fall-1","key":"00b36f3f0b46bd53","time":"2027-10-30T21:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-1","key":"00b36f3f0b46bd53","time":"2027-10-30T22:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-1","key":"00b36f3f0b46bd53","time":"2027-10-30T22:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-1","key":"00b36f3f0b46bd53","time":"2027-10-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-1","key":"00b36f3f0b46bd53","time":"2027-10-31T23:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-1","key":"00b36f3f0b46bd53","time":"2027-10-31T23:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-1","key":"00b36f3f0b46bd53","time":"2027-10-31T00:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-1","key":"00b36f3f0b46bd53","time":"2027-10-31T01:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"fall-1","key":"00b36f3f0b46bd53","time":"2027-10-31T01:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2027-10-31","source":"structured","spolu":false}
+{"id":"leap-1","key":"3459ee32477ed193","time":"2028-02-28T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-1","key":"3459ee32477ed193","time":"2028-02-28T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-1","key":"3459ee32477ed193","time":"2028-02-28T23:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-1","key":"3459ee32477ed193","time":"2028-02-29T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-1","key":"3459ee32477ed193","time":"2028-02-29T23:00:00.000Z","p":386,"q":387,"want":"PAST","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-1","key":"3459ee32477ed193","time":"2028-02-29T23:00:00.001Z","p":386,"q":387,"want":"PAST","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-1","key":"3459ee32477ed193","time":"2028-02-29T11:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-1","key":"3459ee32477ed193","time":"2028-02-29T12:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"leap-1","key":"3459ee32477ed193","time":"2028-02-29T12:00:00.001Z","p":386,"q":387,"want":"FAIL","why":"Místní den 2028-02-29","source":"structured","spolu":false}
+{"id":"invalid-1","key":"9d8d85fc53cec00d","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"UNKNOWN","why":"Neexistující den","source":"structured","spolu":false}
+{"id":"yearless-1","key":"89a5b87ec3c212f9","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"UNKNOWN","why":"Bez roku","source":"structured","spolu":false}
+{"id":"noOffset-1","key":"d9039910a7a60a43","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"UNKNOWN","why":"Bez pásma","source":"structured","spolu":false}
+{"id":"invalidField-1","key":"58653a4855a27263","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"UNKNOWN","why":"Neexistující den","source":"structured","spolu":false}
+{"id":"conflict-1","key":"f65ec9abd45a39f9","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"UNKNOWN","why":"Dva začátky","source":"structured","spolu":false}
+{"id":"contradiction-1","key":"d72cb2ab5f810a5d","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"UNKNOWN","why":"Prázdný průnik","source":"structured","spolu":false}
+{"id":"activation-1","key":"0c5631505cfc7585","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"UNKNOWN","why":"Mimo dobu objednání","source":"structured","spolu":false}
+{"id":"available-1","key":"67f568bb0cb5a978","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"UNKNOWN","why":"Mimo dostupnost","source":"structured","spolu":false}
+{"id":"availableBefore-1","key":"a1f322c6aa406194","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"UNKNOWN","why":"Mimo dostupnost","source":"structured","spolu":false}
+{"id":"availableAfter-1","key":"513cc759053df430","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"UNKNOWN","why":"Mimo dostupnost","source":"structured","spolu":false}
+{"id":"limited-1","key":"619cdf9db10ab1fc","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"UNKNOWN","why":"Datum není přesné","source":"structured","spolu":false}
+{"id":"negated-1","key":"491878b235f46fc9","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"UNKNOWN","why":"Výluka","source":"structured","spolu":false}
+{"id":"missingDay-1","key":"f4703586dd9c1f58","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"UNKNOWN","why":"Chybí konkrétní den","source":"structured","spolu":false}
+{"id":"noDate-1","key":"776cf9d752de9baf","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Žádná mez","source":"structured","spolu":false}
+{"id":"possible-1","key":"7f78ccaff0c44799","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Uvnitř obou dob","source":"structured","spolu":false}
+{"id":"after-1","key":"a937668d65fe58b1","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Od 1. února 2027 bude platit tato cena.","source":"structured","spolu":false}
+{"id":"after-1","key":"a937668d65fe58b1","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Od 1. února 2027 bude platit tato cena.","source":"structured","spolu":false}
+{"id":"effective-1","key":"1a2c2dc4e485b614","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Cena je účinná od 1. února 2027.","source":"structured","spolu":false}
+{"id":"effective-1","key":"1a2c2dc4e485b614","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Cena je účinná od 1. února 2027.","source":"structured","spolu":false}
+{"id":"start-1","key":"8ef7a4f66a734201","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Cena platí počínaje dnem 1. února 2027.","source":"structured","spolu":false}
+{"id":"start-1","key":"8ef7a4f66a734201","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Cena platí počínaje dnem 1. února 2027.","source":"structured","spolu":false}
+{"id":"only-1","key":"5c9586b216a67a80","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Cena platí až od 1. února 2027.","source":"structured","spolu":false}
+{"id":"only-1","key":"5c9586b216a67a80","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Cena platí až od 1. února 2027.","source":"structured","spolu":false}
+{"id":"from-1","key":"efa59df55920c553","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Platnost ceny od 1. 2. 2027.","source":"structured","spolu":false}
+{"id":"from-1","key":"efa59df55920c553","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Platnost ceny od 1. 2. 2027.","source":"structured","spolu":false}
+{"id":"futureTime-1","key":"4057c43218bcf041","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Cena platí od 1. 2. 2027 v 00:00.","source":"structured","spolu":false}
+{"id":"futureTime-1","key":"4057c43218bcf041","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Cena platí od 1. 2. 2027 v 00:00.","source":"structured","spolu":false}
+{"id":"suffix-1","key":"99780ad0c8e941b4","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FUTURE","why":"Cena platí od 1. 2. 2027 včetně. Bonus obdržíte do 7. 1. 2027.","source":"structured","spolu":false}
+{"id":"suffix-1","key":"99780ad0c8e941b4","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Cena platí od 1. 2. 2027 včetně. Bonus obdržíte do 7. 1. 2027.","source":"structured","spolu":false}
+{"id":"twice-1","key":"c7da8c7a2cc3cf7e","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Cena platí od 1. 1. 2027 do 31. 1. 2027 nebo od 1. 3. 2027 do 31. 3. 2027.","source":"structured","spolu":false}
+{"id":"twice-1","key":"c7da8c7a2cc3cf7e","time":"2027-03-31T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Cena platí od 1. 1. 2027 do 31. 1. 2027 nebo od 1. 3. 2027 do 31. 3. 2027.","source":"structured","spolu":false}
+{"id":"twice-1","key":"c7da8c7a2cc3cf7e","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"INACTIVE","why":"Mezera mezi obdobími","source":"structured","spolu":false}
+{"id":"twiceAmount-1","key":"eed25f775fdbfa53","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Cena 387 Kč platí od 1. 1. 2027 do 31. 1. 2027 a znovu od 1. 3. 2027 do 31. 3. 2027.","source":"structured","spolu":false}
+{"id":"twiceAmount-1","key":"eed25f775fdbfa53","time":"2027-03-31T21:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Cena 387 Kč platí od 1. 1. 2027 do 31. 1. 2027 a znovu od 1. 3. 2027 do 31. 3. 2027.","source":"structured","spolu":false}
+{"id":"twiceAmount-1","key":"eed25f775fdbfa53","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"INACTIVE","why":"Mezera mezi obdobími","source":"structured","spolu":false}
+{"id":"bonus-1","key":"4841f340526b0c6a","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Cena je stálá a bonus získáte do 4. 1. 2027.","source":"structured","spolu":false}
+{"id":"contract-1","key":"bba1c516ccac54fc","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Cena je stejná i pro smlouvy uzavřené do 1. 3. 2027.","source":"structured","spolu":false}
+{"id":"gift-1","key":"e4715fc467758e04","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Dárek do 3. 1. 2027. Cena je stálá.","source":"structured","spolu":false}
+{"id":"order-0-1","key":"64ccae4e3d45e712","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"order-0-1","key":"64ccae4e3d45e712","time":"2027-01-31T23:00:00.000Z","p":386,"q":519,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"specOrder-0-1","key":"b9485073af4b9fb7","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"specOrder-0-1","key":"b9485073af4b9fb7","time":"2027-01-31T23:00:00.000Z","p":386,"q":519,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"wordsOrder-0-1","key":"97dbb2abfcb3c30c","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"wordsOrder-0-1","key":"97dbb2abfcb3c30c","time":"2027-01-31T23:00:00.000Z","p":386,"q":519,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"adjacent-0-1","key":"4e76e68112d72977","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"other-0-1","key":"4e76e68112d72977","time":"2027-01-31T22:59:59.999Z","p":521,"q":519,"want":"FUTURE","why":"Sousední produkt má vlastní čas","source":"structured","spolu":false}
+{"id":"adjacent-0-1","key":"4e76e68112d72977","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"other-0-1","key":"4e76e68112d72977","time":"2027-01-31T23:00:00.000Z","p":521,"q":519,"want":"FAIL","why":"Sousední produkt má vlastní čas","source":"structured","spolu":false}
+{"id":"variant-0-1","key":"8fb454313f8519a6","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Rozhoduje varianta, ne shodná částka","source":"structured","spolu":false}
+{"id":"order-1-1","key":"530e7e7d0964eae8","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"order-1-1","key":"530e7e7d0964eae8","time":"2027-01-31T23:00:00.000Z","p":386,"q":519,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"specOrder-1-1","key":"4e211c4a96a0d922","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"specOrder-1-1","key":"4e211c4a96a0d922","time":"2027-01-31T23:00:00.000Z","p":386,"q":519,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"wordsOrder-1-1","key":"b960c760688dbd97","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"wordsOrder-1-1","key":"b960c760688dbd97","time":"2027-01-31T23:00:00.000Z","p":386,"q":519,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"adjacent-1-1","key":"57b4a06b10bd313c","time":"2027-01-31T22:59:59.999Z","p":386,"q":387,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"other-1-1","key":"57b4a06b10bd313c","time":"2027-01-31T22:59:59.999Z","p":521,"q":519,"want":"FUTURE","why":"Sousední produkt má vlastní čas","source":"structured","spolu":false}
+{"id":"adjacent-1-1","key":"57b4a06b10bd313c","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Jednoznačná aktivní nabídka","source":"structured","spolu":false}
+{"id":"other-1-1","key":"57b4a06b10bd313c","time":"2027-01-31T23:00:00.000Z","p":521,"q":519,"want":"FAIL","why":"Sousední produkt má vlastní čas","source":"structured","spolu":false}
+{"id":"variant-1-1","key":"5cb2ac1a5a53bbf6","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Rozhoduje varianta, ne shodná částka","source":"structured","spolu":false}
+{"id":"annual-1","key":"9595d49e3cd1e109","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"UNKNOWN","why":"Roční proti měsíční","source":"structured","spolu":false}
+{"id":"annual12-1","key":"17212eff715e0972","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"UNKNOWN","why":"Roční proti měsíční","source":"structured","spolu":false}
+{"id":"net-1","key":"3b63da577bc37537","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"UNKNOWN","why":"Jiná DPH","source":"structured","spolu":false}
+{"id":"unit-1","key":"ce2bf5b6db3fa9d9","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"UNKNOWN","why":"Počet licencí","source":"structured","spolu":false}
+{"id":"discount-1","key":"5d57c96947aeba2c","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"UNKNOWN","why":"Cena bez doložené slevy","source":"structured","spolu":false}
+{"id":"starting-1","key":"a398f84c6cf0b97a","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"UNKNOWN","why":"Pevná proti nejnižší ceně","source":"structured","spolu":false}
+{"id":"license-1","key":"a7cc6bde343c626f","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"samostatně s DPH za 1 licenci × měsíčně s DPH za 1 licenci","source":"structured","spolu":false}
+{"id":"seats-1","key":"2ab9cf0823fb06b9","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"UNKNOWN","why":"samostatně s DPH za 1 licenci × měsíčně s DPH za 5 licencí","source":"structured","spolu":false}
+{"id":"bothFloor-1","key":"f6bdb7e92aa73726","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"samostatně s DPH × měsíčně s DPH od 387 Kč","source":"structured","spolu":false}
+{"id":"floor-1","key":"89523318576d36e4","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"UNKNOWN","why":"samostatně s DPH × měsíčně s DPH","source":"structured","spolu":false}
+{"id":"bothNet-1","key":"c907ece8b25c7254","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"samostatně bez DPH × měsíčně bez DPH","source":"structured","spolu":false}
+{"id":"bothGross-1","key":"4af3a7f6d8019e1d","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"samostatně s DPH × měsíčně s DPH","source":"structured","spolu":false}
+{"id":"promo-1","key":"ef5bdbf861da28e4","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"FAIL","why":"Délka akce na kartě 12 měsíců","source":"structured","spolu":false}
+{"id":"short-1","key":"55730f28a1b2813c","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"UNKNOWN","why":"Délka akce na kartě 12 měsíců","source":"structured","spolu":false}
+{"id":"missing-1","key":"f1d8bb950ae9a5c1","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"UNKNOWN","why":"Délka akce na kartě 12 měsíců","source":"structured","spolu":false}
+{"id":"wrong-1","key":"6080099985657910","time":"2027-01-31T23:00:00.000Z","p":386,"q":387,"want":"UNKNOWN","why":"Pouze jiná varianta","source":"structured","spolu":false}
+{"id":"one-open-199-no","key":"5480c5de8d7ccffd","time":"2027-01-31T22:59:59.999Z","p":199,"q":null,"want":"ABSENT","why":"no JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-199-no","key":"5480c5de8d7ccffd","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-199-old","key":"1b5c23c09e4b25dd","time":"2027-01-31T22:59:59.999Z","p":199,"q":199,"want":"PASS","why":"old JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-199-old","key":"1b5c23c09e4b25dd","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-199-change","key":"bc2b75bc9dfd02fa","time":"2027-01-31T22:59:59.999Z","p":199,"q":199,"want":"PASS","why":"change JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-199-change","key":"bc2b75bc9dfd02fa","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-199-reverse","key":"6e0840a498a463bc","time":"2027-01-31T22:59:59.999Z","p":199,"q":199,"want":"PASS","why":"reverse JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-199-reverse","key":"6e0840a498a463bc","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-199-independent","key":"ce7d3a1133617415","time":"2027-01-31T22:59:59.999Z","p":199,"q":237,"want":"FAIL","why":"independent JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-199-independent","key":"ce7d3a1133617415","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-199-duplicate","key":"615c2dfe214e22a6","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FAIL","why":"duplicate JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-199-duplicate","key":"615c2dfe214e22a6","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-199-no","key":"5480c5de8d7ccffd","time":"2027-01-31T23:00:00.000Z","p":199,"q":null,"want":"ABSENT","why":"no JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-199-no","key":"5480c5de8d7ccffd","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-199-old","key":"1b5c23c09e4b25dd","time":"2027-01-31T23:00:00.000Z","p":199,"q":199,"want":"PASS","why":"old JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-199-old","key":"1b5c23c09e4b25dd","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-199-change","key":"bc2b75bc9dfd02fa","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"change JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-199-change","key":"bc2b75bc9dfd02fa","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-199-reverse","key":"6e0840a498a463bc","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"reverse JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-199-reverse","key":"6e0840a498a463bc","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-199-independent","key":"ce7d3a1133617415","time":"2027-01-31T23:00:00.000Z","p":199,"q":237,"want":"FAIL","why":"independent JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-199-independent","key":"ce7d3a1133617415","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-199-duplicate","key":"615c2dfe214e22a6","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"duplicate JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-199-duplicate","key":"615c2dfe214e22a6","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-249-no","key":"8868ff1a46945089","time":"2027-01-31T22:59:59.999Z","p":249,"q":null,"want":"ABSENT","why":"no JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-249-no","key":"8868ff1a46945089","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-249-old","key":"1b3914d2281ac8f9","time":"2027-01-31T22:59:59.999Z","p":249,"q":199,"want":"FAIL","why":"old JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-249-old","key":"1b3914d2281ac8f9","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-249-change","key":"588a14ee13e4c935","time":"2027-01-31T22:59:59.999Z","p":249,"q":199,"want":"FAIL","why":"change JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-249-change","key":"588a14ee13e4c935","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-249-reverse","key":"ae75c205477bed02","time":"2027-01-31T22:59:59.999Z","p":249,"q":199,"want":"FAIL","why":"reverse JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-249-reverse","key":"ae75c205477bed02","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-249-independent","key":"e4dc6ba9a00f0c8b","time":"2027-01-31T22:59:59.999Z","p":249,"q":237,"want":"FAIL","why":"independent JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-249-independent","key":"e4dc6ba9a00f0c8b","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-249-duplicate","key":"e9ed09d1ec30d2a5","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"PASS","why":"duplicate JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-249-duplicate","key":"e9ed09d1ec30d2a5","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-249-no","key":"8868ff1a46945089","time":"2027-01-31T23:00:00.000Z","p":249,"q":null,"want":"ABSENT","why":"no JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-249-no","key":"8868ff1a46945089","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-249-old","key":"1b3914d2281ac8f9","time":"2027-01-31T23:00:00.000Z","p":249,"q":199,"want":"FAIL","why":"old JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-249-old","key":"1b3914d2281ac8f9","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-249-change","key":"588a14ee13e4c935","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"change JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-249-change","key":"588a14ee13e4c935","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-249-reverse","key":"ae75c205477bed02","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"reverse JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-249-reverse","key":"ae75c205477bed02","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-249-independent","key":"e4dc6ba9a00f0c8b","time":"2027-01-31T23:00:00.000Z","p":249,"q":237,"want":"FAIL","why":"independent JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-249-independent","key":"e4dc6ba9a00f0c8b","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-open-249-duplicate","key":"e9ed09d1ec30d2a5","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"duplicate JSON-LD","source":"structured","spolu":true}
+{"id":"one-open-249-duplicate","key":"e9ed09d1ec30d2a5","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"Samostatný odstavec FAQ open","source":"faq","spolu":true}
+{"id":"one-closed-199-no","key":"9dc50a9048fed107","time":"2027-01-31T22:59:59.999Z","p":199,"q":null,"want":"ABSENT","why":"no JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-199-no","key":"9dc50a9048fed107","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-199-old","key":"3781c0afbc9ea0d0","time":"2027-01-31T22:59:59.999Z","p":199,"q":199,"want":"PASS","why":"old JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-199-old","key":"3781c0afbc9ea0d0","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-199-change","key":"31de3433e8d8bf65","time":"2027-01-31T22:59:59.999Z","p":199,"q":199,"want":"PASS","why":"change JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-199-change","key":"31de3433e8d8bf65","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-199-reverse","key":"14db997c5a41131a","time":"2027-01-31T22:59:59.999Z","p":199,"q":199,"want":"PASS","why":"reverse JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-199-reverse","key":"14db997c5a41131a","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-199-independent","key":"29ab5d938c00ae31","time":"2027-01-31T22:59:59.999Z","p":199,"q":237,"want":"FAIL","why":"independent JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-199-independent","key":"29ab5d938c00ae31","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-199-duplicate","key":"219387907f34639d","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FAIL","why":"duplicate JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-199-duplicate","key":"219387907f34639d","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-199-no","key":"9dc50a9048fed107","time":"2027-01-31T23:00:00.000Z","p":199,"q":null,"want":"ABSENT","why":"no JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-199-no","key":"9dc50a9048fed107","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-199-old","key":"3781c0afbc9ea0d0","time":"2027-01-31T23:00:00.000Z","p":199,"q":199,"want":"PASS","why":"old JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-199-old","key":"3781c0afbc9ea0d0","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-199-change","key":"31de3433e8d8bf65","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"change JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-199-change","key":"31de3433e8d8bf65","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-199-reverse","key":"14db997c5a41131a","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"reverse JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-199-reverse","key":"14db997c5a41131a","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-199-independent","key":"29ab5d938c00ae31","time":"2027-01-31T23:00:00.000Z","p":199,"q":237,"want":"FAIL","why":"independent JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-199-independent","key":"29ab5d938c00ae31","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-199-duplicate","key":"219387907f34639d","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"duplicate JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-199-duplicate","key":"219387907f34639d","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-249-no","key":"92eeec5bace5a7ac","time":"2027-01-31T22:59:59.999Z","p":249,"q":null,"want":"ABSENT","why":"no JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-249-no","key":"92eeec5bace5a7ac","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-249-old","key":"9ec17fdd75cdd138","time":"2027-01-31T22:59:59.999Z","p":249,"q":199,"want":"FAIL","why":"old JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-249-old","key":"9ec17fdd75cdd138","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-249-change","key":"cf1316ef8df81fb1","time":"2027-01-31T22:59:59.999Z","p":249,"q":199,"want":"FAIL","why":"change JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-249-change","key":"cf1316ef8df81fb1","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-249-reverse","key":"1e23a2dea784b52f","time":"2027-01-31T22:59:59.999Z","p":249,"q":199,"want":"FAIL","why":"reverse JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-249-reverse","key":"1e23a2dea784b52f","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-249-independent","key":"11cdc2847d8e47d6","time":"2027-01-31T22:59:59.999Z","p":249,"q":237,"want":"FAIL","why":"independent JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-249-independent","key":"11cdc2847d8e47d6","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-249-duplicate","key":"8921a20d14d04560","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"PASS","why":"duplicate JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-249-duplicate","key":"8921a20d14d04560","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"FUTURE","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-249-no","key":"92eeec5bace5a7ac","time":"2027-01-31T23:00:00.000Z","p":249,"q":null,"want":"ABSENT","why":"no JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-249-no","key":"92eeec5bace5a7ac","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-249-old","key":"9ec17fdd75cdd138","time":"2027-01-31T23:00:00.000Z","p":249,"q":199,"want":"FAIL","why":"old JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-249-old","key":"9ec17fdd75cdd138","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-249-change","key":"cf1316ef8df81fb1","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"change JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-249-change","key":"cf1316ef8df81fb1","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-249-reverse","key":"1e23a2dea784b52f","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"reverse JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-249-reverse","key":"1e23a2dea784b52f","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-249-independent","key":"11cdc2847d8e47d6","time":"2027-01-31T23:00:00.000Z","p":249,"q":237,"want":"FAIL","why":"independent JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-249-independent","key":"11cdc2847d8e47d6","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-closed-249-duplicate","key":"8921a20d14d04560","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"duplicate JSON-LD","source":"structured","spolu":true}
+{"id":"one-closed-249-duplicate","key":"8921a20d14d04560","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"Samostatný odstavec FAQ closed","source":"faq","spolu":true}
+{"id":"one-absent-199-no","key":"84ea78d7251b0e88","time":"2027-01-31T22:59:59.999Z","p":199,"q":null,"want":"ABSENT","why":"no JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-199-no","key":"84ea78d7251b0e88","time":"2027-01-31T22:59:59.999Z","p":199,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-199-old","key":"559f3586f6cc65bc","time":"2027-01-31T22:59:59.999Z","p":199,"q":199,"want":"PASS","why":"old JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-199-old","key":"559f3586f6cc65bc","time":"2027-01-31T22:59:59.999Z","p":199,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-199-change","key":"51a7f0108b2d2f4d","time":"2027-01-31T22:59:59.999Z","p":199,"q":199,"want":"PASS","why":"change JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-199-change","key":"51a7f0108b2d2f4d","time":"2027-01-31T22:59:59.999Z","p":199,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-199-reverse","key":"4b2e88744e40e82d","time":"2027-01-31T22:59:59.999Z","p":199,"q":199,"want":"PASS","why":"reverse JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-199-reverse","key":"4b2e88744e40e82d","time":"2027-01-31T22:59:59.999Z","p":199,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-199-independent","key":"7f263a222f0e277b","time":"2027-01-31T22:59:59.999Z","p":199,"q":237,"want":"FAIL","why":"independent JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-199-independent","key":"7f263a222f0e277b","time":"2027-01-31T22:59:59.999Z","p":199,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-199-duplicate","key":"336319dd6215c621","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FAIL","why":"duplicate JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-199-duplicate","key":"336319dd6215c621","time":"2027-01-31T22:59:59.999Z","p":199,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-199-no","key":"84ea78d7251b0e88","time":"2027-01-31T23:00:00.000Z","p":199,"q":null,"want":"ABSENT","why":"no JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-199-no","key":"84ea78d7251b0e88","time":"2027-01-31T23:00:00.000Z","p":199,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-199-old","key":"559f3586f6cc65bc","time":"2027-01-31T23:00:00.000Z","p":199,"q":199,"want":"PASS","why":"old JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-199-old","key":"559f3586f6cc65bc","time":"2027-01-31T23:00:00.000Z","p":199,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-199-change","key":"51a7f0108b2d2f4d","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"change JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-199-change","key":"51a7f0108b2d2f4d","time":"2027-01-31T23:00:00.000Z","p":199,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-199-reverse","key":"4b2e88744e40e82d","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"reverse JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-199-reverse","key":"4b2e88744e40e82d","time":"2027-01-31T23:00:00.000Z","p":199,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-199-independent","key":"7f263a222f0e277b","time":"2027-01-31T23:00:00.000Z","p":199,"q":237,"want":"FAIL","why":"independent JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-199-independent","key":"7f263a222f0e277b","time":"2027-01-31T23:00:00.000Z","p":199,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-199-duplicate","key":"336319dd6215c621","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"duplicate JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-199-duplicate","key":"336319dd6215c621","time":"2027-01-31T23:00:00.000Z","p":199,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-249-no","key":"5a52cb895a47bd41","time":"2027-01-31T22:59:59.999Z","p":249,"q":null,"want":"ABSENT","why":"no JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-249-no","key":"5a52cb895a47bd41","time":"2027-01-31T22:59:59.999Z","p":249,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-249-old","key":"bab3a0cfbfb93a85","time":"2027-01-31T22:59:59.999Z","p":249,"q":199,"want":"FAIL","why":"old JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-249-old","key":"bab3a0cfbfb93a85","time":"2027-01-31T22:59:59.999Z","p":249,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-249-change","key":"d947336dad727847","time":"2027-01-31T22:59:59.999Z","p":249,"q":199,"want":"FAIL","why":"change JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-249-change","key":"d947336dad727847","time":"2027-01-31T22:59:59.999Z","p":249,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-249-reverse","key":"bb22b270949d1e77","time":"2027-01-31T22:59:59.999Z","p":249,"q":199,"want":"FAIL","why":"reverse JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-249-reverse","key":"bb22b270949d1e77","time":"2027-01-31T22:59:59.999Z","p":249,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-249-independent","key":"c7a84992fa8b6cde","time":"2027-01-31T22:59:59.999Z","p":249,"q":237,"want":"FAIL","why":"independent JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-249-independent","key":"c7a84992fa8b6cde","time":"2027-01-31T22:59:59.999Z","p":249,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-249-duplicate","key":"93d97fc4f56e6a13","time":"2027-01-31T22:59:59.999Z","p":249,"q":249,"want":"PASS","why":"duplicate JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-249-duplicate","key":"93d97fc4f56e6a13","time":"2027-01-31T22:59:59.999Z","p":249,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-249-no","key":"5a52cb895a47bd41","time":"2027-01-31T23:00:00.000Z","p":249,"q":null,"want":"ABSENT","why":"no JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-249-no","key":"5a52cb895a47bd41","time":"2027-01-31T23:00:00.000Z","p":249,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-249-old","key":"bab3a0cfbfb93a85","time":"2027-01-31T23:00:00.000Z","p":249,"q":199,"want":"FAIL","why":"old JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-249-old","key":"bab3a0cfbfb93a85","time":"2027-01-31T23:00:00.000Z","p":249,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-249-change","key":"d947336dad727847","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"change JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-249-change","key":"d947336dad727847","time":"2027-01-31T23:00:00.000Z","p":249,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-249-reverse","key":"bb22b270949d1e77","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"reverse JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-249-reverse","key":"bb22b270949d1e77","time":"2027-01-31T23:00:00.000Z","p":249,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-249-independent","key":"c7a84992fa8b6cde","time":"2027-01-31T23:00:00.000Z","p":249,"q":237,"want":"FAIL","why":"independent JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-249-independent","key":"c7a84992fa8b6cde","time":"2027-01-31T23:00:00.000Z","p":249,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"one-absent-249-duplicate","key":"93d97fc4f56e6a13","time":"2027-01-31T23:00:00.000Z","p":249,"q":249,"want":"PASS","why":"duplicate JSON-LD","source":"structured","spolu":true}
+{"id":"one-absent-249-duplicate","key":"93d97fc4f56e6a13","time":"2027-01-31T23:00:00.000Z","p":249,"q":null,"want":"ABSENT","why":"Samostatný odstavec FAQ absent","source":"faq","spolu":true}
+{"id":"faq-open-double","key":"13bf73d463e046fd","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"První odstavec","source":"faq","spolu":false}
+{"id":"faq-open-words","key":"e222a5b6ea4d4d42","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"První odstavec","source":"faq","spolu":false}
+{"id":"faq-open-context","key":"e5881f524f7293a0","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"První odstavec","source":"faq","spolu":false}
+{"id":"faq-open-next","key":"e5881f524f7293a0","time":"2027-01-31T22:59:59.999Z","p":674,"q":675,"want":"FUTURE","why":"Jiná cena má vlastní termín","source":"faq","spolu":false}
+{"id":"faq-open-double","key":"13bf73d463e046fd","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"První odstavec","source":"faq","spolu":false}
+{"id":"faq-open-words","key":"e222a5b6ea4d4d42","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"První odstavec","source":"faq","spolu":false}
+{"id":"faq-open-context","key":"e5881f524f7293a0","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"První odstavec","source":"faq","spolu":false}
+{"id":"faq-open-next","key":"e5881f524f7293a0","time":"2027-01-31T23:00:00.000Z","p":674,"q":675,"want":"FUTURE","why":"Jiná cena má vlastní termín","source":"faq","spolu":false}
+{"id":"faq-closed-double","key":"fb2bcfa32aef3b19","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"První odstavec","source":"faq","spolu":false}
+{"id":"faq-closed-words","key":"21a6cce982782e8f","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"První odstavec","source":"faq","spolu":false}
+{"id":"faq-closed-context","key":"e49d1f20ee7e0ee1","time":"2027-01-31T22:59:59.999Z","p":199,"q":249,"want":"FUTURE","why":"První odstavec","source":"faq","spolu":false}
+{"id":"faq-closed-next","key":"e49d1f20ee7e0ee1","time":"2027-01-31T22:59:59.999Z","p":674,"q":675,"want":"FUTURE","why":"Jiná cena má vlastní termín","source":"faq","spolu":false}
+{"id":"faq-closed-double","key":"fb2bcfa32aef3b19","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"První odstavec","source":"faq","spolu":false}
+{"id":"faq-closed-words","key":"21a6cce982782e8f","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"První odstavec","source":"faq","spolu":false}
+{"id":"faq-closed-context","key":"e49d1f20ee7e0ee1","time":"2027-01-31T23:00:00.000Z","p":199,"q":249,"want":"FAIL","why":"První odstavec","source":"faq","spolu":false}
+{"id":"faq-closed-next","key":"e49d1f20ee7e0ee1","time":"2027-01-31T23:00:00.000Z","p":674,"q":675,"want":"FUTURE","why":"Jiná cena má vlastní termín","source":"faq","spolu":false}
+{"id":"control-faq-true","key":"a45201e675b6f470","time":"2027-01-31T23:00:00.000Z","p":248,"q":249,"want":"FAIL","why":"Půlnoc, první platná milisekunda","source":"faq","spolu":false}
+{"id":"control-faq-false","key":"5caa8ba29e2efd37","time":"2027-01-31T23:00:00.000Z","p":248,"q":249,"want":"FAIL","why":"Půlnoc, první platná milisekunda","source":"faq","spolu":false}
