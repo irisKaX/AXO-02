@@ -39,7 +39,7 @@
 - [Vstupní bod](../../src/analyzer/index.js) ověří transport a připraví index důkazů. Viditelné položky vycházejí z `priceSources`, strukturované entity a vazby z grafu. `prepareValidity` čte čas snímku, sestaví meze nabídky a specifikací, oddělí neaktivní alternativy. Přes produktové párování, role a účtování vzniká `OFFER.AMOUNT`, po kontrole platnosti se k viditelné ceně připojí výsledky a FAQ přes `PRICE.STATED`. Souhrn slučuje rozpory ke stejné nabídce. Vstupní kontrakt zůstal kompatibilní. Modelové i skutečné snímky 1.1.7 přijímají obě jádra bez přejmenování verzí.
 - Přínosem je jeden výpočet platnosti pro nabídku a její strukturované podklady. Oprava Unity se opírá o již pozorovanou roli úspory. V produkčním diffu jsem nenašel větvení podle konkrétní testovací URL, produktu ani částky. Komentáře a testovací data obsahují příklady. Slabým místem je druhá interpretace času u FAQ, heuristika rozsahu českých vět a absence počtu licencí v porovnávané jednotce.
 - Důkazy a výstup zůstávají lokální při běhu samotného Analyzeru. Nové seznamy kandidátů opakují údaje z přijatých entit, textové meze čtou již předaný obsah. Platí závislost na redakci Collectoru. V dostupných kontrolách jsem nezjistil přenos citlivé hodnoty ani rozšíření oprávnění. Z webu ukládám filtrovaná čísla, veřejné cesty, omezený slovník, stavy a výřezy. Uvedené HTML příklady jsou výhradně smyšlené.
-- Výkonnostní krok `check:final` prošel. Průchod kandidátů pro každou otevřenou cenu a opakované čtení stejného textu jsou místa pro budoucí měření. Bez srovnatelného samostatného profilu nevyvozuji z času celého běhu zrychlení či zpomalení jádra.
+- Výkonnostní krok `check:final` prošel. Porovnává s 1.0.2, z tohoto kroku proto nelze získat regresi vůči 1.2.0. Průchod kandidátů pro každou otevřenou cenu a opakované čtení stejného textu jsou místa pro budoucí měření. Bez srovnatelného samostatného profilu nevyvozuji z času celého běhu zrychlení či zpomalení jádra.
 
 ## Povinné testy
 
@@ -48,10 +48,14 @@
 | `AXO_ANALYZER=git:3fed047 npm run check:issue14` | 36 prošlo, 207 selhalo z 243 | 0 | 1 |
 | `npm run check:issue14` | 243/243 | 0 | 0 |
 | `npm run check:final -- --offline --out /tmp/axo` | 17/17 kroků, čistý checkout, dvakrát v CI | 0 kroků | 0 |
+| Doplňkový místní check:final v Chromiu 156 | 16 kroků prošlo, nativní instalaci blokuje prostředí | 1 BLOCKED | 3 |
+| Samostatné místní opakování native v Google Chrome 159 | N0–N3 prošly | 0 | 0 |
 | Původní Node a referenční testy v check:analyzer | 234/234 a 120/120 | 0 | 0 |
 | Kontroly #13 uvnitř check:analyzer | 279/279 | 0 | 0 |
 | Opakování #14 uvnitř check:analyzer | 243/243 | 0 | 0 |
 | Vlastní vlny 1, 2, 3 | Přísná kontrola zachytila 92, 72 a 8 odchylek | 0 | 1, 1, 1 |
+
+V místním spravovaném Chromiu 156 administrátorská politika odmítla načíst rozbalené rozšíření. Náhradní spuštění v něm nezaložilo service worker. Omezení prohlížeče jsem neměnil. Tentýž test bez změny zdrojů prošel v místním Google Chrome 159.0.8154.112. Oba kompletní běhy v Chrome for Testing mají nezávisle kód 0. Podrobnosti jsou v [záznamu běhů](evidence/suites.json).
 
 Výchozí 207 je počet neúspěšných testů včetně kontrol nových výstupních polí. Nejde o 207 nezávislých vad. Původní očekávání se nezměnila. Do 17 kroků vstupují také kontrola balíčku, testy Pythonu, bezpečnost, výkon, nativní spuštění a offline reference. Kroky bez vlastního čítače jednotlivých testů vykazuji pouze návratovým kódem. Online částí této přejímky je samostatný výběr #15. Veřejný recept a odkazy na běhy jsou v [REPRO.md](REPRO.md).
 

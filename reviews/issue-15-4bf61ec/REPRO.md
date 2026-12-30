@@ -32,6 +32,12 @@ cd ../axo-review
 
 První běh #14 má očekávaný návratový kód 1. Nepoužívat ukončení celé sekvence při prvním neúspěchu. `check:final` požaduje čistý strom a v rámci vlastního testu sestaví soubory v izolované kopii a zkontroluje shodu SHA. Větev review do něj nevstupuje. Přesná instalace CfT včetně odkazu `chromium` v PATH je v [receptu CI](https://github.com/irisKaX/AXO-02/blob/70073607b2df7b68da3d9cdde5181938e77c4e66/.github/workflows/review-15.yml).
 
+Samostatné zopakování kroku, který místní spravované Chromium zablokovalo, v čisté kandidátní kopii s Google Chrome 159 na Linuxu provedl následující příkaz. Panel i zdrojové soubory v ZIPu zůstaly beze změny. Test přegeneruje pouze své lokální snímky v evidence/1.1.7.
+
+```bash
+node tests/native/run.mjs --browser /cesta/ke/google-chrome --zip AXO-1.1.7.zip --out /tmp/axo-native-google.json
+```
+
 ## Vlastní lokální kontroly
 
 ```bash

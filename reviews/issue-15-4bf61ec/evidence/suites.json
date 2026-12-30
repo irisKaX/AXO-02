@@ -176,5 +176,151 @@
       "skipped": 0,
       "todo": 0
     }
+  },
+  "local": {
+    "commit": "4bf61ec95c6703c196c6c09b51f3033940fc4e41",
+    "clean": true,
+    "node": "v24.22.3",
+    "at": "2026-12-30T11:39:27.254Z",
+    "code": 3,
+    "distribution": "Chromium 156.0.8078.79 on Debian GNU/Linux 13",
+    "steps": [
+      [
+        "build",
+        0,
+        1
+      ],
+      [
+        "package",
+        0,
+        0
+      ],
+      [
+        "same-zip",
+        0,
+        0
+      ],
+      [
+        "zip-equals-sources",
+        0,
+        132
+      ],
+      [
+        "analyzer",
+        0,
+        1743
+      ],
+      [
+        "python-security",
+        0,
+        10
+      ],
+      [
+        "python-dom",
+        0,
+        23
+      ],
+      [
+        "python-context",
+        0,
+        105
+      ],
+      [
+        "python-collector",
+        0,
+        9
+      ],
+      [
+        "python-prices",
+        0,
+        26
+      ],
+      [
+        "python-images",
+        0,
+        5
+      ],
+      [
+        "python-live_guard",
+        0,
+        10
+      ],
+      [
+        "python-run",
+        0,
+        6
+      ],
+      [
+        "python-compare",
+        0,
+        194
+      ],
+      [
+        "performance",
+        0,
+        62
+      ],
+      [
+        "native",
+        3,
+        19
+      ],
+      [
+        "reference-offline",
+        0,
+        105
+      ]
+    ],
+    "native": "ENVIRONMENT. Loading of unpacked extensions is disabled by the administrator. Fallback did not start a service worker.",
+    "nativeRetry": {
+      "distribution": "Google Chrome 159.0.8154.112",
+      "version": "159.0.8154.112",
+      "headless": true,
+      "installed": "CDP Extensions.loadUnpacked",
+      "refused": [],
+      "system": "linux x64",
+      "node": "v24.22.3",
+      "code": 0,
+      "checks": [
+        [
+          "N0",
+          "PASS"
+        ],
+        [
+          "N1",
+          "PASS"
+        ],
+        [
+          "N2",
+          "PASS"
+        ],
+        [
+          "N3",
+          "PASS"
+        ]
+      ],
+      "package": {
+        "zip": "AXO-1.1.7.zip",
+        "sha256": "1018c0c8a4c023235d6e79b674951302295ceb52a62a93665810ee6e0498d877",
+        "version": "1.1.7",
+        "permissions": [
+          "activeTab",
+          "scripting"
+        ],
+        "optional": [
+          "https://www.o2.cz/*",
+          "http://www.o2.cz/*"
+        ],
+        "granted": {
+          "origins": [],
+          "permissions": [
+            "activeTab",
+            "scripting"
+          ]
+        },
+        "analyzer": "1.3.0",
+        "note": "Panel používá vlastní extension/analyze.js. Nový Analyzer běží mimo rozšíření nad snímkem ze ZIP."
+      }
+    }
   }
 }
