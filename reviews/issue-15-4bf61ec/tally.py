@@ -33,7 +33,7 @@ def describe(b):
 def fmt(x):
     return '/'.join([x['got'],','.join(x['codes']) or '-',','.join(str(r[0]) for r in x['why']) or '-'])
 rows=[]
-for wave,(expect,file) in enumerate([('expectations','model'),('focus','focus')],1):
+for wave,(expect,file) in enumerate([('expectations','model'),('focus','focus'),('controls','controls')],1):
     e=load(expect+'.jsonl')
     m=load('evidence/'+file+'.jsonl')
     assert len(m)==2*len(e) and len({(x['view'],x['idx'])for x in m})==len(m)
@@ -41,7 +41,7 @@ for wave,(expect,file) in enumerate([('expectations','model'),('focus','focus')]
         x.update(e[x['idx']])
         x['wave']=wave
     rows.extend(m)
-groups=[rows[:1084],rows[1084:],rows]
+groups=[rows[:1084],rows[1084:1304],rows[1304:],rows]
 for version in (0,1):
     for group in groups:
         v=describe(group)

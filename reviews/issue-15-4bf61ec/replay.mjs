@@ -1,12 +1,12 @@
-const focus=process.argv.includes('--focus');
-const {plan,frozen}=await import(focus?'./focus.mjs':'./plan.mjs');
+const focus=process.argv.includes('--focus'),control=process.argv.includes('--controls');
+const {plan,frozen}=await import(control?'./controls.mjs':focus?'./focus.mjs':'./plan.mjs');
 import {launch,openFixture,collect} from '../../tests/reference/lib/browser.mjs';
 import {loadCollector,loadAnalyzer,analyzeSnapshot} from '../../tests/reference/lib/candidate.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8');
-assert.equal(frozen,read(focus?'focus.jsonl':'expectations.jsonl'));
+assert.equal(frozen,read(control?'controls.jsonl':focus?'focus.jsonl':'expectations.jsonl'));
 const ids=['3fed0475039405519f9ffabd759574a4897ff936','4bf61ec95c6703c196c6c09b51f3033940fc4e41'];
 const mods=await Promise.all(ids.map(v=>loadAnalyzer('git:'+v)));
 const collector=await loadCollector('git:'+ids[1]), b=await launch();
@@ -75,6 +75,6 @@ try{
   console.error(view,cache.size);
  }
 }finally{await b.close()}
-if(!process.env.DETAIL)fs.writeFileSync(new URL(focus?'evidence/focus.jsonl':'evidence/model.jsonl',import.meta.url),result.map(x=>JSON.stringify(x)).join('\n')+'\n');
+if(!process.env.DETAIL)fs.writeFileSync(new URL(control?'evidence/controls.jsonl':focus?'evidence/focus.jsonl':'evidence/model.jsonl',import.meta.url),result.map(x=>JSON.stringify(x)).join('\n')+'\n');
 console.error(result.length,result.filter(x=>!x.v[1].correct).length);
 if(result.some(x=>!x.v[1].correct||x.v[1].issues.length||!x.v[1].repeat))process.exitCode=1;

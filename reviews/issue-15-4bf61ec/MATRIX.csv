@@ -1303,3 +1303,65 @@ sada,řádek reference,ID,pohled,UTC,karta,zdroj,deklarace,očekávání,důvod,
 2,108,answer-split-true-1,mobile,2027-03-31T22:00:00.000Z,462,faq,463,FAIL,Platí od 1. dubna,FAIL/STATED_PRICE/-,FAIL/STATED_PRICE/-,1,2,2,f8d66f2b4677b23fa151
 2,109,answer-reversed-true-1,mobile,2027-03-31T22:00:00.000Z,462,faq,463,FAIL,Platí od 1. dubna,FAIL/STATED_PRICE/-,FAIL/STATED_PRICE/-,1,2,2,c185fa8119044be0affb
 2,110,answer-vague-true-1,mobile,2027-03-31T22:00:00.000Z,462,faq,463,UNKNOWN,"Pouze měsíc, bez dne",FAIL/STATED_PRICE/-,FAIL/STATED_PRICE/-,1,1,1,be1be05f9e5c99478c9d
+3,1,license-unknown-0,desktop,2027-01-31T23:00:00.001Z,149,structured,150,UNKNOWN,Neurčená perioda a od,UNKNOWN/MISSING_OFFER_PERIOD/-,UNKNOWN/MISSING_OFFER_PERIOD/-,,0,0,ace2cadd129f7aa5da12
+3,2,license-complete-0,desktop,2027-01-31T23:00:00.001Z,149,structured,150,FAIL,Pevná měsíční sazba stejné edice bez DPH,FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,21f935b58574c25c4df8
+3,3,license-unknown-1,desktop,2027-01-31T23:00:00.001Z,289,structured,290,UNKNOWN,Neurčená perioda a od,UNKNOWN/MISSING_OFFER_PERIOD/-,UNKNOWN/MISSING_OFFER_PERIOD/-,,0,0,c772e5568874963b5181
+3,4,license-complete-1,desktop,2027-01-31T23:00:00.001Z,289,structured,290,FAIL,Pevná měsíční sazba stejné edice bez DPH,FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,742feca323001a731df0
+3,5,license-unknown-2,desktop,2027-01-31T23:00:00.001Z,459,structured,460,UNKNOWN,Neurčená perioda a od,UNKNOWN/MISSING_OFFER_PERIOD/-,UNKNOWN/MISSING_OFFER_PERIOD/-,,0,0,621362e0d0e44dfacede
+3,6,license-complete-2,desktop,2027-01-31T23:00:00.001Z,459,structured,460,FAIL,Pevná měsíční sazba stejné edice bez DPH,FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,f18e83e4e2b36adeb2d1
+3,7,license-unknown-3,desktop,2027-01-31T23:00:00.001Z,399,structured,400,UNKNOWN,Neurčená perioda a od,UNKNOWN/MISSING_OFFER_PERIOD/-,UNKNOWN/MISSING_OFFER_PERIOD/-,,0,0,5a55b94fa52df3241aa8
+3,8,license-complete-3,desktop,2027-01-31T23:00:00.001Z,399,structured,400,FAIL,Pevná měsíční sazba stejné edice bez DPH,FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,7a81fcb94c2e4e6efca1
+3,9,license-unknown-4,desktop,2027-01-31T23:00:00.001Z,635,structured,636,UNKNOWN,Neurčená perioda a od,UNKNOWN/MISSING_OFFER_PERIOD/-,UNKNOWN/MISSING_OFFER_PERIOD/-,,0,0,db67d3f583cf027b97b0
+3,10,license-complete-4,desktop,2027-01-31T23:00:00.001Z,635,structured,636,FAIL,Pevná měsíční sazba stejné edice bez DPH,FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,bf12bdacf06a40030e6a
+3,11,full-0,desktop,2027-01-31T23:00:00.001Z,349,structured,350,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,c769f4dc312b71586eb9
+3,12,full-1,desktop,2027-01-31T23:00:00.001Z,499,structured,500,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,f94bd5b64a9a8366c86b
+3,13,full-2,desktop,2027-01-31T23:00:00.001Z,749,structured,750,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,e17c8408003db7e7f76a
+3,14,full-3,desktop,2027-01-31T23:00:00.001Z,899,structured,900,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,25521adcce79e3bb013f
+3,15,full-4,desktop,2027-01-31T23:00:00.001Z,199,structured,200,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,e3c5d1cf0559bcf1a172
+3,16,full-5,desktop,2027-01-31T23:00:00.001Z,399,structured,400,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,1304468f932460e9d48c
+3,17,full-6,desktop,2027-01-31T23:00:00.001Z,599,structured,600,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,ea8ee6b1bbf99b9a1748
+3,18,full-7,desktop,2027-01-31T23:00:00.001Z,799,structured,800,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,de6531f98fda23694870
+3,19,full-8,desktop,2027-01-31T23:00:00.001Z,0,structured,1,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,0deeed7f192f39256720
+3,20,payment-year,desktop,2027-01-31T23:00:00.001Z,631,structured,632,UNKNOWN,Pevná měsíční sazba bez DPH proti ročně bez DPH,UNKNOWN/OFFER_PERIOD_CONFLICT/-,UNKNOWN/OFFER_PERIOD_CONFLICT/-,,0,0,5fe238477dd99c8021e6
+3,21,payment-tax,desktop,2027-01-31T23:00:00.001Z,631,structured,632,UNKNOWN,Pevná měsíční sazba bez DPH proti měsíčně s DPH,UNKNOWN/DIFFERENT_TAX_BASIS/-,UNKNOWN/DIFFERENT_TAX_BASIS/-,,0,0,6b82f3336728d60d4e2b
+3,22,payment-good,desktop,2027-01-31T23:00:00.001Z,631,structured,632,FAIL,Pevná měsíční sazba bez DPH proti měsíčně bez DPH,FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,11f7e679072c50df94ec
+3,23,window-clockEqual,desktop,2027-01-31T23:00:00.001Z,631,structured,632,FAIL,"Jeden čas snímku, rozdíl 1 Kč, clockEqual",UNKNOWN/UNCERTAIN_OFFER/-,FAIL/OFFER_MISMATCH/ACTIVE,1,0,1,3e8ca9d44249e6ab748f
+3,24,window-clockConflict,desktop,2027-01-31T23:00:00.001Z,631,structured,632,UNKNOWN,"Jeden čas snímku, rozdíl 1 Kč, clockConflict",FUTURE/ANNOUNCED_PRICE/-,FUTURE/ANNOUNCED_PRICE/NOT_STARTED,,0,0,697f1a4ce189bbe205a8
+3,25,window-days,desktop,2027-01-31T23:00:00.001Z,631,structured,632,FAIL,"Jeden čas snímku, rozdíl 1 Kč, days",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/ACTIVE,1,1,1,e006aa8c5c1de89c0877
+3,26,window-availability,desktop,2027-01-31T23:00:00.001Z,631,structured,632,FAIL,"Jeden čas snímku, rozdíl 1 Kč, availability",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/ACTIVE,1,1,1,a33ba215d890755013e7
+3,27,window-order,desktop,2027-01-31T23:00:00.001Z,631,structured,632,FAIL,"Jeden čas snímku, rozdíl 1 Kč, order",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/ACTIVE,1,1,1,d71b4f3c64bf084d8bac
+3,28,answer-normal,desktop,2027-01-31T23:00:00.001Z,631,faq,632,FAIL,Cena platí od 1. února 2027.,FAIL/STATED_PRICE/-,FAIL/STATED_PRICE/-,1,1,1,941d85e9ad07db14646e
+3,29,answer-partial,desktop,2027-01-31T23:00:00.001Z,631,faq,632,UNKNOWN,Cena platí od února 2027.,FAIL/STATED_PRICE/-,FAIL/STATED_PRICE/-,1,1,1,ca5222e122acc105c2f3
+3,30,answer-order,desktop,2027-01-31T23:00:00.001Z,631,faq,632,UNKNOWN,Objednejte do 4. 1. 2027.,FAIL/STATED_PRICE/-,PAST/PAST_PRICE/-,,1,0,3e4cadf0e49c84935f05
+3,31,answer-service,desktop,2027-01-31T23:00:00.001Z,631,faq,632,UNKNOWN,Služba dostupná od 1. 3. 2027.,FAIL/STATED_PRICE/-,FUTURE/ANNOUNCED_PRICE/-,,1,0,515f97d1ccf4f5e29e23
+3,1,license-unknown-0,mobile,2027-01-31T23:00:00.001Z,149,structured,150,UNKNOWN,Neurčená perioda a od,UNKNOWN/MISSING_OFFER_PERIOD/-,UNKNOWN/MISSING_OFFER_PERIOD/-,,0,0,92419f6fe7dafb370032
+3,2,license-complete-0,mobile,2027-01-31T23:00:00.001Z,149,structured,150,FAIL,Pevná měsíční sazba stejné edice bez DPH,FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,41bedc0cd2f10d06a308
+3,3,license-unknown-1,mobile,2027-01-31T23:00:00.001Z,289,structured,290,UNKNOWN,Neurčená perioda a od,UNKNOWN/MISSING_OFFER_PERIOD/-,UNKNOWN/MISSING_OFFER_PERIOD/-,,0,0,365ce21cb26c88d902ac
+3,4,license-complete-1,mobile,2027-01-31T23:00:00.001Z,289,structured,290,FAIL,Pevná měsíční sazba stejné edice bez DPH,FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,0f4225331e05a3d74084
+3,5,license-unknown-2,mobile,2027-01-31T23:00:00.001Z,459,structured,460,UNKNOWN,Neurčená perioda a od,UNKNOWN/MISSING_OFFER_PERIOD/-,UNKNOWN/MISSING_OFFER_PERIOD/-,,0,0,020a5f0f7220a201ee54
+3,6,license-complete-2,mobile,2027-01-31T23:00:00.001Z,459,structured,460,FAIL,Pevná měsíční sazba stejné edice bez DPH,FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,4fdc7a2a2fc27e26407a
+3,7,license-unknown-3,mobile,2027-01-31T23:00:00.001Z,399,structured,400,UNKNOWN,Neurčená perioda a od,UNKNOWN/MISSING_OFFER_PERIOD/-,UNKNOWN/MISSING_OFFER_PERIOD/-,,0,0,adcc01a6e71709adcfda
+3,8,license-complete-3,mobile,2027-01-31T23:00:00.001Z,399,structured,400,FAIL,Pevná měsíční sazba stejné edice bez DPH,FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,b6130468dab284df4105
+3,9,license-unknown-4,mobile,2027-01-31T23:00:00.001Z,635,structured,636,UNKNOWN,Neurčená perioda a od,UNKNOWN/MISSING_OFFER_PERIOD/-,UNKNOWN/MISSING_OFFER_PERIOD/-,,0,0,46ee6a3aafe5f661a94c
+3,10,license-complete-4,mobile,2027-01-31T23:00:00.001Z,635,structured,636,FAIL,Pevná měsíční sazba stejné edice bez DPH,FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,f881ead5bc67b71ec466
+3,11,full-0,mobile,2027-01-31T23:00:00.001Z,349,structured,350,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,b4340b9261a5d6001319
+3,12,full-1,mobile,2027-01-31T23:00:00.001Z,499,structured,500,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,00b2b4685069f8a13cd2
+3,13,full-2,mobile,2027-01-31T23:00:00.001Z,749,structured,750,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,598dbf755b9b50e5c8a6
+3,14,full-3,mobile,2027-01-31T23:00:00.001Z,899,structured,900,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,303a7fc69a9e372d49cc
+3,15,full-4,mobile,2027-01-31T23:00:00.001Z,199,structured,200,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,54c6a5bda8175cd2c22a
+3,16,full-5,mobile,2027-01-31T23:00:00.001Z,399,structured,400,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,bb82415028c5f13bb979
+3,17,full-6,mobile,2027-01-31T23:00:00.001Z,599,structured,600,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,837757d50ac9b3eda26c
+3,18,full-7,mobile,2027-01-31T23:00:00.001Z,799,structured,800,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,71c8d0781be0247ea199
+3,19,full-8,mobile,2027-01-31T23:00:00.001Z,0,structured,1,FAIL,"Shodný název, měsíční sazba a DPH",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,30509045f011cb1c5cd9
+3,20,payment-year,mobile,2027-01-31T23:00:00.001Z,631,structured,632,UNKNOWN,Pevná měsíční sazba bez DPH proti ročně bez DPH,UNKNOWN/OFFER_PERIOD_CONFLICT/-,UNKNOWN/OFFER_PERIOD_CONFLICT/-,,0,0,4f54cd3771176c5bfb90
+3,21,payment-tax,mobile,2027-01-31T23:00:00.001Z,631,structured,632,UNKNOWN,Pevná měsíční sazba bez DPH proti měsíčně s DPH,UNKNOWN/DIFFERENT_TAX_BASIS/-,UNKNOWN/DIFFERENT_TAX_BASIS/-,,0,0,5bbde85b18bdcdf14944
+3,22,payment-good,mobile,2027-01-31T23:00:00.001Z,631,structured,632,FAIL,Pevná měsíční sazba bez DPH proti měsíčně bez DPH,FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/-,1,1,1,faaac2fddeb4c0e2334a
+3,23,window-clockEqual,mobile,2027-01-31T23:00:00.001Z,631,structured,632,FAIL,"Jeden čas snímku, rozdíl 1 Kč, clockEqual",UNKNOWN/UNCERTAIN_OFFER/-,FAIL/OFFER_MISMATCH/ACTIVE,1,0,1,7ee8bc91c23e3ec8ba29
+3,24,window-clockConflict,mobile,2027-01-31T23:00:00.001Z,631,structured,632,UNKNOWN,"Jeden čas snímku, rozdíl 1 Kč, clockConflict",FUTURE/ANNOUNCED_PRICE/-,FUTURE/ANNOUNCED_PRICE/NOT_STARTED,,0,0,98a32d94b455f006263a
+3,25,window-days,mobile,2027-01-31T23:00:00.001Z,631,structured,632,FAIL,"Jeden čas snímku, rozdíl 1 Kč, days",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/ACTIVE,1,1,1,b490bafd06929f62115e
+3,26,window-availability,mobile,2027-01-31T23:00:00.001Z,631,structured,632,FAIL,"Jeden čas snímku, rozdíl 1 Kč, availability",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/ACTIVE,1,1,1,e8d7da8e299ceaca4069
+3,27,window-order,mobile,2027-01-31T23:00:00.001Z,631,structured,632,FAIL,"Jeden čas snímku, rozdíl 1 Kč, order",FAIL/OFFER_MISMATCH/-,FAIL/OFFER_MISMATCH/ACTIVE,1,1,1,1cb419959c0518c57b68
+3,28,answer-normal,mobile,2027-01-31T23:00:00.001Z,631,faq,632,FAIL,Cena platí od 1. února 2027.,FAIL/STATED_PRICE/-,FAIL/STATED_PRICE/-,1,1,1,bb4f84e6fb0e54d69d10
+3,29,answer-partial,mobile,2027-01-31T23:00:00.001Z,631,faq,632,UNKNOWN,Cena platí od února 2027.,FAIL/STATED_PRICE/-,FAIL/STATED_PRICE/-,1,1,1,6c25b9b8e3dd847bf55e
+3,30,answer-order,mobile,2027-01-31T23:00:00.001Z,631,faq,632,UNKNOWN,Objednejte do 4. 1. 2027.,FAIL/STATED_PRICE/-,PAST/PAST_PRICE/-,,1,0,b9e5273a22f50025f517
+3,31,answer-service,mobile,2027-01-31T23:00:00.001Z,631,faq,632,UNKNOWN,Služba dostupná od 1. 3. 2027.,FAIL/STATED_PRICE/-,FUTURE/ANNOUNCED_PRICE/-,,1,0,4ea4b30333a1bdceb89a
