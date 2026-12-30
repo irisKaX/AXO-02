@@ -1,0 +1,684 @@
+{
+  "permissions": {
+    "origins": [],
+    "permissions": [
+      "activeTab",
+      "scripting"
+    ]
+  },
+  "after": {
+    "origins": [],
+    "permissions": [
+      "activeTab",
+      "scripting"
+    ]
+  },
+  "firstActions": [
+    {
+      "initial": [
+        "Přehled Alfa",
+        "Popis nabídky Alfa"
+      ],
+      "id": "wjeibgluhusghfspmyqn",
+      "documentId": "ngelpfvngkjetxoijaux",
+      "tabId": 1555778607
+    },
+    {
+      "initial": [
+        "Přehled Beta",
+        "Popis nabídky Beta"
+      ],
+      "id": "zuypsblbkgsuzubcwdbh",
+      "documentId": "onnutseqffarrwhynqcd",
+      "tabId": 1555778609
+    }
+  ],
+  "records": {
+    "a": {
+      "trace": {
+        "hashes": {
+          "ui.js": "cf405b665940188ef3b99279c24b61a7dbcf72f7c834585aead0d8be5cd1e8e6",
+          "analyze.js": "08598756f8135fc06949d7eea232a2f89b076e435940b33eada92e4eace20ac6",
+          "http.js": "dfc6774f65ce97028eae77a21db7ad99b4d1d0b92e4a49b147b5214e4d060d59"
+        },
+        "stack": [
+          [
+            "analyze",
+            "analyze.js",
+            161
+          ],
+          [
+            "scan",
+            "ui.js",
+            234
+          ]
+        ],
+        "transport": {
+          "tabId": 1555778607,
+          "frameId": 0,
+          "nativeDocument": "0B17CAFAB4AAD27B4F7557B5EC309D39",
+          "identical": "tksxaqyucunzocyvexuu"
+        },
+        "returnValue": {
+          "keys": [
+            "additionalTexts",
+            "answers",
+            "blocks",
+            "errors",
+            "frames",
+            "headings",
+            "hiddenTexts",
+            "images",
+            "links",
+            "meta",
+            "missing",
+            "nodes",
+            "priceSources",
+            "redaction",
+            "snapshot",
+            "source",
+            "time",
+            "unique",
+            "url",
+            "version",
+            "visible"
+          ],
+          "id": "tksxaqyucunzocyvexuu"
+        },
+        "cleared": true,
+        "calls": 1
+      },
+      "identity": [
+        "tksxaqyucunzocyvexuu",
+        "ngelpfvngkjetxoijaux"
+      ],
+      "input": "b08ee0ecb5d89332f48629eedd736d8c46c00fbbe9b4101087c1cbce51ad9b1b",
+      "dom": {
+        "title": "Přehled Alfa",
+        "description": "Popis nabídky Alfa",
+        "heading": "Připojení Alfa",
+        "product": "Atlas Alfa",
+        "amount": "317 Kč / měsíc",
+        "cta": "Zvolit Alfa",
+        "link": "Zjistit více Alfa",
+        "href": "https://www.o2.cz/osobni/ukazka-Alfa",
+        "alt": "Signál Alfa",
+        "selected": "https://www.o2.cz/axo-local/wide.png",
+        "social": "Sdílení Alfa",
+        "offer": "324"
+      },
+      "ui": {
+        "meta": [
+          "Přehled Alfa",
+          "Popis nabídky Alfa"
+        ],
+        "heading": "H1 Připojení Alfa",
+        "link": [
+          "Interní · Zjistit více Alfa",
+          "/osobni/ukazka-Alfa → https://www.o2.cz/osobni/ukazka-Alfa"
+        ],
+        "action": "Akce · Přepnout Alfa",
+        "buttonInLinks": false,
+        "alt": "Signál Alfa",
+        "selected": "https://www.o2.cz/axo-local/wide.png",
+        "declaration": "Atlas Alfa – měsíčně · 324 CZK",
+        "detail": {
+          "amount": "317",
+          "currency": "CZK",
+          "source": "priceSources:1",
+          "og": "Sdílení Alfa"
+        }
+      }
+    },
+    "b": {
+      "trace": {
+        "hashes": {
+          "ui.js": "cf405b665940188ef3b99279c24b61a7dbcf72f7c834585aead0d8be5cd1e8e6",
+          "analyze.js": "08598756f8135fc06949d7eea232a2f89b076e435940b33eada92e4eace20ac6",
+          "http.js": "dfc6774f65ce97028eae77a21db7ad99b4d1d0b92e4a49b147b5214e4d060d59"
+        },
+        "stack": [
+          [
+            "analyze",
+            "analyze.js",
+            161
+          ],
+          [
+            "scan",
+            "ui.js",
+            234
+          ]
+        ],
+        "transport": {
+          "tabId": 1555778609,
+          "frameId": 0,
+          "nativeDocument": "213FF2D6CF89E67136019A44B614FA2A",
+          "identical": "uincqjrpahegrlxbjtcf"
+        },
+        "returnValue": {
+          "keys": [
+            "additionalTexts",
+            "answers",
+            "blocks",
+            "errors",
+            "frames",
+            "headings",
+            "hiddenTexts",
+            "images",
+            "links",
+            "meta",
+            "missing",
+            "nodes",
+            "priceSources",
+            "redaction",
+            "snapshot",
+            "source",
+            "time",
+            "unique",
+            "url",
+            "version",
+            "visible"
+          ],
+          "id": "uincqjrpahegrlxbjtcf"
+        },
+        "cleared": true,
+        "calls": 1
+      },
+      "identity": [
+        "uincqjrpahegrlxbjtcf",
+        "onnutseqffarrwhynqcd"
+      ],
+      "input": "2cb4605fad893d38af9248d8cf695b623ead3640064b4a77b025898908e4d010",
+      "dom": {
+        "title": "Přehled Beta",
+        "description": "Popis nabídky Beta",
+        "heading": "Připojení Beta",
+        "product": "Atlas Beta",
+        "amount": "562 Kč / měsíc",
+        "cta": "Zvolit Beta",
+        "link": "Zjistit více Beta",
+        "href": "https://www.o2.cz/osobni/ukazka-Beta",
+        "alt": "Signál Beta",
+        "selected": "https://www.o2.cz/axo-local/wide.png",
+        "social": "Sdílení Beta",
+        "offer": "569"
+      },
+      "ui": {
+        "meta": [
+          "Přehled Beta",
+          "Popis nabídky Beta"
+        ],
+        "heading": "H1 Připojení Beta",
+        "link": [
+          "Interní · Zjistit více Beta",
+          "/osobni/ukazka-Beta → https://www.o2.cz/osobni/ukazka-Beta"
+        ],
+        "action": "Akce · Přepnout Beta",
+        "buttonInLinks": false,
+        "alt": "Signál Beta",
+        "selected": "https://www.o2.cz/axo-local/wide.png",
+        "declaration": "Atlas Beta – měsíčně · 569 CZK",
+        "detail": {
+          "amount": "562",
+          "currency": "CZK",
+          "source": "priceSources:1",
+          "og": "Sdílení Beta"
+        }
+      }
+    },
+    "changed": {
+      "trace": {
+        "hashes": {
+          "ui.js": "cf405b665940188ef3b99279c24b61a7dbcf72f7c834585aead0d8be5cd1e8e6",
+          "analyze.js": "08598756f8135fc06949d7eea232a2f89b076e435940b33eada92e4eace20ac6",
+          "http.js": "dfc6774f65ce97028eae77a21db7ad99b4d1d0b92e4a49b147b5214e4d060d59"
+        },
+        "stack": [
+          [
+            "analyze",
+            "analyze.js",
+            161
+          ],
+          [
+            "scan",
+            "ui.js",
+            234
+          ]
+        ],
+        "transport": {
+          "tabId": 1555778607,
+          "frameId": 0,
+          "nativeDocument": "0B17CAFAB4AAD27B4F7557B5EC309D39",
+          "identical": "auwtzipsuksdtwzoyrsy"
+        },
+        "received": 2,
+        "returnValue": {
+          "keys": [
+            "additionalTexts",
+            "answers",
+            "blocks",
+            "errors",
+            "frames",
+            "headings",
+            "hiddenTexts",
+            "images",
+            "links",
+            "meta",
+            "missing",
+            "nodes",
+            "priceSources",
+            "redaction",
+            "snapshot",
+            "source",
+            "time",
+            "unique",
+            "url",
+            "version",
+            "visible"
+          ],
+          "id": "auwtzipsuksdtwzoyrsy"
+        },
+        "cleared": true,
+        "calls": 1
+      },
+      "identity": [
+        "auwtzipsuksdtwzoyrsy",
+        "ngelpfvngkjetxoijaux"
+      ],
+      "input": "2511dbeba40c79f5757d091c277b8997c3297647eb4c68a87f65ee0852097096",
+      "dom": {
+        "title": "Přehled Delta",
+        "description": "Popis nabídky Delta",
+        "heading": "Připojení Delta",
+        "product": "Atlas Delta",
+        "amount": "428 Kč / měsíc",
+        "cta": "Zvolit Delta",
+        "link": "Zjistit více Delta",
+        "href": "https://www.o2.cz/osobni/ukazka-Delta",
+        "alt": "Signál Delta",
+        "selected": "https://www.o2.cz/axo-local/wide.png",
+        "social": "Sdílení Delta",
+        "offer": "435"
+      },
+      "ui": {
+        "meta": [
+          "Přehled Delta",
+          "Popis nabídky Delta"
+        ],
+        "heading": "H1 Připojení Delta",
+        "link": [
+          "Interní · Zjistit více Delta",
+          "/osobni/ukazka-Delta → https://www.o2.cz/osobni/ukazka-Delta"
+        ],
+        "action": "Akce · Přepnout Delta",
+        "buttonInLinks": false,
+        "alt": "Signál Delta",
+        "selected": "https://www.o2.cz/axo-local/wide.png",
+        "declaration": "Atlas Delta – měsíčně · 435 CZK",
+        "detail": {
+          "amount": "428",
+          "currency": "CZK",
+          "source": "priceSources:1",
+          "og": "Sdílení Delta"
+        }
+      }
+    },
+    "c": {
+      "trace": {
+        "hashes": {
+          "ui.js": "cf405b665940188ef3b99279c24b61a7dbcf72f7c834585aead0d8be5cd1e8e6",
+          "analyze.js": "08598756f8135fc06949d7eea232a2f89b076e435940b33eada92e4eace20ac6",
+          "http.js": "dfc6774f65ce97028eae77a21db7ad99b4d1d0b92e4a49b147b5214e4d060d59"
+        },
+        "stack": [
+          [
+            "analyze",
+            "analyze.js",
+            161
+          ],
+          [
+            "scan",
+            "ui.js",
+            234
+          ]
+        ],
+        "transport": {
+          "tabId": 1555778607,
+          "frameId": 0,
+          "nativeDocument": "13D52FC211F9A03FB3896EF9AFAE41C8",
+          "identical": "bhkmuvvccgbsbaiaqlzj"
+        },
+        "returnValue": {
+          "keys": [
+            "additionalTexts",
+            "answers",
+            "blocks",
+            "errors",
+            "frames",
+            "headings",
+            "hiddenTexts",
+            "images",
+            "links",
+            "meta",
+            "missing",
+            "nodes",
+            "priceSources",
+            "redaction",
+            "snapshot",
+            "source",
+            "time",
+            "unique",
+            "url",
+            "version",
+            "visible"
+          ],
+          "id": "bhkmuvvccgbsbaiaqlzj"
+        },
+        "cleared": true,
+        "calls": 1
+      },
+      "identity": [
+        "bhkmuvvccgbsbaiaqlzj",
+        "cunhnhwjzaignpubjqnd"
+      ],
+      "input": "a9f1b12f471dec8d82d24bb794d2d915d6759e587586fbb04fba6ee7e744688a",
+      "dom": {
+        "title": "Přehled Gama",
+        "description": "Popis nabídky Gama",
+        "heading": "Připojení Gama",
+        "product": "Atlas Gama",
+        "amount": "641 Kč / měsíc",
+        "cta": "Zvolit Gama",
+        "link": "Zjistit více Gama",
+        "href": "https://www.o2.cz/osobni/ukazka-Gama",
+        "alt": "Signál Gama",
+        "selected": "https://www.o2.cz/axo-local/wide.png",
+        "social": "Sdílení Gama",
+        "offer": "648"
+      },
+      "ui": {
+        "meta": [
+          "Přehled Gama",
+          "Popis nabídky Gama"
+        ],
+        "heading": "H1 Připojení Gama",
+        "link": [
+          "Interní · Zjistit více Gama",
+          "/osobni/ukazka-Gama → https://www.o2.cz/osobni/ukazka-Gama"
+        ],
+        "action": "Akce · Přepnout Gama",
+        "buttonInLinks": false,
+        "alt": "Signál Gama",
+        "selected": "https://www.o2.cz/axo-local/wide.png",
+        "declaration": "Atlas Gama – měsíčně · 648 CZK",
+        "detail": {
+          "amount": "641",
+          "currency": "CZK",
+          "source": "priceSources:1",
+          "og": "Sdílení Gama"
+        }
+      }
+    },
+    "narrow": {
+      "trace": {
+        "hashes": {
+          "ui.js": "cf405b665940188ef3b99279c24b61a7dbcf72f7c834585aead0d8be5cd1e8e6",
+          "analyze.js": "08598756f8135fc06949d7eea232a2f89b076e435940b33eada92e4eace20ac6",
+          "http.js": "dfc6774f65ce97028eae77a21db7ad99b4d1d0b92e4a49b147b5214e4d060d59"
+        },
+        "stack": [
+          [
+            "analyze",
+            "analyze.js",
+            161
+          ],
+          [
+            "scan",
+            "ui.js",
+            234
+          ]
+        ],
+        "transport": {
+          "tabId": 1555778607,
+          "frameId": 0,
+          "nativeDocument": "13D52FC211F9A03FB3896EF9AFAE41C8",
+          "identical": "injlahyttcdiktvzgueb"
+        },
+        "returnValue": {
+          "keys": [
+            "additionalTexts",
+            "answers",
+            "blocks",
+            "errors",
+            "frames",
+            "headings",
+            "hiddenTexts",
+            "images",
+            "links",
+            "meta",
+            "missing",
+            "nodes",
+            "priceSources",
+            "redaction",
+            "snapshot",
+            "source",
+            "time",
+            "unique",
+            "url",
+            "version",
+            "visible"
+          ],
+          "id": "injlahyttcdiktvzgueb"
+        },
+        "cleared": true,
+        "calls": 1
+      },
+      "identity": [
+        "injlahyttcdiktvzgueb",
+        "cunhnhwjzaignpubjqnd"
+      ],
+      "input": "2d2936b6818ed82bf6a7e391ee71ecd4c745f5c3fe0ef9314264b634ffd2d40c",
+      "dom": {
+        "title": "Přehled Gama",
+        "description": "Popis nabídky Gama",
+        "heading": "Připojení Gama",
+        "product": "Atlas Gama",
+        "amount": "641 Kč / měsíc",
+        "cta": "Zvolit Gama",
+        "link": "Zjistit více Gama",
+        "href": "https://www.o2.cz/osobni/ukazka-Gama",
+        "alt": "Signál Gama",
+        "selected": "https://www.o2.cz/axo-local/narrow.png",
+        "social": "Sdílení Gama",
+        "offer": "648"
+      },
+      "ui": {
+        "meta": [
+          "Přehled Gama",
+          "Popis nabídky Gama"
+        ],
+        "heading": "H1 Připojení Gama",
+        "link": [
+          "Interní · Zjistit více Gama",
+          "/osobni/ukazka-Gama → https://www.o2.cz/osobni/ukazka-Gama"
+        ],
+        "action": "Akce · Přepnout Gama",
+        "buttonInLinks": false,
+        "alt": "Signál Gama",
+        "selected": "https://www.o2.cz/axo-local/narrow.png",
+        "declaration": "Atlas Gama – měsíčně · 648 CZK",
+        "detail": {
+          "amount": "641",
+          "currency": "CZK",
+          "source": "priceSources:1",
+          "og": "Sdílení Gama"
+        }
+      }
+    },
+    "broken": {
+      "trace": {
+        "hashes": {
+          "ui.js": "cf405b665940188ef3b99279c24b61a7dbcf72f7c834585aead0d8be5cd1e8e6",
+          "analyze.js": "08598756f8135fc06949d7eea232a2f89b076e435940b33eada92e4eace20ac6",
+          "http.js": "dfc6774f65ce97028eae77a21db7ad99b4d1d0b92e4a49b147b5214e4d060d59"
+        },
+        "stack": [
+          [
+            "analyze",
+            "analyze.js",
+            161
+          ],
+          [
+            "scan",
+            "ui.js",
+            234
+          ]
+        ],
+        "transport": {
+          "tabId": 1555778609,
+          "frameId": 0,
+          "nativeDocument": "213FF2D6CF89E67136019A44B614FA2A",
+          "identical": "smormxulxjnfsllavuyq"
+        },
+        "returnValue": {
+          "keys": [
+            "additionalTexts",
+            "answers",
+            "blocks",
+            "errors",
+            "frames",
+            "headings",
+            "hiddenTexts",
+            "images",
+            "links",
+            "meta",
+            "missing",
+            "nodes",
+            "priceSources",
+            "redaction",
+            "snapshot",
+            "source",
+            "time",
+            "unique",
+            "url",
+            "version",
+            "visible"
+          ],
+          "id": "smormxulxjnfsllavuyq"
+        },
+        "cleared": true,
+        "calls": 1
+      },
+      "identity": [
+        "smormxulxjnfsllavuyq",
+        "onnutseqffarrwhynqcd"
+      ],
+      "input": "1ad21fd73f0750cd916087be3bc86961019e552feb458592fa11b4fb4743f367",
+      "dom": null,
+      "ui": [
+        "Metadata\nVíce výskytů · Duplicita\ntitle\n\nKopie\n\nZdroj a umístění\nVíce výskytů · Duplicita\ntitle\n\nKopie\n\nZdroj a umístění\nChybí content · Více výskytů\ndescription\n\n—\n\nZdroj a umístění\nPrázdné · Více výskytů\ndescription\n\nZdroj a umístění",
+        "Strukturovaná data\nTexty a ceny · 2 (z toho ve sbaleném obsahu 0)\nPůvod cen · 0\nDalší skryté texty · 0\nOdpovědi · 0\nNečitelné JSON-LD\nJSON-LD · Blok 1\nZdroj a umístění",
+        "Nadpisy\nChyba · Chybí H1\nH2 Úvod\nZdroj a umístění\nPřeskočená úroveň\nH4 Konec\nZdroj a umístění",
+        "Odkazy\n\n1 výskytů · 1 unikátních adres\n\nPrázdný odkaz · Prázdný\n\n → https://www.o2.cz/osobni/axo-check-b\n\nZdroj a umístění",
+        "Obrázky\nPočet zdrojů včetně alternativ. Rozměry v CSS px · ? = neověřeno.\nPNG · odhad z URL\ncurrentSrc · vybraný zdroj\n\nhttps://www.o2.cz/axo-local/none.png\n\nChybí alt\n\nnačteno\nPřirozené 1 × 1 · zobrazené 12 × 18\nZdroj a umístění\nPNG · odhad z URL\ncurrentSrc · vybraný zdroj\n\nhttps://www.o2.cz/axo-local/empty.png\n\nPrázdný alt – zkontrolovat\n\nnačteno\nPřirozené 1 × 1 · zobrazené 9 × 8\nZdroj a umístění"
+      ]
+    },
+    "empty": {
+      "trace": {
+        "hashes": {
+          "ui.js": "cf405b665940188ef3b99279c24b61a7dbcf72f7c834585aead0d8be5cd1e8e6",
+          "analyze.js": "08598756f8135fc06949d7eea232a2f89b076e435940b33eada92e4eace20ac6",
+          "http.js": "dfc6774f65ce97028eae77a21db7ad99b4d1d0b92e4a49b147b5214e4d060d59"
+        },
+        "stack": [
+          [
+            "analyze",
+            "analyze.js",
+            161
+          ],
+          [
+            "scan",
+            "ui.js",
+            234
+          ]
+        ],
+        "transport": {
+          "tabId": 1555778609,
+          "frameId": 0,
+          "nativeDocument": "213FF2D6CF89E67136019A44B614FA2A",
+          "identical": "bkoqmeldrekuxvcadxfs"
+        },
+        "returnValue": {
+          "keys": [
+            "additionalTexts",
+            "answers",
+            "blocks",
+            "errors",
+            "frames",
+            "headings",
+            "hiddenTexts",
+            "images",
+            "links",
+            "meta",
+            "missing",
+            "nodes",
+            "priceSources",
+            "redaction",
+            "snapshot",
+            "source",
+            "time",
+            "unique",
+            "url",
+            "version",
+            "visible"
+          ],
+          "id": "bkoqmeldrekuxvcadxfs"
+        },
+        "cleared": true,
+        "calls": 1
+      },
+      "identity": [
+        "bkoqmeldrekuxvcadxfs",
+        "onnutseqffarrwhynqcd"
+      ],
+      "input": "b9c99efebde9e7ad4f5aa5c5d8d64a40a0379fc7219b0270df658ea4ad388a5b",
+      "dom": null,
+      "ui": [
+        "Metadata\nChybí\ntitle\n\n—\n\nChybí\ndescription\n\n—",
+        "Strukturovaná data\nTexty a ceny · 1 (z toho ve sbaleném obsahu 0)\nPůvod cen · 0\nDalší skryté texty · 0\nOdpovědi · 0\n\nŽádné výskyty v dokumentu.",
+        "Nadpisy\nChyba · Chybí H1\n\nŽádné výskyty v dokumentu.",
+        "Odkazy\n\n0 výskytů · 0 unikátních adres\n\nŽádné výskyty v dokumentu.",
+        "Obrázky\nPočet zdrojů včetně alternativ. Rozměry v CSS px · ? = neověřeno.\n\nŽádné výskyty v dokumentu."
+      ]
+    }
+  },
+  "tests": {
+    "open": "PASS",
+    "refresh": "PASS",
+    "tabs": "PASS",
+    "overlap": "PASS",
+    "sameOriginNavigationReload": "PASS",
+    "closeThenReload": "PASS",
+    "redactionCanary": "PASS",
+    "sameCountsWrongValuesRejected": "PASS",
+    "freshness": "FAIL",
+    "newEngineInPanel": "FAIL"
+  },
+  "staleStates": {
+    "content": {
+      "oldTitle": "Přehled Alfa",
+      "stillComplete": true,
+      "statusUnchanged": true
+    },
+    "navigation": {
+      "oldTitle": "Přehled Delta",
+      "stillComplete": true,
+      "statusUnchanged": true
+    },
+    "closed": {
+      "oldTitle": "Přehled Gama",
+      "stillComplete": true,
+      "statusUnchanged": true
+    }
+  }
+}

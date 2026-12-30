@@ -1,0 +1,66 @@
+{
+  "rejected": 5,
+  "legacyCannotReadReport": true,
+  "width": [
+    {
+      "widths": [],
+      "status": "UNKNOWN",
+      "reason": "WIDTH_UNKNOWN"
+    },
+    {
+      "widths": [
+        600
+      ],
+      "status": "PASS",
+      "reason": "TITLE_IN_RANGE"
+    },
+    {
+      "widths": [
+        601
+      ],
+      "status": "FAIL",
+      "reason": "WIDE_TITLE"
+    },
+    {
+      "widths": [
+        300,
+        601
+      ],
+      "status": "UNKNOWN",
+      "reason": "WIDTH_UNKNOWN"
+    },
+    {
+      "widths": [
+        596.5
+      ],
+      "status": "UNKNOWN",
+      "reason": "WIDTH_UNKNOWN"
+    }
+  ],
+  "legacyResolvesUrlRefZero": true,
+  "missingLinks": {
+    "status": "partial",
+    "observed": 0,
+    "eligible": 0,
+    "excluded": 0,
+    "unknown": 0,
+    "skipped": 0
+  },
+  "emptyLinks": {
+    "status": "complete",
+    "observed": 0,
+    "eligible": 0,
+    "excluded": 0,
+    "unknown": 0,
+    "skipped": 0
+  },
+  "brokenBlock": "INVALID_JSON_OMITTED",
+  "legacyNeedsLinks": true,
+  "collectorLinkError": [
+    "COLLECTOR_ERROR"
+  ],
+  "absentMetadata": [
+    "canonical",
+    "robots"
+  ]
+}

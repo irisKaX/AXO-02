@@ -1,0 +1,1451 @@
+{
+  "checks": {
+    "a": {
+      "input": "b08ee0ecb5d89332f48629eedd736d8c46c00fbbe9b4101087c1cbce51ad9b1b",
+      "bytes": 21346,
+      "id": "tksxaqyucunzocyvexuu",
+      "legacy": {
+        "hash": "4dbb35d888152076f54275488c9459100c4ce6f3af32b38aedd5e7391256273d",
+        "mutated": true,
+        "title": "Přehled Alfa",
+        "missing": false,
+        "unique": 2,
+        "offers": [
+          [
+            "324",
+            "CZK",
+            "$.@graph[0].offers[0]"
+          ]
+        ],
+        "labels": [
+          "Alt: Signál Alfa",
+          "Alt: Profil",
+          "Alt: Profil"
+        ],
+        "links": [
+          "Interní",
+          "Akce"
+        ]
+      },
+      "current": {
+        "version": "1.3.0",
+        "hash": "14884bbdf01541a6a680c251766ba587481331051e1ee1d6ee881cabfb1eb441",
+        "totals": {
+          "PASS": 20,
+          "FAIL": 3,
+          "UNKNOWN": 3,
+          "NOT_APPLICABLE": 3
+        },
+        "diagnostics": [],
+        "absentFromReport": [
+          "url",
+          "time",
+          "source",
+          "frames",
+          "version",
+          "snapshot",
+          "errors",
+          "redaction",
+          "nodes",
+          "meta",
+          "blocks",
+          "headings",
+          "links",
+          "images",
+          "missing",
+          "unique",
+          "visible",
+          "priceSources",
+          "hiddenTexts",
+          "answers"
+        ],
+        "references": 34,
+        "sections": {
+          "metadata": 10,
+          "headings": 5,
+          "images": 4,
+          "structuredData": 10,
+          "offers": 6
+        },
+        "partial": [],
+        "amountSources": [
+          {
+            "visibleId": "v1",
+            "source": "priceSources:1",
+            "amount": "317",
+            "currency": "CZK",
+            "role": "current",
+            "product": "Atlas Alfa",
+            "period": "billing:1M",
+            "tax": "included",
+            "comparisons": [
+              {
+                "resultId": "r23",
+                "status": "FAIL",
+                "reason": "OFFER_MISMATCH",
+                "declared": "324",
+                "visible": "317"
+              }
+            ]
+          }
+        ],
+        "priceSummary": {
+          "version": "1.0",
+          "visible": 1,
+          "current": 1,
+          "read": 1,
+          "compared": 1,
+          "confirmed": 0,
+          "contradicted": 1,
+          "contradictions": [
+            {
+              "visibleIds": [
+                "v1"
+              ],
+              "resultIds": [
+                "r23"
+              ]
+            }
+          ],
+          "bySource": {
+            "structured": 1,
+            "faq": 0
+          }
+        },
+        "og": {
+          "value": "Sdílení Alfa",
+          "evidenceId": "e17",
+          "via": "content",
+          "text": ""
+        },
+        "evidenceCollections": [
+          "priceSources",
+          "visible",
+          "headings",
+          "meta",
+          "images",
+          "blocks"
+        ],
+        "titleWidth": "WIDTH_UNKNOWN",
+        "linksFromInput": [
+          [
+            "links:1",
+            "Zjistit více Alfa",
+            false
+          ],
+          [
+            "links:2",
+            "Přepnout Alfa",
+            true
+          ]
+        ],
+        "viewport": {
+          "dpr": 1,
+          "height": 900,
+          "width": 1048
+        },
+        "fields": [
+          [
+            "META.TEXT",
+            "Přehled Alfa",
+            "HAS_TEXT",
+            [
+              "e8"
+            ]
+          ],
+          [
+            "META.TEXT",
+            "Popis nabídky Alfa",
+            "HAS_TEXT",
+            [
+              "e9"
+            ]
+          ],
+          [
+            "HEADING.TEXT",
+            "Atlas Alfa",
+            "HAS_TEXT",
+            [
+              "e7"
+            ]
+          ],
+          [
+            "IMG.ALT_ATTRIBUTE",
+            "Signál Alfa",
+            "HAS_ALT",
+            [
+              "e13"
+            ]
+          ],
+          [
+            "IMG.ALT_ATTRIBUTE",
+            "Profil",
+            "HAS_ALT",
+            [
+              "e14",
+              "e15"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e16"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e18"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e20"
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "identicalReport": true,
+        "hash": "14884bbdf01541a6a680c251766ba587481331051e1ee1d6ee881cabfb1eb441"
+      }
+    },
+    "b": {
+      "input": "2cb4605fad893d38af9248d8cf695b623ead3640064b4a77b025898908e4d010",
+      "bytes": 21346,
+      "id": "uincqjrpahegrlxbjtcf",
+      "legacy": {
+        "hash": "a0377f357570166b1785337362ca0dc153bd4007c943c657dc9ccf6852233c9e",
+        "mutated": true,
+        "title": "Přehled Beta",
+        "missing": false,
+        "unique": 2,
+        "offers": [
+          [
+            "569",
+            "CZK",
+            "$.@graph[0].offers[0]"
+          ]
+        ],
+        "labels": [
+          "Alt: Signál Beta",
+          "Alt: Profil",
+          "Alt: Profil"
+        ],
+        "links": [
+          "Interní",
+          "Akce"
+        ]
+      },
+      "current": {
+        "version": "1.3.0",
+        "hash": "eebf70592c4282ffd4ba05344c112dec0f1a0a1d9241d70d034f0133e0072644",
+        "totals": {
+          "PASS": 20,
+          "FAIL": 3,
+          "UNKNOWN": 3,
+          "NOT_APPLICABLE": 3
+        },
+        "diagnostics": [],
+        "absentFromReport": [
+          "url",
+          "time",
+          "source",
+          "frames",
+          "version",
+          "snapshot",
+          "errors",
+          "redaction",
+          "nodes",
+          "meta",
+          "blocks",
+          "headings",
+          "links",
+          "images",
+          "missing",
+          "unique",
+          "visible",
+          "priceSources",
+          "hiddenTexts",
+          "answers"
+        ],
+        "references": 34,
+        "sections": {
+          "metadata": 10,
+          "headings": 5,
+          "images": 4,
+          "structuredData": 10,
+          "offers": 6
+        },
+        "partial": [],
+        "amountSources": [
+          {
+            "visibleId": "v1",
+            "source": "priceSources:1",
+            "amount": "562",
+            "currency": "CZK",
+            "role": "current",
+            "product": "Atlas Beta",
+            "period": "billing:1M",
+            "tax": "included",
+            "comparisons": [
+              {
+                "resultId": "r23",
+                "status": "FAIL",
+                "reason": "OFFER_MISMATCH",
+                "declared": "569",
+                "visible": "562"
+              }
+            ]
+          }
+        ],
+        "priceSummary": {
+          "version": "1.0",
+          "visible": 1,
+          "current": 1,
+          "read": 1,
+          "compared": 1,
+          "confirmed": 0,
+          "contradicted": 1,
+          "contradictions": [
+            {
+              "visibleIds": [
+                "v1"
+              ],
+              "resultIds": [
+                "r23"
+              ]
+            }
+          ],
+          "bySource": {
+            "structured": 1,
+            "faq": 0
+          }
+        },
+        "og": {
+          "value": "Sdílení Beta",
+          "evidenceId": "e17",
+          "via": "content",
+          "text": ""
+        },
+        "evidenceCollections": [
+          "priceSources",
+          "visible",
+          "headings",
+          "meta",
+          "images",
+          "blocks"
+        ],
+        "titleWidth": "WIDTH_UNKNOWN",
+        "linksFromInput": [
+          [
+            "links:1",
+            "Zjistit více Beta",
+            false
+          ],
+          [
+            "links:2",
+            "Přepnout Beta",
+            true
+          ]
+        ],
+        "viewport": {
+          "dpr": 1,
+          "height": 900,
+          "width": 1048
+        },
+        "fields": [
+          [
+            "META.TEXT",
+            "Přehled Beta",
+            "HAS_TEXT",
+            [
+              "e8"
+            ]
+          ],
+          [
+            "META.TEXT",
+            "Popis nabídky Beta",
+            "HAS_TEXT",
+            [
+              "e9"
+            ]
+          ],
+          [
+            "HEADING.TEXT",
+            "Atlas Beta",
+            "HAS_TEXT",
+            [
+              "e7"
+            ]
+          ],
+          [
+            "IMG.ALT_ATTRIBUTE",
+            "Signál Beta",
+            "HAS_ALT",
+            [
+              "e13"
+            ]
+          ],
+          [
+            "IMG.ALT_ATTRIBUTE",
+            "Profil",
+            "HAS_ALT",
+            [
+              "e14",
+              "e15"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e16"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e18"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e20"
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "identicalReport": true,
+        "hash": "eebf70592c4282ffd4ba05344c112dec0f1a0a1d9241d70d034f0133e0072644"
+      }
+    },
+    "changed": {
+      "input": "2511dbeba40c79f5757d091c277b8997c3297647eb4c68a87f65ee0852097096",
+      "bytes": 21406,
+      "id": "auwtzipsuksdtwzoyrsy",
+      "legacy": {
+        "hash": "ab78beaa9d0b091af8437e02451709b9e7c53f885235efddafde84312632f898",
+        "mutated": true,
+        "title": "Přehled Delta",
+        "missing": false,
+        "unique": 2,
+        "offers": [
+          [
+            "435",
+            "CZK",
+            "$.@graph[0].offers[0]"
+          ]
+        ],
+        "labels": [
+          "Alt: Signál Delta",
+          "Alt: Profil",
+          "Alt: Profil"
+        ],
+        "links": [
+          "Interní",
+          "Akce"
+        ]
+      },
+      "current": {
+        "version": "1.3.0",
+        "hash": "4e4dd97640416181537fd511401c707f52e53b417bd17c20355654456934fcc4",
+        "totals": {
+          "PASS": 20,
+          "FAIL": 3,
+          "UNKNOWN": 3,
+          "NOT_APPLICABLE": 3
+        },
+        "diagnostics": [],
+        "absentFromReport": [
+          "url",
+          "time",
+          "source",
+          "frames",
+          "version",
+          "snapshot",
+          "errors",
+          "redaction",
+          "nodes",
+          "meta",
+          "blocks",
+          "headings",
+          "links",
+          "images",
+          "missing",
+          "unique",
+          "visible",
+          "priceSources",
+          "hiddenTexts",
+          "answers"
+        ],
+        "references": 34,
+        "sections": {
+          "metadata": 10,
+          "headings": 5,
+          "images": 4,
+          "structuredData": 10,
+          "offers": 6
+        },
+        "partial": [],
+        "amountSources": [
+          {
+            "visibleId": "v1",
+            "source": "priceSources:1",
+            "amount": "428",
+            "currency": "CZK",
+            "role": "current",
+            "product": "Atlas Delta",
+            "period": "billing:1M",
+            "tax": "included",
+            "comparisons": [
+              {
+                "resultId": "r23",
+                "status": "FAIL",
+                "reason": "OFFER_MISMATCH",
+                "declared": "435",
+                "visible": "428"
+              }
+            ]
+          }
+        ],
+        "priceSummary": {
+          "version": "1.0",
+          "visible": 1,
+          "current": 1,
+          "read": 1,
+          "compared": 1,
+          "confirmed": 0,
+          "contradicted": 1,
+          "contradictions": [
+            {
+              "visibleIds": [
+                "v1"
+              ],
+              "resultIds": [
+                "r23"
+              ]
+            }
+          ],
+          "bySource": {
+            "structured": 1,
+            "faq": 0
+          }
+        },
+        "og": {
+          "value": "Sdílení Delta",
+          "evidenceId": "e17",
+          "via": "content",
+          "text": ""
+        },
+        "evidenceCollections": [
+          "priceSources",
+          "visible",
+          "headings",
+          "meta",
+          "images",
+          "blocks"
+        ],
+        "titleWidth": "WIDTH_UNKNOWN",
+        "linksFromInput": [
+          [
+            "links:1",
+            "Zjistit více Delta",
+            false
+          ],
+          [
+            "links:2",
+            "Přepnout Delta",
+            true
+          ]
+        ],
+        "viewport": {
+          "dpr": 1,
+          "height": 900,
+          "width": 1048
+        },
+        "fields": [
+          [
+            "META.TEXT",
+            "Přehled Delta",
+            "HAS_TEXT",
+            [
+              "e8"
+            ]
+          ],
+          [
+            "META.TEXT",
+            "Popis nabídky Delta",
+            "HAS_TEXT",
+            [
+              "e9"
+            ]
+          ],
+          [
+            "HEADING.TEXT",
+            "Atlas Delta",
+            "HAS_TEXT",
+            [
+              "e7"
+            ]
+          ],
+          [
+            "IMG.ALT_ATTRIBUTE",
+            "Signál Delta",
+            "HAS_ALT",
+            [
+              "e13"
+            ]
+          ],
+          [
+            "IMG.ALT_ATTRIBUTE",
+            "Profil",
+            "HAS_ALT",
+            [
+              "e14",
+              "e15"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e16"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e18"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e20"
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "identicalReport": true,
+        "hash": "4e4dd97640416181537fd511401c707f52e53b417bd17c20355654456934fcc4"
+      }
+    },
+    "c": {
+      "input": "a9f1b12f471dec8d82d24bb794d2d915d6759e587586fbb04fba6ee7e744688a",
+      "bytes": 21324,
+      "id": "bhkmuvvccgbsbaiaqlzj",
+      "legacy": {
+        "hash": "35a0160c061b176f0ca8d35f80c152537e8eec1cb1d7f0c50eac3b0634bb6f31",
+        "mutated": true,
+        "title": "Přehled Gama",
+        "missing": false,
+        "unique": 2,
+        "offers": [
+          [
+            "648",
+            "CZK",
+            "$.@graph[0].offers[0]"
+          ]
+        ],
+        "labels": [
+          "Alt: Signál Gama",
+          "Alt: Profil",
+          "Alt: Profil"
+        ],
+        "links": [
+          "Interní",
+          "Akce"
+        ]
+      },
+      "current": {
+        "version": "1.3.0",
+        "hash": "4fd8ddd62ad48017d9e21aaa81fa1185e31e2bd6c11504ab1a4747e6393b6399",
+        "totals": {
+          "PASS": 20,
+          "FAIL": 3,
+          "UNKNOWN": 3,
+          "NOT_APPLICABLE": 3
+        },
+        "diagnostics": [],
+        "absentFromReport": [
+          "url",
+          "time",
+          "source",
+          "frames",
+          "version",
+          "snapshot",
+          "errors",
+          "redaction",
+          "nodes",
+          "meta",
+          "blocks",
+          "headings",
+          "links",
+          "images",
+          "missing",
+          "unique",
+          "visible",
+          "priceSources",
+          "hiddenTexts",
+          "answers"
+        ],
+        "references": 34,
+        "sections": {
+          "metadata": 10,
+          "headings": 5,
+          "images": 4,
+          "structuredData": 10,
+          "offers": 6
+        },
+        "partial": [],
+        "amountSources": [
+          {
+            "visibleId": "v1",
+            "source": "priceSources:1",
+            "amount": "641",
+            "currency": "CZK",
+            "role": "current",
+            "product": "Atlas Gama",
+            "period": "billing:1M",
+            "tax": "included",
+            "comparisons": [
+              {
+                "resultId": "r23",
+                "status": "FAIL",
+                "reason": "OFFER_MISMATCH",
+                "declared": "648",
+                "visible": "641"
+              }
+            ]
+          }
+        ],
+        "priceSummary": {
+          "version": "1.0",
+          "visible": 1,
+          "current": 1,
+          "read": 1,
+          "compared": 1,
+          "confirmed": 0,
+          "contradicted": 1,
+          "contradictions": [
+            {
+              "visibleIds": [
+                "v1"
+              ],
+              "resultIds": [
+                "r23"
+              ]
+            }
+          ],
+          "bySource": {
+            "structured": 1,
+            "faq": 0
+          }
+        },
+        "og": {
+          "value": "Sdílení Gama",
+          "evidenceId": "e17",
+          "via": "content",
+          "text": ""
+        },
+        "evidenceCollections": [
+          "priceSources",
+          "visible",
+          "headings",
+          "meta",
+          "images",
+          "blocks"
+        ],
+        "titleWidth": "WIDTH_UNKNOWN",
+        "linksFromInput": [
+          [
+            "links:1",
+            "Zjistit více Gama",
+            false
+          ],
+          [
+            "links:2",
+            "Přepnout Gama",
+            true
+          ]
+        ],
+        "viewport": {
+          "dpr": 1,
+          "height": 900,
+          "width": 1048
+        },
+        "fields": [
+          [
+            "META.TEXT",
+            "Přehled Gama",
+            "HAS_TEXT",
+            [
+              "e8"
+            ]
+          ],
+          [
+            "META.TEXT",
+            "Popis nabídky Gama",
+            "HAS_TEXT",
+            [
+              "e9"
+            ]
+          ],
+          [
+            "HEADING.TEXT",
+            "Atlas Gama",
+            "HAS_TEXT",
+            [
+              "e7"
+            ]
+          ],
+          [
+            "IMG.ALT_ATTRIBUTE",
+            "Signál Gama",
+            "HAS_ALT",
+            [
+              "e13"
+            ]
+          ],
+          [
+            "IMG.ALT_ATTRIBUTE",
+            "Profil",
+            "HAS_ALT",
+            [
+              "e14",
+              "e15"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e16"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e18"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e20"
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "identicalReport": true,
+        "hash": "4fd8ddd62ad48017d9e21aaa81fa1185e31e2bd6c11504ab1a4747e6393b6399"
+      }
+    },
+    "narrow": {
+      "input": "2d2936b6818ed82bf6a7e391ee71ecd4c745f5c3fe0ef9314264b634ffd2d40c",
+      "bytes": 22390,
+      "id": "injlahyttcdiktvzgueb",
+      "legacy": {
+        "hash": "232d971f09afff105cf6c2b871b06486c62c92b0f8e5ae636f43ddcf5f42afa3",
+        "mutated": true,
+        "title": "Přehled Gama",
+        "missing": false,
+        "unique": 2,
+        "offers": [
+          [
+            "648",
+            "CZK",
+            "$.@graph[0].offers[0]"
+          ]
+        ],
+        "labels": [
+          "Alt: Signál Gama",
+          "Alt: Profil",
+          "Alt: Profil",
+          "Alt: Profil"
+        ],
+        "links": [
+          "Interní",
+          "Akce"
+        ]
+      },
+      "current": {
+        "version": "1.3.0",
+        "hash": "ded1831709cd76d3fa09fd39326e19ee968f6571647fd0d94991594d2e03a5e5",
+        "totals": {
+          "PASS": 20,
+          "FAIL": 3,
+          "UNKNOWN": 3,
+          "NOT_APPLICABLE": 3
+        },
+        "diagnostics": [],
+        "absentFromReport": [
+          "url",
+          "time",
+          "source",
+          "frames",
+          "version",
+          "snapshot",
+          "errors",
+          "redaction",
+          "nodes",
+          "meta",
+          "blocks",
+          "headings",
+          "links",
+          "images",
+          "missing",
+          "unique",
+          "visible",
+          "priceSources",
+          "hiddenTexts",
+          "answers"
+        ],
+        "references": 35,
+        "sections": {
+          "metadata": 10,
+          "headings": 5,
+          "images": 4,
+          "structuredData": 10,
+          "offers": 6
+        },
+        "partial": [],
+        "amountSources": [
+          {
+            "visibleId": "v1",
+            "source": "priceSources:1",
+            "amount": "641",
+            "currency": "CZK",
+            "role": "current",
+            "product": "Atlas Gama",
+            "period": "billing:1M",
+            "tax": "included",
+            "comparisons": [
+              {
+                "resultId": "r23",
+                "status": "FAIL",
+                "reason": "OFFER_MISMATCH",
+                "declared": "648",
+                "visible": "641"
+              }
+            ]
+          }
+        ],
+        "priceSummary": {
+          "version": "1.0",
+          "visible": 1,
+          "current": 1,
+          "read": 1,
+          "compared": 1,
+          "confirmed": 0,
+          "contradicted": 1,
+          "contradictions": [
+            {
+              "visibleIds": [
+                "v1"
+              ],
+              "resultIds": [
+                "r23"
+              ]
+            }
+          ],
+          "bySource": {
+            "structured": 1,
+            "faq": 0
+          }
+        },
+        "og": {
+          "value": "Sdílení Gama",
+          "evidenceId": "e18",
+          "via": "content",
+          "text": ""
+        },
+        "evidenceCollections": [
+          "priceSources",
+          "visible",
+          "headings",
+          "meta",
+          "images",
+          "blocks"
+        ],
+        "titleWidth": "WIDTH_UNKNOWN",
+        "linksFromInput": [
+          [
+            "links:1",
+            "Zjistit více Gama",
+            false
+          ],
+          [
+            "links:2",
+            "Přepnout Gama",
+            true
+          ]
+        ],
+        "viewport": {
+          "dpr": 1,
+          "height": 844,
+          "width": 390
+        },
+        "fields": [
+          [
+            "META.TEXT",
+            "Přehled Gama",
+            "HAS_TEXT",
+            [
+              "e8"
+            ]
+          ],
+          [
+            "META.TEXT",
+            "Popis nabídky Gama",
+            "HAS_TEXT",
+            [
+              "e9"
+            ]
+          ],
+          [
+            "HEADING.TEXT",
+            "Atlas Gama",
+            "HAS_TEXT",
+            [
+              "e7"
+            ]
+          ],
+          [
+            "IMG.ALT_ATTRIBUTE",
+            "Signál Gama",
+            "HAS_ALT",
+            [
+              "e13"
+            ]
+          ],
+          [
+            "IMG.ALT_ATTRIBUTE",
+            "Profil",
+            "HAS_ALT",
+            [
+              "e14",
+              "e15",
+              "e16"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e17"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e19"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "READABLE",
+            [
+              "e21"
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "identicalReport": true,
+        "hash": "ded1831709cd76d3fa09fd39326e19ee968f6571647fd0d94991594d2e03a5e5"
+      }
+    },
+    "broken": {
+      "input": "1ad21fd73f0750cd916087be3bc86961019e552feb458592fa11b4fb4743f367",
+      "bytes": 8241,
+      "id": "smormxulxjnfsllavuyq",
+      "legacy": {
+        "hash": "b77893707a3fc6118c458a8b30fde0a9ccd242c029f1199b5643f1f40981f91c",
+        "mutated": true,
+        "title": "Kopie",
+        "missing": true,
+        "unique": 1,
+        "offers": [],
+        "labels": [
+          "Chybí alt",
+          "Prázdný alt – zkontrolovat"
+        ],
+        "links": [
+          "Prázdný odkaz"
+        ]
+      },
+      "current": {
+        "version": "1.3.0",
+        "hash": "4e1da934bccc56dcf9927c892572d534065c402a89e2a4b6471727fb8c285dda",
+        "totals": {
+          "PASS": 7,
+          "FAIL": 7,
+          "UNKNOWN": 5,
+          "NOT_APPLICABLE": 9
+        },
+        "diagnostics": [
+          "INVALID_JSON_OMITTED"
+        ],
+        "absentFromReport": [
+          "url",
+          "time",
+          "source",
+          "frames",
+          "version",
+          "snapshot",
+          "errors",
+          "redaction",
+          "nodes",
+          "meta",
+          "blocks",
+          "headings",
+          "links",
+          "images",
+          "missing",
+          "unique",
+          "visible",
+          "priceSources",
+          "hiddenTexts",
+          "answers"
+        ],
+        "references": 13,
+        "sections": {
+          "metadata": 16,
+          "headings": 6,
+          "images": 4,
+          "structuredData": 2
+        },
+        "partial": [
+          "blocks"
+        ],
+        "amountSources": [],
+        "priceSummary": {
+          "version": "1.0",
+          "visible": 0,
+          "current": 0,
+          "read": 0,
+          "compared": 0,
+          "confirmed": 0,
+          "contradicted": 0,
+          "contradictions": [],
+          "bySource": {
+            "structured": 0,
+            "faq": 0
+          }
+        },
+        "evidenceCollections": [
+          "meta",
+          "headings",
+          "images",
+          "blocks"
+        ],
+        "titleWidth": "WIDTH_UNKNOWN",
+        "linksFromInput": [
+          [
+            "links:1",
+            "Prázdný",
+            false
+          ]
+        ],
+        "viewport": {
+          "dpr": 1,
+          "height": 900,
+          "width": 1048
+        },
+        "fields": [
+          [
+            "META.TEXT",
+            "Kopie",
+            "HAS_TEXT",
+            [
+              "e1"
+            ]
+          ],
+          [
+            "META.TEXT",
+            "Kopie",
+            "HAS_TEXT",
+            [
+              "e2"
+            ]
+          ],
+          [
+            "META.TEXT",
+            null,
+            "MISSING_CONTENT",
+            [
+              "e3"
+            ]
+          ],
+          [
+            "META.TEXT",
+            "",
+            "EMPTY_TEXT",
+            [
+              "e4"
+            ]
+          ],
+          [
+            "HEADING.TEXT",
+            "Úvod",
+            "HAS_TEXT",
+            [
+              "e6"
+            ]
+          ],
+          [
+            "HEADING.TEXT",
+            "Konec",
+            "HAS_TEXT",
+            [
+              "e8"
+            ]
+          ],
+          [
+            "IMG.ALT_ATTRIBUTE",
+            null,
+            "MISSING_ALT",
+            [
+              "e10"
+            ]
+          ],
+          [
+            "IMG.ALT_ATTRIBUTE",
+            "",
+            "HAS_ALT",
+            [
+              "e11"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "INVALID_JSON_OMITTED",
+            [
+              "e12"
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "identicalReport": true,
+        "hash": "4e1da934bccc56dcf9927c892572d534065c402a89e2a4b6471727fb8c285dda"
+      }
+    },
+    "empty": {
+      "input": "b9c99efebde9e7ad4f5aa5c5d8d64a40a0379fc7219b0270df658ea4ad388a5b",
+      "bytes": 1713,
+      "id": "bkoqmeldrekuxvcadxfs",
+      "legacy": {
+        "hash": "d4d9df5118f3b87b85b521d3663780edc0c204b4d277d0fa2e5a00e5adc8e536",
+        "mutated": true,
+        "title": null,
+        "missing": true,
+        "unique": 0,
+        "offers": [],
+        "labels": [],
+        "links": []
+      },
+      "current": {
+        "version": "1.3.0",
+        "hash": "82c996fa72bc92ac4828d53d5bee51742a908c08cf05ff2e43a62b0c107edb44",
+        "totals": {
+          "PASS": 0,
+          "FAIL": 3,
+          "UNKNOWN": 0,
+          "NOT_APPLICABLE": 9
+        },
+        "diagnostics": [],
+        "absentFromReport": [
+          "url",
+          "time",
+          "source",
+          "frames",
+          "version",
+          "snapshot",
+          "errors",
+          "redaction",
+          "nodes",
+          "meta",
+          "blocks",
+          "headings",
+          "links",
+          "images",
+          "missing",
+          "unique",
+          "visible",
+          "priceSources",
+          "hiddenTexts",
+          "answers"
+        ],
+        "references": 4,
+        "sections": {
+          "metadata": 8,
+          "headings": 2,
+          "structuredData": 2
+        },
+        "partial": [],
+        "amountSources": [],
+        "priceSummary": {
+          "version": "1.0",
+          "visible": 0,
+          "current": 0,
+          "read": 0,
+          "compared": 0,
+          "confirmed": 0,
+          "contradicted": 0,
+          "contradictions": [],
+          "bySource": {
+            "structured": 0,
+            "faq": 0
+          }
+        },
+        "evidenceCollections": [
+          "meta",
+          "headings",
+          "blocks"
+        ],
+        "titleWidth": "NO_ELEMENT",
+        "linksFromInput": [],
+        "viewport": {
+          "dpr": 1,
+          "height": 900,
+          "width": 1048
+        },
+        "fields": [
+          [
+            "META.TEXT",
+            null,
+            "NO_ELEMENT",
+            [
+              "e1"
+            ]
+          ],
+          [
+            "META.TEXT",
+            null,
+            "NO_ELEMENT",
+            [
+              "e2"
+            ]
+          ],
+          [
+            "SD.READABLE",
+            null,
+            "NO_DECLARATION",
+            [
+              "e4"
+            ]
+          ]
+        ]
+      },
+      "candidate": {
+        "identicalReport": true,
+        "hash": "82c996fa72bc92ac4828d53d5bee51742a908c08cf05ff2e43a62b0c107edb44"
+      }
+    }
+  },
+  "errors": {
+    "current": [
+      {
+        "code": "UNSUPPORTED_INPUT",
+        "status": "rejected",
+        "results": 0
+      },
+      {
+        "code": "MISSING_COLLECTION",
+        "group": "links",
+        "status": "partial",
+        "results": 29
+      },
+      {
+        "code": "INVALID_OCCURRENCE",
+        "group": "headings",
+        "status": "partial",
+        "results": 28
+      },
+      {
+        "code": "COLLECTOR_ERROR",
+        "group": "images",
+        "status": "partial",
+        "results": 29
+      },
+      {
+        "code": "DOCUMENT_LOADING",
+        "group": "meta",
+        "status": "partial",
+        "results": 29
+      }
+    ],
+    "candidate": [
+      {
+        "code": "UNSUPPORTED_INPUT",
+        "status": "rejected",
+        "results": 0
+      },
+      {
+        "code": "MISSING_COLLECTION",
+        "group": "links",
+        "status": "partial",
+        "results": 29
+      },
+      {
+        "code": "INVALID_OCCURRENCE",
+        "group": "headings",
+        "status": "partial",
+        "results": 28
+      },
+      {
+        "code": "COLLECTOR_ERROR",
+        "group": "images",
+        "status": "partial",
+        "results": 29
+      },
+      {
+        "code": "DOCUMENT_LOADING",
+        "group": "meta",
+        "status": "partial",
+        "results": 29
+      }
+    ]
+  },
+  "rejected": [
+    "legacy-as-report",
+    "previous-snapshot",
+    "wrong-document",
+    "orphan-proof",
+    "orphan-source"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "candidate": {
+    "version": "1.2.0",
+    "commit": "3fed0475039405519f9ffabd759574a4897ff936",
+    "dirty": false,
+    "analyzerHash": "e8e4b17900204694e854c29d8e01cdf2d1ba48b0a4010df84cca25477b00ffbf"
+  },
+  "source": {
+    "a": {
+      "input": "b08ee0ecb5d89332f48629eedd736d8c46c00fbbe9b4101087c1cbce51ad9b1b",
+      "current": "14884bbdf01541a6a680c251766ba587481331051e1ee1d6ee881cabfb1eb441",
+      "candidate": "b2382a532c574eb0642132f2466683913060b929785c376e3b282022d020b019"
+    },
+    "b": {
+      "input": "2cb4605fad893d38af9248d8cf695b623ead3640064b4a77b025898908e4d010",
+      "current": "eebf70592c4282ffd4ba05344c112dec0f1a0a1d9241d70d034f0133e0072644",
+      "candidate": "33cdd2577699d08f6d8cabc1303bcf32bbd8ccb2870205bbb36967de8f55c123"
+    },
+    "changed": {
+      "input": "2511dbeba40c79f5757d091c277b8997c3297647eb4c68a87f65ee0852097096",
+      "current": "4e4dd97640416181537fd511401c707f52e53b417bd17c20355654456934fcc4",
+      "candidate": "a3c8ee938cb4a8d973f0131c51846c39d86562aaf4b4692eade44d3988cd8fd9"
+    },
+    "c": {
+      "input": "a9f1b12f471dec8d82d24bb794d2d915d6759e587586fbb04fba6ee7e744688a",
+      "current": "4fd8ddd62ad48017d9e21aaa81fa1185e31e2bd6c11504ab1a4747e6393b6399",
+      "candidate": "0b9af7e4a2ce5b928ccce0d9ec1b81773974efb9bbdb21e52b75144e73d62ff0"
+    },
+    "narrow": {
+      "input": "2d2936b6818ed82bf6a7e391ee71ecd4c745f5c3fe0ef9314264b634ffd2d40c",
+      "current": "ded1831709cd76d3fa09fd39326e19ee968f6571647fd0d94991594d2e03a5e5",
+      "candidate": "6d189d8c44430bd458bf327e269bd190c53fcc8b936a7dcfc833ca6d9d312119"
+    },
+    "broken": {
+      "input": "1ad21fd73f0750cd916087be3bc86961019e552feb458592fa11b4fb4743f367",
+      "current": "4e1da934bccc56dcf9927c892572d534065c402a89e2a4b6471727fb8c285dda",
+      "candidate": "94012bb6768b1e2295e6aa56406f5e13d6e0cd9c21e7e816b8f2f0cc6ed36f6a"
+    },
+    "empty": {
+      "input": "b9c99efebde9e7ad4f5aa5c5d8d64a40a0379fc7219b0270df658ea4ad388a5b",
+      "current": "82c996fa72bc92ac4828d53d5bee51742a908c08cf05ff2e43a62b0c107edb44",
+      "candidate": "06eb6b715052136e08c422d58ef1368d9539ce3a4357dfeecd4ea38e612f00dd"
+    }
+  },
+  "zip": {
+    "a": {
+      "input": "d7273b45b71cd5e70a4330809db6f84a274a8010b191c6876dc5704ab1b0fb7b",
+      "current": "87d30d699aedb0e1ba300fd33ca74af36493bc796eeabfeca773ebdcf1ef5e6a",
+      "candidate": "938a6c5eab87163effcab0408712014941412ac742852baedf3c34b78a783a8d"
+    },
+    "b": {
+      "input": "6100d4316034b24bb232cbdc8a6e4f079f73425571ecd12be4cf3feb84865534",
+      "current": "b435929d3fce4e0b4442c0220f16ad380f2a6cdd1972f493f2b6f3b689e2c80f",
+      "candidate": "48c992e6a3470ec36d91d47f070d2fddcc868b0f958bc2c0bae41846afed1e41"
+    },
+    "changed": {
+      "input": "e738a1446b4c0b137a97f5e90813d69c1a45a9cb4dbd8d93930447203165e07b",
+      "current": "5c214915ae5ca21dbff6ca25cd3342bb87b4989cca2fc4f357b260135f8e1f21",
+      "candidate": "3ad87209f0d33a332789722778709b6704dc44c5aba17db723806a16ab94e0ae"
+    },
+    "c": {
+      "input": "42d8697eeac8349540ac7beaef2c6dcbd78238c6b979565aa8fea709f91c2ceb",
+      "current": "22c13f3e6e09b75d1430a80e29238c959cefc41fd9b8f59a48fecb250b366f70",
+      "candidate": "811615fb6981973c7e9f3cd0ef4eaddce3d3cb825b7dcae0948f1d8d1fd19268"
+    },
+    "narrow": {
+      "input": "86a537f0e5477dae3b5d2ddf4dcb67cffd4d10ec5566c34550b03e0881b14350",
+      "current": "9ce738fdc0a66e52260df52361cd00608ecd1f3e8bdc4420a0685e96f3e2eb97",
+      "candidate": "c4d2bbabeae8285f45cdc7f55eaaf5fe870b08ef212c18b29315e6ede5fa633b"
+    },
+    "broken": {
+      "input": "990d3d81026a52dc0f6f6992bcf41c171cda4bb0dcc494a9897dbb5951a7121c",
+      "current": "03ee2187a67d8831cdd88089353af3666952fff3e09816cfb247a54f9bf4ba6a",
+      "candidate": "303314be5bd0411808f98107e8efca7eca360deffef26eaa771659494b12a1d0"
+    },
+    "empty": {
+      "input": "c7990d634e49aa68ca00e05ffd8a72c8477e15bad72bffd316194967d1749497",
+      "current": "b420cb153d4d0a51a180a08fe4c159ad6cf7c39e2a791af42236d04b63f90e7f",
+      "candidate": "57557f9c59e9acf003ae248cd5ead1505441c5b4979c6cec58da98ec2855500c"
+    }
+  }
+}
