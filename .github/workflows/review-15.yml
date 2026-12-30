@@ -1,4 +1,4 @@
-name: AXO 15 extension in Chrome
+name: AXO 15 public control inventory
 on:
   push:
     branches: [codex/review-15-4bf61ec]
@@ -24,41 +24,4 @@ jobs:
           unzip -q /tmp/cft.zip -d /tmp/
           export AXO_CHROMIUM=/tmp/chrome-linux64/chrome
           "$AXO_CHROMIUM" --version
-          node reviews/issue-15-4bf61ec/chrome.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: safe-chrome
-          path: out/
-          retention-days: 3
-          if-no-files-found: error
-  record:
-    needs: views
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: codex/review-15-4bf61ec
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: safe-chrome
-          merge-multiple: true
-          path: /tmp/safe
-      - run: |
-          dest=reviews/issue-15-4bf61ec/evidence
-          mkdir -p "$dest"
-          jq -e '.checks|length>0' /tmp/safe/chrome.json >/dev/null
-          cp /tmp/safe/chrome.json "$dest/"
-          git add -- "$dest/chrome.json"
-          for image in /tmp/safe/*.png; do
-            test -f "$image" || continue
-            base=$(basename "$image")
-            [[ "$base" =~ ^(status|panel|tabs)-[0-9]+\.png$ ]] || exit 1
-            cp "$image" "$dest/$base"
-            git add -- "$dest/$base"
-          done
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Review 15: public extension evidence, run $GITHUB_RUN_ID"
-          git push origin HEAD:refs/heads/codex/review-15-4bf61ec
+          node reviews/issue-15-4bf61ec/forms.mjs
