@@ -1,0 +1,623 @@
+[
+  {
+    "id": "answer-pair-false-1",
+    "fixture": "<!doctype html><meta charset=\"utf-8\"><title>Kontrola</title><main><h1>Nabídka</h1><div class=\"d3-tariff\"><h3>Laguna</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>462 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH</p></div></div></div></div></div><div class=\"d3-tariff\"><h3>Pobřeží</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>321 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH</p></div></div></div></div></div><div class=\"d3-faq\"><div class=\"d3-faq__question\"><button aria-controls=\"a\" aria-expanded=\"false\">Kolik stojí tarify?</button><div id=\"a\" hidden><p>Cena platí od 1. 2. 2027.</p><p>Pobřeží – 322 Kč měsíčně</p><p>Od 1. 4. 2027 platí nová cena:</p><p>Laguna – 463 Kč měsíčně</p></div></div></div></main>",
+    "text": [
+      "Laguna\n462 Kč / měsíc\n\nsamostatně s DPH",
+      "462 Kč / měsíc\n\nsamostatně s DPH",
+      "462 Kč / měsíc",
+      "Pobřeží\n321 Kč / měsíc\n\nsamostatně s DPH",
+      "321 Kč / měsíc\n\nsamostatně s DPH",
+      "321 Kč / měsíc",
+      "Cena platí od 1. 2. 2027.Pobřeží – 322 Kč měsíčněOd 1. 4. 2027 platí nová cena:Laguna – 463 Kč měsíčně",
+      "Pobřeží – 322 Kč měsíčně",
+      "Laguna – 463 Kč měsíčně"
+    ],
+    "prices": [
+      [
+        "462",
+        null,
+        null,
+        "in-viewport"
+      ],
+      [
+        "321",
+        null,
+        null,
+        "in-viewport"
+      ],
+      [
+        "322",
+        null,
+        null,
+        "collapsed"
+      ],
+      [
+        "463",
+        null,
+        null,
+        "collapsed"
+      ]
+    ],
+    "sample": [
+      {
+        "at": "2027-01-31T22:59:59.999Z",
+        "contradicted": 1,
+        "verdicts": [
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "STATED_PRICE",
+            "status": "FAIL",
+            "explanation": "Cena uvedená v odpovědi na stránce se liší od ceny viditelné v nabídce. Platí cena z nabídky.",
+            "productName": "Laguna",
+            "place": "Laguna – 463 Kč měsíčně",
+            "time": null,
+            "limits": []
+          },
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "ANNOUNCED_PRICE",
+            "status": "NOT_APPLICABLE",
+            "explanation": "Odpověď oznamuje cenu, která teprve začne platit.",
+            "productName": "Pobřeží",
+            "place": "Pobřeží – 322 Kč měsíčně",
+            "validFrom": "2027-02-01",
+            "time": null,
+            "limits": []
+          }
+        ]
+      },
+      {
+        "at": "2027-01-31T23:00:00.000Z",
+        "contradicted": 2,
+        "verdicts": [
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "STATED_PRICE",
+            "status": "FAIL",
+            "explanation": "Cena uvedená v odpovědi na stránce se liší od ceny viditelné v nabídce. Platí cena z nabídky.",
+            "productName": "Laguna",
+            "place": "Laguna – 463 Kč měsíčně",
+            "time": null,
+            "limits": []
+          },
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "STATED_PRICE",
+            "status": "FAIL",
+            "explanation": "Cena uvedená v odpovědi na stránce se liší od ceny viditelné v nabídce. Platí cena z nabídky.",
+            "productName": "Pobřeží",
+            "place": "Pobřeží – 322 Kč měsíčně",
+            "validFrom": "2027-02-01",
+            "time": null,
+            "limits": []
+          }
+        ]
+      },
+      {
+        "at": "2027-03-31T22:00:00.000Z",
+        "contradicted": 2,
+        "verdicts": [
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "STATED_PRICE",
+            "status": "FAIL",
+            "explanation": "Cena uvedená v odpovědi na stránce se liší od ceny viditelné v nabídce. Platí cena z nabídky.",
+            "productName": "Laguna",
+            "place": "Laguna – 463 Kč měsíčně",
+            "time": null,
+            "limits": []
+          },
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "STATED_PRICE",
+            "status": "FAIL",
+            "explanation": "Cena uvedená v odpovědi na stránce se liší od ceny viditelné v nabídce. Platí cena z nabídky.",
+            "productName": "Pobřeží",
+            "place": "Pobřeží – 322 Kč měsíčně",
+            "validFrom": "2027-02-01",
+            "time": null,
+            "limits": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "answer-split-false-1",
+    "fixture": "<!doctype html><meta charset=\"utf-8\"><title>Kontrola</title><main><h1>Nabídka</h1><div class=\"d3-tariff\"><h3>Laguna</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>462 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH</p></div></div></div></div></div><div class=\"d3-tariff\"><h3>Pobřeží</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>321 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH</p></div></div></div></div></div><div class=\"d3-faq\"><div class=\"d3-faq__question\"><button aria-controls=\"a\" aria-expanded=\"false\">Kolik stojí tarify?</button><div id=\"a\" hidden><p>Cena platí od 1. 2. 2027.</p><p>Pobřeží – 322 Kč měsíčně</p>\n<p>Od 1. 4. 2027 platí nová cena:</p><p>Laguna – 463 Kč měsíčně</p></div></div></div></main>",
+    "text": [
+      "Laguna\n462 Kč / měsíc\n\nsamostatně s DPH",
+      "462 Kč / měsíc\n\nsamostatně s DPH",
+      "462 Kč / měsíc",
+      "Pobřeží\n321 Kč / měsíc\n\nsamostatně s DPH",
+      "321 Kč / měsíc\n\nsamostatně s DPH",
+      "321 Kč / měsíc",
+      "Cena platí od 1. 2. 2027.Pobřeží – 322 Kč měsíčně\nOd 1. 4. 2027 platí nová cena:Laguna – 463 Kč měsíčně",
+      "Pobřeží – 322 Kč měsíčně",
+      "Laguna – 463 Kč měsíčně"
+    ],
+    "prices": [
+      [
+        "462",
+        null,
+        null,
+        "in-viewport"
+      ],
+      [
+        "321",
+        null,
+        null,
+        "in-viewport"
+      ],
+      [
+        "322",
+        null,
+        null,
+        "collapsed"
+      ],
+      [
+        "463",
+        null,
+        null,
+        "collapsed"
+      ]
+    ],
+    "sample": [
+      {
+        "at": "2027-01-31T22:59:59.999Z",
+        "contradicted": 0,
+        "verdicts": [
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "ANNOUNCED_PRICE",
+            "status": "NOT_APPLICABLE",
+            "explanation": "Odpověď oznamuje cenu, která teprve začne platit.",
+            "productName": "Laguna",
+            "place": "Laguna – 463 Kč měsíčně",
+            "validFrom": "2027-04-01",
+            "time": null,
+            "limits": []
+          },
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "ANNOUNCED_PRICE",
+            "status": "NOT_APPLICABLE",
+            "explanation": "Odpověď oznamuje cenu, která teprve začne platit.",
+            "productName": "Pobřeží",
+            "place": "Pobřeží – 322 Kč měsíčně",
+            "validFrom": "2027-02-01",
+            "time": null,
+            "limits": []
+          }
+        ]
+      },
+      {
+        "at": "2027-01-31T23:00:00.000Z",
+        "contradicted": 1,
+        "verdicts": [
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "ANNOUNCED_PRICE",
+            "status": "NOT_APPLICABLE",
+            "explanation": "Odpověď oznamuje cenu, která teprve začne platit.",
+            "productName": "Laguna",
+            "place": "Laguna – 463 Kč měsíčně",
+            "validFrom": "2027-04-01",
+            "time": null,
+            "limits": []
+          },
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "STATED_PRICE",
+            "status": "FAIL",
+            "explanation": "Cena uvedená v odpovědi na stránce se liší od ceny viditelné v nabídce. Platí cena z nabídky.",
+            "productName": "Pobřeží",
+            "place": "Pobřeží – 322 Kč měsíčně",
+            "validFrom": "2027-02-01",
+            "time": null,
+            "limits": []
+          }
+        ]
+      },
+      {
+        "at": "2027-03-31T22:00:00.000Z",
+        "contradicted": 2,
+        "verdicts": [
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "STATED_PRICE",
+            "status": "FAIL",
+            "explanation": "Cena uvedená v odpovědi na stránce se liší od ceny viditelné v nabídce. Platí cena z nabídky.",
+            "productName": "Laguna",
+            "place": "Laguna – 463 Kč měsíčně",
+            "validFrom": "2027-04-01",
+            "time": null,
+            "limits": []
+          },
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "STATED_PRICE",
+            "status": "FAIL",
+            "explanation": "Cena uvedená v odpovědi na stránce se liší od ceny viditelné v nabídce. Platí cena z nabídky.",
+            "productName": "Pobřeží",
+            "place": "Pobřeží – 322 Kč měsíčně",
+            "validFrom": "2027-02-01",
+            "time": null,
+            "limits": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "answer-vague-false-1",
+    "fixture": "<!doctype html><meta charset=\"utf-8\"><title>Kontrola</title><main><h1>Nabídka</h1><div class=\"d3-tariff\"><h3>Laguna</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>462 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH</p></div></div></div></div></div><div class=\"d3-tariff\"><h3>Pobřeží</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>321 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH</p></div></div></div></div></div><div class=\"d3-faq\"><div class=\"d3-faq__question\"><button aria-controls=\"a\" aria-expanded=\"false\">Kolik stojí tarify?</button><div id=\"a\" hidden><p>Cena platí od února 2027.</p><p>Laguna – 463 Kč měsíčně</p></div></div></div></main>",
+    "text": [
+      "Laguna\n462 Kč / měsíc\n\nsamostatně s DPH",
+      "462 Kč / měsíc\n\nsamostatně s DPH",
+      "462 Kč / měsíc",
+      "Pobřeží\n321 Kč / měsíc\n\nsamostatně s DPH",
+      "321 Kč / měsíc\n\nsamostatně s DPH",
+      "321 Kč / měsíc",
+      "Cena platí od února 2027.Laguna – 463 Kč měsíčně",
+      "Laguna – 463 Kč měsíčně"
+    ],
+    "prices": [
+      [
+        "462",
+        null,
+        null,
+        "in-viewport"
+      ],
+      [
+        "321",
+        null,
+        null,
+        "in-viewport"
+      ],
+      [
+        "463",
+        null,
+        null,
+        "collapsed"
+      ]
+    ],
+    "sample": [
+      {
+        "at": "2027-01-31T22:59:59.999Z",
+        "contradicted": 1,
+        "verdicts": [
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "STATED_PRICE",
+            "status": "FAIL",
+            "explanation": "Cena uvedená v odpovědi na stránce se liší od ceny viditelné v nabídce. Platí cena z nabídky.",
+            "productName": "Laguna",
+            "place": "Laguna – 463 Kč měsíčně",
+            "time": null,
+            "limits": []
+          }
+        ]
+      },
+      {
+        "at": "2027-01-31T23:00:00.000Z",
+        "contradicted": 1,
+        "verdicts": [
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "STATED_PRICE",
+            "status": "FAIL",
+            "explanation": "Cena uvedená v odpovědi na stránce se liší od ceny viditelné v nabídce. Platí cena z nabídky.",
+            "productName": "Laguna",
+            "place": "Laguna – 463 Kč měsíčně",
+            "time": null,
+            "limits": []
+          }
+        ]
+      },
+      {
+        "at": "2027-03-31T22:00:00.000Z",
+        "contradicted": 1,
+        "verdicts": [
+          {
+            "ruleId": "PRICE.STATED",
+            "reasonCode": "STATED_PRICE",
+            "status": "FAIL",
+            "explanation": "Cena uvedená v odpovědi na stránce se liší od ceny viditelné v nabídce. Platí cena z nabídky.",
+            "productName": "Laguna",
+            "place": "Laguna – 463 Kč měsíčně",
+            "time": null,
+            "limits": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mark-true-1",
+    "fixture": "<!doctype html><meta charset=\"utf-8\"><title>Kontrola</title><main><h1>Nabídka</h1><div class=\"d3-tariff\"><h3>Laguna</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><s>591 Kč</s> <strong>462 Kč</strong><div><p>na 12 měsíců</p></div></div></div></div></div><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Laguna\",\"offers\":[{\"@type\":\"Offer\",\"price\":\"591\",\"priceCurrency\":\"CZK\",\"name\":\"Laguna – běžná cena\"},{\"@type\":\"Offer\",\"price\":\"463\",\"priceCurrency\":\"CZK\",\"name\":\"Laguna – akční cena na 12 měsíců (sleva z ceny 591 Kč)\"}]}</script></main>",
+    "text": [
+      "Laguna\n591 Kč 462 Kč\n\nna 12 měsíců",
+      "591 Kč 462 Kč\n\nna 12 měsíců",
+      "462 Kč"
+    ],
+    "prices": [
+      [
+        "591",
+        null,
+        null,
+        "in-viewport"
+      ],
+      [
+        "462",
+        null,
+        null,
+        "in-viewport"
+      ]
+    ],
+    "sample": [
+      {
+        "at": "2027-01-31T23:00:00.000Z",
+        "contradicted": 0,
+        "verdicts": [
+          {
+            "ruleId": "OFFER.AMOUNT",
+            "reasonCode": "OFFER_MATCH",
+            "status": "PASS",
+            "explanation": "Částka odpovídá HTML.",
+            "productName": "Laguna",
+            "period": "",
+            "label": "",
+            "role": "regular",
+            "basis": "struck/old-price",
+            "paired": true,
+            "resolution": "price-roles",
+            "time": null,
+            "limits": []
+          },
+          {
+            "ruleId": "OFFER.AMOUNT",
+            "reasonCode": "MISSING_OFFER_PERIOD",
+            "status": "UNKNOWN",
+            "explanation": "Na obou stranách není doloženo stejné období pro porovnání ceny. Období neuvádí karta, druhá strana uvádí „akční cena na 12 měsíců (sleva z ceny 591 Kč)“.",
+            "productName": "Laguna",
+            "period": "",
+            "label": "",
+            "role": "promotional",
+            "basis": "emphasis-with-old-price",
+            "paired": false,
+            "resolution": "price-roles",
+            "time": null,
+            "limits": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mark-false-1",
+    "fixture": "<!doctype html><meta charset=\"utf-8\"><title>Kontrola</title><main><h1>Nabídka</h1><div class=\"d3-tariff\"><h3>Laguna</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div><s>591 Kč</s> <strong>462 Kč</strong><div><p>na 12 měsíců</p></div></div></div></div></div><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Laguna\",\"offers\":[{\"@type\":\"Offer\",\"price\":\"591\",\"priceCurrency\":\"CZK\",\"name\":\"Laguna – běžná cena\"},{\"@type\":\"Offer\",\"price\":\"463\",\"priceCurrency\":\"CZK\",\"name\":\"Laguna – akční cena na 12 měsíců (sleva z ceny 591 Kč)\"}]}</script></main>",
+    "text": [
+      "Laguna\n591 Kč 462 Kč\n\nna 12 měsíců",
+      "591 Kč 462 Kč\n\nna 12 měsíců",
+      "462 Kč"
+    ],
+    "prices": [
+      [
+        "591",
+        null,
+        null,
+        "in-viewport"
+      ],
+      [
+        "462",
+        null,
+        null,
+        "in-viewport"
+      ]
+    ],
+    "sample": [
+      {
+        "at": "2027-01-31T23:00:00.000Z",
+        "contradicted": 1,
+        "verdicts": [
+          {
+            "ruleId": "OFFER.AMOUNT",
+            "reasonCode": "OFFER_MATCH",
+            "status": "PASS",
+            "explanation": "Částka odpovídá HTML.",
+            "productName": "Laguna",
+            "period": "na 12 měsíců",
+            "label": "",
+            "role": "regular",
+            "basis": "struck/old-price",
+            "paired": true,
+            "resolution": "price-roles",
+            "time": null,
+            "limits": []
+          },
+          {
+            "ruleId": "OFFER.AMOUNT",
+            "reasonCode": "OFFER_MISMATCH",
+            "status": "FAIL",
+            "explanation": "Částka ve strukturovaných datech se liší od HTML. Ověřte aktuálnost údaje.",
+            "productName": "Laguna",
+            "period": "na 12 měsíců",
+            "label": "",
+            "role": "promotional",
+            "basis": "beside-old-price",
+            "paired": true,
+            "resolution": "price-roles",
+            "time": null,
+            "limits": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "conflictExact-1",
+    "fixture": "<!doctype html><meta charset=\"utf-8\"><title>Kontrola</title><main><h1>Nabídka</h1><div class=\"d3-tariff\"><h3>Laguna</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>462 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH</p></div></div></div></div></div><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Laguna\",\"offers\":[{\"@type\":\"Offer\",\"price\":\"463\",\"priceCurrency\":\"CZK\",\"name\":\"měsíčně\",\"validFrom\":\"2027-02-01T10:00:00+01:00\",\"description\":\"Cena platí od 2027-02-01T00:00:00+01:00.\"}]}</script></main>",
+    "text": [
+      "Laguna\n462 Kč / měsíc\n\nsamostatně s DPH",
+      "462 Kč / měsíc\n\nsamostatně s DPH",
+      "462 Kč / měsíc"
+    ],
+    "prices": [
+      [
+        "462",
+        null,
+        null,
+        "in-viewport"
+      ]
+    ],
+    "sample": [
+      {
+        "at": "2027-02-01T11:00:00Z",
+        "contradicted": 1,
+        "verdicts": [
+          {
+            "ruleId": "OFFER.AMOUNT",
+            "reasonCode": "OFFER_MISMATCH",
+            "status": "FAIL",
+            "explanation": "Částka ve strukturovaných datech se liší od HTML. Ověřte aktuálnost údaje.",
+            "productName": "Laguna",
+            "period": "",
+            "label": "samostatně s DPH",
+            "role": "unknown",
+            "basis": null,
+            "paired": true,
+            "resolution": "explicit-context",
+            "time": "ACTIVE",
+            "limits": [
+              [
+                "validFrom",
+                "start",
+                "2027-02-01T10:00:00+01:00",
+                "2027-02-01T09:00:00.000Z",
+                true
+              ],
+              [
+                "description",
+                "start",
+                "2027-02-01t00:00:00+01:00",
+                "2027-01-31T23:00:00.000Z",
+                true
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seats-other-1",
+    "fixture": "<!doctype html><meta charset=\"utf-8\"><title>Kontrola</title><main><h1>Nabídka</h1><div class=\"d3-tariff\"><h3>Laguna</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>462 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH za 1 licenci</p></div></div></div></div></div><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Laguna\",\"offers\":[{\"@type\":\"Offer\",\"price\":\"463\",\"priceCurrency\":\"CZK\",\"name\":\"měsíčně s DPH za 4 licence\"}]}</script></main>",
+    "text": [
+      "Laguna\n462 Kč / měsíc\n\nsamostatně s DPH za 1 licenci",
+      "462 Kč / měsíc\n\nsamostatně s DPH za 1 licenci",
+      "462 Kč / měsíc"
+    ],
+    "prices": [
+      [
+        "462",
+        null,
+        null,
+        "in-viewport"
+      ]
+    ],
+    "sample": [
+      {
+        "at": "2027-01-31T23:00:00.000Z",
+        "contradicted": 1,
+        "verdicts": [
+          {
+            "ruleId": "OFFER.AMOUNT",
+            "reasonCode": "OFFER_MISMATCH",
+            "status": "FAIL",
+            "explanation": "Částka ve strukturovaných datech se liší od HTML. Ověřte aktuálnost údaje.",
+            "productName": "Laguna",
+            "period": "",
+            "label": "samostatně s DPH za 1 licenci",
+            "role": "unknown",
+            "basis": null,
+            "paired": true,
+            "resolution": "explicit-context",
+            "time": null,
+            "limits": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "activeOr-1",
+    "fixture": "<!doctype html><meta charset=\"utf-8\"><title>Kontrola</title><main><h1>Nabídka</h1><div class=\"d3-tariff\"><h3>Laguna</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>462 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH</p></div></div></div></div></div><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Laguna\",\"offers\":[{\"@type\":\"Offer\",\"price\":\"463\",\"priceCurrency\":\"CZK\",\"name\":\"měsíčně\",\"description\":\"Cena platí od 1. 2. 2027 do 28. 2. 2027 nebo od 1. 4. 2027 do 30. 4. 2027.\"}]}</script></main>",
+    "text": [
+      "Laguna\n462 Kč / měsíc\n\nsamostatně s DPH",
+      "462 Kč / měsíc\n\nsamostatně s DPH",
+      "462 Kč / měsíc"
+    ],
+    "prices": [
+      [
+        "462",
+        null,
+        null,
+        "in-viewport"
+      ]
+    ],
+    "sample": [
+      {
+        "at": "2027-01-31T23:00:00.000Z",
+        "contradicted": 0,
+        "verdicts": [
+          {
+            "ruleId": "OFFER.AMOUNT",
+            "reasonCode": "CONFLICTING_VALIDITY",
+            "status": "UNKNOWN",
+            "explanation": "Údaje o platnosti nabídky si odporují.",
+            "productName": "Laguna",
+            "period": "",
+            "label": "samostatně s DPH",
+            "role": "unknown",
+            "basis": null,
+            "paired": true,
+            "resolution": "explicit-context",
+            "time": "CONFLICTING_VALIDITY",
+            "limits": [
+              [
+                "description",
+                "start",
+                "1. 2. 2027",
+                "2027-02-01",
+                true
+              ],
+              [
+                "description",
+                "end",
+                "28. 2. 2027",
+                "2027-02-28",
+                true
+              ],
+              [
+                "description",
+                "start",
+                "1. 4. 2027",
+                "2027-04-01",
+                true
+              ],
+              [
+                "description",
+                "end",
+                "30. 4. 2027",
+                "2027-04-30",
+                true
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,895 @@
+pohled,UTC,stav,ID,produkt,role,varianta,DPH,částka,deklarace,částka v DOM,čtení 1.2,čtení 1.3,srovnání 1.2,srovnání 1.3,FAQ 1.2,FAQ 1.3,snímek
+0D,2026-12-30T11:03:50.859Z,initial,oneplay.komfort.samostatne,Komfort,current,samostatně,,199,199,ano,read,read,match,match,match,match,54292a77ee2bef6357c0
+0D,2026-12-30T11:03:50.859Z,initial,oneplay.extra-zabava.samostatne,Extra Zábava,current,samostatně,,399,399,ano,read,read,match,match,match,match,54292a77ee2bef6357c0
+0D,2026-12-30T11:03:50.859Z,initial,oneplay.extra-zabava.spolu,Extra Zábava,current,v O₂ Spolu,,349,349,ano,read,read,match,match,match,match,54292a77ee2bef6357c0
+0D,2026-12-30T11:03:50.859Z,initial,oneplay.extra-sport.samostatne,Extra Sport,current,samostatně,,599,599,ano,read,read,match,match,match,match,54292a77ee2bef6357c0
+0D,2026-12-30T11:03:50.859Z,initial,oneplay.extra-sport.spolu,Extra Sport,current,v O₂ Spolu,,499,499,ano,read,read,match,match,match,match,54292a77ee2bef6357c0
+0D,2026-12-30T11:03:50.859Z,initial,oneplay.maximum.samostatne,Maximum,current,samostatně,,799,799,ano,read,read,match,match,match,match,54292a77ee2bef6357c0
+0D,2026-12-30T11:03:50.859Z,initial,oneplay.maximum.spolu,Maximum,current,v O₂ Spolu,,699,699,ano,read,read,match,match,match,match,54292a77ee2bef6357c0
+0D,2026-12-30T11:03:50.859Z,initial,oneplay.dopl8,HBO Max,current,,,200,,nedoloženo,lost,lost,–,–,,,54292a77ee2bef6357c0
+0D,2026-12-30T11:03:50.859Z,initial,oneplay.dopl9,Rodinné sledování,current,,,99,,nedoloženo,lost,lost,–,–,,,54292a77ee2bef6357c0
+0D,2026-12-30T11:03:56.030Z,settled,oneplay.komfort.samostatne,Komfort,current,samostatně,,199,199,ano,read,read,match,match,match,match,a28a10352b43adabca89
+0D,2026-12-30T11:03:56.030Z,settled,oneplay.extra-zabava.samostatne,Extra Zábava,current,samostatně,,399,399,ano,read,read,match,match,match,match,a28a10352b43adabca89
+0D,2026-12-30T11:03:56.030Z,settled,oneplay.extra-zabava.spolu,Extra Zábava,current,v O₂ Spolu,,349,349,ano,read,read,match,match,match,match,a28a10352b43adabca89
+0D,2026-12-30T11:03:56.030Z,settled,oneplay.extra-sport.samostatne,Extra Sport,current,samostatně,,599,599,ano,read,read,match,match,match,match,a28a10352b43adabca89
+0D,2026-12-30T11:03:56.030Z,settled,oneplay.extra-sport.spolu,Extra Sport,current,v O₂ Spolu,,499,499,ano,read,read,match,match,match,match,a28a10352b43adabca89
+0D,2026-12-30T11:03:56.030Z,settled,oneplay.maximum.samostatne,Maximum,current,samostatně,,799,799,ano,read,read,match,match,match,match,a28a10352b43adabca89
+0D,2026-12-30T11:03:56.030Z,settled,oneplay.maximum.spolu,Maximum,current,v O₂ Spolu,,699,699,ano,read,read,match,match,match,match,a28a10352b43adabca89
+0D,2026-12-30T11:03:56.030Z,settled,oneplay.dopl8,HBO Max,current,,,200,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,match,match,a28a10352b43adabca89
+0D,2026-12-30T11:03:56.030Z,settled,oneplay.dopl9,Rodinné sledování,current,,,99,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,match,match,a28a10352b43adabca89
+0D,2026-12-30T11:03:57.151Z,scroll,oneplay.komfort.samostatne,Komfort,current,samostatně,,199,199,ano,read,read,match,match,match,match,00c787255b2e0c5269ce
+0D,2026-12-30T11:03:57.151Z,scroll,oneplay.extra-zabava.samostatne,Extra Zábava,current,samostatně,,399,399,ano,read,read,match,match,match,match,00c787255b2e0c5269ce
+0D,2026-12-30T11:03:57.151Z,scroll,oneplay.extra-zabava.spolu,Extra Zábava,current,v O₂ Spolu,,349,349,ano,read,read,match,match,match,match,00c787255b2e0c5269ce
+0D,2026-12-30T11:03:57.151Z,scroll,oneplay.extra-sport.samostatne,Extra Sport,current,samostatně,,599,599,ano,read,read,match,match,match,match,00c787255b2e0c5269ce
+0D,2026-12-30T11:03:57.151Z,scroll,oneplay.extra-sport.spolu,Extra Sport,current,v O₂ Spolu,,499,499,ano,read,read,match,match,match,match,00c787255b2e0c5269ce
+0D,2026-12-30T11:03:57.151Z,scroll,oneplay.maximum.samostatne,Maximum,current,samostatně,,799,799,ano,read,read,match,match,match,match,00c787255b2e0c5269ce
+0D,2026-12-30T11:03:57.151Z,scroll,oneplay.maximum.spolu,Maximum,current,v O₂ Spolu,,699,699,ano,read,read,match,match,match,match,00c787255b2e0c5269ce
+0D,2026-12-30T11:03:57.151Z,scroll,oneplay.dopl8,HBO Max,current,,,200,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,match,match,00c787255b2e0c5269ce
+0D,2026-12-30T11:03:57.151Z,scroll,oneplay.dopl9,Rodinné sledování,current,,,99,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,match,match,00c787255b2e0c5269ce
+0M,2026-12-30T11:03:50.144Z,initial,oneplay.komfort.samostatne,Komfort,current,samostatně,,199,199,ano,read,read,match,match,match,match,49aa1774958934c2090d
+0M,2026-12-30T11:03:50.144Z,initial,oneplay.extra-zabava.samostatne,Extra Zábava,current,samostatně,,399,399,ano,read,read,match,match,match,match,49aa1774958934c2090d
+0M,2026-12-30T11:03:50.144Z,initial,oneplay.extra-zabava.spolu,Extra Zábava,current,v O₂ Spolu,,349,349,ano,read,read,match,match,match,match,49aa1774958934c2090d
+0M,2026-12-30T11:03:50.144Z,initial,oneplay.extra-sport.samostatne,Extra Sport,current,samostatně,,599,599,ano,read,read,match,match,match,match,49aa1774958934c2090d
+0M,2026-12-30T11:03:50.144Z,initial,oneplay.extra-sport.spolu,Extra Sport,current,v O₂ Spolu,,499,499,ano,read,read,match,match,match,match,49aa1774958934c2090d
+0M,2026-12-30T11:03:50.144Z,initial,oneplay.maximum.samostatne,Maximum,current,samostatně,,799,799,ano,read,read,match,match,match,match,49aa1774958934c2090d
+0M,2026-12-30T11:03:50.144Z,initial,oneplay.maximum.spolu,Maximum,current,v O₂ Spolu,,699,699,ano,read,read,match,match,match,match,49aa1774958934c2090d
+0M,2026-12-30T11:03:50.144Z,initial,oneplay.dopl8,HBO Max,current,,,200,,nedoloženo,lost,lost,–,–,,,49aa1774958934c2090d
+0M,2026-12-30T11:03:50.144Z,initial,oneplay.dopl9,Rodinné sledování,current,,,99,,nedoloženo,lost,lost,–,–,,,49aa1774958934c2090d
+0M,2026-12-30T11:03:55.795Z,settled,oneplay.komfort.samostatne,Komfort,current,samostatně,,199,199,ano,read,read,match,match,match,match,3f53a1af2b616bef5250
+0M,2026-12-30T11:03:55.795Z,settled,oneplay.extra-zabava.samostatne,Extra Zábava,current,samostatně,,399,399,ano,read,read,match,match,match,match,3f53a1af2b616bef5250
+0M,2026-12-30T11:03:55.795Z,settled,oneplay.extra-zabava.spolu,Extra Zábava,current,v O₂ Spolu,,349,349,ano,read,read,match,match,match,match,3f53a1af2b616bef5250
+0M,2026-12-30T11:03:55.795Z,settled,oneplay.extra-sport.samostatne,Extra Sport,current,samostatně,,599,599,ano,read,read,match,match,match,match,3f53a1af2b616bef5250
+0M,2026-12-30T11:03:55.795Z,settled,oneplay.extra-sport.spolu,Extra Sport,current,v O₂ Spolu,,499,499,ano,read,read,match,match,match,match,3f53a1af2b616bef5250
+0M,2026-12-30T11:03:55.795Z,settled,oneplay.maximum.samostatne,Maximum,current,samostatně,,799,799,ano,read,read,match,match,match,match,3f53a1af2b616bef5250
+0M,2026-12-30T11:03:55.795Z,settled,oneplay.maximum.spolu,Maximum,current,v O₂ Spolu,,699,699,ano,read,read,match,match,match,match,3f53a1af2b616bef5250
+0M,2026-12-30T11:03:55.795Z,settled,oneplay.dopl8,HBO Max,current,,,200,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,match,match,3f53a1af2b616bef5250
+0M,2026-12-30T11:03:55.795Z,settled,oneplay.dopl9,Rodinné sledování,current,,,99,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,match,match,3f53a1af2b616bef5250
+0M,2026-12-30T11:03:56.965Z,scroll,oneplay.komfort.samostatne,Komfort,current,samostatně,,199,199,ano,read,read,match,match,match,match,077e3302b8780fa7301a
+0M,2026-12-30T11:03:56.965Z,scroll,oneplay.extra-zabava.samostatne,Extra Zábava,current,samostatně,,399,399,ano,read,read,match,match,match,match,077e3302b8780fa7301a
+0M,2026-12-30T11:03:56.965Z,scroll,oneplay.extra-zabava.spolu,Extra Zábava,current,v O₂ Spolu,,349,349,ano,read,read,match,match,match,match,077e3302b8780fa7301a
+0M,2026-12-30T11:03:56.965Z,scroll,oneplay.extra-sport.samostatne,Extra Sport,current,samostatně,,599,599,ano,read,read,match,match,match,match,077e3302b8780fa7301a
+0M,2026-12-30T11:03:56.965Z,scroll,oneplay.extra-sport.spolu,Extra Sport,current,v O₂ Spolu,,499,499,ano,read,read,match,match,match,match,077e3302b8780fa7301a
+0M,2026-12-30T11:03:56.965Z,scroll,oneplay.maximum.samostatne,Maximum,current,samostatně,,799,799,ano,read,read,match,match,match,match,077e3302b8780fa7301a
+0M,2026-12-30T11:03:56.965Z,scroll,oneplay.maximum.spolu,Maximum,current,v O₂ Spolu,,699,699,ano,read,read,match,match,match,match,077e3302b8780fa7301a
+0M,2026-12-30T11:03:56.965Z,scroll,oneplay.dopl8,HBO Max,current,,,200,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,match,match,077e3302b8780fa7301a
+0M,2026-12-30T11:03:56.965Z,scroll,oneplay.dopl9,Rodinné sledování,current,,,99,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,match,match,077e3302b8780fa7301a
+1D,2026-12-30T11:03:58.637Z,initial,hbo-max.komfort.samostatne,Komfort + HBO Max,current,samostatně,,399,399,ano,read,read,match,match,none,none,fbdba37e1190f4860f64
+1D,2026-12-30T11:03:58.637Z,initial,hbo-max.extra-zabava.samostatne,Extra Zábava + HBO Max,current,samostatně,,599,599,ano,read,read,match,match,none,none,fbdba37e1190f4860f64
+1D,2026-12-30T11:03:58.637Z,initial,hbo-max.extra-zabava.spolu,Extra Zábava + HBO Max,current,v O₂ Spolu,,549,549,ano,read,read,match,match,none,none,fbdba37e1190f4860f64
+1D,2026-12-30T11:03:58.637Z,initial,hbo-max.extra-sport.samostatne,Extra Sport + HBO Max,current,samostatně,,799,799,ano,read,read,match,match,none,none,fbdba37e1190f4860f64
+1D,2026-12-30T11:03:58.637Z,initial,hbo-max.extra-sport.spolu,Extra Sport + HBO Max,current,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,fbdba37e1190f4860f64
+1D,2026-12-30T11:03:58.637Z,initial,hbo-max.maximum.samostatne,Maximum + HBO Max,current,samostatně,,999,999,ano,read,read,match,match,none,none,fbdba37e1190f4860f64
+1D,2026-12-30T11:03:58.637Z,initial,hbo-max.maximum.spolu,Maximum + HBO Max,current,v O₂ Spolu,,899,899,ano,read,read,match,match,none,none,fbdba37e1190f4860f64
+1D,2026-12-30T11:04:03.882Z,settled,hbo-max.komfort.samostatne,Komfort + HBO Max,current,samostatně,,399,399,ano,read,read,match,match,none,none,8fe1a8a9d96d5a152f25
+1D,2026-12-30T11:04:03.882Z,settled,hbo-max.extra-zabava.samostatne,Extra Zábava + HBO Max,current,samostatně,,599,599,ano,read,read,match,match,none,none,8fe1a8a9d96d5a152f25
+1D,2026-12-30T11:04:03.882Z,settled,hbo-max.extra-zabava.spolu,Extra Zábava + HBO Max,current,v O₂ Spolu,,549,549,ano,read,read,match,match,none,none,8fe1a8a9d96d5a152f25
+1D,2026-12-30T11:04:03.882Z,settled,hbo-max.extra-sport.samostatne,Extra Sport + HBO Max,current,samostatně,,799,799,ano,read,read,match,match,none,none,8fe1a8a9d96d5a152f25
+1D,2026-12-30T11:04:03.882Z,settled,hbo-max.extra-sport.spolu,Extra Sport + HBO Max,current,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,8fe1a8a9d96d5a152f25
+1D,2026-12-30T11:04:03.882Z,settled,hbo-max.maximum.samostatne,Maximum + HBO Max,current,samostatně,,999,999,ano,read,read,match,match,none,none,8fe1a8a9d96d5a152f25
+1D,2026-12-30T11:04:03.882Z,settled,hbo-max.maximum.spolu,Maximum + HBO Max,current,v O₂ Spolu,,899,899,ano,read,read,match,match,none,none,8fe1a8a9d96d5a152f25
+1D,2026-12-30T11:04:05.213Z,scroll,hbo-max.komfort.samostatne,Komfort + HBO Max,current,samostatně,,399,399,ano,read,read,match,match,none,none,091ca9eb0e4b093ccac0
+1D,2026-12-30T11:04:05.213Z,scroll,hbo-max.extra-zabava.samostatne,Extra Zábava + HBO Max,current,samostatně,,599,599,ano,read,read,match,match,none,none,091ca9eb0e4b093ccac0
+1D,2026-12-30T11:04:05.213Z,scroll,hbo-max.extra-zabava.spolu,Extra Zábava + HBO Max,current,v O₂ Spolu,,549,549,ano,read,read,match,match,none,none,091ca9eb0e4b093ccac0
+1D,2026-12-30T11:04:05.213Z,scroll,hbo-max.extra-sport.samostatne,Extra Sport + HBO Max,current,samostatně,,799,799,ano,read,read,match,match,none,none,091ca9eb0e4b093ccac0
+1D,2026-12-30T11:04:05.213Z,scroll,hbo-max.extra-sport.spolu,Extra Sport + HBO Max,current,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,091ca9eb0e4b093ccac0
+1D,2026-12-30T11:04:05.213Z,scroll,hbo-max.maximum.samostatne,Maximum + HBO Max,current,samostatně,,999,999,ano,read,read,match,match,none,none,091ca9eb0e4b093ccac0
+1D,2026-12-30T11:04:05.213Z,scroll,hbo-max.maximum.spolu,Maximum + HBO Max,current,v O₂ Spolu,,899,899,ano,read,read,match,match,none,none,091ca9eb0e4b093ccac0
+1M,2026-12-30T11:03:57.245Z,initial,hbo-max.komfort.samostatne,Komfort + HBO Max,current,samostatně,,399,399,ano,read,read,match,match,none,none,38458d61406193bd736a
+1M,2026-12-30T11:03:57.245Z,initial,hbo-max.extra-zabava.samostatne,Extra Zábava + HBO Max,current,samostatně,,599,599,ano,read,read,match,match,none,none,38458d61406193bd736a
+1M,2026-12-30T11:03:57.245Z,initial,hbo-max.extra-zabava.spolu,Extra Zábava + HBO Max,current,v O₂ Spolu,,549,549,ano,read,read,match,match,none,none,38458d61406193bd736a
+1M,2026-12-30T11:03:57.245Z,initial,hbo-max.extra-sport.samostatne,Extra Sport + HBO Max,current,samostatně,,799,799,ano,read,read,match,match,none,none,38458d61406193bd736a
+1M,2026-12-30T11:03:57.245Z,initial,hbo-max.extra-sport.spolu,Extra Sport + HBO Max,current,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,38458d61406193bd736a
+1M,2026-12-30T11:03:57.245Z,initial,hbo-max.maximum.samostatne,Maximum + HBO Max,current,samostatně,,999,999,ano,read,read,match,match,none,none,38458d61406193bd736a
+1M,2026-12-30T11:03:57.245Z,initial,hbo-max.maximum.spolu,Maximum + HBO Max,current,v O₂ Spolu,,899,899,ano,read,read,match,match,none,none,38458d61406193bd736a
+1M,2026-12-30T11:04:02.763Z,settled,hbo-max.komfort.samostatne,Komfort + HBO Max,current,samostatně,,399,399,ano,read,read,match,match,none,none,84827623cf1e3fc3e3f5
+1M,2026-12-30T11:04:02.763Z,settled,hbo-max.extra-zabava.samostatne,Extra Zábava + HBO Max,current,samostatně,,599,599,ano,read,read,match,match,none,none,84827623cf1e3fc3e3f5
+1M,2026-12-30T11:04:02.763Z,settled,hbo-max.extra-zabava.spolu,Extra Zábava + HBO Max,current,v O₂ Spolu,,549,549,ano,read,read,match,match,none,none,84827623cf1e3fc3e3f5
+1M,2026-12-30T11:04:02.763Z,settled,hbo-max.extra-sport.samostatne,Extra Sport + HBO Max,current,samostatně,,799,799,ano,read,read,match,match,none,none,84827623cf1e3fc3e3f5
+1M,2026-12-30T11:04:02.763Z,settled,hbo-max.extra-sport.spolu,Extra Sport + HBO Max,current,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,84827623cf1e3fc3e3f5
+1M,2026-12-30T11:04:02.763Z,settled,hbo-max.maximum.samostatne,Maximum + HBO Max,current,samostatně,,999,999,ano,read,read,match,match,none,none,84827623cf1e3fc3e3f5
+1M,2026-12-30T11:04:02.763Z,settled,hbo-max.maximum.spolu,Maximum + HBO Max,current,v O₂ Spolu,,899,899,ano,read,read,match,match,none,none,84827623cf1e3fc3e3f5
+1M,2026-12-30T11:04:04.086Z,scroll,hbo-max.komfort.samostatne,Komfort + HBO Max,current,samostatně,,399,399,ano,read,read,match,match,none,none,e722c88c617ca216fd8b
+1M,2026-12-30T11:04:04.086Z,scroll,hbo-max.extra-zabava.samostatne,Extra Zábava + HBO Max,current,samostatně,,599,599,ano,read,read,match,match,none,none,e722c88c617ca216fd8b
+1M,2026-12-30T11:04:04.086Z,scroll,hbo-max.extra-zabava.spolu,Extra Zábava + HBO Max,current,v O₂ Spolu,,549,549,ano,read,read,match,match,none,none,e722c88c617ca216fd8b
+1M,2026-12-30T11:04:04.086Z,scroll,hbo-max.extra-sport.samostatne,Extra Sport + HBO Max,current,samostatně,,799,799,ano,read,read,match,match,none,none,e722c88c617ca216fd8b
+1M,2026-12-30T11:04:04.086Z,scroll,hbo-max.extra-sport.spolu,Extra Sport + HBO Max,current,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,e722c88c617ca216fd8b
+1M,2026-12-30T11:04:04.086Z,scroll,hbo-max.maximum.samostatne,Maximum + HBO Max,current,samostatně,,999,999,ano,read,read,match,match,none,none,e722c88c617ca216fd8b
+1M,2026-12-30T11:04:04.086Z,scroll,hbo-max.maximum.spolu,Maximum + HBO Max,current,v O₂ Spolu,,899,899,ano,read,read,match,match,none,none,e722c88c617ca216fd8b
+2D,2026-12-30T11:04:13.561Z,initial,mobilni-tarify.neo-10gb.bezna,10 GB dat,previous,,,499,499,ano,read,read,match,match,none,none,b58865bb3e9e79e9a430
+2D,2026-12-30T11:04:13.561Z,initial,mobilni-tarify.neo-10gb.akcni,10 GB dat,promotional,,,349,349,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,b58865bb3e9e79e9a430
+2D,2026-12-30T11:04:13.561Z,initial,mobilni-tarify.modry.samostatne,6 GB dat,current,samostatně,,629,629,ano,read,read,match,match,none,none,b58865bb3e9e79e9a430
+2D,2026-12-30T11:04:13.561Z,initial,mobilni-tarify.modry.spolu,6 GB dat,current,v O₂ Spolu,,529,529,ano,read,read,match,match,none,none,b58865bb3e9e79e9a430
+2D,2026-12-30T11:04:13.561Z,initial,mobilni-tarify.stribrny.samostatne,Neomezeně s 15 Mb/s,current,samostatně,,999,999,ano,read,read,match,match,none,none,b58865bb3e9e79e9a430
+2D,2026-12-30T11:04:13.561Z,initial,mobilni-tarify.stribrny.spolu,Neomezeně s 15 Mb/s,current,v O₂ Spolu,,799,799,ano,read,read,match,match,none,none,b58865bb3e9e79e9a430
+2D,2026-12-30T11:04:13.561Z,initial,mobilni-tarify.platinovy.samostatne,Neomezeně s MAX 5G,current,samostatně,,1399,1399,ano,read,read,match,match,none,none,b58865bb3e9e79e9a430
+2D,2026-12-30T11:04:13.561Z,initial,mobilni-tarify.platinovy.spolu,Neomezeně s MAX 5G,current,v O₂ Spolu,,1199,1199,ano,read,read,match,match,none,none,b58865bb3e9e79e9a430
+2D,2026-12-30T11:04:18.187Z,settled,mobilni-tarify.neo-10gb.bezna,10 GB dat,previous,,,499,499,ano,read,read,match,match,none,none,ab0e186074c09b126890
+2D,2026-12-30T11:04:18.187Z,settled,mobilni-tarify.neo-10gb.akcni,10 GB dat,promotional,,,349,349,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,ab0e186074c09b126890
+2D,2026-12-30T11:04:18.187Z,settled,mobilni-tarify.modry.samostatne,6 GB dat,current,samostatně,,629,629,ano,read,read,match,match,none,none,ab0e186074c09b126890
+2D,2026-12-30T11:04:18.187Z,settled,mobilni-tarify.modry.spolu,6 GB dat,current,v O₂ Spolu,,529,529,ano,read,read,match,match,none,none,ab0e186074c09b126890
+2D,2026-12-30T11:04:18.187Z,settled,mobilni-tarify.stribrny.samostatne,Neomezeně s 15 Mb/s,current,samostatně,,999,999,ano,read,read,match,match,none,none,ab0e186074c09b126890
+2D,2026-12-30T11:04:18.187Z,settled,mobilni-tarify.stribrny.spolu,Neomezeně s 15 Mb/s,current,v O₂ Spolu,,799,799,ano,read,read,match,match,none,none,ab0e186074c09b126890
+2D,2026-12-30T11:04:18.187Z,settled,mobilni-tarify.platinovy.samostatne,Neomezeně s MAX 5G,current,samostatně,,1399,1399,ano,read,read,match,match,none,none,ab0e186074c09b126890
+2D,2026-12-30T11:04:18.187Z,settled,mobilni-tarify.platinovy.spolu,Neomezeně s MAX 5G,current,v O₂ Spolu,,1199,1199,ano,read,read,match,match,none,none,ab0e186074c09b126890
+2D,2026-12-30T11:04:19.155Z,scroll,mobilni-tarify.neo-10gb.bezna,10 GB dat,previous,,,499,499,ano,read,read,match,match,none,none,89a56f87301ed74f0c5c
+2D,2026-12-30T11:04:19.155Z,scroll,mobilni-tarify.neo-10gb.akcni,10 GB dat,promotional,,,349,349,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,89a56f87301ed74f0c5c
+2D,2026-12-30T11:04:19.155Z,scroll,mobilni-tarify.modry.samostatne,6 GB dat,current,samostatně,,629,629,ano,read,read,match,match,none,none,89a56f87301ed74f0c5c
+2D,2026-12-30T11:04:19.155Z,scroll,mobilni-tarify.modry.spolu,6 GB dat,current,v O₂ Spolu,,529,529,ano,read,read,match,match,none,none,89a56f87301ed74f0c5c
+2D,2026-12-30T11:04:19.155Z,scroll,mobilni-tarify.stribrny.samostatne,Neomezeně s 15 Mb/s,current,samostatně,,999,999,ano,read,read,match,match,none,none,89a56f87301ed74f0c5c
+2D,2026-12-30T11:04:19.155Z,scroll,mobilni-tarify.stribrny.spolu,Neomezeně s 15 Mb/s,current,v O₂ Spolu,,799,799,ano,read,read,match,match,none,none,89a56f87301ed74f0c5c
+2D,2026-12-30T11:04:19.155Z,scroll,mobilni-tarify.platinovy.samostatne,Neomezeně s MAX 5G,current,samostatně,,1399,1399,ano,read,read,match,match,none,none,89a56f87301ed74f0c5c
+2D,2026-12-30T11:04:19.155Z,scroll,mobilni-tarify.platinovy.spolu,Neomezeně s MAX 5G,current,v O₂ Spolu,,1199,1199,ano,read,read,match,match,none,none,89a56f87301ed74f0c5c
+2M,2026-12-30T11:04:13.207Z,initial,mobilni-tarify.neo-10gb.bezna,10 GB dat,previous,,,499,499,ano,read,read,match,match,none,none,486632d57b5d85fc4787
+2M,2026-12-30T11:04:13.207Z,initial,mobilni-tarify.neo-10gb.akcni,10 GB dat,promotional,,,349,349,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,486632d57b5d85fc4787
+2M,2026-12-30T11:04:13.207Z,initial,mobilni-tarify.modry.samostatne,6 GB dat,current,samostatně,,629,629,ano,read,read,match,match,none,none,486632d57b5d85fc4787
+2M,2026-12-30T11:04:13.207Z,initial,mobilni-tarify.modry.spolu,6 GB dat,current,v O₂ Spolu,,529,529,ano,read,read,match,match,none,none,486632d57b5d85fc4787
+2M,2026-12-30T11:04:13.207Z,initial,mobilni-tarify.stribrny.samostatne,Neomezeně s 15 Mb/s,current,samostatně,,999,999,ano,read,read,match,match,none,none,486632d57b5d85fc4787
+2M,2026-12-30T11:04:13.207Z,initial,mobilni-tarify.stribrny.spolu,Neomezeně s 15 Mb/s,current,v O₂ Spolu,,799,799,ano,read,read,match,match,none,none,486632d57b5d85fc4787
+2M,2026-12-30T11:04:13.207Z,initial,mobilni-tarify.platinovy.samostatne,Neomezeně s MAX 5G,current,samostatně,,1399,1399,ano,read,read,match,match,none,none,486632d57b5d85fc4787
+2M,2026-12-30T11:04:13.207Z,initial,mobilni-tarify.platinovy.spolu,Neomezeně s MAX 5G,current,v O₂ Spolu,,1199,1199,ano,read,read,match,match,none,none,486632d57b5d85fc4787
+2M,2026-12-30T11:04:18.700Z,settled,mobilni-tarify.neo-10gb.bezna,10 GB dat,previous,,,499,499,ano,read,read,match,match,none,none,1ae53705faa1279b4fc4
+2M,2026-12-30T11:04:18.700Z,settled,mobilni-tarify.neo-10gb.akcni,10 GB dat,promotional,,,349,349,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,1ae53705faa1279b4fc4
+2M,2026-12-30T11:04:18.700Z,settled,mobilni-tarify.modry.samostatne,6 GB dat,current,samostatně,,629,629,ano,read,read,match,match,none,none,1ae53705faa1279b4fc4
+2M,2026-12-30T11:04:18.700Z,settled,mobilni-tarify.modry.spolu,6 GB dat,current,v O₂ Spolu,,529,529,ano,read,read,match,match,none,none,1ae53705faa1279b4fc4
+2M,2026-12-30T11:04:18.700Z,settled,mobilni-tarify.stribrny.samostatne,Neomezeně s 15 Mb/s,current,samostatně,,999,999,ano,read,read,match,match,none,none,1ae53705faa1279b4fc4
+2M,2026-12-30T11:04:18.700Z,settled,mobilni-tarify.stribrny.spolu,Neomezeně s 15 Mb/s,current,v O₂ Spolu,,799,799,ano,read,read,match,match,none,none,1ae53705faa1279b4fc4
+2M,2026-12-30T11:04:18.700Z,settled,mobilni-tarify.platinovy.samostatne,Neomezeně s MAX 5G,current,samostatně,,1399,1399,ano,read,read,match,match,none,none,1ae53705faa1279b4fc4
+2M,2026-12-30T11:04:18.700Z,settled,mobilni-tarify.platinovy.spolu,Neomezeně s MAX 5G,current,v O₂ Spolu,,1199,1199,ano,read,read,match,match,none,none,1ae53705faa1279b4fc4
+2M,2026-12-30T11:04:19.687Z,scroll,mobilni-tarify.neo-10gb.bezna,10 GB dat,previous,,,499,499,ano,read,read,match,match,none,none,d54537d9b3c21fb76bc1
+2M,2026-12-30T11:04:19.687Z,scroll,mobilni-tarify.neo-10gb.akcni,10 GB dat,promotional,,,349,349,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,d54537d9b3c21fb76bc1
+2M,2026-12-30T11:04:19.687Z,scroll,mobilni-tarify.modry.samostatne,6 GB dat,current,samostatně,,629,629,ano,read,read,match,match,none,none,d54537d9b3c21fb76bc1
+2M,2026-12-30T11:04:19.687Z,scroll,mobilni-tarify.modry.spolu,6 GB dat,current,v O₂ Spolu,,529,529,ano,read,read,match,match,none,none,d54537d9b3c21fb76bc1
+2M,2026-12-30T11:04:19.687Z,scroll,mobilni-tarify.stribrny.samostatne,Neomezeně s 15 Mb/s,current,samostatně,,999,999,ano,read,read,match,match,none,none,d54537d9b3c21fb76bc1
+2M,2026-12-30T11:04:19.687Z,scroll,mobilni-tarify.stribrny.spolu,Neomezeně s 15 Mb/s,current,v O₂ Spolu,,799,799,ano,read,read,match,match,none,none,d54537d9b3c21fb76bc1
+2M,2026-12-30T11:04:19.687Z,scroll,mobilni-tarify.platinovy.samostatne,Neomezeně s MAX 5G,current,samostatně,,1399,1399,ano,read,read,match,match,none,none,d54537d9b3c21fb76bc1
+2M,2026-12-30T11:04:19.687Z,scroll,mobilni-tarify.platinovy.spolu,Neomezeně s MAX 5G,current,v O₂ Spolu,,1199,1199,ano,read,read,match,match,none,none,d54537d9b3c21fb76bc1
+3D,2026-12-30T11:03:47.981Z,initial,office-365.1,Microsoft 365 Business Basic,current,,without,149,132,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,8c0399927b6458d0019c
+3D,2026-12-30T11:03:47.981Z,initial,office-365.2,Microsoft 365 Business Standard,current,,without,289,263,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,8c0399927b6458d0019c
+3D,2026-12-30T11:03:47.981Z,initial,office-365.3,Microsoft 365 Business Premium,current,,without,459,414,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,8c0399927b6458d0019c
+3D,2026-12-30T11:03:52.240Z,settled,office-365.1,Microsoft 365 Business Basic,current,,without,149,132,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,940631338d9224a0a5ab
+3D,2026-12-30T11:03:52.240Z,settled,office-365.2,Microsoft 365 Business Standard,current,,without,289,263,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,940631338d9224a0a5ab
+3D,2026-12-30T11:03:52.240Z,settled,office-365.3,Microsoft 365 Business Premium,current,,without,459,414,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,940631338d9224a0a5ab
+3D,2026-12-30T11:03:53.465Z,scroll,office-365.1,Microsoft 365 Business Basic,current,,without,149,132,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,10f3680e37931a7edd0c
+3D,2026-12-30T11:03:53.465Z,scroll,office-365.2,Microsoft 365 Business Standard,current,,without,289,263,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,10f3680e37931a7edd0c
+3D,2026-12-30T11:03:53.465Z,scroll,office-365.3,Microsoft 365 Business Premium,current,,without,459,414,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,10f3680e37931a7edd0c
+3M,2026-12-30T11:03:59.387Z,initial,office-365.1,Microsoft 365 Business Basic,current,,without,149,132,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,d679faa963e31e0985e2
+3M,2026-12-30T11:03:59.387Z,initial,office-365.2,Microsoft 365 Business Standard,current,,without,289,263,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,d679faa963e31e0985e2
+3M,2026-12-30T11:03:59.387Z,initial,office-365.3,Microsoft 365 Business Premium,current,,without,459,414,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,d679faa963e31e0985e2
+3M,2026-12-30T11:04:04.007Z,settled,office-365.1,Microsoft 365 Business Basic,current,,without,149,132,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,ccecb3731f3e8fce5e1a
+3M,2026-12-30T11:04:04.007Z,settled,office-365.2,Microsoft 365 Business Standard,current,,without,289,263,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,ccecb3731f3e8fce5e1a
+3M,2026-12-30T11:04:04.007Z,settled,office-365.3,Microsoft 365 Business Premium,current,,without,459,414,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,ccecb3731f3e8fce5e1a
+3M,2026-12-30T11:04:04.883Z,scroll,office-365.1,Microsoft 365 Business Basic,current,,without,149,132,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,8d0f51f1cc2b419f533e
+3M,2026-12-30T11:04:04.883Z,scroll,office-365.2,Microsoft 365 Business Standard,current,,without,289,263,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,8d0f51f1cc2b419f533e
+3M,2026-12-30T11:04:04.883Z,scroll,office-365.3,Microsoft 365 Business Premium,current,,without,459,414,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,8d0f51f1cc2b419f533e
+4D,2026-12-30T11:03:55.574Z,initial,datamanie.neo.bezna,Neomezená data a volání,previous,,,849,849,ano,read,read,match,match,none,none,c2c4e344d47a74d367e6
+4D,2026-12-30T11:03:55.574Z,initial,datamanie.neo.akcni,Neomezená data a volání,promotional,,,499,,ano,read,read,PAST_PRICE,PAST_PRICE,none,none,c2c4e344d47a74d367e6
+4D,2026-12-30T11:03:55.574Z,initial,datamanie.100gb.bezna,100 + 100 GB dat,previous,,,449,449,ano,read,read,match,match,none,none,c2c4e344d47a74d367e6
+4D,2026-12-30T11:03:55.574Z,initial,datamanie.100gb.akcni,100 + 100 GB dat,promotional,,,349,,ano,read,read,PAST_PRICE,PAST_PRICE,none,none,c2c4e344d47a74d367e6
+4D,2026-12-30T11:03:55.574Z,initial,datamanie.10gb.bezna,10 + 10 GB dat,previous,,,299,299,ano,read,read,match,match,none,none,c2c4e344d47a74d367e6
+4D,2026-12-30T11:03:55.574Z,initial,datamanie.10gb.akcni,10 + 10 GB dat,promotional,,,249,,ano,read,read,CONFLICTING_VALIDITY,CONFLICTING_VALIDITY,none,none,c2c4e344d47a74d367e6
+4D,2026-12-30T11:03:55.574Z,initial,datamanie.2gb.bezna,2 GB + 2 GB dat,current,,,199,199,ano,read,read,match,match,none,none,c2c4e344d47a74d367e6
+4D,2026-12-30T11:04:01.144Z,settled,datamanie.neo.bezna,Neomezená data a volání,previous,,,849,849,ano,read,read,match,match,none,none,933df47eafd1d7318ca3
+4D,2026-12-30T11:04:01.144Z,settled,datamanie.neo.akcni,Neomezená data a volání,promotional,,,499,,ano,read,read,PAST_PRICE,PAST_PRICE,none,none,933df47eafd1d7318ca3
+4D,2026-12-30T11:04:01.144Z,settled,datamanie.100gb.bezna,100 + 100 GB dat,previous,,,449,449,ano,read,read,match,match,none,none,933df47eafd1d7318ca3
+4D,2026-12-30T11:04:01.144Z,settled,datamanie.100gb.akcni,100 + 100 GB dat,promotional,,,349,,ano,read,read,PAST_PRICE,PAST_PRICE,none,none,933df47eafd1d7318ca3
+4D,2026-12-30T11:04:01.144Z,settled,datamanie.10gb.bezna,10 + 10 GB dat,previous,,,299,299,ano,read,read,match,match,none,none,933df47eafd1d7318ca3
+4D,2026-12-30T11:04:01.144Z,settled,datamanie.10gb.akcni,10 + 10 GB dat,promotional,,,249,,ano,read,read,CONFLICTING_VALIDITY,CONFLICTING_VALIDITY,none,none,933df47eafd1d7318ca3
+4D,2026-12-30T11:04:01.144Z,settled,datamanie.2gb.bezna,2 GB + 2 GB dat,current,,,199,199,ano,read,read,match,match,none,none,933df47eafd1d7318ca3
+4D,2026-12-30T11:04:02.409Z,scroll,datamanie.neo.bezna,Neomezená data a volání,previous,,,849,849,ano,read,read,match,match,none,none,0eaa281ce8c69eec843b
+4D,2026-12-30T11:04:02.409Z,scroll,datamanie.neo.akcni,Neomezená data a volání,promotional,,,499,,ano,read,read,PAST_PRICE,PAST_PRICE,none,none,0eaa281ce8c69eec843b
+4D,2026-12-30T11:04:02.409Z,scroll,datamanie.100gb.bezna,100 + 100 GB dat,previous,,,449,449,ano,read,read,match,match,none,none,0eaa281ce8c69eec843b
+4D,2026-12-30T11:04:02.409Z,scroll,datamanie.100gb.akcni,100 + 100 GB dat,promotional,,,349,,ano,read,read,PAST_PRICE,PAST_PRICE,none,none,0eaa281ce8c69eec843b
+4D,2026-12-30T11:04:02.409Z,scroll,datamanie.10gb.bezna,10 + 10 GB dat,previous,,,299,299,ano,read,read,match,match,none,none,0eaa281ce8c69eec843b
+4D,2026-12-30T11:04:02.409Z,scroll,datamanie.10gb.akcni,10 + 10 GB dat,promotional,,,249,,ano,read,read,CONFLICTING_VALIDITY,CONFLICTING_VALIDITY,none,none,0eaa281ce8c69eec843b
+4D,2026-12-30T11:04:02.409Z,scroll,datamanie.2gb.bezna,2 GB + 2 GB dat,current,,,199,199,ano,read,read,match,match,none,none,0eaa281ce8c69eec843b
+4M,2026-12-30T11:04:09.524Z,initial,datamanie.neo.bezna,Neomezená data a volání,previous,,,849,849,ano,read,read,match,match,none,none,77e3eaf1c019f2fea2a5
+4M,2026-12-30T11:04:09.524Z,initial,datamanie.neo.akcni,Neomezená data a volání,promotional,,,499,,ano,read,read,PAST_PRICE,PAST_PRICE,none,none,77e3eaf1c019f2fea2a5
+4M,2026-12-30T11:04:09.524Z,initial,datamanie.100gb.bezna,100 + 100 GB dat,previous,,,449,449,ano,read,read,match,match,none,none,77e3eaf1c019f2fea2a5
+4M,2026-12-30T11:04:09.524Z,initial,datamanie.100gb.akcni,100 + 100 GB dat,promotional,,,349,,ano,read,read,PAST_PRICE,PAST_PRICE,none,none,77e3eaf1c019f2fea2a5
+4M,2026-12-30T11:04:09.524Z,initial,datamanie.10gb.bezna,10 + 10 GB dat,previous,,,299,299,ano,read,read,match,match,none,none,77e3eaf1c019f2fea2a5
+4M,2026-12-30T11:04:09.524Z,initial,datamanie.10gb.akcni,10 + 10 GB dat,promotional,,,249,,ano,read,read,CONFLICTING_VALIDITY,CONFLICTING_VALIDITY,none,none,77e3eaf1c019f2fea2a5
+4M,2026-12-30T11:04:09.524Z,initial,datamanie.2gb.bezna,2 GB + 2 GB dat,current,,,199,199,ano,read,read,match,match,none,none,77e3eaf1c019f2fea2a5
+4M,2026-12-30T11:04:14.936Z,settled,datamanie.neo.bezna,Neomezená data a volání,previous,,,849,849,ano,read,read,match,match,none,none,aabe8abc2537459c6159
+4M,2026-12-30T11:04:14.936Z,settled,datamanie.neo.akcni,Neomezená data a volání,promotional,,,499,,ano,read,read,PAST_PRICE,PAST_PRICE,none,none,aabe8abc2537459c6159
+4M,2026-12-30T11:04:14.936Z,settled,datamanie.100gb.bezna,100 + 100 GB dat,previous,,,449,449,ano,read,read,match,match,none,none,aabe8abc2537459c6159
+4M,2026-12-30T11:04:14.936Z,settled,datamanie.100gb.akcni,100 + 100 GB dat,promotional,,,349,,ano,read,read,PAST_PRICE,PAST_PRICE,none,none,aabe8abc2537459c6159
+4M,2026-12-30T11:04:14.936Z,settled,datamanie.10gb.bezna,10 + 10 GB dat,previous,,,299,299,ano,read,read,match,match,none,none,aabe8abc2537459c6159
+4M,2026-12-30T11:04:14.936Z,settled,datamanie.10gb.akcni,10 + 10 GB dat,promotional,,,249,,ano,read,read,CONFLICTING_VALIDITY,CONFLICTING_VALIDITY,none,none,aabe8abc2537459c6159
+4M,2026-12-30T11:04:14.936Z,settled,datamanie.2gb.bezna,2 GB + 2 GB dat,current,,,199,199,ano,read,read,match,match,none,none,aabe8abc2537459c6159
+4M,2026-12-30T11:04:16.277Z,scroll,datamanie.neo.bezna,Neomezená data a volání,previous,,,849,849,ano,read,read,match,match,none,none,054b0ea8cc6d6b220cfd
+4M,2026-12-30T11:04:16.277Z,scroll,datamanie.neo.akcni,Neomezená data a volání,promotional,,,499,,ano,read,read,PAST_PRICE,PAST_PRICE,none,none,054b0ea8cc6d6b220cfd
+4M,2026-12-30T11:04:16.277Z,scroll,datamanie.100gb.bezna,100 + 100 GB dat,previous,,,449,449,ano,read,read,match,match,none,none,054b0ea8cc6d6b220cfd
+4M,2026-12-30T11:04:16.277Z,scroll,datamanie.100gb.akcni,100 + 100 GB dat,promotional,,,349,,ano,read,read,PAST_PRICE,PAST_PRICE,none,none,054b0ea8cc6d6b220cfd
+4M,2026-12-30T11:04:16.277Z,scroll,datamanie.10gb.bezna,10 + 10 GB dat,previous,,,299,299,ano,read,read,match,match,none,none,054b0ea8cc6d6b220cfd
+4M,2026-12-30T11:04:16.277Z,scroll,datamanie.10gb.akcni,10 + 10 GB dat,promotional,,,249,,ano,read,read,CONFLICTING_VALIDITY,CONFLICTING_VALIDITY,none,none,054b0ea8cc6d6b220cfd
+4M,2026-12-30T11:04:16.277Z,scroll,datamanie.2gb.bezna,2 GB + 2 GB dat,current,,,199,199,ano,read,read,match,match,none,none,054b0ea8cc6d6b220cfd
+5D,2026-12-30T11:04:14.890Z,initial,oneplay-sport.extra-sport.samostatne,Extra Sport,current,samostatně,,599,599,ano,read,read,match,match,match,match,4b793fc870d23816d695
+5D,2026-12-30T11:04:14.890Z,initial,oneplay-sport.extra-sport.spolu,Extra Sport,current,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,4b793fc870d23816d695
+5D,2026-12-30T11:04:14.890Z,initial,oneplay-sport.maximum.samostatne,Maximum,current,samostatně,,799,799,ano,read,read,match,match,match,match,4b793fc870d23816d695
+5D,2026-12-30T11:04:14.890Z,initial,oneplay-sport.maximum.spolu,Maximum,current,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,4b793fc870d23816d695
+5D,2026-12-30T11:04:19.154Z,settled,oneplay-sport.extra-sport.samostatne,Extra Sport,current,samostatně,,599,599,ano,read,read,match,match,match,match,a46f7afeab770b8e283e
+5D,2026-12-30T11:04:19.154Z,settled,oneplay-sport.extra-sport.spolu,Extra Sport,current,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,a46f7afeab770b8e283e
+5D,2026-12-30T11:04:19.154Z,settled,oneplay-sport.maximum.samostatne,Maximum,current,samostatně,,799,799,ano,read,read,match,match,match,match,a46f7afeab770b8e283e
+5D,2026-12-30T11:04:19.154Z,settled,oneplay-sport.maximum.spolu,Maximum,current,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,a46f7afeab770b8e283e
+5D,2026-12-30T11:04:20.015Z,scroll,oneplay-sport.extra-sport.samostatne,Extra Sport,current,samostatně,,599,599,ano,read,read,match,match,match,match,c028779d097261e96d78
+5D,2026-12-30T11:04:20.015Z,scroll,oneplay-sport.extra-sport.spolu,Extra Sport,current,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,c028779d097261e96d78
+5D,2026-12-30T11:04:20.015Z,scroll,oneplay-sport.maximum.samostatne,Maximum,current,samostatně,,799,799,ano,read,read,match,match,match,match,c028779d097261e96d78
+5D,2026-12-30T11:04:20.015Z,scroll,oneplay-sport.maximum.spolu,Maximum,current,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,c028779d097261e96d78
+5M,2026-12-30T11:04:27.528Z,initial,oneplay-sport.extra-sport.samostatne,Extra Sport,current,samostatně,,599,599,ano,read,read,match,match,match,match,9119c7c87ef6fecce40c
+5M,2026-12-30T11:04:27.528Z,initial,oneplay-sport.extra-sport.spolu,Extra Sport,current,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,9119c7c87ef6fecce40c
+5M,2026-12-30T11:04:27.528Z,initial,oneplay-sport.maximum.samostatne,Maximum,current,samostatně,,799,799,ano,read,read,match,match,match,match,9119c7c87ef6fecce40c
+5M,2026-12-30T11:04:27.528Z,initial,oneplay-sport.maximum.spolu,Maximum,current,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,9119c7c87ef6fecce40c
+5M,2026-12-30T11:04:32.000Z,settled,oneplay-sport.extra-sport.samostatne,Extra Sport,current,samostatně,,599,599,ano,read,read,match,match,match,match,caef71732c2b0145123e
+5M,2026-12-30T11:04:32.000Z,settled,oneplay-sport.extra-sport.spolu,Extra Sport,current,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,caef71732c2b0145123e
+5M,2026-12-30T11:04:32.000Z,settled,oneplay-sport.maximum.samostatne,Maximum,current,samostatně,,799,799,ano,read,read,match,match,match,match,caef71732c2b0145123e
+5M,2026-12-30T11:04:32.000Z,settled,oneplay-sport.maximum.spolu,Maximum,current,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,caef71732c2b0145123e
+5M,2026-12-30T11:04:32.806Z,scroll,oneplay-sport.extra-sport.samostatne,Extra Sport,current,samostatně,,599,599,ano,read,read,match,match,match,match,7320bee4dc5176c7df3a
+5M,2026-12-30T11:04:32.806Z,scroll,oneplay-sport.extra-sport.spolu,Extra Sport,current,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,7320bee4dc5176c7df3a
+5M,2026-12-30T11:04:32.806Z,scroll,oneplay-sport.maximum.samostatne,Maximum,current,samostatně,,799,799,ano,read,read,match,match,match,match,7320bee4dc5176c7df3a
+5M,2026-12-30T11:04:32.806Z,scroll,oneplay-sport.maximum.spolu,Maximum,current,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,7320bee4dc5176c7df3a
+6D,2026-12-30T11:04:01.718Z,initial,optika.2000.sleva-samostatne,Optický 2000 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.2000.potom-samostatne,Optický 2000 Mb/s,previous,samostatně,,899,899,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.2000.sleva-spolu,Optický 2000 Mb/s,promotional,v O₂ Spolu,,199,199,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.2000.potom-spolu,Optický 2000 Mb/s,previous,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.1000.sleva-samostatne,Optický 1000 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.1000.potom-samostatne,Optický 1000 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.1000.sleva-spolu,Optický 1000 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.1000.potom-spolu,Optický 1000 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.500.sleva-samostatne,Optický 500 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.500.potom-samostatne,Optický 500 Mb/s,previous,samostatně,,549,549,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.500.sleva-spolu,Optický 500 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.500.potom-spolu,Optický 500 Mb/s,previous,v O₂ Spolu,,449,449,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.250.sleva-samostatne,Optický 250 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.250.potom-samostatne,Optický 250 Mb/s,previous,samostatně,,449,449,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.250.sleva-spolu,Optický 250 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:01.718Z,initial,optika.250.potom-spolu,Optický 250 Mb/s,previous,v O₂ Spolu,,349,349,ano,read,read,match,match,none,none,854a1a02c37fb3219eef
+6D,2026-12-30T11:04:06.306Z,settled,optika.2000.sleva-samostatne,Optický 2000 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.2000.potom-samostatne,Optický 2000 Mb/s,previous,samostatně,,899,899,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.2000.sleva-spolu,Optický 2000 Mb/s,promotional,v O₂ Spolu,,199,199,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.2000.potom-spolu,Optický 2000 Mb/s,previous,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.1000.sleva-samostatne,Optický 1000 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.1000.potom-samostatne,Optický 1000 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.1000.sleva-spolu,Optický 1000 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.1000.potom-spolu,Optický 1000 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.500.sleva-samostatne,Optický 500 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.500.potom-samostatne,Optický 500 Mb/s,previous,samostatně,,549,549,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.500.sleva-spolu,Optický 500 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.500.potom-spolu,Optický 500 Mb/s,previous,v O₂ Spolu,,449,449,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.250.sleva-samostatne,Optický 250 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.250.potom-samostatne,Optický 250 Mb/s,previous,samostatně,,449,449,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.250.sleva-spolu,Optický 250 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:06.306Z,settled,optika.250.potom-spolu,Optický 250 Mb/s,previous,v O₂ Spolu,,349,349,ano,read,read,match,match,none,none,a46fa9684711da94c956
+6D,2026-12-30T11:04:07.196Z,scroll,optika.2000.sleva-samostatne,Optický 2000 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.2000.potom-samostatne,Optický 2000 Mb/s,previous,samostatně,,899,899,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.2000.sleva-spolu,Optický 2000 Mb/s,promotional,v O₂ Spolu,,199,199,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.2000.potom-spolu,Optický 2000 Mb/s,previous,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.1000.sleva-samostatne,Optický 1000 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.1000.potom-samostatne,Optický 1000 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.1000.sleva-spolu,Optický 1000 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.1000.potom-spolu,Optický 1000 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.500.sleva-samostatne,Optický 500 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.500.potom-samostatne,Optický 500 Mb/s,previous,samostatně,,549,549,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.500.sleva-spolu,Optický 500 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.500.potom-spolu,Optický 500 Mb/s,previous,v O₂ Spolu,,449,449,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.250.sleva-samostatne,Optický 250 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.250.potom-samostatne,Optický 250 Mb/s,previous,samostatně,,449,449,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.250.sleva-spolu,Optický 250 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6D,2026-12-30T11:04:07.196Z,scroll,optika.250.potom-spolu,Optický 250 Mb/s,previous,v O₂ Spolu,,349,349,ano,read,read,match,match,none,none,88018599432834e6e8ab
+6M,2026-12-30T11:04:01.823Z,initial,optika.2000.sleva-samostatne,Optický 2000 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.2000.potom-samostatne,Optický 2000 Mb/s,previous,samostatně,,899,899,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.2000.sleva-spolu,Optický 2000 Mb/s,promotional,v O₂ Spolu,,199,199,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.2000.potom-spolu,Optický 2000 Mb/s,previous,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.1000.sleva-samostatne,Optický 1000 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.1000.potom-samostatne,Optický 1000 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.1000.sleva-spolu,Optický 1000 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.1000.potom-spolu,Optický 1000 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.500.sleva-samostatne,Optický 500 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.500.potom-samostatne,Optický 500 Mb/s,previous,samostatně,,549,549,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.500.sleva-spolu,Optický 500 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.500.potom-spolu,Optický 500 Mb/s,previous,v O₂ Spolu,,449,449,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.250.sleva-samostatne,Optický 250 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.250.potom-samostatne,Optický 250 Mb/s,previous,samostatně,,449,449,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.250.sleva-spolu,Optický 250 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:01.823Z,initial,optika.250.potom-spolu,Optický 250 Mb/s,previous,v O₂ Spolu,,349,349,ano,read,read,match,match,none,none,fafba4dd516b66a46a4c
+6M,2026-12-30T11:04:06.747Z,settled,optika.2000.sleva-samostatne,Optický 2000 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.2000.potom-samostatne,Optický 2000 Mb/s,previous,samostatně,,899,899,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.2000.sleva-spolu,Optický 2000 Mb/s,promotional,v O₂ Spolu,,199,199,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.2000.potom-spolu,Optický 2000 Mb/s,previous,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.1000.sleva-samostatne,Optický 1000 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.1000.potom-samostatne,Optický 1000 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.1000.sleva-spolu,Optický 1000 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.1000.potom-spolu,Optický 1000 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.500.sleva-samostatne,Optický 500 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.500.potom-samostatne,Optický 500 Mb/s,previous,samostatně,,549,549,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.500.sleva-spolu,Optický 500 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.500.potom-spolu,Optický 500 Mb/s,previous,v O₂ Spolu,,449,449,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.250.sleva-samostatne,Optický 250 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.250.potom-samostatne,Optický 250 Mb/s,previous,samostatně,,449,449,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.250.sleva-spolu,Optický 250 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:06.747Z,settled,optika.250.potom-spolu,Optický 250 Mb/s,previous,v O₂ Spolu,,349,349,ano,read,read,match,match,none,none,9b4fef7d5f11238551d9
+6M,2026-12-30T11:04:07.693Z,scroll,optika.2000.sleva-samostatne,Optický 2000 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.2000.potom-samostatne,Optický 2000 Mb/s,previous,samostatně,,899,899,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.2000.sleva-spolu,Optický 2000 Mb/s,promotional,v O₂ Spolu,,199,199,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.2000.potom-spolu,Optický 2000 Mb/s,previous,v O₂ Spolu,,699,699,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.1000.sleva-samostatne,Optický 1000 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.1000.potom-samostatne,Optický 1000 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.1000.sleva-spolu,Optický 1000 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.1000.potom-spolu,Optický 1000 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.500.sleva-samostatne,Optický 500 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.500.potom-samostatne,Optický 500 Mb/s,previous,samostatně,,549,549,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.500.sleva-spolu,Optický 500 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.500.potom-spolu,Optický 500 Mb/s,previous,v O₂ Spolu,,449,449,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.250.sleva-samostatne,Optický 250 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.250.potom-samostatne,Optický 250 Mb/s,previous,samostatně,,449,449,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.250.sleva-spolu,Optický 250 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,f489c115e7057a16b397
+6M,2026-12-30T11:04:07.693Z,scroll,optika.250.potom-spolu,Optický 250 Mb/s,previous,v O₂ Spolu,,349,349,ano,read,read,match,match,none,none,f489c115e7057a16b397
+7D,2026-12-30T11:04:10.190Z,initial,internet-na-cesty.modry.cena,2 GB,current,,,199,199,ano,read,read,match,match,none,none,fbb8761e7b0b6e1e537a
+7D,2026-12-30T11:04:10.190Z,initial,internet-na-cesty.bronzovy.cena,10 GB,current,,,399,399,ano,read,read,match,match,none,none,fbb8761e7b0b6e1e537a
+7D,2026-12-30T11:04:10.190Z,initial,internet-na-cesty.stribrny.cena,30 GB,current,,,649,649,ano,read,read,match,match,none,none,fbb8761e7b0b6e1e537a
+7D,2026-12-30T11:04:10.190Z,initial,internet-na-cesty.zlaty.cena,Neomezená data,current,,,999,999,ano,read,read,match,match,none,none,fbb8761e7b0b6e1e537a
+7D,2026-12-30T11:04:14.387Z,settled,internet-na-cesty.modry.cena,2 GB,current,,,199,199,ano,read,read,match,match,none,none,1f5a1bf3d77bfc8e0def
+7D,2026-12-30T11:04:14.387Z,settled,internet-na-cesty.bronzovy.cena,10 GB,current,,,399,399,ano,read,read,match,match,none,none,1f5a1bf3d77bfc8e0def
+7D,2026-12-30T11:04:14.387Z,settled,internet-na-cesty.stribrny.cena,30 GB,current,,,649,649,ano,read,read,match,match,none,none,1f5a1bf3d77bfc8e0def
+7D,2026-12-30T11:04:14.387Z,settled,internet-na-cesty.zlaty.cena,Neomezená data,current,,,999,999,ano,read,read,match,match,none,none,1f5a1bf3d77bfc8e0def
+7D,2026-12-30T11:04:15.276Z,scroll,internet-na-cesty.modry.cena,2 GB,current,,,199,199,ano,read,read,match,match,none,none,067468775b1dcd0dd938
+7D,2026-12-30T11:04:15.276Z,scroll,internet-na-cesty.bronzovy.cena,10 GB,current,,,399,399,ano,read,read,match,match,none,none,067468775b1dcd0dd938
+7D,2026-12-30T11:04:15.276Z,scroll,internet-na-cesty.stribrny.cena,30 GB,current,,,649,649,ano,read,read,match,match,none,none,067468775b1dcd0dd938
+7D,2026-12-30T11:04:15.276Z,scroll,internet-na-cesty.zlaty.cena,Neomezená data,current,,,999,999,ano,read,read,match,match,none,none,067468775b1dcd0dd938
+7M,2026-12-30T11:04:10.851Z,initial,internet-na-cesty.modry.cena,2 GB,current,,,199,199,ano,read,read,match,match,none,none,bbec9540cc9eeec44b26
+7M,2026-12-30T11:04:10.851Z,initial,internet-na-cesty.bronzovy.cena,10 GB,current,,,399,399,ano,read,read,match,match,none,none,bbec9540cc9eeec44b26
+7M,2026-12-30T11:04:10.851Z,initial,internet-na-cesty.stribrny.cena,30 GB,current,,,649,649,ano,read,read,match,match,none,none,bbec9540cc9eeec44b26
+7M,2026-12-30T11:04:10.851Z,initial,internet-na-cesty.zlaty.cena,Neomezená data,current,,,999,999,ano,read,read,match,match,none,none,bbec9540cc9eeec44b26
+7M,2026-12-30T11:04:15.254Z,settled,internet-na-cesty.modry.cena,2 GB,current,,,199,199,ano,read,read,match,match,none,none,7f441739bd16ede8222d
+7M,2026-12-30T11:04:15.254Z,settled,internet-na-cesty.bronzovy.cena,10 GB,current,,,399,399,ano,read,read,match,match,none,none,7f441739bd16ede8222d
+7M,2026-12-30T11:04:15.254Z,settled,internet-na-cesty.stribrny.cena,30 GB,current,,,649,649,ano,read,read,match,match,none,none,7f441739bd16ede8222d
+7M,2026-12-30T11:04:15.254Z,settled,internet-na-cesty.zlaty.cena,Neomezená data,current,,,999,999,ano,read,read,match,match,none,none,7f441739bd16ede8222d
+7M,2026-12-30T11:04:16.475Z,scroll,internet-na-cesty.modry.cena,2 GB,current,,,199,199,ano,read,read,match,match,none,none,1024d2e2489938e61c7e
+7M,2026-12-30T11:04:16.475Z,scroll,internet-na-cesty.bronzovy.cena,10 GB,current,,,399,399,ano,read,read,match,match,none,none,1024d2e2489938e61c7e
+7M,2026-12-30T11:04:16.475Z,scroll,internet-na-cesty.stribrny.cena,30 GB,current,,,649,649,ano,read,read,match,match,none,none,1024d2e2489938e61c7e
+7M,2026-12-30T11:04:16.475Z,scroll,internet-na-cesty.zlaty.cena,Neomezená data,current,,,999,999,ano,read,read,match,match,none,none,1024d2e2489938e61c7e
+8D,2026-12-30T11:04:26.289Z,initial,machine-tarify.zakladni.cena,Machine,current,,,19,19,ano,read,read,match,match,none,none,dd7b5862dfb8a7eed596
+8D,2026-12-30T11:04:26.289Z,initial,machine-tarify.10mb.cena,Machine 10 MB,current,,,56,56,ano,read,read,match,match,none,none,dd7b5862dfb8a7eed596
+8D,2026-12-30T11:04:26.289Z,initial,machine-tarify.100mb.cena,Machine 100 MB,current,,,110,110,ano,read,read,match,match,none,none,dd7b5862dfb8a7eed596
+8D,2026-12-30T11:04:26.289Z,initial,machine-tarify.120sms.cena,Machine 120 SMS,current,,,69,69,ano,read,read,match,match,none,none,dd7b5862dfb8a7eed596
+8D,2026-12-30T11:04:30.318Z,settled,machine-tarify.zakladni.cena,Machine,current,,,19,19,ano,read,read,match,match,none,none,a7511e147d18d7659724
+8D,2026-12-30T11:04:30.318Z,settled,machine-tarify.10mb.cena,Machine 10 MB,current,,,56,56,ano,read,read,match,match,none,none,a7511e147d18d7659724
+8D,2026-12-30T11:04:30.318Z,settled,machine-tarify.100mb.cena,Machine 100 MB,current,,,110,110,ano,read,read,match,match,none,none,a7511e147d18d7659724
+8D,2026-12-30T11:04:30.318Z,settled,machine-tarify.120sms.cena,Machine 120 SMS,current,,,69,69,ano,read,read,match,match,none,none,a7511e147d18d7659724
+8D,2026-12-30T11:04:31.129Z,scroll,machine-tarify.zakladni.cena,Machine,current,,,19,19,ano,read,read,match,match,none,none,6f20abb7d0a2097b7f51
+8D,2026-12-30T11:04:31.129Z,scroll,machine-tarify.10mb.cena,Machine 10 MB,current,,,56,56,ano,read,read,match,match,none,none,6f20abb7d0a2097b7f51
+8D,2026-12-30T11:04:31.129Z,scroll,machine-tarify.100mb.cena,Machine 100 MB,current,,,110,110,ano,read,read,match,match,none,none,6f20abb7d0a2097b7f51
+8D,2026-12-30T11:04:31.129Z,scroll,machine-tarify.120sms.cena,Machine 120 SMS,current,,,69,69,ano,read,read,match,match,none,none,6f20abb7d0a2097b7f51
+8M,2026-12-30T11:04:26.083Z,initial,machine-tarify.zakladni.cena,Machine,current,,,19,19,ano,read,read,match,match,none,none,42bedc982133c3f754a3
+8M,2026-12-30T11:04:26.083Z,initial,machine-tarify.10mb.cena,Machine 10 MB,current,,,56,56,ano,read,read,match,match,none,none,42bedc982133c3f754a3
+8M,2026-12-30T11:04:26.083Z,initial,machine-tarify.100mb.cena,Machine 100 MB,current,,,110,110,ano,read,read,match,match,none,none,42bedc982133c3f754a3
+8M,2026-12-30T11:04:26.083Z,initial,machine-tarify.120sms.cena,Machine 120 SMS,current,,,69,69,ano,read,read,match,match,none,none,42bedc982133c3f754a3
+8M,2026-12-30T11:04:30.376Z,settled,machine-tarify.zakladni.cena,Machine,current,,,19,19,ano,read,read,match,match,none,none,72ce61bfe942ededcb2e
+8M,2026-12-30T11:04:30.376Z,settled,machine-tarify.10mb.cena,Machine 10 MB,current,,,56,56,ano,read,read,match,match,none,none,72ce61bfe942ededcb2e
+8M,2026-12-30T11:04:30.376Z,settled,machine-tarify.100mb.cena,Machine 100 MB,current,,,110,110,ano,read,read,match,match,none,none,72ce61bfe942ededcb2e
+8M,2026-12-30T11:04:30.376Z,settled,machine-tarify.120sms.cena,Machine 120 SMS,current,,,69,69,ano,read,read,match,match,none,none,72ce61bfe942ededcb2e
+8M,2026-12-30T11:04:31.185Z,scroll,machine-tarify.zakladni.cena,Machine,current,,,19,19,ano,read,read,match,match,none,none,c92ac12de7937f08f1f7
+8M,2026-12-30T11:04:31.185Z,scroll,machine-tarify.10mb.cena,Machine 10 MB,current,,,56,56,ano,read,read,match,match,none,none,c92ac12de7937f08f1f7
+8M,2026-12-30T11:04:31.185Z,scroll,machine-tarify.100mb.cena,Machine 100 MB,current,,,110,110,ano,read,read,match,match,none,none,c92ac12de7937f08f1f7
+8M,2026-12-30T11:04:31.185Z,scroll,machine-tarify.120sms.cena,Machine 120 SMS,current,,,69,69,ano,read,read,match,match,none,none,c92ac12de7937f08f1f7
+9D,2026-12-30T11:04:10.613Z,initial,firmy-tarify.1,6 GB dat,current,v balíčku O₂ Spolu,,529,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,932403e6d60d762c7677
+9D,2026-12-30T11:04:10.613Z,initial,firmy-tarify.2,6 GB dat,current,samostatně,,629,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,932403e6d60d762c7677
+9D,2026-12-30T11:04:10.613Z,initial,firmy-tarify.3,Neomezená data 15 Mb/s,current,v balíčku O₂ Spolu,,799,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,932403e6d60d762c7677
+9D,2026-12-30T11:04:10.613Z,initial,firmy-tarify.4,Neomezená data 15 Mb/s,current,samostatně,,999,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,932403e6d60d762c7677
+9D,2026-12-30T11:04:10.613Z,initial,firmy-tarify.5,Neomezená data MAX 5G,current,v balíčku O₂ Spolu,,1199,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,932403e6d60d762c7677
+9D,2026-12-30T11:04:10.613Z,initial,firmy-tarify.6,Neomezená data MAX 5G,current,samostatně,,1399,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,932403e6d60d762c7677
+9D,2026-12-30T11:04:14.791Z,settled,firmy-tarify.1,6 GB dat,current,v balíčku O₂ Spolu,,529,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,0e0f7a4d4ea78946ba47
+9D,2026-12-30T11:04:14.791Z,settled,firmy-tarify.2,6 GB dat,current,samostatně,,629,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,0e0f7a4d4ea78946ba47
+9D,2026-12-30T11:04:14.791Z,settled,firmy-tarify.3,Neomezená data 15 Mb/s,current,v balíčku O₂ Spolu,,799,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,0e0f7a4d4ea78946ba47
+9D,2026-12-30T11:04:14.791Z,settled,firmy-tarify.4,Neomezená data 15 Mb/s,current,samostatně,,999,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,0e0f7a4d4ea78946ba47
+9D,2026-12-30T11:04:14.791Z,settled,firmy-tarify.5,Neomezená data MAX 5G,current,v balíčku O₂ Spolu,,1199,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,0e0f7a4d4ea78946ba47
+9D,2026-12-30T11:04:14.791Z,settled,firmy-tarify.6,Neomezená data MAX 5G,current,samostatně,,1399,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,0e0f7a4d4ea78946ba47
+9D,2026-12-30T11:04:15.575Z,scroll,firmy-tarify.1,6 GB dat,current,v balíčku O₂ Spolu,,529,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,07646ca917407d18745c
+9D,2026-12-30T11:04:15.575Z,scroll,firmy-tarify.2,6 GB dat,current,samostatně,,629,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,07646ca917407d18745c
+9D,2026-12-30T11:04:15.575Z,scroll,firmy-tarify.3,Neomezená data 15 Mb/s,current,v balíčku O₂ Spolu,,799,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,07646ca917407d18745c
+9D,2026-12-30T11:04:15.575Z,scroll,firmy-tarify.4,Neomezená data 15 Mb/s,current,samostatně,,999,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,07646ca917407d18745c
+9D,2026-12-30T11:04:15.575Z,scroll,firmy-tarify.5,Neomezená data MAX 5G,current,v balíčku O₂ Spolu,,1199,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,07646ca917407d18745c
+9D,2026-12-30T11:04:15.575Z,scroll,firmy-tarify.6,Neomezená data MAX 5G,current,samostatně,,1399,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,07646ca917407d18745c
+9M,2026-12-30T11:04:12.145Z,initial,firmy-tarify.1,6 GB dat,current,v balíčku O₂ Spolu,,529,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,a411f20767e05c20cf3e
+9M,2026-12-30T11:04:12.145Z,initial,firmy-tarify.2,6 GB dat,current,samostatně,,629,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,a411f20767e05c20cf3e
+9M,2026-12-30T11:04:16.668Z,settled,firmy-tarify.1,6 GB dat,current,v balíčku O₂ Spolu,,529,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,55bb0601a4313cbfb536
+9M,2026-12-30T11:04:16.668Z,settled,firmy-tarify.2,6 GB dat,current,samostatně,,629,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,55bb0601a4313cbfb536
+9M,2026-12-30T11:04:17.437Z,scroll,firmy-tarify.1,6 GB dat,current,v balíčku O₂ Spolu,,529,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,4869cd7397623f883f3f
+9M,2026-12-30T11:04:17.437Z,scroll,firmy-tarify.2,6 GB dat,current,samostatně,,629,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,4869cd7397623f883f3f
+10D,2026-12-30T11:04:22.255Z,initial,chytra-zarizeni.1,Data na rok 15 GB,current,,,649,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,10fc703e4bd4e9d3e14c
+10D,2026-12-30T11:04:22.255Z,initial,chytra-zarizeni.2,Data na rok 50 GB,current,,,999,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,10fc703e4bd4e9d3e14c
+10D,2026-12-30T11:04:22.255Z,initial,chytra-zarizeni.3,1 200 GB dat,current,,,249,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,10fc703e4bd4e9d3e14c
+10D,2026-12-30T11:04:22.255Z,initial,chytra-zarizeni.4,volání,usage,,,15,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,10fc703e4bd4e9d3e14c
+10D,2026-12-30T11:04:22.255Z,initial,chytra-zarizeni.5,SMS,usage,,,2,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,10fc703e4bd4e9d3e14c
+10D,2026-12-30T11:04:26.404Z,settled,chytra-zarizeni.1,Data na rok 15 GB,current,,,649,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,2d64eb3befe7c9952374
+10D,2026-12-30T11:04:26.404Z,settled,chytra-zarizeni.2,Data na rok 50 GB,current,,,999,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,2d64eb3befe7c9952374
+10D,2026-12-30T11:04:26.404Z,settled,chytra-zarizeni.3,1 200 GB dat,current,,,249,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,2d64eb3befe7c9952374
+10D,2026-12-30T11:04:26.404Z,settled,chytra-zarizeni.4,volání,usage,,,15,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,2d64eb3befe7c9952374
+10D,2026-12-30T11:04:26.404Z,settled,chytra-zarizeni.5,SMS,usage,,,2,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,2d64eb3befe7c9952374
+10D,2026-12-30T11:04:27.297Z,scroll,chytra-zarizeni.1,Data na rok 15 GB,current,,,649,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,713479dee76312f9636a
+10D,2026-12-30T11:04:27.297Z,scroll,chytra-zarizeni.2,Data na rok 50 GB,current,,,999,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,713479dee76312f9636a
+10D,2026-12-30T11:04:27.297Z,scroll,chytra-zarizeni.3,1 200 GB dat,current,,,249,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,713479dee76312f9636a
+10D,2026-12-30T11:04:27.297Z,scroll,chytra-zarizeni.4,volání,usage,,,15,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,713479dee76312f9636a
+10D,2026-12-30T11:04:27.297Z,scroll,chytra-zarizeni.5,SMS,usage,,,2,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,713479dee76312f9636a
+10M,2026-12-30T11:04:22.984Z,initial,chytra-zarizeni.1,Data na rok 15 GB,current,,,649,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,cf293a85fff59a99bc49
+10M,2026-12-30T11:04:22.984Z,initial,chytra-zarizeni.2,Data na rok 50 GB,current,,,999,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,cf293a85fff59a99bc49
+10M,2026-12-30T11:04:22.984Z,initial,chytra-zarizeni.3,1 200 GB dat,current,,,249,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,cf293a85fff59a99bc49
+10M,2026-12-30T11:04:22.984Z,initial,chytra-zarizeni.4,volání,usage,,,15,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,cf293a85fff59a99bc49
+10M,2026-12-30T11:04:22.984Z,initial,chytra-zarizeni.5,SMS,usage,,,2,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,cf293a85fff59a99bc49
+10M,2026-12-30T11:04:27.743Z,settled,chytra-zarizeni.1,Data na rok 15 GB,current,,,649,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,72359bbe4102ff024afa
+10M,2026-12-30T11:04:27.743Z,settled,chytra-zarizeni.2,Data na rok 50 GB,current,,,999,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,72359bbe4102ff024afa
+10M,2026-12-30T11:04:27.743Z,settled,chytra-zarizeni.3,1 200 GB dat,current,,,249,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,72359bbe4102ff024afa
+10M,2026-12-30T11:04:27.743Z,settled,chytra-zarizeni.4,volání,usage,,,15,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,72359bbe4102ff024afa
+10M,2026-12-30T11:04:27.743Z,settled,chytra-zarizeni.5,SMS,usage,,,2,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,72359bbe4102ff024afa
+10M,2026-12-30T11:04:28.844Z,scroll,chytra-zarizeni.1,Data na rok 15 GB,current,,,649,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,9176862590938cd277a7
+10M,2026-12-30T11:04:28.844Z,scroll,chytra-zarizeni.2,Data na rok 50 GB,current,,,999,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,9176862590938cd277a7
+10M,2026-12-30T11:04:28.844Z,scroll,chytra-zarizeni.3,1 200 GB dat,current,,,249,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,9176862590938cd277a7
+10M,2026-12-30T11:04:28.844Z,scroll,chytra-zarizeni.4,volání,usage,,,15,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,9176862590938cd277a7
+10M,2026-12-30T11:04:28.844Z,scroll,chytra-zarizeni.5,SMS,usage,,,2,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,9176862590938cd277a7
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.1,"Hisense 50E79S 50""",one-time,plná cena,,9140,,nedoloženo,lost,lost,–,–,,,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.2,"Hisense 50E79S 50""",installment,splátka po dobu 60 měsíců,,136,,nedoloženo,lost,lost,–,–,,,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.3,"Hisense 50E79S 50""",installment,pro naše,,109,,ano,unknown,unknown,NOT_COMPARED,NOT_COMPARED,none,none,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.4,"Hisense 50E79S 50""",one-time,akontace,,1000,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.5,"Hisense 65E81Q 65""",previous,plná cena,,17960,,nedoloženo,lost,lost,–,–,,,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.6,"Hisense 65E81Q 65""",promotional,akční cena,,12940,,nedoloženo,lost,lost,–,–,,,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.7,"Hisense 65E81Q 65""",installment,splátka po dobu 60 měsíců,,199,,ano,lost,lost,–,–,,,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.8,"Hisense 65E81Q 65""",one-time,akontace,,1000,,ano,lost,lost,–,–,,,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.9,Komfort,current,Když nemáte tarif od O₂,,199,199,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.10,Extra Zábava,current,Když nemáte tarif od O₂,,399,399,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.11,Extra Zábava,current,Když máte tarif od O₂,,349,349,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.12,Extra Sport,current,Když nemáte tarif od O₂,,599,599,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.13,Extra Sport,current,Když máte tarif od O₂,,499,499,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.14,Maximum,current,Když nemáte tarif od O₂,,799,799,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:47.016Z,initial,smart-tv.15,Maximum,current,Když máte tarif od O₂,,699,699,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,e57d01b40cfd735f18bd
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.1,"Hisense 50E79S 50""",one-time,plná cena,,9140,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.2,"Hisense 50E79S 50""",installment,splátka po dobu 60 měsíců,,136,,ano,lost,lost,–,–,,,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.3,"Hisense 50E79S 50""",installment,pro naše,,109,,ano,unknown,unknown,NOT_COMPARED,NOT_COMPARED,none,none,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.4,"Hisense 50E79S 50""",one-time,akontace,,1000,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.5,"Hisense 65E81Q 65""",previous,plná cena,,17960,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.6,"Hisense 65E81Q 65""",promotional,akční cena,,12940,,ano,lost,lost,–,–,,,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.7,"Hisense 65E81Q 65""",installment,splátka po dobu 60 měsíců,,199,,ano,lost,lost,–,–,,,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.8,"Hisense 65E81Q 65""",one-time,akontace,,1000,,ano,lost,lost,–,–,,,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.9,Komfort,current,Když nemáte tarif od O₂,,199,199,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.10,Extra Zábava,current,Když nemáte tarif od O₂,,399,399,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.11,Extra Zábava,current,Když máte tarif od O₂,,349,349,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.12,Extra Sport,current,Když nemáte tarif od O₂,,599,599,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.13,Extra Sport,current,Když máte tarif od O₂,,499,499,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.14,Maximum,current,Když nemáte tarif od O₂,,799,799,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:52.084Z,settled,smart-tv.15,Maximum,current,Když máte tarif od O₂,,699,699,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,8ae7866d14396b20ad82
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.1,"Hisense 50E79S 50""",one-time,plná cena,,9140,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,7163dc620c321c7f0e75
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.2,"Hisense 50E79S 50""",installment,splátka po dobu 60 měsíců,,136,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,7163dc620c321c7f0e75
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.3,"Hisense 50E79S 50""",installment,pro naše,,109,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,7163dc620c321c7f0e75
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.4,"Hisense 50E79S 50""",one-time,akontace,,1000,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,7163dc620c321c7f0e75
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.5,"Hisense 65E81Q 65""",previous,plná cena,,17960,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,7163dc620c321c7f0e75
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.6,"Hisense 65E81Q 65""",promotional,akční cena,,12940,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,7163dc620c321c7f0e75
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.7,"Hisense 65E81Q 65""",installment,splátka po dobu 60 měsíců,,199,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,7163dc620c321c7f0e75
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.8,"Hisense 65E81Q 65""",one-time,akontace,,1000,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,7163dc620c321c7f0e75
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.9,Komfort,current,Když nemáte tarif od O₂,,199,199,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,7163dc620c321c7f0e75
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.10,Extra Zábava,current,Když nemáte tarif od O₂,,399,399,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,7163dc620c321c7f0e75
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.11,Extra Zábava,current,Když máte tarif od O₂,,349,349,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,7163dc620c321c7f0e75
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.12,Extra Sport,current,Když nemáte tarif od O₂,,599,599,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,7163dc620c321c7f0e75
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.13,Extra Sport,current,Když máte tarif od O₂,,499,499,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,7163dc620c321c7f0e75
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.14,Maximum,current,Když nemáte tarif od O₂,,799,799,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,7163dc620c321c7f0e75
+11D,2026-12-30T11:04:53.309Z,scroll,smart-tv.15,Maximum,current,Když máte tarif od O₂,,699,699,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,7163dc620c321c7f0e75
+11M,2026-12-30T11:04:46.291Z,initial,smart-tv.1,"Hisense 50E79S 50""",one-time,plná cena,,9140,,nedoloženo,lost,lost,–,–,,,83e33472e67224d5f891
+11M,2026-12-30T11:04:46.291Z,initial,smart-tv.2,"Hisense 50E79S 50""",installment,splátka po dobu 60 měsíců,,136,,nedoloženo,lost,lost,–,–,,,83e33472e67224d5f891
+11M,2026-12-30T11:04:46.291Z,initial,smart-tv.3,"Hisense 50E79S 50""",installment,pro naše,,109,,ano,unknown,unknown,NOT_COMPARED,NOT_COMPARED,none,none,83e33472e67224d5f891
+11M,2026-12-30T11:04:46.291Z,initial,smart-tv.4,"Hisense 50E79S 50""",one-time,akontace,,1000,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,83e33472e67224d5f891
+11M,2026-12-30T11:04:46.291Z,initial,smart-tv.9,Komfort,current,Když nemáte tarif od O₂,,199,199,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,83e33472e67224d5f891
+11M,2026-12-30T11:04:46.291Z,initial,smart-tv.10,Extra Zábava,current,Když nemáte tarif od O₂,,399,399,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,83e33472e67224d5f891
+11M,2026-12-30T11:04:46.291Z,initial,smart-tv.11,Extra Zábava,current,Když máte tarif od O₂,,349,349,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,83e33472e67224d5f891
+11M,2026-12-30T11:04:46.291Z,initial,smart-tv.12,Extra Sport,current,Když nemáte tarif od O₂,,599,599,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,83e33472e67224d5f891
+11M,2026-12-30T11:04:46.291Z,initial,smart-tv.13,Extra Sport,current,Když máte tarif od O₂,,499,499,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,83e33472e67224d5f891
+11M,2026-12-30T11:04:46.291Z,initial,smart-tv.14,Maximum,current,Když nemáte tarif od O₂,,799,799,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,83e33472e67224d5f891
+11M,2026-12-30T11:04:46.291Z,initial,smart-tv.15,Maximum,current,Když máte tarif od O₂,,699,699,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,83e33472e67224d5f891
+11M,2026-12-30T11:04:51.421Z,settled,smart-tv.1,"Hisense 50E79S 50""",one-time,plná cena,,9140,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,555e9b431f36594ffcf6
+11M,2026-12-30T11:04:51.421Z,settled,smart-tv.2,"Hisense 50E79S 50""",installment,splátka po dobu 60 měsíců,,136,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,555e9b431f36594ffcf6
+11M,2026-12-30T11:04:51.421Z,settled,smart-tv.3,"Hisense 50E79S 50""",installment,pro naše,,109,,ano,unknown,unknown,NOT_COMPARED,NOT_COMPARED,none,none,555e9b431f36594ffcf6
+11M,2026-12-30T11:04:51.421Z,settled,smart-tv.4,"Hisense 50E79S 50""",one-time,akontace,,1000,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,555e9b431f36594ffcf6
+11M,2026-12-30T11:04:51.421Z,settled,smart-tv.9,Komfort,current,Když nemáte tarif od O₂,,199,199,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,555e9b431f36594ffcf6
+11M,2026-12-30T11:04:51.421Z,settled,smart-tv.10,Extra Zábava,current,Když nemáte tarif od O₂,,399,399,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,555e9b431f36594ffcf6
+11M,2026-12-30T11:04:51.421Z,settled,smart-tv.11,Extra Zábava,current,Když máte tarif od O₂,,349,349,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,555e9b431f36594ffcf6
+11M,2026-12-30T11:04:51.421Z,settled,smart-tv.12,Extra Sport,current,Když nemáte tarif od O₂,,599,599,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,555e9b431f36594ffcf6
+11M,2026-12-30T11:04:51.421Z,settled,smart-tv.13,Extra Sport,current,Když máte tarif od O₂,,499,499,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,555e9b431f36594ffcf6
+11M,2026-12-30T11:04:51.421Z,settled,smart-tv.14,Maximum,current,Když nemáte tarif od O₂,,799,799,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,555e9b431f36594ffcf6
+11M,2026-12-30T11:04:51.421Z,settled,smart-tv.15,Maximum,current,Když máte tarif od O₂,,699,699,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,555e9b431f36594ffcf6
+11M,2026-12-30T11:04:52.453Z,scroll,smart-tv.1,"Hisense 50E79S 50""",one-time,plná cena,,9140,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,2116d6a4ebd6adbabbd9
+11M,2026-12-30T11:04:52.453Z,scroll,smart-tv.2,"Hisense 50E79S 50""",installment,splátka po dobu 60 měsíců,,136,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,2116d6a4ebd6adbabbd9
+11M,2026-12-30T11:04:52.453Z,scroll,smart-tv.3,"Hisense 50E79S 50""",installment,pro naše,,109,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,2116d6a4ebd6adbabbd9
+11M,2026-12-30T11:04:52.453Z,scroll,smart-tv.4,"Hisense 50E79S 50""",one-time,akontace,,1000,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,2116d6a4ebd6adbabbd9
+11M,2026-12-30T11:04:52.453Z,scroll,smart-tv.9,Komfort,current,Když nemáte tarif od O₂,,199,199,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,2116d6a4ebd6adbabbd9
+11M,2026-12-30T11:04:52.453Z,scroll,smart-tv.10,Extra Zábava,current,Když nemáte tarif od O₂,,399,399,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,2116d6a4ebd6adbabbd9
+11M,2026-12-30T11:04:52.453Z,scroll,smart-tv.11,Extra Zábava,current,Když máte tarif od O₂,,349,349,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,2116d6a4ebd6adbabbd9
+11M,2026-12-30T11:04:52.453Z,scroll,smart-tv.12,Extra Sport,current,Když nemáte tarif od O₂,,599,599,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,2116d6a4ebd6adbabbd9
+11M,2026-12-30T11:04:52.453Z,scroll,smart-tv.13,Extra Sport,current,Když máte tarif od O₂,,499,499,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,2116d6a4ebd6adbabbd9
+11M,2026-12-30T11:04:52.453Z,scroll,smart-tv.14,Maximum,current,Když nemáte tarif od O₂,,799,799,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,2116d6a4ebd6adbabbd9
+11M,2026-12-30T11:04:52.453Z,scroll,smart-tv.15,Maximum,current,Když máte tarif od O₂,,699,699,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,2116d6a4ebd6adbabbd9
+12D,2026-12-30T11:04:13.733Z,initial,pro-mlade.1,YOU 3 GB dat,current,,,349,349,ano,read,read,NOT_COMPARED,match,none,none,b3ce8f8115f547b5cfd2
+12D,2026-12-30T11:04:13.733Z,initial,pro-mlade.2,YOU 10 GB dat,current,,,499,499,ano,read,read,NOT_COMPARED,match,none,none,b3ce8f8115f547b5cfd2
+12D,2026-12-30T11:04:13.733Z,initial,pro-mlade.3,Neomezená data,current,rychlost 30 Mb/s,,749,749,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,b3ce8f8115f547b5cfd2
+12D,2026-12-30T11:04:17.919Z,settled,pro-mlade.1,YOU 3 GB dat,current,,,349,349,ano,read,read,NOT_COMPARED,match,none,none,35a74ff7b3f0747892a5
+12D,2026-12-30T11:04:17.919Z,settled,pro-mlade.2,YOU 10 GB dat,current,,,499,499,ano,read,read,NOT_COMPARED,match,none,none,35a74ff7b3f0747892a5
+12D,2026-12-30T11:04:17.919Z,settled,pro-mlade.3,Neomezená data,current,rychlost 30 Mb/s,,749,749,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,35a74ff7b3f0747892a5
+12D,2026-12-30T11:04:18.827Z,scroll,pro-mlade.1,YOU 3 GB dat,current,,,349,349,ano,read,read,NOT_COMPARED,match,none,none,a97fa451e490912c5669
+12D,2026-12-30T11:04:18.827Z,scroll,pro-mlade.2,YOU 10 GB dat,current,,,499,499,ano,read,read,NOT_COMPARED,match,none,none,a97fa451e490912c5669
+12D,2026-12-30T11:04:18.827Z,scroll,pro-mlade.3,Neomezená data,current,rychlost 30 Mb/s,,749,749,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,a97fa451e490912c5669
+12M,2026-12-30T11:04:21.128Z,initial,pro-mlade.1,YOU 3 GB dat,current,,,349,349,ano,read,read,NOT_COMPARED,match,none,none,8b0aaa05582ccad24b3f
+12M,2026-12-30T11:04:21.128Z,initial,pro-mlade.2,YOU 10 GB dat,current,,,499,499,ano,read,read,NOT_COMPARED,match,none,none,8b0aaa05582ccad24b3f
+12M,2026-12-30T11:04:21.128Z,initial,pro-mlade.3,Neomezená data,current,rychlost 30 Mb/s,,749,749,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,8b0aaa05582ccad24b3f
+12M,2026-12-30T11:04:25.739Z,settled,pro-mlade.1,YOU 3 GB dat,current,,,349,349,ano,read,read,NOT_COMPARED,match,none,none,eceae7c83deba0e6502c
+12M,2026-12-30T11:04:25.739Z,settled,pro-mlade.2,YOU 10 GB dat,current,,,499,499,ano,read,read,NOT_COMPARED,match,none,none,eceae7c83deba0e6502c
+12M,2026-12-30T11:04:25.739Z,settled,pro-mlade.3,Neomezená data,current,rychlost 30 Mb/s,,749,749,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,eceae7c83deba0e6502c
+12M,2026-12-30T11:04:26.562Z,scroll,pro-mlade.1,YOU 3 GB dat,current,,,349,349,ano,read,read,NOT_COMPARED,match,none,none,4d1572971c73f2cbed3a
+12M,2026-12-30T11:04:26.562Z,scroll,pro-mlade.2,YOU 10 GB dat,current,,,499,499,ano,read,read,NOT_COMPARED,match,none,none,4d1572971c73f2cbed3a
+12M,2026-12-30T11:04:26.562Z,scroll,pro-mlade.3,Neomezená data,current,rychlost 30 Mb/s,,749,749,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,4d1572971c73f2cbed3a
+13D,2026-12-30T11:04:22.841Z,initial,tarif-pro-seniory.seniori.cena,Co získáte v tarifu pro seniory,current,,,499,499,ano,read,read,match,match,none,none,63389d4d67609c3cd71b
+13D,2026-12-30T11:04:27.364Z,settled,tarif-pro-seniory.seniori.cena,Co získáte v tarifu pro seniory,current,,,499,499,ano,read,read,match,match,none,none,ddb280b98521e8cc4365
+13D,2026-12-30T11:04:28.530Z,scroll,tarif-pro-seniory.seniori.cena,Co získáte v tarifu pro seniory,current,,,499,499,ano,read,read,match,match,none,none,f2ea4a86a859e0554211
+13M,2026-12-30T11:04:33.477Z,initial,tarif-pro-seniory.seniori.cena,Co získáte v tarifu pro seniory,current,,,499,499,ano,read,read,match,match,none,none,88c752c68f10f1539106
+13M,2026-12-30T11:04:38.223Z,settled,tarif-pro-seniory.seniori.cena,Co získáte v tarifu pro seniory,current,,,499,499,ano,read,read,match,match,none,none,a7fc5b39b2d5414d5348
+13M,2026-12-30T11:04:39.329Z,scroll,tarif-pro-seniory.seniori.cena,Co získáte v tarifu pro seniory,current,,,499,499,ano,read,read,match,match,none,none,2ba819d5d88ff121d037
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.250.sleva-samostatne,MAX 250 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.250.potom-samostatne,MAX 250 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.250.sleva-spolu,MAX 250 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.250.potom-spolu,MAX 250 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.100.sleva-samostatne,MAX 100 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.100.potom-samostatne,MAX 100 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.100.sleva-spolu,MAX 100 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.100.potom-spolu,MAX 100 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.50.sleva-samostatne,MAX 50 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.50.potom-samostatne,MAX 50 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.50.sleva-spolu,MAX 50 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.50.potom-spolu,MAX 50 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.20.sleva-samostatne,MAX 20 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.20.potom-samostatne,MAX 20 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.20.sleva-spolu,MAX 20 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.20.potom-spolu,MAX 20 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:39.296Z,initial,bezdratovy-internet.dopl17,Přenosný internet Optimal Air,current,,,249,,nedoloženo,lost,lost,–,–,,,598eaec1beda7fbdf75d
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.250.sleva-samostatne,MAX 250 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.250.potom-samostatne,MAX 250 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.250.sleva-spolu,MAX 250 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.250.potom-spolu,MAX 250 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.100.sleva-samostatne,MAX 100 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.100.potom-samostatne,MAX 100 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.100.sleva-spolu,MAX 100 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.100.potom-spolu,MAX 100 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.50.sleva-samostatne,MAX 50 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.50.potom-samostatne,MAX 50 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.50.sleva-spolu,MAX 50 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.50.potom-spolu,MAX 50 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.20.sleva-samostatne,MAX 20 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.20.potom-samostatne,MAX 20 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.20.sleva-spolu,MAX 20 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.20.potom-spolu,MAX 20 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:43.908Z,settled,bezdratovy-internet.dopl17,Přenosný internet Optimal Air,current,,,249,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,54cb9830b37c0d78fb2a
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.250.sleva-samostatne,MAX 250 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.250.potom-samostatne,MAX 250 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.250.sleva-spolu,MAX 250 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.250.potom-spolu,MAX 250 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.100.sleva-samostatne,MAX 100 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.100.potom-samostatne,MAX 100 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.100.sleva-spolu,MAX 100 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.100.potom-spolu,MAX 100 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.50.sleva-samostatne,MAX 50 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.50.potom-samostatne,MAX 50 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.50.sleva-spolu,MAX 50 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.50.potom-spolu,MAX 50 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.20.sleva-samostatne,MAX 20 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.20.potom-samostatne,MAX 20 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.20.sleva-spolu,MAX 20 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.20.potom-spolu,MAX 20 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,51ad52579186da3d233c
+14D,2026-12-30T11:04:44.788Z,scroll,bezdratovy-internet.dopl17,Přenosný internet Optimal Air,current,,,249,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,51ad52579186da3d233c
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.250.sleva-samostatne,MAX 250 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.250.potom-samostatne,MAX 250 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.250.sleva-spolu,MAX 250 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.250.potom-spolu,MAX 250 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.100.sleva-samostatne,MAX 100 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.100.potom-samostatne,MAX 100 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.100.sleva-spolu,MAX 100 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.100.potom-spolu,MAX 100 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.50.sleva-samostatne,MAX 50 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.50.potom-samostatne,MAX 50 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.50.sleva-spolu,MAX 50 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.50.potom-spolu,MAX 50 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.20.sleva-samostatne,MAX 20 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.20.potom-samostatne,MAX 20 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.20.sleva-spolu,MAX 20 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.20.potom-spolu,MAX 20 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,7591fade680b62f4957b
+14M,2026-12-30T11:04:50.607Z,initial,bezdratovy-internet.dopl17,Přenosný internet Optimal Air,current,,,249,,nedoloženo,lost,lost,–,–,,,7591fade680b62f4957b
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.250.sleva-samostatne,MAX 250 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.250.potom-samostatne,MAX 250 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.250.sleva-spolu,MAX 250 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.250.potom-spolu,MAX 250 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.100.sleva-samostatne,MAX 100 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.100.potom-samostatne,MAX 100 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.100.sleva-spolu,MAX 100 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.100.potom-spolu,MAX 100 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.50.sleva-samostatne,MAX 50 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.50.potom-samostatne,MAX 50 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.50.sleva-spolu,MAX 50 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.50.potom-spolu,MAX 50 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.20.sleva-samostatne,MAX 20 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.20.potom-samostatne,MAX 20 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.20.sleva-spolu,MAX 20 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.20.potom-spolu,MAX 20 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:55.561Z,settled,bezdratovy-internet.dopl17,Přenosný internet Optimal Air,current,,,249,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,0dae69425082eb89663e
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.250.sleva-samostatne,MAX 250 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.250.potom-samostatne,MAX 250 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.250.sleva-spolu,MAX 250 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.250.potom-spolu,MAX 250 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.100.sleva-samostatne,MAX 100 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.100.potom-samostatne,MAX 100 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.100.sleva-spolu,MAX 100 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.100.potom-spolu,MAX 100 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.50.sleva-samostatne,MAX 50 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.50.potom-samostatne,MAX 50 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.50.sleva-spolu,MAX 50 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.50.potom-spolu,MAX 50 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.20.sleva-samostatne,MAX 20 Mb/s,promotional,samostatně,,399,399,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.20.potom-samostatne,MAX 20 Mb/s,previous,samostatně,,599,599,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.20.sleva-spolu,MAX 20 Mb/s,promotional,v O₂ Spolu,,299,299,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.20.potom-spolu,MAX 20 Mb/s,previous,v O₂ Spolu,,499,499,ano,read,read,match,match,none,none,6886805caad37aaa5836
+14M,2026-12-30T11:04:56.423Z,scroll,bezdratovy-internet.dopl17,Přenosný internet Optimal Air,current,,,249,,ano,read,read,NO_CONFIRMED_COUNTERPART,NO_CONFIRMED_COUNTERPART,none,none,6886805caad37aaa5836
+15D,2026-12-30T11:04:22.899Z,initial,predplacena-karta.den.karta,GO na den,current,,,99,99,ano,read,read,match,match,none,none,797e130d20277dda1f7f
+15D,2026-12-30T11:04:22.899Z,initial,predplacena-karta.junior.karta,GO Junior,current,,,199,199,ano,read,read,match,match,none,none,797e130d20277dda1f7f
+15D,2026-12-30T11:04:22.899Z,initial,predplacena-karta.10gb.karta,GO 10 GB,current,,,299,299,ano,read,read,match,match,none,none,797e130d20277dda1f7f
+15D,2026-12-30T11:04:27.193Z,settled,predplacena-karta.den.karta,GO na den,current,,,99,99,ano,read,read,match,match,none,none,c385ac6cd59a08127fb6
+15D,2026-12-30T11:04:27.193Z,settled,predplacena-karta.junior.karta,GO Junior,current,,,199,199,ano,read,read,match,match,none,none,c385ac6cd59a08127fb6
+15D,2026-12-30T11:04:27.193Z,settled,predplacena-karta.10gb.karta,GO 10 GB,current,,,299,299,ano,read,read,match,match,none,none,c385ac6cd59a08127fb6
+15D,2026-12-30T11:04:28.057Z,scroll,predplacena-karta.den.karta,GO na den,current,,,99,99,ano,read,read,match,match,none,none,22004a10ebbcadd67c1b
+15D,2026-12-30T11:04:28.057Z,scroll,predplacena-karta.junior.karta,GO Junior,current,,,199,199,ano,read,read,match,match,none,none,22004a10ebbcadd67c1b
+15D,2026-12-30T11:04:28.057Z,scroll,predplacena-karta.10gb.karta,GO 10 GB,current,,,299,299,ano,read,read,match,match,none,none,22004a10ebbcadd67c1b
+15M,2026-12-30T11:04:23.925Z,initial,predplacena-karta.den.karta,GO na den,current,,,99,99,ano,read,read,match,match,none,none,db33093572f6d4be3a96
+15M,2026-12-30T11:04:23.925Z,initial,predplacena-karta.junior.karta,GO Junior,current,,,199,199,ano,read,read,match,match,none,none,db33093572f6d4be3a96
+15M,2026-12-30T11:04:23.925Z,initial,predplacena-karta.10gb.karta,GO 10 GB,current,,,299,299,ano,read,read,match,match,none,none,db33093572f6d4be3a96
+15M,2026-12-30T11:04:28.640Z,settled,predplacena-karta.den.karta,GO na den,current,,,99,99,ano,read,read,match,match,none,none,d70967d62519504bd01c
+15M,2026-12-30T11:04:28.640Z,settled,predplacena-karta.junior.karta,GO Junior,current,,,199,199,ano,read,read,match,match,none,none,d70967d62519504bd01c
+15M,2026-12-30T11:04:28.640Z,settled,predplacena-karta.10gb.karta,GO 10 GB,current,,,299,299,ano,read,read,match,match,none,none,d70967d62519504bd01c
+15M,2026-12-30T11:04:29.602Z,scroll,predplacena-karta.den.karta,GO na den,current,,,99,99,ano,read,read,match,match,none,none,9019c749d6aa966d4014
+15M,2026-12-30T11:04:29.602Z,scroll,predplacena-karta.junior.karta,GO Junior,current,,,199,199,ano,read,read,match,match,none,none,9019c749d6aa966d4014
+15M,2026-12-30T11:04:29.602Z,scroll,predplacena-karta.10gb.karta,GO 10 GB,current,,,299,299,ano,read,read,match,match,none,none,9019c749d6aa966d4014
+16D,2026-12-30T11:04:32.936Z,initial,tarif-14gb.1,NEO+ Bronzový,current,Mám službu od O2,,679,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,d051686cf9725fe1a45a
+16D,2026-12-30T11:04:32.936Z,initial,tarif-14gb.2,Neomezená data,current,v balíčku O₂ Spolu,,799,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,d051686cf9725fe1a45a
+16D,2026-12-30T11:04:32.936Z,initial,tarif-14gb.3,Neomezená data,current,samostatně,,999,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,d051686cf9725fe1a45a
+16D,2026-12-30T11:04:32.936Z,initial,tarif-14gb.4,MMS,usage,,,5.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,d051686cf9725fe1a45a
+16D,2026-12-30T11:04:32.936Z,initial,tarif-14gb.5,MMS ze zóny EU,usage,,,6.5,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,d051686cf9725fe1a45a
+16D,2026-12-30T11:04:36.712Z,settled,tarif-14gb.1,NEO+ Bronzový,current,Mám službu od O2,,679,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,697339d498e8cc067688
+16D,2026-12-30T11:04:36.712Z,settled,tarif-14gb.2,Neomezená data,current,v balíčku O₂ Spolu,,799,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,697339d498e8cc067688
+16D,2026-12-30T11:04:36.712Z,settled,tarif-14gb.3,Neomezená data,current,samostatně,,999,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,697339d498e8cc067688
+16D,2026-12-30T11:04:36.712Z,settled,tarif-14gb.4,MMS,usage,,,5.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,697339d498e8cc067688
+16D,2026-12-30T11:04:36.712Z,settled,tarif-14gb.5,MMS ze zóny EU,usage,,,6.5,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,697339d498e8cc067688
+16D,2026-12-30T11:04:37.491Z,scroll,tarif-14gb.1,NEO+ Bronzový,current,Mám službu od O2,,679,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,59736da94e8042c1e4fd
+16D,2026-12-30T11:04:37.491Z,scroll,tarif-14gb.2,Neomezená data,current,v balíčku O₂ Spolu,,799,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,59736da94e8042c1e4fd
+16D,2026-12-30T11:04:37.491Z,scroll,tarif-14gb.3,Neomezená data,current,samostatně,,999,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,59736da94e8042c1e4fd
+16D,2026-12-30T11:04:37.491Z,scroll,tarif-14gb.4,MMS,usage,,,5.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,59736da94e8042c1e4fd
+16D,2026-12-30T11:04:37.491Z,scroll,tarif-14gb.5,MMS ze zóny EU,usage,,,6.5,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,59736da94e8042c1e4fd
+16M,2026-12-30T11:04:33.254Z,initial,tarif-14gb.1,NEO+ Bronzový,current,Mám službu od O2,,679,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,a1b3fbbf59aff15614d8
+16M,2026-12-30T11:04:33.254Z,initial,tarif-14gb.2,Neomezená data,current,v balíčku O₂ Spolu,,799,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,a1b3fbbf59aff15614d8
+16M,2026-12-30T11:04:33.254Z,initial,tarif-14gb.3,Neomezená data,current,samostatně,,999,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,a1b3fbbf59aff15614d8
+16M,2026-12-30T11:04:33.254Z,initial,tarif-14gb.4,MMS,usage,,,5.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,a1b3fbbf59aff15614d8
+16M,2026-12-30T11:04:33.254Z,initial,tarif-14gb.5,MMS ze zóny EU,usage,,,6.5,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,a1b3fbbf59aff15614d8
+16M,2026-12-30T11:04:37.303Z,settled,tarif-14gb.1,NEO+ Bronzový,current,Mám službu od O2,,679,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,41ff2e61bb6655520087
+16M,2026-12-30T11:04:37.303Z,settled,tarif-14gb.2,Neomezená data,current,v balíčku O₂ Spolu,,799,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,41ff2e61bb6655520087
+16M,2026-12-30T11:04:37.303Z,settled,tarif-14gb.3,Neomezená data,current,samostatně,,999,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,41ff2e61bb6655520087
+16M,2026-12-30T11:04:37.303Z,settled,tarif-14gb.4,MMS,usage,,,5.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,41ff2e61bb6655520087
+16M,2026-12-30T11:04:37.303Z,settled,tarif-14gb.5,MMS ze zóny EU,usage,,,6.5,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,41ff2e61bb6655520087
+16M,2026-12-30T11:04:38.128Z,scroll,tarif-14gb.1,NEO+ Bronzový,current,Mám službu od O2,,679,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,8eb49277614761c80d8a
+16M,2026-12-30T11:04:38.128Z,scroll,tarif-14gb.2,Neomezená data,current,v balíčku O₂ Spolu,,799,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,8eb49277614761c80d8a
+16M,2026-12-30T11:04:38.128Z,scroll,tarif-14gb.3,Neomezená data,current,samostatně,,999,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,8eb49277614761c80d8a
+16M,2026-12-30T11:04:38.128Z,scroll,tarif-14gb.4,MMS,usage,,,5.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,8eb49277614761c80d8a
+16M,2026-12-30T11:04:38.128Z,scroll,tarif-14gb.5,MMS ze zóny EU,usage,,,6.5,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,8eb49277614761c80d8a
+17D,2026-12-30T11:05:00.176Z,initial,copilot.1,Microsoft Copilot Základní,current,,,0,0,ano,read,read,UNCERTAIN_OFFER,UNCERTAIN_OFFER,none,none,5e8f106c71d87f0ac565
+17D,2026-12-30T11:05:00.176Z,initial,copilot.2,Microsoft 365 Copilot Business,current,,without,399,395,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,5e8f106c71d87f0ac565
+17D,2026-12-30T11:05:00.176Z,initial,copilot.3,Microsoft 365 Copilot Enterprise,current,,without,635,635,ano,read,read,OFFER_IDENTITY_CONFLICT,OFFER_IDENTITY_CONFLICT,none,none,5e8f106c71d87f0ac565
+17D,2026-12-30T11:05:04.420Z,settled,copilot.1,Microsoft Copilot Základní,current,,,0,0,ano,read,read,UNCERTAIN_OFFER,UNCERTAIN_OFFER,none,none,3a1f5fa92f848e76d786
+17D,2026-12-30T11:05:04.420Z,settled,copilot.2,Microsoft 365 Copilot Business,current,,without,399,395,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,3a1f5fa92f848e76d786
+17D,2026-12-30T11:05:04.420Z,settled,copilot.3,Microsoft 365 Copilot Enterprise,current,,without,635,635,ano,read,read,OFFER_IDENTITY_CONFLICT,OFFER_IDENTITY_CONFLICT,none,none,3a1f5fa92f848e76d786
+17D,2026-12-30T11:05:05.209Z,scroll,copilot.1,Microsoft Copilot Základní,current,,,0,0,ano,read,read,UNCERTAIN_OFFER,UNCERTAIN_OFFER,none,none,ec88a6ae6f6ea11ae535
+17D,2026-12-30T11:05:05.209Z,scroll,copilot.2,Microsoft 365 Copilot Business,current,,without,399,395,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,ec88a6ae6f6ea11ae535
+17D,2026-12-30T11:05:05.209Z,scroll,copilot.3,Microsoft 365 Copilot Enterprise,current,,without,635,635,ano,read,read,OFFER_IDENTITY_CONFLICT,OFFER_IDENTITY_CONFLICT,none,none,ec88a6ae6f6ea11ae535
+17M,2026-12-30T11:05:00.368Z,initial,copilot.1,Microsoft Copilot Základní,current,,,0,0,ano,read,read,UNCERTAIN_OFFER,UNCERTAIN_OFFER,none,none,c29c5a698aaef3376966
+17M,2026-12-30T11:05:00.368Z,initial,copilot.2,Microsoft 365 Copilot Business,current,,without,399,395,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,c29c5a698aaef3376966
+17M,2026-12-30T11:05:00.368Z,initial,copilot.3,Microsoft 365 Copilot Enterprise,current,,without,635,635,ano,read,read,OFFER_IDENTITY_CONFLICT,OFFER_IDENTITY_CONFLICT,none,none,c29c5a698aaef3376966
+17M,2026-12-30T11:05:05.009Z,settled,copilot.1,Microsoft Copilot Základní,current,,,0,0,ano,read,read,UNCERTAIN_OFFER,UNCERTAIN_OFFER,none,none,1f50d2bff9d2d34a6ac8
+17M,2026-12-30T11:05:05.009Z,settled,copilot.2,Microsoft 365 Copilot Business,current,,without,399,395,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,1f50d2bff9d2d34a6ac8
+17M,2026-12-30T11:05:05.009Z,settled,copilot.3,Microsoft 365 Copilot Enterprise,current,,without,635,635,ano,read,read,OFFER_IDENTITY_CONFLICT,OFFER_IDENTITY_CONFLICT,none,none,1f50d2bff9d2d34a6ac8
+17M,2026-12-30T11:05:05.824Z,scroll,copilot.1,Microsoft Copilot Základní,current,,,0,0,ano,read,read,UNCERTAIN_OFFER,UNCERTAIN_OFFER,none,none,ed2189ed9c3c93660508
+17M,2026-12-30T11:05:05.824Z,scroll,copilot.2,Microsoft 365 Copilot Business,current,,without,399,395,ano,read,read,MISSING_OFFER_PERIOD,MISSING_OFFER_PERIOD,none,none,ed2189ed9c3c93660508
+17M,2026-12-30T11:05:05.824Z,scroll,copilot.3,Microsoft 365 Copilot Enterprise,current,,without,635,635,ano,read,read,OFFER_IDENTITY_CONFLICT,OFFER_IDENTITY_CONFLICT,none,none,ed2189ed9c3c93660508
+18D,2026-12-30T11:04:31.127Z,initial,internet-olomouc.1,Rychlost až 2000 Mb/s,promotional,v balíčku O₂ Spolu,,299,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,ee21b49a05d698d82886
+18D,2026-12-30T11:04:31.127Z,initial,internet-olomouc.2,Rychlost až 2000 Mb/s,previous,v balíčku O₂ Spolu,,499,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,ee21b49a05d698d82886
+18D,2026-12-30T11:04:31.127Z,initial,internet-olomouc.3,Rychlost až 2000 Mb/s,promotional,samostatně,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,ee21b49a05d698d82886
+18D,2026-12-30T11:04:31.127Z,initial,internet-olomouc.4,Rychlost až 2000 Mb/s,previous,samostatně,,599,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,ee21b49a05d698d82886
+18D,2026-12-30T11:04:35.380Z,settled,internet-olomouc.1,Rychlost až 2000 Mb/s,promotional,v balíčku O₂ Spolu,,299,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,41e4bd88bae22e37fc17
+18D,2026-12-30T11:04:35.380Z,settled,internet-olomouc.2,Rychlost až 2000 Mb/s,previous,v balíčku O₂ Spolu,,499,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,41e4bd88bae22e37fc17
+18D,2026-12-30T11:04:35.380Z,settled,internet-olomouc.3,Rychlost až 2000 Mb/s,promotional,samostatně,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,41e4bd88bae22e37fc17
+18D,2026-12-30T11:04:35.380Z,settled,internet-olomouc.4,Rychlost až 2000 Mb/s,previous,samostatně,,599,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,41e4bd88bae22e37fc17
+18D,2026-12-30T11:04:36.133Z,scroll,internet-olomouc.1,Rychlost až 2000 Mb/s,promotional,v balíčku O₂ Spolu,,299,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,fc8b6feaa774013cf869
+18D,2026-12-30T11:04:36.133Z,scroll,internet-olomouc.2,Rychlost až 2000 Mb/s,previous,v balíčku O₂ Spolu,,499,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,fc8b6feaa774013cf869
+18D,2026-12-30T11:04:36.133Z,scroll,internet-olomouc.3,Rychlost až 2000 Mb/s,promotional,samostatně,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,fc8b6feaa774013cf869
+18D,2026-12-30T11:04:36.133Z,scroll,internet-olomouc.4,Rychlost až 2000 Mb/s,previous,samostatně,,599,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,fc8b6feaa774013cf869
+18M,2026-12-30T11:04:32.228Z,initial,internet-olomouc.1,Rychlost až 2000 Mb/s,promotional,v balíčku O₂ Spolu,,299,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,f84c3aaa2c8e2c26d356
+18M,2026-12-30T11:04:32.228Z,initial,internet-olomouc.2,Rychlost až 2000 Mb/s,previous,v balíčku O₂ Spolu,,499,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,f84c3aaa2c8e2c26d356
+18M,2026-12-30T11:04:32.228Z,initial,internet-olomouc.3,Rychlost až 2000 Mb/s,promotional,samostatně,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,f84c3aaa2c8e2c26d356
+18M,2026-12-30T11:04:32.228Z,initial,internet-olomouc.4,Rychlost až 2000 Mb/s,previous,samostatně,,599,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,f84c3aaa2c8e2c26d356
+18M,2026-12-30T11:04:36.678Z,settled,internet-olomouc.1,Rychlost až 2000 Mb/s,promotional,v balíčku O₂ Spolu,,299,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,c92bed6a7dd4bb97b109
+18M,2026-12-30T11:04:36.678Z,settled,internet-olomouc.2,Rychlost až 2000 Mb/s,previous,v balíčku O₂ Spolu,,499,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,c92bed6a7dd4bb97b109
+18M,2026-12-30T11:04:36.678Z,settled,internet-olomouc.3,Rychlost až 2000 Mb/s,promotional,samostatně,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,c92bed6a7dd4bb97b109
+18M,2026-12-30T11:04:36.678Z,settled,internet-olomouc.4,Rychlost až 2000 Mb/s,previous,samostatně,,599,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,c92bed6a7dd4bb97b109
+18M,2026-12-30T11:04:37.451Z,scroll,internet-olomouc.1,Rychlost až 2000 Mb/s,promotional,v balíčku O₂ Spolu,,299,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,c3137b4b8d7e092915cb
+18M,2026-12-30T11:04:37.451Z,scroll,internet-olomouc.2,Rychlost až 2000 Mb/s,previous,v balíčku O₂ Spolu,,499,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,c3137b4b8d7e092915cb
+18M,2026-12-30T11:04:37.451Z,scroll,internet-olomouc.3,Rychlost až 2000 Mb/s,promotional,samostatně,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,c3137b4b8d7e092915cb
+18M,2026-12-30T11:04:37.451Z,scroll,internet-olomouc.4,Rychlost až 2000 Mb/s,previous,samostatně,,599,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,c3137b4b8d7e092915cb
+19D,2026-12-30T11:04:42.280Z,initial,roaming-japonsko.1,Data Pas 3 dny,current,,,199,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,31ad54bdb586150cf98c
+19D,2026-12-30T11:04:42.280Z,initial,roaming-japonsko.2,Data Pas 14 dní,current,,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,31ad54bdb586150cf98c
+19D,2026-12-30T11:04:42.280Z,initial,roaming-japonsko.3,Data Pas 30 dní,current,,,499,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,31ad54bdb586150cf98c
+19D,2026-12-30T11:04:42.280Z,initial,roaming-japonsko.4,Volání - odchozí hovory,usage,,,66.55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,31ad54bdb586150cf98c
+19D,2026-12-30T11:04:42.280Z,initial,roaming-japonsko.5,Volání - příchozí hovory,usage,,,54.45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,31ad54bdb586150cf98c
+19D,2026-12-30T11:04:42.280Z,initial,roaming-japonsko.6,SMS,usage,,,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,31ad54bdb586150cf98c
+19D,2026-12-30T11:04:42.280Z,initial,roaming-japonsko.7,MMS,usage,,,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,31ad54bdb586150cf98c
+19D,2026-12-30T11:04:42.280Z,initial,roaming-japonsko.8,Internet bez balíčku,usage,,,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,31ad54bdb586150cf98c
+19D,2026-12-30T11:04:46.075Z,settled,roaming-japonsko.1,Data Pas 3 dny,current,,,199,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,95e4d2d3574924f76554
+19D,2026-12-30T11:04:46.075Z,settled,roaming-japonsko.2,Data Pas 14 dní,current,,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,95e4d2d3574924f76554
+19D,2026-12-30T11:04:46.075Z,settled,roaming-japonsko.3,Data Pas 30 dní,current,,,499,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,95e4d2d3574924f76554
+19D,2026-12-30T11:04:46.075Z,settled,roaming-japonsko.4,Volání - odchozí hovory,usage,,,66.55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,95e4d2d3574924f76554
+19D,2026-12-30T11:04:46.075Z,settled,roaming-japonsko.5,Volání - příchozí hovory,usage,,,54.45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,95e4d2d3574924f76554
+19D,2026-12-30T11:04:46.075Z,settled,roaming-japonsko.6,SMS,usage,,,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,95e4d2d3574924f76554
+19D,2026-12-30T11:04:46.075Z,settled,roaming-japonsko.7,MMS,usage,,,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,95e4d2d3574924f76554
+19D,2026-12-30T11:04:46.075Z,settled,roaming-japonsko.8,Internet bez balíčku,usage,,,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,95e4d2d3574924f76554
+19D,2026-12-30T11:04:46.972Z,scroll,roaming-japonsko.1,Data Pas 3 dny,current,,,199,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,380511759444a903cf82
+19D,2026-12-30T11:04:46.972Z,scroll,roaming-japonsko.2,Data Pas 14 dní,current,,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,380511759444a903cf82
+19D,2026-12-30T11:04:46.972Z,scroll,roaming-japonsko.3,Data Pas 30 dní,current,,,499,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,380511759444a903cf82
+19D,2026-12-30T11:04:46.972Z,scroll,roaming-japonsko.4,Volání - odchozí hovory,usage,,,66.55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,380511759444a903cf82
+19D,2026-12-30T11:04:46.972Z,scroll,roaming-japonsko.5,Volání - příchozí hovory,usage,,,54.45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,380511759444a903cf82
+19D,2026-12-30T11:04:46.972Z,scroll,roaming-japonsko.6,SMS,usage,,,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,380511759444a903cf82
+19D,2026-12-30T11:04:46.972Z,scroll,roaming-japonsko.7,MMS,usage,,,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,380511759444a903cf82
+19D,2026-12-30T11:04:46.972Z,scroll,roaming-japonsko.8,Internet bez balíčku,usage,,,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,380511759444a903cf82
+19M,2026-12-30T11:04:42.981Z,initial,roaming-japonsko.1,Data Pas 3 dny,current,,,199,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,d566ff3b81e2bf744d89
+19M,2026-12-30T11:04:42.981Z,initial,roaming-japonsko.2,Data Pas 14 dní,current,,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,d566ff3b81e2bf744d89
+19M,2026-12-30T11:04:42.981Z,initial,roaming-japonsko.3,Data Pas 30 dní,current,,,499,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,d566ff3b81e2bf744d89
+19M,2026-12-30T11:04:42.981Z,initial,roaming-japonsko.4,Volání - odchozí hovory,usage,,,66.55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,d566ff3b81e2bf744d89
+19M,2026-12-30T11:04:42.981Z,initial,roaming-japonsko.5,Volání - příchozí hovory,usage,,,54.45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,d566ff3b81e2bf744d89
+19M,2026-12-30T11:04:42.981Z,initial,roaming-japonsko.6,SMS,usage,,,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,d566ff3b81e2bf744d89
+19M,2026-12-30T11:04:42.981Z,initial,roaming-japonsko.7,MMS,usage,,,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,d566ff3b81e2bf744d89
+19M,2026-12-30T11:04:42.981Z,initial,roaming-japonsko.8,Internet bez balíčku,usage,,,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,d566ff3b81e2bf744d89
+19M,2026-12-30T11:04:46.952Z,settled,roaming-japonsko.1,Data Pas 3 dny,current,,,199,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,6ae9e8588ebd33eb1378
+19M,2026-12-30T11:04:46.952Z,settled,roaming-japonsko.2,Data Pas 14 dní,current,,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,6ae9e8588ebd33eb1378
+19M,2026-12-30T11:04:46.952Z,settled,roaming-japonsko.3,Data Pas 30 dní,current,,,499,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,6ae9e8588ebd33eb1378
+19M,2026-12-30T11:04:46.952Z,settled,roaming-japonsko.4,Volání - odchozí hovory,usage,,,66.55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,6ae9e8588ebd33eb1378
+19M,2026-12-30T11:04:46.952Z,settled,roaming-japonsko.5,Volání - příchozí hovory,usage,,,54.45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,6ae9e8588ebd33eb1378
+19M,2026-12-30T11:04:46.952Z,settled,roaming-japonsko.6,SMS,usage,,,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,6ae9e8588ebd33eb1378
+19M,2026-12-30T11:04:46.952Z,settled,roaming-japonsko.7,MMS,usage,,,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,6ae9e8588ebd33eb1378
+19M,2026-12-30T11:04:46.952Z,settled,roaming-japonsko.8,Internet bez balíčku,usage,,,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,6ae9e8588ebd33eb1378
+19M,2026-12-30T11:04:47.875Z,scroll,roaming-japonsko.1,Data Pas 3 dny,current,,,199,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,30ae751874f75b33864c
+19M,2026-12-30T11:04:47.875Z,scroll,roaming-japonsko.2,Data Pas 14 dní,current,,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,30ae751874f75b33864c
+19M,2026-12-30T11:04:47.875Z,scroll,roaming-japonsko.3,Data Pas 30 dní,current,,,499,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,30ae751874f75b33864c
+19M,2026-12-30T11:04:47.875Z,scroll,roaming-japonsko.4,Volání - odchozí hovory,usage,,,66.55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,30ae751874f75b33864c
+19M,2026-12-30T11:04:47.875Z,scroll,roaming-japonsko.5,Volání - příchozí hovory,usage,,,54.45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,30ae751874f75b33864c
+19M,2026-12-30T11:04:47.875Z,scroll,roaming-japonsko.6,SMS,usage,,,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,30ae751874f75b33864c
+19M,2026-12-30T11:04:47.875Z,scroll,roaming-japonsko.7,MMS,usage,,,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,30ae751874f75b33864c
+19M,2026-12-30T11:04:47.875Z,scroll,roaming-japonsko.8,Internet bez balíčku,usage,,,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,30ae751874f75b33864c
+20D,2026-12-30T11:05:02.120Z,initial,firmy-roaming-kanada.1,Data Pas 3 dny,current,,without,164.47,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,9098a8924430abb17181
+20D,2026-12-30T11:05:02.120Z,initial,firmy-roaming-kanada.2,Data Pas 14 dní,current,,without,329.76,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,9098a8924430abb17181
+20D,2026-12-30T11:05:02.120Z,initial,firmy-roaming-kanada.3,Data Pas 30 dní,current,,without,412.4,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,9098a8924430abb17181
+20D,2026-12-30T11:05:02.120Z,initial,firmy-roaming-kanada.4,Volání - odchozí hovory,usage,,without,55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,9098a8924430abb17181
+20D,2026-12-30T11:05:02.120Z,initial,firmy-roaming-kanada.5,Volání - odchozí hovory,usage,,included,66.55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,9098a8924430abb17181
+20D,2026-12-30T11:05:02.120Z,initial,firmy-roaming-kanada.6,Volání - příchozí hovory,usage,,without,45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,9098a8924430abb17181
+20D,2026-12-30T11:05:02.120Z,initial,firmy-roaming-kanada.7,Volání - příchozí hovory,usage,,included,54.45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,9098a8924430abb17181
+20D,2026-12-30T11:05:02.120Z,initial,firmy-roaming-kanada.8,SMS,usage,,without,10,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,9098a8924430abb17181
+20D,2026-12-30T11:05:02.120Z,initial,firmy-roaming-kanada.9,SMS,usage,,included,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,9098a8924430abb17181
+20D,2026-12-30T11:05:02.120Z,initial,firmy-roaming-kanada.10,MMS,usage,,without,7.93,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,9098a8924430abb17181
+20D,2026-12-30T11:05:02.120Z,initial,firmy-roaming-kanada.11,MMS,usage,,included,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,9098a8924430abb17181
+20D,2026-12-30T11:05:02.120Z,initial,firmy-roaming-kanada.12,Internet,usage,,without,3.23,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,9098a8924430abb17181
+20D,2026-12-30T11:05:02.120Z,initial,firmy-roaming-kanada.13,Internet,usage,,included,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,9098a8924430abb17181
+20D,2026-12-30T11:05:05.791Z,settled,firmy-roaming-kanada.1,Data Pas 3 dny,current,,without,164.47,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,35cb86132d31d375a9b3
+20D,2026-12-30T11:05:05.791Z,settled,firmy-roaming-kanada.2,Data Pas 14 dní,current,,without,329.76,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,35cb86132d31d375a9b3
+20D,2026-12-30T11:05:05.791Z,settled,firmy-roaming-kanada.3,Data Pas 30 dní,current,,without,412.4,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,35cb86132d31d375a9b3
+20D,2026-12-30T11:05:05.791Z,settled,firmy-roaming-kanada.4,Volání - odchozí hovory,usage,,without,55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,35cb86132d31d375a9b3
+20D,2026-12-30T11:05:05.791Z,settled,firmy-roaming-kanada.5,Volání - odchozí hovory,usage,,included,66.55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,35cb86132d31d375a9b3
+20D,2026-12-30T11:05:05.791Z,settled,firmy-roaming-kanada.6,Volání - příchozí hovory,usage,,without,45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,35cb86132d31d375a9b3
+20D,2026-12-30T11:05:05.791Z,settled,firmy-roaming-kanada.7,Volání - příchozí hovory,usage,,included,54.45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,35cb86132d31d375a9b3
+20D,2026-12-30T11:05:05.791Z,settled,firmy-roaming-kanada.8,SMS,usage,,without,10,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,35cb86132d31d375a9b3
+20D,2026-12-30T11:05:05.791Z,settled,firmy-roaming-kanada.9,SMS,usage,,included,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,35cb86132d31d375a9b3
+20D,2026-12-30T11:05:05.791Z,settled,firmy-roaming-kanada.10,MMS,usage,,without,7.93,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,35cb86132d31d375a9b3
+20D,2026-12-30T11:05:05.791Z,settled,firmy-roaming-kanada.11,MMS,usage,,included,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,35cb86132d31d375a9b3
+20D,2026-12-30T11:05:05.791Z,settled,firmy-roaming-kanada.12,Internet,usage,,without,3.23,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,35cb86132d31d375a9b3
+20D,2026-12-30T11:05:05.791Z,settled,firmy-roaming-kanada.13,Internet,usage,,included,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,35cb86132d31d375a9b3
+20D,2026-12-30T11:05:06.653Z,scroll,firmy-roaming-kanada.1,Data Pas 3 dny,current,,without,164.47,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,98026ca1393449bb2886
+20D,2026-12-30T11:05:06.653Z,scroll,firmy-roaming-kanada.2,Data Pas 14 dní,current,,without,329.76,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,98026ca1393449bb2886
+20D,2026-12-30T11:05:06.653Z,scroll,firmy-roaming-kanada.3,Data Pas 30 dní,current,,without,412.4,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,98026ca1393449bb2886
+20D,2026-12-30T11:05:06.653Z,scroll,firmy-roaming-kanada.4,Volání - odchozí hovory,usage,,without,55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,98026ca1393449bb2886
+20D,2026-12-30T11:05:06.653Z,scroll,firmy-roaming-kanada.5,Volání - odchozí hovory,usage,,included,66.55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,98026ca1393449bb2886
+20D,2026-12-30T11:05:06.653Z,scroll,firmy-roaming-kanada.6,Volání - příchozí hovory,usage,,without,45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,98026ca1393449bb2886
+20D,2026-12-30T11:05:06.653Z,scroll,firmy-roaming-kanada.7,Volání - příchozí hovory,usage,,included,54.45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,98026ca1393449bb2886
+20D,2026-12-30T11:05:06.653Z,scroll,firmy-roaming-kanada.8,SMS,usage,,without,10,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,98026ca1393449bb2886
+20D,2026-12-30T11:05:06.653Z,scroll,firmy-roaming-kanada.9,SMS,usage,,included,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,98026ca1393449bb2886
+20D,2026-12-30T11:05:06.653Z,scroll,firmy-roaming-kanada.10,MMS,usage,,without,7.93,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,98026ca1393449bb2886
+20D,2026-12-30T11:05:06.653Z,scroll,firmy-roaming-kanada.11,MMS,usage,,included,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,98026ca1393449bb2886
+20D,2026-12-30T11:05:06.653Z,scroll,firmy-roaming-kanada.12,Internet,usage,,without,3.23,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,98026ca1393449bb2886
+20D,2026-12-30T11:05:06.653Z,scroll,firmy-roaming-kanada.13,Internet,usage,,included,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,98026ca1393449bb2886
+20M,2026-12-30T11:05:10.624Z,initial,firmy-roaming-kanada.1,Data Pas 3 dny,current,,without,164.47,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,e253a3c6e8fbe7e32f43
+20M,2026-12-30T11:05:10.624Z,initial,firmy-roaming-kanada.2,Data Pas 14 dní,current,,without,329.76,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,e253a3c6e8fbe7e32f43
+20M,2026-12-30T11:05:10.624Z,initial,firmy-roaming-kanada.3,Data Pas 30 dní,current,,without,412.4,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,e253a3c6e8fbe7e32f43
+20M,2026-12-30T11:05:10.624Z,initial,firmy-roaming-kanada.4,Volání - odchozí hovory,usage,,without,55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e253a3c6e8fbe7e32f43
+20M,2026-12-30T11:05:10.624Z,initial,firmy-roaming-kanada.5,Volání - odchozí hovory,usage,,included,66.55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e253a3c6e8fbe7e32f43
+20M,2026-12-30T11:05:10.624Z,initial,firmy-roaming-kanada.6,Volání - příchozí hovory,usage,,without,45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e253a3c6e8fbe7e32f43
+20M,2026-12-30T11:05:10.624Z,initial,firmy-roaming-kanada.7,Volání - příchozí hovory,usage,,included,54.45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e253a3c6e8fbe7e32f43
+20M,2026-12-30T11:05:10.624Z,initial,firmy-roaming-kanada.8,SMS,usage,,without,10,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e253a3c6e8fbe7e32f43
+20M,2026-12-30T11:05:10.624Z,initial,firmy-roaming-kanada.9,SMS,usage,,included,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e253a3c6e8fbe7e32f43
+20M,2026-12-30T11:05:10.624Z,initial,firmy-roaming-kanada.10,MMS,usage,,without,7.93,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e253a3c6e8fbe7e32f43
+20M,2026-12-30T11:05:10.624Z,initial,firmy-roaming-kanada.11,MMS,usage,,included,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e253a3c6e8fbe7e32f43
+20M,2026-12-30T11:05:10.624Z,initial,firmy-roaming-kanada.12,Internet,usage,,without,3.23,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e253a3c6e8fbe7e32f43
+20M,2026-12-30T11:05:10.624Z,initial,firmy-roaming-kanada.13,Internet,usage,,included,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e253a3c6e8fbe7e32f43
+20M,2026-12-30T11:05:14.496Z,settled,firmy-roaming-kanada.1,Data Pas 3 dny,current,,without,164.47,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,e71ab190abee7549d0a5
+20M,2026-12-30T11:05:14.496Z,settled,firmy-roaming-kanada.2,Data Pas 14 dní,current,,without,329.76,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,e71ab190abee7549d0a5
+20M,2026-12-30T11:05:14.496Z,settled,firmy-roaming-kanada.3,Data Pas 30 dní,current,,without,412.4,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,e71ab190abee7549d0a5
+20M,2026-12-30T11:05:14.496Z,settled,firmy-roaming-kanada.4,Volání - odchozí hovory,usage,,without,55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e71ab190abee7549d0a5
+20M,2026-12-30T11:05:14.496Z,settled,firmy-roaming-kanada.5,Volání - odchozí hovory,usage,,included,66.55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e71ab190abee7549d0a5
+20M,2026-12-30T11:05:14.496Z,settled,firmy-roaming-kanada.6,Volání - příchozí hovory,usage,,without,45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e71ab190abee7549d0a5
+20M,2026-12-30T11:05:14.496Z,settled,firmy-roaming-kanada.7,Volání - příchozí hovory,usage,,included,54.45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e71ab190abee7549d0a5
+20M,2026-12-30T11:05:14.496Z,settled,firmy-roaming-kanada.8,SMS,usage,,without,10,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e71ab190abee7549d0a5
+20M,2026-12-30T11:05:14.496Z,settled,firmy-roaming-kanada.9,SMS,usage,,included,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e71ab190abee7549d0a5
+20M,2026-12-30T11:05:14.496Z,settled,firmy-roaming-kanada.10,MMS,usage,,without,7.93,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e71ab190abee7549d0a5
+20M,2026-12-30T11:05:14.496Z,settled,firmy-roaming-kanada.11,MMS,usage,,included,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e71ab190abee7549d0a5
+20M,2026-12-30T11:05:14.496Z,settled,firmy-roaming-kanada.12,Internet,usage,,without,3.23,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e71ab190abee7549d0a5
+20M,2026-12-30T11:05:14.496Z,settled,firmy-roaming-kanada.13,Internet,usage,,included,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,e71ab190abee7549d0a5
+20M,2026-12-30T11:05:15.210Z,scroll,firmy-roaming-kanada.1,Data Pas 3 dny,current,,without,164.47,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,0f2c66ff3c9ee5a727ad
+20M,2026-12-30T11:05:15.210Z,scroll,firmy-roaming-kanada.2,Data Pas 14 dní,current,,without,329.76,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,0f2c66ff3c9ee5a727ad
+20M,2026-12-30T11:05:15.210Z,scroll,firmy-roaming-kanada.3,Data Pas 30 dní,current,,without,412.4,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,0f2c66ff3c9ee5a727ad
+20M,2026-12-30T11:05:15.210Z,scroll,firmy-roaming-kanada.4,Volání - odchozí hovory,usage,,without,55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,0f2c66ff3c9ee5a727ad
+20M,2026-12-30T11:05:15.210Z,scroll,firmy-roaming-kanada.5,Volání - odchozí hovory,usage,,included,66.55,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,0f2c66ff3c9ee5a727ad
+20M,2026-12-30T11:05:15.210Z,scroll,firmy-roaming-kanada.6,Volání - příchozí hovory,usage,,without,45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,0f2c66ff3c9ee5a727ad
+20M,2026-12-30T11:05:15.210Z,scroll,firmy-roaming-kanada.7,Volání - příchozí hovory,usage,,included,54.45,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,0f2c66ff3c9ee5a727ad
+20M,2026-12-30T11:05:15.210Z,scroll,firmy-roaming-kanada.8,SMS,usage,,without,10,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,0f2c66ff3c9ee5a727ad
+20M,2026-12-30T11:05:15.210Z,scroll,firmy-roaming-kanada.9,SMS,usage,,included,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,0f2c66ff3c9ee5a727ad
+20M,2026-12-30T11:05:15.210Z,scroll,firmy-roaming-kanada.10,MMS,usage,,without,7.93,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,0f2c66ff3c9ee5a727ad
+20M,2026-12-30T11:05:15.210Z,scroll,firmy-roaming-kanada.11,MMS,usage,,included,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,0f2c66ff3c9ee5a727ad
+20M,2026-12-30T11:05:15.210Z,scroll,firmy-roaming-kanada.12,Internet,usage,,without,3.23,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,0f2c66ff3c9ee5a727ad
+20M,2026-12-30T11:05:15.210Z,scroll,firmy-roaming-kanada.13,Internet,usage,,included,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,0f2c66ff3c9ee5a727ad
+23D,2026-12-30T11:05:11.243Z,initial,roaming-svycarsko.1,Data Pas 3 dny,current,,,199,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,63eec4f3bb5fbc15e297
+23D,2026-12-30T11:05:11.243Z,initial,roaming-svycarsko.2,Data Pas 14 dní,current,,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,63eec4f3bb5fbc15e297
+23D,2026-12-30T11:05:11.243Z,initial,roaming-svycarsko.3,Data Pas 30 dní,current,,,499,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,63eec4f3bb5fbc15e297
+23D,2026-12-30T11:05:11.243Z,initial,roaming-svycarsko.4,Volání - odchozí hovory,usage,,,42.35,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,63eec4f3bb5fbc15e297
+23D,2026-12-30T11:05:11.243Z,initial,roaming-svycarsko.5,Volání - příchozí hovory,usage,,,24.2,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,63eec4f3bb5fbc15e297
+23D,2026-12-30T11:05:11.243Z,initial,roaming-svycarsko.6,SMS,usage,,,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,63eec4f3bb5fbc15e297
+23D,2026-12-30T11:05:11.243Z,initial,roaming-svycarsko.7,MMS,usage,,,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,63eec4f3bb5fbc15e297
+23D,2026-12-30T11:05:11.243Z,initial,roaming-svycarsko.8,Internet bez balíčku,usage,,,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,63eec4f3bb5fbc15e297
+23D,2026-12-30T11:05:14.837Z,settled,roaming-svycarsko.1,Data Pas 3 dny,current,,,199,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,1d2572dba9ad785344e1
+23D,2026-12-30T11:05:14.837Z,settled,roaming-svycarsko.2,Data Pas 14 dní,current,,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,1d2572dba9ad785344e1
+23D,2026-12-30T11:05:14.837Z,settled,roaming-svycarsko.3,Data Pas 30 dní,current,,,499,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,1d2572dba9ad785344e1
+23D,2026-12-30T11:05:14.837Z,settled,roaming-svycarsko.4,Volání - odchozí hovory,usage,,,42.35,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,1d2572dba9ad785344e1
+23D,2026-12-30T11:05:14.837Z,settled,roaming-svycarsko.5,Volání - příchozí hovory,usage,,,24.2,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,1d2572dba9ad785344e1
+23D,2026-12-30T11:05:14.837Z,settled,roaming-svycarsko.6,SMS,usage,,,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,1d2572dba9ad785344e1
+23D,2026-12-30T11:05:14.837Z,settled,roaming-svycarsko.7,MMS,usage,,,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,1d2572dba9ad785344e1
+23D,2026-12-30T11:05:14.837Z,settled,roaming-svycarsko.8,Internet bez balíčku,usage,,,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,1d2572dba9ad785344e1
+23D,2026-12-30T11:05:15.584Z,scroll,roaming-svycarsko.1,Data Pas 3 dny,current,,,199,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,b0268956524fd5e2dbea
+23D,2026-12-30T11:05:15.584Z,scroll,roaming-svycarsko.2,Data Pas 14 dní,current,,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,b0268956524fd5e2dbea
+23D,2026-12-30T11:05:15.584Z,scroll,roaming-svycarsko.3,Data Pas 30 dní,current,,,499,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,b0268956524fd5e2dbea
+23D,2026-12-30T11:05:15.584Z,scroll,roaming-svycarsko.4,Volání - odchozí hovory,usage,,,42.35,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,b0268956524fd5e2dbea
+23D,2026-12-30T11:05:15.584Z,scroll,roaming-svycarsko.5,Volání - příchozí hovory,usage,,,24.2,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,b0268956524fd5e2dbea
+23D,2026-12-30T11:05:15.584Z,scroll,roaming-svycarsko.6,SMS,usage,,,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,b0268956524fd5e2dbea
+23D,2026-12-30T11:05:15.584Z,scroll,roaming-svycarsko.7,MMS,usage,,,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,b0268956524fd5e2dbea
+23D,2026-12-30T11:05:15.584Z,scroll,roaming-svycarsko.8,Internet bez balíčku,usage,,,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,b0268956524fd5e2dbea
+23M,2026-12-30T11:05:11.776Z,initial,roaming-svycarsko.1,Data Pas 3 dny,current,,,199,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,f7e9a0127b6cddfad0e9
+23M,2026-12-30T11:05:11.776Z,initial,roaming-svycarsko.2,Data Pas 14 dní,current,,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,f7e9a0127b6cddfad0e9
+23M,2026-12-30T11:05:11.776Z,initial,roaming-svycarsko.3,Data Pas 30 dní,current,,,499,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,f7e9a0127b6cddfad0e9
+23M,2026-12-30T11:05:11.776Z,initial,roaming-svycarsko.4,Volání - odchozí hovory,usage,,,42.35,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,f7e9a0127b6cddfad0e9
+23M,2026-12-30T11:05:11.776Z,initial,roaming-svycarsko.5,Volání - příchozí hovory,usage,,,24.2,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,f7e9a0127b6cddfad0e9
+23M,2026-12-30T11:05:11.776Z,initial,roaming-svycarsko.6,SMS,usage,,,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,f7e9a0127b6cddfad0e9
+23M,2026-12-30T11:05:11.776Z,initial,roaming-svycarsko.7,MMS,usage,,,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,f7e9a0127b6cddfad0e9
+23M,2026-12-30T11:05:11.776Z,initial,roaming-svycarsko.8,Internet bez balíčku,usage,,,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,f7e9a0127b6cddfad0e9
+23M,2026-12-30T11:05:15.623Z,settled,roaming-svycarsko.1,Data Pas 3 dny,current,,,199,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,55913efa43d62d6d9c5c
+23M,2026-12-30T11:05:15.623Z,settled,roaming-svycarsko.2,Data Pas 14 dní,current,,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,55913efa43d62d6d9c5c
+23M,2026-12-30T11:05:15.623Z,settled,roaming-svycarsko.3,Data Pas 30 dní,current,,,499,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,55913efa43d62d6d9c5c
+23M,2026-12-30T11:05:15.623Z,settled,roaming-svycarsko.4,Volání - odchozí hovory,usage,,,42.35,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,55913efa43d62d6d9c5c
+23M,2026-12-30T11:05:15.623Z,settled,roaming-svycarsko.5,Volání - příchozí hovory,usage,,,24.2,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,55913efa43d62d6d9c5c
+23M,2026-12-30T11:05:15.623Z,settled,roaming-svycarsko.6,SMS,usage,,,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,55913efa43d62d6d9c5c
+23M,2026-12-30T11:05:15.623Z,settled,roaming-svycarsko.7,MMS,usage,,,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,55913efa43d62d6d9c5c
+23M,2026-12-30T11:05:15.623Z,settled,roaming-svycarsko.8,Internet bez balíčku,usage,,,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,55913efa43d62d6d9c5c
+23M,2026-12-30T11:05:16.488Z,scroll,roaming-svycarsko.1,Data Pas 3 dny,current,,,199,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,40d949f49727a507fa85
+23M,2026-12-30T11:05:16.488Z,scroll,roaming-svycarsko.2,Data Pas 14 dní,current,,,399,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,40d949f49727a507fa85
+23M,2026-12-30T11:05:16.488Z,scroll,roaming-svycarsko.3,Data Pas 30 dní,current,,,499,,ano,read,read,NO_DECLARED_OFFER,NO_DECLARED_OFFER,none,none,40d949f49727a507fa85
+23M,2026-12-30T11:05:16.488Z,scroll,roaming-svycarsko.4,Volání - odchozí hovory,usage,,,42.35,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,40d949f49727a507fa85
+23M,2026-12-30T11:05:16.488Z,scroll,roaming-svycarsko.5,Volání - příchozí hovory,usage,,,24.2,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,40d949f49727a507fa85
+23M,2026-12-30T11:05:16.488Z,scroll,roaming-svycarsko.6,SMS,usage,,,12.1,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,40d949f49727a507fa85
+23M,2026-12-30T11:05:16.488Z,scroll,roaming-svycarsko.7,MMS,usage,,,9.6,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,40d949f49727a507fa85
+23M,2026-12-30T11:05:16.488Z,scroll,roaming-svycarsko.8,Internet bez balíčku,usage,,,3.9,,ano,read,read,NOT_COMPARED,NOT_COMPARED,none,none,40d949f49727a507fa85

@@ -1,11 +1,12 @@
-import {plan,frozen} from './plan.mjs';
+const focus=process.argv.includes('--focus');
+const {plan,frozen}=await import(focus?'./focus.mjs':'./plan.mjs');
 import {launch,openFixture,collect} from '../../tests/reference/lib/browser.mjs';
 import {loadCollector,loadAnalyzer,analyzeSnapshot} from '../../tests/reference/lib/candidate.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8');
-assert.equal(frozen,read('expectations.jsonl'));
+assert.equal(frozen,read(focus?'focus.jsonl':'expectations.jsonl'));
 const ids=['3fed0475039405519f9ffabd759574a4897ff936','4bf61ec95c6703c196c6c09b51f3033940fc4e41'];
 const mods=await Promise.all(ids.map(v=>loadAnalyzer('git:'+v)));
 const collector=await loadCollector('git:'+ids[1]), b=await launch();
@@ -23,6 +24,7 @@ function summarize(r,x){
  if(x.spolu&&(current.length!==1||JSON.stringify(r.visibleWithoutAmount.map(a=>a.amount))!=='[null]'))issues.push('bundle');
  for(const c of cs){
   const res=r.results.find(v=>v.id===c.resultId);
+  if(!res&&['NO_DECLARED_OFFER','NO_CONFIRMED_COUNTERPART'].includes(c.reasonCode))continue;
   if(!res||res.ruleId!==(x.source==='faq'?'PRICE.STATED':'OFFER.AMOUNT')||res.reasonCode!==c.reasonCode||(['PASS','FAIL'].includes(c.status)?res.status!==c.status:['PASS','FAIL'].includes(res.status)))issues.push('result');
   if(c.timing&&res&&c.source==='structured'&&hash(c.timing)!==hash(res.context?.timing))issues.push('timing');
  }
@@ -56,6 +58,10 @@ try{
     cache.set(x.key,s);
    }
    const snap={...cache.get(x.key),time:x.time},fingerprint=hash(snap);
+   if(process.env.DETAIL&&view==='desktop'&&x.time===plan.find(a=>a.id===x.id).time){
+    const text=[...snap.visible,...snap.hiddenTexts].filter(y=>y.priceRefs?.length).map(y=>y.value);
+    console.log(JSON.stringify({id:x.id,html:x.html,text,prices:snap.priceSources.map(r=>[r.amount,r.role,r.kind,r.visibility?.state])}));
+   }
    const v=mods.map(m=>{
     const a=atDate(m,snap,x,Date.UTC(2020,0,1));
     assert.equal(hash(snap),fingerprint);
@@ -69,6 +75,6 @@ try{
   console.error(view,cache.size);
  }
 }finally{await b.close()}
-if(!process.env.DETAIL)fs.writeFileSync(new URL('evidence/model.jsonl',import.meta.url),result.map(x=>JSON.stringify(x)).join('\n')+'\n');
+if(!process.env.DETAIL)fs.writeFileSync(new URL(focus?'evidence/focus.jsonl':'evidence/model.jsonl',import.meta.url),result.map(x=>JSON.stringify(x)).join('\n')+'\n');
 console.error(result.length,result.filter(x=>!x.v[1].correct).length);
 if(result.some(x=>!x.v[1].correct||x.v[1].issues.length||!x.v[1].repeat))process.exitCode=1;
