@@ -1,12 +1,13 @@
 import { applicability, setAside, startsLater, timingOf, timingReason } from "./validity.js";
 import { statedValidity, withoutGifts } from "./stated-validity.js";
+import { repeated } from "./repeated.js";
 import { discountPairs } from "./discounts.js";
 import { slotPairs } from "./slots.js";
 import { compareBasis } from "./basis.js";
 import { conflict } from "./comparison.js";
 import { mergePeriods, period, periodRelation } from "./periods.js";
 import { clean as fold, decimal, nameKey } from "./values.js";
-import { incomparable, taxOf, unitOf } from "./terms.js";
+import { incomparable, sameUnit, taxOf, unitOf, withoutGift } from "./terms.js";
 const clean = fold;
 
 // Inputs are already scoped to a single paired product. Price, currency, DOM
@@ -235,13 +236,13 @@ function unsafePriceContext(ctx, row, texts) {
   if (
     ctx.masked(row.raw) ||
     ctx.masked(row.offer.label) ||
-    notSellingPrice.test(fold(row.offer.label))
+    notSellingPrice.test(withoutGift(fold(row.offer.label)))
   )
     return true;
   const rows = ctx.byNode.get(row.nodeId) ?? [];
   if (row.via !== "textNode" && rows.some((t) => t.containsHidden || t.containsCollapsed))
     return true;
-  return texts.some((t) => ctx.masked(t.value) || notSellingPrice.test(fold(t.value)));
+  return texts.some((t) => ctx.masked(t.value) || notSellingPrice.test(withoutGift(fold(t.value))));
 }
 const besideOld = new Set(["emphasis-with-old-price", "beside-old-price"]);
 // "/ 30 dní" follows both amounts of a box. Without the slash the note limits
@@ -762,15 +763,7 @@ function barrier(ctx, html, sd, grouped) {
   const names = sd.names.map((n) => (ctx.masked(n.value) ? "" : n.value));
   const declared = {
     phase: phaseOf(ctx, sd),
-    unit:
-      sd.quantity ??
-      unitOf(
-        ...names,
-        ...sd.texts
-          .filter((t) => typeof t.value === "string" && !ctx.masked(t.value))
-          .map((t) => t.value),
-        sd.product,
-      ),
+    unit: sd.unit,
     role: /akontac|jednorázov|aktivac|zřízen|instalac/u.test(names.map(fold).join(" "))
       ? "one-time"
       : "current",
@@ -1087,30 +1080,6 @@ function sameTerms(left, right) {
   );
 }
 
-// Offers that state exactly the same, apart from their place in the data. A
-// different product number, address, time or any other field keeps them apart.
-function alike(offers, byId) {
-  const content = (entity, depth = 0) =>
-    entity && depth < 6
-      ? [
-          entity.kind,
-          !!entity.uncertain,
-          Object.entries(entity.fields)
-            .map(([key, list]) => [key, list.map((x) => x.value).sort()])
-            .sort(([a], [b]) => (a < b ? -1 : 1)),
-          entity.relations
-            .map((r) => JSON.stringify([r.property, content(byId.get(r.to), depth + 1) ?? r.to]))
-            .sort(),
-        ]
-      : null;
-  const groups = new Map();
-  for (const o of new Map(offers.map((x) => [x.id, x])).values()) {
-    const key = JSON.stringify([content(o), o.ownership?.state, o.ownership?.subjects]);
-    groups.set(key, [...(groups.get(key) ?? []), o]);
-  }
-  return [...groups.values()];
-}
-
 export function compareOffers(ctx, product, offers, sources, byId) {
   // A bounded local comparison also limits fan-out of repeated evidence in
   // the report. Never compare a truncated subset as if it were complete.
@@ -1160,9 +1129,19 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   );
   const html = sources.map((s) => htmlRecord(ctx, s, oldPrices, shared, boxed));
   const structured = [];
-  for (const [first, ...copies] of alike(offers, byId)) {
+  for (const [first, ...copies] of repeated(offers, byId, (o) => [
+    o.ownership?.state,
+    o.ownership?.subjects,
+  ])) {
     const record = structuredRecord(ctx, first, byId);
-    record.product = product.fields.name?.[0]?.value;
+    record.unit =
+      record.quantity ??
+      unitOf(
+        ...[...record.names, ...record.texts]
+          .filter((t) => typeof t.value === "string" && !ctx.masked(t.value))
+          .map((t) => t.value),
+        product.fields.name?.[0]?.value,
+      );
     for (const [wanted, form] of [
       [record.addOn, included],
       [record.restriction, restriction],
@@ -1209,7 +1188,13 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   // apply now is no candidate, in whatever order they are declared.
   for (const r of structured)
     if (r.applicability === "inactive" && current.some((c) => sameTerms(r, c))) inactive.add(r);
-  const active = structured.filter((r) => !inactive.has(r));
+  // "Za 1 licenci" and "za 5 licencí" are two offers. Only the one that sells what
+  // the card sells is a candidate, whatever the amounts are.
+  const shown = prices.map((h) => ctx.observed?.get(h.id)?.unit ?? null);
+  const fits = (r) => shown.some((unit) => sameUnit(unit, r.unit));
+  const valid = structured.filter((r) => !inactive.has(r));
+  const elsewhere = new Set(valid.some(fits) ? valid.filter((r) => !fits(r)) : []);
+  const active = valid.filter((r) => !elsewhere.has(r));
   // A group is read from places that are filled once. A whole block repeated on
   // the page fills them evenly, a single repeated member may be meant otherwise.
   const even = new Set(structured.map((r) => (r.context.duplicates?.length ?? 0) + 1)).size < 2;
@@ -1287,18 +1272,20 @@ export function compareOffers(ctx, product, offers, sources, byId) {
           ]
         : inactive.has(sd)
           ? ["UNKNOWN", "INACTIVE_OFFER", "Platnost této nabídky nezahrnuje okamžik snímku."]
-          : verdict(
-              ctx,
-              key,
-              h,
-              sd,
-              actual,
-              paired,
-              complete,
-              (linked && (pairs.phase || pairs.timed?.has(sd))) || rates.has(sd),
-              linked && (pairs.phase || pairs.timed?.has(sd)),
-              [matched, h && sd ? lookupAll(key, h) : []],
-            );
+          : elsewhere.has(sd)
+            ? ["UNKNOWN", "DIFFERENT_SUBJECT", bars.DIFFERENT_SUBJECT]
+            : verdict(
+                ctx,
+                key,
+                h,
+                sd,
+                actual,
+                paired,
+                complete,
+                (linked && (pairs.phase || pairs.timed?.has(sd))) || rates.has(sd),
+                linked && (pairs.phase || pairs.timed?.has(sd)),
+                [matched, h && sd ? lookupAll(key, h) : []],
+              );
     const time = sd && timingOf(ctx, sd.id);
     ctx.result({
       ruleId: "OFFER." + key.toUpperCase(),

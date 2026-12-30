@@ -69,7 +69,7 @@ export function unitOf(...texts) {
   return null;
 }
 const volume = /^[GM]B:/u;
-function sameUnit(left, right) {
+export function sameUnit(left, right) {
   if (left === "several" || right === "several") return false;
   if ((left ?? null) === (right ?? null)) return true;
   // "349 Kč za 10 GB" next to "349 Kč": the contents of the offer, not a rate.
@@ -124,4 +124,11 @@ export function incomparable(visible, declared) {
   if (visible.from !== undefined && declared.from !== undefined && visible.from !== declared.from)
     return "DIFFERENT_QUALIFICATION";
   return null;
+}
+
+// A gift beside the terms of a price: "samostatně, bonus do 31. 12.".
+const gift = /[,;·|(+]\s*(?:a |\+ ?)?(?:bonus|dárek|dárk)\p{L}*[^,;·|)]*\)?/gu;
+export function withoutGift(text) {
+  const rest = text.replace(gift, " ").trim();
+  return /\p{L}/u.test(rest) ? rest : text;
 }

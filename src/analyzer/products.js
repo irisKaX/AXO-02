@@ -1,6 +1,7 @@
 import { ownershipIndex } from "./ownership.js";
 import { htmlCards, tableCards, append } from "./html.js";
 import { compareProperties, scalar } from "./properties.js";
+import { sameContent } from "./repeated.js";
 import { chosenVariant } from "./switches.js";
 import { compareOffers } from "./offers.js";
 import { composedNames, shortenedNames } from "./identity.js";
@@ -210,8 +211,29 @@ export function compareProducts(ctx, entities) {
     used = new Map(),
     identified = new Set(),
     conflicts = new Set();
+  // The same product declared twice with the same offers is one product. Its
+  // copies hand their offers over and take no card of their own.
+  const copies = new Map(),
+    first = new Map();
   for (const p of entities) {
-    if (!["Product", "Service"].includes(p.kind)) continue;
+    if (
+      !["Product", "Service"].includes(p.kind) ||
+      !p.relations.some((r) => r.property === "offers")
+    )
+      continue;
+    const key = JSON.stringify([
+      sameContent(p, byId),
+      (parents.get(p.id) ?? []).map((g) => sameContent(g, byId)).sort(),
+    ]);
+    if (first.has(key)) copies.set(p, first.get(key));
+    else first.set(key, p);
+  }
+  const relationsOf = (p) => [
+    ...p.relations,
+    ...[...copies].filter(([, to]) => to === p).flatMap(([copy]) => copy.relations),
+  ];
+  for (const p of entities) {
+    if (!["Product", "Service"].includes(p.kind) || copies.has(p)) continue;
     const name = scalar(p, "name");
     const keys = typeof name === "string" && !ctx.masked(name) ? aliases(name, title) : [];
     productKeys.set(p, keys);
@@ -353,7 +375,7 @@ export function compareProducts(ctx, entities) {
     const groups = parents.get(p.id) ?? [];
     compareProperties(ctx, p, card, byId, groups, shared);
     const offers = [];
-    for (const edge of p.relations) {
+    for (const edge of relationsOf(p)) {
       const o = byId.get(edge.to);
       if (edge.property !== "offers" || !["Offer", "AggregateOffer"].includes(o?.kind)) continue;
       offers.push({

@@ -7,7 +7,7 @@ import { parseDate } from "./dates.js";
 import { calendarIn, statedValidity } from "./stated-validity.js";
 import { timingText } from "./validity.js";
 import { clean, decimal, nameKey } from "./values.js";
-import { incomparable, taxOf, unitOf } from "./terms.js";
+import { incomparable, taxOf, unitOf, withoutGift } from "./terms.js";
 
 // What a customer sees. The price of a card is an observation of its own: it is
 // read from rendered text only and never waits for an opened FAQ, structured
@@ -237,7 +237,9 @@ function describe(ctx, row, words, table) {
   const before = clean(words.before) || (words.after ? "" : clean(words.above));
   const lead = clean(words.before) || clean(words.above);
   const label = clean(table?.variant ?? offer.label);
-  const near = [line, label].join(" | ");
+  // "Samostatně, bonus do 31. 12.": a gift beside the terms of the price does not
+  // turn the price into a saving.
+  const near = [line, label].map(withoutGift).join(" | ");
   // A line with words of its own does not borrow those of the line above.
   const every = lettered(words.before + words.after)
     ? near

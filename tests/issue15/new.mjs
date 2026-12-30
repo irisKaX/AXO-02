@@ -171,6 +171,16 @@ text("only for students", "Platí pouze pro studenty.", { feb: "UNKNOWN" });
 text("only at weekends", "Cena platí o víkendech.", { feb: "UNKNOWN" });
 text("except for a time", "Cena platí trvale kromě období od 1. 2. 2027 do 28. 2. 2027.", { feb: "UNKNOWN" });
 
+check("repeated: the whole product", (q) => [fjord(), ld("Fjord", offer("měsíčně", q)) + ld("Fjord", offer("měsíčně", q))], { feb: "NOW" });
+check("repeated: two products contradict each other", (q) => [fjord(), ld("Fjord", offer("měsíčně", q)) + ld("Fjord", offer("měsíčně", 777))], { feb: "UNKNOWN" });
+check("repeated: today's and tomorrow's price twice", (q) => [fjord(), ld("Fjord", ...[1, 2].flatMap(() => [offer("měsíčně", q, { validThrough: "2027-01-31" }), offer("měsíčně", 900, { validFrom: "2027-02-01" })]))], { jan: "NOW" });
+check("units: the declaration for the same count", (q) => [fjord(box(`${P} Kč / měsíc`, "samostatně s DPH za 5 licencí")), ld("Fjord", offer("měsíčně s DPH za 1 licenci", P), offer("měsíčně s DPH za 5 licencí", q))], { feb: "NOW" });
+check("units: the count in the name of the product", (q) => [card(monthly(P), "Fjord 5 licencí"), ld("Fjord 5 licencí", offer("měsíčně", q))], { feb: "NOW" });
+check("card: a gift beside the terms", (q) => [fjord(box(`${P} Kč / měsíc`, "samostatně s DPH, bonus do 31. 12. 2026")), ld("Fjord", offer("měsíčně", q))], { feb: "NOW" });
+check("card: the end of orders does not end the shown price", (q) => [fjord(box(`${P} Kč / měsíc`, "samostatně s DPH, při objednání do 31. 12. 2026")), ld("Fjord", offer("měsíčně", q))], { feb: "NOW" });
+check("card: an unreadable time", (q) => [fjord(box(`${P} Kč / měsíc`, "samostatně s DPH, cena platí od února 2027")), ld("Fjord", offer("měsíčně", q))], { feb: "UNKNOWN" });
+text("markup in the description", "<p>Cena platí od 1. 3. 2027.</p><p>Bonus do 1. 1. 2027.</p>", { feb: "FUTURE", mar: "NOW" });
+
 // A card that shows one of two variants.
 const switched = (active, more = "") => `<div class="d3-tariff"><h3>Neomezená data</h3><div class="d3-tariff__switcher">${["10 Mb/s", "Max"].map((t, i) => `<button class="d3-tariff__switch${i === active ? " d3-tariff__switch--active" : ""}">rychlost ${t}</button>`).join("")}</div><div class="d3-tariff__price-container"><div class="d3-tariff__price-comparison">${monthly(P)}</div></div></div>${more}`;
 const group = (...variants) => '<script type="application/ld+json">' + JSON.stringify({ "@context": "https://schema.org", "@type": "ProductGroup", name: "Tarify", hasVariant: variants.map(([name, price]) => ({ "@type": "Product", name, offers: [offer(name + " – běžná cena na měsíc", price)] })) }) + "</script>";

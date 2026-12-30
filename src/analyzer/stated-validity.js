@@ -192,6 +192,14 @@ function alternatives(text, limits) {
   return found;
 }
 
+// Markup inside a description: every block is a sentence of its own.
+const plain = (text) =>
+  /<\/?[a-z][^>]*>/iu.test(text)
+    ? text
+        .replace(/<\/?(?:p|div|li|ul|ol|h[1-6]|br|tr|td|table)\b[^>]*>/giu, " ; ")
+        .replace(/<[^>]+>/gu, " ")
+    : text;
+
 const glue =
   /(?:[,:]? ?(?<!\p{L})(?:a |která |který |je |s )?(?:plat(?:í|nost|nosti|ná|né|ný|it)|účinn\p{L}*)(?: (?:pouze|jen))?(?: (?:v|na))?:?) ?$/u;
 
@@ -199,8 +207,9 @@ const glue =
  * Read one text. `rest` is the text without its calendar limits, for readers of
  * other terms. Each limit: { meaning, start, end, problem, amounts, text }.
  */
-export function statedValidity(value) {
-  if (typeof value !== "string") return { rest: value, limits: [] };
+export function statedValidity(source) {
+  if (typeof source !== "string") return { rest: source, limits: [] };
+  const value = plain(source);
   const { text, found } = calendarIn(value);
   if (!found.length) return { rest: value, limits: [] };
   // Dates hold dots and dashes of their own. Cut the sentence without them.
