@@ -16,6 +16,12 @@
       .replace(/\d{1,2}:\d{2}(?::\d{2})?/g, "0:00")
       .replace(/\s+/g, " ")
       .trim();
+  // A price that a style crosses out is a former price, although no word changed.
+  const struck = (e) => {
+    for (let i = 0; e && i < 5; i++, e = e.parentElement)
+      if (getComputedStyle(e).textDecorationLine.includes("line-through")) return "–";
+    return "";
+  };
   const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
 
   function roots() {
@@ -70,7 +76,7 @@
             /Kč|CZK|€/.test(text) ||
             /Kč|CZK|€/.test(n.parentElement?.parentElement?.textContent.slice(0, 400) ?? "")
           )
-            parts.prices.push(text);
+            parts.prices.push(text, struck(n.parentElement));
         }
       }
       const shown = root === document ? document.body : root.host;

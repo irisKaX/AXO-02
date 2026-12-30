@@ -10,6 +10,11 @@
       return h;
     };
     const steady = (text) => text.replace(/\d{1,2}:\d{2}(?::\d{2})?/g, "0:00").replace(/\s+/g, " ").trim();
+    const struck = (e) => {
+      for (let i = 0; e && i < 5; i++, e = e.parentElement)
+        if (getComputedStyle(e).textDecorationLine.includes("line-through")) return "–";
+      return "";
+    };
     const SKIP = /* @__PURE__ */ new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
     function roots() {
       const found = [document];
@@ -64,7 +69,7 @@
           parts.text.push(text);
           if (/\d/.test(text) || /Kč|CZK|€/.test(text)) {
             if (/Kč|CZK|€/.test(text) || /Kč|CZK|€/.test(n.parentElement?.parentElement?.textContent.slice(0, 400) ?? ""))
-              parts.prices.push(text);
+              parts.prices.push(text, struck(n.parentElement));
           }
         }
         const shown = root === document ? document.body : root.host;

@@ -36,7 +36,24 @@ Stránku je potřeba otevřít z místního serveru (`python3 -m http.server`), 
 
 Přepnutí sekce, filtr ani řazení **nevolají nic**. Všechna data jsou ve stavu.
 
-V rozšíření se změní jediný řádek: místo `interface/sample.js` se načte `inspector.js` z rozšíření a předá se `tabId`.
+## Přechod z ukázek na skutečná data
+
+1. Do složky `extension-core/` vložte stránku nového UI místo `index.html` a `ui.js`. Soubory `inspector.js`, `watch.js`, `collect.js` a `worker.js` nechte beze změny.
+2. Změňte jediný import a vynechte volbu `load`:
+
+   ```diff
+   - import { createInspector } from "./interface/sample.js";
+   - const inspector = createInspector({ load: "done" });
+   + import { createInspector } from "./inspector.js";
+   + const inspector = createInspector();
+   ```
+
+3. Metoda `show()` je jen v ukázkách, z ostrého UI ji odstraňte.
+4. Nové soubory UI připište do seznamu v `tests/package-core.py` a spusťte `npm run check:core`. Testy v `tests/native/core.mjs` čtou technický výstup (`#status`, `#about`, `#refresh`, `body.dataset`), pro nové UI je bude třeba navázat na jeho prvky.
+
+Číslo zdrojové karty bere jádro z adresy stránky (`index.html#123`), kterou otevírá `worker.js`. Jinou kartu lze předat jako `createInspector({ tabId })`. Stránka se musí jmenovat `index.html`, jinak upravte i `worker.js`.
+
+Hned po analýze je výsledek na okamžik `unconfirmed` s důvodem `CHECKING` (obvykle desítky ms), než zdrojová stránka potvrdí, že se mezitím nezměnila. Upozornění kvůli tomuto důvodu proto nezobrazujte dřív než asi po půl sekundě.
 
 ## Stavy
 

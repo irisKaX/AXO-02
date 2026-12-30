@@ -459,7 +459,7 @@ try {
     const out = sent.filter((u) => !u.startsWith("chrome-extension:"));
     expect(!out.length, "odeslané požadavky " + out);
   });
-  await check("K18", "otevřené shadow DOM a skrytý text: změna viditelnosti se pozná", async () => {
+  await check("K18", "otevřené shadow DOM a skrytý text a cena přeškrtnutá jen stylem: změna se pozná", async () => {
     const tab = await page("k18", offers().replace("<h4>", '<div id=h></div><p id=s hidden>Navíc 10 Kč</p><h4>'));
     await tab.evaluate(() => { document.querySelector("#h").attachShadow({ mode: "open" }).innerHTML = "<p>Uvnitř</p>"; });
     const panel = await press(tab);
@@ -468,6 +468,13 @@ try {
     await panel.click("#refresh");
     await until(panel, "done", "current");
     await tab.evaluate(() => { document.querySelector("#s").hidden = false; });
+    await until(panel, "stale", "outdated");
+    await panel.click("#refresh");
+    await until(panel, "done", "current");
+    await tab.evaluate(() => { const e = document.createElement("style"); e.textContent = ".stara strong { text-decoration: line-through }"; document.head.append(e); });
+    await tab.waitForTimeout(1300);
+    expect((await view(panel)).display === "current", "nepoužitý styl");
+    await tab.evaluate(() => document.querySelector("article").classList.add("stara"));
     await until(panel, "stale", "outdated");
   });
   for (const address of addresses)
@@ -484,7 +491,7 @@ try {
       await tab.waitForTimeout(10000);
       const later = await c.last();
       const { items, summary } = s.data.sections.prices;
-      return { url: tab.url(), status: s.status, display: s.display, after10s: `${later.status} ${later.reason?.code ?? ""} ${later.freshness.areas}`, prices: items.filter((p) => p.current).length, summary };
+      return { url: tab.url(), status: s.status, display: s.display, after10s: `${later.status} ${later.reason?.code ?? ""} ${later.freshness.areas}`, prices: items.filter((p) => p.current).length, offers: items.filter((p) => p.current).map((p) => `${p.product?.name} ${p.amount} ${p.verdict.state}`), versions: s.versions, summary };
     });
 } catch (error) {
   evidence.stopped = String(error.message);
