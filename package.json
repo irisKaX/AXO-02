@@ -7,8 +7,9 @@
     "build": "node build.mjs",
     "test": "node --test tests/*.mjs && npm run check:collector",
     "check:collector": "python tests/check.py",
-    "check:analyzer": "npm test && node --test tests/reference/selftest.mjs tests/reference/regression.mjs tests/reference/joint.mjs tests/reference/hbo.mjs tests/visible/regression.mjs && node tests/reference/check.mjs && npm run check:issue13",
+    "check:analyzer": "npm test && node --test tests/reference/selftest.mjs tests/reference/regression.mjs tests/reference/joint.mjs tests/reference/hbo.mjs tests/visible/regression.mjs && node tests/reference/check.mjs && npm run check:issue13 && npm run check:issue14",
     "check:issue13": "node acceptance.mjs && node --test tests/issue13/privacy.mjs tests/issue13/prices.mjs tests/issue13/visibility.mjs tests/issue13/terms.mjs tests/issue13/counters.mjs tests/issue13/contract.mjs tests/issue13/evaluator.mjs tests/issue13/oneplay.mjs",
+    "check:issue14": "node --test tests/issue14/validity.mjs tests/issue14/coverage.mjs",
     "check:final": "node final.mjs",
     "check:package": "python tests/package.py && python tests/check.py --zip && node tests/native/run.mjs"
   },

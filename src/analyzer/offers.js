@@ -1,4 +1,5 @@
-import { applicability, startsLater } from "./validity.js";
+import { applicability, setAside, startsLater, timingOf, timingReason } from "./validity.js";
+import { statedValidity } from "./stated-validity.js";
 import { discountPairs } from "./discounts.js";
 import { slotPairs } from "./slots.js";
 import { compareBasis } from "./basis.js";
@@ -287,7 +288,13 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
       ctx.evidence("priceSources", old, { field: "offer.role", excerpt: old.raw }),
     );
   const regular = offer.role === "regular" && offer.basis === "struck/old-price";
-  const savings = offer.role === "savings";
+  // "S Unity můžete ušetřit 300 Kč" in the text of a card. The reading of visible
+  // prices already knows that it is no price, so it is no candidate either.
+  const noted =
+    offer.role === "unknown" &&
+    !offer.boxId &&
+    ctx.observed?.get(row.occurrenceId)?.role === "savings";
+  const savings = offer.role === "savings" || noted;
   const roleState =
     promo || regular || savings ? "present" : offer.role === "unknown" ? "absent" : "unavailable";
   const values = {
@@ -298,7 +305,12 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
       currency,
       [],
     ),
-    role: value(roleState, roleIds, offer.role, roleState === "present" ? offer.role : null),
+    role: value(
+      roleState,
+      roleIds,
+      offer.role,
+      savings ? "savings" : roleState === "present" ? offer.role : null,
+    ),
     conditions: htmlLabel(ctx, row, "label", conditions),
     period: htmlLabel(ctx, row, "period", period),
   };
@@ -368,6 +380,7 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
     eligibility,
     savings,
     auxiliary,
+    lowest: nearby.some((t) => /(?:^|\s)od (?=\d)/u.test(fold(t.value))),
     ids: entries.map((e) => e.evidenceId),
     context: {
       sourceId: row.occurrenceId,
@@ -389,8 +402,21 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
   };
 }
 
+// A name or a description without its calendar limits. Those were read once by
+// the reader of validity, and "od 1. února" is no lowest price.
+const undated = (ctx, e) => {
+  if (typeof e.value !== "string" || ctx.masked(e.value)) return e;
+  const { rest } = statedValidity(e.value);
+  return rest === e.value ? e : { ...e, value: rest };
+};
+const empty = (e) => /^(?:cena|nabídka|akce)?[ .,:]*$/u.test(fold(e.value));
+
 function structuredRecord(ctx, offer, byId) {
-  const links = offer.relations.filter((r) => r.property === "priceSpecification");
+  // Prices that apply at another time than the snapshot were told apart before.
+  const aside = setAside(ctx, offer.id);
+  const links = offer.relations.filter(
+    (r) => r.property === "priceSpecification" && !aside.has(r.to),
+  );
   const specs = distinct(links.map((r) => byId.get(r.to)));
   const entities = [offer, ...specs];
   const ids = distinct([
@@ -398,20 +424,28 @@ function structuredRecord(ctx, offer, byId) {
     ...links.flatMap((r) => r.evidenceIds ?? [r.evidenceId]),
     ...entities.flatMap((e) => e.evidenceIds),
   ]);
-  const get = (key) => entities.flatMap((e) => e.fields[key] ?? []);
+  const get = (key) =>
+    entities.flatMap((e) =>
+      aside.has(e.id) && ["price", "priceValidUntil"].includes(key) ? [] : (e.fields[key] ?? []),
+    );
+  const names = get("name").map((e) => undated(ctx, e));
+  const descriptions = get("description")
+    .map((e) => [e, undated(ctx, e)])
+    .filter(([e, rest]) => e === rest || !empty(rest))
+    .map(([, rest]) => rest);
   const read = (key, convert) => scalar(ctx, get(key), convert, ids);
   // "Data Pas 3 dny – běžná cena na 3 dny": the verified subject of the name is
   // not a statement about the price.
   const subjects = offer.ownership?.state === "present" ? offer.ownership.subjects : [];
   const texts = [
-    ...get("name").map((e) => {
+    ...names.map((e) => {
       if (typeof e.value !== "string") return e;
       const cut = /\s+[–—-]\s+/u.exec(e.value);
       return cut && subjects?.includes(clean(e.value.slice(0, cut.index)))
         ? { ...e, value: e.value.slice(cut.index + cut[0].length) }
         : e;
     }),
-    ...get("description"),
+    ...descriptions,
   ];
   const aggregate = offer.kind === "AggregateOffer";
   const values = {
@@ -472,9 +506,9 @@ function structuredRecord(ctx, offer, byId) {
     texts.some((e) => ctx.masked(e.value) || notSellingPrice.test(fold(e.value)));
   return {
     id: offer.id,
-    names: get("name"),
+    names,
     otherTerms:
-      get("description").length > 0 ||
+      descriptions.length > 0 ||
       specs.length > 0 ||
       [
         "eligibleCustomerType",
@@ -487,6 +521,7 @@ function structuredRecord(ctx, offer, byId) {
     values,
     eligibility: uncertain ? "unknown" : "eligible",
     aggregate,
+    extra: texts.some((e) => typeof e.value === "string" && notSellingPrice.test(fold(e.value))),
     ids,
     context: {
       offerId: offer.id,
@@ -632,14 +667,17 @@ const bars = {
   DIFFERENT_TAX_BASIS: "Jedna částka je s DPH a druhá bez DPH.",
   DIFFERENT_QUALIFICATION: "Jen jedna z částek je uvedena jako nejnižší cena.",
 };
+function phaseOf(ctx, sd) {
+  if (sd.applicability === "inactive") return startsLater(ctx, sd.id) ? "future" : "past";
+  return sd.applicability === "uncertain" ? "uncertain" : undefined;
+}
 // The visible amount was already read once, with its role, unit and time. The
 // same reading decides here. A group proof covers the phase of an offer.
 function barrier(ctx, html, sd, grouped) {
   const seen = ctx.observed?.get(html.id);
-  const time = { inactive: "past", uncertain: "uncertain" }[sd.applicability];
   const names = sd.names.map((n) => (ctx.masked(n.value) ? "" : n.value));
   const declared = {
-    phase: sd.applicability === "inactive" ? (startsLater(ctx, sd.id) ? "future" : "past") : time,
+    phase: phaseOf(ctx, sd),
     unit: unitOf(...names),
     role: /akontac|jednorázov|aktivac|zřízen|instalac/u.test(names.map(fold).join(" "))
       ? "one-time"
@@ -658,11 +696,26 @@ function barrier(ctx, html, sd, grouped) {
   return incomparable({ phase, role, unit, tax: variant.tax, period }, declared);
 }
 
+// Which side leaves the period out, so that the missing proof can be supplied.
+function missingTerm(html, sd, relation) {
+  const text = "Na obou stranách není doloženo stejné období pro porovnání ceny.";
+  if (relation !== "missing") return text;
+  const silent = present(html.values.period) ? "deklarace" : "karta";
+  const stated = [html.values.period, sd.values.period].find(present);
+  const words = [].concat(stated?.original ?? []).find((x) => typeof x === "string");
+  return (
+    text +
+    ` Období neuvádí ${silent}` +
+    (words && words.length <= 80 ? `, druhá strana uvádí „${words}“.` : ".") +
+    (html.lowest ? " Karta navíc uvádí jen nejnižší cenu („od“)." : "")
+  );
+}
+
 function verdict(ctx, key, html, sd, actual, paired, complete, phase, grouped) {
   const expected = html?.values[key];
   const unknown = (reason, code = "UNCERTAIN_OFFER") => ["UNKNOWN", code, reason];
-  if (sd && ctx.proofs?.windows.get(sd.id)?.some((w) => w.problem === "CONFLICTING_VALIDITY"))
-    return unknown("Název a konec platnosti nabídky si odporují.", "CONFLICTING_VALIDITY");
+  if (sd && ctx.proofs?.timing?.get(sd.id)?.reason === "CONFLICTING_VALIDITY")
+    return unknown(timingReason(ctx, sd.id), "CONFLICTING_VALIDITY");
   const ownership = sd?.context.ownership;
   if (ownership && ownership.state !== "present") {
     return ownership.state === "conflict"
@@ -688,19 +741,34 @@ function verdict(ctx, key, html, sd, actual, paired, complete, phase, grouped) {
     return unknown("Není jisté, zda jde o další nabídku bez protějšku.", "AMBIGUOUS_OFFER");
   }
   if (!html) return unknown("V HTML nelze určit jednu odpovídající cenu.", "AMBIGUOUS_OFFER");
+  // A price of another day decides nothing, whatever its other terms are.
+  const other = ["amount", "currency"].includes(key) && phaseOf(ctx, sd);
+  if (other) {
+    const code = incomparable({}, { phase: other });
+    return unknown(
+      bars[code] + (other === "uncertain" ? " " + (timingReason(ctx, sd.id) ?? "") : ""),
+      code,
+    );
+  }
   if (["amount", "currency"].includes(key)) {
     const time = periodRelation(html.values.period, sd.values.period);
     if (!phase && time !== "equal")
       return time === "different"
         ? unknown("Cena v HTML a v deklaraci se vztahuje k jinému období.", "OFFER_PERIOD_CONFLICT")
         : unknown(
-            "Na obou stranách není doloženo stejné období pro porovnání ceny.",
+            missingTerm(html, sd, time),
             time === "missing" ? "MISSING_OFFER_PERIOD" : "UNCERTAIN_OFFER_PERIOD",
           );
   }
   const bar = ["amount", "currency"].includes(key) && barrier(ctx, html, sd, grouped);
   if (bar) return unknown(bars[bar], bar);
-  if (!paired) return unknown("Bez jednoznačné vazby na stejnou nabídku nelze hodnoty porovnat.");
+  if (!paired)
+    return unknown(
+      "Bez jednoznačné vazby na stejnou nabídku nelze hodnoty porovnat." +
+        (sd.extra
+          ? " Text deklarované nabídky mluví o doplňku, příplatku nebo hraniční částce, karta ne."
+          : ""),
+    );
   if (!present(expected))
     return unknown("HTML nedokládá jednoznačnou hodnotu.", "UNAVAILABLE_HTML");
   if (ctx.sharedText(expected.evidenceIds, actual.evidenceIds))
@@ -829,6 +897,24 @@ function soleOffer(ctx, prices, structured) {
   return d;
 }
 
+// The same role, mode and billing. An ordinary price need not name its role.
+function sameTerms(left, right) {
+  const role = (r) => (r.values.role.normalized === "promotional" ? "promotional" : "ordinary");
+  const mode = (r) => r.values.conditions.normalized ?? "standalone";
+  const readable = (r) =>
+    ["role", "conditions", "period"].every((k) =>
+      ["absent", "present"].includes(r.values[k].state),
+    );
+  return (
+    readable(left) &&
+    readable(right) &&
+    left.aggregate === right.aggregate &&
+    role(left) === role(right) &&
+    mode(left) === mode(right) &&
+    ["equal", "missing"].includes(periodRelation(left.values.period, right.values.period))
+  );
+}
+
 export function compareOffers(ctx, product, offers, sources, byId) {
   // A bounded local comparison also limits fan-out of repeated evidence in
   // the report. Never compare a truncated subset as if it were complete.
@@ -883,15 +969,27 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   const prices = html.filter((h) => !h.savings && !h.auxiliary && h.eligibility !== "excluded");
   for (const r of structured) r.applicability = applicability(ctx, r.id);
   const current = structured.filter((r) => r.applicability === "current");
+  // The only declaration for a price that the card does show stays with it.
+  const place = (r) => mode(r.values) ?? "standalone";
+  const only = (r) =>
+    prices.some((h) => place(h) === place(r)) && !current.some((c) => place(c) === place(r));
   const inactive = new Set(
     current.length &&
       prices.length &&
       prices.every(
-        (h) => h.values.role.normalized !== "promotional" && h.values.period.state === "absent",
+        (h) =>
+          h.values.role.normalized !== "promotional" &&
+          // "/ měsíc" is how the price is paid, not a limit of a discount.
+          (h.values.period.state === "absent" ||
+            /^billing:[^+]+$/u.test(h.values.period.normalized ?? "")),
       )
-      ? structured.filter((r) => r.applicability === "inactive")
+      ? structured.filter((r) => r.applicability === "inactive" && !only(r))
       : [],
   );
+  // Today's and another day's price of the same variant: the one that does not
+  // apply now is no candidate, in whatever order they are declared.
+  for (const r of structured)
+    if (r.applicability === "inactive" && current.some((c) => sameTerms(r, c))) inactive.add(r);
   const active = structured.filter((r) => !inactive.has(r));
   const pairs =
     discountPairs(ctx, prices, active) ??
@@ -909,7 +1007,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
     const ids = statedRate(ctx, prices[0], sd, names);
     if (ids) rates.set(sd, ids);
   }
-  const sole = soleOffer(ctx, prices, structured);
+  const sole = soleOffer(ctx, prices, active);
   if (sole && !pairs && !rates.has(sole)) rates.set(sole, []);
   const findHTML = candidateIndex(prices),
     findSD = candidateIndex(active);
@@ -975,6 +1073,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
               (linked && (pairs.phase || pairs.timed?.has(sd))) || rates.has(sd),
               linked && (pairs.phase || pairs.timed?.has(sd)),
             );
+    const time = sd && timingOf(ctx, sd.id);
     ctx.result({
       ruleId: "OFFER." + key.toUpperCase(),
       status,
@@ -990,6 +1089,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         productName: product.fields.name?.[0]?.value,
         ...h?.context,
         ...sd?.context,
+        ...(time ? { timing: time } : {}),
         paired,
         resolution: linked
           ? pairs.resolution

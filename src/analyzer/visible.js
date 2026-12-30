@@ -1,7 +1,8 @@
 import { unseen } from "./visibility.js";
 import { period } from "./periods.js";
 import { conflict } from "./comparison.js";
-import { compareTime, parseCzechDate, parseDate } from "./dates.js";
+import { compareTime, parseDate } from "./dates.js";
+import { calendarIn } from "./stated-validity.js";
 import { clean, decimal, nameKey } from "./values.js";
 import { incomparable, taxOf, unitOf } from "./terms.js";
 
@@ -17,6 +18,8 @@ const compact = (text) => clean(text).replace(/\s+/gu, "");
 // The amounts of a line split it into parts. A word belongs to the amount it
 // stands next to, never to the amount behind another one.
 const money = /[+−-]?\d[\d\s.,]*(?:[-–]\s*\d[\d\s.,]*)?\s*(?:kč|czk|€|eur|korun\p{L}*)(?!\p{L})/giu;
+// "1. ÚNORA 2027" is a date, not the end of a sentence.
+const sentence = /(?<!(?:^|\D)\d{1,2})[.!?]\s+(?=\p{Lu})/u;
 function part(line, from, length, others = []) {
   let start = 0,
     end = line.length;
@@ -37,9 +40,9 @@ function part(line, from, length, others = []) {
   let after = line.slice(from + length, end);
   if (end < line.length) after = after.slice(0, divide(after) || undefined);
   // Another sentence speaks about something else.
-  const first = after.search(/[.!?]\s+\p{Lu}/u);
+  const first = after.search(sentence);
   return {
-    before: before.split(/[.!?]\s+(?=\p{Lu})/u).at(-1),
+    before: before.split(sentence).at(-1),
     after: first < 0 ? after : after.slice(0, first),
   };
 }
@@ -124,19 +127,22 @@ const bundleWords = /(?:v|s|se|k|ve)? ?(?:balíčku |balíčkem )?o2 spolu/u;
 
 // "od 1. února 2027", "do 31. 1. 2027". Without a year the day is unknown and
 // is never completed. "od 7. měsíce" counts months of a contract, no calendar.
-const calendar =
-  /(?:^|[^\p{L}])(od|do)\s+(\d{1,2}\.\s*(?:\d{1,2}\.|\p{L}{3,12})(?:\s*\d{4})?)(?!\d)/giu;
+// The same reader serves the names of offers (stated-validity.js).
 function datesIn(text) {
   const found = {};
-  for (const [, word, date] of String(text ?? "").matchAll(calendar)) {
-    const full = /\d{4}$/u.test(date);
-    const value = parseCzechDate(full ? date : date + " 2024");
-    if (!value) continue;
-    found[/^od$/iu.test(word) ? "from" : "to"] = full ? value.normalized : "unknown";
+  for (const { start, end } of calendarIn(text).found) {
+    if (start) found.from = start.problem || start.partial ? "unknown" : start.normalized;
+    if (end) found.to = end.problem || end.partial ? "unknown" : end.normalized;
   }
   return found.from || found.to ? found : null;
 }
-const undated = (text) => String(text ?? "").replace(calendar, " ");
+function undated(value) {
+  const { text, found } = calendarIn(value);
+  let rest = text;
+  for (const f of found.toReversed())
+    if (f.start || f.end) rest = rest.slice(0, f.index) + " " + rest.slice(f.index + f.length);
+  return found.length ? rest : String(value ?? "");
+}
 
 // future, past, current or uncertain at the time of the snapshot in Prague.
 function phase(ctx, limits) {
@@ -763,7 +769,10 @@ function introduced(ctx, row) {
     for (const text of ctx.byNode.get(node) ?? []) {
       const ref = text.priceRefs?.find((r) => r?.sourceId === row.occurrenceId);
       if (typeof text.value !== "string" || !Number.isInteger(ref?.offset)) continue;
-      const lines = text.value.slice(0, ref.offset).split("\n").slice(0, -1);
+      const lines = text.value
+        .slice(0, ref.offset)
+        .split(/\n|(?<=:)(?=\p{Lu})/u)
+        .slice(0, -1);
       const lead = lines.findLast((l) => /:\s*$/u.test(l) && !priced(l));
       if (lead) return modeOf(lead);
     }
@@ -775,18 +784,26 @@ function introduced(ctx, row) {
 const present = /(?:^|[^\p{L}])(?:stávající|současn\p{L}+|aktuáln\p{L}+|nyní|dnes|teď)(?!\p{L})/iu;
 const bygone = /(?:^|[^\p{L}])(?:původní|minul\p{L}+|předchozí|dřívější|dříve)(?!\p{L})/iu;
 
+const sentences = /\n+|(?<=[:?!])\s*(?=\p{Lu})|(?<=\.)\s+(?=\p{Lu})/u;
 // The date in the question, in a heading or in the sentence above a list or a
 // table. A line with an amount of its own keeps its date to itself, and an
 // earlier question speaks about something else.
 function surrounding(ctx, row) {
   let node = row.nodeId;
+  let inner = null;
   for (let depth = 0; node && depth < 14; depth++) {
     for (const text of ctx.byNode.get(node) ?? []) {
       const ref = text.priceRefs?.find((r) => r?.sourceId === row.occurrenceId);
       if (typeof text.value !== "string" || !Number.isInteger(ref?.offset)) continue;
-      const parts = text.value.slice(0, ref.offset).split(/\n+|(?<=[.:?!])\s+(?=\p{Lu})/u);
+      // A folded answer joins its paragraphs without a space. The statement that
+      // was read as a node of its own shows where the words before it end.
+      const at = ref.offset - (inner?.offset ?? 0);
+      const whole = inner && text.value.startsWith(inner.value, at);
+      const parts = text.value.slice(0, whole ? at : ref.offset).split(sentences);
+      if (lettered(text.value.slice(0, ref.offset)))
+        inner = { value: text.value, offset: ref.offset };
       // The last part is the beginning of the statement itself.
-      for (const line of parts.slice(0, -1).reverse()) {
+      for (const line of (whole ? parts : parts.slice(0, -1)).reverse()) {
         if (!priced(line)) {
           const limits = datesIn(line);
           if (limits) return limits;
@@ -1015,6 +1032,48 @@ function summarize(ctx) {
   };
 }
 
+const listed = (e, product) => ({
+  offerId: e.id,
+  product: product ?? null,
+  name: e.fields.name?.[0]?.value ?? null,
+  price: e.fields.price?.[0]?.value ?? null,
+  currency: e.fields.priceCurrency?.[0]?.value ?? null,
+  evidenceIds: e.evidenceIds,
+});
+// Another declaration carries the name of this product. It is shown beside the
+// one that could not be compared, because either may be meant.
+function namesakes(report, item, offerId) {
+  const name = clean(item.product.name);
+  const same = report.entities.filter(
+    (e) =>
+      e.id !== offerId &&
+      ["Offer", "AggregateOffer"].includes(e.kind) &&
+      name &&
+      clean(e.fields.name?.[0]?.value).split(/ [–—-] /u)[0] === name,
+  );
+  return same.length ? { candidates: same.slice(0, 16).map((e) => listed(e)) } : {};
+}
+
+// Declared offers that no card could be paired with. They are listed next to
+// a price without a counterpart to be looked up, in the order of the page and
+// whatever they cost. None of them is suggested as the right one.
+function unassigned(report) {
+  const used = new Set(
+    report.results
+      .filter((r) => r.ruleId === "OFFER.AMOUNT" && r.context?.sourceId)
+      .map((r) => r.offerId),
+  );
+  const products = new Map(
+    report.relations
+      .filter((r) => r.relation === "offers")
+      .map((r) => [r.to, report.entities.find((e) => e.id === r.from)?.fields.name?.[0]?.value]),
+  );
+  return report.entities
+    .filter((e) => ["Offer", "AggregateOffer"].includes(e.kind) && !used.has(e.id))
+    .slice(0, 16)
+    .map((e) => listed(e, products.get(e.id)));
+}
+
 export function comparePrices(ctx, cards) {
   const { report } = ctx;
   try {
@@ -1051,6 +1110,7 @@ function compareAll(ctx, cards) {
       if (keys.has(nameKey(s.name)) && s.mode === entry.variant.mode)
         entry.stated.push({ source: "faq", reasonCode: "NO_VISIBLE_AMOUNT", ...statedValue(s) });
   }
+  const open = unassigned(report);
   const anyDeclaration = report.entities.some((e) => ["Offer", "AggregateOffer"].includes(e.kind));
   for (const item of report.visiblePrices) {
     const rows = declared.get(item.sourceId) ?? [];
@@ -1064,6 +1124,10 @@ function compareAll(ctx, cards) {
           resultId: r.id,
           offerId: r.offerId,
           declared: r.actual?.normalized ?? null,
+          ...(r.propertyKey === "price" && r.status === "UNKNOWN"
+            ? { explanation: r.explanation, ...namesakes(report, item, r.offerId) }
+            : {}),
+          ...(r.propertyKey === "price" && r.context.timing ? { timing: r.context.timing } : {}),
           ...(r.propertyKey === "price" && r.status === "FAIL"
             ? gap(item, r.actual?.normalized ?? null)
             : {}),
@@ -1073,6 +1137,13 @@ function compareAll(ctx, cards) {
         source: "structured",
         status: "UNKNOWN",
         reasonCode: anyDeclaration ? "NO_CONFIRMED_COUNTERPART" : "NO_DECLARED_OFFER",
+        ...(open.length
+          ? {
+              explanation:
+                "Žádná deklarovaná nabídka nemá s kartou společný doložený název nebo vazbu.",
+              candidates: open,
+            }
+          : {}),
       });
     if (!item.current || item.status !== "READ") continue;
     const keys = keysOf(item);

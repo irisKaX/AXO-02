@@ -1,4 +1,6 @@
-import { parseCzechDate, parseDate, compareTime } from "./dates.js";
+import { parseDate, compareTime } from "./dates.js";
+import { boundaryDay, statedValidity } from "./stated-validity.js";
+import { decimal } from "./values.js";
 import { sameCampaign, timeReferences } from "./time-references.js";
 
 const reasons = {
@@ -53,8 +55,10 @@ function fields(entity, key) {
 // PriceSpecification.validThrough constrains its price, not the parent
 // Offer. A repeated limit with the same meaning receives one result and
 // retains all pointers. Distinct limits cannot be resolved by array order.
-function windows(ctx, offer, entities) {
-  const links = offer.relations.filter((r) => r.property === "priceSpecification");
+function windows(ctx, offer, entities, dropped = new Set()) {
+  const links = offer.relations.filter(
+    (r) => r.property === "priceSpecification" && !dropped.has(r.to),
+  );
   const specs = links.map((r) => entities.get(r.to)).filter(Boolean);
   const specValues = (key) => specs.flatMap((s) => fields(s, key));
   // Each price specification has its own interval. Only identical boundaries
@@ -81,12 +85,6 @@ function windows(ctx, offer, entities) {
       if (from.day !== to.day) problem = "DIFFERENT_PRECISION";
       else if (from.ms > to.ms) problem = "INVALID_DATE";
     }
-    if (kind === "offer" && to?.day && !problem)
-      for (const item of offer.fields.name ?? []) {
-        if (ctx.masked(item.value)) continue;
-        for (const m of String(item.value).matchAll(/\bdo\s+(\d{1,2}\.\s*\d{1,2}\.\s*\d{4})\b/giu))
-          if (parseCzechDate(m[1])?.normalized !== to.normalized) problem = "CONFLICTING_VALIDITY";
-      }
     return {
       kind,
       bounds,
@@ -113,7 +111,7 @@ function windows(ctx, offer, entities) {
       "priceValidUntil",
       specValues("validFrom"),
       [
-        ...fields(offer, "priceValidUntil"),
+        ...(dropped.has(offer.id) ? [] : fields(offer, "priceValidUntil")),
         ...specValues("priceValidUntil"),
         ...specValues("validThrough"),
       ],
@@ -155,9 +153,9 @@ function checkName(ctx, base, scope, offer) {
   const limit = parseDate(end.normalized);
   const names = offer.fields.name ?? [];
   if (!limit?.day || names.length !== 1 || offer.uncertain || ctx.masked(names[0].value)) return;
-  const stated = [
-    ...String(names[0].value).matchAll(/\bdo\s+(\d{1,2}\.\s*\d{1,2}\.\s*\d{4})(?!\d)/giu),
-  ].map((m) => parseCzechDate(m[1])?.normalized);
+  const stated = statedValidity(names[0].value)
+    .limits.filter((l) => own.has(l.meaning) && l.end && !l.problem && !l.amounts.length)
+    .map((l) => boundaryDay(l.end, "end"));
   if (stated.length !== 1 || !stated[0]) return;
   const same = stated[0] === end.normalized;
   ctx.result({
@@ -231,6 +229,65 @@ function checkClock(ctx, base, scope) {
   );
 }
 
+// A limit that only the text of the offer states. A price announced for later is
+// no mistake, an offer whose stated time is over is one.
+function checkStated(ctx, base, scopes) {
+  const found = ctx.proofs.timing?.get(base.offerId);
+  if (!found) return;
+  const texts = found.limits.filter(
+    (l) =>
+      l.applied &&
+      ["price", "offer"].includes(l.about) &&
+      ["name", "description"].includes(l.property),
+  );
+  const known = new Set(
+    scopes.flatMap(({ bounds }) =>
+      Object.entries(bounds).map(([k, v]) => k + boundaryDay(parseDate(v.normalized), k)),
+    ),
+  );
+  const added = texts.filter(
+    (l) => !l.edge || !known.has(l.edge + boundaryDay(parseDate(l.normalized), l.edge)),
+  );
+  if (!added.length) return;
+  // The contradiction is already the result of the field it concerns.
+  if (scopes.some((s) => s.problem === "CONFLICTING_VALIDITY")) return;
+  const reasonCode = found.reason;
+  const status = { ACTIVE: "PASS", NOT_STARTED: "NOT_APPLICABLE", EXPIRED: "FAIL" }[reasonCode];
+  const evidenceIds = unique(texts.flatMap((l) => l.evidenceIds));
+  const proof = ctx.evidence("snapshot", null, {
+    field: "time",
+    sourceKind: "snapshot",
+    excerpt: ctx.raw.time,
+  });
+  const shape = (key) =>
+    Object.fromEntries(texts.filter((l) => l.edge).map((l) => [l.edge, l[key]]));
+  ctx.result({
+    ...base,
+    ruleId: "VALIDITY.ACTIVE",
+    propertyKey: "stated",
+    reasonCode,
+    status: status ?? "UNKNOWN",
+    severity: reasonCode === "EXPIRED" ? "warning" : "info",
+    basis: "axo",
+    explanation: said[reasonCode] ?? reasons[reasonCode],
+    expected: {
+      state: ctx.proofs.clock ? "present" : "unavailable",
+      original: ctx.raw.time,
+      normalized: ctx.proofs.clock?.normalized ?? null,
+      evidenceIds: [proof],
+    },
+    actual: {
+      state: status ? "present" : "unavailable",
+      original: shape("original"),
+      normalized: shape("normalized"),
+      evidenceIds,
+    },
+    context: { ...base.context, timeZone: "Europe/Prague", kind: "stated" },
+    sections: ["offers", "structuredData"],
+    evidenceIds: [...base.evidenceIds, ...evidenceIds, proof],
+  });
+}
+
 function compareBoundary(ctx, base, scope, edge, refs, identity) {
   const key = scope.keys[edge];
   const actual = scope.bounds[edge];
@@ -297,10 +354,255 @@ function compareBoundary(ctx, base, scope, edge, refs, identity) {
 // have an expired limit, but cannot prove a discrepancy with this page.
 export function prepareValidity(ctx, entities) {
   ctx.proofs.clock = parseDate(ctx.raw.time);
+  ctx.proofs.timing = new Map();
   const byId = new Map(entities.map((e) => [e.id, e]));
   for (const e of entities)
-    if (["Offer", "AggregateOffer"].includes(e.kind))
-      ctx.proofs.windows.set(e.id, windows(ctx, e, byId));
+    if (["Offer", "AggregateOffer"].includes(e.kind)) {
+      const aside = otherPrices(ctx, e, byId);
+      const scopes = windows(ctx, e, byId, new Set(aside.map((x) => x.id)));
+      const found = timing(ctx, e, scopes, byId, aside);
+      if (found.reason === "CONFLICTING_VALIDITY")
+        for (const scope of scopes)
+          if (Object.values(scope.bounds).some((b) => b.state !== "absent"))
+            scope.problem ??= found.reason;
+      ctx.proofs.windows.set(e.id, scopes);
+      ctx.proofs.timing.set(e.id, { ...found, aside });
+    }
+}
+
+// What a limit in a text is about. The price and the offer that carries it
+// decide on their own. Outside the time for an activation, a service or
+// a discount nobody says whether the price still holds.
+const own = new Set(["price", "offer"]);
+const secondary = {
+  activation: "OUTSIDE_ACTIVATION",
+  availability: "OUTSIDE_AVAILABILITY",
+  benefit: "OUTSIDE_BENEFIT",
+};
+const priceOf = (entity) => {
+  const values = unique((entity.fields.price ?? []).map((x) => decimal(x.value)));
+  return values.length === 1 ? values[0] : null;
+};
+function textLimits(ctx, entity) {
+  return ["name", "description"].flatMap((property) =>
+    (entity.fields[property] ?? []).flatMap((item) =>
+      typeof item.value !== "string" || ctx.masked(item.value)
+        ? []
+        : statedValidity(item.value).limits.map((limit) => ({
+            ...limit,
+            property,
+            entityId: entity.id,
+            evidenceId: item.evidenceId,
+          })),
+    ),
+  );
+}
+
+// -1 before, 0 inside, 1 after a limit. null when it cannot be decided.
+function position(now, { start, end }) {
+  for (const [side, limit] of [
+    ["start", start],
+    ["end", end],
+  ]) {
+    if (!limit) continue;
+    const at = compareTime(now, limit);
+    if (at === null || (at === 0 && limit.partial)) return null;
+    if (side === "start" ? at < 0 : at > 0) return at;
+  }
+  return 0;
+}
+
+// Several specifications state several prices, each for its own time. Only the
+// one that applies at the time of the snapshot speaks about today's price.
+// Two of them at once stay together and cannot be told apart.
+function otherPrices(ctx, offer, entities) {
+  const specs = offer.relations
+    .filter((r) => r.property === "priceSpecification")
+    .map((r) => entities.get(r.to))
+    .filter((s) => s && priceOf(s) !== null);
+  const main = priceOf(offer);
+  if (new Set([main, ...specs.map(priceOf)].filter((x) => x !== null)).size < 2) return [];
+  const none = { relations: [], fields: {} };
+  const stated = [
+    // The limit of the offer's own price does not reach the other prices.
+    ...(main === null
+      ? []
+      : [
+          {
+            entity: offer,
+            limits: {
+              ...none,
+              id: offer.id,
+              fields: { priceValidUntil: offer.fields.priceValidUntil },
+            },
+          },
+        ]),
+    ...specs.map((s) => ({ entity: s, limits: s })),
+  ].map(({ entity, limits }) => {
+    const link = { property: "priceSpecification", to: limits.id };
+    const carrier = { ...none, id: "", evidenceIds: [], relations: [link] };
+    const spec = { ...limits, kind: "PriceSpecification" };
+    const found = timing(
+      ctx,
+      { ...entity, relations: [] },
+      windows(ctx, carrier, new Map([[limits.id, spec]])).slice(1),
+      new Map(),
+      [],
+    );
+    return { id: entity.id, price: priceOf(entity), ...found };
+  });
+  // A price repeated by a specification takes the time stated there.
+  const states = new Map();
+  for (const s of stated) {
+    const list = states.get(s.price) ?? [];
+    list.push(s);
+    states.set(s.price, list);
+  }
+  const now = [];
+  for (const [price, list] of states) {
+    const timed = list.filter((s) => s.limits.length);
+    const all = (timed.length ? timed : list).map((s) => s.state);
+    if (all.includes("uncertain")) return [];
+    if (all.includes("current")) now.push(price);
+  }
+  if (now.length !== 1) return [];
+  return stated.filter((s) => s.price !== now[0] || s.state === "inactive");
+}
+
+// Everything known about the time of one declared price, with its origin.
+function timing(ctx, offer, scopes, entities, aside) {
+  const now = ctx.proofs.clock;
+  const dropped = new Set(aside.map((x) => x.id));
+  const linked = offer.relations
+    .filter((r) => r.property === "priceSpecification" && !dropped.has(r.to))
+    .map((r) => entities.get(r.to))
+    .filter(Boolean);
+  const texts = [
+    // The text of an offer speaks about the price of that offer.
+    ...(dropped.has(offer.id) ? [] : textLimits(ctx, offer)),
+    ...linked.flatMap((s) => textLimits(ctx, s)),
+  ];
+  const prices = new Set(
+    [offer, ...linked].flatMap((e) =>
+      ["price", "lowPrice", "highPrice"].flatMap((k) =>
+        (e.fields[k] ?? []).map((x) => decimal(x.value)),
+      ),
+    ),
+  );
+  const limits = [];
+  const problems = [];
+  const ended = [];
+  const starts = [],
+    ends = [];
+  const note = (l, about, applied = true) => {
+    for (const side of ["start", "end"])
+      if (l[side])
+        limits.push({
+          about,
+          edge: side,
+          property: l.property ?? l[side].property,
+          original: l[side].text,
+          normalized: l[side].normalized ?? null,
+          applied,
+          ...(l.entityId ? { entityId: l.entityId } : {}),
+          evidenceIds: l.evidenceIds ?? [l.evidenceId],
+        });
+    if (!l.start && !l.end)
+      limits.push({
+        about,
+        property: l.property,
+        original: l.text,
+        normalized: null,
+        applied,
+        entityId: l.entityId,
+        evidenceIds: [l.evidenceId],
+      });
+  };
+  for (const scope of scopes) {
+    const bounds = {};
+    for (const side of ["start", "end"]) {
+      const bound = scope.bounds[side];
+      if (bound.state === "absent") continue;
+      const parsed = parseDate(bound.normalized);
+      bounds[side] = {
+        ...(parsed ?? {}),
+        text: bound.original,
+        property: { priceValidFrom: "validFrom" }[scope.keys[side]] ?? scope.keys[side],
+      };
+      const day = boundaryDay(parsed, side);
+      if (day) (side === "start" ? starts : ends).push({ day, stated: false });
+    }
+    if (bounds.start || bounds.end) note({ ...bounds, evidenceIds: scope.evidenceIds }, scope.kind);
+    if (scope.problem) problems.push(scope.problem);
+    else if (bounds.start || bounds.end) {
+      const at = position(now, bounds);
+      if (at === null) problems.push("UNKNOWN_SNAPSHOT_TIME");
+      else if (at) ended.push(at);
+    }
+  }
+  for (const l of texts) {
+    if (secondary[l.meaning]) {
+      const at = l.problem ? null : position(now, l);
+      note(l, l.meaning);
+      if (at === null) problems.push(l.problem ?? "UNREADABLE_DATE");
+      else if (at) problems.push(secondary[l.meaning]);
+      continue;
+    }
+    // The length of a contract and a gift say nothing about the price.
+    if (!own.has(l.meaning)) {
+      note(l, l.meaning, false);
+      continue;
+    }
+    const other = l.amounts.length > 0 && !l.amounts.some((x) => prices.has(x));
+    const at = l.problem ? null : position(now, l);
+    note(l, other ? "other-price" : l.meaning, !other);
+    if (other) {
+      // Another price applies today, or nobody can tell.
+      if (at === null || at === 0) problems.push("OTHER_PRICE_APPLIES");
+      continue;
+    }
+    if (at === null) problems.push(l.problem ?? (now ? "UNKNOWN_HOUR" : "UNKNOWN_SNAPSHOT_TIME"));
+    else if (at) ended.push(at);
+    for (const [side, list] of [
+      ["start", starts],
+      ["end", ends],
+    ]) {
+      const day = !l.problem && boundaryDay(l[side], side);
+      if (day) list.push({ day, stated: true });
+    }
+  }
+  for (const [key, side] of [
+    ["availabilityStarts", "start"],
+    ["availabilityEnds", "end"],
+  ]) {
+    const items = fields(offer, key);
+    if (!items.length) continue;
+    const bound = dateValue(ctx, items);
+    const parsed = parseDate(bound.normalized);
+    const l = { property: key, [side]: { ...(parsed ?? {}), text: bound.original } };
+    note({ ...l, evidenceIds: bound.evidenceIds }, "availability");
+    const at = parsed ? position(now, l) : null;
+    if (at === null) problems.push(parsed ? "UNKNOWN_SNAPSHOT_TIME" : "INVALID_DATE");
+    else if (at) problems.push(secondary.availability);
+  }
+  // Two sources may complete each other. They must not state different days for
+  // the same edge, and the result must not end before it starts.
+  const differ = (list) => list.some((x) => x.stated) && new Set(list.map((x) => x.day)).size > 1;
+  const days = (list) => list.map((x) => x.day).sort();
+  const mixed = [...starts, ...ends].some((x) => x.stated);
+  if (
+    differ(starts) ||
+    differ(ends) ||
+    (mixed && starts.length && ends.length && days(starts).at(-1) > days(ends)[0])
+  )
+    problems.unshift("CONFLICTING_VALIDITY");
+  const reason =
+    problems[0] ?? (ended.length ? (ended.includes(-1) ? "NOT_STARTED" : "EXPIRED") : "ACTIVE");
+  return {
+    state: problems.length ? "uncertain" : ended.length ? "inactive" : "current",
+    reason,
+    limits,
+  };
 }
 
 export function checkValidity(ctx, entities) {
@@ -354,6 +656,7 @@ export function checkValidity(ctx, entities) {
     const hasDates = scopes.some(
       (s) => s.bounds.start.state !== "absent" || s.bounds.end.state !== "absent",
     );
+    checkStated(ctx, base, scopes);
     if (!hasDates && role !== "promotional" && !/akční cena|zvýhodněná cena/iu.test(offerName))
       continue;
     lookup ??= timeReferences(ctx);
@@ -391,28 +694,55 @@ export function checkValidity(ctx, entities) {
 
 // An inactive declaration still gets its own report. It may only be set
 // aside when evaluating a separate, independently current alternative.
-export function applicability(ctx, id) {
-  const scopes = ctx.proofs?.windows.get(id) ?? [];
-  if (!scopes.length) return "current";
-  const now = ctx.proofs.clock;
-  for (const scope of scopes) {
-    if (scope.problem) return "uncertain";
-    for (const edge of ["start", "end"]) {
-      const bound = scope.bounds[edge];
-      if (bound.state === "absent") continue;
-      const cmp = compareTime(now, parseDate(bound.normalized));
-      if (cmp === null) return "uncertain";
-      if (edge === "start" ? cmp < 0 : cmp > 0) return "inactive";
-    }
-  }
-  return "current";
-}
+export const applicability = (ctx, id) => ctx.proofs?.timing?.get(id)?.state ?? "current";
 
 /** Of an inactive declaration: is its beginning still to come? */
-export function startsLater(ctx, id) {
-  return (ctx.proofs?.windows.get(id) ?? []).some(
-    ({ bounds }) =>
-      bounds.start.state === "present" &&
-      compareTime(ctx.proofs.clock, parseDate(bounds.start.normalized)) < 0,
-  );
+export const startsLater = (ctx, id) => ctx.proofs?.timing?.get(id)?.reason === "NOT_STARTED";
+
+const said = {
+  CONFLICTING_VALIDITY: "Údaje o platnosti nabídky si odporují.",
+  OUTSIDE_ACTIVATION:
+    "Okamžik snímku je mimo dobu pro aktivaci nebo objednání. Zda platí i cena, deklarace neříká.",
+  OUTSIDE_AVAILABILITY:
+    "Okamžik snímku je mimo dobu dostupnosti služby. Zda platí i cena, deklarace neříká.",
+  OUTSIDE_BENEFIT:
+    "Okamžik snímku je mimo dobu zvýhodnění. Zda deklarovaná cena platí i bez něj, není doloženo.",
+  OTHER_PRICE_APPLIES: "Text nabídky uvádí pro tuto dobu jinou cenu, než jakou nabídka deklaruje.",
+  UNREADABLE_DATE: "Text nabídky omezuje platnost způsobem, který neurčuje konkrétní den.",
+  UNSUPPORTED_CONDITION: "Text nabídky určuje dobu výjimkou nebo záporem.",
+  UNKNOWN_HOUR: "Cena se mění během dne snímku a hodinu nelze ověřit.",
+  MISSING_YEAR: "V termínu platnosti chybí rok.",
+  INVALID_DATE: "Datum platnosti neexistuje, nemá časové pásmo nebo začátek následuje po konci.",
+  AMBIGUOUS_DATE: reasons.AMBIGUOUS_DATE,
+  DIFFERENT_PRECISION: reasons.DIFFERENT_PRECISION,
+  INCOMPLETE_SCOPE: reasons.INCOMPLETE_SCOPE,
+  UNKNOWN_SNAPSHOT_TIME: reasons.UNKNOWN_SNAPSHOT_TIME,
+};
+/** Why the time of a declared price is uncertain, in one sentence. */
+export const timingReason = (ctx, id) => said[ctx.proofs?.timing?.get(id)?.reason] ?? null;
+/** The time of a declared price for the report, or null without any limit. */
+export function timingOf(ctx, id) {
+  const t = ctx.proofs?.timing?.get(id);
+  if (!t || (!t.limits.length && !t.aside.length)) return null;
+  return {
+    state: t.state,
+    reason: t.reason,
+    at: ctx.proofs.clock?.normalized ?? null,
+    timeZone: "Europe/Prague",
+    limits: t.limits,
+    ...(t.aside.length
+      ? {
+          otherPrices: t.aside.map((x) => ({
+            entityId: x.id,
+            price: x.price,
+            state: x.state,
+            reason: x.reason,
+            limits: x.limits,
+          })),
+        }
+      : {}),
+  };
 }
+/** Specifications whose price does not apply at the time of the snapshot. */
+export const setAside = (ctx, id) =>
+  new Set((ctx.proofs?.timing?.get(id)?.aside ?? []).map((x) => x.id));

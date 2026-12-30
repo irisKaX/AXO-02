@@ -42,7 +42,7 @@ export function parseCzechDate(text) {
 }
 
 let prague;
-function pragueDay(ms) {
+export function pragueDay(ms) {
   // A local day can last 23, 24 or 25 hours. Use the zone at the actual
   // instant and ask for parts so locale-dependent ordering cannot affect it.
   try {
