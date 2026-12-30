@@ -1,4 +1,4 @@
-name: AXO 15 native action after navigation
+name: AXO 15 compare offer context after switching
 on:
   push:
     branches: [codex/review-15-4bf61ec]
@@ -24,11 +24,11 @@ jobs:
           unzip -q /tmp/cft.zip -d /tmp/
           export AXO_CHROMIUM=/tmp/chrome-linux64/chrome
           "$AXO_CHROMIUM" --version
-          node reviews/issue-15-4bf61ec/chrome.mjs
+          node reviews/issue-15-4bf61ec/chrome.mjs --terms
       - uses: actions/upload-artifact@v4
         with:
           name: safe-chrome
-          path: out/
+          path: out/terms.json
           retention-days: 3
           if-no-files-found: error
   record:
@@ -48,16 +48,9 @@ jobs:
       - run: |
           dest=reviews/issue-15-4bf61ec/evidence
           mkdir -p "$dest"
-          jq -e '.checks|length>0' /tmp/safe/chrome.json >/dev/null
-          cp /tmp/safe/chrome.json "$dest/"
-          git add -- "$dest/chrome.json"
-          for image in /tmp/safe/*.png; do
-            test -f "$image" || continue
-            base=$(basename "$image")
-            [[ "$base" =~ ^(status|panel|tabs|detail1|detail3|price)-[0-9]+\.png$ ]] || exit 1
-            cp "$image" "$dest/$base"
-            git add -- "$dest/$base"
-          done
+          jq -e '.checks|length>0' /tmp/safe/terms.json >/dev/null
+          cp /tmp/safe/terms.json "$dest/"
+          git add -- "$dest/terms.json"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Review 15: public extension evidence, run $GITHUB_RUN_ID"

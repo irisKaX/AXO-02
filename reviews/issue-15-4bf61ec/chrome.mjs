@@ -1,3 +1,4 @@
+import {facts} from './facts.mjs';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
@@ -8,7 +9,8 @@ import {settle} from '../../tests/reference/lib/browser.mjs';
 const {chromium}=createRequire(new URL('../../tests/reference/package.json',import.meta.url))('playwright');
 const path=process.env.AXO_CHROMIUM, root=fs.mkdtempSync('/tmp/axo-15-'), extension=root+'/ext';
 const smoke=process.argv.includes('--local');
-const indices=smoke?[0,2]:[0,2,3,17,12,4,8,11,14,9,1,16,49,60,70,80,54];
+const detail=process.argv.includes('--terms');
+const indices=detail?[12,11,3,17,2,62,0]:smoke?[0,2]:[0,2,3,17,12,4,8,11,14,9,1,16,49,60,70,80,54];
 const out=smoke?root+'/local':'out';
 fs.mkdirSync(out,{recursive:true});
 const zip='AXO-1.1.7.zip', digest=createHash('sha256').update(fs.readFileSync(zip)).digest('hex');
@@ -100,10 +102,16 @@ try{
     assert(ui.ok);
     const counts=['meta','blocks','headings','links','images'].map(k=>s[k].filter(x=>x.path).length);
     assert.deepEqual(ui.counts,counts);
-    const row={phase,ref,ui,fragment:tab.url().includes("#"),...both(s,job,'desktop')};t.checks.push(row);
+    const row={phase,ref,ui,fragment:tab.url().includes("#"),...(detail?{facts:await facts(tab,s)}:{}),...both(s,job,'desktop')};t.checks.push(row);
     return row;
    };
    await tab.bringToFront();await settle(tab);const ready=await scan('settled');
+   if(detail){
+    await tab.bringToFront();
+    await tab.evaluate(()=>document.querySelector('.d3-tariff,[class*=tariff],table,[class*=card]')?.scrollIntoView({block:'start',behavior:'instant'}));
+    await tab.waitForTimeout(1000);
+    await scan('scroll');
+   }
    step='screenshots';
    await panel.locator('nav button').nth(1).click();
    await panel.locator('section > details > summary').first().waitFor();
@@ -119,7 +127,7 @@ try{
    const price=tab.locator('.d3-tariff strong:visible,.d3-tariff__price-comparison__box:visible').filter({hasText:/^\s*(?:od\s*)?\d[\s\d]*Kč(?:\s*\/\s*měsíc)?\s*$/iu}).first();
    if(await price.count()&&/^\s*(?:od\s*)?[\d\s]{1,9}Kč(?:\s*\/\s*měsíc)?\s*$/iu.test(await price.innerText()))await price.screenshot({path:out+'/price-'+i+'.png',timeout:3500}).catch(()=>{});
    for(const kind of ['faq','variant']){
-    if(kind==='faq'?answered:!([3,12].includes(i)))continue;
+    if(kind==='faq'?(detail||answered):!([3,12].includes(i)))continue;
     await tab.bringToFront();const changed=await alternate(tab,kind).catch(()=>null);
     if(changed===null)continue;
     const updated=await scan(kind);
@@ -139,6 +147,6 @@ try{
   console.log('::notice title=Chrome '+i+'::'+JSON.stringify({result:t.blocked??'OK',reads:t.checks.length,answered,switched}));
  }
  data.after=await grants();data.answered=answered;data.switched=switched;
- fs.writeFileSync(out+'/chrome.json',JSON.stringify(data)+'\n');
+ fs.writeFileSync(out+(detail?'/terms.json':'/chrome.json'),JSON.stringify(data)+'\n');
  console.log('Complete',data.checks.filter(t=>t.complete).length,answered,switched);
 }finally{await ctx.close()}
