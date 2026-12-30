@@ -992,7 +992,8 @@ function nameIn(before) {
     .replace(/\s+/gu, " ")
     .trim();
   return (/^(?:tarif )?(.{2,80}?)\s*(?:[–—:-]\s*)?(?:[–—:-]|stojí|stát|za)$/iu.exec(text) ??
-    /^(?:stojí|stát) (?:tarif )?(.{2,80}?)$/iu.exec(text))?.[1];
+    /^(?:stojí|stát) (?:tarif )?(.{2,80}?)$/iu.exec(text) ??
+    /^cena tarifu (.{2,80}?)(?: činí)?$/iu.exec(text))?.[1];
 }
 
 // The same terms as a visible price has, read from a statement.
@@ -1032,6 +1033,8 @@ function ownLine(ctx, row, words) {
 // "Fjord – 611 Kč měsíčně, od 1. 4. 2027 640 Kč měsíčně": one product, two
 // prices, and the second one begins where the first one ends. Any other word
 // between them starts a statement of its own.
+const predicate =
+  /(?<!\p{L})(?:nově )?(?:bude|budou|začne|je|zaplatíte|platíte|vychází)?(?: (?:cena|stát|činit))?(?!\p{L})|(?<!\p{L})(?:stojí|činí|cena)(?!\p{L})/giu;
 function gapInLine(ctx, row, other) {
   const place = answerOf(ctx, row);
   const line = place?.lines[place.at];
@@ -1040,7 +1043,8 @@ function gapInLine(ctx, row, other) {
   if (!a || !b || b.offset >= line.to || b.offset <= a.offset || typeof a.raw !== "string")
     return null;
   const text = line.row.value.slice(a.offset + a.raw.length, b.offset);
-  return foreign(undated(text)).length || priced(text) ? null : text;
+  const rest = undated(text).replace(predicate, " ");
+  return foreign(rest).length || priced(text) ? null : text;
 }
 function nextPhaseIn(ctx, row) {
   const place = answerOf(ctx, row);

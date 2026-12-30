@@ -130,6 +130,9 @@ const answer = (id, content, want) => {
 };
 const APR = { jan: "FUTURE", mar: "FUTURE", apr: "NOW" };
 answer("an earlier question has a date", (q) => `<p>${line(q)}</p>`, { feb: "NOW" });
+answer("a verb between two prices", (q) => `<p>Tarif Fjord stojí ${q} Kč měsíčně, od 1. 4. 2027 bude stát 640 Kč měsíčně.</p>`, { jan: "NOW", mar: "NOW", apr: "FAIL" }); // 640 is not what the card says
+answer("another tariff behind a verb", (q) => `<p>Tarif Fjord stojí ${q} Kč měsíčně, od 1. 4. 2027 bude stát Skála 640 Kč měsíčně.</p>`, { jan: "NOW", apr: "NOW" });
+answer("the price of a tariff", (q) => `<p>Od 1. 4. 2027 bude cena tarifu Fjord ${q} Kč měsíčně.</p>`, APR);
 answer("a list below a paragraph", (q) => `<p>Od 1. 4. 2027 platí:</p><ul><li>${line(499, "Skála")}</li><li>${line(q)}</li></ul>`, APR);
 answer("a nested list", (q) => `<ul><li>Od 1. 4. 2027:<ul><li>${line(q)}</li></ul></li><li>${line(500, "Skála")}</li></ul>`, APR);
 answer("line breaks in one paragraph", (q) => `<p>Od 1. 4. 2027:<br>${line(499, "Skála")}<br>${line(q)}</p>`, APR);
@@ -169,6 +172,9 @@ field("five pieces", { eligibleQuantity: { "@type": "QuantitativeValue", value: 
 field("one piece", { eligibleQuantity: { "@type": "QuantitativeValue", value: 1 } }, "NOW");
 text("only for students", "Platí pouze pro studenty.", { feb: "UNKNOWN" });
 text("only at weekends", "Cena platí o víkendech.", { feb: "UNKNOWN" });
+text("only for a few months", "Cena platí jen na 12 měsíců.", { feb: "UNKNOWN" });
+check("restriction: only with O2 Spolu on both sides", (q) => [fjord(box(`${P} Kč / měsíc`, "v O₂ Spolu")), ld("Fjord", offer("měsíčně", q, { description: "Cena platí pouze v O2 Spolu." }))], { feb: "NOW" });
+check("restriction: the card repeats it", (q) => [card("<p>Platí pouze pro studenty</p>" + monthly(P), "Fjord"), ld("Fjord", offer("měsíčně", q, { description: "Platí pouze pro studenty." }))], { feb: "NOW" });
 text("except for a time", "Cena platí trvale kromě období od 1. 2. 2027 do 28. 2. 2027.", { feb: "UNKNOWN" });
 
 check("repeated: the whole product", (q) => [fjord(), ld("Fjord", offer("měsíčně", q)) + ld("Fjord", offer("měsíčně", q))], { feb: "NOW" });

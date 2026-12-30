@@ -1008,7 +1008,7 @@ const addOn = /(?:^| )cena (?:doplňku|doplnění) k (.{3,80})$/u;
 // "Platí pouze pro studenty", "o víkendech": a restriction that the card does not
 // repeat makes it another offer. New and existing customers are read elsewhere.
 const restriction =
-  /(?<!\p{L})(?:(?:pouze|jen|výhradně) (?:pro (?!nové|stávající)|při |v |ve |s |se |o |na )|o víkendech|ve všední|pokud |při splnění|za předpokladu|podmínkou)[^.;!?]*/u;
+  /(?<!\p{L})(?:(?:pouze|jen|výhradně) (?:pro|při|ve?|se?|o|na) (?!nov|stávající|\d+ (?!měs|rok|let|dn|týd)|prvn|(?:rámci |balíčku |balíčkem )*o2 spolu|dph)|o víkendech|ve všední|pokud |při splnění|za předpokladu|podmínkou)[^.;!?]*/u;
 const included = /^(?:zahrnut|součást|doplněk k|doplňte)/u;
 const stems = (text) =>
   text

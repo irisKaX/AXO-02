@@ -1,0 +1,56 @@
+initial desktop before: vidět 153, přiřazeno 143, porovnatelných 90, porovnáno 75 (shoda 75, rozdíl 0), falešná shoda 0, falešný rozdíl 0
+initial desktop after: vidět 153, přiřazeno 143, porovnatelných 90, porovnáno 77 (shoda 77, rozdíl 0), falešná shoda 0, falešný rozdíl 0
+initial mobile before: vidět 145, přiřazeno 139, porovnatelných 90, porovnáno 75 (shoda 75, rozdíl 0), falešná shoda 0, falešný rozdíl 0
+initial mobile after: vidět 145, přiřazeno 139, porovnatelných 90, porovnáno 77 (shoda 77, rozdíl 0), falešná shoda 0, falešný rozdíl 0
+settled desktop before: vidět 153, přiřazeno 153, porovnatelných 90, porovnáno 75 (shoda 75, rozdíl 0), falešná shoda 0, falešný rozdíl 0
+settled desktop after: vidět 153, přiřazeno 153, porovnatelných 90, porovnáno 77 (shoda 77, rozdíl 0), falešná shoda 0, falešný rozdíl 0
+settled mobile before: vidět 145, přiřazeno 145, porovnatelných 90, porovnáno 75 (shoda 75, rozdíl 0), falešná shoda 0, falešný rozdíl 0
+settled mobile after: vidět 145, přiřazeno 145, porovnatelných 90, porovnáno 77 (shoda 77, rozdíl 0), falešná shoda 0, falešný rozdíl 0
+scroll desktop before: vidět 153, přiřazeno 153, porovnatelných 90, porovnáno 75 (shoda 75, rozdíl 0), falešná shoda 0, falešný rozdíl 0
+scroll desktop after: vidět 153, přiřazeno 153, porovnatelných 90, porovnáno 77 (shoda 77, rozdíl 0), falešná shoda 0, falešný rozdíl 0
+scroll mobile before: vidět 145, přiřazeno 145, porovnatelných 90, porovnáno 75 (shoda 75, rozdíl 0), falešná shoda 0, falešný rozdíl 0
+scroll mobile after: vidět 145, přiřazeno 145, porovnatelných 90, porovnáno 77 (shoda 77, rozdíl 0), falešná shoda 0, falešný rozdíl 0
+
+Změněné verdikty:
+  pro-mlade desktop initial pro-mlade.3 749 Kč structured: none → match 
+  pro-mlade desktop settled pro-mlade.3 749 Kč structured: none → match 
+  pro-mlade desktop scroll pro-mlade.3 749 Kč structured: none → match 
+  pro-mlade mobile initial pro-mlade.3 749 Kč structured: none → match 
+  pro-mlade mobile settled pro-mlade.3 749 Kč structured: none → match 
+  pro-mlade mobile scroll pro-mlade.3 749 Kč structured: none → match 
+  copilot desktop initial copilot.1 0 Kč structured: none → match 
+  copilot desktop settled copilot.1 0 Kč structured: none → match 
+  copilot desktop scroll copilot.1 0 Kč structured: none → match 
+  copilot mobile initial copilot.1 0 Kč structured: none → match 
+  copilot mobile settled copilot.1 0 Kč structured: none → match 
+  copilot mobile scroll copilot.1 0 Kč structured: none → match 
+
+Porovnatelné bez verdiktu (ustálený stav, po opravě):
+  mobilni-tarify.neo-10gb.akcni desktop 349 Kč MISSING_OFFER_PERIOD, podle reference match
+  mobilni-tarify.neo-10gb.akcni mobile 349 Kč MISSING_OFFER_PERIOD, podle reference match
+  office-365.1 desktop 149 Kč MISSING_OFFER_PERIOD, podle reference difference
+  office-365.2 desktop 289 Kč MISSING_OFFER_PERIOD, podle reference difference
+  office-365.3 desktop 459 Kč MISSING_OFFER_PERIOD, podle reference difference
+  office-365.1 mobile 149 Kč MISSING_OFFER_PERIOD, podle reference difference
+  office-365.2 mobile 289 Kč MISSING_OFFER_PERIOD, podle reference difference
+  office-365.3 mobile 459 Kč MISSING_OFFER_PERIOD, podle reference difference
+  smart-tv.9 desktop 199 Kč NO_CONFIRMED_COUNTERPART, podle reference match
+  smart-tv.10 desktop 399 Kč NO_CONFIRMED_COUNTERPART, podle reference match
+  smart-tv.11 desktop 349 Kč NO_CONFIRMED_COUNTERPART, podle reference match
+  smart-tv.12 desktop 599 Kč NO_CONFIRMED_COUNTERPART, podle reference match
+  smart-tv.13 desktop 499 Kč NO_CONFIRMED_COUNTERPART, podle reference match
+  smart-tv.14 desktop 799 Kč NO_CONFIRMED_COUNTERPART, podle reference match
+  smart-tv.15 desktop 699 Kč NO_CONFIRMED_COUNTERPART, podle reference match
+  smart-tv.9 mobile 199 Kč NO_CONFIRMED_COUNTERPART, podle reference match
+  smart-tv.10 mobile 399 Kč NO_CONFIRMED_COUNTERPART, podle reference match
+  smart-tv.11 mobile 349 Kč NO_CONFIRMED_COUNTERPART, podle reference match
+  smart-tv.12 mobile 599 Kč NO_CONFIRMED_COUNTERPART, podle reference match
+  smart-tv.13 mobile 499 Kč NO_CONFIRMED_COUNTERPART, podle reference match
+  smart-tv.14 mobile 799 Kč NO_CONFIRMED_COUNTERPART, podle reference match
+  smart-tv.15 mobile 699 Kč NO_CONFIRMED_COUNTERPART, podle reference match
+  copilot.2 desktop 399 Kč MISSING_OFFER_PERIOD, podle reference difference
+  copilot.3 desktop 635 Kč OFFER_IDENTITY_CONFLICT, podle reference match
+  copilot.2 mobile 399 Kč MISSING_OFFER_PERIOD, podle reference difference
+  copilot.3 mobile 635 Kč OFFER_IDENTITY_CONFLICT, podle reference match
+
+Chyb 0, nezměřeno 0, kód 0
