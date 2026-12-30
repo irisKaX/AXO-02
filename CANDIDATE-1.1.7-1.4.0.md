@@ -71,6 +71,10 @@ Sady mají 1 210 plánovaných stavů. 92 z nich se neměřilo, protože stránk
 
 Výpisy: [24-stranek.txt](tests/issue15/results/24-stranek.txt), [90-stranek.txt](tests/issue15/results/90-stranek.txt).
 
+## Kompatibilita rozhraní, podklady z #16
+
+`candidate-check.mjs` a `run.mjs --replay` z commitu `cbada1e` jsem spustil nad čistým stromem této větve (kód jádra c00e27c). Obě skončily kódem 0. Všech 14 uložených vstupů (7 ze zdrojového stromu, 7 ze ZIPu) přijme i verze 1.4.0, se stejnými počty stavů jako 1.3.0, a vazby na důkazy zůstaly zachované. Jde o přehrání jádra, ne o ověření panelu.
+
 ## Co zůstává neověřené
 
 26 výskytů ve 24 stránkách, tedy 13 ID na počítači a mobilu:
