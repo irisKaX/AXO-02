@@ -421,20 +421,25 @@ try {
   await check("K16", "neodpovídající stránka: sběr skončí časovým limitem, nic se nezveřejní pozdě", async () => {
     const tab = await page("k16", offers());
     const panel = await press(tab);
-    const block = tab.evaluate(() => { const end = performance.now() + 4000; while (performance.now() < end); });
+    // The page is surely busy before anything is asked of it.
+    const occupy = async (ms) => {
+      await tab.evaluate((ms) => void setTimeout(() => { const end = performance.now() + ms; while (performance.now() < end); }, 0), ms);
+      await tab.waitForTimeout(150);
+    };
+    await occupy(4000);
     const c = await client(panel, { limits: { collectMs: 1000, answerMs: 700 } });
     const s = await c.last();
     expect(s.status === "error" && s.reason.code === "TIMEOUT", s.status + " " + s.reason?.code);
-    await block;
+    await tab.evaluate(() => 1); // answers when the page is free again
     await tab.waitForTimeout(700);
     expect((await c.last()).status === "error", "pozdní výsledek");
     await c.refresh();
     await c.settled(current);
-    const busy = tab.evaluate(() => { const end = performance.now() + 3000; while (performance.now() < end); });
+    await occupy(3000);
     await c.check();
     const doubt = await c.settled((x) => x.display === "unconfirmed");
     expect(doubt.freshness.reason === "SOURCE_NOT_RESPONDING", doubt.freshness.reason);
-    await busy;
+    await tab.evaluate(() => 1);
     await c.settled(current, "po uvolnění");
     lawful(await c.all());
   });
