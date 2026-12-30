@@ -1,0 +1,104 @@
+{
+  "additionalTexts": [],
+  "answers": [],
+  "blocks": [],
+  "errors": [],
+  "frames": 0,
+  "headings": [],
+  "hiddenTexts": [],
+  "images": [],
+  "links": [],
+  "meta": [],
+  "nodes": {
+    "uclevojkjzidtnjknftc-n45": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": null,
+      "tag": "html"
+    },
+    "uclevojkjzidtnjknftc-n46": {
+      "classes": [],
+      "parentId": "uclevojkjzidtnjknftc-n45",
+      "tag": "head"
+    },
+    "uclevojkjzidtnjknftc-n47": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "uclevojkjzidtnjknftc-n45",
+      "tag": "body"
+    },
+    "uclevojkjzidtnjknftc-n48": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "uclevojkjzidtnjknftc-n47",
+      "tag": "p"
+    }
+  },
+  "priceSources": [],
+  "redaction": {
+    "applied": false,
+    "marker": "⟦AXO-skryto⟧",
+    "omitted": 0,
+    "scope": "snapshot"
+  },
+  "snapshot": {
+    "documentId": "uclevojkjzidtnjknftc",
+    "frames": "top-only",
+    "id": "yjzxyuyyuomckcvimscg",
+    "identity": {
+      "acrossDocuments": "unknown",
+      "addressId": "snapshot",
+      "contentChanged": "sealed content hint vs last observation of this node; null or absent if unknown",
+      "occurrenceId": "snapshot",
+      "replacement": "unknown",
+      "sameNode": "same documentId and nodeId only"
+    },
+    "readyState": "complete",
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "viewport": {
+      "dpr": 1,
+      "height": 900,
+      "width": 1048
+    }
+  },
+  "source": "Živý DOM",
+  "time": "2026-12-30T12:26:32.973Z",
+  "url": "https://www.o2.cz/osobni/axo-check-b",
+  "version": "1.1.7",
+  "visible": [
+    {
+      "aggregates": [],
+      "areas": {},
+      "containsCollapsed": false,
+      "context": "",
+      "headingId": null,
+      "nodeId": "uclevojkjzidtnjknftc-n48",
+      "occurrenceId": "visible:1",
+      "path": " > html:nth-child(1) > body:nth-child(2) > p:nth-child(1)",
+      "priceRefs": [],
+      "prices": [],
+      "value": "Bez nabídky",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          16,
+          1032,
+          18
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    }
+  ]
+}

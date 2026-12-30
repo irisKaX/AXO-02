@@ -1,0 +1,3319 @@
+{
+  "input": "zip",
+  "cold": 3,
+  "n": 10,
+  "results": [
+    {
+      "url": "https://www.o2.cz/osobni/axo-check-a",
+      "local": true,
+      "attempts": [
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        },
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        },
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        }
+      ],
+      "status": "PASS",
+      "warm": {
+        "size": {
+          "meta": 2,
+          "blocks": 3,
+          "headings": 2,
+          "links": 2,
+          "images": 3,
+          "priceSources": 1,
+          "errors": 0,
+          "nodes": 31,
+          "wireUTF8": 21346
+        },
+        "heap": [
+          {
+            "after": 0,
+            "panel": {
+              "bytes": 2033848,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 1100516,
+              "nodes": 56,
+              "documents": 1,
+              "listeners": 0
+            }
+          },
+          {
+            "after": 5,
+            "panel": {
+              "bytes": 2182404,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 1101076,
+              "nodes": 56,
+              "documents": 1,
+              "listeners": 0
+            }
+          },
+          {
+            "after": 10,
+            "panel": {
+              "bytes": 2195872,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 1101580,
+              "nodes": 56,
+              "documents": 1,
+              "listeners": 0
+            }
+          }
+        ],
+        "states": [
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete"
+        ],
+        "plain": {
+          "rows": [
+            {
+              "clickToDOM": 29.6,
+              "clickToFrames": 39.7
+            },
+            {
+              "clickToDOM": 8.2,
+              "clickToFrames": 28.1
+            },
+            {
+              "clickToDOM": 8,
+              "clickToFrames": 30
+            },
+            {
+              "clickToDOM": 7.7,
+              "clickToFrames": 30
+            },
+            {
+              "clickToDOM": 7.8,
+              "clickToFrames": 30
+            },
+            {
+              "clickToDOM": 28.3,
+              "clickToFrames": 36.3
+            },
+            {
+              "clickToDOM": 7.8,
+              "clickToFrames": 29.8
+            },
+            {
+              "clickToDOM": 7.6,
+              "clickToFrames": 30.7
+            },
+            {
+              "clickToDOM": 7.8,
+              "clickToFrames": 30.5
+            },
+            {
+              "clickToDOM": 7.2,
+              "clickToFrames": 30.7
+            }
+          ],
+          "stats": {
+            "clickToDOM": {
+              "n": 10,
+              "min": 7.2,
+              "median": 7.8,
+              "p95": 29.6,
+              "max": 29.6,
+              "variance": 71.97
+            },
+            "clickToFrames": {
+              "n": 10,
+              "min": 28.1,
+              "median": 30.25,
+              "p95": 39.7,
+              "max": 39.7,
+              "variance": 11.37
+            }
+          }
+        },
+        "marked": {
+          "rows": [
+            {
+              "collectTransfer": 33.4,
+              "legacy": 0.2,
+              "statusDOM": 0.2,
+              "metaDOM": 0.1,
+              "layout": 0.6,
+              "clickToDOM": 34.4,
+              "clickToFrames": 54.4,
+              "collect": 21,
+              "dispatchAndReturn": 12.4
+            },
+            {
+              "collectTransfer": 22.6,
+              "legacy": 0.1,
+              "statusDOM": 0.1,
+              "metaDOM": 0.2,
+              "layout": 0.5,
+              "clickToDOM": 23.3,
+              "clickToFrames": 45.1,
+              "collect": 10.5,
+              "dispatchAndReturn": 12.1
+            },
+            {
+              "collectTransfer": 23.1,
+              "legacy": 0.1,
+              "statusDOM": 0.2,
+              "metaDOM": 0.1,
+              "layout": 0.5,
+              "clickToDOM": 23.8,
+              "clickToFrames": 45.2,
+              "collect": 11.3,
+              "dispatchAndReturn": 11.8
+            },
+            {
+              "collectTransfer": 23.1,
+              "legacy": 0.2,
+              "statusDOM": 0.1,
+              "metaDOM": 0,
+              "layout": 0.5,
+              "clickToDOM": 23.7,
+              "clickToFrames": 45.5,
+              "collect": 11.5,
+              "dispatchAndReturn": 11.6
+            },
+            {
+              "collectTransfer": 23.1,
+              "legacy": 0.2,
+              "statusDOM": 0.2,
+              "metaDOM": 0,
+              "layout": 0.5,
+              "clickToDOM": 23.7,
+              "clickToFrames": 45.5,
+              "collect": 11.1,
+              "dispatchAndReturn": 12
+            },
+            {
+              "collectTransfer": 23.3,
+              "legacy": 0.1,
+              "statusDOM": 0.1,
+              "metaDOM": 0.2,
+              "layout": 0.4,
+              "clickToDOM": 24,
+              "clickToFrames": 45.3,
+              "collect": 11.3,
+              "dispatchAndReturn": 12
+            },
+            {
+              "collectTransfer": 23.3,
+              "legacy": 0.1,
+              "statusDOM": 0.2,
+              "metaDOM": 0.1,
+              "layout": 0.4,
+              "clickToDOM": 24,
+              "clickToFrames": 45.8,
+              "collect": 11.3,
+              "dispatchAndReturn": 12
+            },
+            {
+              "collectTransfer": 24.4,
+              "legacy": 0.2,
+              "statusDOM": 0.3,
+              "metaDOM": 0,
+              "layout": 0.6,
+              "clickToDOM": 25.1,
+              "clickToFrames": 45.3,
+              "collect": 11.3,
+              "dispatchAndReturn": 13.1
+            },
+            {
+              "collectTransfer": 22.6,
+              "legacy": 0.2,
+              "statusDOM": 0.1,
+              "metaDOM": 0.1,
+              "layout": 0.5,
+              "clickToDOM": 23.1,
+              "clickToFrames": 45.3,
+              "collect": 10.5,
+              "dispatchAndReturn": 12.1
+            },
+            {
+              "collectTransfer": 22.6,
+              "legacy": 0.1,
+              "statusDOM": 0.2,
+              "metaDOM": 0,
+              "layout": 0.4,
+              "clickToDOM": 23.1,
+              "clickToFrames": 45.3,
+              "collect": 10.6,
+              "dispatchAndReturn": 12
+            }
+          ],
+          "stats": {
+            "collectTransfer": {
+              "n": 10,
+              "min": 22.6,
+              "median": 23.1,
+              "p95": 33.4,
+              "max": 33.4,
+              "variance": 9.758
+            },
+            "legacy": {
+              "n": 10,
+              "min": 0.1,
+              "median": 0.15,
+              "p95": 0.2,
+              "max": 0.2,
+              "variance": 0.003
+            },
+            "statusDOM": {
+              "n": 10,
+              "min": 0.1,
+              "median": 0.2,
+              "p95": 0.3,
+              "max": 0.3,
+              "variance": 0.004
+            },
+            "metaDOM": {
+              "n": 10,
+              "min": 0,
+              "median": 0.1,
+              "p95": 0.2,
+              "max": 0.2,
+              "variance": 0.006
+            },
+            "layout": {
+              "n": 10,
+              "min": 0.4,
+              "median": 0.5,
+              "p95": 0.6,
+              "max": 0.6,
+              "variance": 0.005
+            },
+            "clickToDOM": {
+              "n": 10,
+              "min": 23.1,
+              "median": 23.75,
+              "p95": 34.4,
+              "max": 34.4,
+              "variance": 10.498
+            },
+            "clickToFrames": {
+              "n": 10,
+              "min": 45.1,
+              "median": 45.3,
+              "p95": 54.4,
+              "max": 54.4,
+              "variance": 7.378
+            },
+            "collect": {
+              "n": 10,
+              "min": 10.5,
+              "median": 11.3,
+              "p95": 21,
+              "max": 21,
+              "variance": 9.046
+            },
+            "dispatchAndReturn": {
+              "n": 10,
+              "min": 11.6,
+              "median": 12,
+              "p95": 13.1,
+              "max": 13.1,
+              "variance": 0.147
+            }
+          }
+        },
+        "isolated": {
+          "rows": [
+            {
+              "isolatedCollect": 10.7,
+              "stringify": 0.1,
+              "utf8Bytes": 21322
+            },
+            {
+              "isolatedCollect": 4.3,
+              "stringify": 0.1,
+              "utf8Bytes": 21346
+            },
+            {
+              "isolatedCollect": 3.2,
+              "stringify": 0.1,
+              "utf8Bytes": 21346
+            },
+            {
+              "isolatedCollect": 3.2,
+              "stringify": 0.1,
+              "utf8Bytes": 21346
+            },
+            {
+              "isolatedCollect": 3.2,
+              "stringify": 0.2,
+              "utf8Bytes": 21346
+            },
+            {
+              "isolatedCollect": 3.2,
+              "stringify": 0.2,
+              "utf8Bytes": 21346
+            },
+            {
+              "isolatedCollect": 3.4,
+              "stringify": 0.1,
+              "utf8Bytes": 21346
+            },
+            {
+              "isolatedCollect": 3.5,
+              "stringify": 0.1,
+              "utf8Bytes": 21346
+            },
+            {
+              "isolatedCollect": 3.2,
+              "stringify": 0.1,
+              "utf8Bytes": 21346
+            },
+            {
+              "isolatedCollect": 3.1,
+              "stringify": 0.1,
+              "utf8Bytes": 21346
+            }
+          ],
+          "stats": {
+            "isolatedCollect": {
+              "n": 10,
+              "min": 3.1,
+              "median": 3.2,
+              "p95": 10.7,
+              "max": 10.7,
+              "variance": 4.95
+            },
+            "stringify": {
+              "n": 10,
+              "min": 0.1,
+              "median": 0.1,
+              "p95": 0.2,
+              "max": 0.2,
+              "variance": 0.002
+            },
+            "utf8Bytes": {
+              "n": 10,
+              "min": 21322,
+              "median": 21346,
+              "p95": 21346,
+              "max": 21346,
+              "variance": 51.84
+            }
+          }
+        },
+        "replay": {
+          "rows": [
+            {
+              "legacyNode": 0.032,
+              "currentNode": 1.418
+            },
+            {
+              "currentNode": 1.049,
+              "legacyNode": 0.088
+            },
+            {
+              "legacyNode": 0.029,
+              "currentNode": 1.08
+            },
+            {
+              "currentNode": 1.257,
+              "legacyNode": 0.083
+            },
+            {
+              "legacyNode": 0.029,
+              "currentNode": 1.263
+            },
+            {
+              "currentNode": 1.025,
+              "legacyNode": 0.078
+            },
+            {
+              "legacyNode": 0.03,
+              "currentNode": 1.03
+            },
+            {
+              "currentNode": 1.012,
+              "legacyNode": 0.074
+            },
+            {
+              "legacyNode": 0.03,
+              "currentNode": 1.106
+            },
+            {
+              "currentNode": 1.073,
+              "legacyNode": 0.094
+            }
+          ],
+          "stats": {
+            "legacyNode": {
+              "n": 10,
+              "min": 0.029,
+              "median": 0.053,
+              "p95": 0.094,
+              "max": 0.094,
+              "variance": 0.001
+            },
+            "currentNode": {
+              "n": 10,
+              "min": 1.012,
+              "median": 1.077,
+              "p95": 1.418,
+              "max": 1.418,
+              "variance": 0.016
+            }
+          }
+        }
+      },
+      "cold": {
+        "rows": [
+          {
+            "launchMs": 668.769,
+            "actionToPage": 23.195,
+            "actionToStatus": 112.599,
+            "navigationLoad": 48.2
+          },
+          {
+            "launchMs": 249.32,
+            "actionToPage": 25.578,
+            "actionToStatus": 112.695,
+            "navigationLoad": 46.7
+          },
+          {
+            "launchMs": 229.04,
+            "actionToPage": 19.378,
+            "actionToStatus": 118.488,
+            "navigationLoad": 50.8
+          }
+        ],
+        "stats": {
+          "launchMs": {
+            "n": 3,
+            "min": 229.04,
+            "median": 249.32,
+            "p95": 668.769,
+            "max": 668.769,
+            "variance": 41078.926
+          },
+          "actionToPage": {
+            "n": 3,
+            "min": 19.378,
+            "median": 23.195,
+            "p95": 25.578,
+            "max": 25.578,
+            "variance": 6.521
+          },
+          "actionToStatus": {
+            "n": 3,
+            "min": 112.599,
+            "median": 112.695,
+            "p95": 118.488,
+            "max": 118.488,
+            "variance": 7.583
+          },
+          "navigationLoad": {
+            "n": 3,
+            "min": 46.7,
+            "median": 48.2,
+            "p95": 50.8,
+            "max": 50.8,
+            "variance": 2.869
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.o2.cz/osobni/axo-check-heavy",
+      "local": true,
+      "attempts": [
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        },
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        },
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        }
+      ],
+      "status": "PASS",
+      "warm": {
+        "size": {
+          "meta": 2,
+          "blocks": 3,
+          "headings": 92,
+          "links": 92,
+          "images": 93,
+          "priceSources": 181,
+          "errors": 0,
+          "nodes": 1291,
+          "wireUTF8": 1292682
+        },
+        "heap": [
+          {
+            "after": 0,
+            "panel": {
+              "bytes": 3684008,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 1293320,
+              "nodes": 2216,
+              "documents": 1,
+              "listeners": 0
+            }
+          },
+          {
+            "after": 5,
+            "panel": {
+              "bytes": 3861128,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 1341616,
+              "nodes": 2216,
+              "documents": 1,
+              "listeners": 0
+            }
+          },
+          {
+            "after": 10,
+            "panel": {
+              "bytes": 3866068,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 1372708,
+              "nodes": 2216,
+              "documents": 1,
+              "listeners": 0
+            }
+          }
+        ],
+        "states": [
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete"
+        ],
+        "plain": {
+          "rows": [
+            {
+              "clickToDOM": 235.9,
+              "clickToFrames": 250.1
+            },
+            {
+              "clickToDOM": 223.1,
+              "clickToFrames": 229.1
+            },
+            {
+              "clickToDOM": 220.6,
+              "clickToFrames": 229.7
+            },
+            {
+              "clickToDOM": 220,
+              "clickToFrames": 229.4
+            },
+            {
+              "clickToDOM": 221.9,
+              "clickToFrames": 229.6
+            },
+            {
+              "clickToDOM": 257.3,
+              "clickToFrames": 262.4
+            },
+            {
+              "clickToDOM": 222.6,
+              "clickToFrames": 229
+            },
+            {
+              "clickToDOM": 226.6,
+              "clickToFrames": 233.3
+            },
+            {
+              "clickToDOM": 222.9,
+              "clickToFrames": 226.3
+            },
+            {
+              "clickToDOM": 216.7,
+              "clickToFrames": 229.3
+            }
+          ],
+          "stats": {
+            "clickToDOM": {
+              "n": 10,
+              "min": 216.7,
+              "median": 222.75,
+              "p95": 257.3,
+              "max": 257.3,
+              "variance": 127.032
+            },
+            "clickToFrames": {
+              "n": 10,
+              "min": 226.3,
+              "median": 229.5,
+              "p95": 262.4,
+              "max": 262.4,
+              "variance": 124.894
+            }
+          }
+        },
+        "marked": {
+          "rows": [
+            {
+              "collectTransfer": 265.9,
+              "legacy": 2.2,
+              "statusDOM": 0.3,
+              "metaDOM": 0.1,
+              "layout": 0.6,
+              "clickToDOM": 269.1,
+              "clickToFrames": 284.4,
+              "collect": 145.3,
+              "dispatchAndReturn": 120.6
+            },
+            {
+              "collectTransfer": 251.3,
+              "legacy": 3.7,
+              "statusDOM": 0.3,
+              "metaDOM": 0.2,
+              "layout": 0.7,
+              "clickToDOM": 255.8,
+              "clickToFrames": 260.7,
+              "collect": 140,
+              "dispatchAndReturn": 111.3
+            },
+            {
+              "collectTransfer": 326.6,
+              "legacy": 3.7,
+              "statusDOM": 0.5,
+              "metaDOM": 0,
+              "layout": 0.7,
+              "clickToDOM": 331.2,
+              "clickToFrames": 343.3,
+              "collect": 210.1,
+              "dispatchAndReturn": 116.5
+            },
+            {
+              "collectTransfer": 265.3,
+              "legacy": 2.1,
+              "statusDOM": 1.6,
+              "metaDOM": 0.2,
+              "layout": 0.6,
+              "clickToDOM": 269.6,
+              "clickToFrames": 277.8,
+              "collect": 146.9,
+              "dispatchAndReturn": 118.4
+            },
+            {
+              "collectTransfer": 245.1,
+              "legacy": 4.2,
+              "statusDOM": 0.4,
+              "metaDOM": 0.2,
+              "layout": 0.5,
+              "clickToDOM": 250.3,
+              "clickToFrames": 260.4,
+              "collect": 139.3,
+              "dispatchAndReturn": 105.8
+            },
+            {
+              "collectTransfer": 257.4,
+              "legacy": 2.2,
+              "statusDOM": 0.5,
+              "metaDOM": 0.1,
+              "layout": 0.6,
+              "clickToDOM": 260.5,
+              "clickToFrames": 262.1,
+              "collect": 135.2,
+              "dispatchAndReturn": 122.2
+            },
+            {
+              "collectTransfer": 244.4,
+              "legacy": 3.6,
+              "statusDOM": 0.4,
+              "metaDOM": 0,
+              "layout": 0.7,
+              "clickToDOM": 248.7,
+              "clickToFrames": 256.2,
+              "collect": 123.4,
+              "dispatchAndReturn": 121
+            },
+            {
+              "collectTransfer": 290.8,
+              "legacy": 4.2,
+              "statusDOM": 0.4,
+              "metaDOM": 0.1,
+              "layout": 0.7,
+              "clickToDOM": 295.7,
+              "clickToFrames": 310.8,
+              "collect": 180,
+              "dispatchAndReturn": 110.8
+            },
+            {
+              "collectTransfer": 257.6,
+              "legacy": 3.6,
+              "statusDOM": 0.5,
+              "metaDOM": 0.2,
+              "layout": 0.7,
+              "clickToDOM": 262.2,
+              "clickToFrames": 277.8,
+              "collect": 130,
+              "dispatchAndReturn": 127.6
+            },
+            {
+              "collectTransfer": 256.2,
+              "legacy": 1.8,
+              "statusDOM": 0.3,
+              "metaDOM": 0.2,
+              "layout": 0.5,
+              "clickToDOM": 258.9,
+              "clickToFrames": 261.5,
+              "collect": 140.8,
+              "dispatchAndReturn": 115.4
+            }
+          ],
+          "stats": {
+            "collectTransfer": {
+              "n": 10,
+              "min": 244.4,
+              "median": 257.5,
+              "p95": 326.6,
+              "max": 326.6,
+              "variance": 564.788
+            },
+            "legacy": {
+              "n": 10,
+              "min": 1.8,
+              "median": 3.6,
+              "p95": 4.2,
+              "max": 4.2,
+              "variance": 0.794
+            },
+            "statusDOM": {
+              "n": 10,
+              "min": 0.3,
+              "median": 0.4,
+              "p95": 1.6,
+              "max": 1.6,
+              "variance": 0.136
+            },
+            "metaDOM": {
+              "n": 10,
+              "min": 0,
+              "median": 0.15,
+              "p95": 0.2,
+              "max": 0.2,
+              "variance": 0.006
+            },
+            "layout": {
+              "n": 10,
+              "min": 0.5,
+              "median": 0.65,
+              "p95": 0.7,
+              "max": 0.7,
+              "variance": 0.006
+            },
+            "clickToDOM": {
+              "n": 10,
+              "min": 248.7,
+              "median": 261.35,
+              "p95": 331.2,
+              "max": 331.2,
+              "variance": 572.422
+            },
+            "clickToFrames": {
+              "n": 10,
+              "min": 256.2,
+              "median": 269.95,
+              "p95": 343.3,
+              "max": 343.3,
+              "variance": 696.782
+            },
+            "collect": {
+              "n": 10,
+              "min": 123.4,
+              "median": 140.4,
+              "p95": 210.1,
+              "max": 210.1,
+              "variance": 616.134
+            },
+            "dispatchAndReturn": {
+              "n": 10,
+              "min": 105.8,
+              "median": 117.45,
+              "p95": 127.6,
+              "max": 127.6,
+              "variance": 36.948
+            }
+          }
+        },
+        "isolated": {
+          "rows": [
+            {
+              "isolatedCollect": 128.7,
+              "stringify": 6.7,
+              "utf8Bytes": 1291396
+            },
+            {
+              "isolatedCollect": 110.7,
+              "stringify": 7.7,
+              "utf8Bytes": 1292682
+            },
+            {
+              "isolatedCollect": 112.2,
+              "stringify": 6.5,
+              "utf8Bytes": 1292682
+            },
+            {
+              "isolatedCollect": 108.7,
+              "stringify": 6.6,
+              "utf8Bytes": 1292682
+            },
+            {
+              "isolatedCollect": 107.9,
+              "stringify": 6.1,
+              "utf8Bytes": 1292682
+            },
+            {
+              "isolatedCollect": 116.6,
+              "stringify": 6.3,
+              "utf8Bytes": 1292682
+            },
+            {
+              "isolatedCollect": 109.5,
+              "stringify": 6.2,
+              "utf8Bytes": 1292682
+            },
+            {
+              "isolatedCollect": 109.5,
+              "stringify": 6.3,
+              "utf8Bytes": 1292682
+            },
+            {
+              "isolatedCollect": 107,
+              "stringify": 7.3,
+              "utf8Bytes": 1292682
+            },
+            {
+              "isolatedCollect": 107.6,
+              "stringify": 6.1,
+              "utf8Bytes": 1292682
+            }
+          ],
+          "stats": {
+            "isolatedCollect": {
+              "n": 10,
+              "min": 107,
+              "median": 109.5,
+              "p95": 128.7,
+              "max": 128.7,
+              "variance": 38.608
+            },
+            "stringify": {
+              "n": 10,
+              "min": 6.1,
+              "median": 6.4,
+              "p95": 7.7,
+              "max": 7.7,
+              "variance": 0.256
+            },
+            "utf8Bytes": {
+              "n": 10,
+              "min": 1291396,
+              "median": 1292682,
+              "p95": 1292682,
+              "max": 1292682,
+              "variance": 148841.64
+            }
+          }
+        },
+        "replay": {
+          "rows": [
+            {
+              "legacyNode": 1.6,
+              "currentNode": 59.937
+            },
+            {
+              "currentNode": 50.924,
+              "legacyNode": 2.051
+            },
+            {
+              "legacyNode": 1.641,
+              "currentNode": 45.934
+            },
+            {
+              "currentNode": 38.951,
+              "legacyNode": 1.042
+            },
+            {
+              "legacyNode": 1.218,
+              "currentNode": 47.233
+            },
+            {
+              "currentNode": 33.983,
+              "legacyNode": 1.301
+            },
+            {
+              "legacyNode": 1.418,
+              "currentNode": 41.812
+            },
+            {
+              "currentNode": 37.898,
+              "legacyNode": 4.342
+            },
+            {
+              "legacyNode": 0.894,
+              "currentNode": 29.455
+            },
+            {
+              "currentNode": 33.329,
+              "legacyNode": 0.805
+            }
+          ],
+          "stats": {
+            "legacyNode": {
+              "n": 10,
+              "min": 0.805,
+              "median": 1.36,
+              "p95": 4.342,
+              "max": 4.342,
+              "variance": 0.942
+            },
+            "currentNode": {
+              "n": 10,
+              "min": 29.455,
+              "median": 40.382,
+              "p95": 59.937,
+              "max": 59.937,
+              "variance": 76.72
+            }
+          }
+        }
+      },
+      "cold": {
+        "rows": [
+          {
+            "launchMs": 242.248,
+            "actionToPage": 22.091,
+            "actionToStatus": 400.103,
+            "navigationLoad": 45.6
+          },
+          {
+            "launchMs": 267.805,
+            "actionToPage": 24.858,
+            "actionToStatus": 479.769,
+            "navigationLoad": 58.1
+          },
+          {
+            "launchMs": 280.149,
+            "actionToPage": 25.989,
+            "actionToStatus": 450.492,
+            "navigationLoad": 55.4
+          }
+        ],
+        "stats": {
+          "launchMs": {
+            "n": 3,
+            "min": 242.248,
+            "median": 267.805,
+            "p95": 280.149,
+            "max": 280.149,
+            "variance": 249.113
+          },
+          "actionToPage": {
+            "n": 3,
+            "min": 22.091,
+            "median": 24.858,
+            "p95": 25.989,
+            "max": 25.989,
+            "variance": 2.681
+          },
+          "actionToStatus": {
+            "n": 3,
+            "min": 400.103,
+            "median": 450.492,
+            "p95": 479.769,
+            "max": 479.769,
+            "variance": 1082.541
+          },
+          "navigationLoad": {
+            "n": 3,
+            "min": 45.6,
+            "median": 55.4,
+            "p95": 58.1,
+            "max": 58.1,
+            "variance": 28.842
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.o2.cz/osobni/oneplay",
+      "local": false,
+      "attempts": [
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        },
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        },
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        }
+      ],
+      "status": "PASS",
+      "warm": {
+        "size": {
+          "meta": 2,
+          "blocks": 11,
+          "headings": 45,
+          "links": 203,
+          "images": 426,
+          "priceSources": 55,
+          "errors": 0,
+          "nodes": 2418,
+          "wireUTF8": 2328705
+        },
+        "heap": [
+          {
+            "after": 0,
+            "panel": {
+              "bytes": 4940000,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 8467092,
+              "nodes": 7785,
+              "documents": 8,
+              "listeners": 426
+            }
+          },
+          {
+            "after": 5,
+            "panel": {
+              "bytes": 5113020,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 8566044,
+              "nodes": 9856,
+              "documents": 8,
+              "listeners": 427
+            }
+          },
+          {
+            "after": 10,
+            "panel": {
+              "bytes": 5119364,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 8616764,
+              "nodes": 9856,
+              "documents": 8,
+              "listeners": 427
+            }
+          }
+        ],
+        "states": [
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete"
+        ],
+        "plain": {
+          "rows": [
+            {
+              "clickToDOM": 523.9,
+              "clickToFrames": 538.6
+            },
+            {
+              "clickToDOM": 481.9,
+              "clickToFrames": 495.1
+            },
+            {
+              "clickToDOM": 489.4,
+              "clickToFrames": 495.2
+            },
+            {
+              "clickToDOM": 463.7,
+              "clickToFrames": 479.1
+            },
+            {
+              "clickToDOM": 508,
+              "clickToFrames": 511.7
+            },
+            {
+              "clickToDOM": 508,
+              "clickToFrames": 511.3
+            },
+            {
+              "clickToDOM": 479.3,
+              "clickToFrames": 494.9
+            },
+            {
+              "clickToDOM": 502.3,
+              "clickToFrames": 512
+            },
+            {
+              "clickToDOM": 522.7,
+              "clickToFrames": 529.7
+            },
+            {
+              "clickToDOM": 489.5,
+              "clickToFrames": 493.6
+            }
+          ],
+          "stats": {
+            "clickToDOM": {
+              "n": 10,
+              "min": 463.7,
+              "median": 495.9,
+              "p95": 523.9,
+              "max": 523.9,
+              "variance": 341.822
+            },
+            "clickToFrames": {
+              "n": 10,
+              "min": 479.1,
+              "median": 503.25,
+              "p95": 538.6,
+              "max": 538.6,
+              "variance": 295.692
+            }
+          }
+        },
+        "marked": {
+          "rows": [
+            {
+              "collectTransfer": 538.5,
+              "legacy": 3.4,
+              "statusDOM": 0.4,
+              "metaDOM": 0.2,
+              "layout": 0.7,
+              "clickToDOM": 543.1,
+              "clickToFrames": 559.1,
+              "collect": 353.9,
+              "dispatchAndReturn": 184.6
+            },
+            {
+              "collectTransfer": 500.6,
+              "legacy": 3.9,
+              "statusDOM": 0.4,
+              "metaDOM": 0.2,
+              "layout": 0.9,
+              "clickToDOM": 505.2,
+              "clickToFrames": 509.1,
+              "collect": 337.6,
+              "dispatchAndReturn": 163
+            },
+            {
+              "collectTransfer": 514.8,
+              "legacy": 4.2,
+              "statusDOM": 0.3,
+              "metaDOM": 0.3,
+              "layout": 0.5,
+              "clickToDOM": 519.9,
+              "clickToFrames": 524.1,
+              "collect": 358.1,
+              "dispatchAndReturn": 156.7
+            },
+            {
+              "collectTransfer": 512.8,
+              "legacy": 3.3,
+              "statusDOM": 0.6,
+              "metaDOM": 0.2,
+              "layout": 0.7,
+              "clickToDOM": 517.1,
+              "clickToFrames": 526.4,
+              "collect": 346.5,
+              "dispatchAndReturn": 166.3
+            },
+            {
+              "collectTransfer": 519.2,
+              "legacy": 3.1,
+              "statusDOM": 0.3,
+              "metaDOM": 0.2,
+              "layout": 0.7,
+              "clickToDOM": 523.1,
+              "clickToFrames": 526.5,
+              "collect": 348.1,
+              "dispatchAndReturn": 171.1
+            },
+            {
+              "collectTransfer": 502.5,
+              "legacy": 3.5,
+              "statusDOM": 0.4,
+              "metaDOM": 0.2,
+              "layout": 0.8,
+              "clickToDOM": 506.9,
+              "clickToFrames": 508.5,
+              "collect": 340,
+              "dispatchAndReturn": 162.5
+            },
+            {
+              "collectTransfer": 501.2,
+              "legacy": 3.2,
+              "statusDOM": 0.3,
+              "metaDOM": 0.3,
+              "layout": 0.7,
+              "clickToDOM": 505.2,
+              "clickToFrames": 506.6,
+              "collect": 337.4,
+              "dispatchAndReturn": 163.8
+            },
+            {
+              "collectTransfer": 503.6,
+              "legacy": 3.7,
+              "statusDOM": 0.5,
+              "metaDOM": 0.2,
+              "layout": 0.7,
+              "clickToDOM": 508.4,
+              "clickToFrames": 509.9,
+              "collect": 332.2,
+              "dispatchAndReturn": 171.4
+            },
+            {
+              "collectTransfer": 513.6,
+              "legacy": 3.2,
+              "statusDOM": 0.3,
+              "metaDOM": 0.2,
+              "layout": 0.6,
+              "clickToDOM": 517.7,
+              "clickToFrames": 523.3,
+              "collect": 357.5,
+              "dispatchAndReturn": 156.1
+            },
+            {
+              "collectTransfer": 504.6,
+              "legacy": 3.4,
+              "statusDOM": 0.4,
+              "metaDOM": 0.3,
+              "layout": 0.8,
+              "clickToDOM": 509.1,
+              "clickToFrames": 510.6,
+              "collect": 328.2,
+              "dispatchAndReturn": 176.4
+            }
+          ],
+          "stats": {
+            "collectTransfer": {
+              "n": 10,
+              "min": 500.6,
+              "median": 508.7,
+              "p95": 538.5,
+              "max": 538.5,
+              "variance": 121.99
+            },
+            "legacy": {
+              "n": 10,
+              "min": 3.1,
+              "median": 3.4,
+              "p95": 4.2,
+              "max": 4.2,
+              "variance": 0.109
+            },
+            "statusDOM": {
+              "n": 10,
+              "min": 0.3,
+              "median": 0.4,
+              "p95": 0.6,
+              "max": 0.6,
+              "variance": 0.009
+            },
+            "metaDOM": {
+              "n": 10,
+              "min": 0.2,
+              "median": 0.2,
+              "p95": 0.3,
+              "max": 0.3,
+              "variance": 0.002
+            },
+            "layout": {
+              "n": 10,
+              "min": 0.5,
+              "median": 0.7,
+              "p95": 0.9,
+              "max": 0.9,
+              "variance": 0.011
+            },
+            "clickToDOM": {
+              "n": 10,
+              "min": 505.2,
+              "median": 513.1,
+              "p95": 543.1,
+              "max": 543.1,
+              "variance": 122.374
+            },
+            "clickToFrames": {
+              "n": 10,
+              "min": 506.6,
+              "median": 516.95,
+              "p95": 559.1,
+              "max": 559.1,
+              "variance": 225.903
+            },
+            "collect": {
+              "n": 10,
+              "min": 328.2,
+              "median": 343.25,
+              "p95": 358.1,
+              "max": 358.1,
+              "variance": 99.151
+            },
+            "dispatchAndReturn": {
+              "n": 10,
+              "min": 156.1,
+              "median": 165.05,
+              "p95": 184.6,
+              "max": 184.6,
+              "variance": 70.581
+            }
+          }
+        },
+        "isolated": {
+          "rows": [
+            {
+              "isolatedCollect": 346.1,
+              "stringify": 11.7,
+              "utf8Bytes": 2327054
+            },
+            {
+              "isolatedCollect": 306.4,
+              "stringify": 10.9,
+              "utf8Bytes": 2328703
+            },
+            {
+              "isolatedCollect": 301.5,
+              "stringify": 11.1,
+              "utf8Bytes": 2328703
+            },
+            {
+              "isolatedCollect": 309.4,
+              "stringify": 10.8,
+              "utf8Bytes": 2328703
+            },
+            {
+              "isolatedCollect": 341.9,
+              "stringify": 11,
+              "utf8Bytes": 2328703
+            },
+            {
+              "isolatedCollect": 311.4,
+              "stringify": 11,
+              "utf8Bytes": 2328703
+            },
+            {
+              "isolatedCollect": 303,
+              "stringify": 10.9,
+              "utf8Bytes": 2328703
+            },
+            {
+              "isolatedCollect": 318.4,
+              "stringify": 11,
+              "utf8Bytes": 2328703
+            },
+            {
+              "isolatedCollect": 315.7,
+              "stringify": 10.9,
+              "utf8Bytes": 2328703
+            },
+            {
+              "isolatedCollect": 319.3,
+              "stringify": 11.1,
+              "utf8Bytes": 2328703
+            }
+          ],
+          "stats": {
+            "isolatedCollect": {
+              "n": 10,
+              "min": 301.5,
+              "median": 313.55,
+              "p95": 346.1,
+              "max": 346.1,
+              "variance": 211.253
+            },
+            "stringify": {
+              "n": 10,
+              "min": 10.8,
+              "median": 11,
+              "p95": 11.7,
+              "max": 11.7,
+              "variance": 0.056
+            },
+            "utf8Bytes": {
+              "n": 10,
+              "min": 2327054,
+              "median": 2328703,
+              "p95": 2328703,
+              "max": 2328703,
+              "variance": 244728.09
+            }
+          }
+        },
+        "replay": {
+          "rows": [
+            {
+              "legacyNode": 2.732,
+              "currentNode": 42.291
+            },
+            {
+              "currentNode": 24.883,
+              "legacyNode": 2.912
+            },
+            {
+              "legacyNode": 2.631,
+              "currentNode": 30.911
+            },
+            {
+              "currentNode": 27.125,
+              "legacyNode": 2.112
+            },
+            {
+              "legacyNode": 1.965,
+              "currentNode": 26.711
+            },
+            {
+              "currentNode": 24.301,
+              "legacyNode": 2.937
+            },
+            {
+              "legacyNode": 2.895,
+              "currentNode": 28.012
+            },
+            {
+              "currentNode": 22.5,
+              "legacyNode": 2.913
+            },
+            {
+              "legacyNode": 3.091,
+              "currentNode": 26.116
+            },
+            {
+              "currentNode": 19.779,
+              "legacyNode": 2.189
+            }
+          ],
+          "stats": {
+            "legacyNode": {
+              "n": 10,
+              "min": 1.965,
+              "median": 2.814,
+              "p95": 3.091,
+              "max": 3.091,
+              "variance": 0.145
+            },
+            "currentNode": {
+              "n": 10,
+              "min": 19.779,
+              "median": 26.414,
+              "p95": 42.291,
+              "max": 42.291,
+              "variance": 33.448
+            }
+          }
+        }
+      },
+      "cold": {
+        "rows": [
+          {
+            "launchMs": 282.689,
+            "actionToPage": 22.699,
+            "actionToStatus": 645.408,
+            "navigationLoad": 45.6
+          },
+          {
+            "launchMs": 237.891,
+            "actionToPage": 19.705,
+            "actionToStatus": 675.25,
+            "navigationLoad": 41.6
+          },
+          {
+            "launchMs": 259.16,
+            "actionToPage": 16.751,
+            "actionToStatus": 626.099,
+            "navigationLoad": 43
+          }
+        ],
+        "stats": {
+          "launchMs": {
+            "n": 3,
+            "min": 237.891,
+            "median": 259.16,
+            "p95": 282.689,
+            "max": 282.689,
+            "variance": 334.761
+          },
+          "actionToPage": {
+            "n": 3,
+            "min": 16.751,
+            "median": 19.705,
+            "p95": 22.699,
+            "max": 22.699,
+            "variance": 5.897
+          },
+          "actionToStatus": {
+            "n": 3,
+            "min": 626.099,
+            "median": 645.408,
+            "p95": 675.25,
+            "max": 675.25,
+            "variance": 408.8
+          },
+          "navigationLoad": {
+            "n": 3,
+            "min": 41.6,
+            "median": 43,
+            "p95": 45.6,
+            "max": 45.6,
+            "variance": 2.747
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+      "local": false,
+      "attempts": [
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        },
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        },
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        }
+      ],
+      "status": "PASS",
+      "warm": {
+        "size": {
+          "meta": 2,
+          "blocks": 12,
+          "headings": 43,
+          "links": 192,
+          "images": 352,
+          "priceSources": 48,
+          "errors": 0,
+          "nodes": 2058,
+          "wireUTF8": 2019524
+        },
+        "heap": [
+          {
+            "after": 0,
+            "panel": {
+              "bytes": 4566840,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 3845172,
+              "nodes": 8402,
+              "documents": 7,
+              "listeners": 417
+            }
+          },
+          {
+            "after": 5,
+            "panel": {
+              "bytes": 4737200,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 3899232,
+              "nodes": 8402,
+              "documents": 7,
+              "listeners": 417
+            }
+          },
+          {
+            "after": 10,
+            "panel": {
+              "bytes": 4743760,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 3940880,
+              "nodes": 8402,
+              "documents": 7,
+              "listeners": 417
+            }
+          }
+        ],
+        "states": [
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete"
+        ],
+        "plain": {
+          "rows": [
+            {
+              "clickToDOM": 458.1,
+              "clickToFrames": 461.7
+            },
+            {
+              "clickToDOM": 406.4,
+              "clickToFrames": 414.4
+            },
+            {
+              "clickToDOM": 408.5,
+              "clickToFrames": 410.6
+            },
+            {
+              "clickToDOM": 419.5,
+              "clickToFrames": 429.5
+            },
+            {
+              "clickToDOM": 386.2,
+              "clickToFrames": 396.2
+            },
+            {
+              "clickToDOM": 450.3,
+              "clickToFrames": 457.7
+            },
+            {
+              "clickToDOM": 402.2,
+              "clickToFrames": 412.6
+            },
+            {
+              "clickToDOM": 397.9,
+              "clickToFrames": 412.9
+            },
+            {
+              "clickToDOM": 392,
+              "clickToFrames": 399.1
+            },
+            {
+              "clickToDOM": 407.8,
+              "clickToFrames": 411.1
+            }
+          ],
+          "stats": {
+            "clickToDOM": {
+              "n": 10,
+              "min": 386.2,
+              "median": 407.1,
+              "p95": 458.1,
+              "max": 458.1,
+              "variance": 506.217
+            },
+            "clickToFrames": {
+              "n": 10,
+              "min": 396.2,
+              "median": 412.75,
+              "p95": 461.7,
+              "max": 461.7,
+              "variance": 455.442
+            }
+          }
+        },
+        "marked": {
+          "rows": [
+            {
+              "collectTransfer": 457.2,
+              "legacy": 2.8,
+              "statusDOM": 0.2,
+              "metaDOM": 0.2,
+              "layout": 0.6,
+              "clickToDOM": 461.1,
+              "clickToFrames": 469.1,
+              "collect": 314.8,
+              "dispatchAndReturn": 142.4
+            },
+            {
+              "collectTransfer": 441.8,
+              "legacy": 3.5,
+              "statusDOM": 0.3,
+              "metaDOM": 0.3,
+              "layout": 0.9,
+              "clickToDOM": 446.2,
+              "clickToFrames": 460.5,
+              "collect": 297.4,
+              "dispatchAndReturn": 144.4
+            },
+            {
+              "collectTransfer": 425.7,
+              "legacy": 2.9,
+              "statusDOM": 0.4,
+              "metaDOM": 0.2,
+              "layout": 0.6,
+              "clickToDOM": 429.4,
+              "clickToFrames": 444.1,
+              "collect": 286.4,
+              "dispatchAndReturn": 139.3
+            },
+            {
+              "collectTransfer": 446.3,
+              "legacy": 4.6,
+              "statusDOM": 0.5,
+              "metaDOM": 0.2,
+              "layout": 0.7,
+              "clickToDOM": 452,
+              "clickToFrames": 461.2,
+              "collect": 287.3,
+              "dispatchAndReturn": 159
+            },
+            {
+              "collectTransfer": 423,
+              "legacy": 2.3,
+              "statusDOM": 0.4,
+              "metaDOM": 0.2,
+              "layout": 0.6,
+              "clickToDOM": 426.3,
+              "clickToFrames": 427.7,
+              "collect": 276.5,
+              "dispatchAndReturn": 146.5
+            },
+            {
+              "collectTransfer": 464.8,
+              "legacy": 3.2,
+              "statusDOM": 0.5,
+              "metaDOM": 0.2,
+              "layout": 0.7,
+              "clickToDOM": 469.2,
+              "clickToFrames": 477.7,
+              "collect": 323.9,
+              "dispatchAndReturn": 140.9
+            },
+            {
+              "collectTransfer": 421.3,
+              "legacy": 2.7,
+              "statusDOM": 0.3,
+              "metaDOM": 0.2,
+              "layout": 0.6,
+              "clickToDOM": 424.8,
+              "clickToFrames": 426.8,
+              "collect": 283.5,
+              "dispatchAndReturn": 137.8
+            },
+            {
+              "collectTransfer": 430.3,
+              "legacy": 3.3,
+              "statusDOM": 0.4,
+              "metaDOM": 0.2,
+              "layout": 0.8,
+              "clickToDOM": 434.4,
+              "clickToFrames": 444.3,
+              "collect": 285.7,
+              "dispatchAndReturn": 144.6
+            },
+            {
+              "collectTransfer": 419.1,
+              "legacy": 2.8,
+              "statusDOM": 0.3,
+              "metaDOM": 0.1,
+              "layout": 0.6,
+              "clickToDOM": 422.5,
+              "clickToFrames": 426.7,
+              "collect": 280,
+              "dispatchAndReturn": 139.1
+            },
+            {
+              "collectTransfer": 417.8,
+              "legacy": 3.1,
+              "statusDOM": 0.5,
+              "metaDOM": 0.1,
+              "layout": 0.7,
+              "clickToDOM": 422,
+              "clickToFrames": 429.7,
+              "collect": 278.9,
+              "dispatchAndReturn": 138.9
+            }
+          ],
+          "stats": {
+            "collectTransfer": {
+              "n": 10,
+              "min": 417.8,
+              "median": 428,
+              "p95": 464.8,
+              "max": 464.8,
+              "variance": 254.3
+            },
+            "legacy": {
+              "n": 10,
+              "min": 2.3,
+              "median": 3,
+              "p95": 4.6,
+              "max": 4.6,
+              "variance": 0.348
+            },
+            "statusDOM": {
+              "n": 10,
+              "min": 0.2,
+              "median": 0.4,
+              "p95": 0.5,
+              "max": 0.5,
+              "variance": 0.01
+            },
+            "metaDOM": {
+              "n": 10,
+              "min": 0.1,
+              "median": 0.2,
+              "p95": 0.3,
+              "max": 0.3,
+              "variance": 0.003
+            },
+            "layout": {
+              "n": 10,
+              "min": 0.6,
+              "median": 0.65,
+              "p95": 0.9,
+              "max": 0.9,
+              "variance": 0.01
+            },
+            "clickToDOM": {
+              "n": 10,
+              "min": 422,
+              "median": 431.9,
+              "p95": 469.2,
+              "max": 469.2,
+              "variance": 265.835
+            },
+            "clickToFrames": {
+              "n": 10,
+              "min": 426.7,
+              "median": 444.2,
+              "p95": 477.7,
+              "max": 477.7,
+              "variance": 332.192
+            },
+            "collect": {
+              "n": 10,
+              "min": 276.5,
+              "median": 286.05,
+              "p95": 323.9,
+              "max": 323.9,
+              "variance": 228.472
+            },
+            "dispatchAndReturn": {
+              "n": 10,
+              "min": 137.8,
+              "median": 141.65,
+              "p95": 159,
+              "max": 159,
+              "variance": 34.945
+            }
+          }
+        },
+        "isolated": {
+          "rows": [
+            {
+              "isolatedCollect": 280.8,
+              "stringify": 8.6,
+              "utf8Bytes": 2018104
+            },
+            {
+              "isolatedCollect": 257,
+              "stringify": 8.5,
+              "utf8Bytes": 2019522
+            },
+            {
+              "isolatedCollect": 282.4,
+              "stringify": 7.3,
+              "utf8Bytes": 2019522
+            },
+            {
+              "isolatedCollect": 259.1,
+              "stringify": 7.6,
+              "utf8Bytes": 2019522
+            },
+            {
+              "isolatedCollect": 261.4,
+              "stringify": 8.7,
+              "utf8Bytes": 2019522
+            },
+            {
+              "isolatedCollect": 274.3,
+              "stringify": 8.7,
+              "utf8Bytes": 2019522
+            },
+            {
+              "isolatedCollect": 261.8,
+              "stringify": 8.5,
+              "utf8Bytes": 2019522
+            },
+            {
+              "isolatedCollect": 264.1,
+              "stringify": 7.7,
+              "utf8Bytes": 2019522
+            },
+            {
+              "isolatedCollect": 265.9,
+              "stringify": 8.9,
+              "utf8Bytes": 2019522
+            },
+            {
+              "isolatedCollect": 318.9,
+              "stringify": 7.2,
+              "utf8Bytes": 2019522
+            }
+          ],
+          "stats": {
+            "isolatedCollect": {
+              "n": 10,
+              "min": 257,
+              "median": 265,
+              "p95": 318.9,
+              "max": 318.9,
+              "variance": 309.468
+            },
+            "stringify": {
+              "n": 10,
+              "min": 7.2,
+              "median": 8.5,
+              "p95": 8.9,
+              "max": 8.9,
+              "variance": 0.374
+            },
+            "utf8Bytes": {
+              "n": 10,
+              "min": 2018104,
+              "median": 2019522,
+              "p95": 2019522,
+              "max": 2019522,
+              "variance": 180965.16
+            }
+          }
+        },
+        "replay": {
+          "rows": [
+            {
+              "legacyNode": 1.515,
+              "currentNode": 18.345
+            },
+            {
+              "currentNode": 15.861,
+              "legacyNode": 1.555
+            },
+            {
+              "legacyNode": 1.698,
+              "currentNode": 16.681
+            },
+            {
+              "currentNode": 16.36,
+              "legacyNode": 3.93
+            },
+            {
+              "legacyNode": 1.491,
+              "currentNode": 14.522
+            },
+            {
+              "currentNode": 14.246,
+              "legacyNode": 1.587
+            },
+            {
+              "legacyNode": 1.487,
+              "currentNode": 16.065
+            },
+            {
+              "currentNode": 14.761,
+              "legacyNode": 1.494
+            },
+            {
+              "legacyNode": 1.462,
+              "currentNode": 15.072
+            },
+            {
+              "currentNode": 14.85,
+              "legacyNode": 1.491
+            }
+          ],
+          "stats": {
+            "legacyNode": {
+              "n": 10,
+              "min": 1.462,
+              "median": 1.505,
+              "p95": 3.93,
+              "max": 3.93,
+              "variance": 0.522
+            },
+            "currentNode": {
+              "n": 10,
+              "min": 14.246,
+              "median": 15.467,
+              "p95": 18.345,
+              "max": 18.345,
+              "variance": 1.405
+            }
+          }
+        }
+      },
+      "cold": {
+        "rows": [
+          {
+            "launchMs": 246.936,
+            "actionToPage": 19.945,
+            "actionToStatus": 567.705,
+            "navigationLoad": 42.3
+          },
+          {
+            "launchMs": 228.918,
+            "actionToPage": 20.078,
+            "actionToStatus": 564.589,
+            "navigationLoad": 40.6
+          },
+          {
+            "launchMs": 242.072,
+            "actionToPage": 18.649,
+            "actionToStatus": 576.548,
+            "navigationLoad": 42.8
+          }
+        ],
+        "stats": {
+          "launchMs": {
+            "n": 3,
+            "min": 228.918,
+            "median": 242.072,
+            "p95": 246.936,
+            "max": 246.936,
+            "variance": 57.926
+          },
+          "actionToPage": {
+            "n": 3,
+            "min": 18.649,
+            "median": 19.945,
+            "p95": 20.078,
+            "max": 20.078,
+            "variance": 0.415
+          },
+          "actionToStatus": {
+            "n": 3,
+            "min": 564.589,
+            "median": 567.705,
+            "p95": 576.548,
+            "max": 576.548,
+            "variance": 25.658
+          },
+          "navigationLoad": {
+            "n": 3,
+            "min": 40.6,
+            "median": 42.3,
+            "p95": 42.8,
+            "max": 42.8,
+            "variance": 0.887
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365",
+      "local": false,
+      "attempts": [
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        },
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        },
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        }
+      ],
+      "status": "PASS",
+      "warm": {
+        "size": {
+          "meta": 2,
+          "blocks": 11,
+          "headings": 57,
+          "links": 217,
+          "images": 382,
+          "priceSources": 3,
+          "errors": 0,
+          "nodes": 2296,
+          "wireUTF8": 2248794
+        },
+        "heap": [
+          {
+            "after": 0,
+            "panel": {
+              "bytes": 4835648,
+              "nodes": 96,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 3960928,
+              "nodes": 9018,
+              "documents": 8,
+              "listeners": 409
+            }
+          },
+          {
+            "after": 5,
+            "panel": {
+              "bytes": 5015500,
+              "nodes": 96,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 4035168,
+              "nodes": 9018,
+              "documents": 8,
+              "listeners": 409
+            }
+          },
+          {
+            "after": 10,
+            "panel": {
+              "bytes": 5022008,
+              "nodes": 96,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 4077472,
+              "nodes": 9018,
+              "documents": 8,
+              "listeners": 409
+            }
+          }
+        ],
+        "states": [
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete"
+        ],
+        "plain": {
+          "rows": [
+            {
+              "clickToDOM": 558.1,
+              "clickToFrames": 565.5
+            },
+            {
+              "clickToDOM": 467,
+              "clickToFrames": 479.1
+            },
+            {
+              "clickToDOM": 454.1,
+              "clickToFrames": 462.6
+            },
+            {
+              "clickToDOM": 439.6,
+              "clickToFrames": 446.2
+            },
+            {
+              "clickToDOM": 439,
+              "clickToFrames": 445.9
+            },
+            {
+              "clickToDOM": 482.7,
+              "clickToFrames": 495.4
+            },
+            {
+              "clickToDOM": 432.9,
+              "clickToFrames": 446.3
+            },
+            {
+              "clickToDOM": 428,
+              "clickToFrames": 429.2
+            },
+            {
+              "clickToDOM": 433.5,
+              "clickToFrames": 445.8
+            },
+            {
+              "clickToDOM": 427.4,
+              "clickToFrames": 430.6
+            }
+          ],
+          "stats": {
+            "clickToDOM": {
+              "n": 10,
+              "min": 427.4,
+              "median": 439.3,
+              "p95": 558.1,
+              "max": 558.1,
+              "variance": 1446.116
+            },
+            "clickToFrames": {
+              "n": 10,
+              "min": 429.2,
+              "median": 446.25,
+              "p95": 565.5,
+              "max": 565.5,
+              "variance": 1512.94
+            }
+          }
+        },
+        "marked": {
+          "rows": [
+            {
+              "collectTransfer": 486.5,
+              "legacy": 2.8,
+              "statusDOM": 0.4,
+              "metaDOM": 0.2,
+              "layout": 0.7,
+              "clickToDOM": 490.5,
+              "clickToFrames": 499.8,
+              "collect": 338.3,
+              "dispatchAndReturn": 148.2
+            },
+            {
+              "collectTransfer": 451.5,
+              "legacy": 3.3,
+              "statusDOM": 0.4,
+              "metaDOM": 0.2,
+              "layout": 0.8,
+              "clickToDOM": 455.7,
+              "clickToFrames": 462.6,
+              "collect": 302.5,
+              "dispatchAndReturn": 149
+            },
+            {
+              "collectTransfer": 512.7,
+              "legacy": 3.1,
+              "statusDOM": 0.3,
+              "metaDOM": 0.2,
+              "layout": 0.6,
+              "clickToDOM": 516.5,
+              "clickToFrames": 526.6,
+              "collect": 349.2,
+              "dispatchAndReturn": 163.5
+            },
+            {
+              "collectTransfer": 451.6,
+              "legacy": 4.4,
+              "statusDOM": 0.5,
+              "metaDOM": 0.1,
+              "layout": 1,
+              "clickToDOM": 456.9,
+              "clickToFrames": 460.8,
+              "collect": 299.8,
+              "dispatchAndReturn": 151.8
+            },
+            {
+              "collectTransfer": 450.1,
+              "legacy": 2.6,
+              "statusDOM": 0.4,
+              "metaDOM": 0.1,
+              "layout": 0.6,
+              "clickToDOM": 453.5,
+              "clickToFrames": 458.3,
+              "collect": 299.2,
+              "dispatchAndReturn": 150.9
+            },
+            {
+              "collectTransfer": 478.9,
+              "legacy": 3.3,
+              "statusDOM": 0.6,
+              "metaDOM": 0.1,
+              "layout": 0.8,
+              "clickToDOM": 483.2,
+              "clickToFrames": 494.4,
+              "collect": 326.4,
+              "dispatchAndReturn": 152.5
+            },
+            {
+              "collectTransfer": 444.7,
+              "legacy": 2.8,
+              "statusDOM": 0.3,
+              "metaDOM": 0.3,
+              "layout": 0.6,
+              "clickToDOM": 448.4,
+              "clickToFrames": 460.4,
+              "collect": 291.8,
+              "dispatchAndReturn": 152.9
+            },
+            {
+              "collectTransfer": 441,
+              "legacy": 3.4,
+              "statusDOM": 0.4,
+              "metaDOM": 0.3,
+              "layout": 0.7,
+              "clickToDOM": 445.3,
+              "clickToFrames": 461.1,
+              "collect": 292.1,
+              "dispatchAndReturn": 148.9
+            },
+            {
+              "collectTransfer": 441.9,
+              "legacy": 2.8,
+              "statusDOM": 0.4,
+              "metaDOM": 0.2,
+              "layout": 0.6,
+              "clickToDOM": 445.7,
+              "clickToFrames": 461.1,
+              "collect": 293.9,
+              "dispatchAndReturn": 148
+            },
+            {
+              "collectTransfer": 467.3,
+              "legacy": 3.4,
+              "statusDOM": 0.3,
+              "metaDOM": 0.3,
+              "layout": 0.8,
+              "clickToDOM": 471.8,
+              "clickToFrames": 473.7,
+              "collect": 297,
+              "dispatchAndReturn": 170.3
+            }
+          ],
+          "stats": {
+            "collectTransfer": {
+              "n": 10,
+              "min": 441,
+              "median": 451.55,
+              "p95": 512.7,
+              "max": 512.7,
+              "variance": 498.492
+            },
+            "legacy": {
+              "n": 10,
+              "min": 2.6,
+              "median": 3.2,
+              "p95": 4.4,
+              "max": 4.4,
+              "variance": 0.239
+            },
+            "statusDOM": {
+              "n": 10,
+              "min": 0.3,
+              "median": 0.4,
+              "p95": 0.6,
+              "max": 0.6,
+              "variance": 0.008
+            },
+            "metaDOM": {
+              "n": 10,
+              "min": 0.1,
+              "median": 0.2,
+              "p95": 0.3,
+              "max": 0.3,
+              "variance": 0.006
+            },
+            "layout": {
+              "n": 10,
+              "min": 0.6,
+              "median": 0.7,
+              "p95": 1,
+              "max": 1,
+              "variance": 0.016
+            },
+            "clickToDOM": {
+              "n": 10,
+              "min": 445.3,
+              "median": 456.3,
+              "p95": 516.5,
+              "max": 516.5,
+              "variance": 496.985
+            },
+            "clickToFrames": {
+              "n": 10,
+              "min": 458.3,
+              "median": 461.85,
+              "p95": 526.6,
+              "max": 526.6,
+              "variance": 488.178
+            },
+            "collect": {
+              "n": 10,
+              "min": 291.8,
+              "median": 299.5,
+              "p95": 349.2,
+              "max": 349.2,
+              "variance": 395.368
+            },
+            "dispatchAndReturn": {
+              "n": 10,
+              "min": 148,
+              "median": 151.35,
+              "p95": 170.3,
+              "max": 170.3,
+              "variance": 49.29
+            }
+          }
+        },
+        "isolated": {
+          "rows": [
+            {
+              "isolatedCollect": 318.7,
+              "stringify": 10.9,
+              "utf8Bytes": 2247228
+            },
+            {
+              "isolatedCollect": 291.4,
+              "stringify": 11,
+              "utf8Bytes": 2248792
+            },
+            {
+              "isolatedCollect": 293.8,
+              "stringify": 12.8,
+              "utf8Bytes": 2248792
+            },
+            {
+              "isolatedCollect": 319.8,
+              "stringify": 11.3,
+              "utf8Bytes": 2248792
+            },
+            {
+              "isolatedCollect": 372.5,
+              "stringify": 11.8,
+              "utf8Bytes": 2248792
+            },
+            {
+              "isolatedCollect": 318,
+              "stringify": 10.1,
+              "utf8Bytes": 2248792
+            },
+            {
+              "isolatedCollect": 280.7,
+              "stringify": 9.8,
+              "utf8Bytes": 2248792
+            },
+            {
+              "isolatedCollect": 287.9,
+              "stringify": 9.5,
+              "utf8Bytes": 2248792
+            },
+            {
+              "isolatedCollect": 313.8,
+              "stringify": 10,
+              "utf8Bytes": 2248792
+            },
+            {
+              "isolatedCollect": 294.4,
+              "stringify": 11,
+              "utf8Bytes": 2248792
+            }
+          ],
+          "stats": {
+            "isolatedCollect": {
+              "n": 10,
+              "min": 280.7,
+              "median": 304.1,
+              "p95": 372.5,
+              "max": 372.5,
+              "variance": 634.698
+            },
+            "stringify": {
+              "n": 10,
+              "min": 9.5,
+              "median": 10.95,
+              "p95": 12.8,
+              "max": 12.8,
+              "variance": 0.916
+            },
+            "utf8Bytes": {
+              "n": 10,
+              "min": 2247228,
+              "median": 2248792,
+              "p95": 2248792,
+              "max": 2248792,
+              "variance": 220148.64
+            }
+          }
+        },
+        "replay": {
+          "rows": [
+            {
+              "legacyNode": 2.139,
+              "currentNode": 12.009
+            },
+            {
+              "currentNode": 11.436,
+              "legacyNode": 1.974
+            },
+            {
+              "legacyNode": 1.808,
+              "currentNode": 11.688
+            },
+            {
+              "currentNode": 11.041,
+              "legacyNode": 1.913
+            },
+            {
+              "legacyNode": 2.067,
+              "currentNode": 12.726
+            },
+            {
+              "currentNode": 14.37,
+              "legacyNode": 2.043
+            },
+            {
+              "legacyNode": 1.609,
+              "currentNode": 11.593
+            },
+            {
+              "currentNode": 12.901,
+              "legacyNode": 2.267
+            },
+            {
+              "legacyNode": 1.822,
+              "currentNode": 16.638
+            },
+            {
+              "currentNode": 11.415,
+              "legacyNode": 1.601
+            }
+          ],
+          "stats": {
+            "legacyNode": {
+              "n": 10,
+              "min": 1.601,
+              "median": 1.944,
+              "p95": 2.267,
+              "max": 2.267,
+              "variance": 0.043
+            },
+            "currentNode": {
+              "n": 10,
+              "min": 11.041,
+              "median": 11.849,
+              "p95": 16.638,
+              "max": 16.638,
+              "variance": 2.693
+            }
+          }
+        }
+      },
+      "cold": {
+        "rows": [
+          {
+            "launchMs": 243.371,
+            "actionToPage": 17.486,
+            "actionToStatus": 670.65,
+            "navigationLoad": 42.6
+          },
+          {
+            "launchMs": 241.522,
+            "actionToPage": 19.727,
+            "actionToStatus": 576.763,
+            "navigationLoad": 41.3
+          },
+          {
+            "launchMs": 235.774,
+            "actionToPage": 18.43,
+            "actionToStatus": 587.484,
+            "navigationLoad": 39.3
+          }
+        ],
+        "stats": {
+          "launchMs": {
+            "n": 3,
+            "min": 235.774,
+            "median": 241.522,
+            "p95": 243.371,
+            "max": 243.371,
+            "variance": 10.464
+          },
+          "actionToPage": {
+            "n": 3,
+            "min": 17.486,
+            "median": 18.43,
+            "p95": 19.727,
+            "max": 19.727,
+            "variance": 0.844
+          },
+          "actionToStatus": {
+            "n": 3,
+            "min": 576.763,
+            "median": 587.484,
+            "p95": 670.65,
+            "max": 670.65,
+            "variance": 1760.699
+          },
+          "navigationLoad": {
+            "n": 3,
+            "min": 39.3,
+            "median": 41.3,
+            "p95": 42.6,
+            "max": 42.6,
+            "variance": 1.842
+          }
+        }
+      }
+    },
+    {
+      "url": "https://www.o2.cz/osobni/oneplay/smart-tv",
+      "local": false,
+      "attempts": [
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        },
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        },
+        {
+          "stage": "done",
+          "http": 200,
+          "state": "complete"
+        }
+      ],
+      "status": "PASS",
+      "warm": {
+        "size": {
+          "meta": 2,
+          "blocks": 10,
+          "headings": 47,
+          "links": 218,
+          "images": 406,
+          "priceSources": 33,
+          "errors": 0,
+          "nodes": 2680,
+          "wireUTF8": 2404938
+        },
+        "heap": [
+          {
+            "after": 0,
+            "panel": {
+              "bytes": 5045668,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 8692012,
+              "nodes": 10242,
+              "documents": 7,
+              "listeners": 447
+            }
+          },
+          {
+            "after": 5,
+            "panel": {
+              "bytes": 5223576,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 8767792,
+              "nodes": 10242,
+              "documents": 7,
+              "listeners": 447
+            }
+          },
+          {
+            "after": 10,
+            "panel": {
+              "bytes": 5229308,
+              "nodes": 94,
+              "documents": 1,
+              "listeners": 35
+            },
+            "source": {
+              "bytes": 8804324,
+              "nodes": 10242,
+              "documents": 7,
+              "listeners": 447
+            }
+          }
+        ],
+        "states": [
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete",
+          "complete"
+        ],
+        "plain": {
+          "rows": [
+            {
+              "clickToDOM": 558.4,
+              "clickToFrames": 571.5
+            },
+            {
+              "clickToDOM": 515.3,
+              "clickToFrames": 528.4
+            },
+            {
+              "clickToDOM": 483.7,
+              "clickToFrames": 495.6
+            },
+            {
+              "clickToDOM": 513.1,
+              "clickToFrames": 529.5
+            },
+            {
+              "clickToDOM": 486.5,
+              "clickToFrames": 495.9
+            },
+            {
+              "clickToDOM": 536.8,
+              "clickToFrames": 538.4
+            },
+            {
+              "clickToDOM": 481.9,
+              "clickToFrames": 495.5
+            },
+            {
+              "clickToDOM": 485.6,
+              "clickToFrames": 496.3
+            },
+            {
+              "clickToDOM": 512.2,
+              "clickToFrames": 513.9
+            },
+            {
+              "clickToDOM": 498,
+              "clickToFrames": 507.1
+            }
+          ],
+          "stats": {
+            "clickToDOM": {
+              "n": 10,
+              "min": 481.9,
+              "median": 505.1,
+              "p95": 558.4,
+              "max": 558.4,
+              "variance": 579.502
+            },
+            "clickToFrames": {
+              "n": 10,
+              "min": 495.5,
+              "median": 510.5,
+              "p95": 571.5,
+              "max": 571.5,
+              "variance": 561.551
+            }
+          }
+        },
+        "marked": {
+          "rows": [
+            {
+              "collectTransfer": 544.3,
+              "legacy": 3.1,
+              "statusDOM": 0.3,
+              "metaDOM": 0.2,
+              "layout": 0.6,
+              "clickToDOM": 548.5,
+              "clickToFrames": 553.3,
+              "collect": 381.3,
+              "dispatchAndReturn": 163
+            },
+            {
+              "collectTransfer": 505.8,
+              "legacy": 3.6,
+              "statusDOM": 0.4,
+              "metaDOM": 0.2,
+              "layout": 0.8,
+              "clickToDOM": 510.3,
+              "clickToFrames": 512.1,
+              "collect": 342.2,
+              "dispatchAndReturn": 163.6
+            },
+            {
+              "collectTransfer": 525.7,
+              "legacy": 4.4,
+              "statusDOM": 0.3,
+              "metaDOM": 0.2,
+              "layout": 0.6,
+              "clickToDOM": 531,
+              "clickToFrames": 539.2,
+              "collect": 366.4,
+              "dispatchAndReturn": 159.3
+            },
+            {
+              "collectTransfer": 545.7,
+              "legacy": 3.6,
+              "statusDOM": 0.5,
+              "metaDOM": 0.1,
+              "layout": 0.8,
+              "clickToDOM": 550.2,
+              "clickToFrames": 561.3,
+              "collect": 363.7,
+              "dispatchAndReturn": 182
+            },
+            {
+              "collectTransfer": 514.4,
+              "legacy": 3.5,
+              "statusDOM": 0.4,
+              "metaDOM": 0.2,
+              "layout": 0.6,
+              "clickToDOM": 518.7,
+              "clickToFrames": 526.2,
+              "collect": 345.7,
+              "dispatchAndReturn": 168.7
+            },
+            {
+              "collectTransfer": 506.3,
+              "legacy": 3.3,
+              "statusDOM": 0.4,
+              "metaDOM": 0.2,
+              "layout": 0.9,
+              "clickToDOM": 510.4,
+              "clickToFrames": 512,
+              "collect": 341.8,
+              "dispatchAndReturn": 164.5
+            },
+            {
+              "collectTransfer": 511.9,
+              "legacy": 3.3,
+              "statusDOM": 0.4,
+              "metaDOM": 0.1,
+              "layout": 0.6,
+              "clickToDOM": 516,
+              "clickToFrames": 522.3,
+              "collect": 353,
+              "dispatchAndReturn": 158.9
+            },
+            {
+              "collectTransfer": 514.2,
+              "legacy": 3.3,
+              "statusDOM": 0.5,
+              "metaDOM": 0.2,
+              "layout": 0.7,
+              "clickToDOM": 518.5,
+              "clickToFrames": 527.8,
+              "collect": 352.1,
+              "dispatchAndReturn": 162.1
+            },
+            {
+              "collectTransfer": 576.3,
+              "legacy": 4.2,
+              "statusDOM": 0.3,
+              "metaDOM": 0.2,
+              "layout": 0.7,
+              "clickToDOM": 581.2,
+              "clickToFrames": 594.2,
+              "collect": 386.9,
+              "dispatchAndReturn": 189.4
+            },
+            {
+              "collectTransfer": 600.9,
+              "legacy": 3.7,
+              "statusDOM": 0.4,
+              "metaDOM": 0.4,
+              "layout": 0.6,
+              "clickToDOM": 605.8,
+              "clickToFrames": 609.8,
+              "collect": 419.1,
+              "dispatchAndReturn": 181.8
+            }
+          ],
+          "stats": {
+            "collectTransfer": {
+              "n": 10,
+              "min": 505.8,
+              "median": 520.05,
+              "p95": 600.9,
+              "max": 600.9,
+              "variance": 940.088
+            },
+            "legacy": {
+              "n": 10,
+              "min": 3.1,
+              "median": 3.55,
+              "p95": 4.4,
+              "max": 4.4,
+              "variance": 0.154
+            },
+            "statusDOM": {
+              "n": 10,
+              "min": 0.3,
+              "median": 0.4,
+              "p95": 0.5,
+              "max": 0.5,
+              "variance": 0.005
+            },
+            "metaDOM": {
+              "n": 10,
+              "min": 0.1,
+              "median": 0.2,
+              "p95": 0.4,
+              "max": 0.4,
+              "variance": 0.006
+            },
+            "layout": {
+              "n": 10,
+              "min": 0.6,
+              "median": 0.65,
+              "p95": 0.9,
+              "max": 0.9,
+              "variance": 0.011
+            },
+            "clickToDOM": {
+              "n": 10,
+              "min": 510.3,
+              "median": 524.85,
+              "p95": 605.8,
+              "max": 605.8,
+              "variance": 952.572
+            },
+            "clickToFrames": {
+              "n": 10,
+              "min": 512,
+              "median": 533.5,
+              "p95": 609.8,
+              "max": 609.8,
+              "variance": 1031.716
+            },
+            "collect": {
+              "n": 10,
+              "min": 341.8,
+              "median": 358.35,
+              "p95": 419.1,
+              "max": 419.1,
+              "variance": 541.626
+            },
+            "dispatchAndReturn": {
+              "n": 10,
+              "min": 158.9,
+              "median": 164.05,
+              "p95": 189.4,
+              "max": 189.4,
+              "variance": 107.712
+            }
+          }
+        },
+        "isolated": {
+          "rows": [
+            {
+              "isolatedCollect": 351.6,
+              "stringify": 11.3,
+              "utf8Bytes": 2403116
+            },
+            {
+              "isolatedCollect": 350.9,
+              "stringify": 12,
+              "utf8Bytes": 2404936
+            },
+            {
+              "isolatedCollect": 324.2,
+              "stringify": 11.4,
+              "utf8Bytes": 2404936
+            },
+            {
+              "isolatedCollect": 357.8,
+              "stringify": 11.5,
+              "utf8Bytes": 2404936
+            },
+            {
+              "isolatedCollect": 335.8,
+              "stringify": 11.9,
+              "utf8Bytes": 2404936
+            },
+            {
+              "isolatedCollect": 330,
+              "stringify": 11.6,
+              "utf8Bytes": 2404936
+            },
+            {
+              "isolatedCollect": 332.6,
+              "stringify": 11.7,
+              "utf8Bytes": 2404936
+            },
+            {
+              "isolatedCollect": 333.2,
+              "stringify": 11.7,
+              "utf8Bytes": 2404936
+            },
+            {
+              "isolatedCollect": 379.7,
+              "stringify": 11,
+              "utf8Bytes": 2404936
+            },
+            {
+              "isolatedCollect": 398,
+              "stringify": 12.7,
+              "utf8Bytes": 2404936
+            }
+          ],
+          "stats": {
+            "isolatedCollect": {
+              "n": 10,
+              "min": 324.2,
+              "median": 343.35,
+              "p95": 398,
+              "max": 398,
+              "variance": 509.874
+            },
+            "stringify": {
+              "n": 10,
+              "min": 11,
+              "median": 11.65,
+              "p95": 12.7,
+              "max": 12.7,
+              "variance": 0.192
+            },
+            "utf8Bytes": {
+              "n": 10,
+              "min": 2403116,
+              "median": 2404936,
+              "p95": 2404936,
+              "max": 2404936,
+              "variance": 298116
+            }
+          }
+        },
+        "replay": {
+          "rows": [
+            {
+              "legacyNode": 2.259,
+              "currentNode": 17.592
+            },
+            {
+              "currentNode": 16.652,
+              "legacyNode": 5.906
+            },
+            {
+              "legacyNode": 2.048,
+              "currentNode": 16.205
+            },
+            {
+              "currentNode": 14.979,
+              "legacyNode": 2.074
+            },
+            {
+              "legacyNode": 1.607,
+              "currentNode": 21.583
+            },
+            {
+              "currentNode": 14.878,
+              "legacyNode": 1.728
+            },
+            {
+              "legacyNode": 1.96,
+              "currentNode": 14.843
+            },
+            {
+              "currentNode": 16.958,
+              "legacyNode": 2.041
+            },
+            {
+              "legacyNode": 1.651,
+              "currentNode": 14.38
+            },
+            {
+              "currentNode": 14.023,
+              "legacyNode": 1.917
+            }
+          ],
+          "stats": {
+            "legacyNode": {
+              "n": 10,
+              "min": 1.607,
+              "median": 2,
+              "p95": 5.906,
+              "max": 5.906,
+              "variance": 1.467
+            },
+            "currentNode": {
+              "n": 10,
+              "min": 14.023,
+              "median": 15.592,
+              "p95": 21.583,
+              "max": 21.583,
+              "variance": 4.482
+            }
+          }
+        }
+      },
+      "cold": {
+        "rows": [
+          {
+            "launchMs": 232.415,
+            "actionToPage": 18.195,
+            "actionToStatus": 652.093,
+            "navigationLoad": 40.5
+          },
+          {
+            "launchMs": 271.956,
+            "actionToPage": 19.07,
+            "actionToStatus": 659.906,
+            "navigationLoad": 41.6
+          },
+          {
+            "launchMs": 229.758,
+            "actionToPage": 17.788,
+            "actionToStatus": 649.067,
+            "navigationLoad": 41.6
+          }
+        ],
+        "stats": {
+          "launchMs": {
+            "n": 3,
+            "min": 229.758,
+            "median": 232.415,
+            "p95": 271.956,
+            "max": 271.956,
+            "variance": 372.358
+          },
+          "actionToPage": {
+            "n": 3,
+            "min": 17.788,
+            "median": 18.195,
+            "p95": 19.07,
+            "max": 19.07,
+            "variance": 0.286
+          },
+          "actionToStatus": {
+            "n": 3,
+            "min": 649.067,
+            "median": 652.093,
+            "p95": 659.906,
+            "max": 659.906,
+            "variance": 20.854
+          },
+          "navigationLoad": {
+            "n": 3,
+            "min": 40.5,
+            "median": 41.6,
+            "p95": 41.6,
+            "max": 41.6,
+            "variance": 0.269
+          }
+        }
+      }
+    }
+  ]
+}

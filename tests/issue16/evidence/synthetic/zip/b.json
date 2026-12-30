@@ -1,0 +1,1211 @@
+{
+  "additionalTexts": [
+    {
+      "aggregates": [],
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13"
+      },
+      "containsCollapsed": false,
+      "context": "",
+      "headingId": null,
+      "nodeId": "uclevojkjzidtnjknftc-n24",
+      "occurrenceId": "additionalTexts:1",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > a:nth-child(4)",
+      "priceRefs": [],
+      "prices": [],
+      "value": "Přepnout Beta",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          114,
+          190,
+          91,
+          17
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [],
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13"
+      },
+      "containsCollapsed": false,
+      "context": "",
+      "headingId": null,
+      "nodeId": "uclevojkjzidtnjknftc-n25",
+      "occurrenceId": "additionalTexts:2",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(5)",
+      "priceRefs": [],
+      "prices": [],
+      "value": "Zvolit Beta",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          205,
+          189,
+          79,
+          21
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    }
+  ],
+  "answers": [],
+  "blocks": [
+    {
+      "areas": {},
+      "evidence": [
+        {
+          "element": "meta",
+          "nodeId": "uclevojkjzidtnjknftc-n6",
+          "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(4)",
+          "property": "og:title",
+          "text": "",
+          "value": "Sdílení Beta",
+          "via": "content"
+        }
+      ],
+      "fields": {},
+      "kind": "RDFa",
+      "nodeId": "uclevojkjzidtnjknftc-n6",
+      "occurrenceId": "blocks:1",
+      "parentScopeId": null,
+      "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(4)",
+      "property": "og:title",
+      "raw": "<meta property=\"og:title\" content=\"Sdílení Beta\">",
+      "scopeId": null,
+      "type": null,
+      "visibility": {
+        "ariaHidden": false,
+        "check": false,
+        "clip": "unknown",
+        "collapsed": null,
+        "hidden": true,
+        "hiddenReasons": [
+          "display:none"
+        ],
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": "hidden",
+        "viewport": null
+      }
+    },
+    {
+      "areas": {},
+      "evidence": [
+        {
+          "element": "meta",
+          "nodeId": "uclevojkjzidtnjknftc-n7",
+          "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(5)",
+          "property": "og:image",
+          "text": "",
+          "value": "/axo-local/social.png",
+          "via": "content"
+        }
+      ],
+      "fields": {},
+      "kind": "RDFa",
+      "nodeId": "uclevojkjzidtnjknftc-n7",
+      "occurrenceId": "blocks:2",
+      "parentScopeId": null,
+      "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(5)",
+      "property": "og:image",
+      "raw": "<meta property=\"og:image\" content=\"/axo-local/social.png\">",
+      "scopeId": null,
+      "type": null,
+      "visibility": {
+        "ariaHidden": false,
+        "check": false,
+        "clip": "unknown",
+        "collapsed": null,
+        "hidden": true,
+        "hiddenReasons": [
+          "display:none"
+        ],
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": "hidden",
+        "viewport": null
+      }
+    },
+    {
+      "areas": {},
+      "kind": "JSON-LD",
+      "nodeId": "uclevojkjzidtnjknftc-n10",
+      "occurrenceId": "blocks:3",
+      "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+      "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Product\",\"name\":\"Atlas Beta\",\"offers\":[{\"@type\":\"Offer\",\"name\":\"Atlas Beta – měsíčně\",\"price\":\"569\",\"priceCurrency\":\"CZK\"}]}]}",
+      "visibility": {
+        "ariaHidden": false,
+        "check": false,
+        "clip": "unknown",
+        "collapsed": null,
+        "hidden": true,
+        "hiddenReasons": [
+          "display:none"
+        ],
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": "hidden",
+        "viewport": null
+      }
+    }
+  ],
+  "errors": [],
+  "frames": 0,
+  "headings": [
+    {
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13"
+      },
+      "level": 1,
+      "nodeId": "uclevojkjzidtnjknftc-n14",
+      "occurrenceId": "headings:1",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > h1:nth-child(1)",
+      "text": "Připojení Beta",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          21,
+          680,
+          37
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13",
+        "product": "uclevojkjzidtnjknftc-n15"
+      },
+      "level": 3,
+      "nodeId": "uclevojkjzidtnjknftc-n16",
+      "occurrenceId": "headings:2",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > h3:nth-child(1)",
+      "text": "Atlas Beta",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          80,
+          680,
+          22
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    }
+  ],
+  "hiddenTexts": [],
+  "images": [
+    {
+      "addressId": "bwuylyfshjli-u3",
+      "alt": "Signál Beta",
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13"
+      },
+      "attribute": "currentSrc",
+      "availability": "loaded",
+      "complete": true,
+      "declared": "/axo-local/Beta.png",
+      "descriptor": "",
+      "kind": "currentSrc",
+      "loading": null,
+      "matchesCurrentSrc": true,
+      "natural": [
+        1,
+        1
+      ],
+      "nodeId": "uclevojkjzidtnjknftc-n26",
+      "occurrenceId": "images:1",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(6)",
+      "pictureId": null,
+      "pseudo": null,
+      "selected": true,
+      "size": [
+        96,
+        48
+      ],
+      "sourceNodeId": "uclevojkjzidtnjknftc-n26",
+      "sourcePath": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(6)",
+      "src": "https://www.o2.cz/axo-local/Beta.png",
+      "svg": null,
+      "url": "https://www.o2.cz/axo-local/Beta.png",
+      "variant": null,
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          8,
+          210,
+          96,
+          48
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "addressId": "bwuylyfshjli-u4",
+      "alt": "Profil",
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13"
+      },
+      "attribute": "currentSrc",
+      "availability": "loaded",
+      "complete": true,
+      "declared": "/axo-local/wide.png",
+      "descriptor": "",
+      "kind": "currentSrc",
+      "loading": null,
+      "matchesCurrentSrc": true,
+      "natural": [
+        1,
+        1
+      ],
+      "nodeId": "uclevojkjzidtnjknftc-n29",
+      "occurrenceId": "images:2",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > picture:nth-child(7) > img:nth-child(2)",
+      "pictureId": "uclevojkjzidtnjknftc-n27",
+      "pseudo": null,
+      "selected": true,
+      "size": [
+        1,
+        1
+      ],
+      "sourceNodeId": "uclevojkjzidtnjknftc-n29",
+      "sourcePath": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > picture:nth-child(7) > img:nth-child(2)",
+      "src": "https://www.o2.cz/axo-local/wide.png",
+      "svg": null,
+      "url": "https://www.o2.cz/axo-local/wide.png",
+      "variant": null,
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          8,
+          258,
+          1,
+          1
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "addressId": "bwuylyfshjli-u5",
+      "alt": "Profil",
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13"
+      },
+      "attribute": "srcset",
+      "availability": "unknown",
+      "complete": true,
+      "declared": "/axo-local/wide.png",
+      "descriptor": "",
+      "kind": "picture srcset",
+      "loading": null,
+      "matchesCurrentSrc": false,
+      "natural": null,
+      "nodeId": "uclevojkjzidtnjknftc-n29",
+      "occurrenceId": "images:3",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > picture:nth-child(7) > img:nth-child(2)",
+      "pictureId": "uclevojkjzidtnjknftc-n27",
+      "pseudo": null,
+      "selected": false,
+      "size": [
+        1,
+        1
+      ],
+      "sourceNodeId": "uclevojkjzidtnjknftc-n28",
+      "sourcePath": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > picture:nth-child(7) > source:nth-child(1)",
+      "src": "/axo-local/narrow.png",
+      "svg": null,
+      "url": "https://www.o2.cz/axo-local/narrow.png",
+      "variant": {
+        "fallbackSizes": null,
+        "matchesMedia": false,
+        "media": "(max-width: 600px)",
+        "position": 1,
+        "raw": "/axo-local/narrow.png",
+        "sizes": null,
+        "type": null
+      },
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          8,
+          258,
+          1,
+          1
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "action": false,
+      "addressId": "bwuylyfshjli-u1",
+      "anchor": false,
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13"
+      },
+      "labelSource": "textContent",
+      "labels": [
+        {
+          "nodeId": "uclevojkjzidtnjknftc-n23",
+          "text": "Zjistit více Beta",
+          "via": "textContent"
+        }
+      ],
+      "nodeId": "uclevojkjzidtnjknftc-n23",
+      "occurrenceId": "links:1",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > a:nth-child(3)",
+      "private": false,
+      "raw": "/osobni/ukazka-Beta",
+      "rel": null,
+      "targetAttribute": null,
+      "text": "Zjistit více Beta",
+      "url": "https://www.o2.cz/osobni/ukazka-Beta",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          190,
+          102,
+          17
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "action": true,
+      "addressId": "bwuylyfshjli-u2",
+      "anchor": false,
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13"
+      },
+      "labelSource": "textContent",
+      "labels": [
+        {
+          "nodeId": "uclevojkjzidtnjknftc-n24",
+          "text": "Přepnout Beta",
+          "via": "textContent"
+        }
+      ],
+      "nodeId": "uclevojkjzidtnjknftc-n24",
+      "occurrenceId": "links:2",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > a:nth-child(4)",
+      "private": false,
+      "raw": "/osobni/prepnout",
+      "rel": null,
+      "targetAttribute": null,
+      "text": "Přepnout Beta",
+      "url": "https://www.o2.cz/osobni/prepnout",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          114,
+          190,
+          91,
+          17
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    }
+  ],
+  "meta": [
+    {
+      "areas": {},
+      "key": "title",
+      "nodeId": "uclevojkjzidtnjknftc-n4",
+      "occurrenceId": "meta:1",
+      "path": " > html:nth-child(1) > head:nth-child(1) > title:nth-child(2)",
+      "value": "Přehled Beta",
+      "visibility": {
+        "ariaHidden": false,
+        "check": false,
+        "clip": "unknown",
+        "collapsed": null,
+        "hidden": true,
+        "hiddenReasons": [
+          "display:none"
+        ],
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": "hidden",
+        "viewport": null
+      }
+    },
+    {
+      "areas": {},
+      "key": "description",
+      "nodeId": "uclevojkjzidtnjknftc-n5",
+      "occurrenceId": "meta:2",
+      "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(3)",
+      "value": "Popis nabídky Beta",
+      "visibility": {
+        "ariaHidden": false,
+        "check": false,
+        "clip": "unknown",
+        "collapsed": null,
+        "hidden": true,
+        "hiddenReasons": [
+          "display:none"
+        ],
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": "hidden",
+        "viewport": null
+      }
+    }
+  ],
+  "nodes": {
+    "uclevojkjzidtnjknftc-n1": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": null,
+      "tag": "html"
+    },
+    "uclevojkjzidtnjknftc-n10": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n2",
+      "tag": "script"
+    },
+    "uclevojkjzidtnjknftc-n11": {
+      "classes": [],
+      "parentId": "uclevojkjzidtnjknftc-n2",
+      "tag": "style"
+    },
+    "uclevojkjzidtnjknftc-n12": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n1",
+      "tag": "body"
+    },
+    "uclevojkjzidtnjknftc-n13": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n12",
+      "tag": "main"
+    },
+    "uclevojkjzidtnjknftc-n14": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n13",
+      "tag": "h1"
+    },
+    "uclevojkjzidtnjknftc-n15": {
+      "classes": [
+        "d3-tariff"
+      ],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n13",
+      "tag": "article"
+    },
+    "uclevojkjzidtnjknftc-n16": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n15",
+      "tag": "h3"
+    },
+    "uclevojkjzidtnjknftc-n17": {
+      "classes": [
+        "d3-tariff__price-container"
+      ],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n15",
+      "tag": "div"
+    },
+    "uclevojkjzidtnjknftc-n18": {
+      "classes": [
+        "d3-tariff__price-comparison"
+      ],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n17",
+      "tag": "div"
+    },
+    "uclevojkjzidtnjknftc-n19": {
+      "classes": [
+        "d3-tariff__price-comparison__box"
+      ],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n18",
+      "tag": "div"
+    },
+    "uclevojkjzidtnjknftc-n2": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n1",
+      "tag": "head"
+    },
+    "uclevojkjzidtnjknftc-n20": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n19",
+      "tag": "strong"
+    },
+    "uclevojkjzidtnjknftc-n21": {
+      "classes": [
+        "d3-text"
+      ],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n19",
+      "tag": "div"
+    },
+    "uclevojkjzidtnjknftc-n22": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n21",
+      "tag": "p"
+    },
+    "uclevojkjzidtnjknftc-n23": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n13",
+      "tag": "a"
+    },
+    "uclevojkjzidtnjknftc-n24": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n13",
+      "role": "button",
+      "tag": "a"
+    },
+    "uclevojkjzidtnjknftc-n25": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n13",
+      "tag": "button"
+    },
+    "uclevojkjzidtnjknftc-n26": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n13",
+      "tag": "img"
+    },
+    "uclevojkjzidtnjknftc-n27": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n13",
+      "tag": "picture"
+    },
+    "uclevojkjzidtnjknftc-n28": {
+      "classes": [],
+      "parentId": "uclevojkjzidtnjknftc-n27",
+      "tag": "source"
+    },
+    "uclevojkjzidtnjknftc-n29": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n27",
+      "tag": "img"
+    },
+    "uclevojkjzidtnjknftc-n3": {
+      "classes": [],
+      "parentId": "uclevojkjzidtnjknftc-n2",
+      "tag": "meta"
+    },
+    "uclevojkjzidtnjknftc-n30": {
+      "classes": [],
+      "parentId": "uclevojkjzidtnjknftc-n13",
+      "tag": "table"
+    },
+    "uclevojkjzidtnjknftc-n31": {
+      "classes": [],
+      "parentId": "uclevojkjzidtnjknftc-n30",
+      "tag": "tbody"
+    },
+    "uclevojkjzidtnjknftc-n4": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n2",
+      "tag": "title"
+    },
+    "uclevojkjzidtnjknftc-n5": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n2",
+      "tag": "meta"
+    },
+    "uclevojkjzidtnjknftc-n6": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n2",
+      "tag": "meta"
+    },
+    "uclevojkjzidtnjknftc-n7": {
+      "classes": [],
+      "contentChanged": false,
+      "parentId": "uclevojkjzidtnjknftc-n2",
+      "tag": "meta"
+    },
+    "uclevojkjzidtnjknftc-n8": {
+      "classes": [],
+      "parentId": "uclevojkjzidtnjknftc-n2",
+      "tag": "meta"
+    },
+    "uclevojkjzidtnjknftc-n9": {
+      "classes": [],
+      "parentId": "uclevojkjzidtnjknftc-n2",
+      "tag": "link"
+    }
+  },
+  "priceSources": [
+    {
+      "amount": "562",
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13",
+        "priceBox": "uclevojkjzidtnjknftc-n19",
+        "product": "uclevojkjzidtnjknftc-n15"
+      },
+      "context": "Atlas Beta",
+      "contextStatus": "known",
+      "currency": "CZK",
+      "nodeId": "uclevojkjzidtnjknftc-n20",
+      "occurrenceId": "priceSources:1",
+      "offer": {
+        "basis": null,
+        "boxId": "uclevojkjzidtnjknftc-n19",
+        "cardDomId": null,
+        "cardId": "uclevojkjzidtnjknftc-n15",
+        "headingId": "uclevojkjzidtnjknftc-n16",
+        "label": "samostatně s DPH",
+        "labelId": "uclevojkjzidtnjknftc-n21",
+        "name": "Atlas Beta",
+        "nameStatus": "known",
+        "period": "",
+        "periodId": null,
+        "previousId": null,
+        "role": "unknown"
+      },
+      "offset": 0,
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+      "raw": "562 Kč",
+      "textIndex": 0,
+      "via": "textNode",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          121,
+          98,
+          17
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    }
+  ],
+  "redaction": {
+    "applied": false,
+    "marker": "⟦AXO-skryto⟧",
+    "omitted": 0,
+    "scope": "snapshot"
+  },
+  "snapshot": {
+    "documentId": "uclevojkjzidtnjknftc",
+    "frames": "top-only",
+    "id": "yqbemjmhybtndvijkeyr",
+    "identity": {
+      "acrossDocuments": "unknown",
+      "addressId": "snapshot",
+      "contentChanged": "sealed content hint vs last observation of this node; null or absent if unknown",
+      "occurrenceId": "snapshot",
+      "replacement": "unknown",
+      "sameNode": "same documentId and nodeId only"
+    },
+    "readyState": "complete",
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "viewport": {
+      "dpr": 1,
+      "height": 900,
+      "width": 1048
+    }
+  },
+  "source": "Živý DOM",
+  "time": "2026-12-30T12:26:27.657Z",
+  "url": "https://www.o2.cz/osobni/axo-check-b",
+  "version": "1.1.7",
+  "visible": [
+    {
+      "aggregates": [],
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13"
+      },
+      "containsCollapsed": false,
+      "context": "Připojení Beta",
+      "headingId": "uclevojkjzidtnjknftc-n14",
+      "nodeId": "uclevojkjzidtnjknftc-n14",
+      "occurrenceId": "visible:1",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > h1:nth-child(1)",
+      "priceRefs": [],
+      "prices": [],
+      "value": "Připojení Beta",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          21,
+          680,
+          37
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [
+        "visible:4",
+        "visible:3"
+      ],
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13",
+        "product": "uclevojkjzidtnjknftc-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Beta",
+      "headingId": "uclevojkjzidtnjknftc-n16",
+      "nodeId": "uclevojkjzidtnjknftc-n15",
+      "occurrenceId": "visible:2",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2)",
+      "priceRefs": [
+        {
+          "amount": "562",
+          "currency": "CZK",
+          "offset": 11,
+          "raw": "562 Kč",
+          "relation": "descendant",
+          "sourceId": "priceSources:1"
+        }
+      ],
+      "prices": [
+        "562 Kč"
+      ],
+      "value": "Atlas Beta\n562 Kč / měsíc\n\nsamostatně s DPH",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          80,
+          680,
+          93
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [],
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13",
+        "product": "uclevojkjzidtnjknftc-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Beta",
+      "headingId": "uclevojkjzidtnjknftc-n16",
+      "nodeId": "uclevojkjzidtnjknftc-n16",
+      "occurrenceId": "visible:3",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > h3:nth-child(1)",
+      "priceRefs": [],
+      "prices": [],
+      "value": "Atlas Beta",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          80,
+          680,
+          22
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [
+        "visible:5"
+      ],
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13",
+        "product": "uclevojkjzidtnjknftc-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Beta",
+      "headingId": "uclevojkjzidtnjknftc-n16",
+      "nodeId": "uclevojkjzidtnjknftc-n17",
+      "occurrenceId": "visible:4",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2)",
+      "priceRefs": [
+        {
+          "amount": "562",
+          "currency": "CZK",
+          "offset": 0,
+          "raw": "562 Kč",
+          "relation": "descendant",
+          "sourceId": "priceSources:1"
+        }
+      ],
+      "prices": [
+        "562 Kč"
+      ],
+      "value": "562 Kč / měsíc\n\nsamostatně s DPH",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          121,
+          680,
+          52
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [
+        "visible:6"
+      ],
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13",
+        "product": "uclevojkjzidtnjknftc-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Beta",
+      "headingId": "uclevojkjzidtnjknftc-n16",
+      "nodeId": "uclevojkjzidtnjknftc-n18",
+      "occurrenceId": "visible:5",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1)",
+      "priceRefs": [
+        {
+          "amount": "562",
+          "currency": "CZK",
+          "offset": 0,
+          "raw": "562 Kč",
+          "relation": "descendant",
+          "sourceId": "priceSources:1"
+        }
+      ],
+      "prices": [
+        "562 Kč"
+      ],
+      "value": "562 Kč / měsíc\n\nsamostatně s DPH",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          121,
+          680,
+          52
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [
+        "visible:8",
+        "visible:7"
+      ],
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13",
+        "priceBox": "uclevojkjzidtnjknftc-n19",
+        "product": "uclevojkjzidtnjknftc-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Beta",
+      "headingId": "uclevojkjzidtnjknftc-n16",
+      "nodeId": "uclevojkjzidtnjknftc-n19",
+      "occurrenceId": "visible:6",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1)",
+      "priceRefs": [
+        {
+          "amount": "562",
+          "currency": "CZK",
+          "offset": 0,
+          "raw": "562 Kč",
+          "relation": "descendant",
+          "sourceId": "priceSources:1"
+        }
+      ],
+      "prices": [
+        "562 Kč"
+      ],
+      "value": "562 Kč / měsíc\n\nsamostatně s DPH",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          121,
+          680,
+          52
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [],
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13",
+        "priceBox": "uclevojkjzidtnjknftc-n19",
+        "product": "uclevojkjzidtnjknftc-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Beta",
+      "headingId": "uclevojkjzidtnjknftc-n16",
+      "nodeId": "uclevojkjzidtnjknftc-n20",
+      "occurrenceId": "visible:7",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+      "priceRefs": [
+        {
+          "amount": "562",
+          "currency": "CZK",
+          "offset": 0,
+          "raw": "562 Kč",
+          "relation": "own",
+          "sourceId": "priceSources:1"
+        }
+      ],
+      "prices": [
+        "562 Kč"
+      ],
+      "value": "562 Kč / měsíc",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          121,
+          98,
+          17
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [
+        "visible:9"
+      ],
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13",
+        "priceBox": "uclevojkjzidtnjknftc-n19",
+        "product": "uclevojkjzidtnjknftc-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Beta",
+      "headingId": "uclevojkjzidtnjknftc-n16",
+      "nodeId": "uclevojkjzidtnjknftc-n21",
+      "occurrenceId": "visible:8",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2)",
+      "priceRefs": [],
+      "prices": [],
+      "value": "samostatně s DPH",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          155,
+          680,
+          18
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [],
+      "areas": {
+        "main": "uclevojkjzidtnjknftc-n13",
+        "priceBox": "uclevojkjzidtnjknftc-n19",
+        "product": "uclevojkjzidtnjknftc-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Beta",
+      "headingId": "uclevojkjzidtnjknftc-n16",
+      "nodeId": "uclevojkjzidtnjknftc-n22",
+      "occurrenceId": "visible:9",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1)",
+      "priceRefs": [],
+      "prices": [],
+      "value": "samostatně s DPH",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          155,
+          680,
+          18
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    }
+  ]
+}

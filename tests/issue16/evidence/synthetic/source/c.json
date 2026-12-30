@@ -1,0 +1,1211 @@
+{
+  "additionalTexts": [
+    {
+      "aggregates": [],
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13"
+      },
+      "containsCollapsed": false,
+      "context": "",
+      "headingId": null,
+      "nodeId": "cunhnhwjzaignpubjqnd-n24",
+      "occurrenceId": "additionalTexts:1",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > a:nth-child(4)",
+      "priceRefs": [],
+      "prices": [],
+      "value": "Přepnout Gama",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          123,
+          190,
+          100,
+          17
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [],
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13"
+      },
+      "containsCollapsed": false,
+      "context": "",
+      "headingId": null,
+      "nodeId": "cunhnhwjzaignpubjqnd-n25",
+      "occurrenceId": "additionalTexts:2",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > button:nth-child(5)",
+      "priceRefs": [],
+      "prices": [],
+      "value": "Zvolit Gama",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          223,
+          189,
+          88,
+          21
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    }
+  ],
+  "answers": [],
+  "blocks": [
+    {
+      "areas": {},
+      "evidence": [
+        {
+          "element": "meta",
+          "nodeId": "cunhnhwjzaignpubjqnd-n6",
+          "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(4)",
+          "property": "og:title",
+          "text": "",
+          "value": "Sdílení Gama",
+          "via": "content"
+        }
+      ],
+      "fields": {},
+      "kind": "RDFa",
+      "nodeId": "cunhnhwjzaignpubjqnd-n6",
+      "occurrenceId": "blocks:1",
+      "parentScopeId": null,
+      "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(4)",
+      "property": "og:title",
+      "raw": "<meta property=\"og:title\" content=\"Sdílení Gama\">",
+      "scopeId": null,
+      "type": null,
+      "visibility": {
+        "ariaHidden": false,
+        "check": false,
+        "clip": "unknown",
+        "collapsed": null,
+        "hidden": true,
+        "hiddenReasons": [
+          "display:none"
+        ],
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": "hidden",
+        "viewport": null
+      }
+    },
+    {
+      "areas": {},
+      "evidence": [
+        {
+          "element": "meta",
+          "nodeId": "cunhnhwjzaignpubjqnd-n7",
+          "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(5)",
+          "property": "og:image",
+          "text": "",
+          "value": "/axo-local/social.png",
+          "via": "content"
+        }
+      ],
+      "fields": {},
+      "kind": "RDFa",
+      "nodeId": "cunhnhwjzaignpubjqnd-n7",
+      "occurrenceId": "blocks:2",
+      "parentScopeId": null,
+      "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(5)",
+      "property": "og:image",
+      "raw": "<meta property=\"og:image\" content=\"/axo-local/social.png\">",
+      "scopeId": null,
+      "type": null,
+      "visibility": {
+        "ariaHidden": false,
+        "check": false,
+        "clip": "unknown",
+        "collapsed": null,
+        "hidden": true,
+        "hiddenReasons": [
+          "display:none"
+        ],
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": "hidden",
+        "viewport": null
+      }
+    },
+    {
+      "areas": {},
+      "kind": "JSON-LD",
+      "nodeId": "cunhnhwjzaignpubjqnd-n10",
+      "occurrenceId": "blocks:3",
+      "path": " > html:nth-child(1) > head:nth-child(1) > script:nth-child(8)",
+      "raw": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Product\",\"name\":\"Atlas Gama\",\"offers\":[{\"@type\":\"Offer\",\"name\":\"Atlas Gama – měsíčně\",\"price\":\"648\",\"priceCurrency\":\"CZK\"}]}]}",
+      "visibility": {
+        "ariaHidden": false,
+        "check": false,
+        "clip": "unknown",
+        "collapsed": null,
+        "hidden": true,
+        "hiddenReasons": [
+          "display:none"
+        ],
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": "hidden",
+        "viewport": null
+      }
+    }
+  ],
+  "errors": [],
+  "frames": 0,
+  "headings": [
+    {
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13"
+      },
+      "level": 1,
+      "nodeId": "cunhnhwjzaignpubjqnd-n14",
+      "occurrenceId": "headings:1",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > h1:nth-child(1)",
+      "text": "Připojení Gama",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          21,
+          680,
+          37
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13",
+        "product": "cunhnhwjzaignpubjqnd-n15"
+      },
+      "level": 3,
+      "nodeId": "cunhnhwjzaignpubjqnd-n16",
+      "occurrenceId": "headings:2",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > h3:nth-child(1)",
+      "text": "Atlas Gama",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          80,
+          680,
+          22
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    }
+  ],
+  "hiddenTexts": [],
+  "images": [
+    {
+      "addressId": "dpdqbtxapbwm-u3",
+      "alt": "Signál Gama",
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13"
+      },
+      "attribute": "currentSrc",
+      "availability": "loaded",
+      "complete": true,
+      "declared": "/axo-local/Gama.png",
+      "descriptor": "",
+      "kind": "currentSrc",
+      "loading": null,
+      "matchesCurrentSrc": true,
+      "natural": [
+        1,
+        1
+      ],
+      "nodeId": "cunhnhwjzaignpubjqnd-n26",
+      "occurrenceId": "images:1",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(6)",
+      "pictureId": null,
+      "pseudo": null,
+      "selected": true,
+      "size": [
+        96,
+        48
+      ],
+      "sourceNodeId": "cunhnhwjzaignpubjqnd-n26",
+      "sourcePath": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(6)",
+      "src": "https://www.o2.cz/axo-local/Gama.png",
+      "svg": null,
+      "url": "https://www.o2.cz/axo-local/Gama.png",
+      "variant": null,
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          8,
+          210,
+          96,
+          48
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "addressId": "dpdqbtxapbwm-u4",
+      "alt": "Profil",
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13"
+      },
+      "attribute": "currentSrc",
+      "availability": "loaded",
+      "complete": true,
+      "declared": "/axo-local/wide.png",
+      "descriptor": "",
+      "kind": "currentSrc",
+      "loading": null,
+      "matchesCurrentSrc": true,
+      "natural": [
+        1,
+        1
+      ],
+      "nodeId": "cunhnhwjzaignpubjqnd-n29",
+      "occurrenceId": "images:2",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > picture:nth-child(7) > img:nth-child(2)",
+      "pictureId": "cunhnhwjzaignpubjqnd-n27",
+      "pseudo": null,
+      "selected": true,
+      "size": [
+        1,
+        1
+      ],
+      "sourceNodeId": "cunhnhwjzaignpubjqnd-n29",
+      "sourcePath": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > picture:nth-child(7) > img:nth-child(2)",
+      "src": "https://www.o2.cz/axo-local/wide.png",
+      "svg": null,
+      "url": "https://www.o2.cz/axo-local/wide.png",
+      "variant": null,
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          8,
+          258,
+          1,
+          1
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "addressId": "dpdqbtxapbwm-u5",
+      "alt": "Profil",
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13"
+      },
+      "attribute": "srcset",
+      "availability": "unknown",
+      "complete": true,
+      "declared": "/axo-local/wide.png",
+      "descriptor": "",
+      "kind": "picture srcset",
+      "loading": null,
+      "matchesCurrentSrc": false,
+      "natural": null,
+      "nodeId": "cunhnhwjzaignpubjqnd-n29",
+      "occurrenceId": "images:3",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > picture:nth-child(7) > img:nth-child(2)",
+      "pictureId": "cunhnhwjzaignpubjqnd-n27",
+      "pseudo": null,
+      "selected": false,
+      "size": [
+        1,
+        1
+      ],
+      "sourceNodeId": "cunhnhwjzaignpubjqnd-n28",
+      "sourcePath": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > picture:nth-child(7) > source:nth-child(1)",
+      "src": "/axo-local/narrow.png",
+      "svg": null,
+      "url": "https://www.o2.cz/axo-local/narrow.png",
+      "variant": {
+        "fallbackSizes": null,
+        "matchesMedia": false,
+        "media": "(max-width: 600px)",
+        "position": 1,
+        "raw": "/axo-local/narrow.png",
+        "sizes": null,
+        "type": null
+      },
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          8,
+          258,
+          1,
+          1
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    }
+  ],
+  "links": [
+    {
+      "action": false,
+      "addressId": "dpdqbtxapbwm-u1",
+      "anchor": false,
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13"
+      },
+      "labelSource": "textContent",
+      "labels": [
+        {
+          "nodeId": "cunhnhwjzaignpubjqnd-n23",
+          "text": "Zjistit více Gama",
+          "via": "textContent"
+        }
+      ],
+      "nodeId": "cunhnhwjzaignpubjqnd-n23",
+      "occurrenceId": "links:1",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > a:nth-child(3)",
+      "private": false,
+      "raw": "/osobni/ukazka-Gama",
+      "rel": null,
+      "targetAttribute": null,
+      "text": "Zjistit více Gama",
+      "url": "https://www.o2.cz/osobni/ukazka-Gama",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          190,
+          111,
+          17
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "action": true,
+      "addressId": "dpdqbtxapbwm-u2",
+      "anchor": false,
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13"
+      },
+      "labelSource": "textContent",
+      "labels": [
+        {
+          "nodeId": "cunhnhwjzaignpubjqnd-n24",
+          "text": "Přepnout Gama",
+          "via": "textContent"
+        }
+      ],
+      "nodeId": "cunhnhwjzaignpubjqnd-n24",
+      "occurrenceId": "links:2",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > a:nth-child(4)",
+      "private": false,
+      "raw": "/osobni/prepnout",
+      "rel": null,
+      "targetAttribute": null,
+      "text": "Přepnout Gama",
+      "url": "https://www.o2.cz/osobni/prepnout",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          123,
+          190,
+          100,
+          17
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    }
+  ],
+  "meta": [
+    {
+      "areas": {},
+      "key": "title",
+      "nodeId": "cunhnhwjzaignpubjqnd-n4",
+      "occurrenceId": "meta:1",
+      "path": " > html:nth-child(1) > head:nth-child(1) > title:nth-child(2)",
+      "value": "Přehled Gama",
+      "visibility": {
+        "ariaHidden": false,
+        "check": false,
+        "clip": "unknown",
+        "collapsed": null,
+        "hidden": true,
+        "hiddenReasons": [
+          "display:none"
+        ],
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": "hidden",
+        "viewport": null
+      }
+    },
+    {
+      "areas": {},
+      "key": "description",
+      "nodeId": "cunhnhwjzaignpubjqnd-n5",
+      "occurrenceId": "meta:2",
+      "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(3)",
+      "value": "Popis nabídky Gama",
+      "visibility": {
+        "ariaHidden": false,
+        "check": false,
+        "clip": "unknown",
+        "collapsed": null,
+        "hidden": true,
+        "hiddenReasons": [
+          "display:none"
+        ],
+        "inert": false,
+        "occlusion": "unknown",
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "state": "hidden",
+        "viewport": null
+      }
+    }
+  ],
+  "nodes": {
+    "cunhnhwjzaignpubjqnd-n1": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": null,
+      "tag": "html"
+    },
+    "cunhnhwjzaignpubjqnd-n10": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n2",
+      "tag": "script"
+    },
+    "cunhnhwjzaignpubjqnd-n11": {
+      "classes": [],
+      "parentId": "cunhnhwjzaignpubjqnd-n2",
+      "tag": "style"
+    },
+    "cunhnhwjzaignpubjqnd-n12": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n1",
+      "tag": "body"
+    },
+    "cunhnhwjzaignpubjqnd-n13": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n12",
+      "tag": "main"
+    },
+    "cunhnhwjzaignpubjqnd-n14": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n13",
+      "tag": "h1"
+    },
+    "cunhnhwjzaignpubjqnd-n15": {
+      "classes": [
+        "d3-tariff"
+      ],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n13",
+      "tag": "article"
+    },
+    "cunhnhwjzaignpubjqnd-n16": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n15",
+      "tag": "h3"
+    },
+    "cunhnhwjzaignpubjqnd-n17": {
+      "classes": [
+        "d3-tariff__price-container"
+      ],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n15",
+      "tag": "div"
+    },
+    "cunhnhwjzaignpubjqnd-n18": {
+      "classes": [
+        "d3-tariff__price-comparison"
+      ],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n17",
+      "tag": "div"
+    },
+    "cunhnhwjzaignpubjqnd-n19": {
+      "classes": [
+        "d3-tariff__price-comparison__box"
+      ],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n18",
+      "tag": "div"
+    },
+    "cunhnhwjzaignpubjqnd-n2": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n1",
+      "tag": "head"
+    },
+    "cunhnhwjzaignpubjqnd-n20": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n19",
+      "tag": "strong"
+    },
+    "cunhnhwjzaignpubjqnd-n21": {
+      "classes": [
+        "d3-text"
+      ],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n19",
+      "tag": "div"
+    },
+    "cunhnhwjzaignpubjqnd-n22": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n21",
+      "tag": "p"
+    },
+    "cunhnhwjzaignpubjqnd-n23": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n13",
+      "tag": "a"
+    },
+    "cunhnhwjzaignpubjqnd-n24": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n13",
+      "role": "button",
+      "tag": "a"
+    },
+    "cunhnhwjzaignpubjqnd-n25": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n13",
+      "tag": "button"
+    },
+    "cunhnhwjzaignpubjqnd-n26": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n13",
+      "tag": "img"
+    },
+    "cunhnhwjzaignpubjqnd-n27": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n13",
+      "tag": "picture"
+    },
+    "cunhnhwjzaignpubjqnd-n28": {
+      "classes": [],
+      "parentId": "cunhnhwjzaignpubjqnd-n27",
+      "tag": "source"
+    },
+    "cunhnhwjzaignpubjqnd-n29": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n27",
+      "tag": "img"
+    },
+    "cunhnhwjzaignpubjqnd-n3": {
+      "classes": [],
+      "parentId": "cunhnhwjzaignpubjqnd-n2",
+      "tag": "meta"
+    },
+    "cunhnhwjzaignpubjqnd-n30": {
+      "classes": [],
+      "parentId": "cunhnhwjzaignpubjqnd-n13",
+      "tag": "table"
+    },
+    "cunhnhwjzaignpubjqnd-n31": {
+      "classes": [],
+      "parentId": "cunhnhwjzaignpubjqnd-n30",
+      "tag": "tbody"
+    },
+    "cunhnhwjzaignpubjqnd-n4": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n2",
+      "tag": "title"
+    },
+    "cunhnhwjzaignpubjqnd-n5": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n2",
+      "tag": "meta"
+    },
+    "cunhnhwjzaignpubjqnd-n6": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n2",
+      "tag": "meta"
+    },
+    "cunhnhwjzaignpubjqnd-n7": {
+      "classes": [],
+      "contentChanged": null,
+      "parentId": "cunhnhwjzaignpubjqnd-n2",
+      "tag": "meta"
+    },
+    "cunhnhwjzaignpubjqnd-n8": {
+      "classes": [],
+      "parentId": "cunhnhwjzaignpubjqnd-n2",
+      "tag": "meta"
+    },
+    "cunhnhwjzaignpubjqnd-n9": {
+      "classes": [],
+      "parentId": "cunhnhwjzaignpubjqnd-n2",
+      "tag": "link"
+    }
+  },
+  "priceSources": [
+    {
+      "amount": "641",
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13",
+        "priceBox": "cunhnhwjzaignpubjqnd-n19",
+        "product": "cunhnhwjzaignpubjqnd-n15"
+      },
+      "context": "Atlas Gama",
+      "contextStatus": "known",
+      "currency": "CZK",
+      "nodeId": "cunhnhwjzaignpubjqnd-n20",
+      "occurrenceId": "priceSources:1",
+      "offer": {
+        "basis": null,
+        "boxId": "cunhnhwjzaignpubjqnd-n19",
+        "cardDomId": null,
+        "cardId": "cunhnhwjzaignpubjqnd-n15",
+        "headingId": "cunhnhwjzaignpubjqnd-n16",
+        "label": "samostatně s DPH",
+        "labelId": "cunhnhwjzaignpubjqnd-n21",
+        "name": "Atlas Gama",
+        "nameStatus": "known",
+        "period": "",
+        "periodId": null,
+        "previousId": null,
+        "role": "unknown"
+      },
+      "offset": 0,
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+      "raw": "641 Kč",
+      "textIndex": 0,
+      "via": "textNode",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          121,
+          98,
+          17
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    }
+  ],
+  "redaction": {
+    "applied": false,
+    "marker": "⟦AXO-skryto⟧",
+    "omitted": 0,
+    "scope": "snapshot"
+  },
+  "snapshot": {
+    "documentId": "cunhnhwjzaignpubjqnd",
+    "frames": "top-only",
+    "id": "bhkmuvvccgbsbaiaqlzj",
+    "identity": {
+      "acrossDocuments": "unknown",
+      "addressId": "snapshot",
+      "contentChanged": "sealed content hint vs last observation of this node; null or absent if unknown",
+      "occurrenceId": "snapshot",
+      "replacement": "unknown",
+      "sameNode": "same documentId and nodeId only"
+    },
+    "readyState": "complete",
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "viewport": {
+      "dpr": 1,
+      "height": 900,
+      "width": 1048
+    }
+  },
+  "source": "Živý DOM",
+  "time": "2026-12-30T12:26:22.415Z",
+  "url": "https://www.o2.cz/osobni/axo-check-c",
+  "version": "1.1.7",
+  "visible": [
+    {
+      "aggregates": [],
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13"
+      },
+      "containsCollapsed": false,
+      "context": "Připojení Gama",
+      "headingId": "cunhnhwjzaignpubjqnd-n14",
+      "nodeId": "cunhnhwjzaignpubjqnd-n14",
+      "occurrenceId": "visible:1",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > h1:nth-child(1)",
+      "priceRefs": [],
+      "prices": [],
+      "value": "Připojení Gama",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          21,
+          680,
+          37
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [
+        "visible:4",
+        "visible:3"
+      ],
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13",
+        "product": "cunhnhwjzaignpubjqnd-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Gama",
+      "headingId": "cunhnhwjzaignpubjqnd-n16",
+      "nodeId": "cunhnhwjzaignpubjqnd-n15",
+      "occurrenceId": "visible:2",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2)",
+      "priceRefs": [
+        {
+          "amount": "641",
+          "currency": "CZK",
+          "offset": 11,
+          "raw": "641 Kč",
+          "relation": "descendant",
+          "sourceId": "priceSources:1"
+        }
+      ],
+      "prices": [
+        "641 Kč"
+      ],
+      "value": "Atlas Gama\n641 Kč / měsíc\n\nsamostatně s DPH",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          80,
+          680,
+          93
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [],
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13",
+        "product": "cunhnhwjzaignpubjqnd-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Gama",
+      "headingId": "cunhnhwjzaignpubjqnd-n16",
+      "nodeId": "cunhnhwjzaignpubjqnd-n16",
+      "occurrenceId": "visible:3",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > h3:nth-child(1)",
+      "priceRefs": [],
+      "prices": [],
+      "value": "Atlas Gama",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          80,
+          680,
+          22
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [
+        "visible:5"
+      ],
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13",
+        "product": "cunhnhwjzaignpubjqnd-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Gama",
+      "headingId": "cunhnhwjzaignpubjqnd-n16",
+      "nodeId": "cunhnhwjzaignpubjqnd-n17",
+      "occurrenceId": "visible:4",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2)",
+      "priceRefs": [
+        {
+          "amount": "641",
+          "currency": "CZK",
+          "offset": 0,
+          "raw": "641 Kč",
+          "relation": "descendant",
+          "sourceId": "priceSources:1"
+        }
+      ],
+      "prices": [
+        "641 Kč"
+      ],
+      "value": "641 Kč / měsíc\n\nsamostatně s DPH",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          121,
+          680,
+          52
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [
+        "visible:6"
+      ],
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13",
+        "product": "cunhnhwjzaignpubjqnd-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Gama",
+      "headingId": "cunhnhwjzaignpubjqnd-n16",
+      "nodeId": "cunhnhwjzaignpubjqnd-n18",
+      "occurrenceId": "visible:5",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1)",
+      "priceRefs": [
+        {
+          "amount": "641",
+          "currency": "CZK",
+          "offset": 0,
+          "raw": "641 Kč",
+          "relation": "descendant",
+          "sourceId": "priceSources:1"
+        }
+      ],
+      "prices": [
+        "641 Kč"
+      ],
+      "value": "641 Kč / měsíc\n\nsamostatně s DPH",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          121,
+          680,
+          52
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [
+        "visible:8",
+        "visible:7"
+      ],
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13",
+        "priceBox": "cunhnhwjzaignpubjqnd-n19",
+        "product": "cunhnhwjzaignpubjqnd-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Gama",
+      "headingId": "cunhnhwjzaignpubjqnd-n16",
+      "nodeId": "cunhnhwjzaignpubjqnd-n19",
+      "occurrenceId": "visible:6",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1)",
+      "priceRefs": [
+        {
+          "amount": "641",
+          "currency": "CZK",
+          "offset": 0,
+          "raw": "641 Kč",
+          "relation": "descendant",
+          "sourceId": "priceSources:1"
+        }
+      ],
+      "prices": [
+        "641 Kč"
+      ],
+      "value": "641 Kč / měsíc\n\nsamostatně s DPH",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          121,
+          680,
+          52
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [],
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13",
+        "priceBox": "cunhnhwjzaignpubjqnd-n19",
+        "product": "cunhnhwjzaignpubjqnd-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Gama",
+      "headingId": "cunhnhwjzaignpubjqnd-n16",
+      "nodeId": "cunhnhwjzaignpubjqnd-n20",
+      "occurrenceId": "visible:7",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1)",
+      "priceRefs": [
+        {
+          "amount": "641",
+          "currency": "CZK",
+          "offset": 0,
+          "raw": "641 Kč",
+          "relation": "own",
+          "sourceId": "priceSources:1"
+        }
+      ],
+      "prices": [
+        "641 Kč"
+      ],
+      "value": "641 Kč / měsíc",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          121,
+          98,
+          17
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [
+        "visible:9"
+      ],
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13",
+        "priceBox": "cunhnhwjzaignpubjqnd-n19",
+        "product": "cunhnhwjzaignpubjqnd-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Gama",
+      "headingId": "cunhnhwjzaignpubjqnd-n16",
+      "nodeId": "cunhnhwjzaignpubjqnd-n21",
+      "occurrenceId": "visible:8",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2)",
+      "priceRefs": [],
+      "prices": [],
+      "value": "samostatně s DPH",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          155,
+          680,
+          18
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    },
+    {
+      "aggregates": [],
+      "areas": {
+        "main": "cunhnhwjzaignpubjqnd-n13",
+        "priceBox": "cunhnhwjzaignpubjqnd-n19",
+        "product": "cunhnhwjzaignpubjqnd-n15"
+      },
+      "containsCollapsed": false,
+      "context": "Atlas Gama",
+      "headingId": "cunhnhwjzaignpubjqnd-n16",
+      "nodeId": "cunhnhwjzaignpubjqnd-n22",
+      "occurrenceId": "visible:9",
+      "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1)",
+      "priceRefs": [],
+      "prices": [],
+      "value": "samostatně s DPH",
+      "via": "innerText",
+      "visibility": {
+        "ariaHidden": false,
+        "check": true,
+        "clip": "none",
+        "collapsed": null,
+        "hidden": false,
+        "inert": false,
+        "occlusion": "none",
+        "rect": [
+          8,
+          155,
+          680,
+          18
+        ],
+        "state": "in-viewport",
+        "viewport": true
+      }
+    }
+  ]
+}
