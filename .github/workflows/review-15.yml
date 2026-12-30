@@ -1,4 +1,4 @@
-name: AXO 15 independent review
+name: AXO 15 public views
 on:
   push:
     branches: [codex/review-15-4bf61ec]
@@ -6,18 +6,58 @@ on:
 permissions:
   contents: read
 jobs:
-  discover:
+  views:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 23
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - run: |
-          python3 reviews/issue-15-4bf61ec/discovery.py | tee /tmp/paths
-          python - <<'PY'
-          from pathlib import Path
-          lines=Path('/tmp/paths').read_text().splitlines()
-          for i in range(0,len(lines),300):
-              print('::notice title=Public URL inventory::'+' | '.join(lines[i:i+300]))
-          PY
+          echo '1018c0c8a4c023235d6e79b674951302295ceb52a62a93665810ee6e0498d877  AXO-1.1.7.zip' | sha256sum -c
+          npm install --ignore-scripts --no-package-lock --prefix tests/reference
+          curl -fsSL --retry 2 https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-linux64.zip -o /tmp/cft.zip
+          unzip -q /tmp/cft.zip -d /tmp/
+          export AXO_CHROMIUM=/tmp/chrome-linux64/chrome
+          "$AXO_CHROMIUM" --version
+          node reviews/issue-15-4bf61ec/web.mjs ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: safe-${{ matrix.part }}
+          path: out/web-*.json
+          retention-days: 3
+          if-no-files-found: error
+  record:
+    needs: views
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/review-15-4bf61ec
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: safe-*
+          merge-multiple: true
+          path: /tmp/safe
+      - run: |
+          dest=reviews/issue-15-4bf61ec/evidence
+          mkdir -p "$dest"
+          for p in 0 1 2; do
+            jq -e 'type=="array" and length>0' "/tmp/safe/web-$p.json" >/dev/null
+            cp "/tmp/safe/web-$p.json" "$dest/web-$p.json"
+            git add -- "$dest/web-$p.json"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Review 15: public price measurements, run $GITHUB_RUN_ID"
+          git push origin HEAD:refs/heads/codex/review-15-4bf61ec
