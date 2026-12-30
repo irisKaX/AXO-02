@@ -1,0 +1,44 @@
+name: AXO 15 independent review
+on:
+  push:
+    branches: [codex/review-15-4bf61ec]
+    paths: ['.github/workflows/review-15.yml']
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 reviews/issue-15-4bf61ec/discovery.py
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4bf61ec95c6703c196c6c09b51f3033940fc4e41
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          echo '1018c0c8a4c023235d6e79b674951302295ceb52a62a93665810ee6e0498d877  AXO-1.1.7.zip' | sha256sum -c
+          npm install --ignore-scripts --no-package-lock --prefix tests/reference
+          curl -fsSL --retry 2 https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-linux64.zip -o /tmp/cft.zip
+          unzip -q /tmp/cft.zip -d /tmp/
+          export NODE_PATH="$PWD/tests/reference/node_modules"
+          npm ci
+          python -m pip install playwright
+          export AXO_CHROMIUM=/tmp/chrome-linux64/chrome
+          ln -s "$AXO_CHROMIUM" /tmp/chrome-linux64/chromium
+          export PATH="/tmp/chrome-linux64:$PATH"
+          npm run check:final -- --offline --out /tmp/axo
+      - if: always()
+        run: |
+          cat /tmp/axo/final.json
+          grep -E '^ℹ (tests|pass|fail|skipped)|^✖|^Ran|^OK' /tmp/axo/analyzer.log || true
