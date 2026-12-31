@@ -4,7 +4,7 @@
   {
    "id": "K00",
    "what": "načtený kód je ten ze zdroje, oprávnění jsou jen activeTab a scripting",
-   "version": "1.3.1-test.1",
+   "version": "1.3.3-test.1",
    "result": "PASS"
   },
   {
@@ -12,7 +12,7 @@
    "what": "ikona → karta → sběr → analýza → výsledek, rozdíl 317 a 324 i s důkazem, shoda, neověřeno",
    "versions": {
     "collector": "1.1.7",
-    "analyzer": "1.4.2",
+    "analyzer": "1.4.3",
     "output": "1.0",
     "ruleset": "1.0",
     "policy": "1.0"
@@ -151,16 +151,16 @@
    "what": "po změně ceny přestane být výsledek aktuální hned, i na velké stránce (#19 S2)",
    "times": {
     "mala": [
-     2,
-     4,
-     8,
-     4
+     3,
+     6,
+     5,
+     7
     ],
     "velka": [
-     1,
-     2,
-     3,
-     3
+     10,
+     4,
+     4,
+     4
     ]
    },
    "result": "PASS"
@@ -169,17 +169,28 @@
    "id": "K21",
    "what": "shoda s daty a rozdíl s FAQ ukážou každý svou částku (#19 UI1)",
    "result": "PASS"
+  },
+  {
+   "id": "K22",
+   "what": "prohozená viditelnost dvou cen beze změny textu (#23)",
+   "result": "PASS"
+  },
+  {
+   "id": "K23",
+   "what": "konec platnosti uplyne při otevřeném panelu beze změny stránky (#23)",
+   "afterEndMs": 2,
+   "result": "PASS"
   }
  ],
  "files": {
   "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
   "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
   "index.html": "11d8b71e8229cb16f2dc77626dfdefc3a18662006c7b86d96ca6c99026b8448a",
-  "inspector.js": "164685989160819c5f73e3c219695fccd108619963f419f232b551e98f52e9be",
-  "manifest.json": "4aeb6f5dd3be29297dbb50a0bc1f4216d565766945bf000510528b43c44a7b71",
-  "signals.js": "b6a8d668e8cc10d83f3087af5bc6db6b25b65dd193b446cac0b588f64e53ad3a",
+  "inspector.js": "9788caf5402c27c9168040cb3797d720a789e2cbc91aacce52713d4a5ed335e4",
+  "manifest.json": "646c2435b2d01bfa8d79e9ca649d52e212b54c8bd430d1f14bc32f7f494117fd",
+  "signals.js": "afa022d51bb39f449f25503ad42dadee8eb3bf3d20268680eaa37bcbeab386ec",
   "ui.js": "02a276de473cee9a2b98ce66911a565a94ee875a770a02874b1ce33c38e10c2b",
-  "watch.js": "51704c9e4430931f53607ac6ffcfb7dbc31add2a7b1fd3a03a2f10882473b4f2",
+  "watch.js": "b023bdf6152f248c099caae661fa5945535ab85972ae47551d3a7aabf655eef2",
   "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
  },
  "environment": {

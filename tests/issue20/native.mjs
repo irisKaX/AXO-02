@@ -57,9 +57,12 @@ async function start() {
   await pause(300);
   evidence.environment = { distribution: execFileSync(path, ["--version"], { encoding: "utf8" }).trim(), version: context.browser().version(), headless: args.headless, system: `${process.platform} ${process.arch}`, node: process.version };
 }
+/** One page adds an image by its own script after the load. That is a change of content like any other. */
+const complete = (tab) => tab.waitForFunction(() => { const i = document.querySelector("#blob"); return !i || i.naturalWidth; });
 async function open(path, search = "") {
   const tab = await context.newPage();
   await tab.goto(path.startsWith("http") ? path : `https://www.o2.cz/osobni/${path}${search}`, { waitUntil: "load", timeout: 60000 });
+  await complete(tab);
   return tab;
 }
 /** Clicks the icon and returns the panel with a few helpers over the state it shows. */
@@ -100,7 +103,7 @@ async function press(tab) {
       if (test(s)) return s;
       await pause(80);
     } while (Date.now() < end);
-    throw new Product(`${what}: ${s.status}/${s.display} ${s.reason?.code ?? ""} snímky ${s.previews.state} ${Object.values(s.previews.profiles).map((p) => p.state + (p.reason?.code ?? "")).join()} soubory ${s.data?.sections.images.fileSummary.state}`);
+    throw new Product(`${what}: ${s.status}/${s.display} ${s.reason?.code ?? ""} ${s.freshness.areas.join()} soubor blob ${s.data?.sections.images.items.find((i) => i.alt?.value === "l")?.url ?? "-"} požadavek ${s.requestId} snímky ${s.previews.state} ${Object.values(s.previews.profiles).map((p) => p.state + (p.reason?.code ?? "")).join()} soubory ${s.data?.sections.images.fileSummary.state}`);
   };
   return Object.assign(panel, { get, until, ready: () => until((s) => s.display === "current" && s.data.sections.images.fileSummary.state === "ready", "analýza"), shots: (names) => panel.evaluate((n) => api.capture(n), names), lawful: async () => {
     const [bad, count] = [await panel.evaluate(() => states), 0];
@@ -185,7 +188,6 @@ try {
   });
   await check("N01", "velikosti souborů proti známým bajtům, sdílení, důvody", async () => {
     const tab = await open("obrazky");
-    await tab.waitForFunction(() => document.querySelector("#blob").naturalWidth);
     const panel = await press(tab);
     const s = await panel.ready();
     const { files, items } = s.data.sections.images;
@@ -202,6 +204,7 @@ try {
     await panel.lawful();
     // From the cache the size of the file stays, only the transfer is nothing.
     await tab.reload();
+    await complete(tab);
     await panel.evaluate(() => api.refresh());
     const again = await panel.ready();
     const cached = again.data.sections.images.files.find((f) => f.id === file(again, "a").fileId);
@@ -239,6 +242,7 @@ try {
     await panel.until((x) => x.status === "stale", "zastarání po změně šířky");
     // Chrome keeps a loaded file when only the density changes, a new load chooses again.
     await tab.reload();
+    await complete(tab);
     await panel.evaluate(() => api.refresh());
     const s = await panel.ready();
     equal([file(s, "e").bytes, file(s, "d").bytes], [BYTES.two, BYTES.narrow], "varianty");
