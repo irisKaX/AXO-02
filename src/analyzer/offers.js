@@ -489,7 +489,7 @@ function structuredQuantity(offer, specs, byId) {
   return null;
 }
 
-function structuredRecord(ctx, offer, byId) {
+function structuredRecord(ctx, offer, byId, product) {
   // Prices that apply at another time than the snapshot were told apart before.
   const aside = setAside(ctx, offer.id);
   const links = offer.relations.filter(
@@ -516,7 +516,9 @@ function structuredRecord(ctx, offer, byId) {
   // "Data Pas 3 dny – běžná cena na 3 dny": the verified subject of the name is
   // not a statement about the price.
   const subjects = offer.ownership?.state === "present" ? offer.ownership.subjects : [];
-  const subjectNames = Array.isArray(subjects) ? subjects : [];
+  const subjectNames = [...(subjects ?? []), product.fields.name?.[0]?.value].filter(
+    (n) => typeof n === "string",
+  );
   const texts = [
     ...names.map((e) => {
       if (typeof e.value !== "string") return e;
@@ -1118,7 +1120,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
     o.ownership?.state,
     o.ownership?.subjects,
   ])) {
-    const record = structuredRecord(ctx, first, byId);
+    const record = structuredRecord(ctx, first, byId, product);
     record.unit =
       record.quantity ??
       unitOf(

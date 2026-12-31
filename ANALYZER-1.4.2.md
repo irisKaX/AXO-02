@@ -21,7 +21,7 @@ Pravidlo platí pro popis nabídky, část názvu za pomlčkou, text za částko
 
 - **Nová sada** [review19.mjs](tests/issue17/review19.mjs), 67 případů: první část zapsaná a odeslaná před opravou (0f1e461), druhá po ní, před svým prvním spuštěním. Druhá část našla ještě pět chyb, hlavně podmínky v názvu nabídky, ty jsou opravené také. Jeden případ jsem změnil, protože odporoval záměrnému pravidlu z verze 1.0, je to v souboru okomentované.
 - **Cenová sada z #19** na stejných vstupech: správně 254 z 258, 1.4.1 měla 230.
-- **Dřívější sady** #14, #15 a #17 beze změny správně.
+- **Dřívější sady** #14, #15 a #17 i všechny starší testy prošly beze změny očekávání. První podoba opravy byla příliš přísná na názvy nabídek a 14 starších testů neprošlo, upravil jsem pravidlo, ne testy.
 - **Živý web O₂:** nad 540 snímky 90 stránek se neztratila žádná shoda, 342 s daty a 113 s FAQ.
 
 ## Co zůstává

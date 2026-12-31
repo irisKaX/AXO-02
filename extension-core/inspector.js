@@ -4290,7 +4290,7 @@ function unreadIn(value2, own = "", always = false) {
     if (!always && !about2.test(sentence2)) continue;
     let rest = sentence2;
     for (const pattern of harmless) rest = rest.replace(pattern, " ");
-    const strange = rest.split(/[^\p{L}\p{N}₂]+/u).some((w) => w && !neutral2.test(w) && !names2.has(w));
+    const strange = rest.split(/[^\p{L}\p{N}₂]+/u).some((w) => w && !neutral2.test(w) && !names2.has(w) && !(number(w) > 0));
     if (strange) return sentence2.trim();
   }
   return null;
@@ -4303,8 +4303,12 @@ var restrictionIn = (text2) => {
 var narrow = new RegExp("(?<!\\p{L})(?:jen|jenom|pouze|výhradně|výlučně|toliko) (?!(?:za )?\\d|nov|stávající|prvn|(?:pro|v|ve|na|s|se) (?:nov|stávající|prvn|\\d|(?:rámci |balíčku |balíčkem )*o2 spolu|dph)|(?:rámci |balíčku |balíčkem )*o2 spolu|online(?:\\s|$)|samostatně|měsíčně)[^.;!?]*", "u");
 function conditionInName(name, own) {
   if (typeof name !== "string") return null;
-  const part2 = name.split(/\s+[–—-]\s+/u).at(-1);
-  return restrictionIn(name) ?? unreadIn(part2, own, true);
+  const parts = name.split(/\s+[–—-]\s+/u);
+  const part2 = clean(parts.at(-1)).replace(
+    /(?<=(?:^| )cena )(?!se? |pro |při |po |u |ve? |na |bez |jen |pouze )[^()\d]{1,40}(?= za \d)/u,
+    ""
+  );
+  return restrictionIn(name) ?? unreadIn(part2, own, parts.length > 1);
 }
 var conditionIn = (text2, own) => restrictionIn(text2) ?? unreadIn(text2, own);
 var stems = (text2) => text2.split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2 || /\d/u.test(w)).map((w) => /\d/u.test(w) ? w : w.slice(0, 6));
@@ -4777,7 +4781,7 @@ function structuredQuantity(offer, specs, byId) {
     }
   return null;
 }
-function structuredRecord(ctx, offer, byId) {
+function structuredRecord(ctx, offer, byId, product) {
   const aside = setAside(ctx, offer.id);
   const links = offer.relations.filter(
     (r) => r.property === "priceSpecification" && !aside.has(r.to)
@@ -4796,7 +4800,9 @@ function structuredRecord(ctx, offer, byId) {
   const descriptions = get("description").map((e) => [e, undated(ctx, e)]).map(([e, rest]) => [e, remarks(ctx, rest, get("price"))]).filter(([e, rest]) => e === rest || !empty(rest)).map(([, rest]) => rest);
   const read = (key2, convert) => scalar2(ctx, get(key2), convert, ids);
   const subjects3 = offer.ownership?.state === "present" ? offer.ownership.subjects : [];
-  const subjectNames = Array.isArray(subjects3) ? subjects3 : [];
+  const subjectNames = [...subjects3 ?? [], product.fields.name?.[0]?.value].filter(
+    (n) => typeof n === "string"
+  );
   const texts = [
     ...names2.map((e) => {
       if (typeof e.value !== "string") return e;
@@ -5211,7 +5217,7 @@ function compareOffers(ctx, product, offers, sources, byId) {
     o.ownership?.state,
     o.ownership?.subjects
   ])) {
-    const record2 = structuredRecord(ctx, first, byId);
+    const record2 = structuredRecord(ctx, first, byId, product);
     record2.unit = record2.quantity ?? unitOf(
       ...[...record2.names, ...record2.texts].filter((t) => typeof t.value === "string" && !ctx.masked(t.value)).map((t) => t.value),
       product.fields.name?.[0]?.value

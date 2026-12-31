@@ -1,3 +1,4 @@
+import { number } from "./periods.js";
 import { clean } from "./values.js";
 
 // "Platí pouze pro studenty", "o víkendech", "za podmínky převodu čísla": a price
@@ -64,7 +65,7 @@ export function unreadIn(value, own = "", always = false) {
     for (const pattern of harmless) rest = rest.replace(pattern, " ");
     const strange = rest
       .split(/[^\p{L}\p{N}₂]+/u)
-      .some((w) => w && !neutral.test(w) && !names.has(w));
+      .some((w) => w && !neutral.test(w) && !names.has(w) && !(number(w) > 0));
     if (strange) return sentence.trim();
   }
   return null;
@@ -83,8 +84,13 @@ const narrow =
  * "Severka – cena s kódem LETO". Nothing there may stay unread. */
 export function conditionInName(name, own) {
   if (typeof name !== "string") return null;
-  const part = name.split(/\s+[–—-]\s+/u).at(-1);
-  return restrictionIn(name) ?? unreadIn(part, own, true);
+  const parts = name.split(/\s+[–—-]\s+/u);
+  // "Akční cena HBO Max za 0 Kč" names what is reduced. "Linka 50" is only a name.
+  const part = clean(parts.at(-1)).replace(
+    /(?<=(?:^| )cena )(?!se? |pro |při |po |u |ve? |na |bez |jen |pouze )[^()\d]{1,40}(?= za \d)/u,
+    "",
+  );
+  return restrictionIn(name) ?? unreadIn(part, own, parts.length > 1);
 }
 /** A condition in a sentence of a description, of an answer or of the card. */
 export const conditionIn = (text, own) => restrictionIn(text) ?? unreadIn(text, own);
