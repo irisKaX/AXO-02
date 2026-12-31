@@ -4,7 +4,7 @@
   {
    "id": "K00",
    "what": "načtený kód je ten ze zdroje, oprávnění jsou jen activeTab a scripting",
-   "version": "1.2.0-test.1",
+   "version": "1.2.2-test.1",
    "result": "PASS"
   },
   {
@@ -12,7 +12,7 @@
    "what": "ikona → karta → sběr → analýza → výsledek, rozdíl 317 a 324 i s důkazem, shoda, neověřeno",
    "versions": {
     "collector": "1.1.7",
-    "analyzer": "1.4.1",
+    "analyzer": "1.4.2",
     "output": "1.0",
     "ruleset": "1.0",
     "policy": "1.0"
@@ -139,22 +139,52 @@
    "id": "K18",
    "what": "otevřené shadow DOM a skrytý text a cena přeškrtnutá jen stylem: změna se pozná",
    "result": "PASS"
+  },
+  {
+   "id": "K19",
+   "what": "každý vstup sběru se hlídá (#19 S1)",
+   "changes": 15,
+   "result": "PASS"
+  },
+  {
+   "id": "K20",
+   "what": "po změně ceny přestane být výsledek aktuální hned, i na velké stránce (#19 S2)",
+   "times": {
+    "mala": [
+     1,
+     2,
+     2,
+     2
+    ],
+    "velka": [
+     3,
+     1,
+     1,
+     1
+    ]
+   },
+   "result": "PASS"
+  },
+  {
+   "id": "K21",
+   "what": "shoda s daty a rozdíl s FAQ ukážou každý svou částku (#19 UI1)",
+   "result": "PASS"
   }
  ],
  "files": {
   "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
   "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
   "index.html": "677338b6e25373668eb43736aa918eea6cdb53186699e8374c065cb6b3e52ecc",
-  "inspector.js": "a57e1777e339c5db49fb0402ffa8eb6236620c500f388f763bb570095654d04d",
-  "manifest.json": "65725bff8bd2d54d5f0be9ad8e1921ebc6fab34dbb422d48589d145f7fa2da08",
-  "ui.js": "f94c883c6b74a5f557a16850f2e4993480a4d34af615dcc5c499f7427b34d7d2",
-  "watch.js": "e904dc928377b78435015627c7aa40bbb57f96da09ff7022533e4ea059d46374",
+  "inspector.js": "f2b6ba6072437ed27e4ce51601a3343f9dee7dddd3186d55c8a3a4c4e8933f9f",
+  "manifest.json": "dea185604142de2c983f2195c892f03a38c14b8cfee10221e9982d9788f83dcc",
+  "ui.js": "bcec69e862b80809a3e86b76bac3fe1be6f26c85256408baedf28a4ad40606a9",
+  "watch.js": "d52f9d075850c0d28f5a4b0c67985d41a47c9a1eaaf6432750d4e51ec7192b6c",
   "worker.js": "035dde5a2cc3f734e9f0af99dedfbeac095bd9c12892c0b59aa27b452885e1a7"
  },
  "environment": {
   "distribution": "Google Chrome 159.0.8154.112",
   "version": "159.0.8154.112",
-  "path": "/opt/google/chrome/chrome",
+  "path": "/tmp/w/chrome-dl/x/opt/google/chrome/chrome",
   "headless": true,
   "system": "linux x64",
   "node": "v22.24.0"
