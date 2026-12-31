@@ -79,7 +79,7 @@ Zbývající zápisy bez velikosti jsou odložené obrázky, které se ještě n
 
 ### Výkon a paměť
 
-Medián, jádro 1.2.2 → 1.3.1. Kliknutí 3 měření, obnovení 10 měření. [Úplný záznam](tests/issue20/results/perf.json)
+Medián, jádro 1.2.2 → 1.3.1. Měřeno v testovacím Chromiu 159 bez okna, ne v běžném Google Chrome. Kliknutí 3 měření, obnovení 10 měření. [Úplný záznam](tests/issue20/results/perf.json)
 
 | Vstup | Kliknutí až výsledek | Obnovení až potvrzení | Paměť panelu po 20 obnoveních |
 |---|---|---|---|
