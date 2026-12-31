@@ -1,0 +1,7245 @@
+{
+  "started": "2026-12-31T10:44:08.772Z",
+  "browser": "159.0.8154.58",
+  "views": [
+    {
+      "page": "bezdratovy-internet",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:40.226Z",
+      "sha256": "6ce5ecf0fe96ed189623394100912c63a39bc478b984b5ef68b264efc2627c8a",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          11,
+          11
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 22,
+          "collapsed/outside/full": 5
+        },
+        "ld": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "prices": [
+          27,
+          27,
+          22
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 22
+    },
+    {
+      "page": "bezdratovy-internet",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:40.407Z",
+      "sha256": "41cb73ae9917bf4df0c1b112879cd256eee5130971157957eadda561ed8c4d9e",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          11,
+          10
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 22,
+          "collapsed/outside/full": 5
+        },
+        "ld": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "prices": [
+          27,
+          27,
+          22
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 22
+    },
+    {
+      "page": "chytra-zarizeni",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:13.845Z",
+      "sha256": "c8a28747b66f5001070df70fd6ff0d9cf61a93bf54314db284bd41f183fa7321",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          9,
+          9
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 8,
+          "collapsed/outside/full": 2
+        },
+        "ld": [
+          3,
+          2,
+          2,
+          3
+        ],
+        "prices": [
+          10,
+          10,
+          8
+        ],
+        "absent": [],
+        "ldDiff": [
+          {
+            "change": 1,
+            "urls": 0,
+            "masked": 1,
+            "strings": 1,
+            "other": 0,
+            "space": 0,
+            "encoding": 1
+          }
+        ],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": true,
+      "reported": 8
+    },
+    {
+      "page": "chytra-zarizeni",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:15.013Z",
+      "sha256": "4d90d640f74d7cb2db5b7021bce423eea1ce23d924a04af027934880fcd242eb",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          9,
+          8
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 8,
+          "collapsed/outside/full": 2
+        },
+        "ld": [
+          3,
+          2,
+          2,
+          3
+        ],
+        "prices": [
+          10,
+          10,
+          8
+        ],
+        "absent": [],
+        "ldDiff": [
+          {
+            "change": 1,
+            "urls": 0,
+            "masked": 1,
+            "strings": 1,
+            "other": 0,
+            "space": 0,
+            "encoding": 1
+          }
+        ],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": true,
+      "reported": 8
+    },
+    {
+      "page": "copilot",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:51.490Z",
+      "sha256": "910c48104fd8d1b86b7c048b5beaefbfb258d936eb83f9d7a4f13d84df274893",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          11,
+          11
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 3
+        },
+        "ld": [
+          4,
+          3,
+          3,
+          4
+        ],
+        "prices": [
+          3,
+          3,
+          3
+        ],
+        "absent": [],
+        "ldDiff": [
+          {
+            "change": 1,
+            "urls": 1,
+            "masked": 1,
+            "strings": 1,
+            "other": 0,
+            "space": 0,
+            "encoding": 1
+          }
+        ],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": true,
+      "reported": 3
+    },
+    {
+      "page": "copilot",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:52.734Z",
+      "sha256": "78abf0ac71e0e68cb86c863b39806a01d97926c571b9ad3824c534c2b55d3157",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          11,
+          10
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 3
+        },
+        "ld": [
+          4,
+          3,
+          3,
+          4
+        ],
+        "prices": [
+          3,
+          3,
+          3
+        ],
+        "absent": [],
+        "ldDiff": [
+          {
+            "change": 1,
+            "urls": 1,
+            "masked": 1,
+            "strings": 1,
+            "other": 0,
+            "space": 0,
+            "encoding": 1
+          }
+        ],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": true,
+      "reported": 3
+    },
+    {
+      "page": "datamanie",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:47.047Z",
+      "sha256": "5f1681ac329e2ad0332bca9a855af29e5235370682d762f426b76090884b621b",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          10,
+          10
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "in-viewport/equal/none": 1,
+          "offscreen/equal/none": 17,
+          "collapsed/outside/full": 3
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          21,
+          21,
+          18
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 18
+    },
+    {
+      "page": "datamanie",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:47.798Z",
+      "sha256": "7e2fa3834e83898590a12875d464efdebb17717528d63ef594b810829d989c96",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          10,
+          9
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "in-viewport/equal/none": 1,
+          "offscreen/equal/none": 17,
+          "collapsed/outside/full": 3
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          21,
+          21,
+          18
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 18
+    },
+    {
+      "page": "firmy-5g",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:46:13.773Z",
+      "sha256": "9ef0a8b5f476488c467ab4b0e05dbcebd83c3616bc8732ea827b1423f141dd65",
+      "audit": {
+        "og": [
+          7,
+          7
+        ],
+        "cta": [
+          13,
+          13
+        ],
+        "ctaDiff": [],
+        "buckets": {},
+        "ld": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "prices": [
+          0,
+          0,
+          0
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 0
+    },
+    {
+      "page": "firmy-5g",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:46:13.154Z",
+      "sha256": "d3a1a4c413cef708d1ba911ecc8d51aaad057597b313b0df18663b9d5c0b7a24",
+      "audit": {
+        "og": [
+          7,
+          7
+        ],
+        "cta": [
+          13,
+          12
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {},
+        "ld": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "prices": [
+          0,
+          0,
+          0
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 0
+    },
+    {
+      "page": "firmy-roaming-kanada",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:46:04.258Z",
+      "sha256": "c6666e121e134ebb587cdd3360d4121d495cd56f7070c9fa8f7e44261259e2cf",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          10,
+          10
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 6,
+          "offscreen/different/none": 7,
+          "collapsed/outside/full": 25
+        },
+        "ld": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "prices": [
+          38,
+          38,
+          6
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 13
+    },
+    {
+      "page": "firmy-roaming-kanada",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:46:04.273Z",
+      "sha256": "d1661cec8a705b0bae104a822fb3ed75aaf59e5ebd964c47ddc32de840eec5d1",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          10,
+          9
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 6,
+          "offscreen/different/none": 7,
+          "collapsed/outside/full": 25
+        },
+        "ld": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "prices": [
+          38,
+          38,
+          6
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 13
+    },
+    {
+      "page": "firmy-tarify",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:07.622Z",
+      "sha256": "5d5658991c43eaffbdd828bce020b6e59449ea3b7a33f66bd3ca964cb4803b75",
+      "audit": {
+        "og": [
+          7,
+          7
+        ],
+        "cta": [
+          13,
+          13
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 11
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          11,
+          11,
+          11
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 11
+    },
+    {
+      "page": "firmy-tarify",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:07.902Z",
+      "sha256": "28c0c1b561c6dd5dc97b2812db82791f84a59f5897ce1aabe95b181123d5b5c7",
+      "audit": {
+        "og": [
+          7,
+          7
+        ],
+        "cta": [
+          13,
+          12
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 7,
+          "offscreen/outside/none": 4
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          11,
+          11,
+          7
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 7
+    },
+    {
+      "page": "hbo-max",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:26.469Z",
+      "sha256": "0240fac2a2884c58f225745b2b8eb5eb40593b6eaa83f2066f22eb9c94e4a69e",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          11,
+          11
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "in-viewport/equal/none": 1,
+          "offscreen/equal/none": 8,
+          "collapsed/outside/full": 3
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          12,
+          12,
+          9
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 9
+    },
+    {
+      "page": "hbo-max",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:25.603Z",
+      "sha256": "f5ab4dadf9ddf6cadb0173b1d34fc4db1d67d1ccdbc1318f586f824da57152d5",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          11,
+          10
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "in-viewport/equal/none": 1,
+          "offscreen/equal/none": 8,
+          "collapsed/outside/full": 3
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          12,
+          12,
+          9
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 9
+    },
+    {
+      "page": "internet-na-cesty",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:58.057Z",
+      "sha256": "7d985aa6daa301cc93b82136ae3c019b1b4d6f0b933a52203a51a7affc6258f7",
+      "audit": {
+        "og": [
+          7,
+          7
+        ],
+        "cta": [
+          14,
+          14
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 6,
+          "offscreen/different/none": 2,
+          "collapsed/outside/full": 4
+        },
+        "ld": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "prices": [
+          12,
+          12,
+          6
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 8
+    },
+    {
+      "page": "internet-na-cesty",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:57.735Z",
+      "sha256": "78e99bb7208d7459aac2f42af9f34c43fe2fe4deb122532f5332e9b947b9b20c",
+      "audit": {
+        "og": [
+          7,
+          7
+        ],
+        "cta": [
+          14,
+          13
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 6,
+          "offscreen/different/none": 2,
+          "collapsed/outside/full": 4
+        },
+        "ld": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "prices": [
+          12,
+          12,
+          6
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 8
+    },
+    {
+      "page": "internet-olomouc",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:56.249Z",
+      "sha256": "6ba51040bb34b4b90f041493545f03b5273b63be23110fa51e1526bcc6b6bbfc",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          11,
+          11
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 5
+        },
+        "ld": [
+          6,
+          5,
+          5,
+          6
+        ],
+        "prices": [
+          5,
+          5,
+          5
+        ],
+        "absent": [],
+        "ldDiff": [
+          {
+            "change": 1,
+            "urls": 1,
+            "masked": 1,
+            "strings": 1,
+            "other": 0,
+            "space": 0,
+            "encoding": 1
+          }
+        ],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": true,
+      "reported": 5
+    },
+    {
+      "page": "internet-olomouc",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:56.353Z",
+      "sha256": "fda1ce43f971c46ab1d05530dffa5eefb624096f03a33bcbfeb5efd6b52286c6",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          11,
+          10
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 5
+        },
+        "ld": [
+          6,
+          5,
+          5,
+          6
+        ],
+        "prices": [
+          5,
+          5,
+          5
+        ],
+        "absent": [],
+        "ldDiff": [
+          {
+            "change": 1,
+            "urls": 1,
+            "masked": 1,
+            "strings": 1,
+            "other": 0,
+            "space": 0,
+            "encoding": 1
+          }
+        ],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": true,
+      "reported": 5
+    },
+    {
+      "page": "machine-tarify",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:04.757Z",
+      "sha256": "695e5d03817e3f20a24b6fb3c02e8173580bec3401a77cd05a9ba27a4e2d0d4f",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          14,
+          14
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 8,
+          "collapsed/outside/full": 13
+        },
+        "ld": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "prices": [
+          21,
+          21,
+          8
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 8
+    },
+    {
+      "page": "machine-tarify",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:05.904Z",
+      "sha256": "15dec93540a4bffadbffda5d69432dc11042cdb7a60b38a3dd0b2b8f8ffc076d",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          14,
+          13
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 8,
+          "collapsed/outside/full": 13
+        },
+        "ld": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "prices": [
+          21,
+          21,
+          8
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 8
+    },
+    {
+      "page": "mobilni-tarify",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:36.745Z",
+      "sha256": "d444019057c7a8506bb48fadb9a9edf0ae1b2e52633b0b39180a98df8083151e",
+      "audit": {
+        "og": [
+          7,
+          7
+        ],
+        "cta": [
+          13,
+          13
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 23,
+          "collapsed/outside/full": 9
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          32,
+          32,
+          23
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 23
+    },
+    {
+      "page": "mobilni-tarify",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:37.492Z",
+      "sha256": "e36d8ee54833f2ecaeac9261d8a8145205bf41dd8a0e88a82a4742afdd6f890e",
+      "audit": {
+        "og": [
+          7,
+          7
+        ],
+        "cta": [
+          13,
+          12
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 23,
+          "collapsed/outside/full": 9
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          32,
+          32,
+          23
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 23
+    },
+    {
+      "page": "office-365",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:38.863Z",
+      "sha256": "8dbfd97240344cc5eb7a50d8a0aef2de25b9935e7a4a46374ca88c5a16b4e83d",
+      "audit": {
+        "og": [
+          7,
+          7
+        ],
+        "cta": [
+          15,
+          15
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 3
+        },
+        "ld": [
+          4,
+          3,
+          3,
+          4
+        ],
+        "prices": [
+          3,
+          3,
+          3
+        ],
+        "absent": [],
+        "ldDiff": [
+          {
+            "change": 2,
+            "urls": 1,
+            "masked": 2,
+            "strings": 2,
+            "other": 0,
+            "space": 0,
+            "encoding": 2
+          }
+        ],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": true,
+      "reported": 3
+    },
+    {
+      "page": "office-365",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:38.682Z",
+      "sha256": "b3791f11d739e3850eaf9de76c071875f4f05ea5466e7089cac5eaad23d5f2b0",
+      "audit": {
+        "og": [
+          7,
+          7
+        ],
+        "cta": [
+          16,
+          15
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 3
+        },
+        "ld": [
+          4,
+          3,
+          3,
+          4
+        ],
+        "prices": [
+          3,
+          3,
+          3
+        ],
+        "absent": [],
+        "ldDiff": [
+          {
+            "change": 2,
+            "urls": 1,
+            "masked": 2,
+            "strings": 2,
+            "other": 0,
+            "space": 0,
+            "encoding": 2
+          }
+        ],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": true,
+      "reported": 3
+    },
+    {
+      "page": "oneplay",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:28.112Z",
+      "sha256": "493b5909072fdd91af3c5a75bb2f9a80efbc92b364bd74eaefaa4c8a3ba25362",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          12,
+          12
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 21,
+          "collapsed/outside/full": 25
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          46,
+          46,
+          21
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": [
+          {
+            "amount": 199,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "komfort",
+            "slot": 2,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_DECLARATION"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "INFO",
+                "ANNOUNCED_PRICE"
+              ]
+            ]
+          },
+          {
+            "amount": 399,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 3,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "BASE_MATCH"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "INFO",
+                "ANNOUNCED_PRICE"
+              ]
+            ]
+          },
+          {
+            "amount": 349,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 3,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "UNKNOWN",
+                "UNCERTAIN_VALIDITY"
+              ]
+            ]
+          },
+          {
+            "amount": 599,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 5,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "BASE_MATCH"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "INFO",
+                "ANNOUNCED_PRICE"
+              ]
+            ]
+          },
+          {
+            "amount": 499,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 5,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "UNKNOWN",
+                "UNCERTAIN_VALIDITY"
+              ]
+            ]
+          },
+          {
+            "amount": 799,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 7,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "BASE_MATCH"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "INFO",
+                "ANNOUNCED_PRICE"
+              ]
+            ]
+          },
+          {
+            "amount": 699,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 7,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "UNKNOWN",
+                "UNCERTAIN_VALIDITY"
+              ]
+            ]
+          },
+          {
+            "amount": 399,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "table",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "INFO",
+                "ANNOUNCED_PRICE"
+              ]
+            ]
+          },
+          {
+            "amount": 349,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "table",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "UNKNOWN",
+                "UNCERTAIN_VALIDITY"
+              ]
+            ]
+          },
+          {
+            "amount": 599,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "table",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "INFO",
+                "ANNOUNCED_PRICE"
+              ]
+            ]
+          },
+          {
+            "amount": 499,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "table",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "UNKNOWN",
+                "UNCERTAIN_VALIDITY"
+              ]
+            ]
+          },
+          {
+            "amount": 799,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "table",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "INFO",
+                "ANNOUNCED_PRICE"
+              ]
+            ]
+          },
+          {
+            "amount": 699,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "table",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "UNKNOWN",
+                "UNCERTAIN_VALIDITY"
+              ]
+            ]
+          },
+          {
+            "amount": 199,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 199,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 399,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 599,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 799,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 349,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 499,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 699,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 199,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 399,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 399,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 599,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 799,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          }
+        ]
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 21
+    },
+    {
+      "page": "oneplay",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:28.202Z",
+      "sha256": "d1897cf3ae8d799af1c19085a7cbfd12d1b67e1d9c2384f83eaaa7528d85cfd5",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          12,
+          11
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 11,
+          "offscreen/equal/partial": 3,
+          "clipped/outside/full": 6,
+          "offscreen/outside/none": 1,
+          "collapsed/outside/full": 25
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          46,
+          46,
+          14
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": [
+          {
+            "amount": 199,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "komfort",
+            "slot": 2,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_DECLARATION"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "INFO",
+                "ANNOUNCED_PRICE"
+              ]
+            ]
+          },
+          {
+            "amount": 399,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 3,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "BASE_MATCH"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "INFO",
+                "ANNOUNCED_PRICE"
+              ]
+            ]
+          },
+          {
+            "amount": 349,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 3,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "UNKNOWN",
+                "UNCERTAIN_VALIDITY"
+              ]
+            ]
+          },
+          {
+            "amount": 599,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 5,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "BASE_MATCH"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "INFO",
+                "ANNOUNCED_PRICE"
+              ]
+            ]
+          },
+          {
+            "amount": 499,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 5,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "UNKNOWN",
+                "UNCERTAIN_VALIDITY"
+              ]
+            ]
+          },
+          {
+            "amount": 799,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 7,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "BASE_MATCH"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "INFO",
+                "ANNOUNCED_PRICE"
+              ]
+            ]
+          },
+          {
+            "amount": 699,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 7,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "UNKNOWN",
+                "UNAVAILABLE_HTML"
+              ],
+              [
+                "structured",
+                "PASS",
+                "OFFER_MATCH"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "UNKNOWN",
+                "UNCERTAIN_VALIDITY"
+              ]
+            ]
+          },
+          {
+            "amount": 399,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "partial",
+            "status": "READ",
+            "role": "current",
+            "kind": "table",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "INFO",
+                "ANNOUNCED_PRICE"
+              ]
+            ]
+          },
+          {
+            "amount": 349,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": true,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": false,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "clipped",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 599,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "partial",
+            "status": "READ",
+            "role": "current",
+            "kind": "table",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "INFO",
+                "ANNOUNCED_PRICE"
+              ]
+            ]
+          },
+          {
+            "amount": 499,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": true,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": false,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "clipped",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 799,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "partial",
+            "status": "READ",
+            "role": "current",
+            "kind": "table",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "PASS",
+                "STATED_PRICE"
+              ],
+              [
+                "faq",
+                "INFO",
+                "ANNOUNCED_PRICE"
+              ]
+            ]
+          },
+          {
+            "amount": 699,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": true,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": false,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "clipped",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 199,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 199,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 399,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 599,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 799,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 349,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 499,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 699,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 199,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 399,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 399,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": true,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": false,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 599,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 799,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          }
+        ]
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 14
+    },
+    {
+      "page": "oneplay-pruvodce",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:46:06.274Z",
+      "sha256": "f36f2ed88d6bc3e62f8b7d265d15d50baa22d125954dc3efba9184fc4d7a51fe",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          9,
+          9
+        ],
+        "ctaDiff": [],
+        "buckets": {},
+        "ld": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "prices": [
+          0,
+          0,
+          0
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 0
+    },
+    {
+      "page": "oneplay-pruvodce",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:46:07.591Z",
+      "sha256": "24069cd8d03f358054f9c1dfd5e31551d468e4b9f4cdd64315efeea2e78733a7",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          9,
+          8
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {},
+        "ld": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "prices": [
+          0,
+          0,
+          0
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 0
+    },
+    {
+      "page": "oneplay-sport",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:48.958Z",
+      "sha256": "149f3f5f219a64a7a35c0b4fde8f1dd59183365ff7662f6247dffd27779068cf",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          10,
+          10
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "in-viewport/equal/none": 1,
+          "offscreen/equal/none": 4,
+          "collapsed/outside/full": 5
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          10,
+          10,
+          5
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 5
+    },
+    {
+      "page": "oneplay-sport",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:48.829Z",
+      "sha256": "291957f9090032f97a5dc1f3c1d9f29abaac5ad9744c2991cde2a0faf566e4e7",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          10,
+          9
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "in-viewport/equal/none": 1,
+          "offscreen/equal/none": 4,
+          "collapsed/outside/full": 5
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          10,
+          10,
+          5
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 5
+    },
+    {
+      "page": "optika",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:55.956Z",
+      "sha256": "8bf335803a17c8df9d7da05bf1b20e7b8bd34f63727587b8067515ae7fb0341d",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          11,
+          11
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 20,
+          "collapsed/outside/full": 2
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          22,
+          22,
+          20
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 20
+    },
+    {
+      "page": "optika",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:44:57.055Z",
+      "sha256": "e7109146b9d08995bbb699f0e71e80acc1cd202d3b3c6e272628916acfc88e3e",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          11,
+          10
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 20,
+          "collapsed/outside/full": 2
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          22,
+          22,
+          20
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 20
+    },
+    {
+      "page": "predplacena-karta",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:42.433Z",
+      "sha256": "90a35c18d0c1e49900fb8bd848495405b9d95b22533d971ae07376e738bb37b7",
+      "audit": {
+        "og": [
+          7,
+          7
+        ],
+        "cta": [
+          12,
+          12
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 6,
+          "offscreen/different/none": 2,
+          "collapsed/outside/full": 42
+        },
+        "ld": [
+          4,
+          3,
+          3,
+          4
+        ],
+        "prices": [
+          50,
+          50,
+          6
+        ],
+        "absent": [],
+        "ldDiff": [
+          {
+            "change": 1,
+            "urls": 1,
+            "masked": 1,
+            "strings": 1,
+            "other": 0,
+            "space": 0,
+            "encoding": 1
+          }
+        ],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": true,
+      "reported": 8
+    },
+    {
+      "page": "predplacena-karta",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:43.609Z",
+      "sha256": "e4e68b5a8884d33f52c54327ab0b4541220f694bcf0ad107c52acbb842f946be",
+      "audit": {
+        "og": [
+          7,
+          7
+        ],
+        "cta": [
+          12,
+          11
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 6,
+          "offscreen/different/none": 2,
+          "collapsed/outside/full": 42
+        },
+        "ld": [
+          4,
+          3,
+          3,
+          4
+        ],
+        "prices": [
+          50,
+          50,
+          6
+        ],
+        "absent": [],
+        "ldDiff": [
+          {
+            "change": 1,
+            "urls": 1,
+            "masked": 1,
+            "strings": 1,
+            "other": 0,
+            "space": 0,
+            "encoding": 1
+          }
+        ],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": true,
+      "reported": 8
+    },
+    {
+      "page": "pro-mlade",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:23.493Z",
+      "sha256": "bcc10972ede56f1273ab41057ecacb97d291dc4abbd5ff9b96bda23b274e8488",
+      "audit": {
+        "og": [
+          7,
+          7
+        ],
+        "cta": [
+          15,
+          15
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "in-viewport/equal/none": 1,
+          "offscreen/equal/none": 8
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          9,
+          9,
+          9
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 9
+    },
+    {
+      "page": "pro-mlade",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:24.700Z",
+      "sha256": "f08c58ed4ba2a03ac54ed4eefec5ef5945b67bf3febaabfbbe23b7b10384a701",
+      "audit": {
+        "og": [
+          7,
+          7
+        ],
+        "cta": [
+          15,
+          14
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "in-viewport/equal/none": 1,
+          "offscreen/equal/none": 8
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          9,
+          9,
+          9
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 9
+    },
+    {
+      "page": "roaming-japonsko",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:58.870Z",
+      "sha256": "528945a2940c7f5b7f416cb82bbc62f9d738bacd010ba01e5415714754706980",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          9,
+          9
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 5,
+          "offscreen/different/none": 3,
+          "collapsed/outside/full": 5
+        },
+        "ld": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "prices": [
+          13,
+          13,
+          5
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 8
+    },
+    {
+      "page": "roaming-japonsko",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:46:00.373Z",
+      "sha256": "d72121f288cdf8b6d11845a826481ab974a0b7c9dcef42f7912bc10f98a465ed",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          9,
+          8
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 5,
+          "offscreen/different/none": 3,
+          "collapsed/outside/full": 5
+        },
+        "ld": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "prices": [
+          13,
+          13,
+          5
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 8
+    },
+    {
+      "page": "roaming-svycarsko",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:46:13.692Z",
+      "sha256": "5258d0fa3726ed5defa6f8f4db639327901df3bee5b8f665107a6660dc7368d0",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          9,
+          9
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 4,
+          "offscreen/different/none": 4,
+          "collapsed/outside/full": 5
+        },
+        "ld": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "prices": [
+          13,
+          13,
+          4
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 8
+    },
+    {
+      "page": "roaming-svycarsko",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:46:15.046Z",
+      "sha256": "0a0b45aff522c4cd621b820ff1969a46c1839e4ea3e5e159e8b472618766c7f5",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          9,
+          8
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 4,
+          "offscreen/different/none": 4,
+          "collapsed/outside/full": 5
+        },
+        "ld": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "prices": [
+          13,
+          13,
+          4
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 8
+    },
+    {
+      "page": "smart-tv",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:22.238Z",
+      "sha256": "9f7c9d02329fd01f85f22798543691786672d1bb36cc9d4caba55e71d5492bee",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          14,
+          14
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 13,
+          "offscreen/outside/none": 1,
+          "hidden/outside/none": 1,
+          "collapsed/outside/full": 3
+        },
+        "ld": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "prices": [
+          18,
+          18,
+          13
+        ],
+        "absent": [
+          "smart-tv.11",
+          "smart-tv.13",
+          "smart-tv.15"
+        ],
+        "ldDiff": [],
+        "details": [
+          {
+            "amount": 109,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "UNASSIGNED",
+            "role": "mention",
+            "kind": "text",
+            "reason": "MISSING_PRODUCT_NAME",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 9140,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 136,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "instalment",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 17960,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "65",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "previous",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 12940,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "65",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "promotional",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 199,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "komfort",
+            "slot": 8,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 399,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 9,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 349,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 9,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 599,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 11,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 499,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 11,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 799,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 13,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 699,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 13,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          }
+        ]
+      },
+      "before": [
+        [
+          "smart-tv.3",
+          "unknown",
+          "MISSING_PRODUCT_NAME"
+        ],
+        [
+          "smart-tv.7",
+          "lost",
+          "NOT_FOUND"
+        ],
+        [
+          "smart-tv.8",
+          "lost",
+          "NOT_FOUND"
+        ]
+      ],
+      "after": [
+        [
+          "smart-tv.3",
+          "unknown",
+          "MISSING_PRODUCT_NAME"
+        ],
+        [
+          "smart-tv.7",
+          "lost",
+          "NOT_FOUND"
+        ],
+        [
+          "smart-tv.8",
+          "lost",
+          "NOT_FOUND"
+        ]
+      ],
+      "redaction": false,
+      "reported": 13
+    },
+    {
+      "page": "smart-tv",
+      "view": "desktop",
+      "phase": "after5s",
+      "utc": "2026-12-31T10:45:28.287Z",
+      "sha256": "d36b3c702544fe26815bb71a4891fbce6389efcf236233921002b665a2d0d547",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          14,
+          14
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 17,
+          "offscreen/outside/none": 4,
+          "collapsed/outside/full": 3
+        },
+        "ld": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "prices": [
+          24,
+          24,
+          17
+        ],
+        "absent": [
+          "smart-tv.11",
+          "smart-tv.13",
+          "smart-tv.15"
+        ],
+        "ldDiff": [],
+        "details": [
+          {
+            "amount": 109,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "UNASSIGNED",
+            "role": "mention",
+            "kind": "text",
+            "reason": "MISSING_PRODUCT_NAME",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 9140,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 136,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "instalment",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 109,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "instalment",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 1000,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 17960,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "65",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "previous",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 12940,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "65",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "promotional",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 199,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "65",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "instalment",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 1000,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "65",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 199,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "komfort",
+            "slot": 14,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 399,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 15,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 349,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 15,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 599,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 17,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 499,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 17,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 799,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 19,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 699,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 19,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          }
+        ]
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 17
+    },
+    {
+      "page": "smart-tv",
+      "view": "desktop",
+      "phase": "scroll65",
+      "utc": "2026-12-31T10:45:30.664Z",
+      "sha256": "64b0c6680a8b577964e9df8fbd94c8e6bbb71585b99faf23aadcac2e3d7374c0",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          14,
+          14
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 8,
+          "in-viewport/equal/none": 9,
+          "in-viewport/outside/none": 4,
+          "collapsed/outside/full": 3
+        },
+        "ld": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "prices": [
+          24,
+          24,
+          17
+        ],
+        "absent": [
+          "smart-tv.11",
+          "smart-tv.13",
+          "smart-tv.15"
+        ],
+        "ldDiff": [],
+        "details": [
+          {
+            "amount": 109,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "UNASSIGNED",
+            "role": "mention",
+            "kind": "text",
+            "reason": "MISSING_PRODUCT_NAME",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 9140,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 136,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "status": "READ",
+            "role": "instalment",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 109,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "status": "READ",
+            "role": "instalment",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 1000,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 17960,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "65",
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "status": "READ",
+            "role": "previous",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 12940,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "65",
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "status": "READ",
+            "role": "promotional",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 199,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "65",
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "status": "READ",
+            "role": "instalment",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 1000,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "65",
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 199,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "komfort",
+            "slot": 14,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 399,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 15,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 349,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 15,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 599,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 17,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 499,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 17,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 799,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 19,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 699,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 19,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          }
+        ]
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 17
+    },
+    {
+      "page": "smart-tv",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:22.283Z",
+      "sha256": "86abc3d677cca1a04609883fb7b94a032098ec2a0511dd0318ad78646d86a8de",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          14,
+          13
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 11,
+          "offscreen/outside/none": 4,
+          "hidden/outside/none": 1,
+          "collapsed/outside/full": 3
+        },
+        "ld": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "prices": [
+          19,
+          19,
+          11
+        ],
+        "absent": [
+          "smart-tv.11",
+          "smart-tv.13",
+          "smart-tv.15"
+        ],
+        "ldDiff": [],
+        "details": [
+          {
+            "amount": 109,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "UNASSIGNED",
+            "role": "mention",
+            "kind": "text",
+            "reason": "MISSING_PRODUCT_NAME",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 9140,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 136,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "instalment",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 17960,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 12940,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 199,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "hidden",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 199,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "komfort",
+            "slot": 9,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 399,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 10,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 349,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 10,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 599,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 12,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 499,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 12,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 799,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 14,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 699,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 14,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          }
+        ]
+      },
+      "before": [
+        [
+          "smart-tv.3",
+          "unknown",
+          "MISSING_PRODUCT_NAME"
+        ]
+      ],
+      "after": [
+        [
+          "smart-tv.3",
+          "unknown",
+          "MISSING_PRODUCT_NAME"
+        ]
+      ],
+      "redaction": false,
+      "reported": 11
+    },
+    {
+      "page": "smart-tv",
+      "view": "mobile",
+      "phase": "after5s",
+      "utc": "2026-12-31T10:45:28.335Z",
+      "sha256": "841d7f8fd17161c5473eb66f8028005639d7f0726108fb916d429d4ddf9877bb",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          14,
+          13
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 13,
+          "offscreen/outside/none": 8,
+          "collapsed/outside/full": 3
+        },
+        "ld": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "prices": [
+          24,
+          24,
+          13
+        ],
+        "absent": [
+          "smart-tv.11",
+          "smart-tv.13",
+          "smart-tv.15"
+        ],
+        "ldDiff": [],
+        "details": [
+          {
+            "amount": 109,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "UNASSIGNED",
+            "role": "mention",
+            "kind": "text",
+            "reason": "MISSING_PRODUCT_NAME",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 9140,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 136,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "instalment",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 109,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "instalment",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 1000,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 17960,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 12940,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 199,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 1000,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 199,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "komfort",
+            "slot": 14,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 399,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 15,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 349,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 15,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 599,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 17,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 499,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 17,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 799,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 19,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 699,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 19,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          }
+        ]
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 13
+    },
+    {
+      "page": "smart-tv",
+      "view": "mobile",
+      "phase": "scroll65",
+      "utc": "2026-12-31T10:45:30.694Z",
+      "sha256": "0dba0b8d6b8a8f5b4c9e5526a7d367d36ab663e64dc802edc1ae47d24ef4eb8f",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          14,
+          13
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 8,
+          "in-viewport/equal/none": 5,
+          "in-viewport/outside/none": 8,
+          "collapsed/outside/full": 3
+        },
+        "ld": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "prices": [
+          24,
+          24,
+          13
+        ],
+        "absent": [
+          "smart-tv.11",
+          "smart-tv.13",
+          "smart-tv.15"
+        ],
+        "ldDiff": [],
+        "details": [
+          {
+            "amount": 109,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "UNASSIGNED",
+            "role": "mention",
+            "kind": "text",
+            "reason": "MISSING_PRODUCT_NAME",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 9140,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 136,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "status": "READ",
+            "role": "instalment",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 109,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "status": "READ",
+            "role": "instalment",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 1000,
+            "owner": "50",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "50",
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "status": "READ",
+            "role": "one-time",
+            "kind": "block",
+            "reason": "VISIBLE_PRICE",
+            "current": false,
+            "placed": true,
+            "comparisons": []
+          },
+          {
+            "amount": 17960,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 12940,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 199,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 1000,
+            "owner": "65",
+            "term": true,
+            "advance": true,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": true,
+            "customer": true,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": true,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "in-viewport",
+            "clip": "none",
+            "placed": false
+          },
+          {
+            "amount": 199,
+            "owner": "komfort",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "komfort",
+            "slot": 14,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 399,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 15,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 349,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 15,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 599,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 17,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 499,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 17,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 799,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 19,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 699,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": false,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": "other",
+            "slot": 19,
+            "visibility": "offscreen",
+            "clip": "none",
+            "status": "READ",
+            "role": "current",
+            "kind": "card",
+            "reason": "VISIBLE_PRICE",
+            "current": true,
+            "placed": true,
+            "comparisons": [
+              [
+                "structured",
+                "UNKNOWN",
+                "NO_CONFIRMED_COUNTERPART"
+              ]
+            ]
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": false,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          },
+          {
+            "amount": 1000,
+            "owner": "-",
+            "term": true,
+            "advance": false,
+            "customer": false,
+            "clipped": false,
+            "ariaHidden": true,
+            "carousel": false,
+            "visualParent": false,
+            "inWidth": true,
+            "visible": true,
+            "name": null,
+            "slot": null,
+            "visibility": "collapsed",
+            "clip": "full",
+            "placed": false
+          }
+        ]
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 13
+    },
+    {
+      "page": "tarif-14gb",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:47.629Z",
+      "sha256": "5278267a78b553b615d18640d0b95f3b00a5fbedbebfe32464adf5df5c099dd4",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          11,
+          11
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "in-viewport/equal/none": 1,
+          "offscreen/equal/none": 6,
+          "offscreen/different/none": 2
+        },
+        "ld": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "prices": [
+          9,
+          9,
+          7
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 9
+    },
+    {
+      "page": "tarif-14gb",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:47.858Z",
+      "sha256": "e48e94ea2d0ff8d2f2c62ab4163bf8a81351a1e5c5b3b6f2077eafe180304e70",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          11,
+          10
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "in-viewport/equal/none": 2,
+          "offscreen/equal/none": 5,
+          "offscreen/different/none": 2
+        },
+        "ld": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "prices": [
+          9,
+          9,
+          7
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 9
+    },
+    {
+      "page": "tarif-pro-seniory",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:32.678Z",
+      "sha256": "1bb826f132cdad1efca232cf7e2ab5a392b718c078fdd18caf3a979707360b18",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          11,
+          11
+        ],
+        "ctaDiff": [],
+        "buckets": {
+          "offscreen/equal/none": 1
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          1,
+          1,
+          1
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 1
+    },
+    {
+      "page": "tarif-pro-seniory",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:45:33.781Z",
+      "sha256": "851b45e3ea38f60e33c6d1c3a19fb68e6fde1feda29ef313b027d03cfe9743a3",
+      "audit": {
+        "og": [
+          6,
+          6
+        ],
+        "cta": [
+          11,
+          10
+        ],
+        "ctaDiff": [
+          {
+            "kind": "button",
+            "exact": false,
+            "element": true,
+            "button": true,
+            "role": false,
+            "empty": false,
+            "visible": true,
+            "compact": false,
+            "words": false,
+            "content": true,
+            "aria": false,
+            "masked": false,
+            "menu": true,
+            "svg": true,
+            "digits": false
+          }
+        ],
+        "buckets": {
+          "offscreen/equal/none": 1
+        },
+        "ld": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "prices": [
+          1,
+          1,
+          1
+        ],
+        "absent": [],
+        "ldDiff": [],
+        "details": []
+      },
+      "before": [],
+      "after": [],
+      "redaction": false,
+      "reported": 1
+    }
+  ],
+  "blocked": []
+}
