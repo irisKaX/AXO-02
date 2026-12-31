@@ -1,10 +1,10 @@
 {
- "from": "AXO-1.3.0-test.1.zip",
+ "from": "AXO-1.3.1-test.1.zip",
  "checks": [
   {
    "id": "K00",
    "what": "načtený kód je ten ze zdroje, oprávnění jsou jen activeTab a scripting",
-   "version": "1.3.0-test.1",
+   "version": "1.3.1-test.1",
    "result": "PASS"
   },
   {
@@ -12,7 +12,7 @@
    "what": "ikona → karta → sběr → analýza → výsledek, rozdíl 317 a 324 i s důkazem, shoda, neověřeno",
    "versions": {
     "collector": "1.1.7",
-    "analyzer": "1.4.1",
+    "analyzer": "1.4.2",
     "output": "1.0",
     "ruleset": "1.0",
     "policy": "1.0"
@@ -139,18 +139,48 @@
    "id": "K18",
    "what": "otevřené shadow DOM a skrytý text a cena přeškrtnutá jen stylem: změna se pozná",
    "result": "PASS"
+  },
+  {
+   "id": "K19",
+   "what": "každý vstup sběru se hlídá (#19 S1)",
+   "changes": 15,
+   "result": "PASS"
+  },
+  {
+   "id": "K20",
+   "what": "po změně ceny přestane být výsledek aktuální hned, i na velké stránce (#19 S2)",
+   "times": {
+    "mala": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "velka": [
+     2,
+     2,
+     2,
+     2
+    ]
+   },
+   "result": "PASS"
+  },
+  {
+   "id": "K21",
+   "what": "shoda s daty a rozdíl s FAQ ukážou každý svou částku (#19 UI1)",
+   "result": "PASS"
   }
  ],
- "zipSha256": "494b949add900780891c4f7a9ca7d29b571efefb54218e8515eea67b5ad7b8b7",
+ "zipSha256": "e419f09c30d4e6faccbb05386ad81de41864ae6a73aa5bbf5989927ebcc16429",
  "files": {
   "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
   "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
   "index.html": "11d8b71e8229cb16f2dc77626dfdefc3a18662006c7b86d96ca6c99026b8448a",
-  "inspector.js": "eba63286edbb2c736cd3b5f7a7bbf3058871dea67c45de4c986895c3a6298352",
-  "manifest.json": "564fc0944c60214998f2e205b0a2bd5895216ff302375d9299c39430fc5021df",
+  "inspector.js": "164685989160819c5f73e3c219695fccd108619963f419f232b551e98f52e9be",
+  "manifest.json": "4aeb6f5dd3be29297dbb50a0bc1f4216d565766945bf000510528b43c44a7b71",
   "signals.js": "b6a8d668e8cc10d83f3087af5bc6db6b25b65dd193b446cac0b588f64e53ad3a",
-  "ui.js": "244688196e39469bac93c8a3eb5c777b23387b84906f57249d373c94f0c2cb94",
-  "watch.js": "76734894f3c637db4220d29dde4a75c464d0b87c23181de939ff926cdba9a29b",
+  "ui.js": "02a276de473cee9a2b98ce66911a565a94ee875a770a02874b1ce33c38e10c2b",
+  "watch.js": "51704c9e4430931f53607ac6ffcfb7dbc31add2a7b1fd3a03a2f10882473b4f2",
   "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
  },
  "environment": {

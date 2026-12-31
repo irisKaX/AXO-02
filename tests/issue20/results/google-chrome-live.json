@@ -1,5 +1,5 @@
 {
- "from": "AXO-1.3.0-test.1-snimky.zip",
+ "from": "AXO-1.3.1-test.1-snimky.zip",
  "checks": [
   {
    "id": "L01",
@@ -76,8 +76,8 @@
       1440,
       9957
      ],
-     "bytes": 4992633,
-     "durationMs": 11261,
+     "bytes": 4991644,
+     "durationMs": 7039,
      "measured": {
       "innerWidth": 1440,
       "innerHeight": 810,
@@ -95,8 +95,8 @@
       768,
       14441
      ],
-     "bytes": 4099151,
-     "durationMs": 8520,
+     "bytes": 4098131,
+     "durationMs": 8006,
      "measured": {
       "innerWidth": 768,
       "innerHeight": 1024,
@@ -114,8 +114,8 @@
       390,
       15016
      ],
-     "bytes": 2748189,
-     "durationMs": 8202,
+     "bytes": 2747803,
+     "durationMs": 7464,
      "measured": {
       "innerWidth": 390,
       "innerHeight": 844,
@@ -134,7 +134,7 @@
     []
    ],
    "result": "PASS",
-   "ms": 49598
+   "ms": 42545
   },
   {
    "id": "L01",
@@ -212,8 +212,8 @@
       1440,
       7933
      ],
-     "bytes": 4252781,
-     "durationMs": 9618,
+     "bytes": 4238335,
+     "durationMs": 5871,
      "measured": {
       "innerWidth": 1440,
       "innerHeight": 810,
@@ -231,8 +231,8 @@
       768,
       11658
      ],
-     "bytes": 3107984,
-     "durationMs": 8290,
+     "bytes": 3105149,
+     "durationMs": 7197,
      "measured": {
       "innerWidth": 768,
       "innerHeight": 1024,
@@ -250,8 +250,8 @@
       390,
       11371
      ],
-     "bytes": 1851396,
-     "durationMs": 6804,
+     "bytes": 1841234,
+     "durationMs": 6099,
      "measured": {
       "innerWidth": 390,
       "innerHeight": 844,
@@ -270,7 +270,7 @@
     []
    ],
    "result": "PASS",
-   "ms": 47335
+   "ms": 37135
   },
   {
    "id": "L01",
@@ -348,8 +348,8 @@
       1440,
       9720
      ],
-     "bytes": 4539583,
-     "durationMs": 7283,
+     "bytes": 4500217,
+     "durationMs": 6256,
      "measured": {
       "innerWidth": 1440,
       "innerHeight": 810,
@@ -359,7 +359,9 @@
       "pageHeight": 9720,
       "coarsePointer": false
      },
-     "limits": []
+     "limits": [
+      "CONTENT_CHANGED"
+     ]
     },
     "tablet": {
      "state": "ready",
@@ -367,8 +369,8 @@
       768,
       15046
      ],
-     "bytes": 4463220,
-     "durationMs": 10876,
+     "bytes": 4469789,
+     "durationMs": 9949,
      "measured": {
       "innerWidth": 768,
       "innerHeight": 1024,
@@ -387,7 +389,7 @@
       17135
      ],
      "bytes": 3182453,
-     "durationMs": 9234,
+     "durationMs": 8364,
      "measured": {
       "innerWidth": 390,
       "innerHeight": 844,
@@ -406,19 +408,19 @@
     []
    ],
    "result": "PASS",
-   "ms": 43381
+   "ms": 40007
   }
  ],
- "zipSha256": "cb830aeb4ea3ea00b46e92c5fb3099d6982d8f27e27695092c7de7b0e664cef3",
+ "zipSha256": "1c47b3d174f463dd1cff1ddd1c8bdc72e00c4fcb90732de152cdc561e25851b9",
  "files": {
   "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
   "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
   "index.html": "11d8b71e8229cb16f2dc77626dfdefc3a18662006c7b86d96ca6c99026b8448a",
-  "inspector.js": "eba63286edbb2c736cd3b5f7a7bbf3058871dea67c45de4c986895c3a6298352",
-  "manifest.json": "84037895457797beffb2fb6e53642dddc2d3af8f6ec334e8458d17a316a18e75",
+  "inspector.js": "164685989160819c5f73e3c219695fccd108619963f419f232b551e98f52e9be",
+  "manifest.json": "739677f1065c1b02e5ff43fb97d0c12579601dce97e25c4d647db67cb3227c88",
   "signals.js": "b6a8d668e8cc10d83f3087af5bc6db6b25b65dd193b446cac0b588f64e53ad3a",
-  "ui.js": "244688196e39469bac93c8a3eb5c777b23387b84906f57249d373c94f0c2cb94",
-  "watch.js": "76734894f3c637db4220d29dde4a75c464d0b87c23181de939ff926cdba9a29b",
+  "ui.js": "02a276de473cee9a2b98ce66911a565a94ee875a770a02874b1ce33c38e10c2b",
+  "watch.js": "51704c9e4430931f53607ac6ffcfb7dbc31add2a7b1fd3a03a2f10882473b4f2",
   "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
  },
  "environment": {
@@ -428,5 +430,6 @@
   "system": "linux x64",
   "node": "v22.24.0"
  },
- "code": 0
+ "code": 0,
+ "note": "Mobilní tarify v samostatném běhu: první běh ukončil časový limit spouštěcího příkazu během snímání."
 }
