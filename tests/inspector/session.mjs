@@ -112,6 +112,32 @@ test("a change nobody has examined yet ends the confirmation at once", async () 
   await pause(60);
   assert.equal(w.last().display, "outdated");
 });
+test("the end of a declared validity ends the confirmation, also after a sleep of the computer", async () => {
+  const w = world();
+  const at = new Date(Date.now() + 3600e3).toISOString();
+  w.collect = async () => {
+    const s = structuredClone(snapshot);
+    s.time = new Date().toISOString();
+    for (const b of s.blocks) b.raw = b.raw.replace('"price":"324"', `"validThrough":"${at}","price":"324"`);
+    return [{ result: s, documentId: "D1" }];
+  };
+  await w.inspector.start();
+  await pause();
+  assert.equal(w.last().display, "current");
+  const { now } = Date;
+  try {
+    // No timer has run, the page only answers late.
+    Date.now = () => now() + 7200e3;
+    w.port.onMessage.fire({ type: "same" });
+    assert.deepEqual([w.last().status, w.last().display, w.last().reason.code], ["stale", "outdated", "VALIDITY_CHANGED"]);
+  } finally {
+    Date.now = now;
+  }
+  await w.inspector.refresh();
+  await pause();
+  assert.equal(w.last().display, "current");
+  w.inspector.stop();
+});
 test("a tab that Chrome discarded, before and during the watch", async () => {
   const w = world();
   await w.inspector.start();

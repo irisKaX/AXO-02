@@ -68,6 +68,7 @@ export function web() {
       "/osobni/presah": () => ({ body: doc(VIEW + "<style>body{margin:0}#w{width:1100px;height:100px;background:rgb(200,0,0)}</style>", "<div id=w></div><p>Text</p>") }),
       "/osobni/kratka": () => ({ body: doc(VIEW, "<h1>Krátká</h1>") }),
       "/osobni/hlavicky": () => ({ body: doc("", "<h1>Hlavičky</h1>"), headers: { "x-robots-tag": ["googlebot: nofollow", "noindex"], link: '<https://www.o2.cz/osobni/z-hlavicky>; rel="canonical"', "set-cookie": "relace=1; Path=/" } }),
+      "/osobni/termin": () => ({ body: doc("", "<h1>Termín</h1>"), headers: { "cache-control": "no-store", "x-robots-tag": "unavailable_after: " + new Date(Date.now() + 4000).toISOString() } }),
       "/osobni/bez-hlavicek": () => ({ body: doc("", "<h1>Bez hlaviček</h1>") }),
       "/osobni/dvojce": () => { const n = turn("dvojce"); return { headers: { "cache-control": "no-store" }, body: doc(`<link rel=canonical href="/osobni/dvojce-${n}">`, `<h1>Dvojče ${n}</h1><img src="/i/${n % 2 ? "jedna" : "dve"}.png" alt="">`) }; },
       "/osobni/podruhe-ven": () => (turn("ven") === 1 ? { headers: { "cache-control": "no-store" }, body: doc("", "<h1>Poprvé</h1>") } : { status: 302, headers: { location: "https://www.example.com/jinam", "cache-control": "no-store" } }),

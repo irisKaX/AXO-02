@@ -2,6 +2,9 @@
 // the same injection. It remembers what the page looked like and tells the
 // inspector that something changed, and in which area. No text, address or amount
 // ever leaves the page this way.
+import { visibility } from "../collector/visibility.js";
+import { uniqueId } from "../collector/dom.js";
+
 (() => {
   const KEY = "__axoWatch1";
   const world = globalThis;
@@ -62,6 +65,36 @@
       for (const el of root.querySelectorAll("*")) if (el.shadowRoot) found.push(el.shadowRoot);
     return found;
   }
+  // Whether a customer sees a price is decided by the Collector's own rules: a price
+  // may fade out, move under another layer or get clipped without a changed word.
+  function judge(all) {
+    const ids = new Map(all.map((el, i) => [el, i + 1]));
+    const controlled = new Map();
+    for (const el of all) {
+      const tokens = el.getAttribute("aria-controls");
+      const expanded = el.getAttribute("aria-expanded");
+      if (!tokens?.trim() || expanded === null) continue;
+      for (const token of tokens.trim().split(/\s+/)) {
+        const target = uniqueId(el, token);
+        if (target)
+          controlled.set(target, [
+            ...(controlled.get(target) ?? []),
+            { el, nodeId: ids.get(el), expanded: expanded === "true" },
+          ]);
+      }
+    }
+    const layout = visibility({
+      entries: all.map((el) => ({ el })),
+      id: (el) => ids.get(el) ?? null,
+      controlled,
+    });
+    return (el) => {
+      const v = layout.inspect(el);
+      const [x, , w] = v.rect;
+      return [v.collapsed, v.hidden, v.clip, v.occlusion, x < -1 || x + w > innerWidth + 1].join();
+    };
+  }
+  const shows = { checkOpacity: true, checkVisibilityCSS: true, contentVisibilityAuto: true };
   function look() {
     const parts = {
       metadata: [document.title],
@@ -74,7 +107,9 @@
       visibility: [],
       files: [],
     };
-    for (const root of roots()) {
+    const places = roots();
+    const seen = judge(places.flatMap((root) => [...root.querySelectorAll("*")]));
+    for (const root of places) {
       for (const e of root.querySelectorAll("*")) {
         if (JSON_LD(e)) {
           parts.structuredData.push(e.textContent);
@@ -104,12 +139,13 @@
         const text = steady(n.data, n.parentElement);
         if (!text) continue;
         parts.text.push(text);
+        parts.visibility.push(n.parentElement?.checkVisibility?.(shows) ?? "");
         if (/\d/.test(text) || /Kč|CZK|€/.test(text)) {
           if (
             /Kč|CZK|€/.test(text) ||
             /Kč|CZK|€/.test(n.parentElement?.parentElement?.textContent.slice(0, 400) ?? "")
           )
-            parts.prices.push(text, struck(n.parentElement));
+            parts.prices.push(text, struck(n.parentElement), seen(n.parentElement));
         }
       }
       const shown = root === document ? document.body : root.host;
@@ -150,7 +186,7 @@
       if (!noise.test(name)) return target.getAttribute(name) !== record.oldValue;
       // A class may strike or hide a price at once, an animation far from it may not.
       return (
-        /^(?:class|style)$/.test(name) && /\d\s*(?:Kč|CZK|€)/.test(e.textContent.slice(0, 2000))
+        /^(?:class|style)$/.test(name) && /\d\s*(?:Kč|CZK|€)/.test(e.textContent.slice(0, 20000))
       );
     };
     const observer = new MutationObserver((records) => touched(records.some(matters)));
@@ -235,6 +271,9 @@
     });
     for (const event of ["popstate", "hashchange", "resize"])
       addEventListener(event, () => touched());
+    // A fade that ended, a switch that shows other prices without any attribute.
+    for (const event of ["transitionend", "animationend", "change", "toggle"])
+      addEventListener(event, () => touched(false), { capture: true, passive: true });
     world.navigation?.addEventListener?.("currententrychange", () => touched());
     return {
       remember() {

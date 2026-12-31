@@ -7,7 +7,7 @@ import { compareBasis } from "./basis.js";
 import { conflict } from "./comparison.js";
 import { mergePeriods, period, periodRelation } from "./periods.js";
 import { clean as fold, decimal, nameKey } from "./values.js";
-import { conditionIn, conditionInName, mentioned } from "./restrictions.js";
+import { conditionIn, conditionInName, conditionsOfCard, mentioned, says } from "./restrictions.js";
 import { incomparable, sameUnit, taxOf, unitOf, withoutGift, withoutUnits } from "./terms.js";
 const clean = fold;
 
@@ -826,6 +826,8 @@ function split(list, side) {
     ? ` Liší se v údajích: ${differ.map((k) => axisNames[k]).join(", ")}. Rozhodlo by, kdyby je uváděla i ${side}.`
     : ` Ve svých podmínkách se neliší. Rozhodlo by jejich vlastní označení.`;
 }
+const onlyCard = (words) =>
+  `Karta omezuje cenu („${words.slice(0, 80)}“), deklarace to neuvádí. Rozhodlo by stejné omezení v datech.`;
 const limitedTo = (words) =>
   `Deklarace omezuje nabídku („${words.trim().slice(0, 80)}“), karta to neuvádí. Rozhodlo by stejné omezení na kartě.`;
 function unpaired(html, sd, matched, reverse) {
@@ -844,6 +846,7 @@ function unpaired(html, sd, matched, reverse) {
         quoted(sd.texts.map((t) => t.value)) +
         ". Rozhodlo by stejné určení na kartě.",
     );
+  else if (sd.cardCondition) parts.push(onlyCard(sd.cardCondition));
   else if (sd.restriction && sd.eligibility !== "eligible") parts.push(limitedTo(sd.restriction));
   else if (sd.eligibility !== "eligible")
     parts.push("Deklarovaná nabídka má nejasný údaj o ceně, roli nebo podmínkách.");
@@ -1116,6 +1119,15 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   );
   const html = sources.map((s) => htmlRecord(ctx, s, oldPrices, shared, boxed));
   const structured = [];
+  const { cardId } = sources[0]?.offer ?? {};
+  const boxes = new Set(sources.filter((s) => s.offer.cardId === cardId).map((s) => s.offer.boxId));
+  const cardConditions = conditionsOfCard(
+    ctx,
+    cardId,
+    [product.fields.name?.[0]?.value, ...sources.map((s) => s.offer.name)]
+      .filter((n) => typeof n === "string")
+      .join(" "),
+  ).filter((c) => !c.boxId || boxes.has(c.boxId));
   for (const [first, ...copies] of repeated(offers, byId, (o) => [
     o.ownership?.state,
     o.ownership?.subjects,
@@ -1142,6 +1154,20 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         if (form === conditionIn) record.restricted = record.eligibility === "eligible";
         if (record.eligibility === "eligible") record.eligibility = "unknown";
       }
+    }
+    // The other way round: the card has a condition that the declaration does not state.
+    const stated = record.texts.map((t) => t.value);
+    const alone = cardConditions.find((c) => !says(stated, c.text));
+    if (alone && record.eligibility === "eligible") {
+      record.cardCondition = alone.text;
+      record.restricted = true;
+      record.eligibility = "unknown";
+      record.ids.push(
+        ctx.evidence(alone.row.occurrenceId.split(":")[0], alone.row, {
+          field: "value",
+          excerpt: alone.row.value,
+        }),
+      );
     }
     // The same declaration twice is one declaration with more evidence.
     if (copies.length) {
@@ -1191,7 +1217,9 @@ export function compareOffers(ctx, product, offers, sources, byId) {
       for (const r of valid) if (once(r)) elsewhere.add(r);
   // An offer "pouze pro studenty" is no candidate for a card that does not say so,
   // when the same terms are declared without any restriction.
-  const free = valid.filter((r) => !elsewhere.has(r) && !r.restriction);
+  const free = valid.filter(
+    (r) => !elsewhere.has(r) && !r.restricted && (!r.restriction || r.eligibility === "eligible"),
+  );
   const restricted = new Set(
     valid.filter((r) => r.restricted && !elsewhere.has(r) && free.some((f) => sameTerms(r, f))),
   );
@@ -1281,7 +1309,11 @@ export function compareOffers(ctx, product, offers, sources, byId) {
           : elsewhere.has(sd)
             ? ["UNKNOWN", "DIFFERENT_SUBJECT", bars.DIFFERENT_SUBJECT]
             : restricted.has(sd)
-              ? ["UNKNOWN", "UNCERTAIN_OFFER", limitedTo(sd.restriction)]
+              ? [
+                  "UNKNOWN",
+                  "UNCERTAIN_OFFER",
+                  sd.cardCondition ? onlyCard(sd.cardCondition) : limitedTo(sd.restriction),
+                ]
               : verdict(
                   ctx,
                   key,

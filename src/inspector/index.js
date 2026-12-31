@@ -31,6 +31,20 @@ export const tabFromAddress = (hash = globalThis.location?.hash ?? "") =>
 const seal = (address) => privacy().seal({ blocks: [], meta: [], links: [{ raw: address, url: address }] }).links[0].url;
 const bare = (address) => address.split("#")[0];
 const WITHOUT_COOKIES = { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" };
+// The moments at which a verdict may change although the page does not. Every source
+// of such a moment belongs into this one list.
+const momentsOf = (report, data) => [report.scope?.nextMoment, ...robotsMoments(data)];
+// "unavailable_after" in the page and in the headers that were checked later. A term that
+// ran out between the reading and now is still in the list, so nothing slips through.
+const robotsMoments = ({ sections: { robots } }) =>
+  [...(robots.items ?? []), ...(robots.headers?.robots ?? [])].flatMap((d) =>
+    d.rules.filter((r) => r.until && !r.expired).map((r) => r.until),
+  );
+const firstOf = (moments) => {
+  const known = moments.map((m) => (m ? Date.parse(m) : NaN)).filter(Number.isFinite);
+  return known.length ? Math.min(...known) : Infinity;
+};
+
 const stamp = () => new Date().toISOString();
 const within = (promise, ms) => {
   let timer;
@@ -50,7 +64,8 @@ export function createInspector({
     sequence = 0,
     stopped = false,
     port = null,
-    waiting = 0;
+    waiting = 0,
+    alarm = 0;
   // Everything that belongs to the shown result. Never mixed with the next one.
   let held = null;
   let last = { status: "idle" };
@@ -79,9 +94,21 @@ export function createInspector({
     held.freshness = { ...after, checkedAt: next.checkedAt ?? held.freshness.checkedAt };
     if (!same(before, after)) publish(held);
   }
-  const confirm = () => freshness({ state: "current", checkedAt: stamp() });
+  const confirm = () => overdue() || freshness({ state: "current", checkedAt: stamp() });
   const doubt = (reason) => freshness({ state: "unknown", reason });
 
+  // "Platí do 31. 1.": the result was right for its time and that time is over. The
+  // clock of the computer decides, a timer may sleep together with it.
+  function overdue() {
+    if (!held || held.status === "stale" || Date.now() < held.until) return false;
+    outdate("VALIDITY_CHANGED");
+    return true;
+  }
+  function guard() {
+    clearTimeout(alarm);
+    if (!held || !Number.isFinite(held.until) || overdue()) return;
+    alarm = setTimeout(guard, Math.min(held.until - Date.now(), 30000));
+  }
   /** The page went on. `keep`: the data still describe the same page and may stay, marked. */
   function outdate(reason, areas = [], keep = true) {
     if (!held) return;
@@ -112,6 +139,7 @@ export function createInspector({
   }
   function close() {
     clearTimeout(waiting);
+    clearTimeout(alarm);
     const old = port;
     port = null;
     try {
@@ -266,6 +294,7 @@ export function createInspector({
         },
         identity: { ...identityOf(report), chromeDocumentId: frame.documentId ?? null },
         versions: versionsOf(report),
+        until: firstOf(momentsOf(report, data)),
         freshness: {
           state: "unknown",
           reason: "CHECKING",
@@ -276,6 +305,7 @@ export function createInspector({
       };
       publish(held);
       listen(mine);
+      guard();
       measureFiles(mine);
     } catch (error) {
       if (!current()) return;
@@ -306,12 +336,14 @@ export function createInspector({
 
   /** Asks the server for the same public address once more, only when the user wants it. */
   async function checkHeaders() {
-    if (!state.can.checkHeaders || !held?.data) return;
+    if (!state.can.checkHeaders || !held?.data || overdue()) return;
     const mine = run;
     const set = (headers) => {
       if (mine !== run || !held?.data || stopped) return;
-      held = { ...held, data: withHeaders(held.data, headers) };
+      const data = withHeaders(held.data, headers);
+      held = { ...held, data, until: Math.min(held.until, firstOf(robotsMoments(data))) };
       publish(held);
+      guard();
     };
     set(notObserved("CHECKING"));
     const control = new AbortController();
@@ -345,7 +377,7 @@ export function createInspector({
   }
 
   async function checkFreshness() {
-    if (stopped || !held) return;
+    if (stopped || !held || overdue()) return;
     if (port) ask({ type: "check" });
     else await lost(run);
   }

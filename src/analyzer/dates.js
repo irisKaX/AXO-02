@@ -4,7 +4,33 @@
 const iso =
   /^((?!0000)\d{4}-\d{2}-\d{2})(?:T([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d)(?:\.(\d{1,3}))?)?(Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00)))?$/u;
 
-export function parseDate(value) {
+// Every date that an analysis has read. A day that begins or ends later may change
+// a verdict, although nothing on the page does. Better one moment too many.
+let known = null;
+export const forgetDates = (next = new Map()) => (known = next);
+const remember = (date) => {
+  if (date) known?.set(date.normalized, date);
+  return date;
+};
+export const parseDate = (value) => remember(read(value));
+/** The first moment after `time` at which some date begins or ends, or null. */
+export function nextMoment(time) {
+  const now = Date.parse(time);
+  if (!Number.isFinite(now)) return null;
+  const all = [...(known?.values() ?? [])].flatMap(({ day, ms }) =>
+    // The time of the snapshot is one of them and limits nothing.
+    day ? [midnight(ms), midnight(ms + 864e5)] : ms === now ? [] : [ms, ms + 1],
+  );
+  const next = Math.min(...all.filter((ms) => ms > now));
+  return Number.isFinite(next) ? new Date(next).toISOString() : null;
+}
+// The day key of a date is its midnight in UTC. Prague is one or two hours ahead.
+const midnight = (key) => {
+  const day = Number(new Date(key).toISOString().slice(0, 10).replaceAll("-", ""));
+  return [key - 72e5, key - 36e5].find((ms) => pragueDay(ms) === day) ?? key;
+};
+
+function read(value) {
   if (typeof value !== "string") return null;
   const match = iso.exec(value);
   if (!match) return null;

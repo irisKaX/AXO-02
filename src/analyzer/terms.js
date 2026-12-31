@@ -128,8 +128,11 @@ export function incomparable(visible, declared) {
 
 // A gift beside the terms of a price: "samostatně, bonus do 31. 12.".
 const gift = /[,;·|(+]\s*(?:a |\+ ?)?(?:bonus|dárek|dárk)\p{L}*[^,;·|)]*\)?/gu;
+// "K objednávce přidáme dárek zdarma." is a sentence about the gift.
+const giftSentence =
+  /(?:^|(?<=[.!;]))\s*[^.!;]*(?<!\p{L})(?:přidáme|získáte|dostanete|obdržíte)(?!\p{L})[^.!;]*(?:bonus|dárek|dárk)[^.!;]*(?:[.!;]|$)/gu;
 export function withoutGift(text) {
-  const rest = text.replace(gift, " ").trim();
+  const rest = text.replace(gift, " ").replace(giftSentence, " ").trim();
   return /\p{L}/u.test(rest) ? rest : text;
 }
 

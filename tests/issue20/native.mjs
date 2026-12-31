@@ -306,6 +306,38 @@ try {
     equal([(await panel.get()).status, (await panel.get()).display], ["done", "current"], "nepodstatná změna");
     return { times };
   });
+  await check("N10", "termín unavailable_after uplyne při otevřeném panelu, ve stránce i v hlavičce (#23)", async () => {
+    const out = {};
+    for (const [what, page] of [["stránka", "kratka"], ["hlavička", "termin"]]) {
+      const tab = await open(page);
+      let end = await tab.evaluate((own) => {
+        const at = Date.now() + 7000, m = document.createElement("meta");
+        [m.name, m.content] = ["robots", "unavailable_after: " + new Date(at).toISOString()];
+        if (own) document.head.append(m);
+        return own && at;
+      }, page === "kratka");
+      const panel = await press(tab);
+      await panel.ready();
+      await panel.evaluate(() => api.checkHeaders());
+      const before = await panel.get();
+      equal([before.data.sections.robots.signal.code, before.display], ["ALLOWED", "current"], what + " před koncem");
+      end ||= Date.parse(before.data.sections.robots.headers.robots[0].rules[0].until);
+      const s = await panel.until((x) => x.status === "stale", what + " po konci", 9000);
+      const late = Date.parse(s.freshness.since) - end;
+      equal([s.reason.code, s.display, s.can.checkHeaders], ["VALIDITY_CHANGED", "outdated", false], what);
+      expect(late >= 0 && late < 1000, `${what}: ${late} ms`);
+      out[what] = late;
+      if (page === "kratka") {
+        await panel.evaluate(() => api.refresh());
+        await panel.ready();
+        await panel.evaluate(() => api.checkHeaders());
+        const again = (await panel.get()).data.sections.robots.signal;
+        equal([again.code, again.color], ["EXPIRED", "red"], "po obnovení");
+      }
+      await panel.lawful();
+    }
+    return { lateMs: out };
+  });
   await check("N06", "dvě karty se stejnou adresou a různým obsahem", async () => {
     const [a, b] = [await open("dvojce"), await open("dvojce")];
     const [pa, pb] = [await press(a), await press(b)];

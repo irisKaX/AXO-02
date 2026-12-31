@@ -1,4 +1,6 @@
+import { linesOf } from "./answers.js";
 import { number } from "./periods.js";
+import { undated } from "./stated-validity.js";
 import { clean } from "./values.js";
 
 // "Platí pouze pro studenty", "o víkendech", "za podmínky převodu čísla": a price
@@ -14,7 +16,7 @@ const known = (text) => restriction.exec(text)?.[0] ?? null;
 // is one of these. Any other sentence is a condition nobody has read, and an amount
 // with such a condition neither confirms nor contradicts the price of a card.
 const about =
-  /(?<!\p{L})(?:(?:ne)?plat(?:í|it|n\p{L}+)|cen(?:a|y|u|ou|ě|ách|ami)|sazb\p{L}*|nabídk\p{L}*|akc[ei]|jen|jenom|pouze|výhradně|výlučně|toliko|podmín\p{L}*|podmíněn\p{L}*|vyhrazen\p{L}*|kromě|vyjma|s výjimkou|nutn\p{L}*|vyžad\p{L}*|slev(?:a|y|u|ou|ě)|držitel\p{L}*|student\p{L}*|senio\p{L}*|důchod\p{L}*|člen\p{L}*|zaměstnan\p{L}*|průkaz\p{L}*|kartou|kód\p{L}*|kup[oó]n\p{L}*|voucher\p{L}*|isic|ztp)(?!\p{L})/u;
+  /(?<!\p{L})(?:(?:ne)?plat(?:í|it|n(?!ost)\p{L}+)|v platnosti|cen(?:a|y|u|ou|ě|ách|ami)|sazb\p{L}*|nabídk\p{L}*|akc[ei]|jen|jenom|pouze|výhradně|výlučně|toliko|podmín\p{L}*|podmíněn\p{L}*|vyhrazen\p{L}*|kromě|vyjma|s výjimkou|nutn\p{L}*|vyžad\p{L}*|slev(?:a|y|u|ou|ě)|držitel\p{L}*|student\p{L}*|senio\p{L}*|důchod\p{L}*|člen\p{L}*|zaměstnan\p{L}*|průkaz\p{L}*|kartou|kód\p{L}*|kup[oó]n\p{L}*|voucher\p{L}*|isic|ztp)(?!\p{L})/u;
 const neutral = new RegExp(
   "^(?:" +
     [
@@ -40,6 +42,10 @@ const neutral = new RegExp(
 // "Jen 299 Kč" boasts, "cena zahrnuje …" lists the contents, "při objednání" at the
 // end is the time of the order.
 const harmless = [
+  // "Bezpečnější internet díky O2 Security v ceně" and how a prepaid card is paid.
+  /^.*(?<!\p{L})v ceně(?: při objednávce online)?$/gu,
+  /^tarif (?:jen|pouze) online$/gu,
+  /(?<!\p{L})zón\p{L}* platnosti(?!\p{L})/gu,
   // Another tariff that is only mentioned: whose offer it is gets decided elsewhere.
   /(?<!\p{L})při přechodu (?:z|ze|na) tarifu .*$/gu,
   /(?<!\p{L})(?:je )?zahrnut\p{L}* v ceně.*$/gu,
@@ -60,9 +66,11 @@ export function unreadIn(value, own = "", always = false) {
   if (typeof value !== "string") return null;
   const names = new Set(clean(own).split(/[^\p{L}\p{N}]+/u));
   for (const sentence of sentences(clean(value))) {
-    if (!always && !about.test(sentence)) continue;
-    let rest = sentence;
+    let rest = sentence.replace(/(?:platíte,? )?jen když používáte.*$/u, " ");
     for (const pattern of harmless) rest = rest.replace(pattern, " ");
+    // "Náramek pro seniory" in the card of the "Tarif pro seniory" says nothing new.
+    const topic = rest.replace(/[\p{L}\p{N}]+/gu, (w) => (names.has(w) ? " " : w));
+    if (!always && !about.test(topic)) continue;
     const strange = rest
       .split(/[^\p{L}\p{N}₂]+/u)
       .some((w) => w && !neutral.test(w) && !names.has(w) && !(number(w) > 0));
@@ -78,7 +86,7 @@ export const restrictionIn = (text) => {
   return known(t) ?? (narrow.exec(t)?.[0] || null);
 };
 const narrow =
-  /(?<!\p{L})(?:jen|jenom|pouze|výhradně|výlučně|toliko) (?!(?:za )?\d|nov|stávající|prvn|(?:pro|v|ve|na|s|se) (?:nov|stávající|prvn|\d|(?:rámci |balíčku |balíčkem )*o2 spolu|dph)|(?:rámci |balíčku |balíčkem )*o2 spolu|online(?:\s|$)|samostatně|měsíčně)[^.;!?]*/u;
+  /(?<!\p{L})(?:jen|jenom|pouze|výhradně|výlučně|toliko) (?!(?:za )?\d|když používáte|nov|stávající|prvn|(?:pro|v|ve|na|s|se) (?:nov|stávající|prvn|\d|(?:rámci |balíčku |balíčkem )*o2 spolu|dph)|(?:rámci |balíčku |balíčkem )*o2 spolu|online(?:\s|$)|samostatně|měsíčně)[^.;!?]*/u;
 
 /** The same for the name of an offer. Behind the dash it says what the amount is:
  * "Severka – cena s kódem LETO". Nothing there may stay unread. */
@@ -93,13 +101,71 @@ export function conditionInName(name, own) {
   return restrictionIn(name) ?? unreadIn(part, own, parts.length > 1);
 }
 /** A condition in a sentence of a description, of an answer or of the card. */
-export const conditionIn = (text, own) => restrictionIn(text) ?? unreadIn(text, own);
+export const conditionIn = (text, own) =>
+  typeof text === "string" && step.test(clean(text))
+    ? null
+    : (restrictionIn(text) ?? unreadIn(text, own));
+// "Zadejte svůj e-mail, kam dostanete podmínky." is a step of every order, "Zadejte
+// slevový kód" is a condition. One sentence only.
+const step =
+  /^(?:zadejte|vyplňte|vyberte|potvrďte|klikněte|otevřete|zaplaťte)(?!\p{L})(?![^.;!?]*(?<!\p{L})(?:jen|jenom|pouze|kód|slev|cen|kup[oó]n|voucher|průkaz|isic|student|senio|člen|zaměstnan|inkas))[^.;!?]*[.!]?$/u;
 
 const stems = (text) =>
   text
     .split(/[^\p{L}\p{N}]+/u)
     .filter((w) => w.length > 2 || /\d/u.test(w))
     .map((w) => (/\d/u.test(w) ? w : w.slice(0, 6)));
+// "Neplatí pro studenty" has the words of "platí pro studenty" and says the opposite.
+const denies =
+  /(?<!\p{L})(?:ne(?:plat|vzt|lze|ní|jsou|bud|můž|zís)\p{L}*|kromě|vyjma|s výjimkou)(?!\p{L})/u;
+const sameSense = (a, b) => denies.test(clean(a)) === denies.test(clean(b));
+// "Pouze pro studenty" and "Cena platí pouze pro studenty" are one condition.
+const essence = (wanted) => {
+  const t = clean(wanted);
+  const words = t.split(/[^\p{L}\p{N}₂]+/u).filter((w) => /\d/u.test(w) || !neutral.test(w));
+  const found = stems(words.join(" "));
+  return found.length ? found : stems(t);
+};
+/** Do these texts state the condition too? */
+export const says = (texts, wanted) =>
+  texts.some((t) => {
+    if (typeof t !== "string") return false;
+    return linesOf(t).some(({ text }) => {
+      const words = new Set(stems(clean(text)));
+      return (
+        conditionIn(text) && sameSense(text, wanted) && essence(wanted).every((w) => words.has(w))
+      );
+    });
+  });
+
+// A card states its conditions like a declaration does: "Pouze pro držitele průkazu
+// ISIC" below the amount makes it another price than the general one. Every text of
+// the card counts, folded ones too. A text inside the box of another price is about
+// that price, and a list glued together is read by its items.
+const inlineTags = /^(?:a|abbr|b|em|i|mark|small|span|strong|sub|sup|u)$/;
+export function conditionsOfCard(ctx, cardId, own) {
+  if (!cardId || !ctx.proofs?.byCard) return [];
+  const cache = (ctx.proofs.conditions ??= new Map());
+  const key = cardId + " " + own;
+  if (cache.has(key)) return cache.get(key);
+  const rows = ctx.proofs.byCard.get(cardId) ?? [];
+  const tag = (id) => ctx.raw.nodes[ctx.byOccurrence.get(id)?.nodeId]?.tag ?? "";
+  const whole = rows.filter(
+    (r) => r.aggregates?.length && r.aggregates.every((id) => inlineTags.test(tag(id))),
+  );
+  const parts = new Set(whole.flatMap((r) => r.aggregates));
+  const found = [];
+  for (const row of rows) {
+    if (typeof row.value !== "string" || ctx.masked(row.value)) continue;
+    if (row.aggregates?.length ? !whole.includes(row) : parts.has(row.occurrenceId)) continue;
+    if (row.visibility?.hidden && !row.visibility.collapsed) continue;
+    for (const { text } of linesOf(row.value))
+      if (conditionIn(undated(text), own))
+        found.push({ text: text.trim(), row, boxId: row.areas.priceBox ?? null });
+  }
+  cache.set(key, found);
+  return found;
+}
 /** The text of the card that says the same, as evidence. `form(text)` tells whether it may. */
 export function mentioned(ctx, cardId, wanted, form) {
   if (!cardId) return null;
@@ -108,7 +174,7 @@ export function mentioned(ctx, cardId, wanted, form) {
       return false;
     const text = clean(r.value);
     const words = new Set(stems(text));
-    return form(text) && stems(wanted).every((w) => words.has(w));
+    return form(text) && sameSense(text, wanted) && essence(wanted).every((w) => words.has(w));
   });
   return row
     ? ctx.evidence(row.occurrenceId.split(":")[0], row, { field: "value", excerpt: row.value })

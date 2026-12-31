@@ -7,6 +7,7 @@ import { compareProducts } from "./products.js";
 import { comparePrices, observePrices } from "./visible.js";
 import { compareMetadata } from "./metadata.js";
 import { forgetText } from "./values.js";
+import { forgetDates, nextMoment } from "./dates.js";
 
 /**
  * Analyze a supported sealed Collector transport object once. Consumers should
@@ -18,12 +19,14 @@ export function analyze(request) {
     return run(request);
   } finally {
     forgetText();
+    forgetDates(null);
   }
 }
 
 function run(request) {
   const ctx = context(request);
   if (!ctx.raw) return ctx.report;
+  forgetDates();
   ctx.proofs = evidenceIndex(ctx);
   observePrices(ctx);
   editorial(ctx);
@@ -45,5 +48,6 @@ function run(request) {
   compareMetadata(ctx, cards);
   checkValidity(ctx, entities);
   comparePrices(ctx, cards);
+  ctx.report.scope.nextMoment = nextMoment(ctx.raw.time);
   return ctx.report;
 }

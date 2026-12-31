@@ -6,27 +6,27 @@
    "old": {
     "clickToResult": {
      "n": 3,
-     "median": 86,
-     "min": 80.3,
-     "max": 90.2
+     "median": 133.4,
+     "min": 120.7,
+     "max": 172.1
     },
     "collectAndReturn": {
      "n": 10,
-     "median": 7.3,
-     "min": 6.6,
-     "max": 8.6
+     "median": 13.2,
+     "min": 11,
+     "max": 16.2
     },
     "refreshToData": {
      "n": 10,
-     "median": 7.6,
-     "min": 6.9,
-     "max": 9.2
+     "median": 13.8,
+     "min": 11.5,
+     "max": 17.2
     },
     "refreshToConfirmed": {
      "n": 10,
-     "median": 7.6,
-     "min": 6.9,
-     "max": 9.2
+     "median": 13.8,
+     "min": 11.5,
+     "max": 17.2
     },
     "memory": {
      "opened": {
@@ -37,7 +37,7 @@
      },
      "after10": {
       "kib": 1391,
-      "nodes": 89,
+      "nodes": 92,
       "documents": 1,
       "listeners": 22
      },
@@ -48,7 +48,7 @@
       "listeners": 22
      },
      "source": {
-      "kib": 1225,
+      "kib": 1226,
       "nodes": 56,
       "documents": 1,
       "listeners": 0
@@ -58,62 +58,62 @@
    "new": {
     "clickToResult": {
      "n": 3,
-     "median": 150.4,
-     "min": 149.6,
-     "max": 165.1
+     "median": 249.1,
+     "min": 235.8,
+     "max": 266.6
     },
     "collectAndReturn": {
      "n": 10,
-     "median": 8.2,
-     "min": 8,
-     "max": 11.4
+     "median": 13.4,
+     "min": 11.8,
+     "max": 19.3
     },
     "refreshToData": {
      "n": 10,
-     "median": 11.1,
-     "min": 10,
-     "max": 30.6
+     "median": 17.9,
+     "min": 14.5,
+     "max": 53.9
     },
     "refreshToConfirmed": {
      "n": 10,
-     "median": 12.3,
-     "min": 11,
-     "max": 31.8
+     "median": 20.8,
+     "min": 16.9,
+     "max": 56.8
     },
     "memory": {
      "opened": {
-      "kib": 4235,
+      "kib": 5019,
       "nodes": 222,
       "documents": 1,
       "listeners": 24
      },
      "after10": {
-      "kib": 5587,
+      "kib": 6387,
       "nodes": 222,
       "documents": 1,
       "listeners": 24
      },
      "after20": {
-      "kib": 5606,
+      "kib": 6406,
       "nodes": 222,
       "documents": 1,
       "listeners": 24
      },
      "source": {
-      "kib": 1369,
+      "kib": 1490,
       "nodes": 71,
       "documents": 1,
-      "listeners": 4
+      "listeners": 8
      }
     },
     "watch": {
      "baselineMs": {
       "n": 10,
-      "median": 0.3,
-      "min": 0,
-      "max": 1.4
+      "median": 1.2,
+      "min": 0.7,
+      "max": 6.9
      },
-     "changeToStaleMs": 2
+     "changeToStaleMs": 3
     }
    }
   },
@@ -122,27 +122,27 @@
    "old": {
     "clickToResult": {
      "n": 3,
-     "median": 297.4,
-     "min": 292,
-     "max": 302.8
+     "median": 500.4,
+     "min": 496.6,
+     "max": 519.7
     },
     "collectAndReturn": {
      "n": 10,
-     "median": 198,
-     "min": 192.1,
-     "max": 206.6
+     "median": 290.5,
+     "min": 266.6,
+     "max": 460
     },
     "refreshToData": {
      "n": 10,
-     "median": 200.4,
-     "min": 195.9,
-     "max": 208.8
+     "median": 295.3,
+     "min": 271.3,
+     "max": 462.1
     },
     "refreshToConfirmed": {
      "n": 10,
-     "median": 200.4,
-     "min": 195.9,
-     "max": 208.8
+     "median": 295.3,
+     "min": 271.3,
+     "max": 462.1
     },
     "memory": {
      "opened": {
@@ -152,7 +152,7 @@
       "listeners": 22
      },
      "after10": {
-      "kib": 3026,
+      "kib": 3028,
       "nodes": 92,
       "documents": 1,
       "listeners": 22
@@ -164,7 +164,7 @@
       "listeners": 22
      },
      "source": {
-      "kib": 1522,
+      "kib": 1534,
       "nodes": 2216,
       "documents": 1,
       "listeners": 0
@@ -174,62 +174,62 @@
    "new": {
     "clickToResult": {
      "n": 3,
-     "median": 504.2,
-     "min": 500,
-     "max": 506.1
+     "median": 891.8,
+     "min": 871.5,
+     "max": 909
     },
     "collectAndReturn": {
      "n": 10,
-     "median": 209.8,
-     "min": 201.3,
-     "max": 224.7
+     "median": 359.9,
+     "min": 327.7,
+     "max": 523.4
     },
     "refreshToData": {
      "n": 10,
-     "median": 301.7,
-     "min": 279.7,
-     "max": 331.9
+     "median": 535.3,
+     "min": 438.7,
+     "max": 669.2
     },
     "refreshToConfirmed": {
      "n": 10,
-     "median": 324.3,
-     "min": 310.2,
-     "max": 354.2
+     "median": 580.2,
+     "min": 495.8,
+     "max": 735.6
     },
     "memory": {
      "opened": {
-      "kib": 7470,
+      "kib": 7857,
       "nodes": 6522,
       "documents": 1,
       "listeners": 564
      },
      "after10": {
-      "kib": 7905,
+      "kib": 8281,
       "nodes": 6522,
       "documents": 1,
       "listeners": 564
      },
      "after20": {
-      "kib": 7941,
+      "kib": 8301,
       "nodes": 6522,
       "documents": 1,
       "listeners": 564
      },
      "source": {
-      "kib": 1711,
+      "kib": 1848,
       "nodes": 2771,
       "documents": 1,
-      "listeners": 4
+      "listeners": 8
      }
     },
     "watch": {
      "baselineMs": {
       "n": 10,
-      "median": 3.3,
-      "min": 2.5,
-      "max": 5
+      "median": 29.9,
+      "min": 25.2,
+      "max": 35.7
      },
-     "changeToStaleMs": 13
+     "changeToStaleMs": 40
     }
    }
   },
@@ -238,27 +238,27 @@
    "old": {
     "clickToResult": {
      "n": 3,
-     "median": 598.9,
-     "min": 590.1,
-     "max": 602.9
+     "median": 1019.7,
+     "min": 1011.3,
+     "max": 1059.5
     },
     "collectAndReturn": {
      "n": 10,
-     "median": 468.8,
-     "min": 458.8,
-     "max": 478.4
+     "median": 835.5,
+     "min": 706.9,
+     "max": 1085.8
     },
     "refreshToData": {
      "n": 10,
-     "median": 472.8,
-     "min": 461.9,
-     "max": 482.6
+     "median": 842.4,
+     "min": 710.9,
+     "max": 1092.3
     },
     "refreshToConfirmed": {
      "n": 10,
-     "median": 472.8,
-     "min": 461.9,
-     "max": 482.6
+     "median": 842.4,
+     "min": 710.9,
+     "max": 1092.3
     },
     "memory": {
      "opened": {
@@ -280,7 +280,7 @@
       "listeners": 22
      },
      "source": {
-      "kib": 8383,
+      "kib": 8377,
       "nodes": 7785,
       "documents": 8,
       "listeners": 426
@@ -290,62 +290,62 @@
    "new": {
     "clickToResult": {
      "n": 3,
-     "median": 766.1,
-     "min": 765.6,
-     "max": 803.5
+     "median": 1279,
+     "min": 1229.4,
+     "max": 1755.8
     },
     "collectAndReturn": {
      "n": 10,
-     "median": 489.5,
-     "min": 476.5,
-     "max": 507
+     "median": 823.6,
+     "min": 743.8,
+     "max": 1053.3
     },
     "refreshToData": {
      "n": 10,
-     "median": 540.5,
-     "min": 529.6,
-     "max": 580.8
+     "median": 919.2,
+     "min": 829.8,
+     "max": 1138.2
     },
     "refreshToConfirmed": {
      "n": 10,
-     "median": 556.8,
-     "min": 544,
-     "max": 601.9
+     "median": 968.8,
+     "min": 872.6,
+     "max": 1191
     },
     "memory": {
      "opened": {
-      "kib": 8362,
+      "kib": 8540,
       "nodes": 1137,
       "documents": 1,
       "listeners": 105
      },
      "after10": {
-      "kib": 9104,
+      "kib": 9319,
       "nodes": 1137,
       "documents": 1,
       "listeners": 105
      },
      "after20": {
-      "kib": 9227,
+      "kib": 9391,
       "nodes": 1137,
       "documents": 1,
       "listeners": 105
      },
      "source": {
-      "kib": 8702,
+      "kib": 8860,
       "nodes": 11683,
       "documents": 8,
-      "listeners": 430
+      "listeners": 434
      }
     },
     "watch": {
      "baselineMs": {
       "n": 10,
-      "median": 8.2,
-      "min": 7.8,
-      "max": 10.7
+      "median": 39.2,
+      "min": 28.6,
+      "max": 55.4
      },
-     "changeToStaleMs": 14
+     "changeToStaleMs": 40
     }
    }
   },
@@ -354,27 +354,27 @@
    "old": {
     "clickToResult": {
      "n": 3,
-     "median": 544.6,
-     "min": 540.5,
-     "max": 545.2
+     "median": 849.9,
+     "min": 801.6,
+     "max": 850.3
     },
     "collectAndReturn": {
      "n": 10,
-     "median": 395.4,
-     "min": 389,
-     "max": 412.3
+     "median": 587.7,
+     "min": 547.3,
+     "max": 1040.4
     },
     "refreshToData": {
      "n": 10,
-     "median": 399.1,
-     "min": 392.5,
-     "max": 416.8
+     "median": 594.1,
+     "min": 550.7,
+     "max": 1044.2
     },
     "refreshToConfirmed": {
      "n": 10,
-     "median": 399.1,
-     "min": 392.5,
-     "max": 416.8
+     "median": 594.1,
+     "min": 550.7,
+     "max": 1044.2
     },
     "memory": {
      "opened": {
@@ -396,7 +396,7 @@
       "listeners": 22
      },
      "source": {
-      "kib": 3807,
+      "kib": 3804,
       "nodes": 6331,
       "documents": 7,
       "listeners": 416
@@ -406,62 +406,62 @@
    "new": {
     "clickToResult": {
      "n": 3,
-     "median": 691.4,
-     "min": 667.2,
-     "max": 699.2
+     "median": 1104,
+     "min": 978.6,
+     "max": 1155.5
     },
     "collectAndReturn": {
      "n": 10,
-     "median": 404.1,
-     "min": 396.2,
-     "max": 421.9
+     "median": 631.6,
+     "min": 598.3,
+     "max": 978
     },
     "refreshToData": {
      "n": 10,
-     "median": 440.8,
-     "min": 422.8,
-     "max": 461.8
+     "median": 693.1,
+     "min": 671.8,
+     "max": 1032
     },
     "refreshToConfirmed": {
      "n": 10,
-     "median": 453.1,
-     "min": 435.2,
-     "max": 474.8
+     "median": 735.6,
+     "min": 711.7,
+     "max": 1077.3
     },
     "memory": {
      "opened": {
-      "kib": 7260,
+      "kib": 7604,
       "nodes": 1015,
       "documents": 1,
       "listeners": 95
      },
      "after10": {
-      "kib": 7968,
+      "kib": 8327,
       "nodes": 1015,
       "documents": 1,
       "listeners": 95
      },
      "after20": {
-      "kib": 8042,
+      "kib": 8392,
       "nodes": 1015,
       "documents": 1,
       "listeners": 95
      },
      "source": {
-      "kib": 4105,
+      "kib": 4312,
       "nodes": 9987,
       "documents": 7,
-      "listeners": 420
+      "listeners": 424
      }
     },
     "watch": {
      "baselineMs": {
       "n": 10,
-      "median": 6.6,
-      "min": 6,
-      "max": 9
+      "median": 27.7,
+      "min": 24.7,
+      "max": 43
      },
-     "changeToStaleMs": 12
+     "changeToStaleMs": 31
     }
    }
   },
@@ -470,27 +470,27 @@
    "old": {
     "clickToResult": {
      "n": 3,
-     "median": 601.5,
-     "min": 581.9,
-     "max": 604.5
+     "median": 1018,
+     "min": 884.3,
+     "max": 1039.5
     },
     "collectAndReturn": {
      "n": 10,
-     "median": 452.3,
-     "min": 436,
-     "max": 479.7
+     "median": 688.6,
+     "min": 612.6,
+     "max": 1244.6
     },
     "refreshToData": {
      "n": 10,
-     "median": 457.5,
-     "min": 440.6,
-     "max": 483.1
+     "median": 694.7,
+     "min": 616.7,
+     "max": 1250.2
     },
     "refreshToConfirmed": {
      "n": 10,
-     "median": 457.5,
-     "min": 440.6,
-     "max": 483.1
+     "median": 694.7,
+     "min": 616.7,
+     "max": 1250.2
     },
     "memory": {
      "opened": {
@@ -512,7 +512,7 @@
       "listeners": 22
      },
      "source": {
-      "kib": 3902,
+      "kib": 3890,
       "nodes": 6651,
       "documents": 8,
       "listeners": 401
@@ -522,62 +522,62 @@
    "new": {
     "clickToResult": {
      "n": 3,
-     "median": 729.8,
-     "min": 688.6,
-     "max": 750.5
+     "median": 1097.7,
+     "min": 1002.3,
+     "max": 1275.3
     },
     "collectAndReturn": {
      "n": 10,
-     "median": 443.4,
-     "min": 434.6,
-     "max": 454.5
+     "median": 705.5,
+     "min": 651.7,
+     "max": 1032
     },
     "refreshToData": {
      "n": 10,
-     "median": 467.8,
-     "min": 462.2,
-     "max": 491.6
+     "median": 759.6,
+     "min": 710.9,
+     "max": 1083.8
     },
     "refreshToConfirmed": {
      "n": 10,
-     "median": 479.9,
-     "min": 475.6,
-     "max": 509.1
+     "median": 802.5,
+     "min": 754.7,
+     "max": 1133.9
     },
     "memory": {
      "opened": {
-      "kib": 5854,
+      "kib": 6443,
       "nodes": 369,
       "documents": 1,
       "listeners": 37
      },
      "after10": {
-      "kib": 6709,
+      "kib": 7324,
       "nodes": 369,
       "documents": 1,
       "listeners": 37
      },
      "after20": {
-      "kib": 6758,
+      "kib": 7366,
       "nodes": 369,
       "documents": 1,
       "listeners": 37
      },
      "source": {
-      "kib": 4197,
+      "kib": 4395,
       "nodes": 10248,
       "documents": 8,
-      "listeners": 405
+      "listeners": 409
      }
     },
     "watch": {
      "baselineMs": {
       "n": 10,
-      "median": 7.5,
-      "min": 6.5,
-      "max": 10.9
+      "median": 25.6,
+      "min": 20.8,
+      "max": 35.9
      },
-     "changeToStaleMs": 12
+     "changeToStaleMs": 27
     }
    }
   },
@@ -586,27 +586,27 @@
    "old": {
     "clickToResult": {
      "n": 3,
-     "median": 668.6,
-     "min": 628.8,
-     "max": 689.9
+     "median": 929.7,
+     "min": 845.4,
+     "max": 955.7
     },
     "collectAndReturn": {
      "n": 10,
-     "median": 490.6,
-     "min": 477.4,
-     "max": 500.3
+     "median": 695.7,
+     "min": 658.9,
+     "max": 768.2
     },
     "refreshToData": {
      "n": 10,
-     "median": 495.8,
-     "min": 481.9,
-     "max": 504.7
+     "median": 702.9,
+     "min": 663.4,
+     "max": 776.6
     },
     "refreshToConfirmed": {
      "n": 10,
-     "median": 495.8,
-     "min": 481.9,
-     "max": 504.7
+     "median": 702.9,
+     "min": 663.4,
+     "max": 776.6
     },
     "memory": {
      "opened": {
@@ -628,7 +628,7 @@
       "listeners": 22
      },
      "source": {
-      "kib": 8615,
+      "kib": 8612,
       "nodes": 8150,
       "documents": 7,
       "listeners": 443
@@ -638,62 +638,62 @@
    "new": {
     "clickToResult": {
      "n": 3,
-     "median": 832,
-     "min": 815.5,
-     "max": 859.4
+     "median": 1074.8,
+     "min": 1038.7,
+     "max": 1094.7
     },
     "collectAndReturn": {
      "n": 10,
-     "median": 528.3,
-     "min": 500.2,
-     "max": 678.8
+     "median": 690.1,
+     "min": 668,
+     "max": 732.3
     },
     "refreshToData": {
      "n": 10,
-     "median": 571,
-     "min": 546.6,
-     "max": 718.7
+     "median": 745.4,
+     "min": 712.9,
+     "max": 781.8
     },
     "refreshToConfirmed": {
      "n": 10,
-     "median": 586.1,
-     "min": 568.6,
-     "max": 736.2
+     "median": 783.8,
+     "min": 748.2,
+     "max": 817.8
     },
     "memory": {
      "opened": {
-      "kib": 6038,
+      "kib": 6583,
       "nodes": 641,
       "documents": 1,
       "listeners": 61
      },
      "after10": {
-      "kib": 6606,
+      "kib": 7221,
       "nodes": 641,
       "documents": 1,
       "listeners": 61
      },
      "after20": {
-      "kib": 6668,
+      "kib": 7263,
       "nodes": 641,
       "documents": 1,
       "listeners": 61
      },
      "source": {
-      "kib": 8942,
+      "kib": 9099,
       "nodes": 12113,
       "documents": 7,
-      "listeners": 447
+      "listeners": 451
      }
     },
     "watch": {
      "baselineMs": {
       "n": 10,
-      "median": 8.4,
-      "min": 8.1,
-      "max": 11.3
+      "median": 31.2,
+      "min": 27.6,
+      "max": 36.2
      },
-     "changeToStaleMs": 14
+     "changeToStaleMs": 36
     }
    }
   }

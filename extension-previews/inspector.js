@@ -2,15 +2,38 @@
 
 // src/analyzer/dates.js
 var iso = /^((?!0000)\d{4}-\d{2}-\d{2})(?:T([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d)(?:\.(\d{1,3}))?)?(Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00)))?$/u;
-function parseDate(value2) {
+var known = null;
+var forgetDates = (next = /* @__PURE__ */ new Map()) => known = next;
+var remember = (date2) => {
+  if (date2) known?.set(date2.normalized, date2);
+  return date2;
+};
+var parseDate = (value2) => remember(read(value2));
+function nextMoment(time) {
+  const now = Date.parse(time);
+  if (!Number.isFinite(now)) return null;
+  const all = [...known?.values() ?? []].flatMap(
+    ({ day: day2, ms }) => (
+      // The time of the snapshot is one of them and limits nothing.
+      day2 ? [midnight(ms), midnight(ms + 864e5)] : ms === now ? [] : [ms, ms + 1]
+    )
+  );
+  const next = Math.min(...all.filter((ms) => ms > now));
+  return Number.isFinite(next) ? new Date(next).toISOString() : null;
+}
+var midnight = (key2) => {
+  const day2 = Number(new Date(key2).toISOString().slice(0, 10).replaceAll("-", ""));
+  return [key2 - 72e5, key2 - 36e5].find((ms) => pragueDay(ms) === day2) ?? key2;
+};
+function read(value2) {
   if (typeof value2 !== "string") return null;
   const match = iso.exec(value2);
   if (!match) return null;
   const [, date2, hour2, minute, second = "00", fraction = "", zone] = match;
-  const midnight = Date.parse(date2 + "T00:00:00.000Z");
-  if (!Number.isFinite(midnight) || new Date(midnight).toISOString().slice(0, 10) !== date2)
+  const midnight2 = Date.parse(date2 + "T00:00:00.000Z");
+  if (!Number.isFinite(midnight2) || new Date(midnight2).toISOString().slice(0, 10) !== date2)
     return null;
-  if (!zone) return { normalized: date2, day: true, ms: midnight };
+  if (!zone) return { normalized: date2, day: true, ms: midnight2 };
   const ms = Date.parse(
     date2 + "T" + hour2 + ":" + minute + ":" + second + "." + fraction.padEnd(3, "0") + zone
   );
@@ -377,14 +400,14 @@ function calendarIn(value2) {
   const text2 = clean(value2);
   const found = [];
   let rest = text2;
-  const take = (pattern, read) => {
+  const take = (pattern, read2) => {
     rest = rest.replace(pattern, (...args) => {
       const groups2 = args.slice(
         1,
         args.findIndex((x) => typeof x === "number")
       );
       const index = args.find((x) => typeof x === "number");
-      const entry = read(groups2, args[0]);
+      const entry = read2(groups2, args[0]);
       if (!entry) return args[0];
       found.push({ index, length: args[0].length, text: args[0], ...entry });
       return "".repeat(args[0].length);
@@ -416,10 +439,10 @@ function lastClause(text2) {
 }
 var receiving = new RegExp("(?<!\\p{L})(?:získ|dostan|obdrž|daruj|přidá)\\p{L}*", "u");
 function meaning(before2, after) {
-  const read = (text2) => [...text2.matchAll(subjects)].map((m) => Object.entries(m.groups).find(([, v]) => v)[0]);
+  const read2 = (text2) => [...text2.matchAll(subjects)].map((m) => Object.entries(m.groups).find(([, v]) => v)[0]);
   const clause2 = lastClause(before2);
-  const ahead = read(clause2);
-  const behind2 = read(after);
+  const ahead = read2(clause2);
+  const behind2 = read2(after);
   const own = ahead.length ? clause2 : after;
   if (receiving.test(own) && (ahead.length ? ahead : behind2).includes("gift")) return "gift";
   const strong = ahead.filter((x) => ["activation", "price", "offer"].includes(x));
@@ -532,6 +555,13 @@ function withoutGifts(value2, price2) {
   return kept.join(" ");
 }
 var conjunctionEnd = / (?:a|ale|avšak|zatímco|přičemž|ovšem) $/u;
+function undated(value2) {
+  const { text: text2, found } = calendarIn(value2);
+  let rest = text2;
+  for (const f of found.toReversed())
+    if (f.start || f.end) rest = rest.slice(0, f.index) + " " + rest.slice(f.index + f.length);
+  return found.length ? rest : String(value2 ?? "");
+}
 
 // src/analyzer/applicability.js
 var ownTime = /* @__PURE__ */ new Set(["price", "offer"]);
@@ -935,13 +965,13 @@ function checkStated(ctx, base, scopes) {
   const texts = found.limits.filter(
     (l) => l.applied && ["price", "offer"].includes(l.about) && ["name", "description"].includes(l.property)
   );
-  const known4 = new Set(
+  const known5 = new Set(
     scopes.flatMap(
       ({ bounds }) => Object.entries(bounds).map(([k, v]) => k + boundaryDay(parseDate(v.normalized), k))
     )
   );
   const added = texts.filter(
-    (l) => !l.edge || !known4.has(l.edge + boundaryDay(parseDate(l.normalized), l.edge))
+    (l) => !l.edge || !known5.has(l.edge + boundaryDay(parseDate(l.normalized), l.edge))
   );
   if (!added.length) return;
   if (scopes.some((s2) => s2.problem === "CONFLICTING_VALIDITY")) return;
@@ -1263,7 +1293,7 @@ function checkValidity(ctx, entities) {
     const single2 = counts.get(product?.id) === 1;
     const inBox = perBox.get(boxId) ?? [];
     const promo = role3 === "promotional" && inBox.filter((r) => r.context.role === "promotional").length === 1;
-    const known4 = !!product && names2.length <= 1 && pair2?.context.paired && !offer.uncertain && (single2 || boxId && (inBox.length === 1 || promo));
+    const known5 = !!product && names2.length <= 1 && pair2?.context.paired && !offer.uncertain && (single2 || boxId && (inBox.length === 1 || promo));
     for (const scope of scopes) {
       if (scope.bounds.start.state !== "absent" || scope.bounds.end.state !== "absent")
         checkClock(ctx, base, scope);
@@ -1272,7 +1302,7 @@ function checkValidity(ctx, entities) {
         const relevant = refs.local.filter(
           (t) => t.kind === scope.kind && t.edge === edge3 && t.eligibility === "eligible"
         );
-        const verified = known4 && relevant.every(
+        const verified = known5 && relevant.every(
           (t) => (!t.headingId || t.headingId === pair2.context.headingId) && (single2 || t.boxId === boxId)
         );
         compareBoundary(ctx, base, scope, edge3, refs, verified);
@@ -1394,13 +1424,13 @@ function references(raw, byNode, masked) {
     }
     return false;
   };
-  const says = (id, name) => {
+  const says2 = (id, name) => {
     const texts = (byNode.get(id) ?? []).map((r) => r.text ?? r.value).filter((x) => typeof x === "string");
     if (!texts.length || masked(name) || texts.some(masked)) return true;
     const wanted = letters(name);
     return texts.some((x) => letters(x) === wanted);
   };
-  const known4 = (id) => id == null || Object.hasOwn(raw.nodes, id);
+  const known5 = (id) => id == null || Object.hasOwn(raw.nodes, id);
   const cache = /* @__PURE__ */ new Map();
   const once2 = (key2, check) => {
     if (!cache.has(key2)) cache.set(key2, check());
@@ -1408,22 +1438,22 @@ function references(raw, byNode, masked) {
   };
   const named2 = (id, name, where, kind) => once2(["name", id, name, where, kind.name].join("\0"), () => {
     const n = raw.nodes[id];
-    return !!n && kind(n) && (!where || inside(id, where)) && says(id, name);
+    return !!n && kind(n) && (!where || inside(id, where)) && says2(id, name);
   });
   for (const row of raw.priceSources) {
     const { offer: o, table: t } = row;
     const fail = (field2) => broken.has(row.occurrenceId) || broken.set(row.occurrenceId, field2);
     for (const key2 of ["cardId", "headingId", "boxId", "labelId", "periodId", "previousId"])
-      if (!known4(o[key2])) fail("offer." + key2);
+      if (!known5(o[key2])) fail("offer." + key2);
     for (const key2 of ["cardId", "boxId"])
-      if (o[key2] != null && known4(o[key2]) && !inside(row.nodeId, o[key2])) fail("offer." + key2);
+      if (o[key2] != null && known5(o[key2]) && !inside(row.nodeId, o[key2])) fail("offer." + key2);
     if (o.nameStatus === "known" && o.name && !named2(o.headingId, o.name, o.cardId, headingTag))
       fail("offer.headingId");
-    if (o.label && o.labelId != null && known4(o.labelId) && !says(o.labelId, o.label))
+    if (o.label && o.labelId != null && known5(o.labelId) && !says2(o.labelId, o.label))
       fail("offer.labelId");
     if (o.block) {
       const { id, headingId, name } = o.block;
-      if (!known4(id) || id == null || !inside(row.nodeId, id)) fail("offer.block.id");
+      if (!known5(id) || id == null || !inside(row.nodeId, id)) fail("offer.block.id");
       else if (!named2(headingId, name, id, headingTag)) fail("offer.block.headingId");
     }
     if (t) {
@@ -1477,7 +1507,7 @@ function visibility(row, width, panels) {
 }
 
 // src/analyzer/report.js
-var ANALYZER_VERSION = "1.4.2";
+var ANALYZER_VERSION = "1.4.3";
 var groups = [
   "meta",
   "headings",
@@ -2983,7 +3013,7 @@ function ownershipIndex(ctx, cards, productKeys, paired, owners) {
       skuOf(ctx, p.fields.sku)
     );
   }
-  const known4 = [...productKeys.keys()].map((p) => ({ p, name: p.fields.name?.[0]?.value, card: cardsByProduct.get(p) })).filter((x) => typeof x.name === "string" && x.name.length <= 512 && !ctx.masked(x.name));
+  const known5 = [...productKeys.keys()].map((p) => ({ p, name: p.fields.name?.[0]?.value, card: cardsByProduct.get(p) })).filter((x) => typeof x.name === "string" && x.name.length <= 512 && !ctx.masked(x.name));
   const partialNames = /* @__PURE__ */ new Map();
   function fits({ name, card: card2 }, label) {
     const full = key(name);
@@ -2994,9 +3024,9 @@ function ownershipIndex(ctx, cards, productKeys, paired, owners) {
     return full.startsWith(family + " ");
   }
   function shortName(label) {
-    if (known4.length > 64) return null;
+    if (known5.length > 64) return null;
     if (!partialNames.has(label)) {
-      const owners2 = known4.filter((x) => fits(x, label));
+      const owners2 = known5.filter((x) => fits(x, label));
       const foreign2 = cards.some(
         (c) => c.eligibility === "eligible" && !paired.has(c) && key(c.name) === label
       );
@@ -3059,9 +3089,9 @@ function ownershipIndex(ctx, cards, productKeys, paired, owners) {
           new RegExp(" \\(?(?:samostatně|v o2 spolu|bez o2 spolu|měsíčně|ročně|pro (?:nové|stávající) zákazníky|na prvn\\p{L}*)(?: |\\)|$).*", "u"),
           ""
         );
-        const known5 = exact.get(label) ?? exact.get(title) ?? shortened.get(label) ?? shortened.get(title);
-        if (known5) {
-          check(known5, "name");
+        const known6 = exact.get(label) ?? exact.get(title) ?? shortened.get(label) ?? shortened.get(title);
+        if (known6) {
+          check(known6, "name");
           matched = true;
           if (label === key(spoken)) subjectsOf.add(spoken);
           continue;
@@ -3155,7 +3185,7 @@ function statements(text2) {
 function details(text2, label) {
   if (typeof text2 !== "string" || text2.length > 1500) return [];
   const facts = [];
-  const read = (statement) => {
+  const read2 = (statement) => {
     for (const { key: key2, unit: unit2, pattern } of rules) {
       const match = pattern.exec(statement);
       if (!match) continue;
@@ -3172,9 +3202,9 @@ function details(text2, label) {
     return false;
   };
   const parts = statements(text2);
-  for (const part2 of parts) read(part2);
+  for (const part2 of parts) read2(part2);
   if (label && !facts.length && parts.length === 1)
-    read(clean(label).replace(/:$/u, "") + " " + parts[0]);
+    read2(clean(label).replace(/:$/u, "") + " " + parts[0]);
   if (/původně|dříve|v minulosti/u.test(clean(text2))) return [];
   return facts;
 }
@@ -3696,11 +3726,11 @@ function compareProperties(ctx, product, card2, byId, parents, shared) {
   const confirmed = (key2) => {
     if (!key2.endsWith(".unknown")) return false;
     const family = key2.split(".")[0] + ".";
-    const known4 = [...values].filter(
+    const known5 = [...values].filter(
       ([k]) => k !== key2 && k.startsWith(family) && !unverifiableScope(k)
     );
     return values.get(key2)?.every(
-      (v) => v.normalized != null && known4.some(([k, rows]) => {
+      (v) => v.normalized != null && known5.some(([k, rows]) => {
         const html = unique2(
           (card2.values.get(k) ?? []).filter((x) => x.eligibility === "eligible").map((x) => x.value)
         );
@@ -4246,10 +4276,97 @@ function compareBasis(ctx, { product, prices, structured, pairs, findHTML, mode:
   }
 }
 
+// src/analyzer/answers.js
+var inline = new Set(
+  "a abbr b bdi big br cite code em font i ins label mark s small span strong sub sup u wbr".split(
+    " "
+  )
+);
+var orderOf = (id) => Number(/-n(\d+)$/u.exec(id ?? "")?.[1] ?? NaN);
+var lettered = (text2) => new RegExp("\\p{L}", "u").test(text2);
+var seam = new RegExp("(?<=(?:Kč|CZK|€|DPH|měsíčně|ročně|měsíc|rok|\\b20\\d\\d|[.:;?!)]))(?=\\p{Lu})", "gu");
+var ends = new RegExp("\\n|(?<=[:?!])\\s+(?=\\p{Lu})|(?<!(?:^|\\D)\\d{1,2}\\.)(?<=\\.)\\s+(?=\\p{Lu})", "gu");
+function linesOf(text2) {
+  const cuts = [...text2.matchAll(ends), ...text2.matchAll(seam)].map((m) => [m.index, m.index + m[0].length]).sort((a, b) => a[0] - b[0]);
+  const found = [];
+  let from = 0;
+  for (const [a, b] of [...cuts, [text2.length, text2.length]]) {
+    if (a > from) found.push({ from, to: a, text: text2.slice(from, a) });
+    from = Math.max(from, b);
+  }
+  return found;
+}
+function build(ctx, scope) {
+  const rows = /* @__PURE__ */ new Map();
+  for (const row of ctx.proofs.text) {
+    if (row.areas.question !== scope && row.areas.answer !== scope && row.areas.faq !== scope)
+      continue;
+    if (typeof row.value !== "string" || !lettered(row.value)) continue;
+    if (inline.has(ctx.raw.nodes[row.nodeId]?.tag)) continue;
+    const known5 = rows.get(row.nodeId);
+    if (!known5 || row.value.length > known5.value.length) rows.set(row.nodeId, row);
+  }
+  const children = new Map([...rows.keys()].map((id) => [id, []]));
+  for (const id of rows.keys()) {
+    let node2 = ctx.raw.nodes[id]?.parentId;
+    while (node2 && !rows.has(node2)) node2 = ctx.raw.nodes[node2]?.parentId;
+    if (node2) children.get(node2).push(id);
+  }
+  const found = [];
+  const add = (row, from, to, order) => {
+    for (const line of linesOf(row.value.slice(from, to)))
+      if (lettered(line.text) || /\d/u.test(line.text))
+        found.push({
+          row,
+          nodeId: row.nodeId,
+          order,
+          from: from + line.from,
+          to: from + line.to,
+          text: line.text.trim()
+        });
+  };
+  for (const [id, row] of rows) {
+    let at = 0, order = orderOf(id);
+    for (const child of children.get(id).sort((a, b) => orderOf(a) - orderOf(b))) {
+      const { value: value2 } = rows.get(child);
+      const start2 = row.value.indexOf(value2, at);
+      if (start2 < 0) continue;
+      if (start2 > at) add(row, at, start2, order);
+      at = start2 + value2.length;
+      order = lastOf(ctx, rows, children, child) + 0.5;
+    }
+    if (at < row.value.length) add(row, at, row.value.length, order);
+  }
+  return found.sort((a, b) => a.order - b.order || a.from - b.from);
+}
+function lastOf(ctx, rows, children, id) {
+  return Math.max(orderOf(id), ...children.get(id).map((x) => lastOf(ctx, rows, children, x)));
+}
+function answerOf(ctx, row) {
+  const scope = row.areas.question ?? row.areas.answer ?? row.areas.faq;
+  if (!scope) return null;
+  const cache = ctx.proofs.answers ??= /* @__PURE__ */ new Map();
+  if (!cache.has(scope)) cache.set(scope, build(ctx, scope));
+  const lines = cache.get(scope);
+  const holds = (l) => l.row.priceRefs?.some(
+    (r) => r?.sourceId === row.occurrenceId && r.offset >= l.from && r.offset < l.to
+  );
+  const at = lines.findIndex(holds);
+  return at < 0 ? null : { lines, at };
+}
+function within(ctx, nodeId, container) {
+  for (let node2 = nodeId, i = 0; node2 && i < 64; i++) {
+    if (node2 === container) return true;
+    node2 = ctx.raw.nodes[node2]?.parentId;
+  }
+  return false;
+}
+var isHeading = (ctx, line) => /^h[1-6]$/u.test(ctx.raw.nodes[line.nodeId]?.tag ?? "") || /:$/u.test(clean(line.text));
+
 // src/analyzer/restrictions.js
 var restriction = new RegExp("(?<!\\p{L})(?:(?:pouze|jen|výhradně) (?:pro|při|ve?|se?|o|na) (?!nov|stávající|\\d+ (?!měs|rok|let|dn|týd)|prvn|(?:rámci |balíčku |balíčkem )*o2 spolu|dph)|o víkendech|ve všední|pokud |při splnění|za předpokladu|v případě|podmín(?:kou|ky|ek) |(?<=(?<!\\p{L})platí(?: \\p{L}+){0,3} )při (?!(?:objedn|aktiv|sjedn|nákup|koup|registr)\\p{L}*\\s*(?:[.,;]|$)))[^.;!?]*", "u");
-var known = (text2) => restriction.exec(text2)?.[0] ?? null;
-var about2 = new RegExp("(?<!\\p{L})(?:(?:ne)?plat(?:í|it|n\\p{L}+)|cen(?:a|y|u|ou|ě|ách|ami)|sazb\\p{L}*|nabídk\\p{L}*|akc[ei]|jen|jenom|pouze|výhradně|výlučně|toliko|podmín\\p{L}*|podmíněn\\p{L}*|vyhrazen\\p{L}*|kromě|vyjma|s výjimkou|nutn\\p{L}*|vyžad\\p{L}*|slev(?:a|y|u|ou|ě)|držitel\\p{L}*|student\\p{L}*|senio\\p{L}*|důchod\\p{L}*|člen\\p{L}*|zaměstnan\\p{L}*|průkaz\\p{L}*|kartou|kód\\p{L}*|kup[oó]n\\p{L}*|voucher\\p{L}*|isic|ztp)(?!\\p{L})", "u");
+var known2 = (text2) => restriction.exec(text2)?.[0] ?? null;
+var about2 = new RegExp("(?<!\\p{L})(?:(?:ne)?plat(?:í|it|n(?!ost)\\p{L}+)|v platnosti|cen(?:a|y|u|ou|ě|ách|ami)|sazb\\p{L}*|nabídk\\p{L}*|akc[ei]|jen|jenom|pouze|výhradně|výlučně|toliko|podmín\\p{L}*|podmíněn\\p{L}*|vyhrazen\\p{L}*|kromě|vyjma|s výjimkou|nutn\\p{L}*|vyžad\\p{L}*|slev(?:a|y|u|ou|ě)|držitel\\p{L}*|student\\p{L}*|senio\\p{L}*|důchod\\p{L}*|člen\\p{L}*|zaměstnan\\p{L}*|průkaz\\p{L}*|kartou|kód\\p{L}*|kup[oó]n\\p{L}*|voucher\\p{L}*|isic|ztp)(?!\\p{L})", "u");
 var neutral2 = new RegExp(
   "^(?:" + [
     // the price itself
@@ -4271,6 +4388,10 @@ var neutral2 = new RegExp(
   "u"
 );
 var harmless = [
+  // "Bezpečnější internet díky O2 Security v ceně" and how a prepaid card is paid.
+  new RegExp("^.*(?<!\\p{L})v ceně(?: při objednávce online)?$", "gu"),
+  /^tarif (?:jen|pouze) online$/gu,
+  new RegExp("(?<!\\p{L})zón\\p{L}* platnosti(?!\\p{L})", "gu"),
   // Another tariff that is only mentioned: whose offer it is gets decided elsewhere.
   new RegExp("(?<!\\p{L})při přechodu (?:z|ze|na) tarifu .*$", "gu"),
   new RegExp("(?<!\\p{L})(?:je )?zahrnut\\p{L}* v ceně.*$", "gu"),
@@ -4288,9 +4409,10 @@ function unreadIn(value2, own = "", always = false) {
   if (typeof value2 !== "string") return null;
   const names2 = new Set(clean(own).split(/[^\p{L}\p{N}]+/u));
   for (const sentence2 of sentences(clean(value2))) {
-    if (!always && !about2.test(sentence2)) continue;
-    let rest = sentence2;
+    let rest = sentence2.replace(/(?:platíte,? )?jen když používáte.*$/u, " ");
     for (const pattern of harmless) rest = rest.replace(pattern, " ");
+    const topic = rest.replace(/[\p{L}\p{N}]+/gu, (w) => names2.has(w) ? " " : w);
+    if (!always && !about2.test(topic)) continue;
     const strange = rest.split(/[^\p{L}\p{N}₂]+/u).some((w) => w && !neutral2.test(w) && !names2.has(w) && !(number(w) > 0));
     if (strange) return sentence2.trim();
   }
@@ -4299,9 +4421,9 @@ function unreadIn(value2, own = "", always = false) {
 var restrictionIn = (text2) => {
   if (typeof text2 !== "string") return null;
   const t = clean(text2);
-  return known(t) ?? (narrow.exec(t)?.[0] || null);
+  return known2(t) ?? (narrow.exec(t)?.[0] || null);
 };
-var narrow = new RegExp("(?<!\\p{L})(?:jen|jenom|pouze|výhradně|výlučně|toliko) (?!(?:za )?\\d|nov|stávající|prvn|(?:pro|v|ve|na|s|se) (?:nov|stávající|prvn|\\d|(?:rámci |balíčku |balíčkem )*o2 spolu|dph)|(?:rámci |balíčku |balíčkem )*o2 spolu|online(?:\\s|$)|samostatně|měsíčně)[^.;!?]*", "u");
+var narrow = new RegExp("(?<!\\p{L})(?:jen|jenom|pouze|výhradně|výlučně|toliko) (?!(?:za )?\\d|když používáte|nov|stávající|prvn|(?:pro|v|ve|na|s|se) (?:nov|stávající|prvn|\\d|(?:rámci |balíčku |balíčkem )*o2 spolu|dph)|(?:rámci |balíčku |balíčkem )*o2 spolu|online(?:\\s|$)|samostatně|měsíčně)[^.;!?]*", "u");
 function conditionInName(name, own) {
   if (typeof name !== "string") return null;
   const parts = name.split(/\s+[–—-]\s+/u);
@@ -4311,8 +4433,48 @@ function conditionInName(name, own) {
   );
   return restrictionIn(name) ?? unreadIn(part2, own, parts.length > 1);
 }
-var conditionIn = (text2, own) => restrictionIn(text2) ?? unreadIn(text2, own);
+var conditionIn = (text2, own) => typeof text2 === "string" && step.test(clean(text2)) ? null : restrictionIn(text2) ?? unreadIn(text2, own);
+var step = new RegExp("^(?:zadejte|vyplňte|vyberte|potvrďte|klikněte|otevřete|zaplaťte)(?!\\p{L})(?![^.;!?]*(?<!\\p{L})(?:jen|jenom|pouze|kód|slev|cen|kup[oó]n|voucher|průkaz|isic|student|senio|člen|zaměstnan|inkas))[^.;!?]*[.!]?$", "u");
 var stems = (text2) => text2.split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2 || /\d/u.test(w)).map((w) => /\d/u.test(w) ? w : w.slice(0, 6));
+var denies = new RegExp("(?<!\\p{L})(?:ne(?:plat|vzt|lze|ní|jsou|bud|můž|zís)\\p{L}*|kromě|vyjma|s výjimkou)(?!\\p{L})", "u");
+var sameSense = (a, b) => denies.test(clean(a)) === denies.test(clean(b));
+var essence = (wanted) => {
+  const t = clean(wanted);
+  const words3 = t.split(/[^\p{L}\p{N}₂]+/u).filter((w) => /\d/u.test(w) || !neutral2.test(w));
+  const found = stems(words3.join(" "));
+  return found.length ? found : stems(t);
+};
+var says = (texts, wanted) => texts.some((t) => {
+  if (typeof t !== "string") return false;
+  return linesOf(t).some(({ text: text2 }) => {
+    const words3 = new Set(stems(clean(text2)));
+    return conditionIn(text2) && sameSense(text2, wanted) && essence(wanted).every((w) => words3.has(w));
+  });
+});
+var inlineTags = /^(?:a|abbr|b|em|i|mark|small|span|strong|sub|sup|u)$/;
+function conditionsOfCard(ctx, cardId, own) {
+  if (!cardId || !ctx.proofs?.byCard) return [];
+  const cache = ctx.proofs.conditions ??= /* @__PURE__ */ new Map();
+  const key2 = cardId + " " + own;
+  if (cache.has(key2)) return cache.get(key2);
+  const rows = ctx.proofs.byCard.get(cardId) ?? [];
+  const tag = (id) => ctx.raw.nodes[ctx.byOccurrence.get(id)?.nodeId]?.tag ?? "";
+  const whole = rows.filter(
+    (r) => r.aggregates?.length && r.aggregates.every((id) => inlineTags.test(tag(id)))
+  );
+  const parts = new Set(whole.flatMap((r) => r.aggregates));
+  const found = [];
+  for (const row of rows) {
+    if (typeof row.value !== "string" || ctx.masked(row.value)) continue;
+    if (row.aggregates?.length ? !whole.includes(row) : parts.has(row.occurrenceId)) continue;
+    if (row.visibility?.hidden && !row.visibility.collapsed) continue;
+    for (const { text: text2 } of linesOf(row.value))
+      if (conditionIn(undated(text2), own))
+        found.push({ text: text2.trim(), row, boxId: row.areas.priceBox ?? null });
+  }
+  cache.set(key2, found);
+  return found;
+}
 function mentioned(ctx, cardId, wanted, form) {
   if (!cardId) return null;
   const row = (ctx.proofs.byCard.get(cardId) ?? []).find((r) => {
@@ -4320,7 +4482,7 @@ function mentioned(ctx, cardId, wanted, form) {
       return false;
     const text2 = clean(r.value);
     const words3 = new Set(stems(text2));
-    return form(text2) && stems(wanted).every((w) => words3.has(w));
+    return form(text2) && sameSense(text2, wanted) && essence(wanted).every((w) => words3.has(w));
   });
   return row ? ctx.evidence(row.occurrenceId.split(":")[0], row, { field: "value", excerpt: row.value }) : null;
 }
@@ -4422,8 +4584,9 @@ function incomparable(visible, declared) {
   return null;
 }
 var gift = new RegExp("[,;·|(+]\\s*(?:a |\\+ ?)?(?:bonus|dárek|dárk)\\p{L}*[^,;·|)]*\\)?", "gu");
+var giftSentence = new RegExp("(?:^|(?<=[.!;]))\\s*[^.!;]*(?<!\\p{L})(?:přidáme|získáte|dostanete|obdržíte)(?!\\p{L})[^.!;]*(?:bonus|dárek|dárk)[^.!;]*(?:[.!;]|$)", "gu");
 function withoutGift(text2) {
-  const rest = text2.replace(gift, " ").trim();
+  const rest = text2.replace(gift, " ").replace(giftSentence, " ").trim();
   return new RegExp("\\p{L}", "u").test(rest) ? rest : text2;
 }
 var taxWords = /(?:ceny? )?(?:bez|s|vč\.?|včetně) dph/gu;
@@ -4518,15 +4681,15 @@ function conditions(text2) {
 function mode(values) {
   return values.conditions.normalized?.split("+").find((x) => x === "standalone" || x === "o2-spolu");
 }
-function labels(ctx, entries, read, ids) {
+function labels(ctx, entries, read2, ids) {
   const relevant = entries.filter(
-    (e) => typeof e.value === "string" && (ctx.masked(e.value) || read(clean(e.value)))
+    (e) => typeof e.value === "string" && (ctx.masked(e.value) || read2(clean(e.value)))
   );
   return scalar2(
     ctx,
     relevant,
     (x) => {
-      const parsed = read(clean(x));
+      const parsed = read2(clean(x));
       return parsed === conflict ? null : parsed;
     },
     ids
@@ -4552,7 +4715,7 @@ function timeClaim(ctx, entries, initial) {
   const original = source.length === 1 ? source[0] : source;
   return normalized === conflict ? value("ambiguous", ids, original) : value("present", ids, original, normalized);
 }
-function htmlLabel(ctx, row, key2, read) {
+function htmlLabel(ctx, row, key2, read2) {
   const text2 = row.offer[key2], node2 = row.offer[key2 + "Id"];
   const field2 = row.tableAxis && text2 ? "table." + row.tableAxis : "offer." + key2;
   const ev = [ctx.evidence("priceSources", row, { field: field2, excerpt: text2 })];
@@ -4568,7 +4731,7 @@ function htmlLabel(ctx, row, key2, read) {
       excerpt: source.value
     })
   );
-  const normalized = read(clean(text2));
+  const normalized = read2(clean(text2));
   return normalized && normalized !== conflict ? value("present", ev, text2, normalized) : value("ambiguous", ev, text2);
 }
 function nearbyText(ctx, row) {
@@ -4755,7 +4918,7 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
     }
   };
 }
-var undated = (ctx, e) => {
+var undated2 = (ctx, e) => {
   if (typeof e.value !== "string" || ctx.masked(e.value)) return e;
   const { rest } = statedValidity(e.value);
   return rest === e.value ? e : { ...e, value: rest };
@@ -4768,15 +4931,15 @@ var remarks = (ctx, e, prices) => {
 var empty = (e) => /^(?:cena|nabídka|akce)?[ .,:]*$/u.test(clean(e.value));
 var timeUnit = /^(?:sec|min|hur|day|wee|mon|ann|p\d|měs|rok|den)/iu;
 function structuredQuantity(offer, specs, byId) {
-  const read = (e, key2) => e?.fields[key2]?.[0]?.value;
+  const read2 = (e, key2) => e?.fields[key2]?.[0]?.value;
   for (const e of [offer, ...specs])
     for (const key2 of ["eligibleQuantity", "referenceQuantity"]) {
       const held = e.relations.filter((r) => r.property === key2).map((r) => byId.get(r.to));
       const plain3 = (e.fields[key2] ?? []).map((x) => ({ fields: { value: [x] } }));
       for (const q of [...held, ...plain3]) {
-        const unit2 = read(q, "unitText") ?? read(q, "unitCode") ?? "";
+        const unit2 = read2(q, "unitText") ?? read2(q, "unitCode") ?? "";
         if (!q || timeUnit.test(unit2)) continue;
-        const n = decimal(read(q, "value") ?? read(q, "minValue"));
+        const n = decimal(read2(q, "value") ?? read2(q, "minValue"));
         if (n !== null && n !== "1") return unitOf(`za ${n} ${unit2}`) ?? "quantity:" + n;
       }
     }
@@ -4797,9 +4960,9 @@ function structuredRecord(ctx, offer, byId, product) {
   const get = (key2) => entities.flatMap(
     (e) => aside.has(e.id) && ["price", "priceValidUntil"].includes(key2) ? [] : e.fields[key2] ?? []
   );
-  const names2 = get("name").map((e) => undated(ctx, e));
-  const descriptions = get("description").map((e) => [e, undated(ctx, e)]).map(([e, rest]) => [e, remarks(ctx, rest, get("price"))]).filter(([e, rest]) => e === rest || !empty(rest)).map(([, rest]) => rest);
-  const read = (key2, convert) => scalar2(ctx, get(key2), convert, ids);
+  const names2 = get("name").map((e) => undated2(ctx, e));
+  const descriptions = get("description").map((e) => [e, undated2(ctx, e)]).map(([e, rest]) => [e, remarks(ctx, rest, get("price"))]).filter(([e, rest]) => e === rest || !empty(rest)).map(([, rest]) => rest);
+  const read2 = (key2, convert) => scalar2(ctx, get(key2), convert, ids);
   const subjects3 = offer.ownership?.state === "present" ? offer.ownership.subjects : [];
   const subjectNames = [...subjects3 ?? [], product.fields.name?.[0]?.value].filter(
     (n) => typeof n === "string"
@@ -4814,8 +4977,8 @@ function structuredRecord(ctx, offer, byId, product) {
   ];
   const aggregate = offer.kind === "AggregateOffer";
   const values = {
-    amount: aggregate ? range2(read("lowPrice", money2), read("highPrice", money2)) : read("price", money2),
-    currency: read("priceCurrency", currency),
+    amount: aggregate ? range2(read2("lowPrice", money2), read2("highPrice", money2)) : read2("price", money2),
+    currency: read2("priceCurrency", currency),
     role: labels(ctx, [...get("priceType"), ...texts], role2, ids),
     conditions: labels(ctx, texts, conditions, ids),
     period: timeClaim(ctx, texts, value("absent", []))
@@ -5018,6 +5181,7 @@ function split(list2, side) {
   const differ = axes.filter((k) => new Set(list2.map((r) => r.values[k].normalized)).size > 1);
   return differ.length ? ` Liší se v údajích: ${differ.map((k) => axisNames[k]).join(", ")}. Rozhodlo by, kdyby je uváděla i ${side}.` : ` Ve svých podmínkách se neliší. Rozhodlo by jejich vlastní označení.`;
 }
+var onlyCard = (words3) => `Karta omezuje cenu („${words3.slice(0, 80)}“), deklarace to neuvádí. Rozhodlo by stejné omezení v datech.`;
 var limitedTo = (words3) => `Deklarace omezuje nabídku („${words3.trim().slice(0, 80)}“), karta to neuvádí. Rozhodlo by stejné omezení na kartě.`;
 function unpaired(html, sd, matched, reverse) {
   const parts = [];
@@ -5033,6 +5197,7 @@ function unpaired(html, sd, matched, reverse) {
     parts.push(
       "Text deklarované nabídky mluví o doplňku, příplatku nebo hraniční částce, karta ne: " + quoted(sd.texts.map((t) => t.value)) + ". Rozhodlo by stejné určení na kartě."
     );
+  else if (sd.cardCondition) parts.push(onlyCard(sd.cardCondition));
   else if (sd.restriction && sd.eligibility !== "eligible") parts.push(limitedTo(sd.restriction));
   else if (sd.eligibility !== "eligible")
     parts.push("Deklarovaná nabídka má nejasný údaj o ceně, roli nebo podmínkách.");
@@ -5042,7 +5207,7 @@ function unpaired(html, sd, matched, reverse) {
     );
   return parts.length ? " " + parts.join(" ") : "";
 }
-function verdict3(ctx, key2, html, sd, actual, paired, complete2, phase2, grouped, around) {
+function verdict3(ctx, key2, html, sd, actual, paired, complete2, phase2, grouped, around2) {
   const expected = html?.values[key2];
   const unknown = (reason, code = "UNCERTAIN_OFFER") => ["UNKNOWN", code, reason];
   if (sd && ctx.proofs?.timing?.get(sd.id)?.reason === "CONFLICTING_VALIDITY")
@@ -5071,7 +5236,7 @@ function verdict3(ctx, key2, html, sd, actual, paired, complete2, phase2, groupe
   }
   if (!html)
     return unknown(
-      "V HTML nelze určit jednu odpovídající cenu." + unpaired(null, sd, ...around),
+      "V HTML nelze určit jednu odpovídající cenu." + unpaired(null, sd, ...around2),
       "AMBIGUOUS_OFFER"
     );
   const other2 = ["amount", "currency"].includes(key2) && phaseOf(ctx, sd);
@@ -5094,7 +5259,7 @@ function verdict3(ctx, key2, html, sd, actual, paired, complete2, phase2, groupe
   if (bar) return unknown(bars[bar], bar);
   if (!paired)
     return unknown(
-      "Bez jednoznačné vazby na stejnou nabídku nelze hodnoty porovnat." + unpaired(html, sd, ...around)
+      "Bez jednoznačné vazby na stejnou nabídku nelze hodnoty porovnat." + unpaired(html, sd, ...around2)
     );
   if (!present(expected))
     return unknown("HTML nedokládá jednoznačnou hodnotu.", "UNAVAILABLE_HTML");
@@ -5214,6 +5379,13 @@ function compareOffers(ctx, product, offers, sources, byId) {
   );
   const html = sources.map((s2) => htmlRecord(ctx, s2, oldPrices, shared, boxed));
   const structured = [];
+  const { cardId } = sources[0]?.offer ?? {};
+  const boxes = new Set(sources.filter((s2) => s2.offer.cardId === cardId).map((s2) => s2.offer.boxId));
+  const cardConditions = conditionsOfCard(
+    ctx,
+    cardId,
+    [product.fields.name?.[0]?.value, ...sources.map((s2) => s2.offer.name)].filter((n) => typeof n === "string").join(" ")
+  ).filter((c) => !c.boxId || boxes.has(c.boxId));
   for (const [first, ...copies] of repeated(offers, byId, (o) => [
     o.ownership?.state,
     o.ownership?.subjects
@@ -5236,6 +5408,19 @@ function compareOffers(ctx, product, offers, sources, byId) {
         if (form === conditionIn) record2.restricted = record2.eligibility === "eligible";
         if (record2.eligibility === "eligible") record2.eligibility = "unknown";
       }
+    }
+    const stated2 = record2.texts.map((t) => t.value);
+    const alone2 = cardConditions.find((c) => !says(stated2, c.text));
+    if (alone2 && record2.eligibility === "eligible") {
+      record2.cardCondition = alone2.text;
+      record2.restricted = true;
+      record2.eligibility = "unknown";
+      record2.ids.push(
+        ctx.evidence(alone2.row.occurrenceId.split(":")[0], alone2.row, {
+          field: "value",
+          excerpt: alone2.row.value
+        })
+      );
     }
     if (copies.length) {
       record2.ids = distinct2([...record2.ids, ...copies.flatMap((o) => o.evidenceIds)]);
@@ -5269,7 +5454,9 @@ function compareOffers(ctx, product, offers, sources, byId) {
       for (const r of valid) if (once2(r)) elsewhere2.add(r);
     }
   }
-  const free = valid.filter((r) => !elsewhere2.has(r) && !r.restriction);
+  const free = valid.filter(
+    (r) => !elsewhere2.has(r) && !r.restricted && (!r.restriction || r.eligibility === "eligible")
+  );
   const restricted = new Set(
     valid.filter((r) => r.restricted && !elsewhere2.has(r) && free.some((f) => sameTerms(r, f)))
   );
@@ -5330,7 +5517,11 @@ function compareOffers(ctx, product, offers, sources, byId) {
       "UNKNOWN",
       "AMBIGUOUS_PHASE_ROLE",
       "Běžná cena v jednotlivých obdobích neurčuje, zda jde o akční cenu."
-    ] : inactive.has(sd) ? ["UNKNOWN", "INACTIVE_OFFER", "Platnost této nabídky nezahrnuje okamžik snímku."] : elsewhere2.has(sd) ? ["UNKNOWN", "DIFFERENT_SUBJECT", bars.DIFFERENT_SUBJECT] : restricted.has(sd) ? ["UNKNOWN", "UNCERTAIN_OFFER", limitedTo(sd.restriction)] : verdict3(
+    ] : inactive.has(sd) ? ["UNKNOWN", "INACTIVE_OFFER", "Platnost této nabídky nezahrnuje okamžik snímku."] : elsewhere2.has(sd) ? ["UNKNOWN", "DIFFERENT_SUBJECT", bars.DIFFERENT_SUBJECT] : restricted.has(sd) ? [
+      "UNKNOWN",
+      "UNCERTAIN_OFFER",
+      sd.cardCondition ? onlyCard(sd.cardCondition) : limitedTo(sd.restriction)
+    ] : verdict3(
       ctx,
       key2,
       h,
@@ -5723,93 +5914,6 @@ function compareProducts(ctx, entities) {
   return cards;
 }
 
-// src/analyzer/answers.js
-var inline = new Set(
-  "a abbr b bdi big br cite code em font i ins label mark s small span strong sub sup u wbr".split(
-    " "
-  )
-);
-var orderOf = (id) => Number(/-n(\d+)$/u.exec(id ?? "")?.[1] ?? NaN);
-var lettered = (text2) => new RegExp("\\p{L}", "u").test(text2);
-var seam = new RegExp("(?<=(?:Kč|CZK|€|DPH|měsíčně|ročně|měsíc|rok|\\b20\\d\\d|[.:;?!)]))(?=\\p{Lu})", "gu");
-var ends = new RegExp("\\n|(?<=[:?!])\\s+(?=\\p{Lu})|(?<!(?:^|\\D)\\d{1,2}\\.)(?<=\\.)\\s+(?=\\p{Lu})", "gu");
-function linesOf(text2) {
-  const cuts = [...text2.matchAll(ends), ...text2.matchAll(seam)].map((m) => [m.index, m.index + m[0].length]).sort((a, b) => a[0] - b[0]);
-  const found = [];
-  let from = 0;
-  for (const [a, b] of [...cuts, [text2.length, text2.length]]) {
-    if (a > from) found.push({ from, to: a, text: text2.slice(from, a) });
-    from = Math.max(from, b);
-  }
-  return found;
-}
-function build(ctx, scope) {
-  const rows = /* @__PURE__ */ new Map();
-  for (const row of ctx.proofs.text) {
-    if (row.areas.question !== scope && row.areas.answer !== scope && row.areas.faq !== scope)
-      continue;
-    if (typeof row.value !== "string" || !lettered(row.value)) continue;
-    if (inline.has(ctx.raw.nodes[row.nodeId]?.tag)) continue;
-    const known4 = rows.get(row.nodeId);
-    if (!known4 || row.value.length > known4.value.length) rows.set(row.nodeId, row);
-  }
-  const children = new Map([...rows.keys()].map((id) => [id, []]));
-  for (const id of rows.keys()) {
-    let node2 = ctx.raw.nodes[id]?.parentId;
-    while (node2 && !rows.has(node2)) node2 = ctx.raw.nodes[node2]?.parentId;
-    if (node2) children.get(node2).push(id);
-  }
-  const found = [];
-  const add = (row, from, to, order) => {
-    for (const line of linesOf(row.value.slice(from, to)))
-      if (lettered(line.text) || /\d/u.test(line.text))
-        found.push({
-          row,
-          nodeId: row.nodeId,
-          order,
-          from: from + line.from,
-          to: from + line.to,
-          text: line.text.trim()
-        });
-  };
-  for (const [id, row] of rows) {
-    let at = 0, order = orderOf(id);
-    for (const child of children.get(id).sort((a, b) => orderOf(a) - orderOf(b))) {
-      const { value: value2 } = rows.get(child);
-      const start2 = row.value.indexOf(value2, at);
-      if (start2 < 0) continue;
-      if (start2 > at) add(row, at, start2, order);
-      at = start2 + value2.length;
-      order = lastOf(ctx, rows, children, child) + 0.5;
-    }
-    if (at < row.value.length) add(row, at, row.value.length, order);
-  }
-  return found.sort((a, b) => a.order - b.order || a.from - b.from);
-}
-function lastOf(ctx, rows, children, id) {
-  return Math.max(orderOf(id), ...children.get(id).map((x) => lastOf(ctx, rows, children, x)));
-}
-function answerOf(ctx, row) {
-  const scope = row.areas.question ?? row.areas.answer ?? row.areas.faq;
-  if (!scope) return null;
-  const cache = ctx.proofs.answers ??= /* @__PURE__ */ new Map();
-  if (!cache.has(scope)) cache.set(scope, build(ctx, scope));
-  const lines = cache.get(scope);
-  const holds = (l) => l.row.priceRefs?.some(
-    (r) => r?.sourceId === row.occurrenceId && r.offset >= l.from && r.offset < l.to
-  );
-  const at = lines.findIndex(holds);
-  return at < 0 ? null : { lines, at };
-}
-function within(ctx, nodeId, container) {
-  for (let node2 = nodeId, i = 0; node2 && i < 64; i++) {
-    if (node2 === container) return true;
-    node2 = ctx.raw.nodes[node2]?.parentId;
-  }
-  return false;
-}
-var isHeading = (ctx, line) => /^h[1-6]$/u.test(ctx.raw.nodes[line.nodeId]?.tag ?? "") || /:$/u.test(clean(line.text));
-
 // src/analyzer/visible.js
 var outsideContent = ["header", "footer", "menu", "navigation", "megamenu", "dialog", "search"];
 var groupOf2 = (row) => row.occurrenceId.split(":")[0];
@@ -5904,23 +6008,16 @@ function claimsIn(text2) {
   }));
 }
 var edges = (claims) => {
-  const own = claims.filter((c) => ownTime.has(c.about));
+  const own = claims.filter((c) => ownTime.has(c.about) && c.problem !== "UNSUPPORTED_CONDITION");
   const start2 = own.map((c) => c.intervals[0].start).find(Boolean);
   const end2 = own.map((c) => c.intervals.at(-1).end).find(Boolean);
-  const read = (l) => l.problem || l.partial || !l.normalized ? "unknown" : l.normalized;
-  return { ...start2 ? { from: read(start2) } : {}, ...end2 ? { to: read(end2) } : {} };
+  const read2 = (l) => l.problem || l.partial || !l.normalized ? "unknown" : l.normalized;
+  return { ...start2 ? { from: read2(start2) } : {}, ...end2 ? { to: read2(end2) } : {} };
 };
 var timed = (claims, more = {}) => ({ claims, ...edges(claims), ...more });
 function datesIn(text2) {
   const own = claimsIn(text2).filter((c) => ownTime.has(c.about));
   return own.length ? timed(own) : null;
-}
-function undated2(value2) {
-  const { text: text2, found } = calendarIn(value2);
-  let rest = text2;
-  for (const f of found.toReversed())
-    if (f.start || f.end) rest = rest.slice(0, f.index) + " " + rest.slice(f.index + f.length);
-  return found.length ? rest : String(value2 ?? "");
 }
 function timeOf(ctx, limits) {
   if (!limits) return { phase: "current", reason: "ACTIVE" };
@@ -5974,7 +6071,7 @@ function describe(ctx, row, words3, table) {
   const label = clean(table?.variant ?? offer.label);
   const near = [line, label].map(withoutGift).join(" | ");
   const every = lettered2(words3.before + words3.after) ? near : [near, clean(words3.above)].join(" | ");
-  const others = foreign(undated2(line));
+  const others = foreign(undated(line));
   let role3 = "current";
   if (offer.role === "savings" || saving.test(near.replace(/před o2 spolu slevou/gu, "")))
     role3 = "savings";
@@ -6078,7 +6175,7 @@ function limitsOf(ctx, row, words3, table) {
       if (text2.priceRefs.length > 1) return null;
       for (const line of text2.value.split("\n")) {
         const dates2 = priced(line) ? null : datesIn(line);
-        if (dates2 && !foreign(undated2(line).replace(validityWords, " ")).length) return dates2;
+        if (dates2 && !foreign(undated(line).replace(validityWords, " ")).length) return dates2;
       }
     }
     if (node2 === row.offer.cardId) break;
@@ -6202,15 +6299,15 @@ function pairedTax(sources, list2) {
   for (const pair2 of cells.values()) {
     if (pair2.length !== 2 || pair2[0].currency !== pair2[1].currency) continue;
     if ((pair2[0].unit ?? null) !== (pair2[1].unit ?? null) && pair2[0].unit && pair2[1].unit) continue;
-    const [known4, ...more] = pair2.filter((x) => x.variant.tax);
-    if (!known4 || more.length) continue;
-    const other2 = pair2.find((x) => x !== known4);
-    const [gross, net] = known4.variant.tax === "included" ? [Number(known4.amount), Number(other2.amount)] : [Number(other2.amount), Number(known4.amount)];
+    const [known5, ...more] = pair2.filter((x) => x.variant.tax);
+    if (!known5 || more.length) continue;
+    const other2 = pair2.find((x) => x !== known5);
+    const [gross, net] = known5.variant.tax === "included" ? [Number(known5.amount), Number(other2.amount)] : [Number(other2.amount), Number(known5.amount)];
     if (![1.21, 1.12].some((rate2) => Math.abs(gross / rate2 - net) <= Math.max(0.01, net * 2e-3)))
       continue;
-    other2.variant.tax = known4.variant.tax === "included" ? "without" : "included";
+    other2.variant.tax = known5.variant.tax === "included" ? "without" : "included";
     other2.variant.taxVia = "paired-amount";
-    other2.evidenceIds = [.../* @__PURE__ */ new Set([...other2.evidenceIds, ...known4.evidenceIds])];
+    other2.evidenceIds = [.../* @__PURE__ */ new Set([...other2.evidenceIds, ...known5.evidenceIds])];
   }
 }
 function loneFacts(sources, list2) {
@@ -6401,10 +6498,37 @@ function restrictionAbove(ctx, row) {
   const place2 = answerOf(ctx, row);
   for (let i = (place2?.at ?? 0) - 1; i >= 0; i--) {
     const { text: text2 } = place2.lines[i];
-    if (/:$/u.test(text2) && !priced(text2)) return conditionIn(undated2(text2));
+    if (/:$/u.test(text2) && !priced(text2)) return conditionIn(undated(text2));
     if (/\?$/u.test(text2)) return null;
   }
   return null;
+}
+function around(ctx, row) {
+  const place2 = answerOf(ctx, row);
+  if (!place2) return [];
+  const { lines, at } = place2;
+  const inTable = (l) => row.table && within(ctx, l.nodeId, row.table.tableId);
+  const same = (l) => l.nodeId === lines[at].nodeId;
+  const apart = new Set(lines.filter((l) => priced(l.text)).map((l) => l.nodeId));
+  const found = [];
+  for (const step2 of [-1, 1]) {
+    let own = true, list2 = true;
+    for (let i = at + step2; i >= 0 && i < lines.length; i += step2) {
+      const line = lines[i];
+      own &&= same(line);
+      if (priced(line.text) || inTable(line)) {
+        own = false;
+        if (!list2) break;
+        continue;
+      }
+      if (/\?$/u.test(line.text) || step2 > 0 && !own && isHeading(ctx, line)) break;
+      if (!own && apart.has(line.nodeId) && !same(line)) continue;
+      if (!own) list2 = false;
+      found.push(line.text);
+      if (isHeading(ctx, line) && !own) break;
+    }
+  }
+  return found;
 }
 var present2 = new RegExp("(?:^|[^\\p{L}])(?:stávající|současn\\p{L}+|aktuáln\\p{L}+|nyní|dnes|teď)(?!\\p{L})", "iu");
 var bygone = new RegExp("(?:^|[^\\p{L}])(?:původní|minul\\p{L}+|předchozí|dřívější|dříve)(?!\\p{L})", "iu");
@@ -6530,12 +6654,12 @@ function columnOf(ctx, row, tables) {
     });
   }
   const table = tables.get(tableId);
-  const text2 = clean(undated2(column)).trim();
+  const text2 = clean(undated(column)).trim();
   if (!new RegExp("^(?:\\p{L}+ )?(?:cen[ay]|samostatně|(?:s|v) o2 spolu)(?: |$)", "u").test(text2)) return null;
   const mode2 = modeOf(text2);
-  const around = surrounding(ctx, row);
-  const starts = around?.claims?.length === 1 && around.claims[0].intervals;
-  const day2 = starts?.length === 1 && !starts[0].end && !around.claims[0].problem && starts[0].start;
+  const around2 = surrounding(ctx, row);
+  const starts = around2?.claims?.length === 1 && around2.claims[0].intervals;
+  const day2 = starts?.length === 1 && !starts[0].end && !around2.claims[0].problem && starts[0].start;
   if (bygone.test(text2))
     return { mode: mode2, limits: day2 && table.paired ? until2(day2) : { state: "past", claims: [] } };
   const own = datesIn(column);
@@ -6547,19 +6671,19 @@ function columnOf(ctx, row, tables) {
     };
   if (table.mixed || /^nová/u.test(text2)) {
     const own2 = table.paired ? fresh.test(text2) && day2 : !table.mixed;
-    return { mode: mode2, limits: own2 && around || unproven };
+    return { mode: mode2, limits: own2 && around2 || unproven };
   }
-  return { mode: mode2, limits: around };
+  return { mode: mode2, limits: around2 };
 }
 var adverbs = /(?:^|\s)(?:aktuálně|nyní|nově|dnes|teď|už|již|bude|je)(?=\s|$)/giu;
 function nameIn(before2) {
-  const text2 = undated2(before2).replace(/\(\s*\)/gu, " ").replace(adverbs, " ").replace(/\s+/gu, " ").trim();
+  const text2 = undated(before2).replace(/\(\s*\)/gu, " ").replace(adverbs, " ").replace(/\s+/gu, " ").trim();
   return (/^(?:tarif )?(.{2,80}?)\s*(?:[–—:-]\s*)?(?:[–—:-]|stojí|stát|za)$/iu.exec(text2) ?? /^(?:stojí|stát) (?:tarif )?(.{2,80}?)$/iu.exec(text2) ?? /^cena tarifu (.{2,80}?)(?: činí)?$/iu.exec(text2))?.[1];
 }
 function statedTerms(ctx, row, place2, words3 = wording(ctx, row, row.table?.cellId ?? null, true)) {
   const line = `${words3.before} # ${words3.after}`;
   const own = periodOf(ctx, row, { ...words3, below: "" });
-  const column = row.table && !lettered2(line) ? reading(undated2(row.table.column)) : null;
+  const column = row.table && !lettered2(line) ? reading(undated(row.table.column)) : null;
   const text2 = clean(line);
   return {
     tax: taxOf(place2, row.table?.column),
@@ -6568,7 +6692,9 @@ function statedTerms(ctx, row, place2, words3 = wording(ctx, row, row.table?.cel
     period: column ? { state: "present", normalized: column } : own,
     from: lowest.test(clean(words3.before)),
     restriction: restrictionIn(line) ?? // The words behind the amount belong to it, whatever they are about.
-    unreadIn(undated2(words3.after), "", true) ?? restrictionAbove(ctx, row)
+    unreadIn(undated(words3.after), "", true) ?? restrictionAbove(ctx, row),
+    beside: around(ctx, row),
+    line
   };
 }
 function ownLine(ctx, row, words3) {
@@ -6596,7 +6722,7 @@ function gapInLine(ctx, row, other2) {
   if (!a || !b || b.offset >= line.to || b.offset <= a.offset || typeof a.raw !== "string")
     return null;
   const text2 = line.row.value.slice(a.offset + a.raw.length, b.offset);
-  const rest = undated2(text2).replace(predicate2, " ");
+  const rest = undated(text2).replace(predicate2, " ");
   return foreign(rest).length || priced(text2) ? null : text2;
 }
 function nextPhaseIn(ctx, row) {
@@ -6624,7 +6750,7 @@ function phaseBefore(ctx, last2, row) {
     }
   } : null;
 }
-var joinLimits = (own, around) => !own.length ? around : around?.state ? around : timed([...own, ...around?.claims ?? []]);
+var joinLimits = (own, around2) => !own.length ? around2 : around2?.state ? around2 : timed([...own, ...around2?.claims ?? []]);
 function statements2(ctx) {
   const found = [];
   const tables = /* @__PURE__ */ new Map();
@@ -6650,7 +6776,7 @@ function statements2(ctx) {
     const words3 = ownLine(ctx, row, wording(ctx, row, null, true));
     const prior = last2 && phaseBefore(ctx, last2, row);
     const name = nameIn(words3.before) ?? prior?.name;
-    if (!name || saving.test(clean(words3.after)) || later2.test(clean(undated2(words3.after))))
+    if (!name || saving.test(clean(words3.after)) || later2.test(clean(undated(words3.after))))
       continue;
     const line = `${words3.before} # ${words3.after}`;
     const own = claimsIn(line);
@@ -6814,6 +6940,9 @@ function comparePrices(ctx, cards) {
     if (report.visiblePrices) summarize(ctx);
   }
 }
+var explainUnmet = (found) => found ? {
+  explanation: found.by === "card" ? `Karta uvádí cenu jen za podmínky („${found.wanted.trim().slice(0, 80)}“), odpověď ji neuvádí.` : `Odpověď uvádí cenu jen za podmínky („${found.wanted.trim().slice(0, 80)}“), karta ji neuvádí.`
+} : {};
 function compareAll(ctx, cards) {
   const { report } = ctx;
   if (!report.visiblePrices?.length) return;
@@ -6873,13 +7002,26 @@ function compareAll(ctx, cards) {
     const stated2 = faq.filter(
       (s2) => keys.has(nameKey(s2.name)) && (s2.mode === "standalone" ? null : s2.mode) === wanted
     );
+    const own = [...keys, item.product.name].filter(Boolean).join(" ");
+    const { cardId, boxId = null } = item.product;
+    const onCard = conditionsOfCard(ctx, cardId, own).filter(
+      (c) => !c.boxId || !boxId || c.boxId === boxId
+    );
+    const unmet = (s2) => {
+      const beside = s2.beside.filter((t) => !changeIn(t) && conditionIn(undated(t), own));
+      const stated3 = [s2.restriction, ...beside].filter(Boolean);
+      const wanted2 = stated3.find((t) => !mentioned(ctx, cardId, t, conditionIn));
+      if (wanted2) return { wanted: wanted2, by: "answer" };
+      const card2 = onCard.find((c) => !says([s2.line, ...s2.beside], c.text));
+      return card2 ? { wanted: card2.text, by: "card" } : null;
+    };
     const barred = new Map(
       stated2.map((s2) => [
         s2,
         incomparable(
           { ...item, tax: item.variant.tax ?? "included" },
           { ...s2, tax: s2.tax ?? "included" }
-        ) ?? (s2.restriction && !mentioned(ctx, item.product.cardId, s2.restriction, conditionIn) ? "DIFFERENT_QUALIFICATION" : null)
+        ) ?? (unmet(s2) ? "DIFFERENT_QUALIFICATION" : null)
       ])
     );
     const now = stated2.filter((s2) => !barred.get(s2));
@@ -6898,9 +7040,7 @@ function compareAll(ctx, cards) {
         reasonCode,
         ...statedValue(s2),
         ...status === "FAIL" ? gap(item, decimal(s2.row.amount), s2.row.currency) : {},
-        ...s2.restriction && reasonCode === "DIFFERENT_QUALIFICATION" ? {
-          explanation: `Odpověď uvádí cenu jen za podmínky („${s2.restriction.trim().slice(0, 80)}“), karta ji neuvádí.`
-        } : {},
+        ...reasonCode === "DIFFERENT_QUALIFICATION" ? explainUnmet(unmet(s2)) : {},
         ...reasonCode === "UNCERTAIN_VALIDITY" && timingText(s2.reason) ? { explanation: timingText(s2.reason) } : {},
         ...s2.limits ? { timing: timingOfAnswer(ctx, s2) } : {}
       };
@@ -7088,11 +7228,13 @@ function analyze(request) {
     return run(request);
   } finally {
     forgetText();
+    forgetDates(null);
   }
 }
 function run(request) {
   const ctx = context(request);
   if (!ctx.raw) return ctx.report;
+  forgetDates();
   ctx.proofs = evidenceIndex(ctx);
   observePrices(ctx);
   editorial(ctx);
@@ -7114,6 +7256,7 @@ function run(request) {
   compareMetadata(ctx, cards);
   checkValidity(ctx, entities);
   comparePrices(ctx, cards);
+  ctx.report.scope.nextMoment = nextMoment(ctx.raw.time);
   return ctx.report;
 }
 
@@ -7245,8 +7388,8 @@ function linkKind(row, page) {
   return to.origin === page?.origin ? "internal" : "external";
 }
 function image(row, values) {
-  const read = (key2) => Number.isInteger(row[key2 + "Ref"]) ? values?.[row[key2 + "Ref"]] : row[key2];
-  const address = read("url") ?? null;
+  const read2 = (key2) => Number.isInteger(row[key2 + "Ref"]) ? values?.[row[key2 + "Ref"]] : row[key2];
+  const address = read2("url") ?? null;
   const mime = /^data:image\/([\w+-]+)/i.exec(address ?? "")?.[1];
   const ext = /\.([a-z0-9]{2,5})$/i.exec((address ?? "").split(/[?#]/)[0])?.[1];
   const format = (row.kind === "SVG" ? "svg" : mime || ext || "").toLowerCase().replace("jpeg", "jpg").replace("svg+xml", "svg");
@@ -7254,7 +7397,7 @@ function image(row, values) {
     ...place(row),
     kind: row.kind,
     url: address,
-    declared: read("declared") ?? null,
+    declared: read2("declared") ?? null,
     selected: row.selected,
     descriptor: row.descriptor || null,
     media: row.variant?.media ?? null,
@@ -7320,7 +7463,7 @@ function buildData(snapshot, report) {
     (id) => findings[id].sections.some((s2) => origin[section2][1].includes(s2))
   );
   const findingsOf = Object.fromEntries(Object.keys(origin).map((s2) => [s2, of(s2)]));
-  const listed2 = (rows2, section2, read) => rows2.map((row) => ({ ...read(row), findingIds: [...new Set(findingsOf[section2](row))] }));
+  const listed2 = (rows2, section2, read2) => rows2.map((row) => ({ ...read2(row), findingIds: [...new Set(findingsOf[section2](row))] }));
   const coverageOf = (groups2) => {
     const rows2 = groups2.map((g) => ({ group: g, ...report.coverage[g] }));
     return {
@@ -7712,7 +7855,7 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
       throw new Stop("CAPTURE_FAILED", error.message);
     }), ms);
     const nap = (ms) => wait(new Promise((r) => setTimeout(r, ms)), ms + 5e3);
-    const step = (text2, progress) => job === mine && profile(name, { step: text2, progress });
+    const step2 = (text2, progress) => job === mine && profile(name, { step: text2, progress });
     const loaded = [];
     const onEvent = (from, method, params) => {
       if (from.tabId !== target?.tabId || from.sessionId) return;
@@ -7743,7 +7886,7 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
       mixed();
     };
     try {
-      step("opening", 0);
+      step2("opening", 0);
       chrome.tabs.onCreated.addListener(onTab);
       await isolated();
       alive();
@@ -7769,7 +7912,7 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
       if (mobile) await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
       await send("Emulation.setFocusEmulationEnabled", { enabled: true });
       await send("Page.startScreencast", { format: "jpeg", quality: 1, maxWidth: 32, maxHeight: 32 });
-      step("loading", 0.1);
+      step2("loading", 0.1);
       const loading = new Promise((r) => loaded.push(r));
       const went = await send("Page.navigate", { url: address }, limits.loadMs);
       if (went.errorText) throw new Stop("LOAD_FAILED", went.errorText);
@@ -7815,7 +7958,7 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
       for (; ; ) {
         full = await goTo(y);
         first ||= full;
-        step("scrolling", 0.2 + 0.4 * Math.min(1, y / Math.min(full, most)));
+        step2("scrolling", 0.2 + 0.4 * Math.min(1, y / Math.min(full, most)));
         if (Date.now() > until3) {
           late = true;
           break;
@@ -7829,7 +7972,7 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
       }
       const reached = Math.min(full, y + height);
       const endless = late || full >= most && full > first * 1.5;
-      step("settling", 0.6);
+      step2("settling", 0.6);
       await run2(() => Promise.race([document.fonts?.ready.then(() => 1), new Promise((r) => setTimeout(r, 3e3))]));
       const absent = () => run2((bottom2) => {
         const list2 = [...document.images].filter((i) => {
@@ -7874,7 +8017,7 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
       if (bottom < whole || late) limit2(endless ? "STILL_GROWING" : "HEIGHT_LIMIT");
       const parts = [];
       for (let top = 0; top < bottom; top += limits.tile) {
-        step("capturing", 0.7 + 0.25 * top / bottom);
+        step2("capturing", 0.7 + 0.25 * top / bottom);
         const { data } = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: top, width: measured3.layoutWidth, height: Math.min(limits.tile, bottom - top), scale } });
         parts.push(await (await fetch("data:image/png;base64," + data)).blob());
       }
@@ -8035,6 +8178,11 @@ var REASONS = {
   CONTENT_CHANGED: ["Obsah stránky se od sběru změnil.", true, false],
   ADDRESS_CHANGED: ["Stránka od sběru změnila adresu.", true, false],
   VIEWPORT_CHANGED: ["Šířka stránky se od sběru změnila.", true, false],
+  VALIDITY_CHANGED: [
+    "Od sběru začala nebo skončila platnost některého údaje na stránce.",
+    true,
+    false
+  ],
   DOCUMENT_REPLACED: ["Ve zdrojové kartě je už jiná stránka.", true, false],
   TAB_CLOSED: ["Zdrojová karta je zavřená.", false, false],
   TAB_DISCARDED: [
@@ -8113,7 +8261,7 @@ var split2 = (part2) => {
   const at = part2.indexOf(":");
   return at < 0 ? [part2.trim().toLowerCase(), null] : [part2.slice(0, at).trim().toLowerCase(), part2.slice(at + 1).trim()];
 };
-var known2 = (name) => PLAIN.has(name) || VALUED.has(name);
+var known3 = (name) => PLAIN.has(name) || VALUED.has(name);
 var DATE = /^(?:\d{4}-\d\d(?:-\d\d)?(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?\s*(?:Z|UTC|GMT|[+-]\d\d:?\d\d)?)?|(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?\d{1,2}[\s-](?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s-]\d{2,4}(?:\s+\d\d:\d\d(?::\d\d)?\s*(?:[a-z]{1,4}|[+-]\d{4})?)?)$/i;
 var dateOf = (value2) => DATE.test(value2?.trim() ?? "") ? Date.parse(value2) : NaN;
 function parseRules(content2, now = Date.now()) {
@@ -8123,12 +8271,12 @@ function parseRules(content2, now = Date.now()) {
     if (!parts[i].trim()) continue;
     let [name, value2] = split2(parts[i]);
     if (name === "unavailable_after") {
-      while (value2 && Number.isNaN(dateOf(value2)) && i + 1 < parts.length && !known2(split2(parts[i + 1])[0])) value2 += "," + parts[++i];
+      while (value2 && Number.isNaN(dateOf(value2)) && i + 1 < parts.length && !known3(split2(parts[i + 1])[0])) value2 += "," + parts[++i];
       const at = dateOf(value2);
       rules2.push({ name, state: Number.isNaN(at) ? "invalid" : "valid", until: Number.isNaN(at) ? null : new Date(at).toISOString(), expired: at <= now, ...Number.isNaN(at) ? { restrictive: true } : {} });
-    } else if (known2(name) && VALUED.has(name) === (value2 !== null)) rules2.push({ name, state: "valid" });
+    } else if (known3(name) && VALUED.has(name) === (value2 !== null)) rules2.push({ name, state: "valid" });
     else if (/^unavailable.?after\b/i.test(name)) rules2.push({ name: "unavailable_after", state: "invalid", restrictive: true });
-    else rules2.push({ name: known2(name) ? name : null, state: known2(name) ? "invalid" : "unknown", restrictive: /noindex|nofollow|\bnone\b/i.test(parts[i]) });
+    else rules2.push({ name: known3(name) ? name : null, state: known3(name) ? "invalid" : "unknown", restrictive: /noindex|nofollow|\bnone\b/i.test(parts[i]) });
   }
   return rules2;
 }
@@ -8140,7 +8288,7 @@ function parseHeader(value2, now) {
   for (const part2 of String(value2 ?? "").split(",")) {
     if (!part2.trim()) continue;
     const [name, rest] = split2(part2);
-    if (rest !== null && !known2(name) && /^[\w.*-]+$/.test(name)) {
+    if (rest !== null && !known3(name) && /^[\w.*-]+$/.test(name)) {
       flush();
       [agent, text2, named2] = [name === "*" ? "robots" : name, [rest], true];
     } else text2.push(part2);
@@ -8509,7 +8657,7 @@ var words2 = list(`
   enter use click contact log login sign user username set stored shown written printed one-time once only always never`);
 var measured2 = String.raw`\d+(?:-?(?:ti|ch|mi)?-?(?:mistn|znakov|cifern)${endings}|[.,:]\d+|\.)?`;
 var vocabulary2 = new RegExp(`^(?:(?:ne|nej)?(?:${described2})${endings}|${words2}|${measured2})$`);
-var known3 = (word) => vocabulary2.test(fold(word));
+var known4 = (word) => vocabulary2.test(fold(word));
 var tokens2 = (text2) => [...text2.matchAll(/[^\s"'“”„,;:()<>?!…]+/gu)].map((m) => ({ word: m[0].replace(/\.+$/, ""), start: m.index })).filter(({ word }) => /[\p{L}\p{N}]/u.test(word)).map((t) => ({ ...t, end: t.start + t.word.length }));
 var preposition = /^(?:v|ve|na|u|k|ke|pro|do|od|z|ze|s|se|po|pri|podle|pres|pod|za|in|on|at|for|from|by|with|via)$/;
 var filler = /^(?:jen|pouze|vzdy|uz|jiz|jeste|take|taky|nyni|ted|prave|dnes|automaticky|opet|to|toto|tento|ten|tedy|je|always|now|the|only)$/;
@@ -8521,14 +8669,14 @@ function publicStatement(text2) {
   let i = 0;
   while (i < all.length - 1 && filler.test(fold(all[i].word))) i++;
   const said3 = all.slice(i);
-  if (!known3(said3[0].word)) return false;
+  if (!known4(said3[0].word)) return false;
   let licensed2 = false, predicate3 = false, assigns = false;
   for (const { word } of said3) {
     const plain3 = fold(word);
-    if (!known3(word) && (!licensed2 || assigns)) return false;
+    if (!known4(word) && (!licensed2 || assigns)) return false;
     if (assigning.test(plain3)) assigns = true;
     if (preposition.test(plain3)) licensed2 = predicate3;
-    else if (known3(word)) predicate3 = true;
+    else if (known4(word)) predicate3 = true;
   }
   return true;
 }
@@ -8539,10 +8687,10 @@ function unfinished(text2) {
 }
 var bareValue = (text2) => {
   const all = tokens2(text2);
-  return all.length > 0 && all.length <= 2 && !known3(all[0].word);
+  return all.length > 0 && all.length <= 2 && !known4(all[0].word);
 };
 var addressed = /^[a-z]{3,}te$/;
-var opens = (word) => known3(word) || addressed.test(fold(word));
+var opens = (word) => known4(word) || addressed.test(fold(word));
 function leading(text2) {
   if (/^\s*["'„“‚‘«»]/.test(text2)) {
     const m = text2.match(/^\s*["'„“‚‘«»]([^"'“”„\n]+)/);
@@ -8595,9 +8743,9 @@ function valueAt(text2, at) {
   const all = tokens2(clause2);
   let i = 0;
   while (i < all.length && filler.test(fold(all[i].word))) i++;
-  if (!all[i] || known3(all[i].word)) return null;
+  if (!all[i] || known4(all[i].word)) return null;
   let last2 = i;
-  while (all[last2 + 1] && !known3(all[last2 + 1].word) && !/\d/.test(all[last2 + 1].word)) last2++;
+  while (all[last2 + 1] && !known4(all[last2 + 1].word) && !/\d/.test(all[last2 + 1].word)) last2++;
   return [at + all[i].start, at + all[last2].end];
 }
 function disclosures(text2) {
@@ -8615,7 +8763,7 @@ function disclosures(text2) {
     add(valueAt(text2, m.index + m[0].length));
   }
   for (const m of text2.matchAll(behind)) {
-    const first = tokens2(m[1]).find(({ word }) => !known3(word));
+    const first = tokens2(m[1]).find(({ word }) => !known4(word));
     if (first) add([m.index + first.start, m.index + m[1].length]);
   }
   return spans.sort((a, b) => a[0] - b[0]);
@@ -8722,7 +8870,7 @@ function publicValue(name, text2) {
     return true;
   if (topical(name)) {
     if (cost.test(value2)) return true;
-    if (new RegExp("^\\p{Lu}", "u").test(value2) && /\s/.test(value2) && !/\d/.test(value2) && known3(wordsOf(value2)[0]))
+    if (new RegExp("^\\p{Lu}", "u").test(value2) && /\s/.test(value2) && !/\d/.test(value2) && known4(wordsOf(value2)[0]))
       return true;
   }
   return explains(value2);
@@ -8901,13 +9049,13 @@ function labelBefore(text2, at) {
   };
 }
 var numbered = /(?:číslo|cislo|number|karty)$/i;
-function labelSpans(text2, remember, mode2 = "string") {
+function labelSpans(text2, remember2, mode2 = "string") {
   const spans = [];
   let covered = 0;
   const hide = (start2, end2, name) => {
     const value2 = text2.slice(start2, end2);
     if (!value2.includes(marker))
-      for (const [word] of value2.matchAll(/[^\s"'\\<>]+/g)) remember(word, name);
+      for (const [word] of value2.matchAll(/[^\s"'\\<>]+/g)) remember2(word, name);
     spans.push([start2, end2, marker, true]);
   };
   for (const { index: at, 0: operator } of text2.matchAll(/[:=：＝]/g)) {
@@ -8955,7 +9103,7 @@ function labelSpans(text2, remember, mode2 = "string") {
     if (!value2 || value2.startsWith(marker)) continue;
     if (strict || label.kind === "weak" && (!below2 || mode2 === "run") && secretValue(value2, label.name) && // "Code: 199 Kč" is an offer, not a one-time code.
     !quantity.test(text2.slice(start2 + value2.length))) {
-      remember(value2, label.name);
+      remember2(value2, label.name);
       spans.push([start2, start2 + value2.length, marker, label.kind === "weak"]);
     }
   }
@@ -9032,7 +9180,7 @@ function schemeSpans(text2) {
 }
 var protectedName = /^(?:reset(?:[-_]?password)?|password[-_]?reset|recover(?:y)?|(?:confirm|activate|verify)(?:[-_]?(?:email|e-mail|account))?|invite|magic[-_]?link|.*token|session|secret|auth)$/i;
 var phonePath = /^(?:kontakt|kontakty|contact|contacts|tel|telefon|phone|call|volat|zavolat|sms|whatsapp|viber|mobil)$/i;
-function sanitizePath(path, remember) {
+function sanitizePath(path, remember2) {
   const parts = path.split(/([/\\])/);
   let previous = "";
   for (let i = 0; i < parts.length; i += 2) {
@@ -9041,14 +9189,14 @@ function sanitizePath(path, remember) {
     if (protectedName.test(previous))
       return parts.slice(0, i).join("") + marker;
     const digits = value2.replace(/[ ()-]/g, "");
-    if (/%[\da-f]{2}/i.test(value2) || protectedName.test(value2.split(/[:=;]/)[0]) !== protectedName.test(value2) || labelSpans(value2, remember).length || personalSpans(value2, { phones: value2.includes("+") }).length || /^42[01]\d{9}$/.test(digits) || phonePath.test(previous) && personalSpans(value2).length)
+    if (/%[\da-f]{2}/i.test(value2) || protectedName.test(value2.split(/[:=;]/)[0]) !== protectedName.test(value2) || labelSpans(value2, remember2).length || personalSpans(value2, { phones: value2.includes("+") }).length || /^42[01]\d{9}$/.test(digits) || phonePath.test(previous) && personalSpans(value2).length)
       parts[i] = marker;
     previous = value2;
   }
   const result = parts.join("");
   return result.replace(birth, marker);
 }
-function sanitizeURL(input, remember) {
+function sanitizeURL(input, remember2) {
   let url2;
   try {
     url2 = new URL(input, "https://unused.invalid/");
@@ -9061,14 +9209,14 @@ function sanitizeURL(input, remember) {
   const origin2 = url2.origin === "https://unused.invalid" ? "" : url2.origin;
   if (url2.username || url2.password || url2.hostname === "wa.me")
     return origin2 + "/" + marker;
-  const unsafe = (value2) => /%[\da-f]{2}/i.test(value2) || schemeSpans(value2).length > 0 || labelSpans(value2, remember).length > 0 || personalSpans(value2).length > 0 || sanitizePath(value2, remember) !== value2;
+  const unsafe = (value2) => /%[\da-f]{2}/i.test(value2) || schemeSpans(value2).length > 0 || labelSpans(value2, remember2).length > 0 || personalSpans(value2).length > 0 || sanitizePath(value2, remember2) !== value2;
   const hash = input.indexOf("#"), before2 = hash < 0 ? input : input.slice(0, hash);
   const q = before2.indexOf("?");
   const address = q < 0 ? before2 : before2.slice(0, q);
   const host = address.match(
     /^\s*(?:[a-z][a-z\d+.-]*:)?(?:[/\\]{2}[^/\\]*)?/i
   )[0];
-  let output = host + sanitizePath(address.slice(host.length), remember);
+  let output = host + sanitizePath(address.slice(host.length), remember2);
   if (q >= 0) {
     const pairs = before2.slice(q + 1).split("&").map((raw) => {
       const item = new URLSearchParams(raw).entries().next().value;
@@ -9077,7 +9225,7 @@ function sanitizeURL(input, remember) {
       if (/[=:&?#%/]/.test(name) || personalSpans(name).length) return marker;
       if (!value2 || value2 === marker) return raw;
       if (sensitive(name)) {
-        remember(value2, name);
+        remember2(value2, name);
         return raw.split("=")[0] + "=" + marker;
       }
       if ((identifier.test(name) || numericName.test(name)) && /^\d+$/.test(value2))
@@ -9093,25 +9241,25 @@ function sanitizeURL(input, remember) {
   }
   return output;
 }
-function sanitizeData(value2, remember) {
+function sanitizeData(value2, remember2) {
   if (/^data:[^,]*;base64,/i.test(value2)) return value2;
   const plain3 = decode(value2);
-  return personalSpans(plain3, { numbers: false }).length || labelSpans(plain3, remember).some(
+  return personalSpans(plain3, { numbers: false }).length || labelSpans(plain3, remember2).some(
     ([start2]) => labelBefore(plain3, plain3.slice(0, start2).search(/[:=][\s\\"']*$/))?.kind === "strong"
   ) ? marker : value2;
 }
 var embedded2 = /(?<=url\(")data:(?:[^"\\]|\\.)*|(?<=url\(')data:(?:[^'\\]|\\.)*|\bdata:[\w.+-]+\/[\w.+-]+[;,][^\s"'<>)]*|\bhttps?:\/\/[^\s"'<>()\\]+|(?<=^|[\s"'(,])(?:\.{0,2}\/|\?)[^\s"'<>()\\]+/giu;
-function textSpans(text2, remember, identifiers, mode2, inTag) {
+function textSpans(text2, remember2, identifiers, mode2, inTag) {
   const result = [], addresses = [];
   for (const m of text2.matchAll(embedded2)) {
     const end2 = m.index + m[0].length;
-    const safe = /^data:/i.test(m[0]) ? sanitizeData(m[0], remember) : sanitizeURL(m[0], remember);
+    const safe = /^data:/i.test(m[0]) ? sanitizeData(m[0], remember2) : sanitizeURL(m[0], remember2);
     if (safe === null) continue;
     addresses.push([m.index, end2]);
     if (safe !== m[0]) result.push([m.index, end2, safe, false]);
   }
   const outside2 = ([start2]) => !addresses.some(([from, to]) => start2 >= from && start2 < to);
-  let labelled = labelSpans(text2, remember, mode2);
+  let labelled = labelSpans(text2, remember2, mode2);
   if (inTag) labelled = labelled.filter(([start2]) => inTag(start2));
   const line = mode2 === "run" ? text2.replace(/\n/g, " ") : text2;
   const view = collapse(line);
@@ -9140,11 +9288,11 @@ function merge(spans) {
 }
 var tags = /<\/?([a-z][\w:-]*)(?:\s[^<>]*)?\/?>|<!--[^<>]*-->|&(?:nbsp|#160);/gi;
 var phrasing = /^(?:span|strong|b|em|i|label|code|kbd|samp|a|small|u|s|ins|del|mark|sub|sup|abbr|data|font|bdi|bdo|q|cite|var|time|output|wbr|img|tt|big)$/i;
-function markupSpans(text2, found, remember) {
+function markupSpans(text2, found, remember2) {
   let flat = "", from = 0;
   const starts = [];
-  const put = (value2, at, step) => {
-    for (let i = 0; i < value2.length; i++) starts.push(at + i * step);
+  const put = (value2, at, step2) => {
+    for (let i = 0; i < value2.length; i++) starts.push(at + i * step2);
     flat += value2;
   };
   for (const m of found) {
@@ -9156,7 +9304,7 @@ function markupSpans(text2, found, remember) {
   }
   put(text2.slice(from).replace(/[\t\n\r\f]/g, " "), from, 1);
   const result = [];
-  for (const [a, b, , secret] of textSpans(flat, remember, false, "run")) {
+  for (const [a, b, , secret] of textSpans(flat, remember2, false, "run")) {
     let start2 = starts[a];
     const end2 = starts[b - 1] + 1;
     for (const m of found) {
@@ -9169,19 +9317,19 @@ function markupSpans(text2, found, remember) {
   }
   return result;
 }
-function redactText(text2, remember, identifiers, mode2) {
+function redactText(text2, remember2, identifiers, mode2) {
   let result = "", from = 0;
   const found = !identifiers && /<[a-z!/]/i.test(text2) ? [...text2.matchAll(tags)] : [];
   const isMarkup = found.some((m) => m[0][0] === "<");
-  const spans = !isMarkup ? textSpans(text2, remember, identifiers, mode2) : merge([
+  const spans = !isMarkup ? textSpans(text2, remember2, identifiers, mode2) : merge([
     ...textSpans(
       text2,
-      remember,
+      remember2,
       identifiers,
       mode2,
       (at) => found.some((m) => m.index < at && at < m.index + m[0].length)
     ),
-    ...markupSpans(text2, found, remember)
+    ...markupSpans(text2, found, remember2)
   ]);
   for (const [start2, end2, value2] of spans) {
     result += text2.slice(from, start2) + value2;
@@ -9193,7 +9341,7 @@ function redactText(text2, remember, identifiers, mode2) {
     (part2) => /^data:/i.test(part2) ? "" : part2
   );
   const plain3 = decode(rest);
-  if (plain3 !== rest && textSpans(plain3, remember, identifiers, mode2).length)
+  if (plain3 !== rest && textSpans(plain3, remember2, identifiers, mode2).length)
     return { value: marker, spans: [[0, text2.length, marker, true]] };
   return { value: result, spans };
 }
@@ -9212,7 +9360,7 @@ function privacy() {
       aliases2.set(address, scope + "-u" + (aliases2.size + 1));
     return aliases2.get(address);
   }
-  function remember(value2, key2 = "") {
+  function remember2(value2, key2 = "") {
     applied = true;
     if (typeof value2 === "string" && value2.length >= 6 && value2.length <= 2048 && !value2.includes(marker) && !/\s/.test(value2) && (/[_,;]/.test(value2) || value2.length >= 12 && /[a-z]/i.test(value2) && /\d/.test(value2)) && (!/^(?:code|key|sku|phone|telephone|email)$/i.test(key2) || /[,;]/.test(value2)))
       secrets.add(value2);
@@ -9220,9 +9368,9 @@ function privacy() {
   }
   const ranges = { layout: /* @__PURE__ */ new Map(), string: /* @__PURE__ */ new Map() }, cache = /* @__PURE__ */ new Map();
   function redacted(text2, mode2 = "layout") {
-    const known4 = ranges[mode2];
-    if (!known4.has(text2)) known4.set(text2, redactText(text2, remember, false, mode2));
-    return known4.get(text2);
+    const known5 = ranges[mode2];
+    if (!known5.has(text2)) known5.set(text2, redactText(text2, remember2, false, mode2));
+    return known5.get(text2);
   }
   function clean3(text2, id = false, address = false, mode2 = "string") {
     if (!text2 || !candidate.test(text2)) return text2;
@@ -9233,10 +9381,10 @@ function privacy() {
     if (/^\s*data:/i.test(text2)) {
       if (/^\s*data:[^,]*;base64,[\w+/=%-]*\s*$/i.test(text2)) value2 = text2;
       else if (!/^\s*data:[^,]*;base64,/i.test(text2))
-        value2 = sanitizeData(text2, remember);
+        value2 = sanitizeData(text2, remember2);
     } else if (address || urlLike.test(text2) && !/\s/.test(text2) && !text2.includes("<"))
-      value2 = sanitizeURL(text2, remember);
-    value2 ??= (id ? redactText(text2, remember, true, mode2) : redacted(text2, mode2)).value;
+      value2 = sanitizeURL(text2, remember2);
+    value2 ??= (id ? redactText(text2, remember2, true, mode2) : redacted(text2, mode2)).value;
     cache.set(key2, value2);
     return value2;
   }
@@ -9245,7 +9393,7 @@ function privacy() {
     if (sensitive(key2) && value2 !== null && value2 !== "" && !isUnit(key2, value2)) {
       state.redacted = true;
       state.properties += properties(value2);
-      return remember(value2, key2);
+      return remember2(value2, key2);
     }
     if (typeof value2 === "string") {
       const safe = clean3(value2, identifier.test(key2));
@@ -9359,9 +9507,9 @@ function privacy() {
     }
     return result + text2.slice(cursor);
   }
-  const runSpans = (text2) => candidate.test(text2) ? textSpans(text2, remember, false, "run").map(([a, b, , secret]) => [a, b, secret]) : [];
+  const runSpans = (text2) => candidate.test(text2) ? textSpans(text2, remember2, false, "run").map(([a, b, , secret]) => [a, b, secret]) : [];
   const hides = (text2, start2, end2) => redacted(text2).spans.some(([from, to]) => from <= start2 && to >= end2);
-  return { seal: seal2, addressId, remember, visibleText, runSpans, hides };
+  return { seal: seal2, addressId, remember: remember2, visibleText, runSpans, hides };
 }
 function properties(value2) {
   if (!value2 || typeof value2 !== "object") return 0;
@@ -9383,6 +9531,14 @@ var tabFromAddress = (hash = globalThis.location?.hash ?? "") => /^#\d+$/.test(h
 var seal = (address) => privacy().seal({ blocks: [], meta: [], links: [{ raw: address, url: address }] }).links[0].url;
 var bare3 = (address) => address.split("#")[0];
 var WITHOUT_COOKIES = { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" };
+var momentsOf = (report, data) => [report.scope?.nextMoment, ...robotsMoments(data)];
+var robotsMoments = ({ sections: { robots } }) => [...robots.items ?? [], ...robots.headers?.robots ?? []].flatMap(
+  (d) => d.rules.filter((r) => r.until && !r.expired).map((r) => r.until)
+);
+var firstOf = (moments) => {
+  const known5 = moments.map((m) => m ? Date.parse(m) : NaN).filter(Number.isFinite);
+  return known5.length ? Math.min(...known5) : Infinity;
+};
 var stamp = () => (/* @__PURE__ */ new Date()).toISOString();
 var within2 = (promise, ms) => {
   let timer;
@@ -9397,7 +9553,7 @@ function createInspector({
   limits: { collectMs = 3e4, answerMs = 2e3, extraMs = 8e3, previews: previewLimits } = {}
 } = {}) {
   const listeners = /* @__PURE__ */ new Set();
-  let run2 = 0, sequence = 0, stopped = false, port = null, waiting = 0;
+  let run2 = 0, sequence = 0, stopped = false, port = null, waiting = 0, alarm = 0;
   let held = null;
   let last2 = { status: "idle" };
   const previews = createPreviews({
@@ -9428,8 +9584,18 @@ function createInspector({
     held.freshness = { ...after, checkedAt: next.checkedAt ?? held.freshness.checkedAt };
     if (!same(before2, after)) publish(held);
   }
-  const confirm = () => freshness({ state: "current", checkedAt: stamp() });
+  const confirm = () => overdue() || freshness({ state: "current", checkedAt: stamp() });
   const doubt = (reason) => freshness({ state: "unknown", reason });
+  function overdue() {
+    if (!held || held.status === "stale" || Date.now() < held.until) return false;
+    outdate("VALIDITY_CHANGED");
+    return true;
+  }
+  function guard() {
+    clearTimeout(alarm);
+    if (!held || !Number.isFinite(held.until) || overdue()) return;
+    alarm = setTimeout(guard, Math.min(held.until - Date.now(), 3e4));
+  }
   function outdate(reason, areas = [], keep = true) {
     if (!held) return;
     if (held.status === "stale" && keep) return;
@@ -9458,6 +9624,7 @@ function createInspector({
   }
   function close() {
     clearTimeout(waiting);
+    clearTimeout(alarm);
     const old = port;
     port = null;
     try {
@@ -9598,6 +9765,7 @@ function createInspector({
         },
         identity: { ...identityOf(report), chromeDocumentId: frame.documentId ?? null },
         versions: versionsOf(report),
+        until: firstOf(momentsOf(report, data)),
         freshness: {
           state: "unknown",
           reason: "CHECKING",
@@ -9608,6 +9776,7 @@ function createInspector({
       };
       publish(held);
       listen(mine);
+      guard();
       measureFiles(mine);
     } catch (error) {
       if (!current()) return;
@@ -9633,12 +9802,14 @@ function createInspector({
     publish(held);
   }
   async function checkHeaders() {
-    if (!state.can.checkHeaders || !held?.data) return;
+    if (!state.can.checkHeaders || !held?.data || overdue()) return;
     const mine = run2;
     const set = (headers) => {
       if (mine !== run2 || !held?.data || stopped) return;
-      held = { ...held, data: withHeaders(held.data, headers) };
+      const data = withHeaders(held.data, headers);
+      held = { ...held, data, until: Math.min(held.until, firstOf(robotsMoments(data))) };
       publish(held);
+      guard();
     };
     set(notObserved("CHECKING"));
     const control2 = new AbortController();
@@ -9669,7 +9840,7 @@ function createInspector({
     return { address: bare3(tab.url), snapshotId: own.identity.snapshotId };
   }
   async function checkFreshness() {
-    if (stopped || !held) return;
+    if (stopped || !held || overdue()) return;
     if (port) ask({ type: "check" });
     else await lost(run2);
   }

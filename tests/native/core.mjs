@@ -549,6 +549,54 @@ try {
       expect(line.includes(`na stránce 317 → ${shown.includes("FAIL") ? "mismatch" : "match"} (${shown})`), line);
     }
   });
+  await check("K22", "prohozená viditelnost dvou cen beze změny textu (#23)", async () => {
+    const box = (id, n, hidden) => `<section id=${id} class="fade ${hidden ? "off" : ""}"><div class="d3-tariff"><h3>Jiskra</h3><div class="d3-tariff__price-container"><div class="d3-tariff__price-comparison"><div class="d3-tariff__price-comparison__box"><strong>${n} Kč / měsíc</strong><div class="d3-text"><p>samostatně s DPH</p></div></div></div></div></div></section>`;
+    const html = `<!doctype html><html lang=cs><title>Jiskra</title><style>.off{opacity:0} .slow .fade{transition:opacity .4s}</style><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Product", name: "Jiskra", offers: [{ "@type": "Offer", name: "měsíčně", price: "827", priceCurrency: "CZK" }] })}</script><h1>Tarify</h1><main>${box("one", 827)}${box("two", 854, true)}<div id=layer style="display:none;position:fixed;inset:0;background:#fff;z-index:9"></div></main>`;
+    const tab = await page("k22", html);
+    const panel = await press(tab);
+    const missed = [];
+    const swap = () => { for (const s of document.querySelectorAll("section")) s.classList.toggle("off"); };
+    for (const [name, change] of Object.entries({
+      "třída": swap,
+      "přechod": () => { document.querySelector("main").className = "slow"; for (const s of document.querySelectorAll("section")) s.classList.toggle("off"); },
+      "styl": () => { document.querySelector("#one").style.opacity = 0; document.querySelector("#two").style.opacity = 1; },
+      "překrytí": () => { document.querySelector("#layer").style.display = "block"; },
+      "průhledné písmo": () => { document.querySelector("#one strong").style.color = "transparent"; },
+      "oříznutí": () => { document.querySelector("#one").style.cssText = "height:0;overflow:hidden"; },
+    })) {
+      await tab.goto("https://www.o2.cz/axo-native/k22");
+      await panel.click("#refresh");
+      await until(panel, "done", "current");
+      await tab.evaluate(change);
+      if (!(await panel.waitForFunction(() => document.body.dataset.status === "stale", null, { timeout: 2500 }).then(() => true, () => false))) missed.push(name);
+    }
+    expect(!missed.length, "nezachyceno: " + missed.join(", "));
+  });
+  await check("K23", "konec platnosti uplyne při otevřeném panelu beze změny stránky (#23)", async () => {
+    const tab = await page("k23", offers());
+    const panel = await press(tab);
+    const end = await tab.evaluate(() => {
+      const e = document.querySelector('script[type^="application/ld"]');
+      const at = Date.now() + 6000;
+      const data = JSON.parse(e.textContent);
+      const walk = (x) => { if (x && typeof x === "object") { if (x["@type"] === "Offer") x.validThrough = new Date(at).toISOString(); Object.values(x).forEach(walk); } };
+      walk(data);
+      e.textContent = JSON.stringify(data);
+      return at;
+    });
+    await panel.click("#refresh");
+    await until(panel, "done", "current");
+    const { at, text } = await panel.evaluate(() => new Promise((r) => {
+      const o = new MutationObserver(() => { if (document.body.dataset.status === "stale") { o.disconnect(); r({ at: Date.now(), text: document.body.innerText }); } });
+      o.observe(document.body, { attributes: true, attributeFilter: ["data-status"] });
+      setTimeout(() => r({ at: 0, text: "" }), 12000);
+    }));
+    expect(at > end && at - end < 1000, `${at - end} ms po konci`);
+    expect(/VALIDITY_CHANGED/.test(text), text.slice(0, 300));
+    await panel.click("#refresh");
+    await until(panel, "done", "current");
+    return { afterEndMs: at - end };
+  });
   for (const address of addresses)
     await check("K90", address, async () => {
       if (!isPublicUrl(address)) throw new Environment("není veřejná adresa www.o2.cz");

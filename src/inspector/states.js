@@ -18,6 +18,11 @@ export const REASONS = {
   CONTENT_CHANGED: ["Obsah stránky se od sběru změnil.", true, false],
   ADDRESS_CHANGED: ["Stránka od sběru změnila adresu.", true, false],
   VIEWPORT_CHANGED: ["Šířka stránky se od sběru změnila.", true, false],
+  VALIDITY_CHANGED: [
+    "Od sběru začala nebo skončila platnost některého údaje na stránce.",
+    true,
+    false,
+  ],
   DOCUMENT_REPLACED: ["Ve zdrojové kartě je už jiná stránka.", true, false],
   TAB_CLOSED: ["Zdrojová karta je zavřená.", false, false],
   TAB_DISCARDED: [
