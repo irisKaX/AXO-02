@@ -588,6 +588,18 @@ try {
     const p = s.previews.profiles.mobile;
     equal([p.state, p.run?.measured.innerWidth, p.run?.measured.dpr, p.image?.width], ["ready", 390, 1, 390], "šířka " + p.reason?.code);
     equal([await other.evaluate(() => document.visibilityState), await tab.evaluate(() => innerWidth), await panel.evaluate((id) => chrome.tabs.getZoom(id), source)], ["visible", width, 1.5], "fokus a zoom");
+    // #23: Chrome may forget "this tab only" when the page changes. Even a zoom for the whole web
+    // that is set in an anonymous window must not reach the tabs of the user.
+    const worst = await panel.evaluate(async (id) => {
+      const w = await chrome.windows.create({ incognito: true, focused: false, url: "https://www.o2.cz/osobni/kratka" });
+      await new Promise((r) => setTimeout(r, 1200));
+      await chrome.tabs.setZoom(w.tabs[0].id, 1);
+      await new Promise((r) => setTimeout(r, 300));
+      const out = [await chrome.tabs.getZoom(w.tabs[0].id), await chrome.tabs.getZoom(id)];
+      await chrome.windows.remove(w.id);
+      return out;
+    }, source);
+    equal([worst, await tab.evaluate(() => innerWidth)], [[1, 1.5], width], "zvětšení celého webu v anonymním okně");
     await panel.evaluate((id) => chrome.tabs.setZoom(id, 1), source);
   }, true);
   await check("P10", "adresa s citlivým údajem se znovu nenačítá a nikde není", async () => {
