@@ -1,0 +1,768 @@
+{
+  "utc": "2026-12-31T15:14:30.917Z",
+  "rows": {
+    "a": {
+      "old": {
+        "cold": [
+          108.1,
+          106,
+          113.4
+        ],
+        "refresh": [
+          [
+            34.3,
+            34.3
+          ],
+          [
+            10.4,
+            10.4
+          ],
+          [
+            10.1,
+            10.1
+          ],
+          [
+            9.3,
+            9.3
+          ],
+          [
+            7.7,
+            7.7
+          ],
+          [
+            7.5,
+            7.5
+          ],
+          [
+            6.9,
+            6.9
+          ],
+          [
+            7.1,
+            7.1
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            6.8,
+            6.8
+          ],
+          [
+            33.5,
+            33.5
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            7.4,
+            7.4
+          ],
+          [
+            7.5,
+            7.5
+          ],
+          [
+            7.6,
+            7.6
+          ],
+          [
+            7.4,
+            7.4
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7.1,
+            7.1
+          ],
+          [
+            7.3,
+            7.3
+          ],
+          [
+            6.2,
+            6.2
+          ]
+        ],
+        "memory": {
+          "0": {
+            "panel": {
+              "KiB": 1321,
+              "nodes": 92,
+              "documents": 1,
+              "jsEventListeners": 22
+            },
+            "tab": {
+              "KiB": 1036,
+              "nodes": 56,
+              "documents": 1,
+              "jsEventListeners": 0
+            }
+          },
+          "10": {
+            "panel": {
+              "KiB": 1441,
+              "nodes": 92,
+              "documents": 1,
+              "jsEventListeners": 22
+            },
+            "tab": {
+              "KiB": 1011,
+              "nodes": 56,
+              "documents": 1,
+              "jsEventListeners": 0
+            }
+          },
+          "20": {
+            "panel": {
+              "KiB": 1441,
+              "nodes": 92,
+              "documents": 1,
+              "jsEventListeners": 22
+            },
+            "tab": {
+              "KiB": 1011,
+              "nodes": 56,
+              "documents": 1,
+              "jsEventListeners": 0
+            }
+          }
+        },
+        "changes": [],
+        "stats": {
+          "cold": {
+            "n": 3,
+            "min": 106,
+            "median": 108.1,
+            "p95": 113.4,
+            "max": 113.4,
+            "variance": 9.7
+          },
+          "draw": {
+            "n": 20,
+            "min": 6,
+            "median": 7.5,
+            "p95": 33.5,
+            "max": 34.3,
+            "variance": 62.9
+          },
+          "full": {
+            "n": 20,
+            "min": 6,
+            "median": 7.5,
+            "p95": 33.5,
+            "max": 34.3,
+            "variance": 62.9
+          }
+        }
+      },
+      "zip": {
+        "cold": [
+          187.1,
+          199.4,
+          190.1
+        ],
+        "refresh": [
+          [
+            65,
+            67.3
+          ],
+          [
+            17.2,
+            17.6
+          ],
+          [
+            14.7,
+            15.6
+          ],
+          [
+            14,
+            15.3
+          ],
+          [
+            12.8,
+            13.9
+          ],
+          [
+            13,
+            14.6
+          ],
+          [
+            14.3,
+            15.1
+          ],
+          [
+            12.5,
+            13.7
+          ],
+          [
+            12.7,
+            13.5
+          ],
+          [
+            11.8,
+            13.8
+          ],
+          [
+            52.1,
+            53
+          ],
+          [
+            10.4,
+            11.3
+          ],
+          [
+            10.9,
+            11.8
+          ],
+          [
+            11.4,
+            12.1
+          ],
+          [
+            11.5,
+            12.3
+          ],
+          [
+            9.9,
+            10.7
+          ],
+          [
+            9.6,
+            10.3
+          ],
+          [
+            9.9,
+            10.7
+          ],
+          [
+            9.2,
+            10.9
+          ],
+          [
+            9.6,
+            10.2
+          ]
+        ],
+        "memory": {
+          "0": {
+            "panel": {
+              "KiB": 4454,
+              "nodes": 343,
+              "documents": 1,
+              "jsEventListeners": 32
+            },
+            "tab": {
+              "KiB": 1565,
+              "nodes": 71,
+              "documents": 1,
+              "jsEventListeners": 6
+            }
+          },
+          "10": {
+            "panel": {
+              "KiB": 5895,
+              "nodes": 343,
+              "documents": 1,
+              "jsEventListeners": 32
+            },
+            "tab": {
+              "KiB": 1586,
+              "nodes": 71,
+              "documents": 1,
+              "jsEventListeners": 6
+            }
+          },
+          "20": {
+            "panel": {
+              "KiB": 5910,
+              "nodes": 343,
+              "documents": 1,
+              "jsEventListeners": 32
+            },
+            "tab": {
+              "KiB": 1647,
+              "nodes": 71,
+              "documents": 1,
+              "jsEventListeners": 6
+            }
+          }
+        },
+        "changes": [
+          {
+            "delay": 0,
+            "initial": "unconfirmed",
+            "log": [
+              [
+                "unconfirmed",
+                2.3
+              ],
+              [
+                "outdated",
+                96.6
+              ]
+            ]
+          },
+          {
+            "delay": 100,
+            "initial": "outdated",
+            "log": [
+              [
+                "outdated",
+                1.8
+              ]
+            ]
+          },
+          {
+            "delay": 450,
+            "initial": "outdated",
+            "log": [
+              [
+                "outdated",
+                1.8
+              ]
+            ]
+          },
+          {
+            "delay": 1250,
+            "initial": "outdated",
+            "log": [
+              [
+                "outdated",
+                1.8
+              ]
+            ]
+          },
+          {
+            "delay": 0,
+            "initial": "unconfirmed",
+            "log": [
+              [
+                "unconfirmed",
+                0.6
+              ],
+              [
+                "outdated",
+                98.6
+              ]
+            ]
+          }
+        ],
+        "stats": {
+          "cold": {
+            "n": 3,
+            "min": 187.1,
+            "median": 190.1,
+            "p95": 199.4,
+            "max": 199.4,
+            "variance": 27.4
+          },
+          "draw": {
+            "n": 20,
+            "min": 9.2,
+            "median": 12.2,
+            "p95": 52.1,
+            "max": 65,
+            "variance": 203.4
+          },
+          "full": {
+            "n": 20,
+            "min": 10.2,
+            "median": 13.6,
+            "p95": 53,
+            "max": 67.3,
+            "variance": 209.4
+          }
+        }
+      }
+    },
+    "heavy": {
+      "old": {
+        "cold": [
+          395.8,
+          392.9,
+          379.6
+        ],
+        "refresh": [
+          [
+            233.9,
+            233.9
+          ],
+          [
+            201.9,
+            201.9
+          ],
+          [
+            195,
+            195
+          ],
+          [
+            206.3,
+            206.3
+          ],
+          [
+            204.8,
+            204.8
+          ],
+          [
+            212.5,
+            212.5
+          ],
+          [
+            206.9,
+            206.9
+          ],
+          [
+            199.9,
+            199.9
+          ],
+          [
+            217.2,
+            217.2
+          ],
+          [
+            214,
+            214
+          ],
+          [
+            229.4,
+            229.4
+          ],
+          [
+            205.7,
+            205.7
+          ],
+          [
+            194.8,
+            194.8
+          ],
+          [
+            197.6,
+            197.6
+          ],
+          [
+            214.1,
+            214.1
+          ],
+          [
+            200.3,
+            200.3
+          ],
+          [
+            206.5,
+            206.5
+          ],
+          [
+            202.1,
+            202.1
+          ],
+          [
+            203.2,
+            203.2
+          ],
+          [
+            207.6,
+            207.6
+          ]
+        ],
+        "memory": {
+          "0": {
+            "panel": {
+              "KiB": 2930,
+              "nodes": 92,
+              "documents": 1,
+              "jsEventListeners": 22
+            },
+            "tab": {
+              "KiB": 1197,
+              "nodes": 2216,
+              "documents": 1,
+              "jsEventListeners": 0
+            }
+          },
+          "10": {
+            "panel": {
+              "KiB": 3075,
+              "nodes": 92,
+              "documents": 1,
+              "jsEventListeners": 22
+            },
+            "tab": {
+              "KiB": 1285,
+              "nodes": 2216,
+              "documents": 1,
+              "jsEventListeners": 0
+            }
+          },
+          "20": {
+            "panel": {
+              "KiB": 3075,
+              "nodes": 92,
+              "documents": 1,
+              "jsEventListeners": 22
+            },
+            "tab": {
+              "KiB": 1316,
+              "nodes": 2216,
+              "documents": 1,
+              "jsEventListeners": 0
+            }
+          }
+        },
+        "changes": [],
+        "stats": {
+          "cold": {
+            "n": 3,
+            "min": 379.6,
+            "median": 392.9,
+            "p95": 395.8,
+            "max": 395.8,
+            "variance": 49.7
+          },
+          "draw": {
+            "n": 20,
+            "min": 194.8,
+            "median": 206,
+            "p95": 229.4,
+            "max": 233.9,
+            "variance": 99.9
+          },
+          "full": {
+            "n": 20,
+            "min": 194.8,
+            "median": 206,
+            "p95": 229.4,
+            "max": 233.9,
+            "variance": 99.9
+          }
+        }
+      },
+      "zip": {
+        "cold": [
+          605.2,
+          613,
+          587.8
+        ],
+        "refresh": [
+          [
+            342.5,
+            369.1
+          ],
+          [
+            318,
+            337.9
+          ],
+          [
+            333.5,
+            351.9
+          ],
+          [
+            319.3,
+            355.3
+          ],
+          [
+            287.5,
+            309.3
+          ],
+          [
+            277.7,
+            301
+          ],
+          [
+            316.4,
+            336.8
+          ],
+          [
+            287.4,
+            316.1
+          ],
+          [
+            304.7,
+            327.5
+          ],
+          [
+            278.1,
+            298.4
+          ],
+          [
+            326.9,
+            347
+          ],
+          [
+            280.6,
+            311.2
+          ],
+          [
+            305.5,
+            328.8
+          ],
+          [
+            281.3,
+            301.3
+          ],
+          [
+            298.7,
+            319.5
+          ],
+          [
+            302.3,
+            323.5
+          ],
+          [
+            296.6,
+            319.6
+          ],
+          [
+            284.2,
+            307
+          ],
+          [
+            316.4,
+            339.6
+          ],
+          [
+            288.3,
+            311
+          ]
+        ],
+        "memory": {
+          "0": {
+            "panel": {
+              "KiB": 7660,
+              "nodes": 6643,
+              "documents": 1,
+              "jsEventListeners": 572
+            },
+            "tab": {
+              "KiB": 1827,
+              "nodes": 2771,
+              "documents": 1,
+              "jsEventListeners": 6
+            }
+          },
+          "10": {
+            "panel": {
+              "KiB": 8176,
+              "nodes": 6643,
+              "documents": 1,
+              "jsEventListeners": 572
+            },
+            "tab": {
+              "KiB": 1951,
+              "nodes": 2771,
+              "documents": 1,
+              "jsEventListeners": 6
+            }
+          },
+          "20": {
+            "panel": {
+              "KiB": 8206,
+              "nodes": 6643,
+              "documents": 1,
+              "jsEventListeners": 572
+            },
+            "tab": {
+              "KiB": 1975,
+              "nodes": 2771,
+              "documents": 1,
+              "jsEventListeners": 6
+            }
+          }
+        },
+        "changes": [
+          {
+            "delay": 0,
+            "initial": "unconfirmed",
+            "log": [
+              [
+                "unconfirmed",
+                5.9
+              ],
+              [
+                "outdated",
+                69.1
+              ]
+            ]
+          },
+          {
+            "delay": 100,
+            "initial": "outdated",
+            "log": [
+              [
+                "outdated",
+                11.5
+              ]
+            ]
+          },
+          {
+            "delay": 450,
+            "initial": "outdated",
+            "log": [
+              [
+                "outdated",
+                10.5
+              ]
+            ]
+          },
+          {
+            "delay": 1250,
+            "initial": "outdated",
+            "log": [
+              [
+                "outdated",
+                12.6
+              ]
+            ]
+          },
+          {
+            "delay": 0,
+            "initial": "unconfirmed",
+            "log": [
+              [
+                "unconfirmed",
+                8.9
+              ],
+              [
+                "outdated",
+                67.6
+              ]
+            ]
+          }
+        ],
+        "stats": {
+          "cold": {
+            "n": 3,
+            "min": 587.8,
+            "median": 605.2,
+            "p95": 613,
+            "max": 613,
+            "variance": 111
+          },
+          "draw": {
+            "n": 20,
+            "min": 277.7,
+            "median": 300.5,
+            "p95": 333.5,
+            "max": 342.5,
+            "variance": 362.8
+          },
+          "full": {
+            "n": 20,
+            "min": 298.4,
+            "median": 321.6,
+            "p95": 355.3,
+            "max": 369.1,
+            "variance": 377.3
+          }
+        }
+      }
+    }
+  },
+  "browser": "Google Chrome 159.0.8154.58"
+}

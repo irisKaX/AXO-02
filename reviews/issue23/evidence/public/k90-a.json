@@ -1,0 +1,55 @@
+{
+  "zipSha256": "32cf18e84fdeef75e94c97dae4d68615bb8e1568467ecaaa21eef35234a25173",
+  "code": 0,
+  "version": "159.0.8154.58",
+  "checks": [
+    {
+      "id": "K90",
+      "result": "PASS",
+      "status": "done",
+      "display": "current",
+      "prices": 13,
+      "after10s": "done  ",
+      "versions": {
+        "collector": "1.1.7",
+        "analyzer": "1.4.2",
+        "output": "1.0",
+        "ruleset": "1.0",
+        "policy": "1.0"
+      },
+      "error": []
+    },
+    {
+      "id": "K90",
+      "result": "PASS",
+      "status": "done",
+      "display": "current",
+      "prices": 7,
+      "after10s": "done  ",
+      "versions": {
+        "collector": "1.1.7",
+        "analyzer": "1.4.2",
+        "output": "1.0",
+        "ruleset": "1.0",
+        "policy": "1.0"
+      },
+      "error": []
+    },
+    {
+      "id": "K90",
+      "result": "PASS",
+      "status": "done",
+      "display": "current",
+      "prices": 7,
+      "after10s": "done  ",
+      "versions": {
+        "collector": "1.1.7",
+        "analyzer": "1.4.2",
+        "output": "1.0",
+        "ruleset": "1.0",
+        "policy": "1.0"
+      },
+      "error": []
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "zipSha256": "1c47b3d174f463dd1cff1ddd1c8bdc72e00c4fcb90732de152cdc561e25851b9",
+  "code": 0,
+  "version": "159.0.8154.58",
+  "checks": [
+    {
+      "id": "L01",
+      "result": "PASS",
+      "status": "stale",
+      "display": "outdated",
+      "prices": 13,
+      "signal": "HEADERS_NOT_CHECKED",
+      "files": {
+        "state": "ready",
+        "measured": 109,
+        "unavailable": 214,
+        "notApplicable": 217,
+        "shown": 123,
+        "shownMeasured": 80,
+        "files": 55,
+        "totalBytes": 5431739,
+        "reasons": {
+          "NOT_A_FILE": 135,
+          "NOT_SELECTED": 82,
+          "NOT_LOADED": 199,
+          "NOT_EXPOSED": 14,
+          "NO_RECORD": 1
+        }
+      },
+      "headers": [
+        "not-observed",
+        null,
+        0,
+        "HEADERS_NOT_CHECKED",
+        "orange"
+      ],
+      "previews": {
+        "desktop": {
+          "state": "ready",
+          "size": [
+            1440,
+            11862
+          ],
+          "bytes": 7671789,
+          "durationMs": 10341,
+          "measured": {
+            "innerWidth": 1440,
+            "innerHeight": 810,
+            "layoutWidth": 1440,
+            "dpr": 1,
+            "pageWidth": 1440,
+            "pageHeight": 11862,
+            "coarsePointer": false
+          },
+          "limits": []
+        },
+        "tablet": {
+          "state": "ready",
+          "size": [
+            768,
+            16390
+          ],
+          "bytes": 5613420,
+          "durationMs": 11151,
+          "measured": {
+            "innerWidth": 768,
+            "innerHeight": 1024,
+            "layoutWidth": 768,
+            "dpr": 1,
+            "pageWidth": 768,
+            "pageHeight": 16390,
+            "coarsePointer": true
+          },
+          "limits": []
+        },
+        "mobile": {
+          "state": "ready",
+          "size": [
+            390,
+            16528
+          ],
+          "bytes": 3361637,
+          "durationMs": 9668,
+          "measured": {
+            "innerWidth": 390,
+            "innerHeight": 844,
+            "layoutWidth": 390,
+            "dpr": 1,
+            "pageWidth": 390,
+            "pageHeight": 16528,
+            "coarsePointer": true
+          },
+          "limits": []
+        }
+      },
+      "after": [
+        "stale",
+        "CONTENT_CHANGED",
+        [
+          "text",
+          "visibility"
+        ]
+      ],
+      "canonical": [
+        [
+          "single",
+          "same"
+        ]
+      ],
+      "error": []
+    },
+    {
+      "id": "L01",
+      "result": "PASS",
+      "status": "done",
+      "display": "current",
+      "prices": 7,
+      "signal": "HEADERS_NOT_CHECKED",
+      "files": {
+        "state": "ready",
+        "measured": 92,
+        "unavailable": 102,
+        "notApplicable": 214,
+        "shown": 80,
+        "shownMeasured": 79,
+        "files": 52,
+        "totalBytes": 8968958,
+        "reasons": {
+          "NOT_A_FILE": 159,
+          "NOT_SELECTED": 55,
+          "NOT_LOADED": 100,
+          "NO_RECORD": 2
+        }
+      },
+      "headers": [
+        "checked",
+        200,
+        0,
+        "ALLOWED",
+        "green"
+      ],
+      "previews": {
+        "desktop": {
+          "state": "ready",
+          "size": [
+            1440,
+            7933
+          ],
+          "bytes": 4276940,
+          "durationMs": 5544,
+          "measured": {
+            "innerWidth": 1440,
+            "innerHeight": 810,
+            "layoutWidth": 1440,
+            "dpr": 1,
+            "pageWidth": 1440,
+            "pageHeight": 7933,
+            "coarsePointer": false
+          },
+          "limits": []
+        },
+        "tablet": {
+          "state": "ready",
+          "size": [
+            768,
+            11658
+          ],
+          "bytes": 3142257,
+          "durationMs": 7668,
+          "measured": {
+            "innerWidth": 768,
+            "innerHeight": 1024,
+            "layoutWidth": 768,
+            "dpr": 1,
+            "pageWidth": 768,
+            "pageHeight": 11658,
+            "coarsePointer": true
+          },
+          "limits": []
+        },
+        "mobile": {
+          "state": "ready",
+          "size": [
+            390,
+            11371
+          ],
+          "bytes": 1781865,
+          "durationMs": 7424,
+          "measured": {
+            "innerWidth": 390,
+            "innerHeight": 844,
+            "layoutWidth": 390,
+            "dpr": 1,
+            "pageWidth": 390,
+            "pageHeight": 11371,
+            "coarsePointer": true
+          },
+          "limits": []
+        }
+      },
+      "after": [
+        "stale",
+        "CONTENT_CHANGED",
+        [
+          "text",
+          "visibility"
+        ]
+      ],
+      "canonical": [
+        [
+          "single",
+          "same"
+        ]
+      ],
+      "error": []
+    },
+    {
+      "id": "L01",
+      "result": "PASS",
+      "status": "done",
+      "display": "current",
+      "prices": 7,
+      "signal": "HEADERS_NOT_CHECKED",
+      "files": {
+        "state": "ready",
+        "measured": 65,
+        "unavailable": 30,
+        "notApplicable": 264,
+        "shown": 35,
+        "shownMeasured": 33,
+        "files": 36,
+        "totalBytes": 679345,
+        "reasons": {
+          "NOT_A_FILE": 109,
+          "NOT_EXPOSED": 1,
+          "NOT_SELECTED": 155,
+          "NOT_LOADED": 27,
+          "NO_RECORD": 2
+        }
+      },
+      "headers": [
+        "checked",
+        200,
+        0,
+        "ALLOWED",
+        "green"
+      ],
+      "previews": {
+        "desktop": {
+          "state": "ready",
+          "size": [
+            1440,
+            9809
+          ],
+          "bytes": 4451509,
+          "durationMs": 7003,
+          "measured": {
+            "innerWidth": 1440,
+            "innerHeight": 810,
+            "layoutWidth": 1440,
+            "dpr": 1,
+            "pageWidth": 1440,
+            "pageHeight": 9809,
+            "coarsePointer": false
+          },
+          "limits": []
+        },
+        "tablet": {
+          "state": "ready",
+          "size": [
+            768,
+            15135
+          ],
+          "bytes": 4440959,
+          "durationMs": 8313,
+          "measured": {
+            "innerWidth": 768,
+            "innerHeight": 1024,
+            "layoutWidth": 768,
+            "dpr": 1,
+            "pageWidth": 768,
+            "pageHeight": 15135,
+            "coarsePointer": true
+          },
+          "limits": []
+        },
+        "mobile": {
+          "state": "ready",
+          "size": [
+            390,
+            17269
+          ],
+          "bytes": 3119838,
+          "durationMs": 8011,
+          "measured": {
+            "innerWidth": 390,
+            "innerHeight": 844,
+            "layoutWidth": 390,
+            "dpr": 1,
+            "pageWidth": 390,
+            "pageHeight": 17269,
+            "coarsePointer": true
+          },
+          "limits": []
+        }
+      },
+      "after": [
+        "stale",
+        "CONTENT_CHANGED",
+        [
+          "text",
+          "visibility"
+        ]
+      ],
+      "canonical": [
+        [
+          "single",
+          "same"
+        ]
+      ],
+      "error": []
+    }
+  ]
+}
