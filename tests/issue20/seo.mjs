@@ -55,6 +55,7 @@ test("hlavičky ze samostatného dotazu", async (t) => {
       if (c.response) data.page.response = c.response;
       const { signal, headers } = withHeaders(data, readHeaders({ ...c.answer, checkedAt: "2027-01-01T00:00:00.000Z" }, (a) => a)).sections.robots;
       assert.deepEqual([signal.color, signal.code], [c.color, c.code]);
+      if ("robots" in c) assert.equal(headers.robots.length, c.robots);
       if (c.canonical) assert.deepEqual(headers.canonical.map((x) => x.url), c.canonical);
     });
 });

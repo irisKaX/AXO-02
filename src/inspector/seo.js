@@ -36,6 +36,7 @@ export function parseHeader(value, now) {
   let agent = "robots", text = [], named = false, ambiguous = false;
   const flush = () => text.length && out.push({ agent, content: text.join(","), rules: parseRules(text.join(","), now), ambiguous });
   for (const part of String(value ?? "").split(",")) {
+    if (!part.trim()) continue;
     const [name, rest] = split(part);
     if (rest !== null && !known(name) && /^[\w.*-]+$/.test(name)) {
       flush();

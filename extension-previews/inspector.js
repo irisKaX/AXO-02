@@ -7700,7 +7700,10 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
       const missing = await run2(async (bottom2, ms) => {
         const end3 = Date.now() + ms;
         await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 3e3))]);
-        const open = () => [...document.images].filter((i) => !i.complete && i.getClientRects().length && i.getBoundingClientRect().top + scrollY < bottom2).length;
+        const open = () => [...document.images].filter((i) => {
+          const { top, left, right, width: width2 } = i.getBoundingClientRect();
+          return !i.complete && width2 && right > 0 && left < innerWidth && top + scrollY < bottom2 && i.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+        }).length;
         while (open() && Date.now() < end3) await new Promise((r) => setTimeout(r, 100));
         scrollTo({ top: 0, left: 0, behavior: "instant" });
         await new Promise((r) => setTimeout(r, 350));
@@ -7990,6 +7993,7 @@ function parseHeader(value2, now) {
   let agent = "robots", text2 = [], named2 = false, ambiguous = false;
   const flush = () => text2.length && out.push({ agent, content: text2.join(","), rules: parseRules(text2.join(","), now), ambiguous });
   for (const part2 of String(value2 ?? "").split(",")) {
+    if (!part2.trim()) continue;
     const [name, rest] = split2(part2);
     if (rest !== null && !known(name) && /^[\w.*-]+$/.test(name)) {
       flush();
@@ -8278,7 +8282,7 @@ function withFiles(data, rows, reason = "MEASURING_FAILED") {
         ...images2,
         items,
         files: list2,
-        fileSummary: { state: rows ? "ready" : reason === "PENDING" ? "pending" : "unavailable", measured: count2("measured"), unavailable: count2("unavailable") + count2("outdated"), notApplicable: count2("not-applicable"), files: list2.length, totalBytes: rows ? list2.reduce((n, f) => n + f.bytes, 0) : null, reasons: reasons3 }
+        fileSummary: { state: rows ? "ready" : reason === "PENDING" ? "pending" : "unavailable", measured: count2("measured"), unavailable: count2("unavailable") + count2("outdated"), notApplicable: count2("not-applicable"), shown: items.filter((i) => i.selected).length, shownMeasured: items.filter((i) => i.selected && i.file.state === "measured").length, files: list2.length, totalBytes: rows ? list2.reduce((n, f) => n + f.bytes, 0) : null, reasons: reasons3 }
       }
     }
   };
@@ -8287,7 +8291,7 @@ function formatBytes(bytes) {
   if (!Number.isFinite(bytes)) return "Nezjištěno";
   const text2 = (n, digits) => n.toLocaleString("cs-CZ", { maximumFractionDigits: digits });
   if (bytes < 1e3) return text2(bytes, 0) + " B";
-  if (Math.round(bytes / 100) / 10 < 1e3) return text2(bytes / 1e3, bytes < 99950 ? 1 : 0) + " kB";
+  if (bytes < 999500) return text2(bytes / 1e3, bytes < 99950 ? 1 : 0) + " kB";
   return text2(bytes / 1e6, 2) + " MB";
 }
 

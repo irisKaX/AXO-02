@@ -2,7 +2,8 @@
 // the distributed extension/ and the new extension-core/ side by side, on the six
 // inputs and under the conditions of tests/issue16 (1048×900, 3 cold starts in new
 // profiles, 10 refreshes in the first one, forced garbage collection before memory).
-//   node tests/issue17/perf.mjs --out file.json [--local]
+//   node tests/issue17/perf.mjs --out file.json [--local] [--before folder] [--only Alfa,Sigma]
+// --before: compare extension-core/ with an earlier build of the new core instead.
 import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { cpus, tmpdir } from "node:os";
@@ -11,7 +12,7 @@ import { parseArgs } from "node:util";
 import * as pages from "./perf-pages.mjs";
 import { png } from "../inspector/pages.mjs";
 
-const { values: args } = parseArgs({ options: { out: { type: "string" }, local: { type: "boolean", default: false } } });
+const { values: args } = parseArgs({ options: { out: { type: "string" }, local: { type: "boolean", default: false }, before: { type: "string" }, only: { type: "string" } } });
 const require = createRequire(import.meta.url);
 const { chromium } = require("/opt/node-tools/node_modules/playwright");
 const median = (x) => { const s = [...x].sort((a, b) => a - b), n = s.length; return n ? Math.round(((s[(n - 1) >> 1] + s[n >> 1]) / 2) * 10) / 10 : null; };
@@ -20,8 +21,9 @@ const KINDS = {
   old: { folder: "extension", done: () => /Hotovo|Částečně|selhala/.test(document.querySelector("#status")?.textContent ?? ""), button: "#reload" },
   new: { folder: "extension-core", done: () => ["done", "partial"].includes(document.body?.dataset.status) && document.body.dataset.display === "current", button: "#refresh" },
 };
+if (args.before) KINDS.old = { ...KINDS.new, folder: args.before };
 const local = { [pages.pathFor("a")]: pages.html(pages.targets.a), [pages.pathFor("heavy")]: pages.html(pages.targets.heavy, 90) };
-const inputs = [["Alfa", pages.pathFor("a")], ["Sigma", pages.pathFor("heavy")], ...(args.local ? [] : ["Oneplay", "Mobilní tarify", "Office 365", "Smart TV"].map((n, i) => [n, pages.live[i]]))];
+const inputs = [["Alfa", pages.pathFor("a")], ["Sigma", pages.pathFor("heavy")], ...(args.local ? [] : ["Oneplay", "Mobilní tarify", "Office 365", "Smart TV"].map((n, i) => [n, pages.live[i]]))].filter(([name]) => !args.only || args.only.split(",").includes(name));
 
 async function session(kind, url) {
   const dir = mkdtempSync(join(tmpdir(), "axo-perf-"));
@@ -51,7 +53,7 @@ async function session(kind, url) {
   return { context, tab, panel, first, close: async () => { await context.close(); rmSync(dir, { recursive: true, force: true }); } };
 }
 /** Clicks refresh in the panel, times it there. `first`: the data are drawn, `full`: confirmed as current. */
-const refresh = (panel, kind) =>
+const refresh = (panel, which, kind = args.before ? "new" : which) =>
   panel.evaluate(
     ([kind, button]) =>
       new Promise((resolve, reject) => {
@@ -76,7 +78,7 @@ const refresh = (panel, kind) =>
         const t = performance.now();
         document.querySelector(button).click();
       }),
-    [kind, KINDS[kind].button],
+    [kind, KINDS[which].button],
   );
 async function heap(context, page) {
   const c = await context.newCDPSession(page);

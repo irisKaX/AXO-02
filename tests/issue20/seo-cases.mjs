@@ -62,7 +62,7 @@ export const pages = [
 // X-Robots-Tag as fetch() gives it: several headers joined by ", ".
 const answer = (robots, more = {}) => ({ status: 200, redirected: false, url: HERE, robots, link: null, ...more });
 export const headers = [
-  { name: "bez hlavičky", answer: answer(null), color: "green", code: "ALLOWED" },
+  { name: "bez hlavičky", answer: answer(null), color: "green", code: "ALLOWED", robots: 0 },
   { name: "noindex pro všechny", answer: answer("noindex"), color: "red", code: "NOINDEX_IN_HEADER" },
   { name: "None velkými", answer: answer("NONE"), color: "red", code: "NOINDEX_IN_HEADER" },
   { name: "jen googlebot", answer: answer("googlebot: noindex, nofollow"), color: "red", code: "NOINDEX_IN_HEADER" },

@@ -238,7 +238,11 @@ export function createPreviews({ chrome, source, allowed, seal, changed, limits:
       const missing = await run(async (bottom, ms) => {
         const end = Date.now() + ms;
         await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 3000))]);
-        const open = () => [...document.images].filter((i) => !i.complete && i.getClientRects().length && i.getBoundingClientRect().top + scrollY < bottom).length;
+        const open = () => [...document.images].filter((i) => {
+          // Images beside the screen, as in a carousel, never load and are not in the picture.
+          const { top, left, right, width } = i.getBoundingClientRect();
+          return !i.complete && width && right > 0 && left < innerWidth && top + scrollY < bottom && i.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+        }).length;
         while (open() && Date.now() < end) await new Promise((r) => setTimeout(r, 100));
         scrollTo({ top: 0, left: 0, behavior: "instant" });
         await new Promise((r) => setTimeout(r, 350));

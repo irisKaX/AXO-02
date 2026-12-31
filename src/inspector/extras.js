@@ -160,7 +160,7 @@ export function withFiles(data, rows, reason = "MEASURING_FAILED") {
       ...data.sections,
       images: {
         ...images, items, files: list,
-        fileSummary: { state: rows ? "ready" : reason === "PENDING" ? "pending" : "unavailable", measured: count("measured"), unavailable: count("unavailable") + count("outdated"), notApplicable: count("not-applicable"), files: list.length, totalBytes: rows ? list.reduce((n, f) => n + f.bytes, 0) : null, reasons },
+        fileSummary: { state: rows ? "ready" : reason === "PENDING" ? "pending" : "unavailable", measured: count("measured"), unavailable: count("unavailable") + count("outdated"), notApplicable: count("not-applicable"), shown: items.filter((i) => i.selected).length, shownMeasured: items.filter((i) => i.selected && i.file.state === "measured").length, files: list.length, totalBytes: rows ? list.reduce((n, f) => n + f.bytes, 0) : null, reasons },
       },
     },
   };
@@ -171,6 +171,6 @@ export function formatBytes(bytes) {
   if (!Number.isFinite(bytes)) return "Nezjištěno";
   const text = (n, digits) => n.toLocaleString("cs-CZ", { maximumFractionDigits: digits });
   if (bytes < 1000) return text(bytes, 0) + " B";
-  if (Math.round(bytes / 100) / 10 < 1000) return text(bytes / 1000, bytes < 99950 ? 1 : 0) + " kB";
+  if (bytes < 999500) return text(bytes / 1000, bytes < 99950 ? 1 : 0) + " kB";
   return text(bytes / 1e6, 2) + " MB";
 }

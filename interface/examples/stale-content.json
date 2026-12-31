@@ -1,5 +1,5 @@
 {
- "interfaceVersion": "1.0",
+ "interfaceVersion": "1.1",
  "example": true,
  "sequence": 0,
  "requestId": 1,
@@ -11,7 +11,9 @@
  },
  "can": {
   "refresh": true,
-  "reopenFromIcon": false
+  "reopenFromIcon": false,
+  "capture": false,
+  "checkHeaders": false
  },
  "freshness": {
   "state": "outdated",
@@ -57,6 +59,13 @@
    "scrollCssPx": {
     "x": 0,
     "y": 0
+   },
+   "response": {
+    "status": 200,
+    "contentType": "text/html",
+    "redirectCount": 0,
+    "own": true,
+    "source": "navigation-timing"
    }
   },
   "limits": {
@@ -148,22 +157,7 @@
     },
     "unavailable": [
      {
-      "key": "canonical",
-      "state": "unavailable",
-      "reason": "NOT_COLLECTED"
-     },
-     {
       "key": "keywords",
-      "state": "unavailable",
-      "reason": "NOT_COLLECTED"
-     },
-     {
-      "key": "viewport",
-      "state": "unavailable",
-      "reason": "NOT_COLLECTED"
-     },
-     {
-      "key": "hreflang",
       "state": "unavailable",
       "reason": "NOT_COLLECTED"
      },
@@ -173,7 +167,44 @@
       "reason": "NOT_COLLECTED"
      }
     ],
-    "missing": []
+    "missing": [],
+    "canonical": {
+     "state": "single",
+     "count": 1,
+     "declaredId": "canonical:1",
+     "relation": "same",
+     "differs": [],
+     "problems": [],
+     "reason": null,
+     "message": "Stránka uvádí jednu adresu canonical.",
+     "baseOverridden": false,
+     "items": [
+      {
+       "id": "canonical:1",
+       "rel": [
+        "canonical"
+       ],
+       "inHead": true,
+       "qualifiers": [],
+       "state": "valid",
+       "relative": false,
+       "differs": [],
+       "nodeId": "ukazkovydokumentaaaa-n7",
+       "raw": "https://www.o2.cz/osobni/ukazka",
+       "url": "https://www.o2.cz/osobni/ukazka",
+       "masked": false
+      }
+     ]
+    },
+    "viewport": {
+     "state": "missing",
+     "count": 0,
+     "deviceWidth": null,
+     "reason": null,
+     "message": "Stránka nemá značku viewport.",
+     "items": []
+    },
+    "headLinks": []
    },
    "openGraph": {
     "state": "ready",
@@ -236,21 +267,107 @@
     ]
    },
    "robots": {
-    "state": "unavailable",
-    "count": 0,
-    "items": [],
+    "state": "ready",
+    "count": 1,
+    "items": [
+     {
+      "id": "robots:1",
+      "agent": "robots",
+      "inHead": true,
+      "rules": [
+       {
+        "name": "noindex",
+        "state": "valid"
+       }
+      ],
+      "nodeId": "ukazkovydokumentaaaa-n6",
+      "content": "noindex"
+     }
+    ],
     "findingIds": [],
     "coverage": null,
     "directive": {
-     "state": "unavailable",
-     "reason": "NOT_COLLECTED",
-     "index": null,
-     "follow": null
+     "state": "ready",
+     "reason": null,
+     "index": false,
+     "follow": true
     },
     "indexed": {
      "state": "unavailable",
      "reason": "REQUIRES_SEARCH_ENGINE",
      "value": null
+    },
+    "effective": [
+     {
+      "agent": "robots",
+      "declared": [
+       "robots:1"
+      ],
+      "index": false,
+      "follow": true,
+      "byDefault": false,
+      "indexDecidedBy": [
+       "robots:1"
+      ],
+      "followDecidedBy": [],
+      "unclear": [],
+      "conflict": false,
+      "expired": false
+     },
+     {
+      "agent": "googlebot",
+      "declared": [
+       "robots:1"
+      ],
+      "index": false,
+      "follow": true,
+      "byDefault": false,
+      "indexDecidedBy": [
+       "robots:1"
+      ],
+      "followDecidedBy": [],
+      "unclear": [],
+      "conflict": false,
+      "expired": false
+     }
+    ],
+    "headers": {
+     "state": "not-observed",
+     "reason": "NOT_OBSERVED",
+     "message": "Hlavičky původní odpovědi rozšíření nevidí. Ověřit je jde samostatným dotazem.",
+     "checkedAt": null,
+     "status": null,
+     "redirected": null,
+     "url": null,
+     "robots": [],
+     "canonical": []
+    },
+    "signal": {
+     "color": "red",
+     "code": "NOINDEX_IN_PAGE",
+     "message": "Stránka zakazuje indexaci značkou robots.",
+     "agent": "googlebot",
+     "decidedBy": [
+      "robots:1"
+     ],
+     "scope": [
+      {
+       "source": "live-document",
+       "state": "checked"
+      },
+      {
+       "source": "response-headers",
+       "state": "not-checked"
+      },
+      {
+       "source": "original-html",
+       "state": "not-checked"
+      },
+      {
+       "source": "robots-txt",
+       "state": "not-checked"
+      }
+     ]
     }
    },
    "headings": {
@@ -609,7 +726,14 @@
       "findingIds": [
        "r20",
        "r21"
-      ]
+      ],
+      "file": {
+       "state": "measured",
+       "reason": null,
+       "message": null,
+       "bytes": 68,
+       "fileId": "file:1"
+      }
      },
      {
       "id": "images:2",
@@ -644,7 +768,14 @@
       "findingIds": [
        "r22",
        "r23"
-      ]
+      ],
+      "file": {
+       "state": "measured",
+       "reason": null,
+       "message": null,
+       "bytes": 68,
+       "fileId": "file:2"
+      }
      },
      {
       "id": "images:3",
@@ -679,7 +810,14 @@
       "findingIds": [
        "r24",
        "r25"
-      ]
+      ],
+      "file": {
+       "state": "measured",
+       "reason": null,
+       "message": null,
+       "bytes": 68,
+       "fileId": "file:3"
+      }
      }
     ],
     "findingIds": [
@@ -704,7 +842,59 @@
      },
      "reasons": []
     },
-    "elements": 3
+    "elements": 3,
+    "files": [
+     {
+      "id": "file:1",
+      "bytes": 68,
+      "method": "resource-timing",
+      "encodedBytes": 68,
+      "transferredBytes": 0,
+      "type": "image/png",
+      "loadedAt": "2027-01-15T09:00:00.000Z",
+      "measuredAt": "2027-01-15T09:00:00.000Z",
+      "usedBy": [
+       "images:1"
+      ]
+     },
+     {
+      "id": "file:2",
+      "bytes": 68,
+      "method": "resource-timing",
+      "encodedBytes": 68,
+      "transferredBytes": 0,
+      "type": "image/png",
+      "loadedAt": "2027-01-15T09:00:00.000Z",
+      "measuredAt": "2027-01-15T09:00:00.000Z",
+      "usedBy": [
+       "images:2"
+      ]
+     },
+     {
+      "id": "file:3",
+      "bytes": 68,
+      "method": "resource-timing",
+      "encodedBytes": 68,
+      "transferredBytes": 0,
+      "type": "image/png",
+      "loadedAt": "2027-01-15T09:00:00.000Z",
+      "measuredAt": "2027-01-15T09:00:00.000Z",
+      "usedBy": [
+       "images:3"
+      ]
+     }
+    ],
+    "fileSummary": {
+     "state": "ready",
+     "measured": 3,
+     "unavailable": 0,
+     "notApplicable": 0,
+     "shown": 3,
+     "shownMeasured": 3,
+     "files": 3,
+     "totalBytes": 204,
+     "reasons": {}
+    }
    },
    "structuredData": {
     "state": "ready",
@@ -4255,6 +4445,60 @@
     "observed": 3,
     "field": "Product",
     "redacted": false
+   }
+  }
+ },
+ "previews": {
+  "available": false,
+  "state": "unavailable",
+  "reason": {
+   "code": "NEEDS_PREVIEW_PACKAGE",
+   "message": "Snímky umí jen testovací balíček AXO se snímky, který má oprávnění debugger."
+  },
+  "runId": 0,
+  "snapshotId": null,
+  "profiles": {
+   "desktop": {
+    "profile": "desktop",
+    "viewport": {
+     "width": 1440,
+     "height": 810
+    },
+    "state": "idle",
+    "step": null,
+    "progress": null,
+    "reason": null,
+    "run": null,
+    "image": null,
+    "limits": []
+   },
+   "tablet": {
+    "profile": "tablet",
+    "viewport": {
+     "width": 768,
+     "height": 1024
+    },
+    "state": "idle",
+    "step": null,
+    "progress": null,
+    "reason": null,
+    "run": null,
+    "image": null,
+    "limits": []
+   },
+   "mobile": {
+    "profile": "mobile",
+    "viewport": {
+     "width": 390,
+     "height": 844
+    },
+    "state": "idle",
+    "step": null,
+    "progress": null,
+    "reason": null,
+    "run": null,
+    "image": null,
+    "limits": []
    }
   }
  }

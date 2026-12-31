@@ -110,7 +110,7 @@ function seo({ data, can }) {
 function files({ data }) {
   const images = data?.sections.images;
   $("filesummary").textContent = images
-    ? `Změřeno ${images.fileSummary.measured}, nezjištěno ${images.fileSummary.unavailable}, netýká se ${images.fileSummary.notApplicable}. Souborů ${images.files.length}, celkem ${formatBytes(images.fileSummary.totalBytes)}. 1 kB = 1 000 B, 1 MB = 1 000 kB.`
+    ? `Zobrazené obrázky img se známou velikostí: ${images.fileSummary.shownMeasured} z ${images.fileSummary.shown}. Všechny zápisy: změřeno ${images.fileSummary.measured}, nezjištěno ${images.fileSummary.unavailable}, netýká se ${images.fileSummary.notApplicable}. Souborů ${images.files.length}, celkem ${formatBytes(images.fileSummary.totalBytes)}. 1 kB = 1 000 B, 1 MB = 1 000 kB.`
     : "";
   const box = $("files");
   while (box.children.length > 1) box.lastChild.remove();

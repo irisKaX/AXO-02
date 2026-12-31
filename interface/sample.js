@@ -19,6 +19,11 @@ const NAMES = [
   "unavailable-permission",
   "unavailable-page",
   "error",
+  "search-unverified",
+  "search-allowed",
+  "previews-running",
+  "previews-ready",
+  "previews-problems",
 ];
 async function read(name) {
   if (!NAMES.includes(name)) throw new Error("Neznámá ukázka: " + name);
@@ -61,6 +66,22 @@ export function createInspector({ load = "done", delay = 300 } = {}) {
     start: go,
     refresh: go,
     checkFreshness: async () => {},
+    /** The pictures of the examples appear at whatever is shown now. */
+    async capture() {
+      if (!state?.data) return;
+      const mine = run;
+      const [running, ready] = await Promise.all([read("previews-running"), read("previews-ready")]);
+      for (const { previews } of [running, ready]) {
+        if (mine !== run || stopped) return;
+        publish({ ...state, can: { ...state.can, capture: previews.state !== "running" }, previews });
+        await new Promise((done) => setTimeout(done, delay));
+      }
+    },
+    cancelCapture() {},
+    /** Shows the example with checked headers. */
+    async checkHeaders() {
+      await this.show("search-allowed");
+    },
     /** Only here: show an example at once, for instance "stale-content". */
     async show(name) {
       run++;
