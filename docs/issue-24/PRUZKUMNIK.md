@@ -285,7 +285,7 @@ Pokud čísla sedět nebudou, hledání frází se nemění a u assetů bude pot
 
 ## Omezení této analýzy
 
-- Vzorek má 12 adres: 11 funkčních a jednu s chybou 404. Pochází z Oneplay, volání a internetu. Podpora, firmy a prodejny ověřené nejsou.
+- Vzorek má 13 adres: 11 funkčních a dvě s chybou 404. ID assetů jsem počítal i v jedné z chybových stránek, kde je to uvedeno jako 12 dokumentů. Pochází z Oneplay, volání a internetu. Podpora, firmy a prodejny ověřené nejsou.
 - Počty se týkají HTML, jak ho web poslal. Text skrytý jen stylem v něm od viditelného nerozeznám.
 - Vykreslení jsem porovnal na třech stránkách v cloudu, kde část cizích služeb byla nedostupná.
 - Doba čtení celého webu, velikost indexu a chování při delším čtení jsou odhad.
