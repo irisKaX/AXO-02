@@ -1,0 +1,696 @@
+{
+  "environment": {
+    "os": "Linux x86_64",
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "python": "Python 3.12.14",
+    "pythonPlaywright": "1.62.0",
+    "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "chrome": "Google Chrome 159.0.8154.112",
+    "playwright": "1.66.1"
+  },
+  "original47": {
+    "4d05b1e058a04bb07325a1a5e21c6bc3a7f69a4c": {
+      "exit": 1,
+      "totals": {
+        "tests": 47,
+        "pass": 36,
+        "fail": 11,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failed": [
+        "hours: written without a zone",
+        "a named weekday and včetně",
+        "an end by a denial",
+        "answer folded: a condition in the same line",
+        "answer opened: a condition in the same line",
+        "licences: za uživatele bez DPH against za 1 uživatele bez DPH",
+        "licences: za 3 licence bez DPH against za 3 licence bez DPH",
+        "condition: for a new number",
+        "same amount: one of them for students",
+        "same amount: a fee once",
+        "same amount: another product"
+      ]
+    },
+    "237e7672df1552c5ea138b19d565a223e3c56520": {
+      "exit": 1,
+      "totals": {
+        "tests": 47,
+        "pass": 45,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failed": [
+        "hours: written without a zone",
+        "same amount: another product"
+      ]
+    }
+  },
+  "revised71Before": {
+    "exit": 1,
+    "totals": {
+      "tests": 71,
+      "pass": 52,
+      "fail": 19,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "failed": [
+      "hours: written without a zone",
+      "a named weekday and včetně",
+      "an end by a denial",
+      "answer folded: a condition in the same line",
+      "answer opened: a condition in the same line",
+      "licences: za uživatele bez DPH against za 1 uživatele bez DPH",
+      "licences: za 3 licence bez DPH against za 3 licence bez DPH",
+      "condition: for a new number",
+      "same amount: one of them for students",
+      "same amount: a fee once",
+      "an end by a denial: skončí",
+      "an end by a denial: přestane platit",
+      "a named weekday at the start",
+      "condition: in the case of",
+      "condition: with an order",
+      "condition: the card repeats it",
+      "answer folded: a condition above the list",
+      "answer opened: a condition above the list",
+      "tax: both say bez DPH"
+    ]
+  },
+  "paired": {
+    "exit": 0,
+    "results": [
+      {
+        "version": "1.4.0",
+        "commit": "4d05b1e",
+        "numbers": {
+          "správné": 1366,
+          "falešné shody": 0,
+          "falešné rozdíly": 0,
+          "zmeškané rozdíly": 0,
+          "nadbytečné nejistoty": 0,
+          "jiné chyby": 0
+        }
+      },
+      {
+        "version": "1.4.1",
+        "commit": "237e767",
+        "numbers": {
+          "správné": 1366,
+          "falešné shody": 0,
+          "falešné rozdíly": 0,
+          "zmeškané rozdíly": 0,
+          "nadbytečné nejistoty": 0,
+          "jiné chyby": 0
+        }
+      }
+    ]
+  },
+  "official": [
+    {
+      "final": {
+        "commit": "237e7672df1552c5ea138b19d565a223e3c56520",
+        "clean": true,
+        "sha256": {
+          "zip": "1018c0c8a4c023235d6e79b674951302295ceb52a62a93665810ee6e0498d877",
+          "collect": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+          "src": "c57ba9aac3ec774190001cff902e99d1063ee5ae",
+          "tests": "6080dbd4f5e94533680b0fcd72f5f85d37f7530c"
+        },
+        "zip": "AXO-1.1.7.zip",
+        "node": "v24.22.3",
+        "at": "2026-12-31T10:41:10.478Z",
+        "code": 0,
+        "results": [
+          {
+            "name": "build",
+            "command": "npm run build",
+            "exit": 0,
+            "seconds": 0
+          },
+          {
+            "name": "package",
+            "command": "python -B tests/package.py",
+            "exit": 0,
+            "seconds": 0
+          },
+          {
+            "name": "same-zip",
+            "command": "sestavený ZIP a collect.js mají stejný SHA-256 jako v commitu",
+            "exit": 0,
+            "seconds": 0
+          },
+          {
+            "name": "zip-equals-sources",
+            "command": "python -B tests/check.py --zip",
+            "exit": 0,
+            "seconds": 134
+          },
+          {
+            "name": "analyzer",
+            "command": "npm run check:analyzer",
+            "exit": 0,
+            "seconds": 1438
+          },
+          {
+            "name": "python-security",
+            "command": "python -B tests/security.py",
+            "exit": 0,
+            "seconds": 6
+          },
+          {
+            "name": "python-dom",
+            "command": "python -B tests/dom.py",
+            "exit": 0,
+            "seconds": 14
+          },
+          {
+            "name": "python-context",
+            "command": "python -B tests/context.py",
+            "exit": 0,
+            "seconds": 53
+          },
+          {
+            "name": "python-collector",
+            "command": "python -B tests/collector.py",
+            "exit": 0,
+            "seconds": 5
+          },
+          {
+            "name": "python-prices",
+            "command": "python -B tests/prices.py",
+            "exit": 0,
+            "seconds": 18
+          },
+          {
+            "name": "python-images",
+            "command": "python -B tests/images.py",
+            "exit": 0,
+            "seconds": 4
+          },
+          {
+            "name": "python-live_guard",
+            "command": "python -B tests/live_guard.py",
+            "exit": 0,
+            "seconds": 9
+          },
+          {
+            "name": "python-run",
+            "command": "python -B tests/run.py",
+            "exit": 0,
+            "seconds": 5
+          },
+          {
+            "name": "python-compare",
+            "command": "python -B tests/compare.py",
+            "exit": 0,
+            "seconds": 183
+          },
+          {
+            "name": "performance",
+            "command": "node tests/reference/performance.mjs",
+            "exit": 0,
+            "seconds": 50
+          },
+          {
+            "name": "native",
+            "command": "node tests/native/run.mjs --zip AXO-1.1.7.zip --out /tmp/axo-review/native.json",
+            "exit": 0,
+            "seconds": 8
+          },
+          {
+            "name": "reference-offline",
+            "command": "node tests/reference/run.mjs offline --base git:c1fea316 --candidate . --out /tmp/axo-review/reference",
+            "exit": 0,
+            "seconds": 20
+          }
+        ]
+      },
+      "coreExit": 0,
+      "package": [
+        "e3722879c014029182f7b1e0f7bf6a64511ca7a4071b3676428b0ef88de6e80a"
+      ],
+      "interface": [
+        {
+          "tests": 18,
+          "pass": 18,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ],
+      "native": [
+        "K00",
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "K09",
+        "K10",
+        "K11",
+        "K12",
+        "K13",
+        "K14",
+        "K15",
+        "K16",
+        "K17",
+        "K18",
+        "K00",
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "K09",
+        "K10",
+        "K11",
+        "K12",
+        "K13",
+        "K14",
+        "K15",
+        "K16",
+        "K17",
+        "K18"
+      ],
+      "suites": {
+        "tests/*.mjs": {
+          "tests": 234,
+          "pass": 234,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "reference + visible": {
+          "tests": 120,
+          "pass": 120,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "#13": {
+          "tests": 279,
+          "pass": 279,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "#14": {
+          "tests": 243,
+          "pass": 243,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "#15 new": {
+          "tests": 137,
+          "pass": 137,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "#17": {
+          "tests": 71,
+          "pass": 71,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      "python": {
+        "analyzer": [
+          44
+        ],
+        "python-context": [
+          10
+        ],
+        "python-dom": [
+          6
+        ],
+        "python-prices": [
+          12
+        ],
+        "zip-equals-sources": [
+          44
+        ]
+      },
+      "skips": {
+        "analyzer": 0,
+        "build": 0,
+        "native": 0,
+        "package": 0,
+        "performance": 0,
+        "python-collector": 0,
+        "python-compare": 0,
+        "python-context": 0,
+        "python-dom": 0,
+        "python-images": 0,
+        "python-live_guard": 0,
+        "python-prices": 0,
+        "python-run": 0,
+        "python-security": 0,
+        "reference-offline": 0,
+        "zip-equals-sources": 0
+      },
+      "reference": {
+        "fourUnsettled": 3,
+        "withEnd": 4
+      },
+      "issue15": [
+        {
+          "version": "1.3.0",
+          "commit": "4bf61ec",
+          "numbers": {
+            "správné": 1198,
+            "falešné shody": 26,
+            "falešné rozdíly": 32,
+            "zmeškané rozdíly": 42,
+            "nadbytečné nejistoty": 88,
+            "jiné chyby": 22
+          }
+        },
+        {
+          "version": "1.4.1",
+          "commit": "237e767",
+          "numbers": {
+            "správné": 1366,
+            "falešné shody": 0,
+            "falešné rozdíly": 0,
+            "zmeškané rozdíly": 0,
+            "nadbytečné nejistoty": 0,
+            "jiné chyby": 0
+          }
+        }
+      ],
+      "issue15Protected": true
+    },
+    {
+      "final": {
+        "commit": "237e7672df1552c5ea138b19d565a223e3c56520",
+        "clean": true,
+        "sha256": {
+          "zip": "1018c0c8a4c023235d6e79b674951302295ceb52a62a93665810ee6e0498d877",
+          "collect": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+          "src": "c57ba9aac3ec774190001cff902e99d1063ee5ae",
+          "tests": "6080dbd4f5e94533680b0fcd72f5f85d37f7530c"
+        },
+        "zip": "AXO-1.1.7.zip",
+        "node": "v24.22.3",
+        "at": "2026-12-31T10:43:13.790Z",
+        "code": 0,
+        "results": [
+          {
+            "name": "build",
+            "command": "npm run build",
+            "exit": 0,
+            "seconds": 1
+          },
+          {
+            "name": "package",
+            "command": "python -B tests/package.py",
+            "exit": 0,
+            "seconds": 0
+          },
+          {
+            "name": "same-zip",
+            "command": "sestavený ZIP a collect.js mají stejný SHA-256 jako v commitu",
+            "exit": 0,
+            "seconds": 0
+          },
+          {
+            "name": "zip-equals-sources",
+            "command": "python -B tests/check.py --zip",
+            "exit": 0,
+            "seconds": 222
+          },
+          {
+            "name": "analyzer",
+            "command": "npm run check:analyzer",
+            "exit": 0,
+            "seconds": 1291
+          },
+          {
+            "name": "python-security",
+            "command": "python -B tests/security.py",
+            "exit": 0,
+            "seconds": 5
+          },
+          {
+            "name": "python-dom",
+            "command": "python -B tests/dom.py",
+            "exit": 0,
+            "seconds": 12
+          },
+          {
+            "name": "python-context",
+            "command": "python -B tests/context.py",
+            "exit": 0,
+            "seconds": 56
+          },
+          {
+            "name": "python-collector",
+            "command": "python -B tests/collector.py",
+            "exit": 0,
+            "seconds": 4
+          },
+          {
+            "name": "python-prices",
+            "command": "python -B tests/prices.py",
+            "exit": 0,
+            "seconds": 14
+          },
+          {
+            "name": "python-images",
+            "command": "python -B tests/images.py",
+            "exit": 0,
+            "seconds": 3
+          },
+          {
+            "name": "python-live_guard",
+            "command": "python -B tests/live_guard.py",
+            "exit": 0,
+            "seconds": 8
+          },
+          {
+            "name": "python-run",
+            "command": "python -B tests/run.py",
+            "exit": 0,
+            "seconds": 4
+          },
+          {
+            "name": "python-compare",
+            "command": "python -B tests/compare.py",
+            "exit": 0,
+            "seconds": 155
+          },
+          {
+            "name": "performance",
+            "command": "node tests/reference/performance.mjs",
+            "exit": 0,
+            "seconds": 42
+          },
+          {
+            "name": "native",
+            "command": "node tests/native/run.mjs --zip AXO-1.1.7.zip --out /tmp/axo-review-repeat/native.json",
+            "exit": 0,
+            "seconds": 7
+          },
+          {
+            "name": "reference-offline",
+            "command": "node tests/reference/run.mjs offline --base git:c1fea316 --candidate . --out /tmp/axo-review-repeat/reference",
+            "exit": 0,
+            "seconds": 17
+          }
+        ]
+      },
+      "coreExit": 0,
+      "package": [
+        "e3722879c014029182f7b1e0f7bf6a64511ca7a4071b3676428b0ef88de6e80a"
+      ],
+      "interface": [
+        {
+          "tests": 18,
+          "pass": 18,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ],
+      "native": [
+        "K00",
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "K09",
+        "K10",
+        "K11",
+        "K12",
+        "K13",
+        "K14",
+        "K15",
+        "K16",
+        "K17",
+        "K18",
+        "K00",
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "K09",
+        "K10",
+        "K11",
+        "K12",
+        "K13",
+        "K14",
+        "K15",
+        "K16",
+        "K17",
+        "K18"
+      ],
+      "suites": {
+        "tests/*.mjs": {
+          "tests": 234,
+          "pass": 234,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "reference + visible": {
+          "tests": 120,
+          "pass": 120,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "#13": {
+          "tests": 279,
+          "pass": 279,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "#14": {
+          "tests": 243,
+          "pass": 243,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "#15 new": {
+          "tests": 137,
+          "pass": 137,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "#17": {
+          "tests": 71,
+          "pass": 71,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      "python": {
+        "analyzer": [
+          44
+        ],
+        "python-context": [
+          10
+        ],
+        "python-dom": [
+          6
+        ],
+        "python-prices": [
+          12
+        ],
+        "zip-equals-sources": [
+          44
+        ]
+      },
+      "skips": {
+        "analyzer": 0,
+        "build": 0,
+        "native": 0,
+        "package": 0,
+        "performance": 0,
+        "python-collector": 0,
+        "python-compare": 0,
+        "python-context": 0,
+        "python-dom": 0,
+        "python-images": 0,
+        "python-live_guard": 0,
+        "python-prices": 0,
+        "python-run": 0,
+        "python-security": 0,
+        "reference-offline": 0,
+        "zip-equals-sources": 0
+      },
+      "reference": {
+        "fourUnsettled": 3,
+        "withEnd": 4
+      },
+      "issue15": [
+        {
+          "version": "1.3.0",
+          "commit": "4bf61ec",
+          "numbers": {
+            "správné": 1198,
+            "falešné shody": 26,
+            "falešné rozdíly": 32,
+            "zmeškané rozdíly": 42,
+            "nadbytečné nejistoty": 88,
+            "jiné chyby": 22
+          }
+        },
+        {
+          "version": "1.4.1",
+          "commit": "237e767",
+          "numbers": {
+            "správné": 1366,
+            "falešné shody": 0,
+            "falešné rozdíly": 0,
+            "zmeškané rozdíly": 0,
+            "nadbytečné nejistoty": 0,
+            "jiné chyby": 0
+          }
+        }
+      ],
+      "issue15Protected": true
+    }
+  ]
+}

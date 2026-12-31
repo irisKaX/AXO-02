@@ -10,6 +10,7 @@ const known = new Map(
     .flatMap((set) => get('visible/sets/' + set))
     .map((p) => [p.page, p]),
 );
+const diagnose = process.argv.includes('--diagnose');
 const smoke = process.argv.includes('--smoke');
 const compare = await parse(),
   b = await browser();
@@ -72,6 +73,8 @@ async function inspect(page, p, view, phase) {
     const dom = {
       og: [og.length, 0],
       cta: [actions.length, 0],
+      ctaDiff: [],
+      buckets: {},
       ld: [ld.length, 0, 0, 0],
       prices: [prices.length, 0, 0],
       absent: refs.filter(([, a]) => !present(text, a)).map(([id]) => id),
@@ -85,12 +88,40 @@ async function inspect(page, p, view, phase) {
     }
     for (const [path, label, kind, url] of actions) {
       const node = el(path);
-      if (!node) continue;
-      if (
-        clean(node.textContent).includes(clean(label)) &&
-        (kind === 'link' ? node.href === url : node.matches('button,[role="button"]'))
-      )
-        dom.cta[1]++;
+      if (!node) {
+        dom.ctaDiff.push({ missing: true });
+        continue;
+      }
+      const exact = clean(node.textContent).includes(clean(label));
+      const element = kind === 'link' ? node.href === url : node.matches('button,[role="button"]');
+      if (exact && element) dom.cta[1]++;
+      else {
+        const tight = (t) => clean(t).replace(/\s+/g, '');
+        const words = clean(label).split(' ');
+        const names = (node.getAttribute('aria-labelledby') || '')
+          .split(' ')
+          .map((n) => document.getElementById(n)?.textContent)
+          .join(' ');
+        dom.ctaDiff.push({
+          kind,
+          exact,
+          element,
+          button: node.matches('button'),
+          role: node.getAttribute('role') === 'button',
+          empty: !clean(label),
+          visible: node.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
+          compact: tight(node.textContent).includes(tight(label)),
+          words: words.every((w) => node.textContent.includes(w)),
+          content: clean(node.innerText).includes(clean(label)),
+          aria: [node.getAttribute('aria-label'), node.title, names, node.querySelector('img')?.alt].some(
+            (t) => clean(t) === clean(label),
+          ),
+          masked: /skryt|redact|\*\*\*|…|citliv/i.test(String(label)),
+          menu: /menu|nabídka|navigace/i.test(String(label)),
+          svg: !!node.querySelector('svg'),
+          digits: /[0-9]/.test(String(label)),
+        });
+      }
     }
     for (const [path, raw] of ld) {
       const full = el(path)?.textContent;
@@ -142,6 +173,8 @@ async function inspect(page, p, view, phase) {
       const ok = node && present(node.innerText || node.textContent, x.amount);
       if (ok) dom.prices[1]++;
       if (x.placed) dom.prices[2]++;
+      const bucket = [x.visibility, x.status ? (x.placed ? 'equal' : 'different') : 'outside', x.clip].join('/');
+      dom.buckets[bucket] = (dom.buckets[bucket] ?? 0) + 1;
       if (!focus) continue;
       const a = Number(x.amount);
       if (![109, 136, 199, 1000, 12940, 17960, 9140, 399, 349, 599, 499, 799, 699].includes(a)) continue;
@@ -177,6 +210,11 @@ async function inspect(page, p, view, phase) {
         advance,
         customer,
         clipped,
+        ariaHidden: !!node?.closest('[aria-hidden="true"]'),
+        carousel: !!node?.closest(
+          '[class*="carousel" i],[class*="swiper" i],[class*="slide" i],[class*="slick" i]',
+        ),
+        visualParent: !!node?.closest('[hidden]'),
         inWidth: !!rect && rect.left < innerWidth && rect.right > 0,
         visible: !!node?.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
         name: !product
@@ -273,5 +311,11 @@ try {
   await b.close();
 }
 result.views.sort((a, b) => a.page.localeCompare(b.page) || a.view.localeCompare(b.view));
-save(smoke ? 'detail-smoke.json' : 'detail.json', result);
+if (!diagnose) {
+  for (const row of result.views) {
+    delete row.audit.ctaDiff;
+    delete row.audit.buckets;
+  }
+}
+save(smoke ? 'detail-smoke.json' : diagnose ? 'diagnosis.json' : 'detail.json', result);
 if (result.blocked.length) process.exitCode = 3;
