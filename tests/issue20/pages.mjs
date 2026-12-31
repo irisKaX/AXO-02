@@ -1,4 +1,6 @@
 // The made-up web of the native test and what is known about it in advance.
+// Corrected after the first run: Chrome 159 tells the size of a file from another
+// host only with Timing-Allow-Origin, CORS alone is not enough.
 import { image } from "./server.mjs";
 const png = (bytes, color, w = 40, h = 20) => ({ headers: { "content-type": "image/png" }, body: image(w, h, color, bytes) });
 const svg = (bytes) => { const [a, b] = ['<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="green"/><!--', "--></svg>"]; return a + "x".repeat(bytes - a.length - b.length) + b; };
@@ -44,7 +46,7 @@ export function web() {
   const asked = {};
   const turn = (key) => (asked[key] = (asked[key] ?? 0) + 1);
   return ({ host, path, url }) => {
-    if (host === "cdn.example.com") return path === "/i/cizi.png" ? png(4444, [1, 1, 1]) : path === "/i/sdileny.png" ? { ...png(BYTES.cors, [2, 2, 2]), headers: { "content-type": "image/png", "access-control-allow-origin": "*" } } : path === "/i/venku.png" ? png(3333, [3, 3, 3]) : null;
+    if (host === "cdn.example.com") return path === "/i/cizi.png" ? png(4444, [1, 1, 1]) : path === "/i/sdileny.png" ? { ...png(BYTES.cors, [2, 2, 2]), headers: { "content-type": "image/png", "access-control-allow-origin": "*", "timing-allow-origin": "*" } } : path === "/i/venku.png" ? png(3333, [3, 3, 3]) : null;
     if (host !== "www.o2.cz") return { body: doc("", "<h1>Cizí web</h1>") };
     const file = {
       "/i/prosty.png": () => png(BYTES.plain, [9, 9, 9]),

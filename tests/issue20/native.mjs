@@ -220,7 +220,7 @@ try {
     equal([file(changed, "d").reason, file(changed, "d").bytes, file(changed, "a").bytes], ["SOURCE_CHANGED", null, BYTES.plain], "neplatná velikost");
     await panel.evaluate(() => api.refresh());
     equal(file(await panel.ready(), "d").bytes, BYTES.narrow, "nová varianta");
-    const asked = server.seen.slice(from).map((r) => r.path);
+    const asked = server.seen.slice(from).filter((r) => /o2\.cz|example\.com/.test(r.host)).map((r) => r.path); // Chrome has requests of its own
     equal(asked.filter((p) => !["/i/pozdni.png", "/i/uzky.png"].includes(p)), [], "požadavky navíc");
   });
   await check("N03", "jiná hustota obrazovky vybere jiný soubor", async () => {
@@ -230,7 +230,8 @@ try {
     const cdp = await context.newCDPSession(tab);
     await cdp.send("Emulation.setDeviceMetricsOverride", { width: 600, height: 700, deviceScaleFactor: 2, mobile: false });
     await panel.until((x) => x.status === "stale", "zastarání po změně šířky");
-    await tab.waitForTimeout(500);
+    // Chrome keeps a loaded file when only the density changes, a new load chooses again.
+    await tab.reload();
     await panel.evaluate(() => api.refresh());
     const s = await panel.ready();
     equal([file(s, "e").bytes, file(s, "d").bytes], [BYTES.two, BYTES.narrow], "varianty");
@@ -245,7 +246,7 @@ try {
     const { signal, headers } = (await panel.get()).data.sections.robots;
     equal([signal.color, signal.code, headers.state, headers.status], ["red", "NOINDEX_IN_HEADER", "checked", 200], "po dotazu");
     equal(headers.canonical.map((c) => c.url), ["https://www.o2.cz/osobni/z-hlavicky"], "canonical z hlavičky");
-    const asked = server.seen.slice(from);
+    const asked = server.seen.slice(from).filter((r) => r.host === "www.o2.cz");
     equal(asked.map((r) => [r.path, r.headers.cookie ?? null, r.headers.referer ?? null]), [["/osobni/hlavicky", null, null]], "dotaz");
     const clean = await press(await open("bez-hlavicek"));
     await clean.ready();
@@ -268,6 +269,7 @@ try {
       equal(s.freshness.areas, ["metadata"], "oblast");
       await panel.evaluate(() => api.refresh());
       await panel.ready();
+      await panel.lawful();
     }
   });
   await check("N06", "dvě karty se stejnou adresou a různým obsahem", async () => {
@@ -277,6 +279,7 @@ try {
     const of = async (tab, s) => [s.data.sections.metadata.canonical.items[0].raw, s.data.sections.images.files[0].bytes, await tab.evaluate(() => document.querySelector("link").getAttribute("href"))];
     const [ra, rb] = [await of(a, sa), await of(b, sb)];
     expect(ra[0] === ra[2] && rb[0] === rb[2] && ra[0] !== rb[0] && ra[1] !== rb[1], JSON.stringify([ra, rb]));
+    await pa.lawful();
   });
   await check("N07", "rychlé obnovy: velikosti i hlavičky patří poslední analýze", async () => {
     const panel = await press(await open("obrazky"));
@@ -357,7 +360,11 @@ try {
       const p = (await panel.get()).previews.profiles.mobile;
       equal([p.state, p.image?.complete], ["partial", false], page + " " + p.reason?.code);
       expect(p.limits.some((l) => l.code === code) && p.image.height <= 30000 && p.image.height > 5000, page + JSON.stringify([p.limits, p.image.height]));
-      expect(/ČÁSTEČNÝ/.test(await panel.evaluate(() => { document.querySelector('[data-key="mobile-make"]').click(); return "ČÁSTEČNÝ"; })), "text");
+      if (code === "HEIGHT_LIMIT") {
+        await panel.click('[data-key="mobile-make"]');
+        const line = await panel.waitForSelector('[data-profile="mobile"][data-state="partial"]', { timeout: 30000 });
+        expect(/ČÁSTEČNÝ/.test(await line.textContent()) && /delší než limit/.test(await panel.textContent("#facts")), "označení v panelu");
+      }
       out[page] = [p.image.height, p.run.durationMs];
     }
     return out;
@@ -479,7 +486,7 @@ try {
     await panel.evaluate(() => api.checkHeaders());
     const s = await panel.get();
     equal([s.previews.profiles.mobile.reason?.code, s.data.sections.robots.headers.reason], ["ADDRESS_HIDDEN", "ADDRESS_HIDDEN"], "důvod");
-    equal(server.seen.slice(from).length, 0, "požadavky");
+    equal(server.seen.slice(from).filter((r) => r.host === "www.o2.cz").length, 0, "požadavky");
     expect(!JSON.stringify(await panel.evaluate(() => states)).includes("xylomer") && !(await panel.content()).includes("xylomer") && !panel.log.some((l) => /xylomer|pageerror/.test(l)), "únik");
     equal(await panel.evaluate(async () => [localStorage.length, sessionStorage.length, (await indexedDB.databases()).length, (await caches.keys()).length]), [0, 0, 0, 0], "úložiště");
   }, true);

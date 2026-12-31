@@ -1099,7 +1099,7 @@
   }
   async function measure2(wanted) {
     const images = elements(), files = /* @__PURE__ */ new Map(), out = [];
-    for (const { id, nodeId, url, img, selected } of wanted) {
+    for (const { id, nodeId, url = null, img, selected } of wanted) {
       let address = url;
       if (img) {
         const el = images.get(nodeId);
@@ -1125,7 +1125,7 @@
         out.push({ id, reason: "ADDRESS_HIDDEN" });
         continue;
       }
-      if (!files.has(address)) files.set(address, { key: files.size + 1, ...await readFile(address) });
+      if (!files.has(address)) files.set(address, { key: files.size + 1, ...await readFile(address).catch(() => ({ reason: "MEASURING_FAILED" })) });
       out.push({ id, ...files.get(address) });
     }
     return out;

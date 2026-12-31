@@ -127,7 +127,8 @@ async function readFile(address) {
 /** wanted: [{ id, nodeId, url, img, selected }]. url is null when the snapshot hides a part of it. */
 async function measure(wanted) {
   const images = elements(), files = new Map(), out = [];
-  for (const { id, nodeId, url, img, selected } of wanted) {
+  // Chrome leaves null out of the arguments of an injected function.
+  for (const { id, nodeId, url = null, img, selected } of wanted) {
     let address = url;
     if (img) {
       const el = images.get(nodeId);
@@ -138,7 +139,7 @@ async function measure(wanted) {
       address = el.currentSrc;
     }
     if (address === null) { out.push({ id, reason: "ADDRESS_HIDDEN" }); continue; }
-    if (!files.has(address)) files.set(address, { key: files.size + 1, ...(await readFile(address)) });
+    if (!files.has(address)) files.set(address, { key: files.size + 1, ...(await readFile(address).catch(() => ({ reason: "MEASURING_FAILED" }))) });
     out.push({ id, ...files.get(address) });
   }
   return out;
