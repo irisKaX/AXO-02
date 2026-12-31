@@ -18136,8 +18136,8 @@ dialog .forecast{margin-block:calc(1.6 * var(--r))}
 <style>
 /* Společné ovládání plochy a modulů */
 .topRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:var(--axo-nav);gap:var(--axo-gap)}
-.mods,.embedded{display:flex;align-items:center;min-width:0;background:#fff;border-radius:calc(1 * var(--r))}
-.mods{display:flex;justify-content:space-between;gap:calc(.24 * var(--r));padding:calc(.53 * var(--r)) calc(.65 * var(--r));box-shadow:0 0 0 1px #16161729}
+.mods,.embedded{display:flex;align-items:center;min-width:0;background:#fff;border-radius:calc(1 * var(--r));box-shadow:0 0 0 1px #16161729}
+.mods{display:flex;justify-content:space-between;gap:calc(.24 * var(--r));padding:calc(.53 * var(--r)) calc(.65 * var(--r))}
 .dockBtn{height:100%;flex:1 1 auto;padding-inline:calc(.68 * var(--r));gap:calc(.63 * var(--r));border-radius:calc(.9 * var(--r));font:700 calc(.93 * var(--r))/1.2 AxInter,Arial,sans-serif;letter-spacing:-.015em;white-space:nowrap}
 .dockBtn i{display:grid;place-items:center}
 .dockBtn .ic{width:calc(1.4 * var(--r));height:calc(1.4 * var(--r))}
@@ -18145,10 +18145,9 @@ dialog .forecast{margin-block:calc(1.6 * var(--r))}
 .dockBtn[aria-current=page]{background:#0050ff;color:white}
 /* Aktivní stránka · A · zeměkoule */
 .topRow .embedded{
- --corner:calc(1 * var(--r));--button:calc(2.56 * var(--r));--inset:calc(.83 * var(--r));
+ --button:calc(2.56 * var(--r));--inset:calc(.83 * var(--r));
  position:relative;inset:auto;gap:0;isolation:isolate;color:#161617;
- border-radius:var(--corner);padding:0;box-shadow:inset 0 0 0 1.5px #5c24d9;
- background:white;backdrop-filter:none
+ padding:0;backdrop-filter:none
 }
 .embedded .context{
  --title-size:calc(1.69 * var(--r));--url-line:calc(1.058 * var(--r));--row-gap:calc(.19 * var(--r));
@@ -18226,17 +18225,6 @@ dialog .forecast{margin-block:calc(1.6 * var(--r))}
 @media(max-height:600px){
  .embedded .url-meta{width:calc(2.2 * var(--r))}
 }
-/* Původní animovaný okraj AXO */
-.embedded .rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;fill:none;stroke:none;opacity:1;transition:opacity .32s ease}
-.embedded .rim rect{stroke-linecap:butt;width:100%;height:100%;rx:var(--corner);ry:var(--corner);stroke-width:2.1px;animation:orbitAXO 7s linear infinite;transition:stroke-width .32s ease,rx .35s,ry .35s}
-.rim .haze{filter:blur(4px);opacity:.57;transition:opacity .35s}
-.embedded .haze rect{stroke-width:6.5px}
-.embedded:is(:hover,:focus-within) .rim{opacity:1}
-.embedded:is(:hover,:focus-within) .rim rect{stroke-width:2.9px}
-.embedded:is(:hover,:focus-within) .haze{opacity:.8}
-.embedded:is(:hover,:focus-within) .haze rect{stroke-width:9px}
-@keyframes orbitAXO{to{stroke-dashoffset:-100}}
-@media(prefers-reduced-motion:reduce){.embedded .rim rect{animation:none}}
 @media(max-width:1180px){
  .dockBtn{font-size:calc(.89 * var(--r));gap:calc(.45 * var(--r));padding-inline:calc(.44 * var(--r))}
  .mods{padding:calc(.49 * var(--r))}
@@ -18291,8 +18279,6 @@ const axoDashboard=(()=>{
  // Hlavička a dialogy zůstávají přístupné i mimo plochu.
  const bar=document.querySelector('header.axo-top').attachShadow({mode:'open'})
  bar.append(root.querySelector('style').cloneNode(true),document.getElementById('axo-head').content.cloneNode(true))
- const streaks=[['#6d29d9',8],['#0050ff',58]].map(([color,start])=>Array.from({length:16},(_,i)=>[39-2.4*i,.025+i*.015]).map(([len,alpha])=>'<rect pathLength="100" stroke="'+color+'" opacity="'+alpha+'" stroke-dasharray="0 '+(start+(39-len)/2)+' '+len+' '+(100-start-(39+len)/2)+'"/>').join('')).join('')
-bar.querySelector('.embedded').insertAdjacentHTML('beforeend','<svg class="rim" aria-hidden="true"><g class="haze">'+streaks+'</g><g>'+streaks+'</g></svg>')
  const $=s=>root.querySelector(s)||bar.querySelector(s)
  const all=s=>[...root.querySelectorAll(s),...bar.querySelectorAll(s)]
  const modal=$('dialog'),popup=$('#popup'),board=$('.board'),brain=$('#brain'),workspace=$('#workspace')
