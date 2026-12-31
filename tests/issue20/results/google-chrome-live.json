@@ -1,0 +1,432 @@
+{
+ "from": "AXO-1.3.0-test.1-snimky.zip",
+ "checks": [
+  {
+   "id": "L01",
+   "what": "https://www.o2.cz/osobni/oneplay",
+   "url": "https://www.o2.cz/osobni/oneplay",
+   "status": "done",
+   "display": "current",
+   "canonical": [
+    "single",
+    "same",
+    [
+     "https://www.o2.cz/osobni/oneplay"
+    ]
+   ],
+   "robots": [],
+   "signal": "HEADERS_NOT_CHECKED",
+   "viewport": [
+    "width=device-width, initial-scale=1"
+   ],
+   "response": {
+    "contentType": "text/html",
+    "own": true,
+    "redirectCount": 0,
+    "status": 200,
+    "source": "navigation-timing"
+   },
+   "files": {
+    "state": "ready",
+    "measured": 109,
+    "unavailable": 105,
+    "notApplicable": 212,
+    "shown": 81,
+    "shownMeasured": 80,
+    "files": 55,
+    "totalBytes": 5431739,
+    "reasons": {
+     "NOT_A_FILE": 130,
+     "NOT_SELECTED": 82,
+     "NOT_LOADED": 105
+    }
+   },
+   "largest": [
+    [
+     "https://www.o2.cz/osobni/-a273793?field=data&_linka=a1460859",
+     533690,
+     533690,
+     533990
+    ],
+    [
+     "https://www.o2.cz/osobni/-a395049?field=data&_linka=a1603975",
+     346072,
+     346072,
+     346372
+    ],
+    [
+     "https://www.o2.cz/osobni/-a395077?field=data&_linka=a1446785",
+     303230,
+     303230,
+     303530
+    ]
+   ],
+   "prices": 13,
+   "headers": [
+    "checked",
+    200,
+    0,
+    "ALLOWED",
+    "green"
+   ],
+   "previews": {
+    "desktop": {
+     "state": "ready",
+     "size": [
+      1440,
+      9957
+     ],
+     "bytes": 4992633,
+     "durationMs": 11261,
+     "measured": {
+      "innerWidth": 1440,
+      "innerHeight": 810,
+      "layoutWidth": 1440,
+      "dpr": 1,
+      "pageWidth": 1440,
+      "pageHeight": 9957,
+      "coarsePointer": false
+     },
+     "limits": []
+    },
+    "tablet": {
+     "state": "ready",
+     "size": [
+      768,
+      14441
+     ],
+     "bytes": 4099151,
+     "durationMs": 8520,
+     "measured": {
+      "innerWidth": 768,
+      "innerHeight": 1024,
+      "layoutWidth": 768,
+      "dpr": 1,
+      "pageWidth": 768,
+      "pageHeight": 14441,
+      "coarsePointer": true
+     },
+     "limits": []
+    },
+    "mobile": {
+     "state": "ready",
+     "size": [
+      390,
+      15016
+     ],
+     "bytes": 2748189,
+     "durationMs": 8202,
+     "measured": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "layoutWidth": 390,
+      "dpr": 1,
+      "pageWidth": 390,
+      "pageHeight": 15016,
+      "coarsePointer": true
+     },
+     "limits": []
+    }
+   },
+   "after": [
+    "done",
+    null,
+    []
+   ],
+   "result": "PASS",
+   "ms": 49598
+  },
+  {
+   "id": "L01",
+   "what": "https://www.o2.cz/osobni/oneplay/smart-tv",
+   "url": "https://www.o2.cz/osobni/oneplay/smart-tv",
+   "status": "done",
+   "display": "current",
+   "canonical": [
+    "single",
+    "same",
+    [
+     "https://www.o2.cz/osobni/oneplay/smart-tv"
+    ]
+   ],
+   "robots": [],
+   "signal": "HEADERS_NOT_CHECKED",
+   "viewport": [
+    "width=device-width, initial-scale=1"
+   ],
+   "response": {
+    "contentType": "text/html",
+    "own": true,
+    "redirectCount": 0,
+    "status": 200,
+    "source": "navigation-timing"
+   },
+   "files": {
+    "state": "ready",
+    "measured": 92,
+    "unavailable": 101,
+    "notApplicable": 213,
+    "shown": 80,
+    "shownMeasured": 79,
+    "files": 52,
+    "totalBytes": 8968958,
+    "reasons": {
+     "NOT_A_FILE": 158,
+     "NOT_SELECTED": 55,
+     "NOT_LOADED": 100,
+     "NO_RECORD": 1
+    }
+   },
+   "largest": [
+    [
+     "https://www.o2.cz/osobni/-a396419?field=data&_linka=a1456727",
+     750522,
+     750522,
+     750822
+    ],
+    [
+     "https://www.o2.cz/osobni/-a396397?field=data&_linka=a1456775",
+     735692,
+     735692,
+     735992
+    ],
+    [
+     "https://www.o2.cz/osobni/-a396407?field=data&_linka=a1456685",
+     720058,
+     720058,
+     720358
+    ]
+   ],
+   "prices": 7,
+   "headers": [
+    "checked",
+    200,
+    0,
+    "ALLOWED",
+    "green"
+   ],
+   "previews": {
+    "desktop": {
+     "state": "ready",
+     "size": [
+      1440,
+      7933
+     ],
+     "bytes": 4252781,
+     "durationMs": 9618,
+     "measured": {
+      "innerWidth": 1440,
+      "innerHeight": 810,
+      "layoutWidth": 1440,
+      "dpr": 1,
+      "pageWidth": 1440,
+      "pageHeight": 7933,
+      "coarsePointer": false
+     },
+     "limits": []
+    },
+    "tablet": {
+     "state": "ready",
+     "size": [
+      768,
+      11658
+     ],
+     "bytes": 3107984,
+     "durationMs": 8290,
+     "measured": {
+      "innerWidth": 768,
+      "innerHeight": 1024,
+      "layoutWidth": 768,
+      "dpr": 1,
+      "pageWidth": 768,
+      "pageHeight": 11658,
+      "coarsePointer": true
+     },
+     "limits": []
+    },
+    "mobile": {
+     "state": "ready",
+     "size": [
+      390,
+      11371
+     ],
+     "bytes": 1851396,
+     "durationMs": 6804,
+     "measured": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "layoutWidth": 390,
+      "dpr": 1,
+      "pageWidth": 390,
+      "pageHeight": 11371,
+      "coarsePointer": true
+     },
+     "limits": []
+    }
+   },
+   "after": [
+    "done",
+    null,
+    []
+   ],
+   "result": "PASS",
+   "ms": 47335
+  },
+  {
+   "id": "L01",
+   "what": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+   "url": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+   "status": "done",
+   "display": "current",
+   "canonical": [
+    "single",
+    "same",
+    [
+     "https://www.o2.cz/osobni/volani/mobilni-tarify"
+    ]
+   ],
+   "robots": [],
+   "signal": "HEADERS_NOT_CHECKED",
+   "viewport": [
+    "width=device-width, initial-scale=1"
+   ],
+   "response": {
+    "contentType": "text/html",
+    "own": true,
+    "redirectCount": 0,
+    "status": 200,
+    "source": "navigation-timing"
+   },
+   "files": {
+    "state": "ready",
+    "measured": 65,
+    "unavailable": 28,
+    "notApplicable": 261,
+    "shown": 34,
+    "shownMeasured": 33,
+    "files": 36,
+    "totalBytes": 679345,
+    "reasons": {
+     "NOT_A_FILE": 106,
+     "NOT_SELECTED": 155,
+     "NOT_LOADED": 27,
+     "NO_RECORD": 1
+    }
+   },
+   "largest": [
+    [
+     "https://www.o2.cz/osobni/-a441465?field=data&_linka=a1618111",
+     143992,
+     143992,
+     144292
+    ],
+    [
+     "https://www.o2.cz/osobni/-a247697?field=data&_linka=a909113",
+     130266,
+     130266,
+     130566
+    ],
+    [
+     "https://www.o2.cz/osobni/-a259909?field=data&_linka=a973331",
+     51740,
+     51740,
+     52040
+    ]
+   ],
+   "prices": 7,
+   "headers": [
+    "checked",
+    200,
+    0,
+    "ALLOWED",
+    "green"
+   ],
+   "previews": {
+    "desktop": {
+     "state": "ready",
+     "size": [
+      1440,
+      9720
+     ],
+     "bytes": 4539583,
+     "durationMs": 7283,
+     "measured": {
+      "innerWidth": 1440,
+      "innerHeight": 810,
+      "layoutWidth": 1440,
+      "dpr": 1,
+      "pageWidth": 1440,
+      "pageHeight": 9720,
+      "coarsePointer": false
+     },
+     "limits": []
+    },
+    "tablet": {
+     "state": "ready",
+     "size": [
+      768,
+      15046
+     ],
+     "bytes": 4463220,
+     "durationMs": 10876,
+     "measured": {
+      "innerWidth": 768,
+      "innerHeight": 1024,
+      "layoutWidth": 768,
+      "dpr": 1,
+      "pageWidth": 768,
+      "pageHeight": 15046,
+      "coarsePointer": true
+     },
+     "limits": []
+    },
+    "mobile": {
+     "state": "ready",
+     "size": [
+      390,
+      17135
+     ],
+     "bytes": 3182453,
+     "durationMs": 9234,
+     "measured": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "layoutWidth": 390,
+      "dpr": 1,
+      "pageWidth": 390,
+      "pageHeight": 17135,
+      "coarsePointer": true
+     },
+     "limits": []
+    }
+   },
+   "after": [
+    "done",
+    null,
+    []
+   ],
+   "result": "PASS",
+   "ms": 43381
+  }
+ ],
+ "zipSha256": "cb830aeb4ea3ea00b46e92c5fb3099d6982d8f27e27695092c7de7b0e664cef3",
+ "files": {
+  "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
+  "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+  "index.html": "11d8b71e8229cb16f2dc77626dfdefc3a18662006c7b86d96ca6c99026b8448a",
+  "inspector.js": "eba63286edbb2c736cd3b5f7a7bbf3058871dea67c45de4c986895c3a6298352",
+  "manifest.json": "84037895457797beffb2fb6e53642dddc2d3af8f6ec334e8458d17a316a18e75",
+  "signals.js": "b6a8d668e8cc10d83f3087af5bc6db6b25b65dd193b446cac0b588f64e53ad3a",
+  "ui.js": "244688196e39469bac93c8a3eb5c777b23387b84906f57249d373c94f0c2cb94",
+  "watch.js": "76734894f3c637db4220d29dde4a75c464d0b87c23181de939ff926cdba9a29b",
+  "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
+ },
+ "environment": {
+  "distribution": "Google Chrome 159.0.8154.112",
+  "version": "159.0.8154.112",
+  "headless": false,
+  "system": "linux x64",
+  "node": "v22.24.0"
+ },
+ "code": 0
+}

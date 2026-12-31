@@ -11,7 +11,7 @@
     "debugger"
    ],
    "result": "PASS",
-   "ms": 305
+   "ms": 847
   },
   {
    "id": "N01",
@@ -39,8 +39,8 @@
     "id": "file:2",
     "bytes": 5000,
     "encodedBytes": 128,
-    "loadedAt": "2026-12-31T10:40:20.228Z",
-    "measuredAt": "2026-12-31T10:40:20.467Z",
+    "loadedAt": "2026-12-31T10:44:12.772Z",
+    "measuredAt": "2026-12-31T10:44:13.220Z",
     "method": "resource-timing",
     "transferredBytes": 428,
     "type": "image/svg+xml",
@@ -52,8 +52,8 @@
     "id": "file:1",
     "bytes": 12345,
     "encodedBytes": 12345,
-    "loadedAt": "2026-12-31T10:40:20.697Z",
-    "measuredAt": "2026-12-31T10:40:20.741Z",
+    "loadedAt": "2026-12-31T10:44:13.393Z",
+    "measuredAt": "2026-12-31T10:44:13.466Z",
     "method": "resource-timing",
     "transferredBytes": 0,
     "type": "image/png",
@@ -63,112 +63,55 @@
     ]
    },
    "result": "PASS",
-   "ms": 705
+   "ms": 1041
   },
   {
    "id": "N02",
    "what": "odložený obrázek a změna varianty: přeměří se jen soubor, analýza zůstane aktuální",
    "result": "PASS",
-   "ms": 2547
+   "ms": 2638
   },
   {
    "id": "N03",
    "what": "jiná hustota obrazovky vybere jiný soubor",
    "result": "PASS",
-   "ms": 1490
+   "ms": 1721
   },
   {
    "id": "N04",
    "what": "hlavičky: bez dotazu nezjištěné, po dotazu zákaz, dotaz je bez cookies",
    "result": "PASS",
-   "ms": 494
+   "ms": 842
   },
   {
    "id": "N05",
    "what": "změna canonical, robots a viewportu skriptem výsledek označí",
    "result": "PASS",
-   "ms": 3802
+   "ms": 4484
   },
   {
    "id": "N06",
    "what": "dvě karty se stejnou adresou a různým obsahem",
    "result": "PASS",
-   "ms": 476
+   "ms": 1046
   },
   {
    "id": "N07",
    "what": "rychlé obnovy: velikosti i hlavičky patří poslední analýze",
    "result": "PASS",
-   "ms": 1382
-  },
-  {
-   "id": "P01",
-   "what": "tři profily: rozměry, breakpoint nahoře i dole, sticky a patička jednou, odložené obrázky, zdrojová karta beze změny",
-   "result": "PRODUCT",
-   "error": "desktop: [\"ready\",null,[\"IMAGES_NOT_LOADED\"]] místo [\"ready\",null,[]]",
-   "ms": 37973
-  },
-  {
-   "id": "P02",
-   "what": "dlouhá stránka 28 000 px: žádné opakování ani posun na švech",
-   "mobile": 321660,
-   "ms": 7897,
-   "result": "PASS"
-  },
-  {
-   "id": "P03",
-   "what": "příliš dlouhá a nekonečná stránka: označený částečný výsledek",
-   "result": "PRODUCT",
-   "error": "nekonecna undefined: [\"ready\",true] místo [\"partial\",false]",
-   "ms": 18791
-  },
-  {
-   "id": "P04",
-   "what": "stránka bez viewportu, s přesahem a kratší než okno",
-   "result": "PASS",
-   "ms": 3773
-  },
-  {
-   "id": "P05",
-   "what": "nové načtení vede jinam nebo selže: důvod, žádný snímek",
-   "result": "PASS",
-   "ms": 2253
+   "ms": 1685
   },
   {
    "id": "P13",
    "what": "stránka jen pro přihlášené se nesnímá, i když ji tento prohlížeč ukáže",
    "result": "PASS",
-   "ms": 633
-  },
-  {
-   "id": "P06",
-   "what": "zrušení, opakování jednoho profilu, zavřená dočasná karta",
-   "result": "PASS",
-   "ms": 13592
-  },
-  {
-   "id": "P07",
-   "what": "navigace zdroje během snímání i po něm výsledek zahodí",
-   "result": "PASS",
-   "ms": 11748
-  },
-  {
-   "id": "P08",
-   "what": "zavření panelu během snímání zavře i dočasnou kartu",
-   "result": "PASS",
-   "ms": 8217
-  },
-  {
-   "id": "P09",
-   "what": "uživatel přejde jinam a má zvětšený web: fokus ani zoom se nezmění, snímek má přesnou šířku",
-   "result": "PASS",
-   "ms": 4828
+   "ms": 1189
   },
   {
    "id": "P10",
    "what": "adresa s citlivým údajem se znovu nenačítá a nikde není",
    "result": "PASS",
-   "ms": 347
+   "ms": 704
   },
   {
    "id": "P11",
@@ -176,29 +119,146 @@
    "fileName": "axo-mobile-390x7168.png",
    "bytes": 84059,
    "result": "PASS",
-   "ms": 2271
+   "ms": 3302
+  },
+  {
+   "id": "P01",
+   "what": "tři profily: rozměry, breakpoint nahoře i dole, sticky a patička jednou, odložené obrázky, zdrojová karta beze změny",
+   "profiles": {
+    "desktop": {
+     "size": [
+      1440,
+      7168
+     ],
+     "bytes": 229770,
+     "durationMs": 2278,
+     "measured": {
+      "innerWidth": 1440,
+      "innerHeight": 810,
+      "layoutWidth": 1440,
+      "dpr": 1,
+      "pageWidth": 1440,
+      "pageHeight": 7168,
+      "coarsePointer": false
+     }
+    },
+    "tablet": {
+     "size": [
+      768,
+      7168
+     ],
+     "bytes": 137621,
+     "durationMs": 2072,
+     "measured": {
+      "innerWidth": 768,
+      "innerHeight": 1024,
+      "layoutWidth": 768,
+      "dpr": 1,
+      "pageWidth": 768,
+      "pageHeight": 7168,
+      "coarsePointer": true
+     }
+    },
+    "mobile": {
+     "size": [
+      390,
+      7168
+     ],
+     "bytes": 84059,
+     "durationMs": 2116,
+     "measured": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "layoutWidth": 390,
+      "dpr": 1,
+      "pageWidth": 390,
+      "pageHeight": 7168,
+      "coarsePointer": true
+     }
+    }
+   },
+   "stateBytes": 42617,
+   "result": "PASS",
+   "ms": 8089
+  },
+  {
+   "id": "P02",
+   "what": "dlouhá stránka 28 000 px: žádné opakování ani posun na švech",
+   "mobile": 321660,
+   "ms": 10094,
+   "result": "PASS"
+  },
+  {
+   "id": "P03",
+   "what": "příliš dlouhá a nekonečná stránka: označený částečný výsledek",
+   "obri": [
+    30000,
+    4412
+   ],
+   "nekonecna": [
+    30000,
+    3973
+   ],
+   "result": "PASS",
+   "ms": 14282
+  },
+  {
+   "id": "P04",
+   "what": "stránka bez viewportu, s přesahem a kratší než okno",
+   "result": "PASS",
+   "ms": 5937
+  },
+  {
+   "id": "P05",
+   "what": "nové načtení vede jinam nebo selže: důvod, žádný snímek",
+   "result": "PASS",
+   "ms": 3109
+  },
+  {
+   "id": "P06",
+   "what": "zrušení, opakování jednoho profilu, zavřená dočasná karta",
+   "result": "PASS",
+   "ms": 14256
+  },
+  {
+   "id": "P07",
+   "what": "navigace zdroje během snímání i po něm výsledek zahodí",
+   "result": "PASS",
+   "ms": 12144
+  },
+  {
+   "id": "P08",
+   "what": "zavření panelu během snímání zavře i dočasnou kartu",
+   "result": "PASS",
+   "ms": 8138
+  },
+  {
+   "id": "P09",
+   "what": "uživatel přejde jinam a má zvětšený web: fokus ani zoom se nezmění, snímek má přesnou šířku",
+   "result": "PASS",
+   "ms": 5234
   },
   {
    "id": "P12",
    "what": "opakování: karty, paměť a posluchači nerostou",
    "afterOneTrio": {
-    "kib": 2912,
+    "kib": 2522,
     "listeners": 27
    },
    "afterFiveTrios": {
-    "kib": 2920,
+    "kib": 2533,
     "listeners": 27
    },
    "result": "PASS",
-   "ms": 23731
+   "ms": 34608
   }
  ],
- "zipSha256": "7871d0f3d5e9904b82271e91ed338db33478a4e19b24112b2bf5832e164a0fcc",
+ "zipSha256": "cb830aeb4ea3ea00b46e92c5fb3099d6982d8f27e27695092c7de7b0e664cef3",
  "files": {
   "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
   "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
   "index.html": "11d8b71e8229cb16f2dc77626dfdefc3a18662006c7b86d96ca6c99026b8448a",
-  "inspector.js": "bbaa5e49424f71d4179f189e6a26741666361935a199737c1d274ab77d954f63",
+  "inspector.js": "eba63286edbb2c736cd3b5f7a7bbf3058871dea67c45de4c986895c3a6298352",
   "manifest.json": "84037895457797beffb2fb6e53642dddc2d3af8f6ec334e8458d17a316a18e75",
   "signals.js": "b6a8d668e8cc10d83f3087af5bc6db6b25b65dd193b446cac0b588f64e53ad3a",
   "ui.js": "244688196e39469bac93c8a3eb5c777b23387b84906f57249d373c94f0c2cb94",
@@ -212,5 +272,6 @@
   "system": "linux x64",
   "node": "v22.24.0"
  },
- "code": 1
+ "code": 0,
+ "note": "Čtyři souběžné běhy téhož ZIPu, sloučené do jednoho záznamu."
 }

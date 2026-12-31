@@ -52,6 +52,9 @@ async function start() {
   } catch (error) {
     throw new Environment("Extensions.loadUnpacked: " + error.message.split("\n")[0]);
   }
+  // A click right after the installation is lost until the worker ran for the first time.
+  if (!context.serviceWorkers().length) await context.waitForEvent("serviceworker", { timeout: 10000 }).catch(() => {});
+  await pause(300);
   evidence.environment = { distribution: execFileSync(path, ["--version"], { encoding: "utf8" }).trim(), version: context.browser().version(), headless: args.headless, system: `${process.platform} ${process.arch}`, node: process.version };
 }
 async function open(path, search = "") {
