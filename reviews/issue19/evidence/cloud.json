@@ -1,0 +1,12 @@
+{
+  "start": "2026-12-31T10:24:54.152Z",
+  "browser": "159.0.8154.112",
+  "exit": 3,
+  "attempts": 48,
+  "failures": [
+    {
+      "reason": "net::ERR_TUNNEL_CONNECTION_FAILED",
+      "total": 48
+    }
+  ]
+}

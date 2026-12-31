@@ -1,0 +1,48 @@
+{
+ "from": "extension-core",
+ "checks": [
+  {
+   "id": "K90",
+   "what": "https://www.o2.cz/osobni/oneplay",
+   "result": "ENVIRONMENT",
+   "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.o2.cz/osobni/oneplay"
+  },
+  {
+   "id": "K90",
+   "what": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+   "result": "ENVIRONMENT",
+   "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.o2.cz/osobni/volani/mobilni-tarify"
+  },
+  {
+   "id": "K90",
+   "what": "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365",
+   "result": "ENVIRONMENT",
+   "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.o2.cz/podnikatele-a-firmy/cloud/office-365"
+  },
+  {
+   "id": "K90",
+   "what": "https://www.o2.cz/osobni/oneplay/smart-tv",
+   "result": "ENVIRONMENT",
+   "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.o2.cz/osobni/oneplay/smart-tv"
+  }
+ ],
+ "files": {
+  "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
+  "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+  "index.html": "677338b6e25373668eb43736aa918eea6cdb53186699e8374c065cb6b3e52ecc",
+  "inspector.js": "a57e1777e339c5db49fb0402ffa8eb6236620c500f388f763bb570095654d04d",
+  "manifest.json": "65725bff8bd2d54d5f0be9ad8e1921ebc6fab34dbb422d48589d145f7fa2da08",
+  "ui.js": "f94c883c6b74a5f557a16850f2e4993480a4d34af615dcc5c499f7427b34d7d2",
+  "watch.js": "e904dc928377b78435015627c7aa40bbb57f96da09ff7022533e4ea059d46374",
+  "worker.js": "035dde5a2cc3f734e9f0af99dedfbeac095bd9c12892c0b59aa27b452885e1a7"
+ },
+ "environment": {
+  "distribution": "Google Chrome 159.0.8154.112",
+  "version": "159.0.8154.112",
+  "path": "/tmp/a11/chrome/opt/google/chrome/chrome",
+  "headless": true,
+  "system": "linux x64",
+  "node": "v24.22.3"
+ },
+ "code": 3
+}

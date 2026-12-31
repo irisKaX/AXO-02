@@ -1,0 +1,136 @@
+{
+  "origin": "tests/issue14/pages + tests/visible/sets; exclusions according to CANDIDATE-1.1.7-1.4.0.md, no source captures",
+  "byView": {
+    "desktop": {
+      "all": 153,
+      "withDeclaration": 90,
+      "open": 13,
+      "remainder": 77
+    },
+    "mobile": {
+      "all": 145,
+      "withDeclaration": 90,
+      "open": 13,
+      "remainder": 77
+    }
+  },
+  "ids": [
+    [
+      "mobilni-tarify.neo-10gb.akcni",
+      349,
+      349,
+      [
+        "desktop",
+        "mobile"
+      ]
+    ],
+    [
+      "office-365.1",
+      149,
+      132,
+      [
+        "desktop",
+        "mobile"
+      ]
+    ],
+    [
+      "office-365.2",
+      289,
+      263,
+      [
+        "desktop",
+        "mobile"
+      ]
+    ],
+    [
+      "office-365.3",
+      459,
+      414,
+      [
+        "desktop",
+        "mobile"
+      ]
+    ],
+    [
+      "smart-tv.9",
+      199,
+      199,
+      [
+        "desktop",
+        "mobile"
+      ]
+    ],
+    [
+      "smart-tv.10",
+      399,
+      399,
+      [
+        "desktop",
+        "mobile"
+      ]
+    ],
+    [
+      "smart-tv.11",
+      349,
+      349,
+      [
+        "desktop",
+        "mobile"
+      ]
+    ],
+    [
+      "smart-tv.12",
+      599,
+      599,
+      [
+        "desktop",
+        "mobile"
+      ]
+    ],
+    [
+      "smart-tv.13",
+      499,
+      499,
+      [
+        "desktop",
+        "mobile"
+      ]
+    ],
+    [
+      "smart-tv.14",
+      799,
+      799,
+      [
+        "desktop",
+        "mobile"
+      ]
+    ],
+    [
+      "smart-tv.15",
+      699,
+      699,
+      [
+        "desktop",
+        "mobile"
+      ]
+    ],
+    [
+      "copilot.2",
+      399,
+      395,
+      [
+        "desktop",
+        "mobile"
+      ]
+    ],
+    [
+      "copilot.3",
+      635,
+      635,
+      [
+        "desktop",
+        "mobile"
+      ]
+    ]
+  ]
+}
