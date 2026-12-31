@@ -31,13 +31,22 @@ export const notObserved = (reason = "NOT_OBSERVED") => ({
   state: { NOT_OBSERVED: "not-observed", CHECKING: "checking" }[reason] ?? "failed",
   reason, message: HEADERS[reason], checkedAt: null, status: null, redirected: null, url: null, robots: [], canonical: [],
 });
+/** A link may speak about another address than the one that was asked for (anchor in RFC 8288). */
+function about(anchor, url) {
+  if (anchor === null) return true;
+  try {
+    return new URL(anchor, url).href.split("#")[0] === new URL(url).href.split("#")[0];
+  } catch {
+    return false;
+  }
+}
 /** What a separate response said. `seal(address)` hides the sensitive parts of an address. */
 export function readHeaders({ status, redirected, url, robots, link, checkedAt }, seal) {
   return {
     state: "checked", reason: null, message: "Údaje pocházejí ze samostatného dotazu bez přihlášení, ne z původní odpovědi zobrazené stránky.",
     checkedAt, status, redirected, url: seal(url),
     robots: parseHeader(robots).map(({ content, ...row }, i) => ({ id: "header-robots:" + (i + 1), ...row })),
-    canonical: parseLinks(link).filter((l) => l.rel.includes("canonical")).map((l, i) => {
+    canonical: parseLinks(link).filter((l) => l.rel.includes("canonical") && about(l.anchor, url)).map((l, i) => {
       const { url: full, ...row } = readAddress(l.address, url, url);
       return { id: "header-canonical:" + (i + 1), ...row, url: full && seal(full) };
     }),

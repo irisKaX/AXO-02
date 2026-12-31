@@ -916,6 +916,8 @@
     return at < 0 ? [part.trim().toLowerCase(), null] : [part.slice(0, at).trim().toLowerCase(), part.slice(at + 1).trim()];
   };
   var known2 = (name) => PLAIN.has(name) || VALUED.has(name);
+  var DATE = /^(?:\d{4}-\d\d(?:-\d\d)?(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?\s*(?:Z|UTC|GMT|[+-]\d\d:?\d\d)?)?|(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?\d{1,2}[\s-](?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s-]\d{2,4}(?:\s+\d\d:\d\d(?::\d\d)?\s*(?:[a-z]{1,4}|[+-]\d{4})?)?)$/i;
+  var dateOf = (value) => DATE.test(value?.trim() ?? "") ? Date.parse(value) : NaN;
   function parseRules(content, now = Date.now()) {
     const rules = [];
     const parts = String(content ?? "").split(",");
@@ -923,10 +925,11 @@
       if (!parts[i].trim()) continue;
       let [name, value] = split(parts[i]);
       if (name === "unavailable_after") {
-        while (Number.isNaN(Date.parse(value)) && i + 1 < parts.length && !known2(split(parts[i + 1])[0])) value += "," + parts[++i];
-        const at = Date.parse(value);
-        rules.push({ name, state: Number.isNaN(at) ? "invalid" : "valid", until: Number.isNaN(at) ? null : new Date(at).toISOString(), expired: at <= now });
+        while (value && Number.isNaN(dateOf(value)) && i + 1 < parts.length && !known2(split(parts[i + 1])[0])) value += "," + parts[++i];
+        const at = dateOf(value);
+        rules.push({ name, state: Number.isNaN(at) ? "invalid" : "valid", until: Number.isNaN(at) ? null : new Date(at).toISOString(), expired: at <= now, ...Number.isNaN(at) ? { restrictive: true } : {} });
       } else if (known2(name) && VALUED.has(name) === (value !== null)) rules.push({ name, state: "valid" });
+      else if (/^unavailable.?after\b/i.test(name)) rules.push({ name: "unavailable_after", state: "invalid", restrictive: true });
       else rules.push({ name: known2(name) ? name : null, state: known2(name) ? "invalid" : "unknown", restrictive: /noindex|nofollow|\bnone\b/i.test(parts[i]) });
     }
     return rules;
@@ -934,17 +937,18 @@
   function readAddress(raw, base, current) {
     const none = { state: "empty", relative: null, url: null, differs: null };
     if (raw === null || !raw.trim()) return none;
-    let absolute = null, url;
+    let own = null, url = null;
     try {
-      absolute = new URL(raw.trim());
+      own = new URL(raw.trim());
     } catch {
     }
     try {
-      url = absolute ?? new URL(raw.trim(), base);
+      url = new URL(raw.trim(), base);
     } catch {
-      return { ...none, state: "invalid" };
+      url = own;
     }
-    const relative = !/^[a-z][a-z\d+.-]*:\/\//i.test(raw.trim()) && /^https?:$/.test(url.protocol);
+    if (!url) return { ...none, state: "invalid" };
+    const relative = /^https?:$/.test(url.protocol) && (!own || url.href !== own.href && !/^[a-z][a-z\d+.-]*:\/\//i.test(raw.trim()));
     if (!/^https?:$/.test(url.protocol) || !url.hostname) return { ...none, state: "invalid", relative };
     let differs = null;
     try {

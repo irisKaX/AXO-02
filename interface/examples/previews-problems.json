@@ -1475,7 +1475,7 @@
      "capturedAt": "2027-01-15T09:05:00.000Z",
      "durationMs": 4200,
      "load": "new-load",
-     "session": "browser-profile",
+     "session": "anonymous",
      "mode": {
       "mobile": true,
       "touch": true,

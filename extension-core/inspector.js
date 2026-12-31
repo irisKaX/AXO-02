@@ -511,9 +511,9 @@ function statedValidity(source) {
 }
 function withoutGifts(value2, price2) {
   if (typeof value2 !== "string") return value2;
-  const about3 = (text2) => [...clean(text2).matchAll(subjects)].map((m) => m.groups);
+  const about4 = (text2) => [...clean(text2).matchAll(subjects)].map((m) => m.groups);
   const remark = (text2) => {
-    const words3 = about3(text2);
+    const words3 = about4(text2);
     if (!words3.some((g) => g.gift)) return false;
     if (words3.some((g) => g.price) && !receiving.test(clean(text2))) return false;
     return ![...clean(text2).matchAll(amounts)].some(
@@ -1135,12 +1135,12 @@ function timing(ctx, offer, scopes, entities, aside) {
   );
   const limits = [];
   const claims = [];
-  const note = (l, about3, applied = true) => {
+  const note = (l, about4, applied = true) => {
     for (const interval of l.intervals ?? [l])
       for (const side of ["start", "end"]) {
         if (!interval[side]) continue;
         limits.push({
-          about: about3,
+          about: about4,
           edge: side,
           property: l.property ?? interval[side].property,
           original: interval[side].text,
@@ -1152,7 +1152,7 @@ function timing(ctx, offer, scopes, entities, aside) {
       }
     if (!l.start && !l.end)
       limits.push({
-        about: about3,
+        about: about4,
         property: l.property,
         original: l.text,
         normalized: null,
@@ -6459,12 +6459,12 @@ function surrounding(ctx, row) {
       continue;
     }
     const claims = claimsIn(line.text);
-    const about3 = claims.filter((c) => ownTime.has(c.about));
+    const about4 = claims.filter((c) => ownTime.has(c.about));
     if (!own.length) {
-      if (about3.length) {
+      if (about4.length) {
         const next = crossed && fresh.test(heading.text) && changeIn(line.text);
         if (crossed && !next || meanwhile.test(line.text)) return unproven;
-        own.push(...about3);
+        own.push(...about4);
       } else if (!crossed && isHeading(ctx, line) && (present2.test(line.text) || bygone.test(line.text))) {
         const day2 = changeAbove(lines, i);
         if (day2) return until2(day2);
@@ -6473,7 +6473,7 @@ function surrounding(ctx, row) {
       if (!crossed) others.push(...claims.filter((c) => !ownTime.has(c.about)));
     } else if (!question) {
       const has = (side) => own.some((c) => c.intervals.some((x) => x[side]));
-      for (const c of about3) {
+      for (const c of about4) {
         if (c.problem ? !has("start") : c.intervals.length === 1) {
           const [x] = c.intervals;
           const missing = ["start", "end"].every((side) => !x[side] || !has(side));
@@ -6506,11 +6506,11 @@ function below(ctx, lines, at, row, result) {
     if (priced(text2) || /[?:]$/u.test(text2) || isHeading(ctx, lines[i])) break;
     found.push(...claimsIn(text2).map((c) => ({ ...c, line: text2 })));
   }
-  const about3 = found.filter((c) => ownTime.has(c.about));
+  const about4 = found.filter((c) => ownTime.has(c.about));
   const next = i < lines.length && priced(lines[i].text);
-  if (about3.length) {
-    const start2 = about3.length === 1 && !about3[0].intervals[0].end && about3[0].intervals[0].start;
-    if (start2 && change2.test(about3[0].line)) return next ? result() : until2(start2);
+  if (about4.length) {
+    const start2 = about4.length === 1 && !about4[0].intervals[0].end && about4[0].intervals[0].start;
+    if (start2 && change2.test(about4[0].line)) return next ? result() : until2(start2);
     if (next) return unproven;
   }
   return result(next ? [] : found.map(({ line, ...c }) => c));
@@ -7272,8 +7272,8 @@ var unmatched = {
   NO_CONFIRMED_COUNTERPART: "Žádná deklarovaná nabídka nemá s kartou doloženou vazbu."
 };
 function amountVerdict(item, results) {
-  const about3 = item.comparisons.filter((c2) => c2.field === "price" || !c2.field);
-  const has = (status) => about3.find((c2) => c2.status === status);
+  const about4 = item.comparisons.filter((c2) => c2.field === "price" || !c2.field);
+  const has = (status) => about4.find((c2) => c2.status === status);
   if (!item.current)
     return { state: "not-compared", reasonCode: "NOT_CURRENT", explanation: unmatched.NOT_CURRENT };
   const c = has("FAIL") ?? has("PASS") ?? has("UNKNOWN") ?? has("INFO");
@@ -7581,7 +7581,9 @@ var PREVIEW_REASONS = {
   NO_ANALYSIS: "Snímky patří k analyzované stránce. Nejdřív spusťte analýzu.",
   SOURCE_CHANGED: "Zdrojová karta už ukazuje jinou stránku. Spusťte analýzu znovu.",
   ADDRESS_HIDDEN: "Adresa stránky obsahuje citlivý údaj, proto se znovu nenačítá.",
-  NOT_PUBLIC_PAGE: "Bez přihlášení se na adrese ukáže něco jiného, AXO proto stránku nesnímá.",
+  ANONYMOUS_NOT_ALLOWED: "Snímky vznikají v anonymním okně, aby v nich nebyl obsah vašeho účtu. V podrobnostech rozšíření AXO na chrome://extensions zapněte Povolit v anonymním režimu.",
+  ANONYMOUS_IN_USE: "Je otevřené jiné anonymní okno, ve kterém může být někdo přihlášený. Zavřete ho a pořiďte snímek znovu.",
+  NOT_ISOLATED: "Chrome stránku neotevřel odděleně od přihlášení, snímek proto nevznikl.",
   REDIRECTED_AWAY: "Adresa vede na stránku, kterou AXO nesnímá.",
   LOAD_FAILED: "Stránku se nepodařilo znovu načíst.",
   HTTP_ERROR: "Server vrátil místo stránky chybu.",
@@ -7626,7 +7628,7 @@ function initialPreviews(available = false) {
     profiles: Object.fromEntries(Object.keys(PROFILES).map((name) => [name, blank(name)]))
   };
 }
-function createPreviews({ chrome, source, anonymous, allowed, seal: seal2, changed, limits: own = {} }) {
+function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits: own = {} }) {
   const limits = { ...LIMITS, ...own };
   const available = !!chrome?.debugger;
   let now = initialPreviews(available), job = null, runs = 0, keeper = null;
@@ -7671,26 +7673,11 @@ function createPreviews({ chrome, source, anonymous, allowed, seal: seal2, chang
     if (job?.tabId) chrome.tabs.remove(job.tabId).catch(() => {
     });
   }
-  async function publicAddress(mine, address) {
-    if (mine.open?.asked === address) return mine.open.url;
-    const control2 = new AbortController();
-    const timer = setTimeout(() => control2.abort(), limits.loadMs);
-    mine.stop = () => control2.abort();
-    try {
-      const { status, url: url2 } = await anonymous(address, control2.signal);
-      if (status >= 400) throw new Stop("HTTP_ERROR");
-      if (!allowed(url2)) throw new Stop("NOT_PUBLIC_PAGE");
-      mine.open = { asked: address, url: bare2(url2) };
-      return mine.open.url;
-    } catch (error) {
-      if (mine.cancelled) throw new Stop("CANCELLED");
-      throw error instanceof Stop ? error : new Stop(control2.signal.aborted ? "TIMEOUT" : "NOT_PUBLIC_PAGE");
-    } finally {
-      clearTimeout(timer);
-      mine.stop = null;
-    }
+  async function isolated() {
+    if (!await chrome.extension.isAllowedIncognitoAccess()) throw new Stop("ANONYMOUS_NOT_ALLOWED");
+    if ((await chrome.windows.getAll()).some((w) => w.incognito)) throw new Stop("ANONYMOUS_IN_USE");
   }
-  async function shoot(name, mine, address, open, tab) {
+  async function shoot(name, mine, address) {
     const { width, height, mobile } = PROFILES[name];
     const started = Date.now();
     const found = [];
@@ -7738,7 +7725,6 @@ function createPreviews({ chrome, source, anonymous, allowed, seal: seal2, chang
       else if (method === "Page.frameNavigated" && !params.frame.parentId) {
         if (seen.loader && seen.fixed) return stop("NAVIGATED");
         if (params.frame.url !== "about:blank" && !allowed(params.frame.url)) return stop(params.frame.unreachableUrl ? "LOAD_FAILED" : "REDIRECTED_AWAY");
-        if (params.frame.url !== "about:blank" && !seen.first && bare2(seen.first = params.frame.url) !== open) return stop("NOT_PUBLIC_PAGE");
         Object.assign(seen, { loader: params.frame.loaderId, address: params.frame.url, loaded: false });
       } else if (method === "Page.navigatedWithinDocument" && params.frameId === seen.frame) {
         if (seen.fixed && bare2(params.url) !== bare2(seen.address)) return stop("NAVIGATED");
@@ -7750,11 +7736,25 @@ function createPreviews({ chrome, source, anonymous, allowed, seal: seal2, chang
       }
     };
     const onDetach = (from, reason) => from.tabId === target?.tabId && stop(reason === "target_closed" ? "TAB_CLOSED" : "DEBUGGER_DETACHED");
+    const others = /* @__PURE__ */ new Set();
+    const mixed = () => target && [...others].some((id) => id !== target.tabId) && stop("ANONYMOUS_IN_USE");
+    const onTab = (tab) => {
+      if (tab.incognito) others.add(tab.id);
+      mixed();
+    };
     try {
       step("opening", 0);
-      const fresh3 = await chrome.tabs.create({ url: "about:blank", active: false, windowId: tab.windowId, index: tab.index + 1 });
-      target = { tabId: mine.tabId = fresh3.id };
-      guard({ opened: fresh3.id });
+      chrome.tabs.onCreated.addListener(onTab);
+      await isolated();
+      alive();
+      const window = await chrome.windows.create({ incognito: true, focused: false, url: "about:blank", width: 480, height: 480 }).catch(() => null);
+      const fresh3 = window?.tabs?.[0];
+      if (fresh3) {
+        target = { tabId: mine.tabId = fresh3.id };
+        guard({ opened: fresh3.id });
+      }
+      if (!window?.incognito || !fresh3?.incognito) throw new Stop("NOT_ISOLATED");
+      mixed();
       alive();
       chrome.debugger.onEvent.addListener(onEvent);
       chrome.debugger.onDetach.addListener(onDetach);
@@ -7883,6 +7883,8 @@ function createPreviews({ chrome, source, anonymous, allowed, seal: seal2, chang
       if (after.pageHeight !== measured3.pageHeight) limit2("CONTENT_CHANGED");
       alive();
       if (!allowed(seen.address)) throw new Stop("REDIRECTED_AWAY");
+      const open = (await chrome.windows.getAll({ populate: true })).filter((w) => w.incognito).flatMap((w) => w.tabs);
+      if (open.some((t) => t.id !== target.tabId)) throw new Stop("ANONYMOUS_IN_USE");
       if (bare2(seen.address) !== bare2(address)) limit2("REDIRECTED");
       const picture = await join(parts, width, Math.min(width / measured3.layoutWidth, 1) * bottom, height);
       alive();
@@ -7900,13 +7902,14 @@ function createPreviews({ chrome, source, anonymous, allowed, seal: seal2, chang
           capturedAt: (/* @__PURE__ */ new Date()).toISOString(),
           durationMs: Date.now() - started,
           load: "new-load",
-          session: "browser-profile",
+          session: "anonymous",
           mode: { mobile, touch: measured3.touch, userAgent: "desktop" },
           measured: { innerWidth: measured3.innerWidth, innerHeight: measured3.innerHeight, layoutWidth: measured3.layoutWidth, dpr: measured3.dpr, pageWidth: measured3.pageWidth, pageHeight: measured3.pageHeight, coarsePointer: measured3.coarsePointer }
         }
       };
     } finally {
       mine.stop = null;
+      chrome.tabs.onCreated.removeListener(onTab);
       if (target) {
         chrome.debugger.onEvent.removeListener(onEvent);
         chrome.debugger.onDetach.removeListener(onDetach);
@@ -7972,11 +7975,9 @@ function createPreviews({ chrome, source, anonymous, allowed, seal: seal2, chang
         try {
           if (mine.cancelled) throw new Stop("CANCELLED");
           profile(name, { state: "running", step: "opening", progress: 0 });
-          const { address, snapshotId, tab } = await source();
+          const { address, snapshotId } = await source();
           if (now.snapshotId !== snapshotId) put({ ...now, snapshotId });
-          const open = await publicAddress(mine, address);
-          if (job !== mine) return;
-          const { picture, ...result } = await shoot(name, mine, address, open, tab);
+          const { picture, ...result } = await shoot(name, mine, address);
           if (job !== mine) return;
           const still = await source();
           if (job !== mine) return;
@@ -8113,6 +8114,8 @@ var split2 = (part2) => {
   return at < 0 ? [part2.trim().toLowerCase(), null] : [part2.slice(0, at).trim().toLowerCase(), part2.slice(at + 1).trim()];
 };
 var known2 = (name) => PLAIN.has(name) || VALUED.has(name);
+var DATE = /^(?:\d{4}-\d\d(?:-\d\d)?(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?\s*(?:Z|UTC|GMT|[+-]\d\d:?\d\d)?)?|(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?\d{1,2}[\s-](?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s-]\d{2,4}(?:\s+\d\d:\d\d(?::\d\d)?\s*(?:[a-z]{1,4}|[+-]\d{4})?)?)$/i;
+var dateOf = (value2) => DATE.test(value2?.trim() ?? "") ? Date.parse(value2) : NaN;
 function parseRules(content2, now = Date.now()) {
   const rules2 = [];
   const parts = String(content2 ?? "").split(",");
@@ -8120,28 +8123,27 @@ function parseRules(content2, now = Date.now()) {
     if (!parts[i].trim()) continue;
     let [name, value2] = split2(parts[i]);
     if (name === "unavailable_after") {
-      while (Number.isNaN(Date.parse(value2)) && i + 1 < parts.length && !known2(split2(parts[i + 1])[0])) value2 += "," + parts[++i];
-      const at = Date.parse(value2);
-      rules2.push({ name, state: Number.isNaN(at) ? "invalid" : "valid", until: Number.isNaN(at) ? null : new Date(at).toISOString(), expired: at <= now });
+      while (value2 && Number.isNaN(dateOf(value2)) && i + 1 < parts.length && !known2(split2(parts[i + 1])[0])) value2 += "," + parts[++i];
+      const at = dateOf(value2);
+      rules2.push({ name, state: Number.isNaN(at) ? "invalid" : "valid", until: Number.isNaN(at) ? null : new Date(at).toISOString(), expired: at <= now, ...Number.isNaN(at) ? { restrictive: true } : {} });
     } else if (known2(name) && VALUED.has(name) === (value2 !== null)) rules2.push({ name, state: "valid" });
+    else if (/^unavailable.?after\b/i.test(name)) rules2.push({ name: "unavailable_after", state: "invalid", restrictive: true });
     else rules2.push({ name: known2(name) ? name : null, state: known2(name) ? "invalid" : "unknown", restrictive: /noindex|nofollow|\bnone\b/i.test(parts[i]) });
   }
   return rules2;
 }
 function parseHeader(value2, now) {
   const out = [];
-  let agent = "robots", text2 = [], named2 = false, ambiguous = false;
-  const flush = () => text2.length && out.push({ agent, content: text2.join(","), rules: parseRules(text2.join(","), now), ambiguous });
+  let agent = "robots", text2 = [], named2 = false;
+  const limits = (r) => r.restrictive || r.expired || ["noindex", "none", "nofollow"].includes(r.name);
+  const flush = () => text2.length && out.push({ agent, content: text2.join(","), rules: parseRules(text2.join(","), now), ambiguous: named2 && parseRules(text2.slice(1).join(","), now).some(limits) });
   for (const part2 of String(value2 ?? "").split(",")) {
     if (!part2.trim()) continue;
     const [name, rest] = split2(part2);
     if (rest !== null && !known2(name) && /^[\w.*-]+$/.test(name)) {
       flush();
-      [agent, text2, named2, ambiguous] = [name === "*" ? "robots" : name, [rest], true, false];
-    } else {
-      if (named2 && ["noindex", "none", "nofollow"].includes(name)) ambiguous = true;
-      text2.push(part2);
-    }
+      [agent, text2, named2] = [name === "*" ? "robots" : name, [rest], true];
+    } else text2.push(part2);
   }
   flush();
   return out;
@@ -8152,13 +8154,14 @@ function effective(declarations, agent) {
   const expired = mine.filter((d) => d.rules.some((r) => r.expired));
   const noindex = [.../* @__PURE__ */ new Set([...having("noindex", "none"), ...expired])];
   const nofollow = having("nofollow", "none");
-  const unclear = mine.filter((d) => d.rules.some((r) => r.restrictive && r.state !== "valid"));
+  const unclear = mine.filter((d) => d.rules.some((r) => r.restrictive));
+  const unclearLinks = unclear.filter((d) => d.rules.some((r) => r.restrictive && r.name !== "unavailable_after"));
   const doubtful = declarations.filter((d) => d.ambiguous && d.agent !== "robots" && d.agent !== agent);
   return {
     agent,
     declared: mine.map((d) => d.id),
     index: noindex.length ? false : unclear.length || doubtful.length ? null : true,
-    follow: nofollow.length ? false : unclear.length || doubtful.length ? null : true,
+    follow: nofollow.length ? false : unclearLinks.length || doubtful.length ? null : true,
     byDefault: !mine.length,
     indexDecidedBy: (noindex.length ? noindex : having("index", "all")).map((d) => d.id),
     followDecidedBy: (nofollow.length ? nofollow : having("follow", "all")).map((d) => d.id),
@@ -8170,17 +8173,18 @@ function effective(declarations, agent) {
 function readAddress(raw, base, current) {
   const none = { state: "empty", relative: null, url: null, differs: null };
   if (raw === null || !raw.trim()) return none;
-  let absolute = null, url2;
+  let own = null, url2 = null;
   try {
-    absolute = new URL(raw.trim());
+    own = new URL(raw.trim());
   } catch {
   }
   try {
-    url2 = absolute ?? new URL(raw.trim(), base);
+    url2 = new URL(raw.trim(), base);
   } catch {
-    return { ...none, state: "invalid" };
+    url2 = own;
   }
-  const relative = !/^[a-z][a-z\d+.-]*:\/\//i.test(raw.trim()) && /^https?:$/.test(url2.protocol);
+  if (!url2) return { ...none, state: "invalid" };
+  const relative = /^https?:$/.test(url2.protocol) && (!own || url2.href !== own.href && !/^[a-z][a-z\d+.-]*:\/\//i.test(raw.trim()));
   if (!/^https?:$/.test(url2.protocol) || !url2.hostname) return { ...none, state: "invalid", relative };
   let differs = null;
   try {
@@ -8224,10 +8228,21 @@ function summarizeViewport(rows) {
   };
 }
 function parseLinks(value2) {
-  const out = [];
-  for (const [, address, rest] of String(value2 ?? "").matchAll(/<([^>]*)>((?:\s*;\s*[\w*-]+(?:\s*=\s*(?:"[^"]*"|[^\s;,"]*))?)*)/g)) {
-    const rel = /;\s*rel\s*=\s*(?:"([^"]*)"|([^\s;,"]*))/i.exec(rest);
-    out.push({ address, rel: (rel?.[1] ?? rel?.[2] ?? "").toLowerCase().split(/\s+/).filter(Boolean) });
+  const out = [], text2 = String(value2 ?? "");
+  const param = /\s*;\s*(?:([\w!#$&+.^`|~*-]+)(?:\s*=\s*(?:"((?:[^"\\]|\\.)*)"|([^\s;,"]*)))?)?/y;
+  const start2 = /\s*,?\s*<([^>]*)>/y;
+  for (let at = 0; at < text2.length; ) {
+    start2.lastIndex = at;
+    const link = start2.exec(text2);
+    if (!link) {
+      at++;
+      continue;
+    }
+    param.lastIndex = start2.lastIndex;
+    const params = {};
+    for (let m; m = param.exec(text2); at = param.lastIndex) if (m[1]) params[m[1].toLowerCase()] ??= m[2]?.replace(/\\(.)/g, "$1") ?? m[3] ?? "";
+    at = Math.max(at, start2.lastIndex);
+    out.push({ address: link[1], rel: (params.rel ?? "").toLowerCase().split(/\s+/).filter(Boolean), anchor: params.anchor ?? null });
   }
   return out;
 }
@@ -8300,6 +8315,14 @@ var notObserved = (reason = "NOT_OBSERVED") => ({
   robots: [],
   canonical: []
 });
+function about3(anchor, url2) {
+  if (anchor === null) return true;
+  try {
+    return new URL(anchor, url2).href.split("#")[0] === new URL(url2).href.split("#")[0];
+  } catch {
+    return false;
+  }
+}
 function readHeaders({ status, redirected, url: url2, robots, link, checkedAt }, seal2) {
   return {
     state: "checked",
@@ -8310,7 +8333,7 @@ function readHeaders({ status, redirected, url: url2, robots, link, checkedAt },
     redirected,
     url: seal2(url2),
     robots: parseHeader(robots).map(({ content: content2, ...row }, i) => ({ id: "header-robots:" + (i + 1), ...row })),
-    canonical: parseLinks(link).filter((l) => l.rel.includes("canonical")).map((l, i) => {
+    canonical: parseLinks(link).filter((l) => l.rel.includes("canonical") && about3(l.anchor, url2)).map((l, i) => {
       const { url: full, ...row } = readAddress(l.address, url2, url2);
       return { id: "header-canonical:" + (i + 1), ...row, url: full && seal2(full) };
     })
@@ -9380,13 +9403,7 @@ function createInspector({
     source: previewSource,
     allowed: supportedPage,
     limits: previewLimits,
-    changed: () => publish(last2),
-    async anonymous(address, signal) {
-      const { status, url: url2, body } = await fetch(address, { ...WITHOUT_COOKIES, signal });
-      body?.cancel().catch(() => {
-      });
-      return { status, url: url2 };
-    }
+    changed: () => publish(last2)
   });
   let state = makeState({ ...last2, previews: previews.get() });
   function publish(next) {
@@ -9646,7 +9663,7 @@ function createInspector({
     if (!supportedPage(tab.url)) refuseSource("SOURCE_CHANGED");
     if (seal(tab.url).includes(marker)) refuseSource("ADDRESS_HIDDEN");
     if (bare3(tab.url) !== bare3(own.source.url)) refuseSource("SOURCE_CHANGED");
-    return { address: bare3(tab.url), snapshotId: own.identity.snapshotId, tab };
+    return { address: bare3(tab.url), snapshotId: own.identity.snapshotId };
   }
   async function checkFreshness() {
     if (stopped || !held) return;

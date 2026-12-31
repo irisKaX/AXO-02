@@ -11,6 +11,11 @@ const split = (part) => {
 };
 const known = (name) => PLAIN.has(name) || VALUED.has(name);
 
+// Date.parse() takes nearly any text with a number for a date and mixes up days and
+// months. Only the forms that search engines name are a date: ISO 8601, RFC 822 and 850.
+const DATE = /^(?:\d{4}-\d\d(?:-\d\d)?(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?\s*(?:Z|UTC|GMT|[+-]\d\d:?\d\d)?)?|(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?\d{1,2}[\s-](?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s-]\d{2,4}(?:\s+\d\d:\d\d(?::\d\d)?\s*(?:[a-z]{1,4}|[+-]\d{4})?)?)$/i;
+const dateOf = (value) => (DATE.test(value?.trim() ?? "") ? Date.parse(value) : NaN);
+
 /** "NoIndex , nofollow" → rules in the order of the declaration. Unknown words are kept as unknown. */
 export function parseRules(content, now = Date.now()) {
   const rules = [];
@@ -20,10 +25,11 @@ export function parseRules(content, now = Date.now()) {
     let [name, value] = split(parts[i]);
     if (name === "unavailable_after") {
       // A date may contain a comma: "Friday, 25-Jun-27 15:00:00 GMT".
-      while (Number.isNaN(Date.parse(value)) && i + 1 < parts.length && !known(split(parts[i + 1])[0])) value += "," + parts[++i];
-      const at = Date.parse(value);
-      rules.push({ name, state: Number.isNaN(at) ? "invalid" : "valid", until: Number.isNaN(at) ? null : new Date(at).toISOString(), expired: at <= now });
+      while (value && Number.isNaN(dateOf(value)) && i + 1 < parts.length && !known(split(parts[i + 1])[0])) value += "," + parts[++i];
+      const at = dateOf(value);
+      rules.push({ name, state: Number.isNaN(at) ? "invalid" : "valid", until: Number.isNaN(at) ? null : new Date(at).toISOString(), expired: at <= now, ...(Number.isNaN(at) ? { restrictive: true } : {}) });
     } else if (known(name) && VALUED.has(name) === (value !== null)) rules.push({ name, state: "valid" });
+    else if (/^unavailable.?after\b/i.test(name)) rules.push({ name: "unavailable_after", state: "invalid", restrictive: true });
     // "noindex nofollow" or "noindex;": nobody can say how a robot reads it.
     else rules.push({ name: known(name) ? name : null, state: known(name) ? "invalid" : "unknown", restrictive: /noindex|nofollow|\bnone\b/i.test(parts[i]) });
   }
@@ -33,20 +39,19 @@ export function parseRules(content, now = Date.now()) {
 /** One X-Robots-Tag value, optionally with a robot in front: "googlebot: noindex, nofollow". */
 export function parseHeader(value, now) {
   const out = [];
-  let agent = "robots", text = [], named = false, ambiguous = false;
-  const flush = () => text.length && out.push({ agent, content: text.join(","), rules: parseRules(text.join(","), now), ambiguous });
+  let agent = "robots", text = [], named = false;
+  // fetch() joins several headers by a comma. What follows a named robot may belong to
+  // it or may have been a header of its own for all robots. That matters when it is, or
+  // may be, a prohibition.
+  const limits = (r) => r.restrictive || r.expired || ["noindex", "none", "nofollow"].includes(r.name);
+  const flush = () => text.length && out.push({ agent, content: text.join(","), rules: parseRules(text.join(","), now), ambiguous: named && parseRules(text.slice(1).join(","), now).some(limits) });
   for (const part of String(value ?? "").split(",")) {
     if (!part.trim()) continue;
     const [name, rest] = split(part);
     if (rest !== null && !known(name) && /^[\w.*-]+$/.test(name)) {
       flush();
-      [agent, text, named, ambiguous] = [name === "*" ? "robots" : name, [rest], true, false];
-    } else {
-      // fetch() joins several headers by a comma. What follows a named robot may
-      // belong to it or may have been a header of its own for all robots.
-      if (named && ["noindex", "none", "nofollow"].includes(name)) ambiguous = true;
-      text.push(part);
-    }
+      [agent, text, named] = [name === "*" ? "robots" : name, [rest], true];
+    } else text.push(part);
   }
   flush();
   return out;
@@ -59,14 +64,16 @@ export function effective(declarations, agent) {
   const expired = mine.filter((d) => d.rules.some((r) => r.expired));
   const noindex = [...new Set([...having("noindex", "none"), ...expired])];
   const nofollow = having("nofollow", "none");
-  const unclear = mine.filter((d) => d.rules.some((r) => r.restrictive && r.state !== "valid"));
+  // What cannot be read may be a prohibition. A date never says anything about links.
+  const unclear = mine.filter((d) => d.rules.some((r) => r.restrictive));
+  const unclearLinks = unclear.filter((d) => d.rules.some((r) => r.restrictive && r.name !== "unavailable_after"));
   // Only a named robot's own rules are in doubt for the others.
   const doubtful = declarations.filter((d) => d.ambiguous && d.agent !== "robots" && d.agent !== agent);
   return {
     agent,
     declared: mine.map((d) => d.id),
     index: noindex.length ? false : unclear.length || doubtful.length ? null : true,
-    follow: nofollow.length ? false : unclear.length || doubtful.length ? null : true,
+    follow: nofollow.length ? false : unclearLinks.length || doubtful.length ? null : true,
     byDefault: !mine.length,
     indexDecidedBy: (noindex.length ? noindex : having("index", "all")).map((d) => d.id),
     followDecidedBy: (nofollow.length ? nofollow : having("follow", "all")).map((d) => d.id),
@@ -80,17 +87,18 @@ export function effective(declarations, agent) {
 export function readAddress(raw, base, current) {
   const none = { state: "empty", relative: null, url: null, differs: null };
   if (raw === null || !raw.trim()) return none;
-  let absolute = null, url;
+  let own = null, url = null;
   try {
-    absolute = new URL(raw.trim());
+    own = new URL(raw.trim());
   } catch {}
+  // Always against the base: "https:/path" and "https:path" are relative on a page with https.
   try {
-    url = absolute ?? new URL(raw.trim(), base);
+    url = new URL(raw.trim(), base);
   } catch {
-    return { ...none, state: "invalid" };
+    url = own;
   }
-  // "https:/path" and "https:path" are taken as relative by a browser.
-  const relative = !/^[a-z][a-z\d+.-]*:\/\//i.test(raw.trim()) && /^https?:$/.test(url.protocol);
+  if (!url) return { ...none, state: "invalid" };
+  const relative = /^https?:$/.test(url.protocol) && (!own || (url.href !== own.href && !/^[a-z][a-z\d+.-]*:\/\//i.test(raw.trim())));
   if (!/^https?:$/.test(url.protocol) || !url.hostname) return { ...none, state: "invalid", relative };
   let differs = null;
   try {
@@ -164,12 +172,26 @@ export function summarizeViewport(rows) {
   };
 }
 
-/** Link: <https://…>; rel="canonical" */
+/**
+ * Link: <https://…>; rel="canonical". Parameters are read one by one, so that a text
+ * in quotes never looks like a parameter. Only the first rel counts (RFC 8288).
+ */
 export function parseLinks(value) {
-  const out = [];
-  for (const [, address, rest] of String(value ?? "").matchAll(/<([^>]*)>((?:\s*;\s*[\w*-]+(?:\s*=\s*(?:"[^"]*"|[^\s;,"]*))?)*)/g)) {
-    const rel = /;\s*rel\s*=\s*(?:"([^"]*)"|([^\s;,"]*))/i.exec(rest);
-    out.push({ address, rel: (rel?.[1] ?? rel?.[2] ?? "").toLowerCase().split(/\s+/).filter(Boolean) });
+  const out = [], text = String(value ?? "");
+  const param = /\s*;\s*(?:([\w!#$&+.^`|~*-]+)(?:\s*=\s*(?:"((?:[^"\\]|\\.)*)"|([^\s;,"]*)))?)?/y;
+  const start = /\s*,?\s*<([^>]*)>/y;
+  for (let at = 0; at < text.length; ) {
+    start.lastIndex = at;
+    const link = start.exec(text);
+    if (!link) {
+      at++;
+      continue;
+    }
+    param.lastIndex = start.lastIndex;
+    const params = {};
+    for (let m; (m = param.exec(text)); at = param.lastIndex) if (m[1]) params[m[1].toLowerCase()] ??= m[2]?.replace(/\\(.)/g, "$1") ?? m[3] ?? "";
+    at = Math.max(at, start.lastIndex);
+    out.push({ address: link[1], rel: (params.rel ?? "").toLowerCase().split(/\s+/).filter(Boolean), anchor: params.anchor ?? null });
   }
   return out;
 }

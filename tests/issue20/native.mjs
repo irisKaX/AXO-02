@@ -48,7 +48,7 @@ async function start() {
   });
   const cdp = await context.browser().newBrowserCDPSession();
   try {
-    ({ id } = await cdp.send("Extensions.loadUnpacked", { path: extension }));
+    ({ id } = await cdp.send("Extensions.loadUnpacked", { path: extension, enableInIncognito: full }));
   } catch (error) {
     throw new Environment("Extensions.loadUnpacked: " + error.message.split("\n")[0]);
   }
@@ -435,19 +435,82 @@ try {
     const p = (await panel.get()).previews.profiles.mobile;
     equal([p.state, p.run?.redirected, p.run?.redirects, p.run?.finalUrl, p.limits.map((l) => l.code)], ["ready", true, 1, "https://www.o2.cz/osobni/kratka", ["REDIRECTED"]], "přesměrování uvnitř webu");
   }, true);
-  await check("P13", "stránka jen pro přihlášené se nesnímá, i když ji tento prohlížeč ukáže", async () => {
+  await check("P13", "přihlášený obsah není na snímku: cookies, soubory ani úložiště (#23)", async () => {
+    const colors = async (panel) => (await pixels(panel, "mobile", [[380, 5], [50, 60], [50, 180], [50, 300], [50, 420], [50, 540]])).out;
     await context.addCookies([{ name: "clen", value: "1", url: "https://www.o2.cz/" }]);
     try {
-      for (const page of ["jen-prihlaseni", "jen-prihlaseni-jinde"]) {
-        const panel = await press(await open(page));
-        await panel.ready();
-        const count = await tabs(panel);
+      const tab = await open("ucet");
+      await tab.evaluate(async () => { localStorage.clen = "1"; await caches.open("clen"); await new Promise((r) => { indexedDB.open("clen").onsuccess = r; }); });
+      await tab.reload();
+      await pause(300);
+      const own = await tab.evaluate(() => [document.body, ...document.querySelectorAll("i")].map((e) => getComputedStyle(e).backgroundColor));
+      equal(own, Array(5).fill(`rgb(${COLORS.private.join(", ")})`), "zdrojová karta je přihlášená");
+      const panel = await press(tab);
+      await panel.ready();
+      const count = await tabs(panel), from = server.seen.length;
+      for (const time of ["poprvé", "podruhé"]) {
         await panel.shots("mobile");
         const p = (await panel.get()).previews.profiles.mobile;
-        equal([p.state, p.reason?.code, p.image, await tabs(panel)], ["error", "NOT_PUBLIC_PAGE", null, count], page);
+        equal([p.state, p.reason?.code ?? null], ["ready", null], time);
+        equal(await colors(panel), Array(6).fill(COLORS.public), "barvy " + time);
+        equal(p.run.session, "anonymous", "údaj o relaci");
       }
+      const asked = server.seen.slice(from).filter((r) => /o2\.cz/.test(r.host));
+      expect(asked.length >= 4 && asked.every((r) => !/clen/.test(r.headers.cookie ?? "")), "cookies v požadavcích " + asked.length);
+      equal([await tabs(panel), await tab.evaluate(() => [localStorage.clen, document.cookie.includes("clen")])], [count, ["1", true]], "úklid a relace uživatele");
+      for (const [page, state, code] of [["jen-prihlaseni", "ready", "REDIRECTED"], ["jen-prihlaseni-jinde", "error", "REDIRECTED_AWAY"]]) {
+        const other = await press(await open(page));
+        await other.ready();
+        await other.shots("mobile");
+        const p = (await other.get()).previews.profiles.mobile;
+        equal([p.state, p.reason?.code ?? p.limits[0]?.code], [state, code], page);
+      }
+      return { requests: asked.length };
     } finally {
       await context.clearCookies({ name: "clen" });
+    }
+  }, true);
+  await check("P14", "bez záruky oddělené relace se nic nenačte: cizí anonymní okno předem i během snímání, nepovolený režim (#23)", async () => {
+    const tab = await open("pomala");
+    const panel = await press(tab);
+    await panel.ready();
+    const count = await tabs(panel);
+    const anonymous = () => panel.evaluate(async () => (await chrome.windows.create({ incognito: true, focused: false, url: "about:blank" })).id);
+    const shut = (n) => panel.evaluate((n) => chrome.windows.remove(n), n);
+    const result = async () => { const p = (await panel.get()).previews.profiles.mobile; return [p.state, p.reason?.code, p.image]; };
+    const asked = () => server.seen.filter((r) => r.path === "/osobni/pomala").length;
+    let other = await anonymous();
+    const before = asked();
+    await panel.shots("mobile");
+    equal([await result(), asked()], [["error", "ANONYMOUS_IN_USE", null], before], "okno předem");
+    await shut(other);
+    await pause(300);
+    await panel.evaluate(() => void api.capture("mobile"));
+    await panel.until((s) => s.previews.profiles.mobile.step === "loading", "načítání");
+    other = await anonymous();
+    await panel.until(ended, "ukončení");
+    equal(await result(), ["error", "ANONYMOUS_IN_USE", null], "okno během snímání");
+    equal(await tabs(panel), count + 1, "cizí okno zůstalo, naše ne");
+    await shut(other);
+    await panel.lawful();
+    // The consent is taken back: Chrome loads the extension again without it.
+    const cdp = await context.browser().newBrowserCDPSession();
+    const load = async (enableInIncognito) => { await cdp.send("Extensions.loadUnpacked", { path: join(folder, "extension"), enableInIncognito }); await pause(1200); };
+    await load(false);
+    try {
+      const without = await press(await open("kratka"));
+      await without.ready();
+      const from = server.seen.length;
+      await without.shots();
+      const s = await without.get();
+      equal(Object.values(s.previews.profiles).map((p) => [p.reason?.code, p.image]), Array(3).fill(["ANONYMOUS_NOT_ALLOWED", null]), "nepovolený režim");
+      equal([server.seen.slice(from).filter((r) => r.host === "www.o2.cz").length, s.display], [0, "current"], "požadavky a analýza");
+      await without.click("#all");
+      await without.waitForSelector('[data-profile="mobile"][data-state="error"]', { timeout: 10000 });
+      expect(/Povolit v anonymním režimu/.test(await without.textContent("body")), "návod v panelu");
+      await without.lawful();
+    } finally {
+      await load(true);
     }
   }, true);
   await check("P06", "zrušení, opakování jednoho profilu, zavřená dočasná karta", async () => {

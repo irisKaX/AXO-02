@@ -3154,7 +3154,7 @@
     },
     "restrictive": {
      "type": "boolean",
-     "description": "Nejasný zápis obsahuje slovo noindex, nofollow nebo none."
+     "description": "Nejasný zápis může být zákaz: slovo noindex, nofollow, none nebo nečitelný termín unavailable_after."
     },
     "until": {
      "type": [
@@ -3569,7 +3569,9 @@
         "NO_ANALYSIS",
         "SOURCE_CHANGED",
         "ADDRESS_HIDDEN",
-        "NOT_PUBLIC_PAGE",
+        "ANONYMOUS_NOT_ALLOWED",
+        "ANONYMOUS_IN_USE",
+        "NOT_ISOLATED",
         "REDIRECTED_AWAY",
         "LOAD_FAILED",
         "HTTP_ERROR",
@@ -3703,7 +3705,7 @@
         },
         "session": {
          "enum": [
-          "browser-profile"
+          "anonymous"
          ],
          "description": "Načteno s cookies tohoto prohlížeče."
         },

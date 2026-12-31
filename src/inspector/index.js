@@ -57,11 +57,6 @@ export function createInspector({
   const previews = createPreviews({
     chrome, seal, source: previewSource, allowed: supportedPage, limits: previewLimits,
     changed: () => publish(last),
-    async anonymous(address, signal) {
-      const { status, url, body } = await fetch(address, { ...WITHOUT_COOKIES, signal });
-      body?.cancel().catch(() => {});
-      return { status, url };
-    },
   });
   let state = makeState({ ...last, previews: previews.get() });
 
@@ -346,7 +341,7 @@ export function createInspector({
     if (!supportedPage(tab.url)) refuseSource("SOURCE_CHANGED");
     if (seal(tab.url).includes(marker)) refuseSource("ADDRESS_HIDDEN");
     if (bare(tab.url) !== bare(own.source.url)) refuseSource("SOURCE_CHANGED");
-    return { address: bare(tab.url), snapshotId: own.identity.snapshotId, tab };
+    return { address: bare(tab.url), snapshotId: own.identity.snapshotId };
   }
 
   async function checkFreshness() {

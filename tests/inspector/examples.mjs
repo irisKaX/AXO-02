@@ -78,7 +78,7 @@ export async function make() {
     const url = (data) => "data:image/png;base64," + data.toString("base64");
     return {
       ...start.profiles[name], state: "ready",
-      run: { requestedUrl: open.source.url, finalUrl: open.source.url, redirected: false, redirects: 0, status: 200, startedAt: TIME, capturedAt: later, durationMs: 4200, load: "new-load", session: "browser-profile", mode: { mobile: touch, touch, userAgent: "desktop" }, measured: { innerWidth: width, innerHeight: seen, layoutWidth: width, dpr: 1, pageWidth: width, pageHeight: height, coarsePointer: touch } },
+      run: { requestedUrl: open.source.url, finalUrl: open.source.url, redirected: false, redirects: 0, status: 200, startedAt: TIME, capturedAt: later, durationMs: 4200, load: "new-load", session: "anonymous", mode: { mobile: touch, touch, userAgent: "desktop" }, measured: { innerWidth: width, innerHeight: seen, layoutWidth: width, dpr: 1, pageWidth: width, pageHeight: height, coarsePointer: touch } },
       image: { url: url(png), type: "image/png", bytes: png.length, width, height, complete: true, pageHeightCssPx: height, capturedHeightCssPx: height, thumbnail: { url: url(image(...small, color)), width: small[0], height: small[1] } },
       ...more,
     };

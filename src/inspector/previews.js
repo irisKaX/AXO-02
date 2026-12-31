@@ -1,6 +1,7 @@
 // Pictures of the whole source page as a new load of its public address looks in
 // three widths. Chrome itself lays the page out for every width in a temporary
-// background tab. Needs the `debugger` permission: without it every call says so.
+// anonymous window in the background, apart from the session of the user. Needs the
+// `debugger` permission and the user's consent with anonymous windows.
 // The source tab is never touched, the focus never moved, nothing is stored.
 export const PROFILES = {
   desktop: { width: 1440, height: 810, mobile: false },
@@ -12,7 +13,9 @@ export const PREVIEW_REASONS = {
   NO_ANALYSIS: "Snímky patří k analyzované stránce. Nejdřív spusťte analýzu.",
   SOURCE_CHANGED: "Zdrojová karta už ukazuje jinou stránku. Spusťte analýzu znovu.",
   ADDRESS_HIDDEN: "Adresa stránky obsahuje citlivý údaj, proto se znovu nenačítá.",
-  NOT_PUBLIC_PAGE: "Bez přihlášení se na adrese ukáže něco jiného, AXO proto stránku nesnímá.",
+  ANONYMOUS_NOT_ALLOWED: "Snímky vznikají v anonymním okně, aby v nich nebyl obsah vašeho účtu. V podrobnostech rozšíření AXO na chrome://extensions zapněte Povolit v anonymním režimu.",
+  ANONYMOUS_IN_USE: "Je otevřené jiné anonymní okno, ve kterém může být někdo přihlášený. Zavřete ho a pořiďte snímek znovu.",
+  NOT_ISOLATED: "Chrome stránku neotevřel odděleně od přihlášení, snímek proto nevznikl.",
   REDIRECTED_AWAY: "Adresa vede na stránku, kterou AXO nesnímá.",
   LOAD_FAILED: "Stránku se nepodařilo znovu načíst.",
   HTTP_ERROR: "Server vrátil místo stránky chybu.",
@@ -59,11 +62,10 @@ export function initialPreviews(available = false) {
 }
 
 /**
- * source(): { address, snapshotId, tab } of the analyzed page as it is now, or throws a code.
- * anonymous(address, signal): where the address leads without cookies, { status, url }.
+ * source(): { address, snapshotId } of the analyzed page as it is now, or throws a code.
  * allowed(address), seal(address): the rules of the inspector. changed(previews): publish.
  */
-export function createPreviews({ chrome, source, anonymous, allowed, seal, changed, limits: own = {} }) {
+export function createPreviews({ chrome, source, allowed, seal, changed, limits: own = {} }) {
   const limits = { ...LIMITS, ...own };
   const available = !!chrome?.debugger;
   let now = initialPreviews(available), job = null, runs = 0, keeper = null;
@@ -111,30 +113,20 @@ export function createPreviews({ chrome, source, anonymous, allowed, seal, chang
     if (job?.tabId) chrome.tabs.remove(job.tabId).catch(() => {});
   }
 
-  /** Only what anybody can open is ever loaded for a picture. Asked once for all profiles. */
-  async function publicAddress(mine, address) {
-    if (mine.open?.asked === address) return mine.open.url;
-    const control = new AbortController();
-    const timer = setTimeout(() => control.abort(), limits.loadMs);
-    mine.stop = () => control.abort();
-    try {
-      const { status, url } = await anonymous(address, control.signal);
-      if (status >= 400) throw new Stop("HTTP_ERROR");
-      if (!allowed(url)) throw new Stop("NOT_PUBLIC_PAGE");
-      mine.open = { asked: address, url: bare(url) };
-      return mine.open.url;
-    } catch (error) {
-      if (mine.cancelled) throw new Stop("CANCELLED");
-      // A way to another web without cookies ends here as well: such an answer cannot be read.
-      throw error instanceof Stop ? error : new Stop(control.signal.aborted ? "TIMEOUT" : "NOT_PUBLIC_PAGE");
-    } finally {
-      clearTimeout(timer);
-      mine.stop = null;
-    }
+  /**
+   * The session of a user must never get into a picture. A comparison of addresses or
+   * answers proves nothing about that, so the page is only ever loaded in an anonymous
+   * window that has no other: Chrome gives it empty cookies and storages of its own and
+   * throws them away with it. Where this cannot be had, there is no picture.
+   */
+  async function isolated() {
+    if (!(await chrome.extension.isAllowedIncognitoAccess())) throw new Stop("ANONYMOUS_NOT_ALLOWED");
+    // All anonymous windows share one session and somebody may be signed in there.
+    if ((await chrome.windows.getAll()).some((w) => w.incognito)) throw new Stop("ANONYMOUS_IN_USE");
   }
 
   /** One profile in one temporary tab. Always cleans up after itself. */
-  async function shoot(name, mine, address, open, tab) {
+  async function shoot(name, mine, address) {
     const { width, height, mobile } = PROFILES[name];
     const started = Date.now();
     const found = [];
@@ -184,8 +176,6 @@ export function createPreviews({ chrome, source, anonymous, allowed, seal, chang
         // Before anything is drawn: a page we must not read is left at once.
         if (seen.loader && seen.fixed) return stop("NAVIGATED");
         if (params.frame.url !== "about:blank" && !allowed(params.frame.url)) return stop(params.frame.unreachableUrl ? "LOAD_FAILED" : "REDIRECTED_AWAY");
-        // The server took this browser somewhere else than a visitor without cookies.
-        if (params.frame.url !== "about:blank" && !seen.first && bare((seen.first = params.frame.url)) !== open) return stop("NOT_PUBLIC_PAGE");
         Object.assign(seen, { loader: params.frame.loaderId, address: params.frame.url, loaded: false });
       } else if (method === "Page.navigatedWithinDocument" && params.frameId === seen.frame) {
         if (seen.fixed && bare(params.url) !== bare(seen.address)) return stop("NAVIGATED");
@@ -198,11 +188,27 @@ export function createPreviews({ chrome, source, anonymous, allowed, seal, chang
     };
     const onDetach = (from, reason) => from.tabId === target?.tabId && stop(reason === "target_closed" ? "TAB_CLOSED" : "DEBUGGER_DETACHED");
 
+    // Another anonymous tab shares the session of ours from the moment it opens.
+    const others = new Set();
+    const mixed = () => target && [...others].some((id) => id !== target.tabId) && stop("ANONYMOUS_IN_USE");
+    const onTab = (tab) => {
+      if (tab.incognito) others.add(tab.id);
+      mixed();
+    };
+
     try {
       step("opening", 0);
-      const fresh = await chrome.tabs.create({ url: "about:blank", active: false, windowId: tab.windowId, index: tab.index + 1 });
-      target = { tabId: (mine.tabId = fresh.id) };
-      guard({ opened: fresh.id });
+      chrome.tabs.onCreated.addListener(onTab);
+      await isolated();
+      alive();
+      const window = await chrome.windows.create({ incognito: true, focused: false, url: "about:blank", width: 480, height: 480 }).catch(() => null);
+      const fresh = window?.tabs?.[0];
+      if (fresh) {
+        target = { tabId: (mine.tabId = fresh.id) };
+        guard({ opened: fresh.id });
+      }
+      if (!window?.incognito || !fresh?.incognito) throw new Stop("NOT_ISOLATED");
+      mixed();
       alive();
       chrome.debugger.onEvent.addListener(onEvent);
       chrome.debugger.onDetach.addListener(onDetach);
@@ -327,6 +333,8 @@ export function createPreviews({ chrome, source, anonymous, allowed, seal, chang
       if (after.pageHeight !== measured.pageHeight) limit("CONTENT_CHANGED");
       alive();
       if (!allowed(seen.address)) throw new Stop("REDIRECTED_AWAY");
+      const open = (await chrome.windows.getAll({ populate: true })).filter((w) => w.incognito).flatMap((w) => w.tabs);
+      if (open.some((t) => t.id !== target.tabId)) throw new Stop("ANONYMOUS_IN_USE");
       if (bare(seen.address) !== bare(address)) limit("REDIRECTED");
       const picture = await join(parts, width, Math.min(width / measured.layoutWidth, 1) * bottom, height);
       alive();
@@ -337,13 +345,14 @@ export function createPreviews({ chrome, source, anonymous, allowed, seal, chang
         run: {
           requestedUrl: seal(address), finalUrl: seal(seen.address), redirected: bare(seen.address) !== bare(address), redirects: seen.redirects, status: seen.status,
           startedAt: new Date(started).toISOString(), capturedAt: new Date().toISOString(), durationMs: Date.now() - started,
-          load: "new-load", session: "browser-profile",
+          load: "new-load", session: "anonymous",
           mode: { mobile, touch: measured.touch, userAgent: "desktop" },
           measured: { innerWidth: measured.innerWidth, innerHeight: measured.innerHeight, layoutWidth: measured.layoutWidth, dpr: measured.dpr, pageWidth: measured.pageWidth, pageHeight: measured.pageHeight, coarsePointer: measured.coarsePointer },
         },
       };
     } finally {
       mine.stop = null;
+      chrome.tabs.onCreated.removeListener(onTab);
       if (target) {
         chrome.debugger.onEvent.removeListener(onEvent);
         chrome.debugger.onDetach.removeListener(onDetach);
@@ -411,11 +420,9 @@ export function createPreviews({ chrome, source, anonymous, allowed, seal, chang
         try {
           if (mine.cancelled) throw new Stop("CANCELLED");
           profile(name, { state: "running", step: "opening", progress: 0 });
-          const { address, snapshotId, tab } = await source();
+          const { address, snapshotId } = await source();
           if (now.snapshotId !== snapshotId) put({ ...now, snapshotId });
-          const open = await publicAddress(mine, address);
-          if (job !== mine) return;
-          const { picture, ...result } = await shoot(name, mine, address, open, tab);
+          const { picture, ...result } = await shoot(name, mine, address);
           if (job !== mine) return;
           // The page may have gone on while its picture was being made.
           const still = await source();

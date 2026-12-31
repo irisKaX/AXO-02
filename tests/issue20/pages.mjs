@@ -30,7 +30,7 @@ const images = doc(
 );
 
 // Colours that a picture is read by. Every width has its own bar on the top and at the end.
-export const COLORS = { desktop: [200, 0, 0], tablet: [0, 150, 0], mobile: [0, 0, 200], sticky: [255, 0, 255], fixed: [0, 255, 255], lazy: [255, 128, 0], font: null };
+export const COLORS = { desktop: [200, 0, 0], tablet: [0, 150, 0], mobile: [0, 0, 200], sticky: [255, 0, 255], fixed: [0, 255, 255], lazy: [255, 128, 0], private: [233, 46, 74], public: [31, 77, 215], font: null };
 const rgb = (c) => `rgb(${c})`;
 const long = (blocks = 14) => doc(
   VIEW + `<style>body{margin:0}#top,#end{height:60px;background:${rgb(COLORS.desktop)}}@media(max-width:1000px){#top,#end{background:${rgb(COLORS.tablet)}}}@media(max-width:500px){#top,#end{background:${rgb(COLORS.mobile)}}}
@@ -70,10 +70,19 @@ export function web() {
       "/osobni/hlavicky": () => ({ body: doc("", "<h1>Hlavičky</h1>"), headers: { "x-robots-tag": ["googlebot: nofollow", "noindex"], link: '<https://www.o2.cz/osobni/z-hlavicky>; rel="canonical"', "set-cookie": "relace=1; Path=/" } }),
       "/osobni/bez-hlavicek": () => ({ body: doc("", "<h1>Bez hlaviček</h1>") }),
       "/osobni/dvojce": () => { const n = turn("dvojce"); return { headers: { "cache-control": "no-store" }, body: doc(`<link rel=canonical href="/osobni/dvojce-${n}">`, `<h1>Dvojče ${n}</h1><img src="/i/${n % 2 ? "jedna" : "dve"}.png" alt="">`) }; },
-      "/osobni/podruhe-ven": () => (turn("ven") <= 2 ? { headers: { "cache-control": "no-store" }, body: doc("", "<h1>Poprvé</h1>") } : { status: 302, headers: { location: "https://www.example.com/jinam", "cache-control": "no-store" } }),
-      "/osobni/podruhe-skriptem": () => ({ headers: { "cache-control": "no-store" }, body: doc("", "<h1>Skript</h1>" + (turn("skript") <= 2 ? "" : "<script>setTimeout(()=>location.replace('https://www.example.com/jinam'),50)</script>")) }),
+      "/osobni/podruhe-ven": () => (turn("ven") === 1 ? { headers: { "cache-control": "no-store" }, body: doc("", "<h1>Poprvé</h1>") } : { status: 302, headers: { location: "https://www.example.com/jinam", "cache-control": "no-store" } }),
+      "/osobni/podruhe-skriptem": () => ({ headers: { "cache-control": "no-store" }, body: doc("", "<h1>Skript</h1>" + (turn("skript") === 1 ? "" : "<script>setTimeout(()=>location.replace('https://www.example.com/jinam'),50)</script>")) }),
       "/osobni/podruhe-chyba": () => ({ headers: { "cache-control": "no-store" }, status: turn("chyba") === 1 ? 200 : 503, body: doc("", "<h1>Chyba</h1>") }),
       "/osobni/podruhe-jinde": () => (turn("jinde") === 1 ? { headers: { "cache-control": "no-store" }, body: doc("", "<h1>Poprvé</h1>") } : { status: 302, headers: { location: "/osobni/kratka", "cache-control": "no-store" } }),
+      // One address, always 200: signed in it is a private page, by the server, a file or any storage of the browser.
+      "/osobni/ucet": () => ({ headers: { "cache-control": "private, no-store", vary: "Cookie" }, body: doc(VIEW + `<style>body{margin:0;background:rgb(${/clen=1/.test(headers.cookie ?? "") ? COLORS.private : COLORS.public})}i,img{display:block;width:100px;height:100px;margin-top:20px;background:rgb(${COLORS.public})}</style>`, `<img src="/i/ucet.png" alt=""><i id=local></i><i id=cache></i><i id=db></i><i id=js></i><script>
+        const red = (id) => document.getElementById(id).style.background = "rgb(${COLORS.private})";
+        if (localStorage.clen) red("local");
+        if (/clen/.test(document.cookie)) red("js");
+        caches.has("clen").then((x) => x && red("cache"));
+        indexedDB.databases().then((l) => l.some((d) => d.name === "clen") && red("db"));
+      </script>`) }),
+      "/i/ucet.png": () => ({ ...png(0, /clen=1/.test(headers.cookie ?? "") ? COLORS.private : COLORS.public), headers: { "content-type": "image/png", "cache-control": "private, max-age=600" } }),
       // Only a signed-in visitor sees the page, the others are sent to the form of the same web.
       "/osobni/jen-prihlaseni": () => (/clen=1/.test(headers.cookie ?? "") ? { headers: { "cache-control": "no-store" }, body: doc("", "<h1>Soukromé</h1>") } : { status: 302, headers: { location: "/osobni/kratka", "cache-control": "no-store" } }),
       "/osobni/jen-prihlaseni-jinde": () => (/clen=1/.test(headers.cookie ?? "") ? { headers: { "cache-control": "no-store" }, body: doc("", "<h1>Soukromé</h1>") } : { status: 302, headers: { location: "https://www.example.com/prihlaseni", "cache-control": "no-store" } }),

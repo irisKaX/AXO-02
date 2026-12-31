@@ -10,15 +10,17 @@ test("velikost: desítkové jednotky, neznámé není nula", () => {
   for (const [bytes, text] of [[null, "Nezjištěno"], [undefined, "Nezjištěno"], [999, "999 B"], [1000, "1 kB"], [12345, "12,3 kB"], [143992, "144 kB"], [999499, "999 kB"], [999500, "1 MB"], [1234567, "1,23 MB"]]) assert.equal(plain(bytes), text);
 });
 const event = () => { const set = new Set(); return { addListener: (f) => set.add(f), removeListener: (f) => set.delete(f), fire: (...a) => [...set].forEach((f) => f(...a)), size: () => set.size }; };
-function world({ attach = async () => {}, send = () => new Promise(() => {}) } = {}) {
-  const w = { removed: [], states: [] };
+function world({ attach = async () => {}, send = () => new Promise(() => {}), allowed = true, windows = [], incognito = true } = {}) {
+  const w = { removed: [], states: [], opened: 0 };
   w.chrome = {
     runtime: { connect: () => ({ onDisconnect: event(), postMessage() {}, disconnect() {} }) },
-    tabs: { create: async () => ({ id: 9 }), remove: async (id) => void w.removed.push(id) },
+    extension: { isAllowedIncognitoAccess: async () => allowed },
+    windows: { getAll: async () => windows, create: async () => (w.opened++, { incognito, tabs: [{ id: 9, incognito }] }) },
+    tabs: { onCreated: event(), remove: async (id) => void w.removed.push(id) },
     debugger: { attach, detach: async () => {}, sendCommand: send, onEvent: event(), onDetach: event() },
   };
-  w.previews = createPreviews({ chrome: w.chrome, seal: (a) => a, allowed: () => true, anonymous: async (url) => ({ status: 200, url }), changed: (p) => w.states.push(p), limits: { stepMs: 40 }, source: async () => ({ address: "https://www.o2.cz/", snapshotId: "s", tab: { windowId: 1, index: 0 } }) });
-  w.clean = () => w.removed.join() === "9" && !w.chrome.debugger.onEvent.size() && !w.chrome.debugger.onDetach.size();
+  w.previews = createPreviews({ chrome: w.chrome, seal: (a) => a, allowed: () => true, changed: (p) => w.states.push(p), limits: { stepMs: 40 }, source: async () => ({ address: "https://www.o2.cz/", snapshotId: "s" }) });
+  w.clean = () => w.removed.join() === "9" && !w.chrome.debugger.onEvent.size() && !w.chrome.debugger.onDetach.size() && !w.chrome.tabs.onCreated.size();
   return w;
 }
 test("Chrome připojení odmítne, neodpoví nebo ho uživatel ukončí: důvod a úklid", async () => {
@@ -35,6 +37,23 @@ test("Chrome připojení odmítne, neodpoví nebo ho uživatel ukončí: důvod 
   await running;
   assert.equal(closed.previews.get().profiles.mobile.reason.code, "DEBUGGER_DETACHED");
   for (const w of [refused, silent, closed]) assert.ok(w.clean());
+});
+test("bez odděleného anonymního okna žádné načtení ani snímek", async () => {
+  for (const [how, code, opened] of [[{ allowed: false }, "ANONYMOUS_NOT_ALLOWED", 0], [{ windows: [{ incognito: true }] }, "ANONYMOUS_IN_USE", 0], [{ incognito: false }, "NOT_ISOLATED", 1]]) {
+    let sent = 0;
+    const w = world({ ...how, attach: async () => void sent++ });
+    await w.previews.capture("mobile");
+    const p = w.previews.get().profiles.mobile;
+    assert.deepEqual([p.reason.code, p.image, w.opened, sent, w.removed.length], [code, null, opened, 0, opened]);
+  }
+  const w = world();
+  const running = w.previews.capture("mobile");
+  await new Promise((r) => setTimeout(r, 10));
+  w.chrome.tabs.onCreated.fire({ id: 5, incognito: false });
+  w.chrome.tabs.onCreated.fire({ id: 6, incognito: true });
+  await running;
+  assert.equal(w.previews.get().profiles.mobile.reason.code, "ANONYMOUS_IN_USE");
+  assert.ok(w.clean());
 });
 test("bez oprávnění se nic nespustí", async () => {
   const w = world();
