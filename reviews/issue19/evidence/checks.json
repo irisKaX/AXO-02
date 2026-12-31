@@ -1,0 +1,11148 @@
+[
+  [
+    "desktop",
+    "direct-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "db0c1bfbf3b061ea014985404c3093dd759ae0e4ea9301de545ef07fdc143d91",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "no-claim-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "ae97aec8429d35c12897f12782402e1aca81f43b885cd56ee9d5bb3356de54d1",
+    [
+      "NONE",
+      [],
+      [
+        "NO_DECLARED_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "NO_DECLARED_OFFER"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T07:16:59.999Z",
+    "NONE",
+    1,
+    "6002003864bd6c54fa0f4a85ec64f3e508a60e7ccea9dd4b247f8935d35f5a85",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T07:17:00.000Z",
+    "PASS",
+    1,
+    "52c8e334838152e1e13d137027fe35aabd45ceac6548c598007660fa466683bb",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T07:17:00.001Z",
+    "PASS",
+    1,
+    "ede40adfef23cd0210a86444f74bb2ab3c843ff34793a631f8fbd596b680bb73",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T11:42:59.999Z",
+    "PASS",
+    1,
+    "1999cd09168e4b09c826a087e09239654d40757a056cbc684f298de5cee8d75c",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T11:43:00.000Z",
+    "PASS",
+    1,
+    "77d9929da3a38be8025124190fb90b6e652ca717d8e44b0aec7250b0ab8fb40f",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T11:43:00.001Z",
+    "NONE",
+    1,
+    "16a8f881c8d1ba88b8762a47267fde1a8e79563d74f28ed26f4e3cbdd06a05cc",
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "day-683",
+    683,
+    683,
+    "structured",
+    "2027-07-13T21:59:59.999Z",
+    "NONE",
+    1,
+    "18c9533e9143d61ea1f453afe7d597706e2394ae41fdd97023d6df255e0978e7",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "day-683",
+    683,
+    683,
+    "structured",
+    "2027-07-13T22:00:00.000Z",
+    "PASS",
+    1,
+    "6944c4476fc74f861c64549a6edf7633f0de4b7a7747f1803819418420d61474",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "day-683",
+    683,
+    683,
+    "structured",
+    "2027-07-13T22:00:00.001Z",
+    "PASS",
+    1,
+    "f40200c3e0a2ac8a439becd40a03f5f2ab8e622a2e74f93b27adf1db8e1bcf7f",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "day-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T21:59:59.999Z",
+    "PASS",
+    1,
+    "aff1f66030a214a742fd43f58b81e707622ce9fa9a67f0974cb8cb4d511a11c1",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "day-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T22:00:00.000Z",
+    "NONE",
+    1,
+    "6c09e6efef1793ebd4f3f5d2fc3e7d108d48efe010e151a0631cdcc27752a68e",
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "day-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T22:00:00.001Z",
+    "NONE",
+    1,
+    "b11083d8f638aa8e171b79686b2610233ba5da414f56b665f95bf5fdfde46b8b",
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "conflict-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "8a50bf5d3e194da4bf10f095c922d6355454112bb083ddd6e6b863f3b0400cf7",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "conflict-683",
+    683,
+    683,
+    "structured",
+    "2027-07-15T10:00:00.000Z",
+    "NONE",
+    1,
+    "31f983e9b55df6b368c895d74c096dcd5144a14493d340bcfcbaf5328a67c35c",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "partial-date-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "76de9f119462b0096644d4ad721ba3144ac34c5b60fa2418ebc7b6c8187e4787",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "no-zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-03T10:00:00.000Z",
+    "NONE",
+    1,
+    "7dca3d38facf81e5125f65a7fabeac998735d4866156f65613b3a38123a31147",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "no-zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "b631c93d01183cb910d8bb4b43d543cbf84813561e6ff8f416d008587d103407",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "no-zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-21T10:00:00.000Z",
+    "NONE",
+    1,
+    "3e7381fb96107f24969ddf99ef3601a867cd1860a8850f7e663286f0bde1751f",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "two-ranges-683",
+    683,
+    683,
+    "structured",
+    "2027-07-04T10:00:00.000Z",
+    "PASS",
+    1,
+    "32ec4e74b72c90fe51d3533b6005d9151e37c22ea4a54fd0f89fd901a604fb4e",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "two-ranges-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "b9188faec477fb592d20f269597b3bdaf2e878407d70ed5230903b9482a038e0",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "two-ranges-683",
+    683,
+    683,
+    "structured",
+    "2027-07-20T10:00:00.000Z",
+    "PASS",
+    1,
+    "a53d7c418e163724fe0ca03d68124a79c89aa114ea6327be6c6cdb2683c9ff85",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "denied-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "62d2677b2e1061e56542abb9fb74885725496f1ee2b133527f6ed89e123944c7",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "futureNegative-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "91885f287be8ce5b4eaf42a75798998be19916854d6790f7d56cae8432639f61",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "excluded-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "a399b3cf6d02cf2ae39354a949c6c714d47d5b5142093409385ee79b0f423963",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "idcard-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "57bcc42213e8fefbbcfd212fb8e858f490522e770ab25ad62de9be9c63d3de37",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "voucher-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "a3daf206fe0217c2b26dae4b3d12fc8e88021c52ca7ea1c6fb02ccf7248fbf06",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "port-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "d27ec23cdbe9377bb8c3b28f517036b02ac26dca39b0734201be7ba9b9197c8c",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "gift-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "09e77cd7132695f0c2be3ad0007139c9d4f2a059c240edd48656201d0c800282",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "same-condition-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "44f6a4af370ee24ee8cc400456de7fd46b4bab41edbfc11f63022a7c2b579962",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "licenses1-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "d42ef4aeff7eeabc475fee20697d05f36c8737200cd0129fa93043a7a249c466",
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "licenses4-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "64d6cb780fcc5e9ffd3ed500cd0494f4825fb300d3f04e54d931c2e3f47758ef",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "licenses14-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "e07164fce90daa67cf7e34e246b309532448b5636b7d312e606359dbe1e3c733",
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "tax-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "ebec23a7e44e133d28aa2f0cd3b1b9abd6f59967077cc25357c571ee7fd4fa3b",
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_TAX_BASIS"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_TAX_BASIS"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "promotion5-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "a00a0fbeb38428765f5b2f7f841e986901654a33a2bade1b95553a4c77facbaa",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r19",
+          "status": "PASS",
+          "priceProof": "e5",
+          "claimProof": "e21",
+          "claimPath": "/offers/1/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r19",
+          "status": "PASS",
+          "priceProof": "e5",
+          "claimProof": "e21",
+          "claimPath": "/offers/1/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "promotion8-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "732dfa591fc731ffdedc8a80c2c5c87c7d7a7da47ebab2543427ec9353f58b79",
+    [
+      "NONE",
+      [],
+      [
+        "OFFER_PERIOD_CONFLICT"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "OFFER_PERIOD_CONFLICT"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "promotion0-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "9ba65a6b18e22ca60bf0491a9ad7b731b550dc1ae2ce8b59e6aadc4435a0c75c",
+    [
+      "NONE",
+      [],
+      [
+        "MISSING_OFFER_PERIOD"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "MISSING_OFFER_PERIOD"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "copies-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "fcf80f62f4393628711f47d859b945b8ee23cf4f97796093641e04afd452d182",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r80",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 63
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r80",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 63
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "sku-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "b2da11167b3074469bdebb5b447929b1f38247dbc61a1834e2f6b4c5839cce55",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "separate-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "e9b124d2556cba0d0517f6fcfca1d9f37a14bcfb75a005f9c8653d9feaad5cf5",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r25",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e26",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r25",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e26",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "foreign-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "2346c9afe4d5e8c682964dc10902f97a55c29085aac8025a88dd1a8dbe6ea451",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-terms-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "2b652611dfc7371233b9034bac0b5efce7c4f642afd5650045ebe46f21a8a779",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "faq-date-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "e1ad1fbd32c2a9d391033f3c3398f82b98c2d3d60f3a9c248913f890f8c7b39a",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-order-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "507f6948b76294754dece3481ad1613032fb5be40af9e0821e0d866a999913cc",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-plain-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "bbf1ecad9475242e912aace3a04727f2a40fb577cc2980bb6eaba6d0087d5d71",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-plain-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "PASS",
+    1,
+    "b7332a1b24a29324e311dcc91075035fd0b223b05c8eec8e12508c4b0604b5bc",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "faq-inline-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "dfea960accdcb7e53d75da144cd536a97bd49af34cb3d380db2e5fb077bb162d",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-inline-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "PASS",
+    1,
+    "42167730908e8a144f659dd1223cf1a4aeb23df0648fdae94311febb62ab65a0",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "period-a-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-13T10:00:00.000Z",
+    "PASS",
+    1,
+    "b89f885777a0481b8a294e79159918c014491851678fc8b30bf21e0c2bb11203",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE",
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE",
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "faq-terms-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "60bfd8555b4e6129577a03967eada1d1f5ce0ad410c1c6db49339608661c9b2c",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "faq-date-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "5c37588d3d9d44a01abdc9be9db35ea9bee3c68ace62bad696172b937aff64ac",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-order-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "5c8ccd8cdc0fe4661a392bb0b5949bf3868f69547b06790d6d00a34315df1613",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-plain-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "8a0b724873f618d27be463dd29df189a2978326026ef7ae29d159222c3cfbac7",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-plain-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "PASS",
+    1,
+    "34cdaa88799ef7dfc4352f7adc04ce4f6a2615b0f9830607cd1a5bc380b4d780",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "faq-inline-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "f5f623f0bbc9bac72f1b1138c4b98d73c0332f844b7d797d2ff36a908d74a4ad",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-inline-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "PASS",
+    1,
+    "4762bfe0a96358eeb881e70bca785574f07b51054801aecd09f2de4183bd4e9f",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "period-a-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-13T10:00:00.000Z",
+    "PASS",
+    1,
+    "56ff30e50be8045672de36fe6d8847bcb966be388146b00d468df6fc6643daa8",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE",
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE",
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "direct-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "6f73173b15a89146cdaf35381c8069f0a1e31c99dd0e61fdb491cf41d5d221a5",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T07:16:59.999Z",
+    "NONE",
+    1,
+    "654a036379179d8d09bf15a21168edcad6d4cf6220af5511d770e21ca4db03c8",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T07:17:00.000Z",
+    "FAIL",
+    1,
+    "1eb526a8e15cb3d1021ac39cb2f29d69255a2d19c2d7c1fa2ea18324cbd63fa5",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T07:17:00.001Z",
+    "FAIL",
+    1,
+    "a4a06bdc9280c1799c4ade8de018ac962c8acd283126d9de50b2d66e15b4de9b",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T11:42:59.999Z",
+    "FAIL",
+    1,
+    "a4e2f386111189cc041334fac6bbd338f5bbc6c37b2484ecfd72d2dc436bd62d",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T11:43:00.000Z",
+    "FAIL",
+    1,
+    "3f3fa16904dbea0383196c773feebc422aaf7432ebe2472bc4304368068bc509",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T11:43:00.001Z",
+    "NONE",
+    1,
+    "1250b988722a21c2e6bd84fa32bf61a490cdf44beec2b8233c2826a82ae04d66",
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "day-691",
+    683,
+    691,
+    "structured",
+    "2027-07-13T21:59:59.999Z",
+    "NONE",
+    1,
+    "3ccc1511bbd4d83fa65eed6c1ede6f9ef21c1a2756f68e7a9313ea0b1c7c8cca",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "day-691",
+    683,
+    691,
+    "structured",
+    "2027-07-13T22:00:00.000Z",
+    "FAIL",
+    1,
+    "a5e2634ebdff46a2a3101c2a91b8de46ee5a4ee2abca037c751be08d5b157f16",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "day-691",
+    683,
+    691,
+    "structured",
+    "2027-07-13T22:00:00.001Z",
+    "FAIL",
+    1,
+    "899093203e060d7f30e23cfabcef3dfd9d6c3f27d7686e7f42d31915e14f742b",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "day-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T21:59:59.999Z",
+    "FAIL",
+    1,
+    "22bffe9693be00917e1c4a400d3023f46d427fc1430f74d54d51f161f7e52eb4",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "day-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T22:00:00.000Z",
+    "NONE",
+    1,
+    "d38c1b2ab1b4245d3ecc996f5ac44d2344969850cec4aaf9b4e30d9ce7cacde3",
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "day-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T22:00:00.001Z",
+    "NONE",
+    1,
+    "b1b4d6aaa0f827b637f347b4a01dcb377cb7c82863b7e0a0595f4dbd08f65e6e",
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "conflict-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "d8a2cd37f7c0585590a61737380bcdf2f971c75063ad2f4cc70daf71a3d606db",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "conflict-691",
+    683,
+    691,
+    "structured",
+    "2027-07-15T10:00:00.000Z",
+    "NONE",
+    1,
+    "aa36aab858b8522a2626dcee490c1e470dbdfdbddf982f9143cb63160de92acd",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "partial-date-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "0f002fb835cf25996bcccf15483151197ee3dd08f33bdf1eec58c6bf01475112",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "no-zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-03T10:00:00.000Z",
+    "NONE",
+    1,
+    "12ee1e8eb83fe1e02e032c83ea0c59428196045806fb392ada318dffb6696388",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "no-zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "0922b1501ce1c1124afe28ff7a9bbc7c0b75808cd2834cc7a1ecc7b4e6d920f7",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "no-zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-21T10:00:00.000Z",
+    "NONE",
+    1,
+    "5b35c147ec015915d4e10e66abbbfac1600ab7011f34fed15483db2ccfc93b82",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "two-ranges-691",
+    683,
+    691,
+    "structured",
+    "2027-07-04T10:00:00.000Z",
+    "FAIL",
+    1,
+    "780509589af2cfa1b20c92e26a106814295bb56febdd4381de43f2e9ffb2bb66",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "two-ranges-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "04c4f8378402ad9b845b8f1a1d572479770bba8fcc624b986350120978a293d8",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "two-ranges-691",
+    683,
+    691,
+    "structured",
+    "2027-07-20T10:00:00.000Z",
+    "FAIL",
+    1,
+    "1c9e447dcd8a01101e2071b7cf1def82f96b905ff17600a6012c422a96a58593",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "denied-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "c46563bb6f8dac3f72232487875933de78866a2d0f44bf9aed0ad588bd9778d5",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "futureNegative-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "9f15dc35e4f51892d4d7aafeb3ee4fbe29f05130e31bef3e3e4b6a9128f51e02",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "excluded-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "d3e4d7ccc0e2ff36353b610b2bb2935ab5ddff10fe7efa22e61a6ced76ffed00",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "idcard-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "2c98537b2b9d18a61e7f50868d894c9eca749c5931cd2822aae0d582ebfc61f0",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "voucher-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "9bc7b5f29f8413d02835dd84079056dca6a79b5d355d0efd0fb79fec92ca5f04",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "port-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "e6f53656fc44d12f72450c4d8f269b1895cdf356206f6ae1ee55d76f1f6f629f",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "gift-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "dd2fa3408c19ed8151b243ffd21a38850a8af76b13441969e54283b1b6550a6c",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "same-condition-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "d848986a93529c896b8ae2177113775739595f8d7c41749f98807e51f14edbe2",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "licenses1-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "25ac5575c54bc15ea825cf19fff4a56d0189312e3a14661e8f2dbbfc32069237",
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "licenses4-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "63e3ff7f4c6d095af837518d02ed1d967132c690aa7fdc1b2cc75b87fa776555",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "licenses14-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "5914bfca2ff74b19e1fc1ce9fa57a4c796a4ac479005db9bec2af96cc18f3c10",
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "tax-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "44254fc9e6049c987738b28104b4f00556a40e99b71231baf558e4ef7ed97919",
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_TAX_BASIS"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_TAX_BASIS"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "promotion5-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "e456a37e6d2cad3a90fe942f9ffdeb61f013f2085bd491f5263de7498aa69fc7",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r19",
+          "status": "FAIL",
+          "priceProof": "e5",
+          "claimProof": "e21",
+          "claimPath": "/offers/1/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r19",
+          "status": "FAIL",
+          "priceProof": "e5",
+          "claimProof": "e21",
+          "claimPath": "/offers/1/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "promotion8-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "0fd579a620eeb8b4add9023c75940a62af95454fdc0d018f8bc2f23e10df3e39",
+    [
+      "NONE",
+      [],
+      [
+        "OFFER_PERIOD_CONFLICT"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "OFFER_PERIOD_CONFLICT"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "promotion0-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "e8d02a8c1ed728a2918712d269b462cc92b3188740c555777bde751dcaa55486",
+    [
+      "NONE",
+      [],
+      [
+        "MISSING_OFFER_PERIOD"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "MISSING_OFFER_PERIOD"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "copies-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "644097d08957b3fd838623c304923a1d9611ac5ba7dd495d2e21037d7cbc69c0",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r80",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 63
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r80",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 63
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "sku-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "8d8a2ab54d33722a369f483737376a8d9d01b5025517503b7f5e15279a34069b",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "separate-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "4f4f814709518d623b88de8a7c0d3493d233e5a16c065a833188d35b87c8d5a3",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r25",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e26",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r25",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e26",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "foreign-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "2e0e5de55acca2b7fbfc7a9ddbced9f4dc01a5c9ecf7bab6e9c3544825792433",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-terms-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "47a74f765ba26e7fa7dcd60b0c958590ecae79c51bd891596aeacf65a55ee9b4",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "faq-date-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "b0c402ace4215e4c009fa55654e6d040d4419422680f470ce2dc405b703f39f8",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-order-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "573d4ebc7832689d444da20af2130b481ec3499ee18f15f9397ea4992cf13424",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-plain-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "1949b61666e97b5afba9dbaff6b51762ec8578b3ede22e77047b7922281fdeb0",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-plain-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "FAIL",
+    1,
+    "fe774c4af7959431450e88ebae1173772237db168fa3f7707d2de1e228522717",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "faq-inline-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "ecd75235d0f8c37863cfbcdbfc4fcc2750872723a73f51922775c8b51d17c505",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-inline-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "FAIL",
+    1,
+    "990357503ce62e81a1e7988ab63e499c5a5d02044dce82c9a5283bb848264008",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "period-b-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "a3bd3936fcad758dee3a05a58a837b146a8a110ce71429af388ba0e193b923ee",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "PAST_PRICE",
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r19",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "PAST_PRICE",
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r19",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "faq-terms-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "a65e4e7015dc6fc75541b90dd92b6ba0e04c04e5bdf40071f8caea624d413983",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "faq-date-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "02c5bb5aac23f4c451e6b0db6f8bde27cefa2fa6b82f98f6fef45e6ea3932630",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-order-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "cdd4d4eff53c5f584282be7d027744b515fb51f5a2e6f4d2b5723f1896db67df",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-plain-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "82ae516872774c6ace38c992faa2966cd1758d76e0d07427077ccb5fd75cc690",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-plain-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "FAIL",
+    1,
+    "5c650b821e3ecf8d24c98134cf1c52e47321b2ba86bf8e60fa5d7d1fdd566f3f",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "faq-inline-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "da2ba7e0bbfeaf89a3cd456df263ffe01745e0eead4812b38888900d696faf82",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "faq-inline-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "FAIL",
+    1,
+    "1ba02973d851c6aedf4fac718526952b717416b915574bef0e9d07cbbb9d3cb8",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "period-b-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "b9dc8a4a81d8e14e0767012303df10561a7c3ea33e756685de8aec26dde8e6ae",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "PAST_PRICE",
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r19",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "PAST_PRICE",
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r19",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "oneplay-announcement-fold",
+    199,
+    249,
+    "faq",
+    "2027-01-31T22:59:59.999Z",
+    "NONE",
+    1,
+    "9df4830c7cddb8d13d7bc41baa1840f6f2790bedc23e1b0bad51d2879262e184",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "oneplay-announcement-fold",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.000Z",
+    "FAIL",
+    1,
+    "f93059818b489a2b176c9667a9964ee8446e37131b8755b304eaac05e55a0fbe",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "oneplay-announcement-fold",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.001Z",
+    "FAIL",
+    1,
+    "769ffd7d36f40a3b0e8197257f59acb59f20aa682f7f5c2afbe31e497efd1e09",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "oneplay-old-fold",
+    199,
+    199,
+    "faq",
+    "2027-01-31T22:59:59.999Z",
+    "PASS",
+    1,
+    "a59979a91b3b015c2b2d8ebc38f9b56af0ff273b6cd64e1c5f0c12c9f0975a46",
+    [
+      "PASS",
+      [
+        "199"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "199"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "oneplay-faq-only-fold",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.000Z",
+    "FAIL",
+    1,
+    "730bbb605bad628567ec0824223396124a9e7f40bb7e2991868ba8f947bc9863",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "oneplay-faq-only-fold",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.001Z",
+    "FAIL",
+    1,
+    "5c4c75489cd14df17c0b2af0bb05dca7511641f8dc91711620b0b60310a48421",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "oneplay-both-fold",
+    249,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.000Z",
+    "PASS",
+    1,
+    "02e5f6e04c02b4e73e0fdb6fa750dc1f9f9e211221cba390b986c833c90c01b2",
+    [
+      "PASS",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "oneplay-announcement-open",
+    199,
+    249,
+    "faq",
+    "2027-01-31T22:59:59.999Z",
+    "NONE",
+    1,
+    "26714a84dd90956d5e2b6e58f64b845feb487b68cf0d2ddfeddd356b740f3771",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "oneplay-announcement-open",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.000Z",
+    "FAIL",
+    1,
+    "5db114d8def6937e662e788cc520f11412b3eaff93fc723b1e2da4579ad17746",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "oneplay-announcement-open",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.001Z",
+    "FAIL",
+    1,
+    "87ebb636b18ead1c98b7d27f5af85d7e700b2e2e5d336e73df886e33086f8405",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "oneplay-old-open",
+    199,
+    199,
+    "faq",
+    "2027-01-31T22:59:59.999Z",
+    "PASS",
+    1,
+    "237dbca1967cb3716198794ec11ac9b719a704b3d812453c345c12675e0a7344",
+    [
+      "PASS",
+      [
+        "199"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "199"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "oneplay-faq-only-open",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.000Z",
+    "FAIL",
+    1,
+    "51aa5f1f29fe4a75af11ebc238e3a86c22e04efb545d7d74097edebaf73ca092",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "oneplay-faq-only-open",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.001Z",
+    "FAIL",
+    1,
+    "222311b0776441f0ba4535e2668d0e911ccca606e62b2cac28fa430ab976e7d5",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "oneplay-both-open",
+    249,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.000Z",
+    "PASS",
+    1,
+    "040491a87c171657fedc352d8af01d4d3ad3f9061e6172e4dfcebb38e4c3374d",
+    [
+      "PASS",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "direct-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "45575c16cfa0c62439d114c6e2156464d04dfde5788a43575b8be55a48f3b1a6",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "no-claim-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "3ce19ed209deb273cba4f6e603a3df5575c69f1d9ad525c8f476bcf178c20bad",
+    [
+      "NONE",
+      [],
+      [
+        "NO_DECLARED_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "NO_DECLARED_OFFER"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T07:16:59.999Z",
+    "NONE",
+    1,
+    "d90dc74c07faa9474d0994bb35f833ae15cab5160ea7901ad131159ffbee5660",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T07:17:00.000Z",
+    "PASS",
+    1,
+    "b290eae6318d465488587849f7c98c46d2e86d379dc91690373721b29897cabe",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T07:17:00.001Z",
+    "PASS",
+    1,
+    "3feab9beffa8252c04345b39cf9d6e619e70d11030e8b8cab9c8f845393494e3",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T11:42:59.999Z",
+    "PASS",
+    1,
+    "cc5afeda78d3ca25f52915d93823f369e5366ca98fc7e04b7c7c076f4aee7c3a",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T11:43:00.000Z",
+    "PASS",
+    1,
+    "eb9b307a84a106aae118e826b3c588ddc35df7b9b8607e13d52933cbf29b2abc",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T11:43:00.001Z",
+    "NONE",
+    1,
+    "566b7c454820787d976bc9c3a68f001e7bd9149130b853430eb41ea8e8f063c9",
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "day-683",
+    683,
+    683,
+    "structured",
+    "2027-07-13T21:59:59.999Z",
+    "NONE",
+    1,
+    "1eecd5ba80688b66e419d3b846b78655f49b448da3d8b5ec8b63990895e70be4",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "day-683",
+    683,
+    683,
+    "structured",
+    "2027-07-13T22:00:00.000Z",
+    "PASS",
+    1,
+    "87e994a2da6b22daf5a478aca2568aeb8437dea63ac225ce97a5569366d212e1",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "day-683",
+    683,
+    683,
+    "structured",
+    "2027-07-13T22:00:00.001Z",
+    "PASS",
+    1,
+    "9030402387d5e973d8cf4592d882c2de14daaa883c819ed8a44d84a05bc425e5",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "day-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T21:59:59.999Z",
+    "PASS",
+    1,
+    "e633f010b434777395a72b69e28291967162881cd7c5480a257608edd09788b3",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "day-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T22:00:00.000Z",
+    "NONE",
+    1,
+    "011988f98f75dd3ad71e55c76b625c2fcfdff3841e6d353e5ec466023e91fa5b",
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "day-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T22:00:00.001Z",
+    "NONE",
+    1,
+    "0ef706609e88fc6a1f90819bcc0f7711a2fc344344e2fa414598dd2edfdfd612",
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "conflict-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "b87114ea078c608933aec48071410c5219520b99a23a4531ecfb185948fe47cc",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "conflict-683",
+    683,
+    683,
+    "structured",
+    "2027-07-15T10:00:00.000Z",
+    "NONE",
+    1,
+    "7aca8db5dd70b4736b37ac65ba791cc54d5c4fc88d7baf3892dfc6cf6545439c",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "partial-date-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "ae8d9e94b747a8190684892ea14c250fa2a1c3abffce72b930aaf80357a97a1c",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "no-zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-03T10:00:00.000Z",
+    "NONE",
+    1,
+    "f0f670a54f4c7f4d7516092146ae12ae335940457523f8b9d7e2e325b033f4b4",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "no-zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "b206b1c5bab15c66e1c90d0fd1f3f15bbb45aed977681293506cc1aa96893ae2",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "no-zone-683",
+    683,
+    683,
+    "structured",
+    "2027-07-21T10:00:00.000Z",
+    "NONE",
+    1,
+    "428aac388160d4e0b0fdbf7d5f4a42d5552c64fe638c3fbfb1fda28f268684d1",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "two-ranges-683",
+    683,
+    683,
+    "structured",
+    "2027-07-04T10:00:00.000Z",
+    "PASS",
+    1,
+    "988d7c2a112d5b7e3d4ee8f6681e858274215ac664b8a2cca8b71d79c80b9583",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "two-ranges-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "7e382532f5ed24d01361cb22eb69cc9d36b8f1ed798933385c5b8891c513ca68",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "two-ranges-683",
+    683,
+    683,
+    "structured",
+    "2027-07-20T10:00:00.000Z",
+    "PASS",
+    1,
+    "df822df443e7f1bd155d60f7fb353b4a62450390f1bed78a94b2c49332dfa9e8",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "denied-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "b270a50ab790240056a480d66032a083f474b6aa927762fe49b14c1ae7ffc543",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "futureNegative-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "8529f91833032807cd0c559859bef12bebaef03bcab9b4c1f8a2ed357971b2b2",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "excluded-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "778a873f6a6f2954c532165d36034fa999a6cdf9fab3b4506475255c96a70785",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "idcard-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "61ee85efb86f547f326a5cbf0b4d548148944f12df27dfdbfe7a96502bcd1bbd",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "voucher-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "cc3337908d8a0d81592ae24889eb6abf246d9be75ecc0e2369e81f989c49456d",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "port-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "40894ab491d82014a23c5fe2d0e9d6242a9d6fc45771d0c3615390d16531c3a6",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "gift-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "b4915dc0b94bdad1fa077bcac35378ec6be0fa1954c0f1a714e222e99d5fca83",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "same-condition-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "f95449784c95229e2f64cbc2f752c17ec559753a26c619b5d615fec5c6a80227",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "licenses1-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "b71b252958edcdf67ef7c7352cdcdd4262d679a29ba0aacb69087dff68616598",
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "licenses4-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "caed1a3e348094f93fab7b22f5f6cfa1a7e3ca3fc0970938c86573dc345525d1",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "licenses14-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "9cd76c0efb1e007a39c010b956dab0d5e898e933bfd4fa3068578cd6f66b5231",
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "tax-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "18adebdee92390aff1df40cf994f12b546e4a024456c9f0ff3a377532b127af9",
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_TAX_BASIS"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_TAX_BASIS"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "promotion5-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "459fb6f30060b95a592ba40887e3a772e625e090bdd98be6331b80b5ff89855c",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r19",
+          "status": "PASS",
+          "priceProof": "e5",
+          "claimProof": "e21",
+          "claimPath": "/offers/1/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r19",
+          "status": "PASS",
+          "priceProof": "e5",
+          "claimProof": "e21",
+          "claimPath": "/offers/1/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "promotion8-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "43e3a95274d9d607098e1167dcdd981ca96d98e183b4ebbae3d424c8e9c4055c",
+    [
+      "NONE",
+      [],
+      [
+        "OFFER_PERIOD_CONFLICT"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "OFFER_PERIOD_CONFLICT"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "promotion0-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "621449ab700bbebd7606f22ae5e22cd6349eaaf27c5c9da57a58fe0e0424513a",
+    [
+      "NONE",
+      [],
+      [
+        "MISSING_OFFER_PERIOD"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "MISSING_OFFER_PERIOD"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "copies-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "f33e2ace50ffed52d10cc4351a68fbc07bfadac8d1ac939a8bad40b356605de8",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r80",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 63
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r80",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 63
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "sku-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "8ca588332c8f321718d279a4187597e5919c96aac00b7f16fe53b8850cfcb803",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "separate-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "PASS",
+    1,
+    "04ab0f0f286a6ce6b3ba117e44f4dbec639a31692e92e17bea370384a6c2722f",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r25",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e26",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r25",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e26",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "foreign-683",
+    683,
+    683,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "dfe9d731b5a7a9ac1b4e61309331949b08a9092252f3de6a93fb213bab0997fd",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-terms-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "9bf5272e7d4165c3b11a76c6d2b30d01cd36a22af29f0fc8a35a5ac56cc92b0a",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "faq-date-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "c638013a477c69e61a82ccdff11954bdb5142a5686d7b7b44f15d34225c2c274",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-order-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "a3ad6ab0af2f72872dfc7adc40825d8a3fa866df899d35fb7c86e4e17ac8d579",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-plain-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "0a3dd875c9a8691d0a8d6ee8ed88d73cdf4fcb6697ed30724ef9137f11f3bf36",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-plain-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "PASS",
+    1,
+    "6c2c754d9d085d87477539ed5bdd8e52d57f3c8494083943bf8d8f39e0739e1d",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "faq-inline-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "defae21402e966b390830bc8d4a994c555a4fd9a2b04776d8ee6b98c26698d83",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-inline-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "PASS",
+    1,
+    "378493bb3af4791bb0915dd3cad6960ca112a6d746ea4d048d33d77c6f580afd",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "period-a-fold-683",
+    683,
+    683,
+    "faq",
+    "2027-07-13T10:00:00.000Z",
+    "PASS",
+    1,
+    "c7a92256fac8a3c60e2c7ffe2b6483ecb7934d9462e94d8188861e3a66984397",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE",
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE",
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "faq-terms-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "a05eec5ccd73941bcf02f58d5234f16acf7464fb588f0639d21b5acbd684d578",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "faq-date-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "6899a4a25c6fb5cafcbd74da1127ec687ab581627a38e4f3451aea48187b656a",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-order-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "a8f7ff21271caaa890b29fb867063259f98ebbba2a86cb3ab2c2f96b045ab31d",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-plain-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "bc8792318360a82d867667d78742500fe92b846e2918fcbabf28898c4e309651",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-plain-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "PASS",
+    1,
+    "e496d3408f19d57299bcc31e76ce0c55c6bd28253990c036c914699eca40eaa0",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "faq-inline-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "f9710585f381161a3da7203aca14ff47ecc213696c5063f32b810a466b7a7708",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-inline-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "PASS",
+    1,
+    "b8346b02ad0a1e4e1f137de095ecf21aa87542a3dd56eafb4840c62d17174e5b",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "period-a-open-683",
+    683,
+    683,
+    "faq",
+    "2027-07-13T10:00:00.000Z",
+    "PASS",
+    1,
+    "42be918c73c50b8f6e891bf7c659edb476b8ad34afde3cc4d5cefd217f796f6a",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE",
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "STATED_PRICE",
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "direct-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "dcec833f5c3e8c58479bda65c07557f96003d70fb9bedbec7611e3a57eb6a476",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T07:16:59.999Z",
+    "NONE",
+    1,
+    "031734ac16239410748105c2c414f755363d5a2e6c4cd39c9b6d94ab80e839f0",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T07:17:00.000Z",
+    "FAIL",
+    1,
+    "2d47acbf1024281c8e5d97afe03f140e25c799522c0b97927f21ef1ce80cebea",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T07:17:00.001Z",
+    "FAIL",
+    1,
+    "b2babbc4b09663ffe970fe0a21ffab6d4a9fe71118aedec569f70f3b26255345",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T11:42:59.999Z",
+    "FAIL",
+    1,
+    "f1e1d1eb2548046d493d49c1e2e0c3500483261f824632baf0ee790f13534f8d",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T11:43:00.000Z",
+    "FAIL",
+    1,
+    "8c7425238256398d0f826cfe83cf558bd1e61a707f4463d19981d948800260a7",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T11:43:00.001Z",
+    "NONE",
+    1,
+    "90d6bdf48d9377b686941d3cfea5e7a2e79931ef163177d1d02bce60e4ce9af3",
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "day-691",
+    683,
+    691,
+    "structured",
+    "2027-07-13T21:59:59.999Z",
+    "NONE",
+    1,
+    "bfc3028f8553e7346090c7c45d5ef6f7c52c0f6dbe3321240bfa9681984aa776",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "day-691",
+    683,
+    691,
+    "structured",
+    "2027-07-13T22:00:00.000Z",
+    "FAIL",
+    1,
+    "bbbbfbf0c7559a3c9404c759bccd4a08ea0ffbffa01f7b3736046452aae95e62",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "day-691",
+    683,
+    691,
+    "structured",
+    "2027-07-13T22:00:00.001Z",
+    "FAIL",
+    1,
+    "a9762bab9a28f5e61bf24c5519b8f711d2f5fc97b9160472579a9f51cc8fe669",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "day-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T21:59:59.999Z",
+    "FAIL",
+    1,
+    "eb67caa4e42c217603b2f8a5d5af2927e4a8a4e147b2ebd1659dadc2a3490294",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "day-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T22:00:00.000Z",
+    "NONE",
+    1,
+    "e1eabc60e4f81fdf357350cd81b7731449cff152f8c5bd06b7000594448b9acd",
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "day-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T22:00:00.001Z",
+    "NONE",
+    1,
+    "11f014316978e10d3d87293d417f609907629957d708ebe11023c42ef69159d7",
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "PAST_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "conflict-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "b923dd7764e13722354350fb236625287385005a17fe316d1d41eaac1d5b006e",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "conflict-691",
+    683,
+    691,
+    "structured",
+    "2027-07-15T10:00:00.000Z",
+    "NONE",
+    1,
+    "5434a2e0aa4176c26691e48cf75bd17025ddb11122996dab3f38e1d0ba8abf98",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "partial-date-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "b7f9715a211ffcba03698e5fc7931a357670a93f15d3d46f28cb7ca496966331",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "no-zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-03T10:00:00.000Z",
+    "NONE",
+    1,
+    "24b519af8b986304420b38997a72cf853ae122c737bd90c0d82b4d209f995181",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "no-zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "57cccd92565b4488e958532c0cc633811cb1d7548d4b5e2f3cdc39cf221138a2",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "no-zone-691",
+    683,
+    691,
+    "structured",
+    "2027-07-21T10:00:00.000Z",
+    "NONE",
+    1,
+    "32745256f1fea2488f5186e9b7a58ca1eeb70a4e71e3a0daa0de5bbc262c094d",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "two-ranges-691",
+    683,
+    691,
+    "structured",
+    "2027-07-04T10:00:00.000Z",
+    "FAIL",
+    1,
+    "35f8a40d3c857141896f6151e78b3d2a1cf50655697de683a7bcc955a977b51e",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "two-ranges-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "4f6c992be5e863c132eaa902e4079440a9fbf397d400ffac2e3a8fc2b5bb1181",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "two-ranges-691",
+    683,
+    691,
+    "structured",
+    "2027-07-20T10:00:00.000Z",
+    "FAIL",
+    1,
+    "f3cd62449427b1175efa0c5ffb7fda46cac12eb245f4796b3e8c9556fb364f7a",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "denied-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "ca52c266d24f87d9960aacd40554863ff71eabc26c8ebe0472de5ae6d6b0a330",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "futureNegative-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "487aa4692d89747305bff0849b0f0892015694dd9c286f8aaf262ee77699527a",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "excluded-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "68e90fa96b55e0ffe816678cd42006439aa0bc72e447f09b3e97e62bb66f1b41",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "idcard-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "faca97a63269f6e42e77de9ddafd16a7dd79b16c9da84b5481d5e9be3bd6e6ed",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "voucher-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "b92ecc2deeb015a6f810b7febdb4bffb509e66b656cd6c164534f08cc14ff237",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "port-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "100f09779b9a157aa02fa2a25eff0a6e3489671ad45fff8f3a88a52634b08f30",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "gift-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "85c43b875877100b8847cf709b6d849d5d30e9a0dff4ac4c3e6d3a64b00660af",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "same-condition-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "8a11005667e7781743a3ee0c86581e67d9c8b558f20e10089a5d40846cc28e5d",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "licenses1-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "0f5e643364e9dddf0d664cb6e68790750d364e8a064f86a2a1ca4ecd2e5aae2b",
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "licenses4-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "2f0a5a14c8cede221beacebcbe308ab945758ef2373c77c3665b4d5edd8cc365",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "licenses14-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "38f6b210bc790938114991f336ff337a6a6eba2eb00df3568117ea9f27b1364c",
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_SUBJECT"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "tax-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "57b762bc0bc43a9852b70d6abce106c87b1cad04cb83f9d2faa5229975a29118",
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_TAX_BASIS"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "DIFFERENT_TAX_BASIS"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "promotion5-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "83a636244f38c3c877a674758dee5ded4bb84b0e1ea8551aa94184fb1a07ae03",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r19",
+          "status": "FAIL",
+          "priceProof": "e5",
+          "claimProof": "e21",
+          "claimPath": "/offers/1/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r19",
+          "status": "FAIL",
+          "priceProof": "e5",
+          "claimProof": "e21",
+          "claimPath": "/offers/1/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "promotion8-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "305e2aa3d6876849fd9443cf2ff8874ccb7bb61bcaa3f6128593ce251a926e92",
+    [
+      "NONE",
+      [],
+      [
+        "OFFER_PERIOD_CONFLICT"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "OFFER_PERIOD_CONFLICT"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "promotion0-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "06a7e212b3e6e64d4812146b22ed08c7be10a0120c4b7a0af3f641e07d3a1272",
+    [
+      "NONE",
+      [],
+      [
+        "MISSING_OFFER_PERIOD"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "MISSING_OFFER_PERIOD"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "copies-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "8174101fb3a7a05c184904effdabfbe2b82a5ac12cce5db004da21924bc0a215",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r80",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 63
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r80",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 63
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "sku-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "e3f9675a9642e9ffc1e6f1ad0740f95db4d7fc4ed69306a5191a681d982fd59e",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "separate-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "86665d8c1f1f480ebf76c9d6a5564226eb7ccc5fc6b5bb16d8209e24295e0f98",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r25",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e26",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r25",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e26",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "foreign-691",
+    683,
+    691,
+    "structured",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "25de3f46b0fdfac17e065afa41cc0e54078eb7f76ca673d4c1e825936853df0d",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_OFFER",
+        "UNCERTAIN_OFFER"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-terms-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "b2e4aed59da0e258e7859c0e0a3ff9cc7a4f39f46a808105c230df47a55d1a30",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "faq-date-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "b6d5dd8f0b06816b450d639508fcbe6d27247eeecf8df6876c3000a717c89efe",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-order-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "4491cf1e7f1a0dd7bde495e36291184c1bebe63835226b39d634695581bc6790",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-plain-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "966a253d48a137604d147404581c952cc4dd62450309390d5efd3146032ca21e",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-plain-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "FAIL",
+    1,
+    "6ff2ce1d93bccc791bc8f7b2b55db348218f471a3c9736453e004a45a9f1ae4e",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "faq-inline-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "d90186a084bdacaa8cc48bb45d2d7352da100cfd3ffa3ae9c1b67bd490cc8e94",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-inline-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "FAIL",
+    1,
+    "290c5097f76e30e70d6703fcba71473ccade5869c0d7ff5572a7e51660d3c390",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "period-b-fold-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "530a1b47502a90d0fed9ca0d2d3e79bd1041f9428d8104e14b01618b84730990",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "PAST_PRICE",
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r19",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "PAST_PRICE",
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r19",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "faq-terms-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "c5910a4a0f2dd4241ba291df771f72e4d66103710a7d1008189f7cbf42cf29bf",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "faq-date-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "6116e6c026c9bb99afadadbddbb7770ed2947d09adbe52b08b71807d2379ce1d",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-order-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "NONE",
+    1,
+    "9a6c9704ff37e08f3cff3b9f43c2fe2ba5e6be648ff06735ba84dafe8a270e8a",
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "UNCERTAIN_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-plain-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "3d023b3b13be355fdfd8d649345b7d81b6a6cd99e2f757ed3d75e150dec4b0cc",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-plain-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "FAIL",
+    1,
+    "6e0eca613a7abb2f4616dbba0036e704c532123fc777aaaafd8e2f5bcc5bc803",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "faq-inline-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-19T10:00:00.000Z",
+    "NONE",
+    1,
+    "7b1f843dc26d272a662be539f9ab0bc62d76e8c6370b7612a2e509c6cd8d27ea",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "faq-inline-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-22T10:00:00.000Z",
+    "FAIL",
+    1,
+    "dbaed7c7d06abedf61f4863b601adfd4a88a8305330691f4abf519495afe0b69",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r21",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "period-b-open-691",
+    683,
+    691,
+    "faq",
+    "2027-07-14T10:00:00.000Z",
+    "FAIL",
+    1,
+    "196eb6058be31d50cfcfc552b4d395b88560d2d62dbb3b47b181ab941010cda6",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "PAST_PRICE",
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r19",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "PAST_PRICE",
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r19",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "oneplay-announcement-fold",
+    199,
+    249,
+    "faq",
+    "2027-01-31T22:59:59.999Z",
+    "NONE",
+    1,
+    "3155212291b897f9f0efb1b2fe28e4ee9678ac6c4360fd91d4510cdc6a125996",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "oneplay-announcement-fold",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.000Z",
+    "FAIL",
+    1,
+    "56bfade3e2ff00c43521e93f5e73a6e4dc4083bffcffc7b2c111c37dd95e197e",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "oneplay-announcement-fold",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.001Z",
+    "FAIL",
+    1,
+    "0d4a7a0b24013f77322f278d9b556a421ce20db90ca8e2342c4e524a97c96fec",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "oneplay-old-fold",
+    199,
+    199,
+    "faq",
+    "2027-01-31T22:59:59.999Z",
+    "PASS",
+    1,
+    "5491aaa2d6fa6750bec4460c9d899f19b5eb938a34cb145f90c865d9e648ba87",
+    [
+      "PASS",
+      [
+        "199"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "199"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "oneplay-faq-only-fold",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.000Z",
+    "FAIL",
+    1,
+    "b0858f39494692c416260a5a9b9335e0b76a294d85a64882b9d8f2af95e0c21b",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "oneplay-faq-only-fold",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.001Z",
+    "FAIL",
+    1,
+    "f508af9089e13d746b62c3294994b462669ad05e0b88e7f1fb95196ebf36df8f",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "oneplay-both-fold",
+    249,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.000Z",
+    "PASS",
+    1,
+    "df2372b155d30760cece9078a40a84e5d8b50349e87626918a96a70c6525d0dd",
+    [
+      "PASS",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "oneplay-announcement-open",
+    199,
+    249,
+    "faq",
+    "2027-01-31T22:59:59.999Z",
+    "NONE",
+    1,
+    "39b319ee8035e01f72d38919a2e1832318d983b889830dc1a01a973bf5415978",
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "ANNOUNCED_PRICE"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "oneplay-announcement-open",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.000Z",
+    "FAIL",
+    1,
+    "219f7b6d01f65553e85ddb7fb3a4a604ba93d84cbd9f311528b373bde9e15d67",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "oneplay-announcement-open",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.001Z",
+    "FAIL",
+    1,
+    "e6ae1a53d4725e780867ed8779fc67c36d9c49c67ead8d0b7292967f02c8cda1",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "oneplay-old-open",
+    199,
+    199,
+    "faq",
+    "2027-01-31T22:59:59.999Z",
+    "PASS",
+    1,
+    "4e6982dc5ece9ac52e9fb890f24e2bce1d508de14726d1b1ed6abe7ab5803908",
+    [
+      "PASS",
+      [
+        "199"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "199"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "oneplay-faq-only-open",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.000Z",
+    "FAIL",
+    1,
+    "48991237226ed6a03c0651c5e5d0454501765b6d5f682bcdc7344403f940f82d",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "oneplay-faq-only-open",
+    199,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.001Z",
+    "FAIL",
+    1,
+    "b02a014c7357044cd4a4cb869df31d2164df2c94295b8aeae2ff7e11ce859765",
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [
+        "check-evidence"
+      ],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": null,
+          "claimPath": null,
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "oneplay-both-open",
+    249,
+    249,
+    "faq",
+    "2027-01-31T23:00:00.000Z",
+    "PASS",
+    1,
+    "7dddb6022f7289bf83425f9ac025835c3c63f50fb7f9bda1ef48fd890eda882d",
+    [
+      "PASS",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "249"
+      ],
+      [
+        "STATED_PRICE"
+      ],
+      [],
+      [
+        {
+          "rule": "PRICE.STATED",
+          "result": "r18",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e2",
+          "claimPath": "visible:7",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ]
+]

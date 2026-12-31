@@ -1,0 +1,51 @@
+{
+  "pages": 85,
+  "views": [
+    "desktop",
+    "mobile"
+  ],
+  "inputs": 258,
+  "missingCardSource": 0,
+  "before": {
+    "total": 258,
+    "correct": 218,
+    "falseMatch": 18,
+    "falseMismatch": 18,
+    "missedMismatch": 2,
+    "justifiedNoVerdict": 106,
+    "wrongNoVerdict": 4,
+    "missing": 0,
+    "integrity": 0,
+    "proofReview": 32
+  },
+  "after": {
+    "total": 258,
+    "correct": 230,
+    "falseMatch": 14,
+    "falseMismatch": 14,
+    "missedMismatch": 0,
+    "justifiedNoVerdict": 114,
+    "wrongNoVerdict": 0,
+    "missing": 0,
+    "integrity": 0,
+    "proofReview": 32
+  },
+  "newFailures": 0,
+  "fixed": 12,
+  "failed": [
+    "conflict-683",
+    "futureNegative-683",
+    "excluded-683",
+    "idcard-683",
+    "voucher-683",
+    "faq-terms-fold-683",
+    "faq-terms-open-683",
+    "conflict-691",
+    "futureNegative-691",
+    "excluded-691",
+    "idcard-691",
+    "voucher-691",
+    "faq-terms-fold-691",
+    "faq-terms-open-691"
+  ]
+}

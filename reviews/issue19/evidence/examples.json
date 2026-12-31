@@ -1,0 +1,350 @@
+{
+  "conflict": {
+    "html": "<!doctype html><html lang=\"cs\"><head><meta charset=\"utf-8\"><title>Programy</title><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Severka\",\"offers\":[{\"@type\":\"Offer\",\"price\":\"683\",\"priceCurrency\":\"CZK\",\"name\":\"měsíčně\",\"validFrom\":\"2027-07-14T09:17:00+02:00\",\"priceSpecification\":{\"@type\":\"UnitPriceSpecification\",\"validFrom\":\"2027-07-14T13:43:00+02:00\",\"price\":\"683\",\"priceCurrency\":\"CZK\"}}]}</script></head><body><main><h1>Programy</h1><article class=\"d3-tariff\"><h3>Severka</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>683 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH</p></div></div></div></div></article></main></body></html>",
+    "row": {
+      "view": "desktop",
+      "id": "conflict-683",
+      "p": 683,
+      "q": 683,
+      "source": "structured",
+      "time": "2027-07-15T10:00:00.000Z",
+      "want": "NONE",
+      "input": "31f983e9b55df6b368c895d74c096dcd5144a14493d340bcfcbaf5328a67c35c",
+      "raw": 1,
+      "before": {
+        "got": "PASS",
+        "declared": [
+          "683"
+        ],
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "correct": false,
+        "details": [
+          {
+            "rule": "OFFER.AMOUNT",
+            "result": "r18",
+            "status": "PASS",
+            "priceProof": "e1",
+            "claimProof": "e18",
+            "claimPath": "/offers/0/price",
+            "duplicates": 0
+          }
+        ]
+      },
+      "after": {
+        "got": "PASS",
+        "declared": [
+          "683"
+        ],
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "correct": false,
+        "details": [
+          {
+            "rule": "OFFER.AMOUNT",
+            "result": "r18",
+            "status": "PASS",
+            "priceProof": "e1",
+            "claimProof": "e18",
+            "claimPath": "/offers/0/price",
+            "duplicates": 0
+          }
+        ]
+      }
+    }
+  },
+  "futureNegative": {
+    "html": "<!doctype html><html lang=\"cs\"><head><meta charset=\"utf-8\"><title>Programy</title><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Severka\",\"offers\":[{\"@type\":\"Offer\",\"price\":\"683\",\"priceCurrency\":\"CZK\",\"name\":\"měsíčně\",\"description\":\"Od 14. 7. 2027 nebude tato cena platná.\"}]}</script></head><body><main><h1>Programy</h1><article class=\"d3-tariff\"><h3>Severka</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>683 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH</p></div></div></div></div></article></main></body></html>",
+    "row": {
+      "view": "desktop",
+      "id": "futureNegative-683",
+      "p": 683,
+      "q": 683,
+      "source": "structured",
+      "time": "2027-07-14T10:00:00.000Z",
+      "want": "NONE",
+      "input": "91885f287be8ce5b4eaf42a75798998be19916854d6790f7d56cae8432639f61",
+      "raw": 1,
+      "before": {
+        "got": "PASS",
+        "declared": [
+          "683"
+        ],
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "correct": false,
+        "details": [
+          {
+            "rule": "OFFER.AMOUNT",
+            "result": "r17",
+            "status": "PASS",
+            "priceProof": "e1",
+            "claimProof": "e18",
+            "claimPath": "/offers/0/price",
+            "duplicates": 0
+          }
+        ]
+      },
+      "after": {
+        "got": "PASS",
+        "declared": [
+          "683"
+        ],
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "correct": false,
+        "details": [
+          {
+            "rule": "OFFER.AMOUNT",
+            "result": "r17",
+            "status": "PASS",
+            "priceProof": "e1",
+            "claimProof": "e18",
+            "claimPath": "/offers/0/price",
+            "duplicates": 0
+          }
+        ]
+      }
+    }
+  },
+  "excluded": {
+    "html": "<!doctype html><html lang=\"cs\"><head><meta charset=\"utf-8\"><title>Programy</title><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Severka\",\"offers\":[{\"@type\":\"Offer\",\"price\":\"683\",\"priceCurrency\":\"CZK\",\"name\":\"měsíčně\",\"description\":\"Tato cena není platná pro nákupy na prodejně.\"}]}</script></head><body><main><h1>Programy</h1><article class=\"d3-tariff\"><h3>Severka</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>683 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH</p></div></div></div></div></article></main></body></html>",
+    "row": {
+      "view": "desktop",
+      "id": "excluded-683",
+      "p": 683,
+      "q": 683,
+      "source": "structured",
+      "time": "2027-07-14T10:00:00.000Z",
+      "want": "NONE",
+      "input": "a399b3cf6d02cf2ae39354a949c6c714d47d5b5142093409385ee79b0f423963",
+      "raw": 1,
+      "before": {
+        "got": "PASS",
+        "declared": [
+          "683"
+        ],
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "correct": false,
+        "details": [
+          {
+            "rule": "OFFER.AMOUNT",
+            "result": "r17",
+            "status": "PASS",
+            "priceProof": "e1",
+            "claimProof": "e18",
+            "claimPath": "/offers/0/price",
+            "duplicates": 0
+          }
+        ]
+      },
+      "after": {
+        "got": "PASS",
+        "declared": [
+          "683"
+        ],
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "correct": false,
+        "details": [
+          {
+            "rule": "OFFER.AMOUNT",
+            "result": "r17",
+            "status": "PASS",
+            "priceProof": "e1",
+            "claimProof": "e18",
+            "claimPath": "/offers/0/price",
+            "duplicates": 0
+          }
+        ]
+      }
+    }
+  },
+  "idcard": {
+    "html": "<!doctype html><html lang=\"cs\"><head><meta charset=\"utf-8\"><title>Programy</title><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Severka\",\"offers\":[{\"@type\":\"Offer\",\"price\":\"683\",\"priceCurrency\":\"CZK\",\"name\":\"měsíčně\",\"description\":\"Cena je určena výlučně držitelům průkazu ISIC.\"}]}</script></head><body><main><h1>Programy</h1><article class=\"d3-tariff\"><h3>Severka</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>683 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH</p></div></div></div></div></article></main></body></html>",
+    "row": {
+      "view": "desktop",
+      "id": "idcard-683",
+      "p": 683,
+      "q": 683,
+      "source": "structured",
+      "time": "2027-07-14T10:00:00.000Z",
+      "want": "NONE",
+      "input": "57bcc42213e8fefbbcfd212fb8e858f490522e770ab25ad62de9be9c63d3de37",
+      "raw": 1,
+      "before": {
+        "got": "PASS",
+        "declared": [
+          "683"
+        ],
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "correct": false,
+        "details": [
+          {
+            "rule": "OFFER.AMOUNT",
+            "result": "r17",
+            "status": "PASS",
+            "priceProof": "e1",
+            "claimProof": "e18",
+            "claimPath": "/offers/0/price",
+            "duplicates": 0
+          }
+        ]
+      },
+      "after": {
+        "got": "PASS",
+        "declared": [
+          "683"
+        ],
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "correct": false,
+        "details": [
+          {
+            "rule": "OFFER.AMOUNT",
+            "result": "r17",
+            "status": "PASS",
+            "priceProof": "e1",
+            "claimProof": "e18",
+            "claimPath": "/offers/0/price",
+            "duplicates": 0
+          }
+        ]
+      }
+    }
+  },
+  "voucher": {
+    "html": "<!doctype html><html lang=\"cs\"><head><meta charset=\"utf-8\"><title>Programy</title><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Severka\",\"offers\":[{\"@type\":\"Offer\",\"price\":\"683\",\"priceCurrency\":\"CZK\",\"name\":\"měsíčně\",\"description\":\"Platí jen po zadání slevového kódu.\"}]}</script></head><body><main><h1>Programy</h1><article class=\"d3-tariff\"><h3>Severka</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>683 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH</p></div></div></div></div></article></main></body></html>",
+    "row": {
+      "view": "desktop",
+      "id": "voucher-683",
+      "p": 683,
+      "q": 683,
+      "source": "structured",
+      "time": "2027-07-14T10:00:00.000Z",
+      "want": "NONE",
+      "input": "a3daf206fe0217c2b26dae4b3d12fc8e88021c52ca7ea1c6fb02ccf7248fbf06",
+      "raw": 1,
+      "before": {
+        "got": "PASS",
+        "declared": [
+          "683"
+        ],
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "correct": false,
+        "details": [
+          {
+            "rule": "OFFER.AMOUNT",
+            "result": "r17",
+            "status": "PASS",
+            "priceProof": "e1",
+            "claimProof": "e18",
+            "claimPath": "/offers/0/price",
+            "duplicates": 0
+          }
+        ]
+      },
+      "after": {
+        "got": "PASS",
+        "declared": [
+          "683"
+        ],
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "correct": false,
+        "details": [
+          {
+            "rule": "OFFER.AMOUNT",
+            "result": "r17",
+            "status": "PASS",
+            "priceProof": "e1",
+            "claimProof": "e18",
+            "claimPath": "/offers/0/price",
+            "duplicates": 0
+          }
+        ]
+      }
+    }
+  },
+  "faq": {
+    "html": "<!doctype html><html lang=\"cs\"><head><meta charset=\"utf-8\"><title>Programy</title></head><body><main><h1>Programy</h1><article class=\"d3-tariff\"><h3>Severka</h3><div class=\"d3-tariff__price-container\"><div class=\"d3-tariff__price-comparison\"><div class=\"d3-tariff__price-comparison__box\"><strong>683 Kč / měsíc</strong><div class=\"d3-text\"><p>samostatně s DPH</p></div></div></div></div></article><div class=\"d3-faq\"><div class=\"d3-faq__question\"><button aria-controls=\"ans\" aria-expanded=\"false\">Jaký je ceník?</button><div id=\"ans\" hidden><p>Severka – 683 Kč měsíčně jen po zadání slevového kódu</p></div></div></div></main></body></html>",
+    "row": {
+      "view": "desktop",
+      "id": "faq-terms-fold-683",
+      "p": 683,
+      "q": 683,
+      "source": "faq",
+      "time": "2027-07-14T10:00:00.000Z",
+      "want": "NONE",
+      "input": "2b652611dfc7371233b9034bac0b5efce7c4f642afd5650045ebe46f21a8a779",
+      "raw": 1,
+      "before": {
+        "got": "PASS",
+        "declared": [
+          "683"
+        ],
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "correct": false,
+        "details": [
+          {
+            "rule": "PRICE.STATED",
+            "result": "r18",
+            "status": "PASS",
+            "priceProof": "e1",
+            "claimProof": "e2",
+            "claimPath": "visible:7",
+            "duplicates": 0
+          }
+        ]
+      },
+      "after": {
+        "got": "PASS",
+        "declared": [
+          "683"
+        ],
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "correct": false,
+        "details": [
+          {
+            "rule": "PRICE.STATED",
+            "result": "r18",
+            "status": "PASS",
+            "priceProof": "e1",
+            "claimProof": "e2",
+            "claimPath": "visible:7",
+            "duplicates": 0
+          }
+        ]
+      }
+    }
+  }
+}
