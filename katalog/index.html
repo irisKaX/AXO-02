@@ -141,7 +141,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 @media(prefers-reduced-motion:reduce){#swResize span,#swResize span:before,#swSettings,#swSettings[inert]{transition:none}}
 @media(forced-colors:active){#swResize span{outline:1px solid ButtonText}#swResize span:before{background:ButtonText}}
 #rozbalovaci-vyber{padding:20px;margin-bottom:20px;scroll-margin-top:12vh;overflow:visible}
-#rozbalovaci-vyber .amHead small{background:white;color:#0050FF;font-weight:600}
+#rozbalovaci-vyber .amHead small{background:white;color:#056049;font-weight:600}
 .ddBar{margin:18px 0 14px;padding-top:18px;border-top:1px solid #edecf3;display:flex;align-items:center;gap:12px}
 .ddBar label{font-size:14px;font-weight:600;cursor:pointer}
 .ddBar small{margin-left:auto;white-space:nowrap;font-size:13px}
@@ -190,6 +190,41 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  .axoSelect [role=combobox]:is(:focus-visible,[aria-expanded=true]),.axoSelect [role=option].active{outline:2px solid Highlight;outline-offset:-2px}
  .axoSelect [role=listbox]{border-color:CanvasText}
 }
+#kombinovane-pole{padding:20px;margin-bottom:20px;scroll-margin-top:12vh;overflow:visible}
+#kombinovane-pole .amHead small{color:#0050FF;background:white;font-weight:600}
+#mxAnchor{position:relative}
+#mxAnchor .axoSelect{position:static;width:auto}
+#mxField{display:flex;align-items:center;gap:8px;height:44px;background:white;border:1px solid #bcb9c9;border-radius:11px;padding:0 6px 0 13px;color:#585568;transition:border-color .15s,box-shadow .15s,color .15s}
+#mxField:hover{border-color:#6D29D9}
+#mxField:focus-within{color:#6D29D9;border-color:#6D29D9;box-shadow:inset 0 0 0 1px #6D29D9,0 0 0 4px #6D29D91A}
+#mxInput{flex:1;min-width:0;height:100%;padding:0;background:transparent;color:#161617;caret-color:#6D29D9;border:0;outline:0;font-size:15px}
+#mxInput::placeholder{color:#706d7f}
+#mxField button{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;transition:background .15s,color .15s}
+#mxClear[hidden]{display:none}
+#mxClear{background:#F3F3F6;color:#161617}
+#mxClear:hover{color:white;background:#6D29D9}
+#mxToggle:hover{color:#4B13BF}
+#mxToggle svg{transition:transform .22s cubic-bezier(.22,1,.36,1)}
+#mxToggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#mxList [role=option]{gap:12px;min-height:58px;padding-block:8px}
+#mxList svg{flex:none;color:#585568}
+#mxList .mxText{flex:1;min-width:0}
+#mxList b,#mxList small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mxList b{font-weight:600}
+#mxList small,#mxList .mxTime{color:#585568;font-size:13px;font-weight:400}
+#mxList .mxTime{font-variant-numeric:tabular-nums;white-space:nowrap}
+#mxList mark{background:transparent;color:#4B13BF;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+#mxList [aria-selected=true] :is(svg,mark){color:inherit}
+#mxList .active :is(svg,small,.mxTime,mark){color:inherit}
+#mxList .mxEmpty{display:block;cursor:default;padding:12px;font-size:14px;color:#585568}
+#mxList .mxEmpty b{color:#161617;margin-bottom:3px}
+#mxHelp{margin-top:8px;font-size:13px;color:#585568;overflow-wrap:anywhere}
+#mxHelp b{color:#161617}
+#mxAnchor:has(#mxInput[aria-expanded=true])+#mxHelp{clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+#mxField:has([aria-invalid=true]){border-color:#C61836;box-shadow:inset 0 0 0 1px #C61836}
+#mxAnchor:has([aria-invalid=true])+#mxHelp{color:#C61836}
+@media(prefers-reduced-motion:reduce){#mxField,#mxField button,#mxToggle svg{transition:none}}
+@media(forced-colors:active){#mxField:focus-within{outline:2px solid Highlight;outline-offset:2px}}
 </style>
 <header><div><b>AXO</b><span>Design system</span><button class="pill" id="export"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Uložit kopii HTML</button></div></header>
 <main><div class="heading"><div><h1>Katalog komponent</h1><p>Otevři položku a rozhodni, odkud ji pro AXO vezmeme. Zdroj i poznámku můžeš přidat později.</p></div><div class="progress"><div class="line"><small>Rozhodnuto</small><b id="score"></b></div><div class="track"><div id="bar"></div></div></div></div>
@@ -279,7 +314,7 @@ MIT License, Copyright (c) 00Kubi (Kubi) -->
 <div class="swFile"><b>oneplay.webp</b><div>3 840 × 2 160 px <strong id="swResult"></strong></div></div>
 </section>
 <section id="rozbalovaci-vyber" class="sheet" aria-labelledby="ddTitle">
-<div class="amHead"><h2 id="ddTitle">Rozbalovací výběr</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="ddTitle">Rozbalovací výběr</h2><small>Schváleno</small></div>
 <small>Page Inspector · Obrázky · Ukázková data</small>
 <div class="ddBar">
  <label id="ddLabel" for="ddTrigger">Řazení</label>
@@ -311,6 +346,23 @@ MIT License, Copyright (c) 00Kubi (Kubi) -->
 </table>
 <div id="ddStatus" role="status"></div>
 </section>
+<section id="kombinovane-pole" class="sheet" aria-labelledby="mxTitle">
+<div class="amHead"><h2 id="mxTitle">Kombinované pole</h2><small>Návrh</small></div>
+<small>Page Inspector · Historie analýz · Ukázková data</small>
+<div class="inputStage">
+ <label for="mxInput" id="mxLabel">Stránka k analýze</label>
+ <div id="mxAnchor">
+  <div id="mxField">
+   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+   <input id="mxInput" type="text" role="combobox" aria-expanded="false" aria-controls="mxList" aria-autocomplete="list" aria-describedby="mxHelp" autocomplete="off" spellcheck="false" placeholder="Hledat v historii nebo vložit URL">
+   <button id="mxClear" type="button" aria-label="Vymazat adresu" tabindex="-1" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+   <button id="mxToggle" type="button" aria-label="Zobrazit návrhy" aria-controls="mxList" aria-expanded="false" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <div class="axoSelect"><div id="mxList" role="listbox" aria-labelledby="mxLabel" inert></div></div>
+ </div>
+ <div id="mxHelp" role="status">Stačí část názvu nebo adresy. Vlastní URL potvrď klávesou Enter.</div>
+</div>
+</section>
 <div id="list"></div><div id="empty" class="sheet" hidden>Tomuto výběru zatím nic neodpovídá.<button id="reset">Zobrazit celý katalog</button></div></div></div></main>
 <dialog aria-labelledby="name"><form><div class="line"><span class="eyebrow" id="path"></span><button type="button" id="x" aria-label="Zavřít bez uložení">×</button></div><h2 id="name"></h2><p id="purpose"></p>
 <fieldset><legend>Jak s položkou naložíme?</legend><div id="choices"></div></fieldset>
@@ -325,7 +377,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],it
 const palette=[["Fialová", "#6D29D9"], ["Tmavě fialová", "#4B13BF"], ["Modrá", "#0050FF"], ["Černá", "#161617"], ["Bílá", "#FFFFFF"], ["Modrý", "linear-gradient(135deg, #00008C 0%, #0050FF 50%, #AFD7FF 100%)"], ["AXO", "linear-gradient(135deg, #6D29D9 0%, #4B13BF 50%, #0050FF 100%)"]] ;
 let selected='',filter=0,current=0,values=seed.values,timer,local=true;
 try{values=JSON.parse(localStorage.getItem(seed.key))||values}catch{local=false}
-const el=(tag,c='',t='')=>{let e=document.createElement(tag);e.className=c;e.textContent=t;return e},get=i=>values[i]||(items[i][2]==='Vypínač'?{d:4,s:'',n:''}:items[i][2]==='Přepínače jedné volby'?{d:5,s:'',n:'Pro výběr formátu používáme schválený segmentovaný přepínač. Kulaté volby zatím nepotřebujeme.'}:{d:0,s:'',n:''}),norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const el=(tag,c='',t='')=>{let e=document.createElement(tag);e.className=c;e.textContent=t;return e},get=i=>values[i]||(['Vypínač','Rozbalovací výběr'].includes(items[i][2])?{d:4,s:'',n:''}:items[i][2]==='Přepínače jedné volby'?{d:5,s:'',n:'Pro výběr formátu používáme schválený segmentovaný přepínač. Kulaté volby zatím nepotřebujeme.'}:{d:0,s:'',n:''}),norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const cats=[...new Set(items.map(a=>a[1]))],done=i=>!!get(i).d;
 function notice(t){let e=$('#feedback');e.textContent=t;e.hidden=false;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,3200)}
 function choose(c){selected=c;q.value='';filter=0;hideMenu();render();window.scrollTo(0,0)}
@@ -339,7 +391,7 @@ for(const [name,value] of palette){
 }
 function render(){
  $('#brand').hidden=filter===2||!!(selected&&selected!==items[0][1])||!norm('Barevná identita AXO barvy gradient primární sekundární terciární destruktivní ikonové zavřít detail tlačítko smazat mazání historie zobrazit více '+palette.flat().join(' ')).includes(norm(q.value.trim()));
- $('#rozbalovaci-vyber').hidden=$('#vypinac').hidden=$('#radio').hidden=$('#checkbox').hidden=$('#cisla').hidden=$('#hledani').hidden=$('#textarea').hidden=$('#input').hidden=$('#popisek').hidden=$('#lista').hidden=$('#nabidka').hidden=$('#odkazy').hidden=true;
+ $('#kombinovane-pole').hidden=$('#rozbalovaci-vyber').hidden=$('#vypinac').hidden=$('#radio').hidden=$('#checkbox').hidden=$('#cisla').hidden=$('#hledani').hidden=$('#textarea').hidden=$('#input').hidden=$('#popisek').hidden=$('#lista').hidden=$('#nabidka').hidden=$('#odkazy').hidden=true;
  let nav=$('nav'),root=$('#list'),group='',total=0;root.replaceChildren();nav.replaceChildren();
  let words=norm(q.value.trim()).split(/\s+/);
  for(let c of ['',...cats]){
@@ -348,7 +400,8 @@ function render(){
   if(c&&items[ids[0]][0]!==group){group=items[ids[0]][0];nav.append(el('h3','',group))}
   const btn=el('button',c===selected?'active':'',c||'Celý katalog');btn.append(el('small','',num+' / '+ids.length));btn.setAttribute('aria-current',c===selected);btn.onclick=()=>choose(c);nav.append(btn);
   if(!c||selected&&selected!==c)continue;
-  const list=ids.filter(i=>{let v=get(i);return (!filter||filter===(v.d?2:1))&&words.every(w=>norm([...items[i],items[i][2]==="Rozbalovací výběr"?"select dropdown řazení obrázky page inspector název velikost šířka":items[i][2]==="Vypínač"?"switch zmenšit obrázky konvertor":items[i][2]==="Přepínače jedné volby"?"radio formát webp jpg png":items[i][2]==="Zaškrtávací políčko"?"checkbox obrázky vybrat vše":items[i][2]==="Číselné pole"?"konvertor obrázků šířka výška kvalita webp":items[i][2]==="Vyhledávací pole"?"hledání search odkazy URL":items[i][2]==="Víceřádkové pole"?"textarea meta description oneplay":items[i][2]==="Textové pole"?"input URL":items[i][2]==="Odkaz"?"odkazy interní externí v textu metadata oneplay náhled":i===0?palette.flat().join(" ")+" gradient barevná identita":"",labels[v.d],v.s,v.n].join(' ')).includes(w))});
+  const list=ids.filter(i=>{let v=get(i);return (!filter||filter===(v.d?2:1))&&words.every(w=>norm([...items[i],items[i][2]==="Kombinované pole"?"combobox autocomplete našeptávač historie analýz adresa URL stránky page inspector Oneplay":items[i][2]==="Rozbalovací výběr"?"select dropdown řazení obrázky page inspector název velikost šířka":items[i][2]==="Vypínač"?"switch zmenšit obrázky konvertor":items[i][2]==="Přepínače jedné volby"?"radio formát webp jpg png":items[i][2]==="Zaškrtávací políčko"?"checkbox obrázky vybrat vše":items[i][2]==="Číselné pole"?"konvertor obrázků šířka výška kvalita webp":items[i][2]==="Vyhledávací pole"?"hledání search odkazy URL":items[i][2]==="Víceřádkové pole"?"textarea meta description oneplay":items[i][2]==="Textové pole"?"input URL":items[i][2]==="Odkaz"?"odkazy interní externí v textu metadata oneplay náhled":i===0?palette.flat().join(" ")+" gradient barevná identita":"",labels[v.d],v.s,v.n].join(' ')).includes(w))});
+  if(list.some(i=>items[i][2]==='Kombinované pole'))$('#kombinovane-pole').hidden=false;
   if(list.some(i=>items[i][2]==='Rozbalovací výběr'))$('#rozbalovaci-vyber').hidden=false;
   if(list.some(i=>items[i][2]==='Vypínač'))$('#vypinac').hidden=false;
   if(list.some(i=>items[i][2]==='Přepínače jedné volby'&&get(i).d!==5))$('#radio').hidden=false;
@@ -379,7 +432,7 @@ function edit(i){current=i;const a=items[i],v=get(i);$('#path').textContent=a[1]
 $('#undo').onclick=()=>all('.choice input').forEach(r=>r.checked=false);
 $('#x').onclick=$('#cancel').onclick=()=>dlg.close();
 $('form').onsubmit=e=>{e.preventDefault();let v={d:Number($('.choice input:checked')?.value||0),s:$('#src').value.trim(),n:$('#note').value.trim()};
- if(v.s||v.d||v.n||['Přepínače jedné volby','Vypínač'].includes(items[current][2]))values[current]=v;else delete values[current];
+ if(v.s||v.d||v.n||['Přepínače jedné volby','Vypínač','Rozbalovací výběr'].includes(items[current][2]))values[current]=v;else delete values[current];
  try{localStorage.setItem(seed.key,JSON.stringify(values));local=true}catch{local=false}
  dlg.close();render();$('#i'+current)?.focus({preventScroll:true});notice(local?'Uloženo v prohlížeči':'Změna platí do zavření. Ulož kopii HTML.')
 };
@@ -406,6 +459,7 @@ $('#export').onclick=()=>{
  clone.querySelector('#radio').outerHTML=formatOriginal;
  clone.querySelector('#vypinac').outerHTML=swOriginal;
  clone.querySelector('#rozbalovaci-vyber').outerHTML=ddOriginal;
+ clone.querySelector('#kombinovane-pole').outerHTML=mxOriginal;
  const blob=new Blob(['<!doctype html>\n',clone.outerHTML],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='AXO-Katalog-'+new Date().toISOString().slice(0,10)+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),20000)
 };
 const busyButton=document.getElementById('busyDemo'),demoOriginal=busyButton.outerHTML;
@@ -518,6 +572,173 @@ const checkOriginal=document.getElementById('checkbox').outerHTML;
  master.onchange=()=>{boxes.forEach(b=>b.checked=master.checked);syncChecks()};
  boxes.forEach(b=>b.onchange=syncChecks);
  syncChecks()
+}
+const mxOriginal=$('#kombinovane-pole').outerHTML;
+{
+ const input=$('#mxInput'),list=$('#mxList'),field=$('#mxField'),help=$('#mxHelp'),hint=help.textContent;
+ const clear=$('#mxClear'),toggle=$('#mxToggle');
+ const pages=[
+  ['HBO Max k Oneplay','osobni/oneplay/hbo-max','13:20'],
+  ['Sport na Oneplay','osobni/oneplay/sport','10:45'],
+  ['Mobilní tarify NEO+','osobni/volani/mobilni-tarify','09:36'],
+  ['Internet na doma','osobni/internet','08:54'],
+  ['Oneplay','osobni/oneplay','Včera'],
+  ['Fotbal na Oneplay','osobni/oneplay/sport/fotbal','Včera'],
+  ['Podporovaná zařízení pro Oneplay','osobni/oneplay/pruvodce/zarizeni','Včera'],
+  ['Rodinné sledování','osobni/oneplay/rodinne-sledovani','28. 12.'],
+  ['Internet a televize v O2 Spolu','osobni/o2-spolu','27. 12.'],
+  ['Prodejny O2','prodejny','26. 12.']
+ ].map(([title,path,time])=>({title,url:'https://www.o2.cz/'+path,time}));
+ let saved=null,results=[],active=-1;
+ function address(value){
+  if(!/^https?:\/\/[^/\\\s]/i.test(value)||/\s/.test(value))return '';
+  try{const u=new URL(value);return u.hostname&&!u.username&&!u.password?u.href:''}catch{return ''}
+ }
+ function findPages(value,words){
+  const hits=pages.filter(page=>words.every(w=>norm(page.title+' '+page.url).includes(w)));
+  const url=address(value);
+  if(url){
+   const match=pages.find(page=>page.url===url);
+   return [match||{title:'Použít zadanou URL',url},...hits.filter(page=>page!==match)]
+  }
+  return hits
+ }
+ function describe(){
+  input.removeAttribute('aria-invalid');
+  if(saved&&saved.url===input.value){
+   if(saved.time)help.replaceChildren(el('b','',saved.title),' · Poslední analýza '+(saved.time.includes(':')?'dnes '+saved.time:saved.time.toLowerCase()));
+   else help.textContent='Formát URL je v pořádku. Ukázka stránku nenačítá.';
+  }else help.textContent=hint
+ }
+ function expand(open){
+  input.setAttribute('aria-expanded',String(open));
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.setAttribute('aria-label',open?'Skrýt návrhy':'Zobrazit návrhy');
+  list.inert=!open;
+  if(!open){
+   active=-1;
+   input.removeAttribute('aria-activedescendant');
+   describe()
+  }
+ }
+ function place(){
+  if(list.inert)return;
+  const r=field.getBoundingClientRect(),below=innerHeight-r.bottom-20,above=r.top-20;
+  const height=Math.min(304,list.scrollHeight+2),up=below<height&&above>below;
+  list.classList.toggle('above',up);
+  list.style.setProperty('--space',Math.max(58,Math.min(304,Math.floor(up?above:below)))+'px')
+ }
+ function focusOption(i,scroll=true){
+  list.children[active]?.classList.remove('active');
+  active=i;
+  const item=list.children[i];
+  if(!item){input.removeAttribute('aria-activedescendant');return}
+  item.classList.add('active');
+  input.setAttribute('aria-activedescendant',item.id);
+  if(!scroll)return;
+  const top=item.offsetTop-6,bottom=item.offsetTop+item.offsetHeight+6;
+  if(top<list.scrollTop)list.scrollTop=top;
+  else if(bottom>list.scrollTop+list.clientHeight)list.scrollTop=bottom-list.clientHeight
+ }
+ function marked(tag,text,words){
+  const node=el(tag),lower=norm(text);
+  let start=0;
+  while(start<text.length){
+   const next=words.map(w=>[lower.indexOf(w,start),w.length]).filter(([i])=>i>=0).sort((a,b)=>a[0]-b[0])[0];
+   if(!next){node.append(text.slice(start));break}
+   const [i,n]=next;
+   node.append(text.slice(start,i),el('mark','',text.slice(i,i+n)));
+   start=i+n
+  }
+  return node
+ }
+ function option(page,i,words){
+  const item=el('div'),text=el('div','mxText');
+  item.setAttribute('role','option');item.id='mxOpt'+i;
+  item.setAttribute('aria-selected',String(page.url===saved?.url));
+  item.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(page.time?'M3 11a9 9 0 1 1 2.5 7.2M3 5v6h6M12 7v5l3 2':'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19')+'"/></svg>';
+  text.append(marked('b',page.title,words),marked('small',page.url,page.time?words:[]));
+  item.append(text);
+  if(page.time)item.append(el('span','mxTime',page.time));
+  item.onpointermove=()=>{if(active!==i)focusOption(i,false)};
+  item.onclick=()=>choosePage(page);
+  return item
+ }
+ function suggest(typing=false){
+  const value=!typing&&input.value===saved?.url?'':input.value.trim();
+  const words=norm(value).split(/\s+/).filter(Boolean);
+  results=findPages(value,words);
+  if(!value&&saved&&!saved.time)results.unshift(saved);
+  list.replaceChildren(...results.map((page,i)=>option(page,i,words)));
+  if(!results.length){
+   const note=el('div','mxEmpty');
+   note.setAttribute('role','option');note.setAttribute('aria-disabled','true');
+   note.append(el('b','','V historii není žádná shoda.'),'Zkus jiný název nebo vlož celou URL včetně https://.');
+   list.append(note)
+  }
+  const count=results.filter(page=>page.time).length;
+  help.textContent=results[0]&&!results[0].time?'Vlastní URL potvrď klávesou Enter.':count===1?'1 shoda v historii':count+' '+(count>=2&&count<=4?'shody':'shod')+' v historii';
+  input.removeAttribute('aria-invalid');
+  expand(true);place();list.scrollTop=0;
+  focusOption(typing&&value&&results.length?0:-1);
+  if(active<0&&saved){
+   const selected=list.querySelector('[aria-selected=true]');
+   if(selected&&selected.offsetTop+selected.offsetHeight+6>list.clientHeight)list.scrollTop=Math.max(0,selected.offsetTop-(list.clientHeight-selected.offsetHeight)/2)
+  }
+ }
+ function choosePage(page){
+  saved=page;
+  input.value=page?.url||'';
+  clear.hidden=!input.value;
+  expand(false);
+  input.focus({preventScroll:true});input.scrollLeft=0
+ }
+ input.oninput=e=>{
+  clear.hidden=!input.value;
+  if(!e.isComposing)suggest(true)
+ };
+ input.onclick=()=>{if(list.inert)suggest()};
+ input.onblur=()=>{if(!list.inert)expand(false)};
+ input.onkeydown=e=>{
+  if(e.isComposing||e.ctrlKey||e.metaKey)return;
+  const key=e.key;
+  if(key==='Escape'&&!list.inert){
+   e.preventDefault();e.stopPropagation();choosePage(saved);return
+  }
+  if(key==='Tab'){if(!list.inert)expand(false);return}
+  if(key==='ArrowUp'||key==='ArrowDown'){
+   e.preventDefault();
+   if(e.altKey&&key==='ArrowUp'){expand(false);return}
+   if(list.inert)suggest();
+   if(!results.length||e.altKey)return;
+   const step=key==='ArrowDown'?1:-1;
+   const selected=results.findIndex(page=>page.url===saved?.url);
+   const from=active<0?selected:active;
+   focusOption(from<0?(step>0?0:results.length-1):Math.max(0,Math.min(results.length-1,from+step)));
+   return
+  }
+  if(key!=='Enter')return;
+  e.preventDefault();
+  if(!list.inert&&active>=0){choosePage(results[active]);return}
+  const value=input.value.trim(),url=address(value);
+  if(url){choosePage(pages.find(page=>page.url===url)||{title:'Použít zadanou URL',url});return}
+  if(!value){if(list.inert)suggest();return}
+  if(list.inert)suggest(true);
+  if(results.length){choosePage(results[0]);return}
+  expand(false);input.setAttribute('aria-invalid','true');
+  help.textContent='Vyber stránku z historie nebo zadej platnou adresu s https:// nebo http://.'
+ };
+ list.onmousedown=e=>{if(e.target.closest('[role=option]'))e.preventDefault()};
+ field.onmousedown=e=>{if(e.target!==input)e.preventDefault()};
+ field.onclick=e=>{
+  if(e.target===input)return;
+  input.focus({preventScroll:true});
+  if(clear.contains(e.target)){choosePage(null);suggest()}
+  else if(toggle.contains(e.target)&&!list.inert)expand(false);
+  else suggest()
+ };
+ window.addEventListener('resize',place);
+ window.addEventListener('scroll',place,{passive:true});
 }
 const ddOriginal=document.getElementById('rozbalovaci-vyber').outerHTML;
 {
