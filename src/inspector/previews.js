@@ -12,7 +12,7 @@ export const PREVIEW_REASONS = {
   NO_ANALYSIS: "Snímky patří k analyzované stránce. Nejdřív spusťte analýzu.",
   SOURCE_CHANGED: "Zdrojová karta už ukazuje jinou stránku. Spusťte analýzu znovu.",
   ADDRESS_HIDDEN: "Adresa stránky obsahuje citlivý údaj, proto se znovu nenačítá.",
-  NOT_PUBLIC_PAGE: "Snímat jde jen veřejné stránky www.o2.cz.",
+  NOT_PUBLIC_PAGE: "Bez přihlášení se na adrese ukáže něco jiného, AXO proto stránku nesnímá.",
   REDIRECTED_AWAY: "Adresa vede na stránku, kterou AXO nesnímá.",
   LOAD_FAILED: "Stránku se nepodařilo znovu načíst.",
   HTTP_ERROR: "Server vrátil místo stránky chybu.",
@@ -60,9 +60,10 @@ export function initialPreviews(available = false) {
 
 /**
  * source(): { address, snapshotId, tab } of the analyzed page as it is now, or throws a code.
+ * anonymous(address, signal): where the address leads without cookies, { status, url }.
  * allowed(address), seal(address): the rules of the inspector. changed(previews): publish.
  */
-export function createPreviews({ chrome, source, allowed, seal, changed, limits: own = {} }) {
+export function createPreviews({ chrome, source, anonymous, allowed, seal, changed, limits: own = {} }) {
   const limits = { ...LIMITS, ...own };
   const available = !!chrome?.debugger;
   let now = initialPreviews(available), job = null, runs = 0, keeper = null;
@@ -110,8 +111,30 @@ export function createPreviews({ chrome, source, allowed, seal, changed, limits:
     if (job?.tabId) chrome.tabs.remove(job.tabId).catch(() => {});
   }
 
+  /** Only what anybody can open is ever loaded for a picture. Asked once for all profiles. */
+  async function publicAddress(mine, address) {
+    if (mine.open?.asked === address) return mine.open.url;
+    const control = new AbortController();
+    const timer = setTimeout(() => control.abort(), limits.loadMs);
+    mine.stop = () => control.abort();
+    try {
+      const { status, url } = await anonymous(address, control.signal);
+      if (status >= 400) throw new Stop("HTTP_ERROR");
+      if (!allowed(url)) throw new Stop("NOT_PUBLIC_PAGE");
+      mine.open = { asked: address, url: bare(url) };
+      return mine.open.url;
+    } catch (error) {
+      if (mine.cancelled) throw new Stop("CANCELLED");
+      // A way to another web without cookies ends here as well: such an answer cannot be read.
+      throw error instanceof Stop ? error : new Stop(control.signal.aborted ? "TIMEOUT" : "NOT_PUBLIC_PAGE");
+    } finally {
+      clearTimeout(timer);
+      mine.stop = null;
+    }
+  }
+
   /** One profile in one temporary tab. Always cleans up after itself. */
-  async function shoot(name, mine, address, tab) {
+  async function shoot(name, mine, address, open, tab) {
     const { width, height, mobile } = PROFILES[name];
     const started = Date.now();
     const found = [];
@@ -161,6 +184,8 @@ export function createPreviews({ chrome, source, allowed, seal, changed, limits:
         // Before anything is drawn: a page we must not read is left at once.
         if (seen.loader && seen.fixed) return stop("NAVIGATED");
         if (params.frame.url !== "about:blank" && !allowed(params.frame.url)) return stop(params.frame.unreachableUrl ? "LOAD_FAILED" : "REDIRECTED_AWAY");
+        // The server took this browser somewhere else than a visitor without cookies.
+        if (params.frame.url !== "about:blank" && !seen.first && bare((seen.first = params.frame.url)) !== open) return stop("NOT_PUBLIC_PAGE");
         Object.assign(seen, { loader: params.frame.loaderId, address: params.frame.url, loaded: false });
       } else if (method === "Page.navigatedWithinDocument" && params.frameId === seen.frame) {
         if (seen.fixed && bare(params.url) !== bare(seen.address)) return stop("NAVIGATED");
@@ -367,7 +392,9 @@ export function createPreviews({ chrome, source, allowed, seal, changed, limits:
           profile(name, { state: "running", step: "opening", progress: 0 });
           const { address, snapshotId, tab } = await source();
           if (now.snapshotId !== snapshotId) put({ ...now, snapshotId });
-          const { picture, ...result } = await shoot(name, mine, address, tab);
+          const open = await publicAddress(mine, address);
+          if (job !== mine) return;
+          const { picture, ...result } = await shoot(name, mine, address, open, tab);
           if (job !== mine) return;
           // The page may have gone on while its picture was being made.
           const still = await source();

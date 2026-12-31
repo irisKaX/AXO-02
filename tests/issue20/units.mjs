@@ -17,7 +17,7 @@ function world({ attach = async () => {}, send = () => new Promise(() => {}) } =
     tabs: { create: async () => ({ id: 9 }), remove: async (id) => void w.removed.push(id) },
     debugger: { attach, detach: async () => {}, sendCommand: send, onEvent: event(), onDetach: event() },
   };
-  w.previews = createPreviews({ chrome: w.chrome, seal: (a) => a, allowed: () => true, changed: (p) => w.states.push(p), limits: { stepMs: 40 }, source: async () => ({ address: "https://www.o2.cz/", snapshotId: "s", tab: { windowId: 1, index: 0 } }) });
+  w.previews = createPreviews({ chrome: w.chrome, seal: (a) => a, allowed: () => true, anonymous: async (url) => ({ status: 200, url }), changed: (p) => w.states.push(p), limits: { stepMs: 40 }, source: async () => ({ address: "https://www.o2.cz/", snapshotId: "s", tab: { windowId: 1, index: 0 } }) });
   w.clean = () => w.removed.join() === "9" && !w.chrome.debugger.onEvent.size() && !w.chrome.debugger.onDetach.size();
   return w;
 }

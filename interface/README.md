@@ -137,6 +137,7 @@ Chybějící značka v prověřeném dokumentu je `robots.state: "empty"` a `dir
 - `previews` nezávisí na analýze. Chyba snímku nechá `data` beze změny.
 - `available: false` znamená balíček bez oprávnění `debugger`. Tlačítko pro pořízení řiďte podle `can.capture`.
 - Snímek je **nové načtení** veřejné adresy v tomto prohlížeči, ne obraz původní karty. `run` má výslednou adresu, čas, přesměrování i skutečně naměřené rozměry.
+- Před snímáním se AXO jednou zeptá na adresu bez cookies. Stránku, kterou ukáže jen přihlášenému, odmítne s `NOT_PUBLIC_PAGE`.
 - `partial` ukazuje jen část stránky, UI to musí označit. `limits[].message` jsou hotové věty.
 - `image.url` je dočasná adresa v paměti panelu. Stažení: odkaz s `download`. V ukázkách je místo ní `data:`.
 - Obnova analýzy, jiná adresa, jiný dokument a zavření karty snímky zahodí. Změna obsahu stránky ne.

@@ -401,6 +401,21 @@ try {
     const p = (await panel.get()).previews.profiles.mobile;
     equal([p.state, p.run?.redirected, p.run?.redirects, p.run?.finalUrl, p.limits.map((l) => l.code)], ["ready", true, 1, "https://www.o2.cz/osobni/kratka", ["REDIRECTED"]], "přesměrování uvnitř webu");
   }, true);
+  await check("P13", "stránka jen pro přihlášené se nesnímá, i když ji tento prohlížeč ukáže", async () => {
+    await context.addCookies([{ name: "clen", value: "1", url: "https://www.o2.cz/" }]);
+    try {
+      for (const page of ["jen-prihlaseni", "jen-prihlaseni-jinde"]) {
+        const panel = await press(await open(page));
+        await panel.ready();
+        const count = await tabs(panel);
+        await panel.shots("mobile");
+        const p = (await panel.get()).previews.profiles.mobile;
+        equal([p.state, p.reason?.code, p.image, await tabs(panel)], ["error", "NOT_PUBLIC_PAGE", null, count], page);
+      }
+    } finally {
+      await context.clearCookies({ name: "clen" });
+    }
+  }, true);
   await check("P06", "zrušení, opakování jednoho profilu, zavřená dočasná karta", async () => {
     const panel = await press(await open("pomala"));
     await panel.ready();

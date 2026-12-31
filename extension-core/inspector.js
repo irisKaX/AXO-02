@@ -7481,7 +7481,7 @@ var PREVIEW_REASONS = {
   NO_ANALYSIS: "Snímky patří k analyzované stránce. Nejdřív spusťte analýzu.",
   SOURCE_CHANGED: "Zdrojová karta už ukazuje jinou stránku. Spusťte analýzu znovu.",
   ADDRESS_HIDDEN: "Adresa stránky obsahuje citlivý údaj, proto se znovu nenačítá.",
-  NOT_PUBLIC_PAGE: "Snímat jde jen veřejné stránky www.o2.cz.",
+  NOT_PUBLIC_PAGE: "Bez přihlášení se na adrese ukáže něco jiného, AXO proto stránku nesnímá.",
   REDIRECTED_AWAY: "Adresa vede na stránku, kterou AXO nesnímá.",
   LOAD_FAILED: "Stránku se nepodařilo znovu načíst.",
   HTTP_ERROR: "Server vrátil místo stránky chybu.",
@@ -7526,7 +7526,7 @@ function initialPreviews(available = false) {
     profiles: Object.fromEntries(Object.keys(PROFILES).map((name) => [name, blank(name)]))
   };
 }
-function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits: own = {} }) {
+function createPreviews({ chrome, source, anonymous, allowed, seal: seal2, changed, limits: own = {} }) {
   const limits = { ...LIMITS, ...own };
   const available = !!chrome?.debugger;
   let now = initialPreviews(available), job = null, runs = 0, keeper = null;
@@ -7571,7 +7571,26 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
     if (job?.tabId) chrome.tabs.remove(job.tabId).catch(() => {
     });
   }
-  async function shoot(name, mine, address, tab) {
+  async function publicAddress(mine, address) {
+    if (mine.open?.asked === address) return mine.open.url;
+    const control2 = new AbortController();
+    const timer = setTimeout(() => control2.abort(), limits.loadMs);
+    mine.stop = () => control2.abort();
+    try {
+      const { status, url: url2 } = await anonymous(address, control2.signal);
+      if (status >= 400) throw new Stop("HTTP_ERROR");
+      if (!allowed(url2)) throw new Stop("NOT_PUBLIC_PAGE");
+      mine.open = { asked: address, url: bare2(url2) };
+      return mine.open.url;
+    } catch (error) {
+      if (mine.cancelled) throw new Stop("CANCELLED");
+      throw error instanceof Stop ? error : new Stop(control2.signal.aborted ? "TIMEOUT" : "NOT_PUBLIC_PAGE");
+    } finally {
+      clearTimeout(timer);
+      mine.stop = null;
+    }
+  }
+  async function shoot(name, mine, address, open, tab) {
     const { width, height, mobile } = PROFILES[name];
     const started = Date.now();
     const found = [];
@@ -7619,6 +7638,7 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
       else if (method === "Page.frameNavigated" && !params.frame.parentId) {
         if (seen.loader && seen.fixed) return stop("NAVIGATED");
         if (params.frame.url !== "about:blank" && !allowed(params.frame.url)) return stop(params.frame.unreachableUrl ? "LOAD_FAILED" : "REDIRECTED_AWAY");
+        if (params.frame.url !== "about:blank" && !seen.first && bare2(seen.first = params.frame.url) !== open) return stop("NOT_PUBLIC_PAGE");
         Object.assign(seen, { loader: params.frame.loaderId, address: params.frame.url, loaded: false });
       } else if (method === "Page.navigatedWithinDocument" && params.frameId === seen.frame) {
         if (seen.fixed && bare2(params.url) !== bare2(seen.address)) return stop("NAVIGATED");
@@ -7700,14 +7720,14 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
       const missing = await run2(async (bottom2, ms) => {
         const end3 = Date.now() + ms;
         await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 3e3))]);
-        const open = () => [...document.images].filter((i) => {
+        const open2 = () => [...document.images].filter((i) => {
           const { top, left, right, width: width2 } = i.getBoundingClientRect();
           return !i.complete && width2 && right > 0 && left < innerWidth && top + scrollY < bottom2 && i.checkVisibility({ visibilityProperty: true, opacityProperty: true });
         }).length;
-        while (open() && Date.now() < end3) await new Promise((r) => setTimeout(r, 100));
+        while (open2() && Date.now() < end3) await new Promise((r) => setTimeout(r, 100));
         scrollTo({ top: 0, left: 0, behavior: "instant" });
         await new Promise((r) => setTimeout(r, 350));
-        return open();
+        return open2();
       }, most, limits.imagesMs);
       if (missing) limit2("IMAGES_NOT_LOADED");
       const look = () => run2(() => {
@@ -7836,7 +7856,9 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
           profile(name, { state: "running", step: "opening", progress: 0 });
           const { address, snapshotId, tab } = await source();
           if (now.snapshotId !== snapshotId) put({ ...now, snapshotId });
-          const { picture, ...result } = await shoot(name, mine, address, tab);
+          const open = await publicAddress(mine, address);
+          if (job !== mine) return;
+          const { picture, ...result } = await shoot(name, mine, address, open, tab);
           if (job !== mine) return;
           const still = await source();
           if (job !== mine) return;
@@ -9216,6 +9238,7 @@ function supportedPage(address) {
 var tabFromAddress = (hash = globalThis.location?.hash ?? "") => /^#\d+$/.test(hash) ? Number(hash.slice(1)) : null;
 var seal = (address) => privacy().seal({ blocks: [], meta: [], links: [{ raw: address, url: address }] }).links[0].url;
 var bare3 = (address) => address.split("#")[0];
+var WITHOUT_COOKIES = { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" };
 var stamp = () => (/* @__PURE__ */ new Date()).toISOString();
 var within2 = (promise, ms) => {
   let timer;
@@ -9239,7 +9262,13 @@ function createInspector({
     source: previewSource,
     allowed: supportedPage,
     limits: previewLimits,
-    changed: () => publish(last2)
+    changed: () => publish(last2),
+    async anonymous(address, signal) {
+      const { status, url: url2, body } = await fetch(address, { ...WITHOUT_COOKIES, signal });
+      body?.cancel().catch(() => {
+      });
+      return { status, url: url2 };
+    }
   });
   let state = makeState({ ...last2, previews: previews.get() });
   function publish(next) {
@@ -9472,7 +9501,7 @@ function createInspector({
     const timer = setTimeout(() => control2.abort(), extraMs);
     try {
       const { address } = await previewSource();
-      const answer2 = await fetch(address, { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", signal: control2.signal });
+      const answer2 = await fetch(address, { ...WITHOUT_COOKIES, signal: control2.signal });
       const got = { status: answer2.status, redirected: answer2.redirected, url: answer2.url, robots: answer2.headers.get("x-robots-tag"), link: answer2.headers.get("link"), checkedAt: stamp() };
       control2.abort();
       const again = await previewSource();
@@ -9490,7 +9519,7 @@ function createInspector({
     const same2 = await sameDocument();
     const tab = await chrome.tabs.get(tabId).catch(() => null);
     if (!same2 || !tab || held?.identity?.snapshotId !== own.identity.snapshotId) refuseSource("SOURCE_CHANGED");
-    if (!supportedPage(tab.url)) refuseSource("NOT_PUBLIC_PAGE");
+    if (!supportedPage(tab.url)) refuseSource("SOURCE_CHANGED");
     if (seal(tab.url).includes(marker)) refuseSource("ADDRESS_HIDDEN");
     if (bare3(tab.url) !== bare3(own.source.url)) refuseSource("SOURCE_CHANGED");
     return { address: bare3(tab.url), snapshotId: own.identity.snapshotId, tab };

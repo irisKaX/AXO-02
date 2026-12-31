@@ -30,6 +30,7 @@ export const tabFromAddress = (hash = globalThis.location?.hash ?? "") =>
 /** One address on its own, protected by the rules of the snapshot. */
 const seal = (address) => privacy().seal({ blocks: [], meta: [], links: [{ raw: address, url: address }] }).links[0].url;
 const bare = (address) => address.split("#")[0];
+const WITHOUT_COOKIES = { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" };
 const stamp = () => new Date().toISOString();
 const within = (promise, ms) => {
   let timer;
@@ -56,6 +57,11 @@ export function createInspector({
   const previews = createPreviews({
     chrome, seal, source: previewSource, allowed: supportedPage, limits: previewLimits,
     changed: () => publish(last),
+    async anonymous(address, signal) {
+      const { status, url, body } = await fetch(address, { ...WITHOUT_COOKIES, signal });
+      body?.cancel().catch(() => {});
+      return { status, url };
+    },
   });
   let state = makeState({ ...last, previews: previews.get() });
 
@@ -310,7 +316,7 @@ export function createInspector({
     const timer = setTimeout(() => control.abort(), extraMs);
     try {
       const { address } = await previewSource();
-      const answer = await fetch(address, { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", signal: control.signal });
+      const answer = await fetch(address, { ...WITHOUT_COOKIES, signal: control.signal });
       const got = { status: answer.status, redirected: answer.redirected, url: answer.url, robots: answer.headers.get("x-robots-tag"), link: answer.headers.get("link"), checkedAt: stamp() };
       control.abort(); // the body is of no interest
       const again = await previewSource();
@@ -330,7 +336,7 @@ export function createInspector({
     const same = await sameDocument();
     const tab = await chrome.tabs.get(tabId).catch(() => null);
     if (!same || !tab || held?.identity?.snapshotId !== own.identity.snapshotId) refuseSource("SOURCE_CHANGED");
-    if (!supportedPage(tab.url)) refuseSource("NOT_PUBLIC_PAGE");
+    if (!supportedPage(tab.url)) refuseSource("SOURCE_CHANGED");
     if (seal(tab.url).includes(marker)) refuseSource("ADDRESS_HIDDEN");
     if (bare(tab.url) !== bare(own.source.url)) refuseSource("SOURCE_CHANGED");
     return { address: bare(tab.url), snapshotId: own.identity.snapshotId, tab };

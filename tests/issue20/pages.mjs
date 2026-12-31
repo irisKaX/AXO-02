@@ -45,7 +45,7 @@ const bands = (n) => doc(VIEW + "<style>body{margin:0}div{height:" + BAND + "px}
 export function web() {
   const asked = {};
   const turn = (key) => (asked[key] = (asked[key] ?? 0) + 1);
-  return ({ host, path, url }) => {
+  return ({ host, path, url, headers }) => {
     if (host === "cdn.example.com") return path === "/i/cizi.png" ? png(4444, [1, 1, 1]) : path === "/i/sdileny.png" ? { ...png(BYTES.cors, [2, 2, 2]), headers: { "content-type": "image/png", "access-control-allow-origin": "*", "timing-allow-origin": "*" } } : path === "/i/venku.png" ? png(3333, [3, 3, 3]) : null;
     if (host !== "www.o2.cz") return { body: doc("", "<h1>Cizí web</h1>") };
     const file = {
@@ -70,10 +70,13 @@ export function web() {
       "/osobni/hlavicky": () => ({ body: doc("", "<h1>Hlavičky</h1>"), headers: { "x-robots-tag": ["googlebot: nofollow", "noindex"], link: '<https://www.o2.cz/osobni/z-hlavicky>; rel="canonical"', "set-cookie": "relace=1; Path=/" } }),
       "/osobni/bez-hlavicek": () => ({ body: doc("", "<h1>Bez hlaviček</h1>") }),
       "/osobni/dvojce": () => { const n = turn("dvojce"); return { headers: { "cache-control": "no-store" }, body: doc(`<link rel=canonical href="/osobni/dvojce-${n}">`, `<h1>Dvojče ${n}</h1><img src="/i/${n % 2 ? "jedna" : "dve"}.png" alt="">`) }; },
-      "/osobni/podruhe-ven": () => (turn("ven") === 1 ? { headers: { "cache-control": "no-store" }, body: doc("", "<h1>Poprvé</h1>") } : { status: 302, headers: { location: "https://www.example.com/jinam", "cache-control": "no-store" } }),
-      "/osobni/podruhe-skriptem": () => ({ headers: { "cache-control": "no-store" }, body: doc("", "<h1>Skript</h1>" + (turn("skript") === 1 ? "" : "<script>setTimeout(()=>location.replace('https://www.example.com/jinam'),50)</script>")) }),
+      "/osobni/podruhe-ven": () => (turn("ven") <= 2 ? { headers: { "cache-control": "no-store" }, body: doc("", "<h1>Poprvé</h1>") } : { status: 302, headers: { location: "https://www.example.com/jinam", "cache-control": "no-store" } }),
+      "/osobni/podruhe-skriptem": () => ({ headers: { "cache-control": "no-store" }, body: doc("", "<h1>Skript</h1>" + (turn("skript") <= 2 ? "" : "<script>setTimeout(()=>location.replace('https://www.example.com/jinam'),50)</script>")) }),
       "/osobni/podruhe-chyba": () => ({ headers: { "cache-control": "no-store" }, status: turn("chyba") === 1 ? 200 : 503, body: doc("", "<h1>Chyba</h1>") }),
       "/osobni/podruhe-jinde": () => (turn("jinde") === 1 ? { headers: { "cache-control": "no-store" }, body: doc("", "<h1>Poprvé</h1>") } : { status: 302, headers: { location: "/osobni/kratka", "cache-control": "no-store" } }),
+      // Only a signed-in visitor sees the page, the others are sent to the form of the same web.
+      "/osobni/jen-prihlaseni": () => (/clen=1/.test(headers.cookie ?? "") ? { headers: { "cache-control": "no-store" }, body: doc("", "<h1>Soukromé</h1>") } : { status: 302, headers: { location: "/osobni/kratka", "cache-control": "no-store" } }),
+      "/osobni/jen-prihlaseni-jinde": () => (/clen=1/.test(headers.cookie ?? "") ? { headers: { "cache-control": "no-store" }, body: doc("", "<h1>Soukromé</h1>") } : { status: 302, headers: { location: "https://www.example.com/prihlaseni", "cache-control": "no-store" } }),
       "/osobni/pomala": () => ({ delay: turn("pomala") === 1 ? 0 : 3000, headers: { "cache-control": "no-store" }, body: doc("", "<h1>Pomalá</h1>") }),
     }[path];
     return file ? file(url) : null;
