@@ -42,7 +42,7 @@ for k,(commit,version,expected) in {
     res[k]=dict(commit=commit,name=name,sha256=expected,files=hashes,manifest=json.loads((prod/ext/'manifest.json').read_text()))
     if (built.parent/'node_modules').exists() and built.exists():
         res[k]['buildTreeZip']=sha(built.read_bytes())
-    for fname,target in {'extension-core':prod/ext,'interface':prod/'interface','tests':prod/'tests','src':prod/'src',name:orig,'node_modules':lib/'node_modules'}.items():
+    for fname,target in {'extension':prod/'extension','extension-core':prod/ext,'interface':prod/'interface','tests':prod/'tests','src':prod/'src',name:orig,'node_modules':lib/'node_modules'}.items():
         p=root/fname
         if not p.is_symlink(): p.symlink_to(target)
         assert p.resolve()==target.resolve()
