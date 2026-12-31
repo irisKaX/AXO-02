@@ -1,0 +1,52 @@
+[
+  {
+    "delay": 0,
+    "initial": "current",
+    "log": [
+      [
+        "outdated",
+        961.8
+      ]
+    ]
+  },
+  {
+    "delay": 100,
+    "initial": "current",
+    "log": [
+      [
+        "outdated",
+        891
+      ]
+    ]
+  },
+  {
+    "delay": 450,
+    "initial": "current",
+    "log": [
+      [
+        "outdated",
+        513.2
+      ]
+    ]
+  },
+  {
+    "delay": 1250,
+    "initial": "outdated",
+    "log": [
+      [
+        "outdated",
+        11.7
+      ]
+    ]
+  },
+  {
+    "delay": 0,
+    "initial": "current",
+    "log": [
+      [
+        "outdated",
+        974.2
+      ]
+    ]
+  }
+]
