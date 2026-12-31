@@ -22,6 +22,14 @@ export function supportedPage(address) {
 export const tabFromAddress = (hash = globalThis.location?.hash ?? "") =>
   /^#\d+$/.test(hash) ? Number(hash.slice(1)) : null;
 
+// The moments at which a verdict may change although the page does not. Every source
+// of such a moment belongs into this one list.
+const momentsOf = (report) => [report.scope?.nextMoment];
+const firstOf = (moments) => {
+  const known = moments.map((m) => (m ? Date.parse(m) : NaN)).filter(Number.isFinite);
+  return known.length ? Math.min(...known) : Infinity;
+};
+
 const stamp = () => new Date().toISOString();
 const within = (promise, ms) => {
   let timer;
@@ -41,7 +49,8 @@ export function createInspector({
     sequence = 0,
     stopped = false,
     port = null,
-    waiting = 0;
+    waiting = 0,
+    alarm = 0;
   // Everything that belongs to the shown result. Never mixed with the next one.
   let held = null;
   let state = makeState({ status: "idle" });
@@ -64,9 +73,21 @@ export function createInspector({
     held.freshness = { ...after, checkedAt: next.checkedAt ?? held.freshness.checkedAt };
     if (!same(before, after)) publish(held);
   }
-  const confirm = () => freshness({ state: "current", checkedAt: stamp() });
+  const confirm = () => overdue() || freshness({ state: "current", checkedAt: stamp() });
   const doubt = (reason) => freshness({ state: "unknown", reason });
 
+  // "Platí do 31. 1.": the result was right for its time and that time is over. The
+  // clock of the computer decides, a timer may sleep together with it.
+  function overdue() {
+    if (!held || held.status === "stale" || Date.now() < held.until) return false;
+    outdate("VALIDITY_CHANGED");
+    return true;
+  }
+  function guard() {
+    clearTimeout(alarm);
+    if (!held || !Number.isFinite(held.until) || overdue()) return;
+    alarm = setTimeout(guard, Math.min(held.until - Date.now(), 30000));
+  }
   /** The page went on. `keep`: the data still describe the same page and may stay, marked. */
   function outdate(reason, areas = [], keep = true) {
     if (!held) return;
@@ -94,6 +115,7 @@ export function createInspector({
   }
   function close() {
     clearTimeout(waiting);
+    clearTimeout(alarm);
     const old = port;
     port = null;
     try {
@@ -242,6 +264,7 @@ export function createInspector({
         },
         identity: { ...identityOf(report), chromeDocumentId: frame.documentId ?? null },
         versions: versionsOf(report),
+        until: firstOf(momentsOf(report)),
         freshness: {
           state: "unknown",
           reason: "CHECKING",
@@ -252,6 +275,7 @@ export function createInspector({
       };
       publish(held);
       listen(mine);
+      guard();
     } catch (error) {
       if (!current()) return;
       held = null;
@@ -262,7 +286,7 @@ export function createInspector({
   }
 
   async function checkFreshness() {
-    if (stopped || !held) return;
+    if (stopped || !held || overdue()) return;
     if (port) ask({ type: "check" });
     else await lost(run);
   }

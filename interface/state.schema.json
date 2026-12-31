@@ -50,6 +50,7 @@
         "CONTENT_CHANGED",
         "ADDRESS_CHANGED",
         "VIEWPORT_CHANGED",
+        "VALIDITY_CHANGED",
         "DOCUMENT_REPLACED",
         "TAB_CLOSED",
         "TAB_DISCARDED",

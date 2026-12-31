@@ -313,3 +313,12 @@ export function withoutGifts(value, price) {
   return kept.join(" ");
 }
 const conjunctionEnd = / (?:a|ale|avšak|zatímco|přičemž|ovšem) $/u;
+
+/** A text without its calendar days. */
+export function undated(value) {
+  const { text, found } = calendarIn(value);
+  let rest = text;
+  for (const f of found.toReversed())
+    if (f.start || f.end) rest = rest.slice(0, f.index) + " " + rest.slice(f.index + f.length);
+  return found.length ? rest : String(value ?? "");
+}

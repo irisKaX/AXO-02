@@ -8,7 +8,7 @@ UI dostává od jádra jeden objekt **stav** a jen ho vykresluje. Samo nic nemě
 | [examples/](examples) | Ukázkové stavy jako JSON, použitelné bez Chromu |
 | [sample.js](sample.js) | Stejné volání jako ostrý modul, ale nad ukázkami |
 
-Ukázky vytvořil skutečný Collector 1.1.7 a Analyzer 1.4.2 ze smyšlené stránky. Mají `example: true` a pevné identifikátory. Ostrá data mají vždy `example: false`. Shodu ukázek s jádrem i schématem hlídá `npm run check:interface`.
+Ukázky vytvořil skutečný Collector 1.1.7 a Analyzer 1.4.3 ze smyšlené stránky. Mají `example: true` a pevné identifikátory. Ostrá data mají vždy `example: false`. Shodu ukázek s jádrem i schématem hlídá `npm run check:interface`.
 
 ## Rychlý začátek bez Chromu
 
@@ -79,6 +79,7 @@ Dvě pole se čtou odděleně: `status` říká, co se stalo, `display` říká,
 
 - `reason.message` je hotová česká věta. `reason.code` je stálý kód.
 - `can.refresh` říká, zda nabídnout obnovu. `can.reopenFromIcon` znamená, že uživatel musí kliknout na ikonu AXO přímo na zdrojové stránce.
+- `VALIDITY_CHANGED` znamená, že od sběru začalo nebo skončilo některé datum na stránce, třeba konec akce. Stránka se nezměnila, ale verdikty už nemusí platit. Stav je `stale / outdated` jako u změny obsahu.
 - `freshness.areas` jmenuje oblasti, které se změnily. `since` je čas zjištění změny.
 - Zastaralý výsledek se sám nestane aktuálním. Pomůže jen `refresh()`.
 - Při `loading` nejsou žádná data, ani předchozí.
@@ -139,4 +140,4 @@ V [done.json](examples/done.json) je to vidět na nabídce Atlas Alfa: karta uka
 
 ## Verzování
 
-Nové nepovinné pole zvýší verzi na 1.1 a stávající UI se nemění. Přejmenování, odebrání nebo změna významu znamená 2.0. Každou změnu od prvního předání zapisujeme do [issue #17](https://github.com/irisKaX/AXO-02/issues/17) s dopadem na UI.
+Nové nepovinné pole zvýší verzi na 1.1 a stávající UI se nemění. Přejmenování, odebrání nebo změna významu znamená 2.0. Doplněný kód důvodu verzi nemění: UI se řídí poli `status`, `display` a `reason.message`. Verze jádra 1.2.3 takto přidala `VALIDITY_CHANGED`. Každou změnu od prvního předání zapisujeme do [issue #17](https://github.com/irisKaX/AXO-02/issues/17) s dopadem na UI.
