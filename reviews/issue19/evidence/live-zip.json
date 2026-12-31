@@ -1,0 +1,221 @@
+{
+  "from": "AXO-1.2.0-test.1.zip",
+  "zipSha256": "e3722879c014029182f7b1e0f7bf6a64511ca7a4071b3676428b0ef88de6e80a",
+  "files": {
+    "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
+    "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+    "index.html": "677338b6e25373668eb43736aa918eea6cdb53186699e8374c065cb6b3e52ecc",
+    "inspector.js": "a57e1777e339c5db49fb0402ffa8eb6236620c500f388f763bb570095654d04d",
+    "manifest.json": "65725bff8bd2d54d5f0be9ad8e1921ebc6fab34dbb422d48589d145f7fa2da08",
+    "ui.js": "f94c883c6b74a5f557a16850f2e4993480a4d34af615dcc5c499f7427b34d7d2",
+    "watch.js": "e904dc928377b78435015627c7aa40bbb57f96da09ff7022533e4ea059d46374",
+    "worker.js": "035dde5a2cc3f734e9f0af99dedfbeac095bd9c12892c0b59aa27b452885e1a7"
+  },
+  "environment": {
+    "distribution": "Google Chrome 159.0.8154.58",
+    "version": "159.0.8154.58",
+    "path": "/usr/bin/google-chrome",
+    "headless": true,
+    "system": "linux x64",
+    "node": "v24.24.0"
+  },
+  "code": 0,
+  "checks": [
+    {
+      "id": "K90",
+      "what": "https://www.o2.cz/osobni/oneplay",
+      "result": "PASS",
+      "status": "done",
+      "display": "current",
+      "after10s": "done  ",
+      "prices": 13,
+      "versions": {
+        "collector": "1.1.7",
+        "analyzer": "1.4.1",
+        "output": "1.0",
+        "ruleset": "1.0",
+        "policy": "1.0"
+      },
+      "amounts": [
+        {
+          "number": "199",
+          "state": "match"
+        },
+        {
+          "number": "399",
+          "state": "match"
+        },
+        {
+          "number": "349",
+          "state": "match"
+        },
+        {
+          "number": "599",
+          "state": "match"
+        },
+        {
+          "number": "499",
+          "state": "match"
+        },
+        {
+          "number": "799",
+          "state": "match"
+        },
+        {
+          "number": "699",
+          "state": "match"
+        },
+        {
+          "number": "399",
+          "state": "match"
+        },
+        {
+          "number": "349",
+          "state": "match"
+        },
+        {
+          "number": "599",
+          "state": "match"
+        },
+        {
+          "number": "499",
+          "state": "match"
+        },
+        {
+          "number": "799",
+          "state": "match"
+        },
+        {
+          "number": "699",
+          "state": "match"
+        }
+      ],
+      "failure": null
+    },
+    {
+      "id": "K90",
+      "what": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+      "result": "PASS",
+      "status": "done",
+      "display": "current",
+      "after10s": "done  ",
+      "prices": 7,
+      "versions": {
+        "collector": "1.1.7",
+        "analyzer": "1.4.1",
+        "output": "1.0",
+        "ruleset": "1.0",
+        "policy": "1.0"
+      },
+      "amounts": [
+        {
+          "number": "349",
+          "state": "unverified"
+        },
+        {
+          "number": "529",
+          "state": "match"
+        },
+        {
+          "number": "629",
+          "state": "match"
+        },
+        {
+          "number": "799",
+          "state": "match"
+        },
+        {
+          "number": "999",
+          "state": "match"
+        },
+        {
+          "number": "1199",
+          "state": "match"
+        },
+        {
+          "number": "1399",
+          "state": "match"
+        }
+      ],
+      "failure": null
+    },
+    {
+      "id": "K90",
+      "what": "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365",
+      "result": "PASS",
+      "status": "done",
+      "display": "current",
+      "after10s": "done  ",
+      "prices": 3,
+      "versions": {
+        "collector": "1.1.7",
+        "analyzer": "1.4.1",
+        "output": "1.0",
+        "ruleset": "1.0",
+        "policy": "1.0"
+      },
+      "amounts": [
+        {
+          "number": "149",
+          "state": "unverified"
+        },
+        {
+          "number": "289",
+          "state": "unverified"
+        },
+        {
+          "number": "459",
+          "state": "unverified"
+        }
+      ],
+      "failure": null
+    },
+    {
+      "id": "K90",
+      "what": "https://www.o2.cz/osobni/oneplay/smart-tv",
+      "result": "PASS",
+      "status": "done",
+      "display": "current",
+      "after10s": "done  ",
+      "prices": 7,
+      "versions": {
+        "collector": "1.1.7",
+        "analyzer": "1.4.1",
+        "output": "1.0",
+        "ruleset": "1.0",
+        "policy": "1.0"
+      },
+      "amounts": [
+        {
+          "number": "199",
+          "state": "unverified"
+        },
+        {
+          "number": "399",
+          "state": "unverified"
+        },
+        {
+          "number": "349",
+          "state": "unverified"
+        },
+        {
+          "number": "599",
+          "state": "unverified"
+        },
+        {
+          "number": "499",
+          "state": "unverified"
+        },
+        {
+          "number": "799",
+          "state": "unverified"
+        },
+        {
+          "number": "699",
+          "state": "unverified"
+        }
+      ],
+      "failure": null
+    }
+  ]
+}
