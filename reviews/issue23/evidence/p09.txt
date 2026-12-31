@@ -1,0 +1,2 @@
+PRODUCT     P09 uživatel přejde jinam a má zvětšený web: fokus ani zoom se nezmění, snímek má přesnou šířku (20510 ms): fokus a zoom: ["visible",1200,1] místo ["visible",800,1.5]
+PASS        P09 uživatel přejde jinam a má zvětšený web: fokus ani zoom se nezmění, snímek má přesnou šířku (12808 ms)

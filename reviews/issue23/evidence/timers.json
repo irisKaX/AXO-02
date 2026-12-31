@@ -1,0 +1,170 @@
+[
+  {
+    "k": "a",
+    "hold": 0,
+    "at60": [
+      65,
+      "SOURCE_NOT_RESPONDING"
+    ],
+    "log": [
+      [
+        0,
+        "unconfirmed",
+        "CHECKING"
+      ],
+      [
+        6,
+        "probe"
+      ],
+      [
+        41,
+        "unconfirmed",
+        "SOURCE_NOT_RESPONDING"
+      ]
+    ],
+    "final": [
+      "unconfirmed",
+      "SOURCE_NOT_RESPONDING"
+    ]
+  },
+  {
+    "k": "a",
+    "hold": 90,
+    "at60": [
+      98,
+      "CHECKING"
+    ],
+    "log": [
+      [
+        0,
+        "unconfirmed",
+        "CHECKING"
+      ],
+      [
+        98,
+        "probe"
+      ],
+      [
+        132,
+        "unconfirmed",
+        "SOURCE_NOT_RESPONDING"
+      ]
+    ],
+    "final": [
+      "unconfirmed",
+      "SOURCE_NOT_RESPONDING"
+    ]
+  },
+  {
+    "k": "a",
+    "hold": 0,
+    "at60": [
+      64,
+      "SOURCE_NOT_RESPONDING"
+    ],
+    "log": [
+      [
+        1,
+        "unconfirmed",
+        "CHECKING"
+      ],
+      [
+        7,
+        "probe"
+      ],
+      [
+        39,
+        "unconfirmed",
+        "SOURCE_NOT_RESPONDING"
+      ]
+    ],
+    "final": [
+      "unconfirmed",
+      "SOURCE_NOT_RESPONDING"
+    ]
+  },
+  {
+    "k": "b",
+    "hold": 0,
+    "at60": [
+      61,
+      "SOURCE_NOT_RESPONDING"
+    ],
+    "log": [
+      [
+        0,
+        "unconfirmed",
+        "CHECKING"
+      ],
+      [
+        7,
+        "probe"
+      ],
+      [
+        40,
+        "unconfirmed",
+        "SOURCE_NOT_RESPONDING"
+      ]
+    ],
+    "final": [
+      "unconfirmed",
+      "SOURCE_NOT_RESPONDING"
+    ]
+  },
+  {
+    "k": "b",
+    "hold": 90,
+    "at60": [
+      99,
+      "CHECKING"
+    ],
+    "log": [
+      [
+        0,
+        "unconfirmed",
+        "CHECKING"
+      ],
+      [
+        99,
+        "probe"
+      ],
+      [
+        129,
+        "unconfirmed",
+        "SOURCE_NOT_RESPONDING"
+      ]
+    ],
+    "final": [
+      "unconfirmed",
+      "SOURCE_NOT_RESPONDING"
+    ]
+  },
+  {
+    "k": "b",
+    "hold": 0,
+    "at60": [
+      62,
+      "SOURCE_NOT_RESPONDING"
+    ],
+    "log": [
+      [
+        0,
+        "unconfirmed",
+        "CHECKING"
+      ],
+      [
+        4,
+        "probe"
+      ],
+      [
+        37,
+        "unconfirmed",
+        "SOURCE_NOT_RESPONDING"
+      ]
+    ],
+    "final": [
+      "unconfirmed",
+      "SOURCE_NOT_RESPONDING"
+    ]
+  }
+]
