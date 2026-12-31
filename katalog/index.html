@@ -582,7 +582,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 @media(prefers-reduced-motion:reduce){#tbShape.tbSlide,#tbBar button,#tbBar button svg{transition:none}#tbBar button:is(:hover,:active) svg{transform:none}}
 @media(forced-colors:active){#tbBar button[aria-selected=true]{text-decoration:underline 3px;text-underline-offset:5px}#tbShape{border-color:Highlight}#tbBar button:focus-visible{outline-color:Highlight}}
 #navrat-a-cesta-k-detailu{padding:20px;margin-bottom:20px;scroll-margin-top:clamp(16px,9vh,80px);container-type:inline-size}
-#navrat-a-cesta-k-detailu .amHead small{color:#0050FF;background:white;font-weight:600}
+#navrat-a-cesta-k-detailu .amHead small{color:#056049;background:white;font-weight:600}
 #navrat-a-cesta-k-detailu [hidden]{display:none}
 .rcStage{--pad:clamp(16px,3cqw,26px);--edge:#edecf3;margin-top:18px;border:1px solid #e1dfea;border-radius:16px;background:#fff;color:#161617;font-size:14px}
 .rcStage h3{margin:0;line-height:1.26;letter-spacing:-.55px;font-size:20px}
@@ -1106,7 +1106,7 @@ MIT License, Copyright (c) 00Kubi (Kubi) -->
 <p class="tbTip">V záložce Metadata uprav titulek a porovnej náhled s HTML. Změny platí jen v této ukázce.</p>
 </section>
 <section class="sheet" id="navrat-a-cesta-k-detailu" aria-labelledby="rcTitle">
-<div class="amHead"><h2 id="rcTitle">Návrat a cesta k detailu</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="rcTitle">Návrat a cesta k detailu</h2><small>Schváleno</small></div>
 <small>Sken · Analýza stránky Oneplay · Ukázková data</small>
 <div class="rcStage">
  <div class="rcTop">
@@ -1181,7 +1181,7 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],it
 const palette=[["Fialová", "#6D29D9"], ["Tmavě fialová", "#4B13BF"], ["Modrá", "#0050FF"], ["Černá", "#161617"], ["Bílá", "#FFFFFF"], ["Modrý", "linear-gradient(135deg, #00008C 0%, #0050FF 50%, #AFD7FF 100%)"], ["AXO", "linear-gradient(135deg, #6D29D9 0%, #4B13BF 50%, #0050FF 100%)"]] ;
 let selected='',filter=0,current=0,values=seed.values,timer,local=true;
 try{values=JSON.parse(localStorage.getItem(seed.key))||values}catch{local=false}
-const ownExamples=['Vypínač','Rozbalovací výběr','Kombinované pole','Segmentovaný přepínač','Posuvník','Výběr barvy','Výběr souborů','Hlavní navigace','Navigace v modulu','Záložky'];
+const ownExamples=['Vypínač','Rozbalovací výběr','Kombinované pole','Segmentovaný přepínač','Posuvník','Výběr barvy','Výběr souborů','Hlavní navigace','Navigace v modulu','Záložky','Návrat a cesta k detailu'];
 const el=(tag,c='',t='')=>{let e=document.createElement(tag);e.className=c;e.textContent=t;return e},get=i=>values[i]||(ownExamples.includes(items[i][2])?{d:4,s:'',n:''}:items[i][2]==='Přepínače jedné volby'?{d:5,s:'',n:'Pro výběr formátu používáme schválený segmentovaný přepínač. Kulaté volby zatím nepotřebujeme.'}:{d:0,s:'',n:''}),norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 // Schválení ukázky je nezávislé na lokální volbě zdroje.
 const approved=new Set(all('[data-approved-item]').map(e=>e.dataset.approvedItem));
