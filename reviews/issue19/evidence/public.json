@@ -1,0 +1,165 @@
+{
+  "started": "2026-12-31T10:27:02.812Z",
+  "ended": "2026-12-31T10:30:07.203Z",
+  "chrome": "159.0.8154.58",
+  "views": {
+    "desktop": {
+      "observations": 24,
+      "reference": {
+        "visible": 153,
+        "found": 151,
+        "assigned": 150,
+        "comparable": 90,
+        "compared": 77,
+        "match": 77,
+        "omitted": 3,
+        "unknown": 1,
+        "lost": 2,
+        "unstated": 2
+      },
+      "knownPriceOnPageAndInLd": 90,
+      "open": {
+        "copilot.2": "MISSING_OFFER_PERIOD",
+        "copilot.3": "OFFER_IDENTITY_CONFLICT",
+        "mobilni-tarify.neo-10gb.akcni": "MISSING_OFFER_PERIOD",
+        "office-365.1": "MISSING_OFFER_PERIOD",
+        "office-365.2": "MISSING_OFFER_PERIOD",
+        "office-365.3": "MISSING_OFFER_PERIOD",
+        "smart-tv.9": "NO_CONFIRMED_COUNTERPART",
+        "smart-tv.10": "NO_CONFIRMED_COUNTERPART",
+        "smart-tv.11": "NO_CONFIRMED_COUNTERPART",
+        "smart-tv.12": "NO_CONFIRMED_COUNTERPART",
+        "smart-tv.13": "NO_CONFIRMED_COUNTERPART",
+        "smart-tv.14": "NO_CONFIRMED_COUNTERPART",
+        "smart-tv.15": "NO_CONFIRMED_COUNTERPART"
+      },
+      "incomplete": [
+        "smart-tv.3",
+        "smart-tv.7",
+        "smart-tv.8"
+      ]
+    },
+    "mobile": {
+      "observations": 24,
+      "reference": {
+        "visible": 145,
+        "found": 145,
+        "assigned": 144,
+        "comparable": 90,
+        "compared": 77,
+        "match": 77,
+        "omitted": 3,
+        "unknown": 1
+      },
+      "knownPriceOnPageAndInLd": 90,
+      "open": {
+        "copilot.2": "MISSING_OFFER_PERIOD",
+        "copilot.3": "OFFER_IDENTITY_CONFLICT",
+        "mobilni-tarify.neo-10gb.akcni": "MISSING_OFFER_PERIOD",
+        "office-365.1": "MISSING_OFFER_PERIOD",
+        "office-365.2": "MISSING_OFFER_PERIOD",
+        "office-365.3": "MISSING_OFFER_PERIOD",
+        "smart-tv.9": "NO_CONFIRMED_COUNTERPART",
+        "smart-tv.10": "NO_CONFIRMED_COUNTERPART",
+        "smart-tv.11": "NO_CONFIRMED_COUNTERPART",
+        "smart-tv.12": "NO_CONFIRMED_COUNTERPART",
+        "smart-tv.13": "NO_CONFIRMED_COUNTERPART",
+        "smart-tv.14": "NO_CONFIRMED_COUNTERPART",
+        "smart-tv.15": "NO_CONFIRMED_COUNTERPART"
+      },
+      "incomplete": [
+        "smart-tv.3"
+      ]
+    }
+  },
+  "nodeValues": {
+    "heading": {
+      "checked": 1496,
+      "equal": 1496
+    },
+    "image": {
+      "checked": 1760,
+      "equal": 1760
+    },
+    "ld": {
+      "checked": 190,
+      "equal": 180
+    },
+    "link": {
+      "checked": 9150,
+      "equal": 9150
+    },
+    "meta": {
+      "checked": 96,
+      "equal": 96
+    },
+    "price": {
+      "checked": 774,
+      "equal": 774
+    }
+  },
+  "decided": {
+    "structured": 154,
+    "faq": 45
+  },
+  "badProof": 0,
+  "sectionOrphans": 0,
+  "sections": {
+    "metadata": 96,
+    "openGraph": 302,
+    "robots": 0,
+    "headings": 1496,
+    "links": 9156,
+    "actions": 557,
+    "images": 12550,
+    "structuredData": 492,
+    "prices": 453
+  },
+  "detail": {
+    "started": "2026-12-31T10:38:50.439Z",
+    "settled": 48,
+    "blocked": [],
+    "absent": 6,
+    "date": "2026-12-31T10:41:01.872Z",
+    "og": [
+      302,
+      302
+    ],
+    "cta": [
+      557,
+      533
+    ],
+    "ld": [
+      190,
+      180,
+      180,
+      190
+    ],
+    "prices": [
+      777,
+      777,
+      413
+    ]
+  },
+  "mobileLabelReview": {
+    "views": 48,
+    "blocked": [],
+    "actions": 557,
+    "textContent": 533,
+    "renderedInstead": 24
+  },
+  "numberReview": {
+    "views": 48,
+    "blocked": [],
+    "categories": {
+      "EQUAL": 413,
+      "COLLAPSED": 302,
+      "FORMATTING": 40,
+      "COVERED": 12,
+      "CLIPPED": 6,
+      "HIDDEN": 4
+    },
+    "reported": 453,
+    "sourceRowsWithCheck": 777
+  }
+}

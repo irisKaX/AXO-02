@@ -1,0 +1,878 @@
+{
+  "started": "2026-12-31T10:48:08.458Z",
+  "browser": "159.0.8154.58",
+  "views": [
+    {
+      "page": "bezdratovy-internet",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:40.263Z",
+      "sources": 27,
+      "reported": 22,
+      "counts": {
+        "EQUAL": 22,
+        "COLLAPSED": 5
+      },
+      "coords": []
+    },
+    {
+      "page": "bezdratovy-internet",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:40.448Z",
+      "sources": 27,
+      "reported": 22,
+      "counts": {
+        "EQUAL": 22,
+        "COLLAPSED": 5
+      },
+      "coords": []
+    },
+    {
+      "page": "chytra-zarizeni",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:12.688Z",
+      "sources": 10,
+      "reported": 8,
+      "counts": {
+        "EQUAL": 8,
+        "COLLAPSED": 2
+      },
+      "coords": []
+    },
+    {
+      "page": "chytra-zarizeni",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:14.455Z",
+      "sources": 10,
+      "reported": 8,
+      "counts": {
+        "EQUAL": 8,
+        "COLLAPSED": 2
+      },
+      "coords": []
+    },
+    {
+      "page": "copilot",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:51.758Z",
+      "sources": 3,
+      "reported": 3,
+      "counts": {
+        "EQUAL": 3
+      },
+      "coords": []
+    },
+    {
+      "page": "copilot",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:53.558Z",
+      "sources": 3,
+      "reported": 3,
+      "counts": {
+        "EQUAL": 3
+      },
+      "coords": []
+    },
+    {
+      "page": "datamanie",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:44.419Z",
+      "sources": 21,
+      "reported": 18,
+      "counts": {
+        "EQUAL": 18,
+        "COLLAPSED": 3
+      },
+      "coords": []
+    },
+    {
+      "page": "datamanie",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:46.153Z",
+      "sources": 21,
+      "reported": 18,
+      "counts": {
+        "EQUAL": 18,
+        "COLLAPSED": 3
+      },
+      "coords": []
+    },
+    {
+      "page": "firmy-5g",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:50:14.890Z",
+      "sources": 0,
+      "reported": 0,
+      "counts": {},
+      "coords": []
+    },
+    {
+      "page": "firmy-5g",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:50:14.395Z",
+      "sources": 0,
+      "reported": 0,
+      "counts": {},
+      "coords": []
+    },
+    {
+      "page": "firmy-roaming-kanada",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:50:05.277Z",
+      "sources": 38,
+      "reported": 13,
+      "counts": {
+        "EQUAL": 6,
+        "FORMATTING": 7,
+        "COLLAPSED": 25
+      },
+      "coords": []
+    },
+    {
+      "page": "firmy-roaming-kanada",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:50:05.575Z",
+      "sources": 38,
+      "reported": 13,
+      "counts": {
+        "EQUAL": 6,
+        "FORMATTING": 7,
+        "COLLAPSED": 25
+      },
+      "coords": []
+    },
+    {
+      "page": "firmy-tarify",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:06.483Z",
+      "sources": 11,
+      "reported": 11,
+      "counts": {
+        "EQUAL": 11
+      },
+      "coords": []
+    },
+    {
+      "page": "firmy-tarify",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:07.097Z",
+      "sources": 11,
+      "reported": 7,
+      "counts": {
+        "EQUAL": 7,
+        "COVERED": 4
+      },
+      "coords": [
+        {
+          "reason": "COVERED",
+          "x": 110,
+          "width": 87,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 226,
+          "width": 87,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 130,
+          "width": 84,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 241,
+          "width": 84,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        }
+      ]
+    },
+    {
+      "page": "hbo-max",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:24.449Z",
+      "sources": 12,
+      "reported": 9,
+      "counts": {
+        "EQUAL": 9,
+        "COLLAPSED": 3
+      },
+      "coords": []
+    },
+    {
+      "page": "hbo-max",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:22.693Z",
+      "sources": 12,
+      "reported": 9,
+      "counts": {
+        "EQUAL": 9,
+        "COLLAPSED": 3
+      },
+      "coords": []
+    },
+    {
+      "page": "internet-na-cesty",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:56.348Z",
+      "sources": 12,
+      "reported": 8,
+      "counts": {
+        "EQUAL": 6,
+        "FORMATTING": 2,
+        "COLLAPSED": 4
+      },
+      "coords": []
+    },
+    {
+      "page": "internet-na-cesty",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:56.990Z",
+      "sources": 12,
+      "reported": 8,
+      "counts": {
+        "EQUAL": 6,
+        "FORMATTING": 2,
+        "COLLAPSED": 4
+      },
+      "coords": []
+    },
+    {
+      "page": "internet-olomouc",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:57.275Z",
+      "sources": 5,
+      "reported": 5,
+      "counts": {
+        "EQUAL": 5
+      },
+      "coords": []
+    },
+    {
+      "page": "internet-olomouc",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:57.359Z",
+      "sources": 5,
+      "reported": 5,
+      "counts": {
+        "EQUAL": 5
+      },
+      "coords": []
+    },
+    {
+      "page": "machine-tarify",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:03.125Z",
+      "sources": 21,
+      "reported": 8,
+      "counts": {
+        "EQUAL": 8,
+        "COLLAPSED": 13
+      },
+      "coords": []
+    },
+    {
+      "page": "machine-tarify",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:04.886Z",
+      "sources": 21,
+      "reported": 8,
+      "counts": {
+        "EQUAL": 8,
+        "COLLAPSED": 13
+      },
+      "coords": []
+    },
+    {
+      "page": "mobilni-tarify",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:33.478Z",
+      "sources": 32,
+      "reported": 23,
+      "counts": {
+        "EQUAL": 23,
+        "COLLAPSED": 9
+      },
+      "coords": []
+    },
+    {
+      "page": "mobilni-tarify",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:35.585Z",
+      "sources": 32,
+      "reported": 23,
+      "counts": {
+        "EQUAL": 23,
+        "COLLAPSED": 9
+      },
+      "coords": []
+    },
+    {
+      "page": "office-365",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:37.121Z",
+      "sources": 3,
+      "reported": 3,
+      "counts": {
+        "EQUAL": 3
+      },
+      "coords": []
+    },
+    {
+      "page": "office-365",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:36.605Z",
+      "sources": 3,
+      "reported": 3,
+      "counts": {
+        "EQUAL": 3
+      },
+      "coords": []
+    },
+    {
+      "page": "oneplay",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:25.501Z",
+      "sources": 46,
+      "reported": 21,
+      "counts": {
+        "EQUAL": 21,
+        "COLLAPSED": 25
+      },
+      "coords": []
+    },
+    {
+      "page": "oneplay",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:25.768Z",
+      "sources": 46,
+      "reported": 14,
+      "counts": {
+        "EQUAL": 14,
+        "CLIPPED": 6,
+        "COVERED": 1,
+        "COLLAPSED": 25
+      },
+      "coords": [
+        {
+          "reason": "COVERED",
+          "x": 81,
+          "width": 260,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        }
+      ]
+    },
+    {
+      "page": "oneplay-pruvodce",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:50:06.842Z",
+      "sources": 0,
+      "reported": 0,
+      "counts": {},
+      "coords": []
+    },
+    {
+      "page": "oneplay-pruvodce",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:50:09.075Z",
+      "sources": 0,
+      "reported": 0,
+      "counts": {},
+      "coords": []
+    },
+    {
+      "page": "oneplay-sport",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:47.354Z",
+      "sources": 10,
+      "reported": 5,
+      "counts": {
+        "EQUAL": 5,
+        "COLLAPSED": 5
+      },
+      "coords": []
+    },
+    {
+      "page": "oneplay-sport",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:47.787Z",
+      "sources": 10,
+      "reported": 5,
+      "counts": {
+        "EQUAL": 5,
+        "COLLAPSED": 5
+      },
+      "coords": []
+    },
+    {
+      "page": "optika",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:53.909Z",
+      "sources": 22,
+      "reported": 20,
+      "counts": {
+        "EQUAL": 20,
+        "COLLAPSED": 2
+      },
+      "coords": []
+    },
+    {
+      "page": "optika",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:48:55.859Z",
+      "sources": 22,
+      "reported": 20,
+      "counts": {
+        "EQUAL": 20,
+        "COLLAPSED": 2
+      },
+      "coords": []
+    },
+    {
+      "page": "predplacena-karta",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:42.202Z",
+      "sources": 50,
+      "reported": 8,
+      "counts": {
+        "EQUAL": 6,
+        "FORMATTING": 2,
+        "COLLAPSED": 42
+      },
+      "coords": []
+    },
+    {
+      "page": "predplacena-karta",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:44.061Z",
+      "sources": 50,
+      "reported": 8,
+      "counts": {
+        "EQUAL": 6,
+        "FORMATTING": 2,
+        "COLLAPSED": 42
+      },
+      "coords": []
+    },
+    {
+      "page": "pro-mlade",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:22.913Z",
+      "sources": 9,
+      "reported": 9,
+      "counts": {
+        "EQUAL": 9
+      },
+      "coords": []
+    },
+    {
+      "page": "pro-mlade",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:24.448Z",
+      "sources": 9,
+      "reported": 9,
+      "counts": {
+        "EQUAL": 9
+      },
+      "coords": []
+    },
+    {
+      "page": "roaming-japonsko",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:59.397Z",
+      "sources": 13,
+      "reported": 8,
+      "counts": {
+        "EQUAL": 5,
+        "FORMATTING": 3,
+        "COLLAPSED": 5
+      },
+      "coords": []
+    },
+    {
+      "page": "roaming-japonsko",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:50:01.407Z",
+      "sources": 13,
+      "reported": 8,
+      "counts": {
+        "EQUAL": 5,
+        "FORMATTING": 3,
+        "COLLAPSED": 5
+      },
+      "coords": []
+    },
+    {
+      "page": "roaming-svycarsko",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:50:14.605Z",
+      "sources": 13,
+      "reported": 8,
+      "counts": {
+        "EQUAL": 4,
+        "FORMATTING": 4,
+        "COLLAPSED": 5
+      },
+      "coords": []
+    },
+    {
+      "page": "roaming-svycarsko",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:50:16.768Z",
+      "sources": 13,
+      "reported": 8,
+      "counts": {
+        "EQUAL": 4,
+        "FORMATTING": 4,
+        "COLLAPSED": 5
+      },
+      "coords": []
+    },
+    {
+      "page": "smart-tv",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:21.969Z",
+      "sources": 19,
+      "reported": 13,
+      "counts": {
+        "EQUAL": 13,
+        "HIDDEN": 1,
+        "COVERED": 2,
+        "COLLAPSED": 3
+      },
+      "coords": [
+        {
+          "reason": "COVERED",
+          "x": 608,
+          "width": 337,
+          "viewport": 1048,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 608,
+          "width": 51,
+          "viewport": 1048,
+          "clip": "none",
+          "occlusion": "covered"
+        }
+      ]
+    },
+    {
+      "page": "smart-tv",
+      "view": "desktop",
+      "phase": "after5s",
+      "utc": "2026-12-31T10:49:28.093Z",
+      "sources": 24,
+      "reported": 17,
+      "counts": {
+        "EQUAL": 17,
+        "COVERED": 4,
+        "COLLAPSED": 3
+      },
+      "coords": [
+        {
+          "reason": "COVERED",
+          "x": 608,
+          "width": 337,
+          "viewport": 1048,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 608,
+          "width": 51,
+          "viewport": 1048,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 641,
+          "width": 191,
+          "viewport": 1048,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 608,
+          "width": 337,
+          "viewport": 1048,
+          "clip": "none",
+          "occlusion": "covered"
+        }
+      ]
+    },
+    {
+      "page": "smart-tv",
+      "view": "desktop",
+      "phase": "scroll65",
+      "utc": "2026-12-31T10:49:30.479Z",
+      "sources": 24,
+      "reported": 17,
+      "counts": {
+        "EQUAL": 17,
+        "COVERED": 4,
+        "COLLAPSED": 3
+      },
+      "coords": []
+    },
+    {
+      "page": "smart-tv",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:22.125Z",
+      "sources": 22,
+      "reported": 11,
+      "counts": {
+        "EQUAL": 11,
+        "HIDDEN": 3,
+        "COVERED": 5,
+        "COLLAPSED": 3
+      },
+      "coords": [
+        {
+          "reason": "COVERED",
+          "x": 82,
+          "width": 65,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 82,
+          "width": 260,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 82,
+          "width": 45,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 104,
+          "width": 250,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 104,
+          "width": 43,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        }
+      ]
+    },
+    {
+      "page": "smart-tv",
+      "view": "mobile",
+      "phase": "after5s",
+      "utc": "2026-12-31T10:49:28.302Z",
+      "sources": 24,
+      "reported": 13,
+      "counts": {
+        "EQUAL": 13,
+        "COVERED": 8,
+        "COLLAPSED": 3
+      },
+      "coords": [
+        {
+          "reason": "COVERED",
+          "x": 82,
+          "width": 65,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 82,
+          "width": 260,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 82,
+          "width": 45,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 82,
+          "width": 260,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 104,
+          "width": 250,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 104,
+          "width": 43,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 135,
+          "width": 163,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        },
+        {
+          "reason": "COVERED",
+          "x": 104,
+          "width": 250,
+          "viewport": 390,
+          "clip": "none",
+          "occlusion": "covered"
+        }
+      ]
+    },
+    {
+      "page": "smart-tv",
+      "view": "mobile",
+      "phase": "scroll65",
+      "utc": "2026-12-31T10:49:30.814Z",
+      "sources": 24,
+      "reported": 13,
+      "counts": {
+        "EQUAL": 13,
+        "COVERED": 8,
+        "COLLAPSED": 3
+      },
+      "coords": []
+    },
+    {
+      "page": "tarif-14gb",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:48.200Z",
+      "sources": 9,
+      "reported": 9,
+      "counts": {
+        "EQUAL": 7,
+        "FORMATTING": 2
+      },
+      "coords": []
+    },
+    {
+      "page": "tarif-14gb",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:48.321Z",
+      "sources": 9,
+      "reported": 9,
+      "counts": {
+        "EQUAL": 7,
+        "FORMATTING": 2
+      },
+      "coords": []
+    },
+    {
+      "page": "tarif-pro-seniory",
+      "view": "desktop",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:32.130Z",
+      "sources": 1,
+      "reported": 1,
+      "counts": {
+        "EQUAL": 1
+      },
+      "coords": []
+    },
+    {
+      "page": "tarif-pro-seniory",
+      "view": "mobile",
+      "phase": "settled",
+      "utc": "2026-12-31T10:49:33.992Z",
+      "sources": 1,
+      "reported": 1,
+      "counts": {
+        "EQUAL": 1
+      },
+      "coords": []
+    }
+  ],
+  "blocked": []
+}
