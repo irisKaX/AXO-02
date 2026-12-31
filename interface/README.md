@@ -53,7 +53,7 @@ Přepnutí sekce, filtr ani řazení **nevolají nic**. Všechna data jsou ve st
 
 Číslo zdrojové karty bere jádro z adresy stránky (`index.html#123`), kterou otevírá `worker.js`. Jinou kartu lze předat jako `createInspector({ tabId })`. Stránka se musí jmenovat `index.html`, jinak upravte i `worker.js`.
 
-Hned po analýze je výsledek na okamžik `unconfirmed` s důvodem `CHECKING` (obvykle desítky ms), než zdrojová stránka potvrdí, že se mezitím nezměnila. Upozornění kvůli tomuto důvodu proto nezobrazujte dřív než asi po půl sekundě.
+Hned po analýze je výsledek na okamžik `unconfirmed` s důvodem `CHECKING` (obvykle desítky ms), než zdrojová stránka potvrdí, že se mezitím nezměnila. Stejný stav přijde krátce i při každé pozdější změně stránky, než se ověří, zda se týkala obsahu. Upozornění kvůli tomuto důvodu proto nezobrazujte dřív než asi po půl sekundě.
 
 ## Stavy
 
@@ -115,6 +115,7 @@ Snímky obrazovky a responzivní náhledy jádro nevytváří.
 - `current: true` je platná cena nabídky. Ostatní částky (`role`: `previous`, `savings`, `usage`…) se neporovnávají.
 - `verdict.state`: `match`, `mismatch`, `unverified`, `not-compared`. `unverified` není chyba stránky, chybí jen důkaz. `verdict.explanation` je věta pro uživatele.
 - Deklarovaná částka je v `comparisons[]` s `field: "price"`: `declared`, `visible`, `difference`.
+- Jedna cena může mít víc porovnání, třeba s daty (`source: "structured"`) a s FAQ (`"faq"`). Při `mismatch` ukažte to se `status: "FAIL"` a jeho vlastní částkou, ne první v pořadí. Data mohou souhlasit a FAQ ne.
 - `period.normalized`: `billing:1M` za měsíc, `intro:6M` prvních šest měsíců.
 - `summary.contradicted` počítá nabídky s rozporem. Stejná nabídka v kartě i tabulce se počítá jednou, proto se může lišit od počtu položek.
 

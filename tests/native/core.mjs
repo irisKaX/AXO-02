@@ -191,7 +191,7 @@ try {
     const panel = await press(await page("k1", offers()));
     await until(panel, "done", "current");
     const { text } = await view(panel);
-    expect(/Atlas Alfa: na stránce 317, v datech 324 → mismatch/.test(text), "rozdíl není v panelu");
+    expect(/Atlas Alfa: na stránce 317 → mismatch \(data 324: FAIL\)/.test(text), "rozdíl není v panelu");
     const c = await client(panel);
     const s = await c.settled(current);
     lawful(await c.all());
@@ -382,7 +382,7 @@ try {
     expect(!(await workers()).length, "worker se probudil sám");
     await press(tab, panel);
     await until(panel, "done", "current");
-    expect(/na stránce 5,/.test((await view(panel)).text), "nová cena");
+    expect(/na stránce 5 /.test((await view(panel)).text), "nová cena");
     expect((await workers()).length === 1, "worker po kliknutí");
   });
   await check("K14", "druhé kliknutí použije stejný panel a obnoví ho, i z panelu samotného", async () => {
@@ -481,6 +481,73 @@ try {
     expect((await view(panel)).display === "current", "nepoužitý styl");
     await tab.evaluate(() => document.querySelector("article").classList.add("stara"));
     await until(panel, "stale", "outdated");
+  });
+  await check("K19", "každý vstup sběru se hlídá (#19 S1)", async () => {
+    const extra = `<a id=l aria-label="Původní" href="/osobni/x"></a><p id=t>Cena platí do 14. 7. 2027, 09:17.</p><div role=button id=b>Akce</div><div itemscope itemtype="https://schema.org/Product"><meta itemprop=name content=Mikro></div>`;
+    const html = offers().replace("application/ld+json", "application/ld+json; charset=UTF-8").replace("<h4>", extra + "<h4>");
+    const tab = await page("k19", html);
+    const panel = await press(tab);
+    const missed = [];
+    const changes = {
+      "deklarace s parametrem MIME": () => { const e = document.querySelector("script"); e.textContent = e.textContent.replace("324", "335"); },
+      "čas platnosti": () => { document.querySelector("#t").textContent = "Cena platí do 14. 7. 2027, 13:43."; },
+      "aria-label odkazu": () => document.querySelector("#l").setAttribute("aria-label", "Nový"),
+      "zrušená role": () => document.querySelector("#b").removeAttribute("role"),
+      "mikrodata": () => { document.querySelector("[itemprop]").content = "Jiné"; },
+      "typ mikrodat": () => document.querySelector("[itemscope]").setAttribute("itemtype", "https://schema.org/Thing"),
+      "cíl odkazu": () => { document.querySelector("a[href]").href = "/osobni/y"; },
+      "target odkazu": () => document.querySelector("a[target]").removeAttribute("target"),
+      "alt obrázku": () => { document.querySelector("img").alt = "Jiný"; },
+      "zdroj obrázku": () => { document.querySelector("img").src = "/ukazka/jiny.png"; },
+      "popis stránky": () => { document.querySelector("meta[name=description]").content = "Jiný"; },
+      "OG": () => { document.querySelector("meta[property]").content = "Jiné"; },
+      "titulek": () => { document.title = "Jiný"; },
+      "úroveň nadpisu": () => { const h = document.querySelector("h4"), n = document.createElement("h5"); n.textContent = h.textContent; h.replaceWith(n); },
+      "stejný text v jiném odkazu": () => { const [a, b] = document.querySelectorAll("main a[href^='/']"); [a.textContent, b.textContent] = [b.textContent, a.textContent]; },
+    };
+    for (const [name, change] of Object.entries(changes)) {
+      await tab.goto("https://www.o2.cz/axo-native/k19");
+      await panel.click("#refresh");
+      await until(panel, "done", "current");
+      await tab.evaluate(change);
+      const seen = await panel.waitForFunction(() => document.body.dataset.status === "stale", null, { timeout: 1500 }).then(() => true, () => false);
+      if (!seen) missed.push(name);
+    }
+    expect(!missed.length, "nezachyceno: " + missed.join(", "));
+    return { changes: Object.keys(changes).length };
+  });
+  await check("K20", "po změně ceny přestane být výsledek aktuální hned, i na velké stránce (#19 S2)", async () => {
+    const times = {};
+    for (const [size, html] of Object.entries({ mala: offers(), velka: offers().replace("<h4>", Array.from({ length: 1500 }, (_, i) => `<p>Řádek ${i} <a href="/r${i}">Více</a> ${i} Kč</p>`).join("") + "<h4>") })) {
+      const tab = await page("k20" + size, html);
+      const panel = await press(tab);
+      times[size] = [];
+      for (const wait of [0, 100, 450, 1250]) {
+        await panel.click("#refresh");
+        await until(panel, "done", "current");
+        const left = panel.evaluate(() => new Promise((r) => {
+          const o = new MutationObserver(() => { if (document.body.dataset.display !== "current") { o.disconnect(); r(Date.now()); } });
+          o.observe(document.body, { attributes: true });
+          setTimeout(() => r(null), 5000);
+        }));
+        await tab.waitForTimeout(wait);
+        const at = await tab.evaluate((n) => { document.querySelector("strong").textContent = 318 + n + " Kč / měsíc"; return Date.now(); }, wait);
+        const ms = (await left) - at;
+        times[size].push(ms);
+        expect(ms >= 0 && ms < 150, `${size} po ${wait} ms: ${ms} ms`);
+        await until(panel, "stale", "outdated");
+      }
+    }
+    return { times };
+  });
+  await check("K21", "shoda s daty a rozdíl s FAQ ukážou každý svou částku (#19 UI1)", async () => {
+    const answer = (n) => `<div class="d3-faq"><div class="d3-faq__question"><button aria-controls="f" aria-expanded="false">Kolik stojí?</button><div id="f" hidden><p>Atlas Alfa – ${n} Kč měsíčně</p></div></div></div><h4>`;
+    for (const [declared, faq, shown] of [[317, 325, "data 317: PASS, FAQ 325: FAIL"], [325, 317, "data 325: FAIL, FAQ 317: PASS"], [317, 317, "data 317: PASS, FAQ 317: PASS"]]) {
+      const panel = await press(await page("k21-" + declared + faq, offers({ declared }).replace("<h4>", answer(faq))));
+      const { text } = await view(panel);
+      const line = text.split("\n").find((l) => l.startsWith("Atlas Alfa")) ?? "";
+      expect(line.includes(`na stránce 317 → ${shown.includes("FAIL") ? "mismatch" : "match"} (${shown})`), line);
+    }
   });
   for (const address of addresses)
     await check("K90", address, async () => {

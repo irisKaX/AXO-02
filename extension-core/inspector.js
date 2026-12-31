@@ -1477,6 +1477,7 @@ function visibility(row, width, panels) {
 }
 
 // src/analyzer/report.js
+var ANALYZER_VERSION = "1.4.2";
 var groups = [
   "meta",
   "headings",
@@ -1543,7 +1544,7 @@ function validRow(group, r) {
 function context(request) {
   const report = {
     outputVersion: "1.0",
-    analyzerVersion: "1.4.2",
+    analyzerVersion: ANALYZER_VERSION,
     rulesetVersion: "1.0",
     policyVersion: "1.0",
     collectorVersion: null,
@@ -7152,14 +7153,22 @@ var origin = {
   ]
 };
 var NOT_COLLECTED = (key2) => ({ key: key2, state: "unavailable", reason: "NOT_COLLECTED" });
+var COLLECTIONS = [...new Set(Object.values(origin).flatMap(([groups2]) => groups2))];
+var sameStatus = (rule, card) => rule === card || rule === "NOT_APPLICABLE" && card === "INFO";
+var amountOf = (value2) => Number(
+  String(value2).replace(/\s/gu, "").replace(",", ".").replace(/[-–]+$/u, "")
+);
 function pair(snapshot, report) {
   if (report?.diagnostics?.some((d) => d.code === "UNSUPPORTED_INPUT"))
     throw new CoreError("UNSUPPORTED_INPUT");
   if (report?.outputVersion !== "1.0" || !Array.isArray(report.results))
     throw new CoreError("UNSUPPORTED_REPORT", String(report?.outputVersion));
+  if (report.analyzerVersion !== ANALYZER_VERSION)
+    throw new CoreError("UNSUPPORTED_REPORT", String(report.analyzerVersion));
   if (report.snapshotId !== snapshot?.snapshot?.id) refuse("snapshotId");
   if (report.documentId !== snapshot.snapshot.documentId) refuse("documentId");
   if (report.collectorVersion !== snapshot.version) refuse("collectorVersion");
+  for (const name of COLLECTIONS) if (!Array.isArray(snapshot[name])) refuse("no " + name);
   if (report.scope?.time !== snapshot.time) refuse("time");
   const occurrences = /* @__PURE__ */ new Map();
   for (const rows of Object.values(snapshot))
@@ -7175,20 +7184,39 @@ function pair(snapshot, report) {
     if (row === void 0 || row && !e.occurrenceId.startsWith(e.collection + ":"))
       refuse("evidence " + e.id);
     if (e.nodeId && !snapshot.nodes[e.nodeId]) refuse("evidence node " + e.id);
+    const at = e.field === "evidence" ? row?.evidence?.[e.evidenceIndex] : row;
+    if (row && e.nodeId !== at?.nodeId) refuse("evidence node " + e.id);
+    if (evidence2.has(e.id)) refuse("evidence twice " + e.id);
     evidence2.set(e.id, e);
   }
   const results = /* @__PURE__ */ new Map();
   for (const r of report.results) {
     if (r.evidenceIds.some((id) => !evidence2.has(id))) refuse("result " + r.id);
+    if (results.has(r.id)) refuse("result twice " + r.id);
     results.set(r.id, r);
   }
+  for (const [name, ids] of Object.entries(report.sections))
+    if (ids.some((id) => !results.has(id))) refuse("section " + name);
+  const entities = new Set(report.entities.map((e) => e.id));
   for (const v of report.visiblePrices) {
     const row = occurrences.get(v.sourceId);
     if (!v.sourceId.startsWith("priceSources:") || row?.nodeId !== v.nodeId)
       refuse("price " + v.id);
     if (v.evidenceIds.some((id) => !evidence2.has(id))) refuse("price evidence " + v.id);
-    if (v.comparisons.some((c) => c.resultId && !results.has(c.resultId)))
-      refuse("comparison " + v.id);
+    if (amountOf(row.amount) !== amountOf(v.amount)) refuse("amount " + v.id);
+    for (const c of v.comparisons) {
+      if (c.offerId && !entities.has(c.offerId)) refuse("offer of " + v.id);
+      if (!c.resultId) {
+        if (c.status === "PASS" || c.status === "FAIL") refuse("comparison " + v.id);
+        continue;
+      }
+      const r = results.get(c.resultId);
+      if (!r || r.context?.sourceId !== v.sourceId || !sameStatus(r.status, c.status))
+        refuse("comparison " + v.id);
+      if (c.offerId && r.offerId && c.offerId !== r.offerId) refuse("offer of " + v.id);
+      if ((c.status === "PASS" || c.status === "FAIL") && c.field === "price" && String(r.actual?.normalized) !== String(c.declared))
+        refuse("declared of " + v.id);
+    }
   }
   return { occurrences, evidence: evidence2, results };
 }
@@ -7712,7 +7740,11 @@ function createInspector({
       if (own !== port || mine !== run2) return;
       clearTimeout(waiting);
       if (message.type === "same") confirm();
-      else if (message.type === "lost") doubt("NOT_WATCHED");
+      else if (message.type === "maybe") {
+        doubt("CHECKING");
+        clearTimeout(waiting);
+        waiting = setTimeout(() => ask({ type: "check" }), Math.min(message.pause ?? 0, 1e3));
+      } else if (message.type === "lost") doubt("NOT_WATCHED");
       else if (message.type === "changed") {
         const areas = message.areas.filter((a) => a !== "address" && a !== "viewport");
         outdate(
@@ -7751,8 +7783,10 @@ function createInspector({
       return outdate("DOCUMENT_REPLACED", [], false);
     if (held.status === "stale") return;
     if (alive === null) return doubt("PERMISSION_LOST");
-    if (held.reconnected) return doubt("NOT_WATCHED");
-    held.reconnected = true;
+    if (disconnected) {
+      if (held.reconnected) return doubt("NOT_WATCHED");
+      held.reconnected = true;
+    }
     listen(mine);
   }
   async function sameDocument() {
@@ -7851,7 +7885,9 @@ function createInspector({
   const updated = (id) => id === tabId && checkFreshness();
   const revoked = async () => {
     const mine = run2;
-    if (held && await sameDocument() === null && mine === run2) doubt("PERMISSION_LOST");
+    if (!held || await sameDocument() !== null || mine !== run2) return;
+    close();
+    doubt("PERMISSION_LOST");
   };
   const seen = () => globalThis.document?.visibilityState === "visible" && checkFreshness();
   const asked = (message, sender) => {

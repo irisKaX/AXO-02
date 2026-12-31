@@ -1,14 +1,16 @@
-# Testovací sestavení jádra 1.2.1-test.1
+# Testovací sestavení jádra 1.2.2-test.1
 
 Rozšíření pro Chrome s Collectorem 1.1.7, Analyzerem [1.4.2](ANALYZER-1.4.2.md) a [datovým rozhraním 1.0](interface/README.md). Místo UI má jen prostý technický výstup. Nic neposílá mimo prohlížeč a žádá jen o `activeTab` a `scripting`.
 
-Předchozí `AXO-1.2.0-test.1.zip` zůstává v repozitáři jen kvůli přejímce #19. Obsahuje Analyzer 1.4.1 se dvěma známými chybami, nepoužívejte ho.
+Starší `AXO-1.2.0-test.1.zip` a `AXO-1.2.1-test.1.zip` zůstávají v repozitáři jen kvůli přejímce #19. Mají známé chyby, nepoužívejte je.
+
+Verze 1.2.2 opravuje zbylé nálezy #19: hlídání všech vstupů sběru (S1), okamžitý konec aktuálnosti po změně (S2), opožděné potvrzení po odebrání oprávnění (S3), kontrolu vazeb mezi částmi výsledku (I1) a technický výpis ceny se dvěma zdroji (UI1).
 
 Distribuované rozšíření v `extension/` a `AXO-1.1.7.zip` zůstává beze změny. Obě lze mít v Chromu vedle sebe.
 
 ## Instalace
 
-1. Stáhněte `AXO-1.2.1-test.1.zip` a rozbalte ho do nové složky. Součet SHA-256 je v souboru `AXO-1.2.1-test.1.zip.sha256`.
+1. Stáhněte `AXO-1.2.2-test.1.zip` a rozbalte ho do nové složky. Součet SHA-256 je v souboru `AXO-1.2.2-test.1.zip.sha256`.
 2. V Chromu 116 nebo novějším otevřete `chrome://extensions` a zapněte **Režim pro vývojáře**.
 3. Zvolte **Načíst rozbalené** a vyberte rozbalenou složku.
 
@@ -29,27 +31,27 @@ ikona → worker.js otevře index.html#<karta>
 ```
 
 - **Jedna cesta:** původní `analyze.js` ani ukázková data v sestavení nejsou, hlídá to balicí skript.
-- **Stáří výsledku:** aktuální je až po potvrzení ze stránky. Změna obsahu, adresy nebo šířky ho označí jako zastaralý, nový dokument nebo zavření karty data odstraní. Zastaralý výsledek se sám aktuálním nestane.
+- **Stáří výsledku:** aktuální je až po potvrzení ze stránky. Při každé změně, která se může týkat obsahu, hned přestane být aktuální (`CHECKING`) a kontrola pak rozhodne, zda se vrátí, nebo zastará. Změna obsahu, adresy nebo šířky ho označí jako zastaralý, nový dokument nebo zavření karty data odstraní. Zastaralý výsledek se sám aktuálním nestane.
 - **Vypnutý service worker** nevadí, stav drží otevřená karta s výsledkem.
 
 ## Výkon a paměť
 
-Dosavadní panel 1.1.7 a nové jádro vedle sebe, šest vstupů a podmínky z #16, stejný stroj, 30. 12. 2026. Mediány v ms, deset obnov.
+Dosavadní panel 1.1.7 a nové jádro vedle sebe, šest vstupů a podmínky z #16, stejný stroj, 31. 12. 2026. Mediány v ms, deset obnov.
 
 | Vstup | Kliknutí → výsledek | Obnova → data | Obnova → potvrzeno aktuální | Paměť panelu po 10 a 20 obnovách (KiB) |
 |---|---:|---:|---:|---:|
-| Alfa (jednoduchá) | 138 → 225 | 14 → 21 | 25 | 4 916, 4 934 |
-| Sigma (90 karet) | 488 → 726 | 313 → 458 | 506 | 7 227, 7 289 |
-| Oneplay | 882 → 1 139 | 678 → 810 | 836 | 8 136, 8 220 |
-| Mobilní tarify | 815 → 953 | 635 → 633 | 646 | 7 254, 7 352 |
-| Office 365 | 831 → 1 018 | 628 → 711 | 726 | 6 601, 6 637 |
-| Smart TV | 893 → 1 326 | 738 → 816 | 831 | 6 386, 6 434 |
+| Alfa (jednoduchá) | 86 → 150 | 8 → 11 | 12 | 5 587, 5 606 |
+| Sigma (90 karet) | 297 → 504 | 200 → 302 | 324 | 7 905, 7 941 |
+| Oneplay | 599 → 766 | 473 → 541 | 557 | 9 104, 9 227 |
+| Mobilní tarify | 545 → 691 | 399 → 441 | 453 | 7 968, 8 042 |
+| Office 365 | 602 → 730 | 458 → 468 | 480 | 6 709, 6 758 |
+| Smart TV | 669 → 832 | 496 → 571 | 586 | 6 606, 6 668 |
 
-Šipka vede od 1.1.7 k novému jádru. Měřeno na sestavení 1.2.0-test.1 s Analyzerem 1.4.1.
+Šipka vede od 1.1.7 k novému jádru. Měřeno na sestavení 1.2.2-test.1 s Analyzerem 1.4.2.
 
-- **Kde se čas bere:** většinu tvoří sběr, který je stejný. Rozdíl dělá Analyzer 1.4.1, který porovnává ceny důkladněji než původní `analyze.js`, příprava dat pro UI a vykreslení technického výstupu. U Sigmy je cen nejvíc, proto je tam rozdíl největší.
-- **Paměť:** nové jádro drží data všech oblastí, proto začíná výš. Dalších deset obnov přidá nejvýš 98 KiB, počet uzlů a posluchačů neroste.
-- **Hlídání stránky:** jeden pohled stojí 1 až 8 ms, změna se v panelu projevila za 4 až 24 ms.
+- **Kde se čas bere:** většinu tvoří sběr, který je stejný. Rozdíl dělá nový Analyzer, který porovnává ceny důkladněji než původní `analyze.js`, příprava dat pro UI a vykreslení technického výstupu. U Sigmy je cen nejvíc, proto je tam rozdíl největší.
+- **Paměť:** nové jádro drží data všech oblastí, proto začíná výš. Dalších deset obnov přidá nejvýš 123 KiB, počet uzlů a posluchačů neroste.
+- **Hlídání stránky:** jeden pohled stojí obvykle do 9 ms (nejvýš 11), změna se v panelu projevila za 2 až 14 ms.
 - **Proti #16:** tamní časy (medián obnovy 407 až 505 ms) vznikly na jiném stroji. Porovnávat jde jen sloupce téhle tabulky.
 
 [Všechna měření](tests/issue17/results/perf.json)
@@ -58,8 +60,8 @@ Dosavadní panel 1.1.7 a nové jádro vedle sebe, šest vstupů a podmínky z #1
 
 - Zavřené shadow DOM, vnitřek iframe ani obsah kreslený do canvasu se nesledují.
 - Změna jen vzhledu (barva, pozadí ze stylů) se za změnu obsahu nepovažuje. Přeškrtnutí ceny stylem se pozná.
-- Běžící čas ve tvaru 12:41:07 se ignoruje. Odpočet zapsaný jinak výsledek označí jako zastaralý.
-- Na náročné stránce se změna pozná nejpozději po dvacetinásobku doby jedné kontroly.
+- Ignoruje se jen doložený odpočet: prvek s rolí `timer` nebo třídou `countdown` či `odpocet`, anebo čas s vteřinami, který stojí sám nebo za slovem „zbývá“. Jiný odpočet výsledek označí jako zastaralý.
+- Rozhodnutí po změně přijde nejdřív po 100 ms, na náročné stránce až po dvacetinásobku doby jedné kontroly. Do té doby je výsledek `unconfirmed`, ne `current`. Na stránce, která se mění bez přestání, se proto stavy mohou střídat.
 - Po přechodu karty na jiný web je pro obnovu potřeba znovu kliknout na ikonu.
 
 ## Příkazy

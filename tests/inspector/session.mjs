@@ -79,6 +79,39 @@ test("access withdrawn: the data are no longer shown as current, a refresh asks 
   await w.inspector.refresh();
   assert.deepEqual([w.last().status, w.last().reason.code, w.last().can.reopenFromIcon], ["unavailable", "PERMISSION_REQUIRED", true]);
 });
+test("a late confirmation does not outweigh the lost access", async () => {
+  const w = world();
+  await w.inspector.start();
+  await pause();
+  const { port } = w;
+  w.probe = denied;
+  w.chrome.permissions.onRemoved.fire({});
+  await pause();
+  port.onMessage.fire({ type: "same" });
+  await pause();
+  assert.deepEqual([w.last().display, w.last().freshness.reason], ["unconfirmed", "PERMISSION_LOST"]);
+  // The access is back: Chrome and the page are asked again.
+  w.probe = async () => [{ result: true }];
+  await w.inspector.checkFreshness();
+  await pause();
+  assert.equal(w.last().display, "current");
+});
+test("a change nobody has examined yet ends the confirmation at once", async () => {
+  const w = world();
+  await w.inspector.start();
+  await pause();
+  w.answer = null;
+  w.port.onMessage.fire({ type: "maybe", pause: 5 });
+  assert.deepEqual([w.last().display, w.last().freshness.reason], ["unconfirmed", "CHECKING"]);
+  await pause(60);
+  assert.equal(w.last().freshness.reason, "SOURCE_NOT_RESPONDING");
+  w.port.onMessage.fire({ type: "same" });
+  assert.equal(w.last().display, "current");
+  w.port.onMessage.fire({ type: "maybe", pause: 5 });
+  w.port.onMessage.fire({ type: "changed", areas: ["prices"] });
+  await pause(60);
+  assert.equal(w.last().display, "outdated");
+});
 test("a tab that Chrome discarded, before and during the watch", async () => {
   const w = world();
   await w.inspector.start();

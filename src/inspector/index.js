@@ -111,7 +111,12 @@ export function createInspector({
       if (own !== port || mine !== run) return;
       clearTimeout(waiting);
       if (message.type === "same") confirm();
-      else if (message.type === "lost") doubt("NOT_WATCHED");
+      else if (message.type === "maybe") {
+        // Something changed a moment ago. Nobody knows yet whether it matters.
+        doubt("CHECKING");
+        clearTimeout(waiting);
+        waiting = setTimeout(() => ask({ type: "check" }), Math.min(message.pause ?? 0, 1000));
+      } else if (message.type === "lost") doubt("NOT_WATCHED");
       else if (message.type === "changed") {
         const areas = message.areas.filter((a) => a !== "address" && a !== "viewport");
         outdate(
@@ -157,8 +162,10 @@ export function createInspector({
       return outdate("DOCUMENT_REPLACED", [], false);
     if (held.status === "stale") return;
     if (alive === null) return doubt("PERMISSION_LOST");
-    if (held.reconnected) return doubt("NOT_WATCHED");
-    held.reconnected = true;
+    if (disconnected) {
+      if (held.reconnected) return doubt("NOT_WATCHED");
+      held.reconnected = true;
+    }
     listen(mine);
   }
   /** true, false, or null when Chrome does not let us ask. */
@@ -266,7 +273,10 @@ export function createInspector({
   const updated = (id) => id === tabId && checkFreshness();
   const revoked = async () => {
     const mine = run;
-    if (held && (await sameDocument()) === null && mine === run) doubt("PERMISSION_LOST");
+    if (!held || (await sameDocument()) !== null || mine !== run) return;
+    // What the page says later is no proof any more: ask Chrome again first.
+    close();
+    doubt("PERMISSION_LOST");
   };
   const seen = () => globalThis.document?.visibilityState === "visible" && checkFreshness();
   // The icon was clicked again on the source page, which renews the access.

@@ -9,7 +9,29 @@
       for (let i = 0; i < text.length; i++) h = Math.imul(h, 33) ^ text.charCodeAt(i) | 0;
       return h;
     };
-    const steady = (text) => text.replace(/\d{1,2}:\d{2}(?::\d{2})?/g, "0:00").replace(/\s+/g, " ").trim();
+    const flat = (text) => text.replace(/\s+/g, " ").trim();
+    const clock = /\d{1,2}:\d{2}:\d{2}/g;
+    const counting = /(?:zbýv\S*|končí za|odpočet|už jen)\D{0,20}\d{1,2}:\d{2}:\d{2}|^\d{1,2}:\d{2}:\d{2}$/i;
+    const timer = '[role="timer"],[class*="countdown" i],[class*="odpocet" i]';
+    const steady = (text, element) => {
+      const t = flat(text);
+      if (!/\d/.test(t)) return t;
+      if (element?.closest?.(timer)) return t.replace(/\d+/g, "0");
+      return counting.test(t) ? t.replace(clock, "0:00:00") : t;
+    };
+    const noise = /^(?:class|style|tabindex|nonce|data-(?!bg$|src$|srcset$).*|aria-(?:live|busy|current|selected|pressed|valuenow|valuetext|activedescendant))$/i;
+    const JSON_LD = (e) => e.localName === "script" && (e.getAttribute("type") ?? "").split(";")[0].trim().toLowerCase() === "application/ld+json";
+    function areaOf(e) {
+      if (e.closest("head") || e.localName === "meta") return "metadata";
+      if (e.hasAttribute("itemprop") || e.hasAttribute("itemscope") || e.hasAttribute("typeof"))
+        return "structuredData";
+      if (/^(?:img|source|picture|svg|image|use|video|object|embed)$/.test(e.localName))
+        return "images";
+      if (/^h[1-6]$/.test(e.localName)) return "headings";
+      if (/^(?:a|area|button)$/.test(e.localName) || /^(?:button|link)$/.test(e.getAttribute("role")))
+        return "links";
+      return "text";
+    }
     const struck = (e) => {
       for (let i = 0; e && i < 5; i++, e = e.parentElement)
         if (getComputedStyle(e).textDecorationLine.includes("line-through")) return "–";
@@ -34,37 +56,24 @@
         visibility: []
       };
       for (const root of roots()) {
-        const each = (selector, read) => root.querySelectorAll(selector).forEach(read);
-        each(
-          "meta[name],meta[property]",
-          (e) => parts.metadata.push(e.getAttribute("name") ?? e.getAttribute("property"), e.content)
-        );
-        each('script[type="application/ld+json"]', (e) => parts.structuredData.push(e.textContent));
-        each(
-          "[itemprop],[property]:not(meta)",
-          (e) => parts.structuredData.push(
-            e.getAttribute("itemprop") ?? e.getAttribute("property"),
-            e.getAttribute("content") ?? ""
-          )
-        );
-        each("h1,h2,h3,h4,h5,h6", (e) => parts.headings.push(e.tagName, steady(e.textContent)));
-        each(
-          "a[href],area[href]",
-          (e) => parts.links.push(e.getAttribute("href"), steady(e.textContent))
-        );
-        each(
-          "img,source,svg",
-          (e) => parts.images.push(
-            e.tagName,
-            e.getAttribute("src") ?? "",
-            e.getAttribute("srcset") ?? "",
-            e.getAttribute("alt") ?? "-"
-          )
-        );
+        for (const e of root.querySelectorAll("*")) {
+          if (JSON_LD(e)) {
+            parts.structuredData.push(e.textContent);
+            continue;
+          }
+          if (/^(?:script|style|noscript|template|link)$/.test(e.localName)) continue;
+          const area = areaOf(e);
+          if (area !== "text") parts[area].push(e.localName);
+          for (const { name, value } of e.attributes)
+            if (!noise.test(name)) parts[area].push(name, value);
+            else if (name === "style" && value.includes("url("))
+              parts.images.push((value.match(/url\([^)]*\)/g) ?? []).join());
+          if (area === "headings" || area === "links") parts[area].push(steady(e.textContent, e));
+        }
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
         for (let n = walker.nextNode(); n; n = walker.nextNode()) {
           if (SKIP.has(n.parentElement?.tagName)) continue;
-          const text = steady(n.data);
+          const text = steady(n.data, n.parentElement);
           if (!text) continue;
           parts.text.push(text);
           if (/\d/.test(text) || /Kč|CZK|€/.test(text)) {
@@ -73,7 +82,8 @@
           }
         }
         const shown = root === document ? document.body : root.host;
-        parts.visibility.push(steady(shown?.innerText ?? ""));
+        const lines = (shown?.innerText ?? "").split("\n");
+        parts.visibility.push(...lines.map((line) => steady(line)));
       }
       const out = { address: hash(location.href), viewport: innerWidth };
       for (const [key, list] of Object.entries(parts)) out[key] = hash(list.join(""));
@@ -84,9 +94,26 @@
     function start() {
       const memory = [];
       const ports = /* @__PURE__ */ new Set();
-      let last = 0, cost = 0, timer = 0;
+      let last = 0, cost = 0, timer2 = 0;
       const observed = /* @__PURE__ */ new WeakSet();
-      const observer = new MutationObserver(() => touched());
+      const matters = (record) => {
+        const { type, target, attributeName: name } = record;
+        const e = target.nodeType === 1 ? target : target.parentElement;
+        if (type === "characterData") {
+          if (/^(?:SCRIPT|STYLE)$/.test(e?.tagName) && !JSON_LD(e)) return false;
+          return steady(record.oldValue ?? "", e) !== steady(target.data, e);
+        }
+        if (type === "childList") {
+          const all = [...record.addedNodes, ...record.removedNodes];
+          const texts = (list) => steady([...list].map((n) => n.textContent).join(""), e);
+          if (all.every((n) => n.nodeType === 3))
+            return texts(record.addedNodes) !== texts(record.removedNodes);
+          return all.some((n) => !/^(?:SCRIPT|STYLE|LINK|#comment)$/.test(n.nodeName) || JSON_LD(n));
+        }
+        if (!noise.test(name)) return target.getAttribute(name) !== record.oldValue;
+        return /^(?:class|style)$/.test(name) && /\d\s*(?:Kč|CZK|€)/.test(e.textContent.slice(0, 2e3));
+      };
+      const observer = new MutationObserver((records) => touched(records.some(matters)));
       const observe = () => {
         for (const root of roots())
           if (!observed.has(root)) {
@@ -95,19 +122,35 @@
               subtree: true,
               childList: true,
               characterData: true,
-              attributes: true
+              attributes: true,
+              attributeOldValue: true,
+              characterDataOldValue: true
             });
           }
       };
-      function touched() {
+      function touched(doubt = true) {
         if (!ports.size) return;
-        const pause = Math.max(1e3, cost * 20) - (performance.now() - last);
-        if (pause <= 0) check();
-        else if (!timer) timer = setTimeout(check, pause);
+        const pause = Math.max(100, cost * 20) - (performance.now() - last);
+        if (pause <= 0) return check();
+        if (doubt) {
+          for (const entry of ports)
+            if (!entry.doubted) {
+              entry.doubted = true;
+              send(entry, { type: "maybe", pause: Math.ceil(pause) });
+            }
+        }
+        if (!timer2) timer2 = setTimeout(check, pause);
+      }
+      function send(entry, message) {
+        try {
+          entry.port.postMessage(message);
+        } catch {
+          ports.delete(entry);
+        }
       }
       function check() {
-        clearTimeout(timer);
-        timer = 0;
+        clearTimeout(timer2);
+        timer2 = 0;
         const begin = performance.now();
         observe();
         const now = look();
@@ -116,15 +159,12 @@
         for (const entry of [...ports]) tell(entry, now);
       }
       function tell(entry, now) {
-        const { port, base } = entry;
-        try {
-          if (!base) return port.postMessage({ type: "lost" });
-          const areas = Object.keys(now).filter((k) => now[k] !== base[k]);
-          port.postMessage(areas.length ? { type: "changed", areas } : { type: "same" });
-          if (areas.length) ports.delete(entry);
-        } catch {
-          ports.delete(entry);
-        }
+        const { base } = entry;
+        entry.doubted = false;
+        if (!base) return send(entry, { type: "lost" });
+        const areas = Object.keys(now).filter((k) => now[k] !== base[k]);
+        send(entry, areas.length ? { type: "changed", areas } : { type: "same" });
+        if (areas.length) ports.delete(entry);
       }
       chrome.runtime.onConnect.addListener((port) => {
         if (port.name !== "axo-watch") return;
@@ -135,14 +175,17 @@
             entry.base = memory.filter(([time]) => time <= message.time).at(-1)?.[1] ?? null;
             ports.add(entry);
           }
+          const begin = performance.now();
           observe();
           const now = look();
           last = performance.now();
+          cost = last - begin;
           tell(entry, now);
         });
       });
-      for (const event of ["popstate", "hashchange", "resize"]) addEventListener(event, touched);
-      world.navigation?.addEventListener?.("currententrychange", touched);
+      for (const event of ["popstate", "hashchange", "resize"])
+        addEventListener(event, () => touched());
+      world.navigation?.addEventListener?.("currententrychange", () => touched());
       return {
         remember() {
           observe();

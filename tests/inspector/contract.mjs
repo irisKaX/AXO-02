@@ -7,6 +7,7 @@ import { analyze } from "../../src/analyzer/index.js";
 import { buildData, INTERFACE_VERSION, pair, SECTIONS } from "../../src/inspector/model.js";
 import { makeState, REASONS, STATUSES } from "../../src/inspector/states.js";
 import { createInspector, examples } from "../../interface/sample.js";
+import { launch } from "../reference/lib/browser.mjs";
 import { folder, make } from "./examples.mjs";
 
 const json = async (at) => JSON.parse(await readFile(at, "utf8"));
@@ -109,4 +110,53 @@ test("the sample inspector has the calls of the real one", async () => {
   inspector.stop();
   assert.deepEqual(seen, [["loading", 2], ["done", 2], ["stale", 3]]);
   obeys(inspector.getState(), "sample");
+});
+
+// The mistakes of a future producer that the review #19 (I1) let in on purpose.
+test("a report whose links contradict each other is refused", async () => {
+  const snapshot = await json(new URL("./fixture.json", import.meta.url));
+  const report = analyze({ inputVersion: "1.0", snapshot });
+  buildData(snapshot, report);
+  const priced = (r) => r.visiblePrices.filter((v) => v.comparisons.some((c) => c.resultId));
+  for (const [name, spoil] of Object.entries({
+    "amount of another price": (s, r) => (r.visiblePrices[0].amount = r.visiblePrices[1].amount),
+    "node of another price": (s, r) => (r.evidence.find((e) => e.occurrenceId === s.priceSources[0].occurrenceId).nodeId = s.priceSources[1].nodeId),
+    "result of another price": (s, r) => (priced(r)[0].comparisons[0].resultId = priced(r)[1].comparisons[0].resultId),
+    "another status": (s, r) => (priced(r)[0].comparisons[0].status = "PASS"),
+    "another declared amount": (s, r) => (priced(r)[0].comparisons[0].declared = "1"),
+    "verdict without a finding": (s, r) => delete priced(r)[0].comparisons[0].resultId,
+    "unknown offer": (s, r) => (priced(r)[0].comparisons[0].offerId = "sd:99999"),
+    "finding twice": (s, r) => r.results.push({ ...r.results[0], status: "FAIL" }),
+    "evidence twice": (s, r) => r.evidence.push({ ...r.evidence[0] }),
+    "orphan in a section": (s, r) => r.sections.metadata.push("r90000"),
+    "a collection is missing": (s) => delete s.links,
+    "another Analyzer": (s, r) => (r.analyzerVersion = "0.1.0"),
+  })) {
+    const [s, r] = [structuredClone(snapshot), structuredClone(report)];
+    spoil(s, r);
+    assert.throws(() => buildData(s, r), (e) => ["INCONSISTENT_RESULT", "UNSUPPORTED_REPORT"].includes(e.code), name);
+  }
+});
+
+// Both were refused by mistake while the checks above were written.
+test("microdata, RDFa and the labels of a link with an image are not a contradiction", async () => {
+  const browser = await launch();
+  const page = await browser.newPage();
+  await page.route(/^https?:/, (route) =>
+    route.fulfill({
+      contentType: "text/html; charset=utf-8",
+      body: `<!doctype html><html lang=cs><title>Atlas</title><h1>Atlas</h1>
+        <a href="/a"><img src="/a.png" alt="Atlas Alfa"><span>Více</span></a>
+        <div itemscope itemtype="https://schema.org/Product"><span itemprop=name>Alfa</span>
+          <div itemprop=offers itemscope itemtype="https://schema.org/Offer"><b itemprop=price>317</b><meta itemprop=priceCurrency content=CZK></div></div>
+        <div vocab="https://schema.org/" typeof=Product><span property=name>Beta</span></div>`,
+    }),
+  );
+  await page.goto("https://www.o2.cz/osobni/mikrodata");
+  const snapshot = await page.evaluate(await readFile(new URL("../../extension/collect.js", import.meta.url), "utf8"));
+  await browser.close();
+  const report = analyze({ inputVersion: "1.0", snapshot });
+  assert.ok(report.evidence.some((e) => e.field === "evidence" && e.nodeId !== snapshot.blocks.find((b) => b.occurrenceId === e.occurrenceId).nodeId));
+  assert.ok(report.evidence.some((e) => e.field === "labels"));
+  buildData(snapshot, report);
 });
