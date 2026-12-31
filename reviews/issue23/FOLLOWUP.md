@@ -40,3 +40,29 @@ ORIGINAL="$D/spot18/pkg/a" xvfb-run -a node "$R/boundary.mjs" "$D/spot18" a
 node "$D/spot18/prices.mjs" "$D/spot18"
 python3 "$R/post18.py" "$D" --export
 ```
+
+## Cílené ověření společné 1.3.3
+
+Poslední revizí **tohoto doplňku** je [4ef41150c24c2e99d16c8c9469ffc726ed8f9820](https://github.com/irisKaX/AXO-02/commit/4ef41150c24c2e99d16c8c9469ffc726ed8f9820). Ověřeno předkovství 2a0eb3d a nulový rozdíl podstromů src/collector a src/analyzer. Cenové výsledky 1.4.3 výše platí pro tento společný zdroj. Třetí přepočet týchž 480 vstupů nepočítám. Znovu jsem ověřil oba originální archivy a v každém běžícím rozšíření verze Collector 1.1.7 a Analyzer 1.4.3.
+
+| Původní archiv | SHA-256 |
+|---|---|
+| AXO-1.3.3-test.1.zip | `8ada5b23624e2bbd62a2057c3f922facfdeee9bfa2a6e88db9e581d574342c80` |
+| AXO-1.3.3-test.1-snimky.zip | `6bcf98ca2e6c6faab5cc3e0538e8cbbce2ed3857cbd92a59174841dc83c94707` |
+
+- **PASS u reprodukovaných změn v základním ZIPu.** [Obě záměny viditelnosti](evidence/4ef4115/sessions-b-zip.json) i [termín ceny](evidence/4ef4115/period-b-zip.json) automaticky vedly na stale/outdated. [Konec pravidla robots](evidence/4ef4115/navigation-b-zip.json) byl při odečtu 1 508 ms po mezi označen VALIDITY_CHANGED. I po pokusu o ověření hlaviček zůstává stav outdated, po obnově EXPIRED. Dřívější částky i zelený signál zůstávají uvnitř starých dat, UI proto musí vždy vycházet z aktuálnosti celé relace.
+- V [deseti případech SEO](evidence/4ef4115/seo-b-zip.json) se shodují všechny cílové adresy s Chrome. U odkazu na jiný dokument s anchor ani u citovaného názvu se nesprávná canonical nevrátila. Nejasný termín i nerozlišitelný rozsah HTTP jsou oranžové, platný minulý termín červený. Obě smíšené deklarace viewportu mají souhrn partly-invalid. Vlastní kontrola délek obrázků zůstala správná.
+- **PASS pro bezpečné odmítnutí, BLOCKED pro možnost snímat.** [Základ](evidence/4ef4115/capture-b-zip.json) zůstává bez snímání. [Varianta se snímky](evidence/4ef4115/capture-c-zip.json) bez povolení anonymního režimu v obou případech skončila ANONYMOUS_NOT_ALLOWED, žádné načtení navíc, žádný obraz. Stejně jako u 1.3.2 skončil zachovaný skript kódem 1 pro nezískaný modrý kontrolní snímek. Nový izolovaný režim, skutečné soukromí jeho výstupu a zoom s uděleným přístupem zde nemají potvrzení. Podle #23 jsem přístupy neměnil.
+- **Toto je kandidát na novou přejímku základního balíčku.** Výrazně lepší dílčí výsledek odůvodňuje přezkoušet právě tuto linii. Nezapočítávám jí brány, živé měření ani úplnou kontrolu UI ze starších verzí. Žádné novější verzi nepřiděluji souhrnný PASS.
+
+```bash
+git worktree add --detach "$D/post21" 4ef41150c24c2e99d16c8c9469ffc726ed8f9820
+git merge-base --is-ancestor 2a0eb3d48301c11af3e0000e9597c3acb9509e5c 4ef41150c24c2e99d16c8c9469ffc726ed8f9820
+git diff --exit-code 2a0eb3d 4ef4115 -- src/collector src/analyzer
+python3 "$R/followup.py" "$D" --post21
+for script in transitions boundary navigation seo capture
+do
+  ORIGINAL="$D/spot21/pkg/b" xvfb-run -a node "$R/$script.mjs" "$D/spot21" b
+done
+ORIGINAL="$D/spot21/pkg/c" xvfb-run -a node "$R/capture.mjs" "$D/spot21" c
+```

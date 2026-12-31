@@ -1,0 +1,1352 @@
+{
+  "perms": {
+    "origins": [],
+    "permissions": [
+      "activeTab",
+      "scripting"
+    ]
+  },
+  "manifest": "1.3.3-test.1",
+  "version": "159.0.8154.112",
+  "files": [
+    "THIRD-PARTY.txt",
+    "collect.js",
+    "index.html",
+    "inspector.js",
+    "manifest.json",
+    "signals.js",
+    "ui.js",
+    "watch.js",
+    "worker.js"
+  ],
+  "rows": [
+    {
+      "id": "relative",
+      "href": "./plan",
+      "actual": "https://www.o2.cz/novy/plan",
+      "seen": "https://www.o2.cz/novy/plan",
+      "same": true,
+      "canonical": [
+        "single",
+        "other-address",
+        [
+          "https://www.o2.cz/novy/plan"
+        ]
+      ],
+      "viewport": [
+        "valid",
+        [
+          [
+            {
+              "initial-scale": "1",
+              "width": "device-width"
+            },
+            []
+          ]
+        ]
+      ],
+      "before": [
+        "HEADERS_NOT_CHECKED",
+        "orange"
+      ],
+      "rules": [
+        [
+          {
+            "name": "nofollow",
+            "state": "valid"
+          }
+        ]
+      ],
+      "after": [
+        "ALLOWED",
+        "green",
+        []
+      ],
+      "headers": {
+        "state": "checked",
+        "reason": null,
+        "message": "Údaje pocházejí ze samostatného dotazu bez přihlášení, ne z původní odpovědi zobrazené stránky.",
+        "checkedAt": "2026-12-31T15:58:14.303Z",
+        "status": 200,
+        "redirected": false,
+        "url": "https://www.o2.cz/osobni/zrcadlo",
+        "robots": [],
+        "canonical": [
+          {
+            "id": "header-canonical:1",
+            "state": "valid",
+            "relative": true,
+            "differs": [
+              "path"
+            ],
+            "url": "https://www.o2.cz/origin"
+          }
+        ]
+      },
+      "requests": [
+        [
+          "GET",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "same-scheme",
+      "href": "https:plan",
+      "actual": "https://www.o2.cz/novy/plan",
+      "seen": "https://www.o2.cz/novy/plan",
+      "same": true,
+      "canonical": [
+        "single",
+        "other-address",
+        [
+          "https://www.o2.cz/novy/plan"
+        ]
+      ],
+      "viewport": [
+        "partly-invalid",
+        [
+          [
+            {
+              "width": "device-width"
+            },
+            [
+              "initial-scale"
+            ]
+          ]
+        ]
+      ],
+      "before": [
+        "HEADERS_NOT_CHECKED",
+        "orange"
+      ],
+      "rules": [
+        [
+          {
+            "name": "index",
+            "state": "valid"
+          }
+        ]
+      ],
+      "after": [
+        "ALLOWED",
+        "green",
+        [
+          "robots:1"
+        ]
+      ],
+      "headers": {
+        "state": "checked",
+        "reason": null,
+        "message": "Údaje pocházejí ze samostatného dotazu bez přihlášení, ne z původní odpovědi zobrazené stránky.",
+        "checkedAt": "2026-12-31T15:58:15.047Z",
+        "status": 200,
+        "redirected": false,
+        "url": "https://www.o2.cz/osobni/zrcadlo",
+        "robots": [],
+        "canonical": []
+      },
+      "requests": [
+        [
+          "GET",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "one-slash",
+      "href": "https:/osobni/zrcadlo",
+      "actual": "https://www.o2.cz/osobni/zrcadlo",
+      "seen": "https://www.o2.cz/osobni/zrcadlo",
+      "same": true,
+      "canonical": [
+        "single",
+        "same",
+        [
+          "https://www.o2.cz/osobni/zrcadlo"
+        ]
+      ],
+      "viewport": [
+        "partly-invalid",
+        [
+          [
+            {
+              "width": "device-width"
+            },
+            [
+              "minimum-scale"
+            ]
+          ]
+        ]
+      ],
+      "before": [
+        "UNCLEAR_RULE",
+        "orange"
+      ],
+      "rules": [
+        [
+          {
+            "expired": false,
+            "name": "unavailable_after",
+            "restrictive": true,
+            "state": "invalid",
+            "until": null
+          }
+        ]
+      ],
+      "after": [
+        "UNCLEAR_RULE",
+        "orange",
+        [
+          "robots:1"
+        ]
+      ],
+      "headers": {
+        "state": "checked",
+        "reason": null,
+        "message": "Údaje pocházejí ze samostatného dotazu bez přihlášení, ne z původní odpovědi zobrazené stránky.",
+        "checkedAt": "2026-12-31T15:58:16.052Z",
+        "status": 200,
+        "redirected": false,
+        "url": "https://www.o2.cz/osobni/zrcadlo",
+        "robots": [],
+        "canonical": []
+      },
+      "requests": [
+        [
+          "GET",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "header",
+      "href": "/osobni/zrcadlo",
+      "actual": "https://www.o2.cz/osobni/zrcadlo",
+      "seen": "https://www.o2.cz/osobni/zrcadlo",
+      "same": true,
+      "canonical": [
+        "single",
+        "same",
+        [
+          "https://www.o2.cz/osobni/zrcadlo"
+        ]
+      ],
+      "viewport": [
+        "valid",
+        [
+          [
+            {
+              "width": "device-width"
+            },
+            []
+          ]
+        ]
+      ],
+      "before": [
+        "HEADERS_NOT_CHECKED",
+        "orange"
+      ],
+      "rules": [
+        [
+          {
+            "name": "index",
+            "state": "valid"
+          }
+        ]
+      ],
+      "after": [
+        "NOINDEX_IN_HEADER",
+        "red",
+        [
+          "header-robots:1"
+        ]
+      ],
+      "headers": {
+        "state": "checked",
+        "reason": null,
+        "message": "Údaje pocházejí ze samostatného dotazu bez přihlášení, ne z původní odpovědi zobrazené stránky.",
+        "checkedAt": "2026-12-31T15:58:16.775Z",
+        "status": 200,
+        "redirected": false,
+        "url": "https://www.o2.cz/osobni/zrcadlo",
+        "robots": [
+          {
+            "id": "header-robots:1",
+            "agent": "googlebot",
+            "rules": [
+              {
+                "name": "noindex",
+                "state": "valid"
+              }
+            ],
+            "ambiguous": false
+          }
+        ],
+        "canonical": []
+      },
+      "requests": [
+        [
+          "GET",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "unknown-date",
+      "href": "//www.o2.cz/osobni/zrcadlo",
+      "actual": "https://www.o2.cz/osobni/zrcadlo",
+      "seen": "https://www.o2.cz/osobni/zrcadlo",
+      "same": true,
+      "canonical": [
+        "single",
+        "same",
+        [
+          "https://www.o2.cz/osobni/zrcadlo"
+        ]
+      ],
+      "viewport": [
+        "invalid",
+        [
+          [
+            {},
+            [
+              "width"
+            ]
+          ]
+        ]
+      ],
+      "before": [
+        "HEADERS_NOT_CHECKED",
+        "orange"
+      ],
+      "rules": [
+        [
+          {
+            "name": "index",
+            "state": "valid"
+          }
+        ]
+      ],
+      "after": [
+        "UNCLEAR_RULE",
+        "orange",
+        [
+          "header-robots:1"
+        ]
+      ],
+      "headers": {
+        "state": "checked",
+        "reason": null,
+        "message": "Údaje pocházejí ze samostatného dotazu bez přihlášení, ne z původní odpovědi zobrazené stránky.",
+        "checkedAt": "2026-12-31T15:58:17.373Z",
+        "status": 200,
+        "redirected": false,
+        "url": "https://www.o2.cz/osobni/zrcadlo",
+        "robots": [
+          {
+            "id": "header-robots:1",
+            "agent": "robots",
+            "rules": [
+              {
+                "name": "unavailable_after",
+                "state": "invalid",
+                "until": null,
+                "expired": false,
+                "restrictive": true
+              }
+            ],
+            "ambiguous": false
+          }
+        ],
+        "canonical": []
+      },
+      "requests": [
+        [
+          "GET",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "scope",
+      "href": "/next",
+      "actual": "https://www.o2.cz/next",
+      "seen": "https://www.o2.cz/next",
+      "same": true,
+      "canonical": [
+        "single",
+        "other-address",
+        [
+          "https://www.o2.cz/next"
+        ]
+      ],
+      "viewport": [
+        "valid",
+        [
+          [
+            {
+              "width": "device-width"
+            },
+            []
+          ]
+        ]
+      ],
+      "before": [
+        "HEADERS_NOT_CHECKED",
+        "orange"
+      ],
+      "rules": [
+        [
+          {
+            "name": "index",
+            "state": "valid"
+          }
+        ]
+      ],
+      "after": [
+        "UNCLEAR_RULE",
+        "orange",
+        [
+          "header-robots:1"
+        ]
+      ],
+      "headers": {
+        "state": "checked",
+        "reason": null,
+        "message": "Údaje pocházejí ze samostatného dotazu bez přihlášení, ne z původní odpovědi zobrazené stránky.",
+        "checkedAt": "2026-12-31T15:58:18.043Z",
+        "status": 200,
+        "redirected": false,
+        "url": "https://www.o2.cz/osobni/zrcadlo",
+        "robots": [
+          {
+            "id": "header-robots:1",
+            "agent": "bingbot",
+            "rules": [
+              {
+                "name": "noindex",
+                "state": "valid"
+              },
+              {
+                "name": "unavailable_after",
+                "state": "valid",
+                "until": "2020-03-01T10:00:00.000Z",
+                "expired": true
+              }
+            ],
+            "ambiguous": true
+          }
+        ],
+        "canonical": []
+      },
+      "requests": [
+        [
+          "GET",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "two-fields",
+      "href": "/next",
+      "actual": "https://www.o2.cz/next",
+      "seen": "https://www.o2.cz/next",
+      "same": true,
+      "canonical": [
+        "single",
+        "other-address",
+        [
+          "https://www.o2.cz/next"
+        ]
+      ],
+      "viewport": [
+        "valid",
+        [
+          [
+            {
+              "width": "device-width"
+            },
+            []
+          ]
+        ]
+      ],
+      "before": [
+        "HEADERS_NOT_CHECKED",
+        "orange"
+      ],
+      "rules": [
+        [
+          {
+            "name": "index",
+            "state": "valid"
+          }
+        ]
+      ],
+      "after": [
+        "UNCLEAR_RULE",
+        "orange",
+        [
+          "header-robots:1"
+        ]
+      ],
+      "headers": {
+        "state": "checked",
+        "reason": null,
+        "message": "Údaje pocházejí ze samostatného dotazu bez přihlášení, ne z původní odpovědi zobrazené stránky.",
+        "checkedAt": "2026-12-31T15:58:19.059Z",
+        "status": 200,
+        "redirected": false,
+        "url": "https://www.o2.cz/osobni/zrcadlo",
+        "robots": [
+          {
+            "id": "header-robots:1",
+            "agent": "bingbot",
+            "rules": [
+              {
+                "name": "noindex",
+                "state": "valid"
+              },
+              {
+                "name": "unavailable_after",
+                "state": "valid",
+                "until": "2020-03-01T10:00:00.000Z",
+                "expired": true
+              }
+            ],
+            "ambiguous": true
+          }
+        ],
+        "canonical": []
+      },
+      "requests": [
+        [
+          "GET",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "valid-expired",
+      "href": "/next",
+      "actual": "https://www.o2.cz/next",
+      "seen": "https://www.o2.cz/next",
+      "same": true,
+      "canonical": [
+        "single",
+        "other-address",
+        [
+          "https://www.o2.cz/next"
+        ]
+      ],
+      "viewport": [
+        "valid",
+        [
+          [
+            {
+              "initial-scale": "1"
+            },
+            []
+          ]
+        ]
+      ],
+      "before": [
+        "EXPIRED",
+        "red"
+      ],
+      "rules": [
+        [
+          {
+            "expired": true,
+            "name": "unavailable_after",
+            "state": "valid",
+            "until": "2020-03-01T10:00:00.000Z"
+          }
+        ]
+      ],
+      "after": [
+        "EXPIRED",
+        "red",
+        [
+          "robots:1"
+        ]
+      ],
+      "headers": {
+        "state": "checked",
+        "reason": null,
+        "message": "Údaje pocházejí ze samostatného dotazu bez přihlášení, ne z původní odpovědi zobrazené stránky.",
+        "checkedAt": "2026-12-31T15:58:19.480Z",
+        "status": 200,
+        "redirected": false,
+        "url": "https://www.o2.cz/osobni/zrcadlo",
+        "robots": [],
+        "canonical": []
+      },
+      "requests": [
+        [
+          "GET",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "mixed",
+      "href": "/next",
+      "actual": "https://www.o2.cz/next",
+      "seen": "https://www.o2.cz/next",
+      "same": true,
+      "canonical": [
+        "conflicting",
+        null,
+        [
+          "https://www.o2.cz/next",
+          "https://www.o2.cz/jina"
+        ]
+      ],
+      "viewport": [
+        "conflicting",
+        [
+          [
+            {
+              "width": "device-width"
+            },
+            []
+          ],
+          [
+            {
+              "width": "320"
+            },
+            []
+          ]
+        ]
+      ],
+      "before": [
+        "NOINDEX_IN_PAGE",
+        "red"
+      ],
+      "rules": [
+        [
+          {
+            "name": "index",
+            "state": "valid"
+          }
+        ],
+        [
+          {
+            "name": "none",
+            "state": "valid"
+          }
+        ]
+      ],
+      "after": [
+        "NOINDEX_IN_PAGE",
+        "red",
+        [
+          "robots:2"
+        ]
+      ],
+      "headers": {
+        "state": "checked",
+        "reason": null,
+        "message": "Údaje pocházejí ze samostatného dotazu bez přihlášení, ne z původní odpovědi zobrazené stránky.",
+        "checkedAt": "2026-12-31T15:58:20.231Z",
+        "status": 200,
+        "redirected": false,
+        "url": "https://www.o2.cz/osobni/zrcadlo",
+        "robots": [],
+        "canonical": []
+      },
+      "requests": [
+        [
+          "GET",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "missing",
+      "href": null,
+      "actual": null,
+      "seen": null,
+      "same": true,
+      "canonical": [
+        "missing",
+        null,
+        []
+      ],
+      "viewport": [
+        "missing",
+        []
+      ],
+      "before": [
+        "HEADERS_NOT_CHECKED",
+        "orange"
+      ],
+      "rules": [],
+      "after": [
+        "ALLOWED",
+        "green",
+        []
+      ],
+      "headers": {
+        "state": "checked",
+        "reason": null,
+        "message": "Údaje pocházejí ze samostatného dotazu bez přihlášení, ne z původní odpovědi zobrazené stránky.",
+        "checkedAt": "2026-12-31T15:58:20.734Z",
+        "status": 200,
+        "redirected": false,
+        "url": "https://www.o2.cz/osobni/zrcadlo",
+        "robots": [],
+        "canonical": []
+      },
+      "requests": [
+        [
+          "GET",
+          false
+        ]
+      ]
+    }
+  ],
+  "images": {
+    "size": 31237,
+    "gzipBytes": 224,
+    "requests": [
+      "/wide.png",
+      "/no.png"
+    ],
+    "oracle": [
+      [
+        "frame",
+        "https://www.o2.cz/wide.png",
+        67,
+        31237,
+        224,
+        524
+      ],
+      [
+        "copy",
+        "https://www.o2.cz/wide.png",
+        67,
+        31237,
+        224,
+        524
+      ],
+      [
+        "third",
+        "https://images.example.test/no.png",
+        67,
+        0,
+        0,
+        0
+      ]
+    ],
+    "rows": [
+      [
+        "images:1",
+        "frame",
+        true,
+        "measured",
+        31237,
+        "file:1",
+        null
+      ],
+      [
+        "images:2",
+        "frame",
+        false,
+        "not-applicable",
+        null,
+        null,
+        "NOT_SELECTED"
+      ],
+      [
+        "images:3",
+        "frame",
+        false,
+        "not-applicable",
+        null,
+        null,
+        "NOT_SELECTED"
+      ],
+      [
+        "images:4",
+        "copy",
+        true,
+        "measured",
+        31237,
+        "file:1",
+        null
+      ],
+      [
+        "images:5",
+        "third",
+        true,
+        "unavailable",
+        null,
+        null,
+        "NOT_EXPOSED"
+      ]
+    ],
+    "files": [
+      {
+        "id": "file:1",
+        "bytes": 31237,
+        "encodedBytes": 224,
+        "loadedAt": "2026-12-31T15:58:09.530Z",
+        "measuredAt": "2026-12-31T15:58:13.409Z",
+        "method": "resource-timing",
+        "transferredBytes": 524,
+        "type": "image/png",
+        "usedBy": [
+          "images:1",
+          "images:4"
+        ]
+      }
+    ],
+    "summary": {
+      "state": "ready",
+      "measured": 2,
+      "unavailable": 1,
+      "notApplicable": 2,
+      "shown": 3,
+      "shownMeasured": 2,
+      "files": 1,
+      "totalBytes": 31237,
+      "reasons": {
+        "NOT_SELECTED": 2,
+        "NOT_EXPOSED": 1
+      }
+    }
+  },
+  "events": {
+    "n": 74,
+    "versions": {
+      "collector": "1.1.7",
+      "analyzer": "1.4.3",
+      "output": "1.0",
+      "ruleset": "1.0",
+      "policy": "1.0"
+    },
+    "iface": "1.1",
+    "flow": [
+      [
+        0,
+        "idle",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        2,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        3,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        3,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        4,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        4,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        4,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        4,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        4,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        4,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        4,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        5,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        5,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        5,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        5,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        5,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        5,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        5,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        6,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        6,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        6,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        6,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        6,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        6,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        6,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        7,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        7,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        7,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        7,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        7,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        7,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        8,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        8,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        8,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        8,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        8,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        8,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        8,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        9,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        9,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        9,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        9,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        9,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        9,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        9,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        10,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        10,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        10,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        10,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        10,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        10,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        10,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        11,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        11,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        11,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        11,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        11,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        11,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ]
+    ]
+  }
+}
