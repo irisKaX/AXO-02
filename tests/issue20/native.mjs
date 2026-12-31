@@ -210,6 +210,7 @@ try {
   });
   await check("N02", "odložený obrázek a změna varianty: přeměří se jen soubor, analýza zůstane aktuální", async () => {
     const tab = await open("obrazky");
+    await tab.evaluate(() => { document.querySelector("#picture").previousElementSibling.media = "(max-height: 300px)"; });
     const panel = await press(tab);
     const first = await panel.ready();
     const from = server.seen.length;
@@ -217,10 +218,13 @@ try {
     await tab.evaluate(() => scrollTo(0, 1e6));
     const s = await panel.until((x) => file(x, "p").state === "measured", "odložený obrázek");
     equal([file(s, "p").bytes, s.status, s.display, s.identity.snapshotId], [BYTES.lazy, "done", "current", first.identity.snapshotId], "po načtení");
-    // Another file for the same element without a change of width: the sizes of the others stay.
-    await tab.evaluate(() => { document.querySelector("#picture").previousElementSibling.media = "(min-width: 1px)"; });
+    // Another file for the same element, only the height of the window changes: nothing that was collected does.
+    const size = await tab.evaluate(() => ({ width: innerWidth, deviceScaleFactor: devicePixelRatio }));
+    await (await context.newCDPSession(tab)).send("Emulation.setDeviceMetricsOverride", { ...size, height: 250, mobile: false });
     const changed = await panel.until((x) => file(x, "d").state === "outdated", "jiná varianta");
     equal([file(changed, "d").reason, file(changed, "d").bytes, file(changed, "a").bytes], ["SOURCE_CHANGED", null, BYTES.plain], "neplatná velikost");
+    const settled = await panel.until((x) => x.display === "current", "analýza platí dál");
+    equal([settled.status, settled.identity.snapshotId], ["done", first.identity.snapshotId], "analýza");
     await panel.evaluate(() => api.refresh());
     equal(file(await panel.ready(), "d").bytes, BYTES.narrow, "nová varianta");
     const asked = server.seen.slice(from).filter((r) => /o2\.cz|example\.com/.test(r.host)).map((r) => r.path); // Chrome has requests of its own
@@ -274,6 +278,33 @@ try {
       await panel.ready();
       await panel.lawful();
     }
+  });
+  await check("N09", "změna deklarace hned po obnovení: výsledek přestane být aktuální okamžitě, styl ani stylopis ho neruší", async () => {
+    const times = {};
+    for (const [what, area, change] of [
+      ["canonical, nový prvek", "metadata", () => { const l = document.createElement("link"); l.rel = "canonical"; l.href = "/y"; document.head.append(l); }],
+      ["canonical, adresa", "metadata", () => { document.querySelector("link[rel=canonical]").href = "/z"; }],
+      ["robots", "metadata", () => { const m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; document.head.append(m); }],
+      ["viewport", "metadata", () => { document.querySelector("meta[name=viewport]").content = "width=500"; }],
+    ]) {
+      const tab = await open("kratka");
+      await tab.evaluate(() => { if (!document.querySelector("link[rel=canonical]")) { const l = document.createElement("link"); l.rel = "canonical"; l.href = "/a"; document.head.append(l); } });
+      const panel = await press(tab);
+      await panel.ready();
+      await panel.evaluate(() => { globalThis.left = new Promise((r) => { api.subscribe((s) => s.requestId === 2 && s.freshness?.reason !== "CHECKING" && s.display === "current" && (globalThis.was = true)); api.subscribe((s) => globalThis.was && s.display !== "current" && r(Date.now())); }); api.refresh(); });
+      await panel.waitForFunction(() => globalThis.was);
+      const at = await tab.evaluate((run) => { const now = Date.now(); (0, eval)("(" + run + ")")(); return now; }, String(change));
+      times[what] = (await panel.evaluate(() => globalThis.left)) - at;
+      expect(times[what] >= 0 && times[what] < 150, `${what}: ${times[what]} ms`);
+      equal((await panel.until((x) => x.status === "stale", "zastarání")).freshness.areas, [area], "oblast");
+    }
+    const tab = await open("kratka");
+    const panel = await press(tab);
+    await panel.ready();
+    await tab.evaluate(() => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "data:text/css,"; document.head.append(l); document.body.dataset.x = "1"; });
+    await pause(1500);
+    equal([(await panel.get()).status, (await panel.get()).display], ["done", "current"], "nepodstatná změna");
+    return { times };
   });
   await check("N06", "dvě karty se stejnou adresou a různým obsahem", async () => {
     const [a, b] = [await open("dvojce"), await open("dvojce")];

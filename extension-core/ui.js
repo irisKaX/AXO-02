@@ -69,15 +69,21 @@ function prices(data) {
   return data.sections.prices.items
     .filter((item) => item.current)
     .map((item) => {
-      const price = item.comparisons.find((c) => c.field === "price");
+      // One amount can be compared with several sources. Each of them has a verdict
+      // of its own, the one of the item is the worst of them.
+      const compared = item.comparisons
+        .filter((c) => c.field === "price")
+        .map((c) => `${SOURCES[c.source] ?? c.source} ${c.declared ?? "–"}: ${c.status}`);
       const line = el(
         "p",
-        `${item.product?.name ?? "?"}: na stránce ${item.amount}, v datech ${price?.declared ?? "–"} → ${item.verdict.state}. ${item.verdict.explanation ?? ""}`,
+        `${item.product?.name ?? "?"}: na stránce ${item.amount} → ${item.verdict.state}` +
+          ` (${compared.join(", ") || "bez protějšku"}). ${item.verdict.explanation ?? ""}`,
       );
       line.className = "price";
       return line;
     });
 }
+const SOURCES = { structured: "data", faq: "FAQ" };
 
 // ---- search engines, sizes and pictures: one place of the state for each value ----
 const NAMES = { desktop: "Desktop", tablet: "Tablet", mobile: "Mobil" };

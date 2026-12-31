@@ -7,7 +7,7 @@ import { parseDate } from "./dates.js";
 import { calendarIn, statedValidity } from "./stated-validity.js";
 import { timingText } from "./validity.js";
 import { clean, decimal, nameKey } from "./values.js";
-import { mentioned, restrictionIn } from "./restrictions.js";
+import { conditionIn, mentioned, restrictionIn, unreadIn } from "./restrictions.js";
 import { incomparable, taxOf, unitOf, withoutGift } from "./terms.js";
 
 // What a customer sees. The price of a card is an observation of its own: it is
@@ -801,7 +801,7 @@ function restrictionAbove(ctx, row) {
   const place = answerOf(ctx, row);
   for (let i = (place?.at ?? 0) - 1; i >= 0; i--) {
     const { text } = place.lines[i];
-    if (/:$/u.test(text) && !priced(text)) return restrictionIn(text);
+    if (/:$/u.test(text) && !priced(text)) return conditionIn(undated(text));
     if (/\?$/u.test(text)) return null;
   }
   return null;
@@ -1020,7 +1020,11 @@ function statedTerms(ctx, row, place, words = wording(ctx, row, row.table?.cellI
     role: once.test(text) ? "one-time" : "current",
     period: column ? { state: "present", normalized: column } : own,
     from: lowest.test(clean(words.before)),
-    restriction: restrictionIn(line) ?? restrictionAbove(ctx, row),
+    restriction:
+      restrictionIn(line) ??
+      // The words behind the amount belong to it, whatever they are about.
+      unreadIn(undated(words.after), "", true) ??
+      restrictionAbove(ctx, row),
   };
 }
 
@@ -1407,7 +1411,7 @@ function compareAll(ctx, cards) {
           { ...item, tax: item.variant.tax ?? "included" },
           { ...s, tax: s.tax ?? "included" },
         ) ??
-          (s.restriction && !mentioned(ctx, item.product.cardId, s.restriction, restrictionIn)
+          (s.restriction && !mentioned(ctx, item.product.cardId, s.restriction, conditionIn)
             ? "DIFFERENT_QUALIFICATION"
             : null),
       ]),

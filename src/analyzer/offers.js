@@ -7,7 +7,7 @@ import { compareBasis } from "./basis.js";
 import { conflict } from "./comparison.js";
 import { mergePeriods, period, periodRelation } from "./periods.js";
 import { clean as fold, decimal, nameKey } from "./values.js";
-import { mentioned, restrictionIn } from "./restrictions.js";
+import { conditionIn, conditionInName, mentioned } from "./restrictions.js";
 import { incomparable, sameUnit, taxOf, unitOf, withoutGift, withoutUnits } from "./terms.js";
 const clean = fold;
 
@@ -489,7 +489,7 @@ function structuredQuantity(offer, specs, byId) {
   return null;
 }
 
-function structuredRecord(ctx, offer, byId) {
+function structuredRecord(ctx, offer, byId, product) {
   // Prices that apply at another time than the snapshot were told apart before.
   const aside = setAside(ctx, offer.id);
   const links = offer.relations.filter(
@@ -516,6 +516,9 @@ function structuredRecord(ctx, offer, byId) {
   // "Data Pas 3 dny – běžná cena na 3 dny": the verified subject of the name is
   // not a statement about the price.
   const subjects = offer.ownership?.state === "present" ? offer.ownership.subjects : [];
+  const subjectNames = [...(subjects ?? []), product.fields.name?.[0]?.value].filter(
+    (n) => typeof n === "string",
+  );
   const texts = [
     ...names.map((e) => {
       if (typeof e.value !== "string") return e;
@@ -606,9 +609,12 @@ function structuredRecord(ctx, offer, byId) {
     extra: texts.some((e) => typeof e.value === "string" && unfit(e.value)),
     lowest: starts.length > 0,
     floor: starts.length > 0 && starts.every((x) => x === values.amount.normalized),
-    restriction: texts
-      .map((e) => (typeof e.value === "string" ? restrictionIn(e.value) : null))
-      .find(Boolean),
+    restriction: [
+      ...names.map((e) => conditionInName(e.value, subjectNames.join(" "))),
+      ...descriptions.map((e) =>
+        conditionIn(e.value, [...names, ...subjectNames].map((n) => n.value ?? n).join(" ")),
+      ),
+    ].find(Boolean),
     quantity: structuredQuantity(offer, specs, byId),
     addOn: texts
       .map((e) => (typeof e.value === "string" ? addOn.exec(fold(e.value))?.[1] : null))
@@ -1114,7 +1120,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
     o.ownership?.state,
     o.ownership?.subjects,
   ])) {
-    const record = structuredRecord(ctx, first, byId);
+    const record = structuredRecord(ctx, first, byId, product);
     record.unit =
       record.quantity ??
       unitOf(
@@ -1125,7 +1131,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
       );
     for (const [wanted, form] of [
       [record.addOn, (text) => included.test(text)],
-      [record.restriction, restrictionIn],
+      [record.restriction, conditionIn],
     ]) {
       if (!wanted) continue;
       const proof = mentioned(ctx, sources[0]?.offer.cardId, wanted, form);
@@ -1133,7 +1139,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         record.ids.push(proof);
         record.extra = false;
       } else {
-        if (form === restrictionIn) record.restricted = record.eligibility === "eligible";
+        if (form === conditionIn) record.restricted = record.eligibility === "eligible";
         if (record.eligibility === "eligible") record.eligibility = "unknown";
       }
     }

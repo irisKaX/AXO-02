@@ -17,7 +17,7 @@ Podmínky čte nově jedno místo, `src/analyzer/restrictions.js`, společné pr
 
 ## Úpravy očekávání, které je třeba posoudit
 
-- **Nová sada:** u dvou případů jsem opravil vlastní očekávání, protože bylo chybné (hodina bez zóny uprostřed platného období, cizí nabídka ve stejném produktu). U třetího jsem upřesnil důvod. Všechny jsou v souboru okomentované. Po prvním běhu jsem doplnil další případy, celkem jich je 71.
+- **Nová sada:** u dvou případů jsem opravil vlastní očekávání, protože bylo chybné (hodina bez zóny uprostřed platného období, cizí nabídka ve stejném produktu). Oba jsou v souboru okomentované. Dřívější znění tu uvádělo i třetí úpravu, historie souboru ale dokládá jen tyto dvě (#19, T1). Po prvním běhu jsem doplnil další případy, celkem jich je 71.
 - **`tests/reference/regression.mjs`, 64 kopií** (změna z 1.4.0): shodné kopie jedné nabídky jsou jedna deklarace, proto test limitu 64 dává každé nabídce vlastní číslo. Samostatně se ověřuje, že 64 stejných kopií dá jeden výsledek a 63 zaznamenaných duplicit. Různé nabídky se stejnou částkou se neslučují, hlídá to šest případů „same amount“ v nové sadě.
 
 ## Chyba, kterou odhalila až úplná kontrola

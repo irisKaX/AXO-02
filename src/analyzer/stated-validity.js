@@ -150,7 +150,7 @@ const about =
   /(?<!\p{L})(?:plat\p{L}*|neplat\p{L}*|cen(?:a|y|u|ou|ě)|nabídk\p{L}*|akc[ei]|účinn\p{L}*|aktiv\p{L}*|objedn\p{L}*)(?!\p{L})/u;
 // "Od 1. 2. už cena neplatí": the day ends the price instead of starting it.
 const ended =
-  /(?<!\p{L})(?:neplat\p{L}*|(?:s|u)?končí|skončila?|zaniká|(?:přestan|přestáv)\p{L}* platit|(?:není|nebude|nejsou|nebudou) (?:\p{L}+ )?(?:platn|dostupn|v platnosti|k dispozici)\p{L}*)(?!\p{L})/u;
+  /(?<!\p{L})(?:neplat\p{L}*|(?:s|u)?končí|skončila?|zaniká|(?:přestan|přestáv)\p{L}* platit|(?:není|nebude|nejsou|nebudou) (?:\p{L}+ ){0,4}(?:platn|dostupn|v platnosti|k dispozici)\p{L}*|(?:platn|dostupn)\p{L}* (?:již |už )?(?:není|nebude|nejsou|nebudou)|(?:nelze|nemůžete|nejde) (?:\p{L}+ )?(?:získ|objedn|sjedn|pořídit|koupit|uplatnit)\p{L}*|nenab\p{L}*|nezísk\p{L}*|pozbýv\p{L}*|zruš\p{L}*|ruší)(?!\p{L})/u;
 // The date of a document is no limit of a price.
 const document =
   /(?:vydan\p{L}*|vydán\p{L}*|aktualizov\p{L}*|aktualizace|ze dne|zveřejněn\p{L}*|stav k)[^\p{L}]*$/u;

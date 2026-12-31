@@ -1,6 +1,8 @@
 import { references } from "./references.js";
 import { visibility } from "./visibility.js";
 
+export const ANALYZER_VERSION = "1.4.2";
+
 // The only entry boundary for Collector transport data. Everything here is local
 // to one invocation. No DOM, clock, extension APIs or serialized global state.
 const groups = [
@@ -105,7 +107,7 @@ function validRow(group, r) {
 export function context(request) {
   const report = {
     outputVersion: "1.0",
-    analyzerVersion: "1.4.1",
+    analyzerVersion: ANALYZER_VERSION,
     rulesetVersion: "1.0",
     policyVersion: "1.0",
     collectorVersion: null,

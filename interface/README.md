@@ -10,7 +10,7 @@ UI dostává od jádra jeden objekt **stav** a jen ho vykresluje. Samo nic nemě
 
 Verze 1.1 přidává canonical, robots, viewport, velikosti souborů a snímky stránky. Kde která hodnota je, říká [mapa pro UI](#kde-ui-najde-nové-hodnoty). Co se mění proti 1.0, popisuje [Verzování](#verzování).
 
-Ukázky vytvořil skutečný Collector 1.1.7 a Analyzer 1.4.1 ze smyšlené stránky. Mají `example: true` a pevné identifikátory. Ostrá data mají vždy `example: false`. Shodu ukázek s jádrem i schématem hlídá `npm run check:interface`.
+Ukázky vytvořil skutečný Collector 1.1.7 a Analyzer 1.4.2 ze smyšlené stránky. Mají `example: true` a pevné identifikátory. Ostrá data mají vždy `example: false`. Shodu ukázek s jádrem i schématem hlídá `npm run check:interface`.
 
 ## Rychlý začátek bez Chromu
 
@@ -59,7 +59,7 @@ Přepnutí sekce, filtr ani řazení **nevolají nic**. Všechna data jsou ve st
 
 Číslo zdrojové karty bere jádro z adresy stránky (`index.html#123`), kterou otevírá `worker.js`. Jinou kartu lze předat jako `createInspector({ tabId })`. Stránka se musí jmenovat `index.html`, jinak upravte i `worker.js`.
 
-Hned po analýze je výsledek na okamžik `unconfirmed` s důvodem `CHECKING` (obvykle desítky ms), než zdrojová stránka potvrdí, že se mezitím nezměnila. Upozornění kvůli tomuto důvodu proto nezobrazujte dřív než asi po půl sekundě.
+Hned po analýze je výsledek na okamžik `unconfirmed` s důvodem `CHECKING` (obvykle desítky ms), než zdrojová stránka potvrdí, že se mezitím nezměnila. Stejný stav přijde krátce i při každé pozdější změně stránky, než se ověří, zda se týkala obsahu. Upozornění kvůli tomuto důvodu proto nezobrazujte dřív než asi po půl sekundě.
 
 ## Stavy
 
@@ -164,6 +164,7 @@ Chybějící značka v prověřeném dokumentu je `robots.state: "empty"` a `dir
 - `current: true` je platná cena nabídky. Ostatní částky (`role`: `previous`, `savings`, `usage`…) se neporovnávají.
 - `verdict.state`: `match`, `mismatch`, `unverified`, `not-compared`. `unverified` není chyba stránky, chybí jen důkaz. `verdict.explanation` je věta pro uživatele.
 - Deklarovaná částka je v `comparisons[]` s `field: "price"`: `declared`, `visible`, `difference`.
+- Jedna cena může mít víc porovnání, třeba s daty (`source: "structured"`) a s FAQ (`"faq"`). Při `mismatch` ukažte to se `status: "FAIL"` a jeho vlastní částkou, ne první v pořadí. Data mohou souhlasit a FAQ ne.
 - `period.normalized`: `billing:1M` za měsíc, `intro:6M` prvních šest měsíců.
 - `summary.contradicted` počítá nabídky s rozporem. Stejná nabídka v kartě i tabulce se počítá jednou, proto se může lišit od počtu položek.
 
