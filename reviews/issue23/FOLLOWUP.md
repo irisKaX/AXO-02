@@ -15,3 +15,7 @@ Běžný Google Chrome 159.0.8154.112, nové profily a vlastní lokální HTTPS 
 - Tento commit nemění zdroj Collectoru, Analyzeru ani `watch.js`. Cílené ověření oprav SEO nepřenáší schválení na cenovou logiku ani na aktuálnost. Po spojení oprav opakovat celé rozhodnutí z nové přesné revize.
 
 Při opakování vycházet z kroků přípravy v [návodu](METHOD.md). Vytvořit samostatnou pracovní kopii přes `git worktree add --detach "$D/later" 8a1c0c493977960241847e498f5f17c5fceaff5e`, dále `python3 "$R/followup.py" "$D"`. Xvfb a Chrome jako v hlavním běhu, pracovní adresář skriptů změnit z `$D` na `$D/spot` včetně proměnné ORIGINAL.
+
+## Pozdější změny zdrojů ve stejné větvi
+
+V [d800d42](https://github.com/irisKaX/AXO-02/commit/d800d42806e4c9c27cd11b6a5ea29f3054184329) jsem samostatně vyhodnotil čtyři kombinace parametrů přímo přes parseViewport a summarizeViewport. Oproti oběma starším verzím se u obou smíšených vstupů vrací `partly-invalid` se jménem chybného parametru. Platný případ zůstal platný a chybná šířka nula neplatná. **PASS pouze pro tyto funkce**. [Skript](viewport.mjs) lze spustit jako `node reviews/issue23/viewport.mjs` ve stromu s danými revizemi. [Výstup](evidence/viewport-followup.json). Nová podmínka v živém testu vyžaduje ověřené hlavičky. Nový test zoomu v [c011348](https://github.com/irisKaX/AXO-02/commit/c0113481438442a59d89a6c8fb136b1c2146db19) změnil výhradně testovací soubor. Ani jednu úpravu testu nepovažuji za nový úspěšný běh archivu.

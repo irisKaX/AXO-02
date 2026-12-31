@@ -1,0 +1,3 @@
+PASS        P09 uživatel přejde jinam a má zvětšený web: fokus ani zoom se nezmění, snímek má přesnou šířku (13403 ms)
+PASS        P09 uživatel přejde jinam a má zvětšený web: fokus ani zoom se nezmění, snímek má přesnou šířku (14740 ms)
+PASS        P09 uživatel přejde jinam a má zvětšený web: fokus ani zoom se nezmění, snímek má přesnou šířku (16105 ms)

@@ -1,0 +1,213 @@
+{
+  "545a6b852cbf5cc62d0b965c59502c59d164f22f": [
+    {
+      "content": "width=device-width, initial-scale=xxx",
+      "declaration": {
+        "state": "valid",
+        "values": {
+          "width": "device-width"
+        },
+        "invalid": [
+          "initial-scale"
+        ]
+      },
+      "summary": {
+        "state": "valid",
+        "count": 1,
+        "deviceWidth": true
+      }
+    },
+    {
+      "content": "width=device-width, initial-scale=1",
+      "declaration": {
+        "state": "valid",
+        "values": {
+          "width": "device-width",
+          "initial-scale": "1"
+        },
+        "invalid": []
+      },
+      "summary": {
+        "state": "valid",
+        "count": 1,
+        "deviceWidth": true
+      }
+    },
+    {
+      "content": "minimum-scale=wrong, width=device-width",
+      "declaration": {
+        "state": "valid",
+        "values": {
+          "width": "device-width"
+        },
+        "invalid": [
+          "minimum-scale"
+        ]
+      },
+      "summary": {
+        "state": "valid",
+        "count": 1,
+        "deviceWidth": true
+      }
+    },
+    {
+      "content": "width=0",
+      "declaration": {
+        "state": "invalid",
+        "values": {},
+        "invalid": [
+          "width"
+        ]
+      },
+      "summary": {
+        "state": "invalid",
+        "count": 1,
+        "deviceWidth": null
+      }
+    }
+  ],
+  "8a1c0c493977960241847e498f5f17c5fceaff5e": [
+    {
+      "content": "width=device-width, initial-scale=xxx",
+      "declaration": {
+        "state": "valid",
+        "values": {
+          "width": "device-width"
+        },
+        "invalid": [
+          "initial-scale"
+        ]
+      },
+      "summary": {
+        "state": "valid",
+        "count": 1,
+        "deviceWidth": true
+      }
+    },
+    {
+      "content": "width=device-width, initial-scale=1",
+      "declaration": {
+        "state": "valid",
+        "values": {
+          "width": "device-width",
+          "initial-scale": "1"
+        },
+        "invalid": []
+      },
+      "summary": {
+        "state": "valid",
+        "count": 1,
+        "deviceWidth": true
+      }
+    },
+    {
+      "content": "minimum-scale=wrong, width=device-width",
+      "declaration": {
+        "state": "valid",
+        "values": {
+          "width": "device-width"
+        },
+        "invalid": [
+          "minimum-scale"
+        ]
+      },
+      "summary": {
+        "state": "valid",
+        "count": 1,
+        "deviceWidth": true
+      }
+    },
+    {
+      "content": "width=0",
+      "declaration": {
+        "state": "invalid",
+        "values": {},
+        "invalid": [
+          "width"
+        ]
+      },
+      "summary": {
+        "state": "invalid",
+        "count": 1,
+        "deviceWidth": null
+      }
+    }
+  ],
+  "d800d42806e4c9c27cd11b6a5ea29f3054184329": [
+    {
+      "content": "width=device-width, initial-scale=xxx",
+      "declaration": {
+        "state": "valid",
+        "values": {
+          "width": "device-width"
+        },
+        "invalid": [
+          "initial-scale"
+        ]
+      },
+      "summary": {
+        "state": "partly-invalid",
+        "count": 1,
+        "deviceWidth": true,
+        "invalid": [
+          "initial-scale"
+        ]
+      }
+    },
+    {
+      "content": "width=device-width, initial-scale=1",
+      "declaration": {
+        "state": "valid",
+        "values": {
+          "width": "device-width",
+          "initial-scale": "1"
+        },
+        "invalid": []
+      },
+      "summary": {
+        "state": "valid",
+        "count": 1,
+        "deviceWidth": true,
+        "invalid": []
+      }
+    },
+    {
+      "content": "minimum-scale=wrong, width=device-width",
+      "declaration": {
+        "state": "valid",
+        "values": {
+          "width": "device-width"
+        },
+        "invalid": [
+          "minimum-scale"
+        ]
+      },
+      "summary": {
+        "state": "partly-invalid",
+        "count": 1,
+        "deviceWidth": true,
+        "invalid": [
+          "minimum-scale"
+        ]
+      }
+    },
+    {
+      "content": "width=0",
+      "declaration": {
+        "state": "invalid",
+        "values": {},
+        "invalid": [
+          "width"
+        ]
+      },
+      "summary": {
+        "state": "invalid",
+        "count": 1,
+        "deviceWidth": null,
+        "invalid": [
+          "width"
+        ]
+      }
+    }
+  ]
+}
