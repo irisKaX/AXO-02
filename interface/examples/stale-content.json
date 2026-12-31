@@ -200,6 +200,7 @@
      "state": "missing",
      "count": 0,
      "deviceWidth": null,
+     "invalid": [],
      "reason": null,
      "message": "Stránka nemá značku viewport.",
      "items": []

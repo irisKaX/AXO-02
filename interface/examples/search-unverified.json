@@ -196,6 +196,7 @@
      "state": "valid",
      "count": 1,
      "deviceWidth": true,
+     "invalid": [],
      "reason": null,
      "message": "Stránka má platnou značku viewport.",
      "items": [

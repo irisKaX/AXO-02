@@ -17,6 +17,7 @@ const VIEWPORT = {
   empty: "Značka viewport nemá obsah.",
   invalid: "Značka viewport neobsahuje žádnou platnou hodnotu.",
   valid: "Stránka má platnou značku viewport.",
+  "partly-invalid": "Značka viewport platí jen zčásti, některá hodnota je zapsaná chybně.",
   repeated: "Značka viewport je na stránce vícekrát, hodnoty si neodporují.",
   conflicting: "Stránka má několik značek viewport s různými hodnotami.",
 };
@@ -80,7 +81,7 @@ export function withSignals(data, signals) {
       metadata: {
         ...metadata,
         canonical: ok ? { ...canonical, reason: null, message: CANONICAL[canonical.state], baseOverridden: signals.base.overridden, items: signals.canonical } : { ...failed(reason), declaredId: null, relation: null, differs: null, problems: [], baseOverridden: null },
-        viewport: ok ? { ...viewport, reason: null, message: VIEWPORT[viewport.state], items: signals.viewport } : { ...failed(reason), deviceWidth: null },
+        viewport: ok ? { ...viewport, reason: null, message: VIEWPORT[viewport.state], items: signals.viewport } : { ...failed(reason), deviceWidth: null, invalid: [] },
         headLinks: ok ? signals.links : [],
         unavailable: metadata.unavailable.filter(({ key }) => !ok || !["canonical", "viewport", "hreflang"].includes(key)),
       },

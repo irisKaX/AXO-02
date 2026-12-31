@@ -650,8 +650,16 @@ try {
         files: images.fileSummary, largest: [...images.files].sort((a, b) => b.bytes - a.bytes).slice(0, 3).map((f) => [images.items.find((i) => i.id === f.usedBy[0]).url.slice(0, 160), f.bytes, f.encodedBytes, f.transferredBytes]),
         prices: prices.items.filter((p) => p.current).length,
       };
-      await panel.evaluate(() => api.checkHeaders());
-      const checked = (await panel.get()).data.sections.robots;
+      // A live page may change while it is being read. Then a new analysis is needed first.
+      let checked;
+      for (row.refreshes = 0; ; row.refreshes++) {
+        await panel.evaluate(() => api.checkHeaders());
+        checked = (await panel.get()).data.sections.robots;
+        if (checked.headers.state === "checked") break;
+        if (row.refreshes === 3) throw new Environment("hlavičky neověřené: " + checked.headers.reason + ", stránka se stále mění");
+        await panel.evaluate(() => api.refresh());
+        await panel.until((x) => x.data && x.freshness.reason !== "CHECKING", "nová analýza", 45000);
+      }
       row.headers = [checked.headers.state, checked.headers.status, checked.headers.robots.length, checked.signal.code, checked.signal.color];
       if (full) {
         await panel.shots();

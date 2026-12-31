@@ -8221,10 +8221,12 @@ function summarizeCanonical(rows) {
 function summarizeViewport(rows) {
   const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
   const valid = rows.filter((r) => r.state === "valid");
+  const invalid = [...new Set(rows.flatMap((r) => r.invalid))].filter((name) => name !== "unknown");
   return {
-    state: !rows.length ? "missing" : valid.some((r) => !same(r.values, valid[0].values)) ? "conflicting" : rows.length > 1 ? "repeated" : rows[0].state,
+    state: !rows.length ? "missing" : valid.some((r) => !same(r.values, valid[0].values)) ? "conflicting" : valid.length && invalid.length ? "partly-invalid" : rows.length > 1 ? "repeated" : rows[0].state,
     count: rows.length,
-    deviceWidth: valid.length ? valid.every((r) => r.values.width === "device-width") : null
+    deviceWidth: valid.length ? valid.every((r) => r.values.width === "device-width") : null,
+    invalid
   };
 }
 function parseLinks(value2) {
@@ -8294,6 +8296,7 @@ var VIEWPORT = {
   empty: "Značka viewport nemá obsah.",
   invalid: "Značka viewport neobsahuje žádnou platnou hodnotu.",
   valid: "Stránka má platnou značku viewport.",
+  "partly-invalid": "Značka viewport platí jen zčásti, některá hodnota je zapsaná chybně.",
   repeated: "Značka viewport je na stránce vícekrát, hodnoty si neodporují.",
   conflicting: "Stránka má několik značek viewport s různými hodnotami."
 };
@@ -8363,7 +8366,7 @@ function withSignals(data, signals) {
       metadata: {
         ...metadata2,
         canonical: ok ? { ...canonical, reason: null, message: CANONICAL[canonical.state], baseOverridden: signals.base.overridden, items: signals.canonical } : { ...failed(reason), declaredId: null, relation: null, differs: null, problems: [], baseOverridden: null },
-        viewport: ok ? { ...viewport, reason: null, message: VIEWPORT[viewport.state], items: signals.viewport } : { ...failed(reason), deviceWidth: null },
+        viewport: ok ? { ...viewport, reason: null, message: VIEWPORT[viewport.state], items: signals.viewport } : { ...failed(reason), deviceWidth: null, invalid: [] },
         headLinks: ok ? signals.links : [],
         unavailable: metadata2.unavailable.filter(({ key: key2 }) => !ok || !["canonical", "viewport", "hreflang"].includes(key2))
       },

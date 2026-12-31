@@ -106,7 +106,7 @@ Cesty začínají ve `state`. V ukázkách si je lze projít v souboru z posledn
 | **URL blok**, barva a věta | `data.sections.robots.signal.color`, `.message`, co se prověřilo: `.scope` | [červená](examples/done.json), [oranžová](examples/search-unverified.json), [zelená](examples/search-allowed.json) |
 | **Metadata**, canonical | `data.sections.metadata.canonical`: `state`, `message`, `relation`, `problems`, `items[].raw` a `.url` | [relativní](examples/search-unverified.json) |
 | **Metadata**, robots | `data.sections.robots.items` (deklarace), `.effective` (výsledek pro `robots` a `googlebot`), `.headers` | [done](examples/done.json) |
-| **Metadata**, viewport | `data.sections.metadata.viewport`: `state`, `message`, `items[].content` | [search-unverified](examples/search-unverified.json) |
+| **Metadata**, viewport | `data.sections.metadata.viewport`: `state`, `message`, `items[].content`. U `partly-invalid` ukažte i `invalid` | [search-unverified](examples/search-unverified.json) |
 | **Přehled**, malá mobilní ukázka | `previews.profiles.mobile.image.thumbnail.url` | [previews-ready](examples/previews-ready.json) |
 | **Galerie a seznam**, velikost | `data.sections.images.items[].file.bytes` přes `formatBytes()`, důvod v `.file.message` | [search-unverified](examples/search-unverified.json) |
 | **Detail obrázku** | `file.fileId` → `data.sections.images.files[]`: přesné `bytes`, `method`, `measuredAt`, `usedBy` | [search-unverified](examples/search-unverified.json) |

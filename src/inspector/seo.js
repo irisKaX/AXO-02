@@ -163,12 +163,16 @@ export function parseViewport(content) {
 export function summarizeViewport(rows) {
   const same = (a, b) => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
   const valid = rows.filter((r) => r.state === "valid");
+  // Words that are only unknown do no harm, a known one with a wrong value is a mistake.
+  const invalid = [...new Set(rows.flatMap((r) => r.invalid))].filter((name) => name !== "unknown");
   return {
     state: !rows.length ? "missing"
       : valid.some((r) => !same(r.values, valid[0].values)) ? "conflicting"
+      : valid.length && invalid.length ? "partly-invalid"
       : rows.length > 1 ? "repeated" : rows[0].state,
     count: rows.length,
     deviceWidth: valid.length ? valid.every((r) => r.values.width === "device-width") : null,
+    invalid,
   };
 }
 

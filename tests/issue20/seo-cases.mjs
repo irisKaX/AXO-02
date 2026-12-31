@@ -67,6 +67,11 @@ export const pages = [
   { name: "pevná šířka", head: V("width=1024"), viewport: { state: "valid", deviceWidth: false } },
   { name: "prázdný viewport", head: V(""), viewport: { state: "empty" } },
   { name: "nesmyslný viewport", head: V("width=sirka, abc"), viewport: { state: "invalid" } },
+  // #23: a broken part must be seen, words that Chrome only does not know are harmless
+  { name: "viewport s neplatnou částí", head: V("width=device-width, initial-scale=xxx"), viewport: { state: "partly-invalid", deviceWidth: true, invalid: ["initial-scale"] } },
+  { name: "platná a vedle ní celá neplatná značka", head: V("width=device-width") + V("width=sirka"), viewport: { state: "partly-invalid", deviceWidth: true, invalid: ["width"] } },
+  { name: "rozporný viewport s neplatnou částí", head: V("width=device-width") + V("width=980, maximum-scale=x"), viewport: { state: "conflicting", invalid: ["maximum-scale"] } },
+  { name: "neznámé slovo ve viewportu", head: V("width=device-width, shrink-to-fit=no"), viewport: { state: "valid", deviceWidth: true, invalid: [] } },
   { name: "opakovaný shodný viewport", head: V("width=device-width,initial-scale=1") + V("initial-scale=1, WIDTH=Device-Width"), viewport: { state: "repeated", deviceWidth: true } },
   { name: "rozporný viewport", head: V("width=device-width") + V("width=980"), viewport: { state: "conflicting", deviceWidth: false } },
 ];
