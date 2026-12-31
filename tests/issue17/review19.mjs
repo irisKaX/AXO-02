@@ -83,3 +83,27 @@ for (const t of [
   text(t, false);
 text("Od 14. 7. 2027 platí tato cena.", true);
 text("Od 14. 7. 2027 bude tato cena platná.", true);
+
+// A second round, written after the repair and before its first run on it.
+for (const t of [
+  "Cena platí, jste-li členem věrnostního programu.",
+  "Cenu dostanou studenti denního studia.",
+  "Zvýhodněná cena náleží důchodcům.",
+  "Platí při úhradě inkasem.",
+  "Cena platí s aktivním souhlasem s marketingem.",
+  "Cena platí v okrese Praha-východ.",
+  "Nabídka platí do vyčerpání kreditu.",
+  "Cena neobsahuje aktivační poplatek 99 Kč.",
+  "Cena platí u vybraných prodejců.",
+  "Cena platí, dokud máte pevný internet.",
+  "Sleva se studentskou kartou.",
+  "Pro držitele karty ZTP.",
+  "Student do 26 let.",
+])
+  text(t, false);
+for (const suffix of ["pro seniory", "s kartou ISIC", "při platbě inkasem", "– studenti"]) answer(suffix, false);
+// "Běžná měsíční cena včetně DPH." stood here first. The adjective "měsíční" is left
+// unread on purpose since 1.0, see periods.js, so that sentence gives no verdict.
+for (const t of ["Cena platí do odvolání.", "Běžná cena včetně DPH.", "Neomezené volání, SMS a 10 GB dat.", "Rychlost až 250 Mb/s."]) text(t, true);
+for (const name of ["Severka – cena s kódem LETO", "Severka – cena pro studenty", "Severka – ISIC"])
+  check("name: " + name, (q) => [heath(), ld("Severka", offer(name, q))], false);

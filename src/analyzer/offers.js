@@ -7,7 +7,7 @@ import { compareBasis } from "./basis.js";
 import { conflict } from "./comparison.js";
 import { mergePeriods, period, periodRelation } from "./periods.js";
 import { clean as fold, decimal, nameKey } from "./values.js";
-import { mentioned, restrictionIn } from "./restrictions.js";
+import { conditionIn, conditionInName, mentioned } from "./restrictions.js";
 import { incomparable, sameUnit, taxOf, unitOf, withoutGift, withoutUnits } from "./terms.js";
 const clean = fold;
 
@@ -516,6 +516,7 @@ function structuredRecord(ctx, offer, byId) {
   // "Data Pas 3 dny – běžná cena na 3 dny": the verified subject of the name is
   // not a statement about the price.
   const subjects = offer.ownership?.state === "present" ? offer.ownership.subjects : [];
+  const subjectNames = Array.isArray(subjects) ? subjects : [];
   const texts = [
     ...names.map((e) => {
       if (typeof e.value !== "string") return e;
@@ -606,9 +607,12 @@ function structuredRecord(ctx, offer, byId) {
     extra: texts.some((e) => typeof e.value === "string" && unfit(e.value)),
     lowest: starts.length > 0,
     floor: starts.length > 0 && starts.every((x) => x === values.amount.normalized),
-    restriction: texts
-      .map((e) => (typeof e.value === "string" ? restrictionIn(e.value) : null))
-      .find(Boolean),
+    restriction: [
+      ...names.map((e) => conditionInName(e.value, subjectNames.join(" "))),
+      ...descriptions.map((e) =>
+        conditionIn(e.value, [...names, ...subjectNames].map((n) => n.value ?? n).join(" ")),
+      ),
+    ].find(Boolean),
     quantity: structuredQuantity(offer, specs, byId),
     addOn: texts
       .map((e) => (typeof e.value === "string" ? addOn.exec(fold(e.value))?.[1] : null))
@@ -1125,7 +1129,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
       );
     for (const [wanted, form] of [
       [record.addOn, (text) => included.test(text)],
-      [record.restriction, restrictionIn],
+      [record.restriction, conditionIn],
     ]) {
       if (!wanted) continue;
       const proof = mentioned(ctx, sources[0]?.offer.cardId, wanted, form);
@@ -1133,7 +1137,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
         record.ids.push(proof);
         record.extra = false;
       } else {
-        if (form === restrictionIn) record.restricted = record.eligibility === "eligible";
+        if (form === conditionIn) record.restricted = record.eligibility === "eligible";
         if (record.eligibility === "eligible") record.eligibility = "unknown";
       }
     }

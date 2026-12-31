@@ -1,12 +1,14 @@
-# Testovací sestavení jádra 1.2.0-test.1
+# Testovací sestavení jádra 1.2.1-test.1
 
-Rozšíření pro Chrome s Collectorem 1.1.7, Analyzerem 1.4.1 a [datovým rozhraním 1.0](interface/README.md). Místo UI má jen prostý technický výstup. Nic neposílá mimo prohlížeč a žádá jen o `activeTab` a `scripting`.
+Rozšíření pro Chrome s Collectorem 1.1.7, Analyzerem [1.4.2](ANALYZER-1.4.2.md) a [datovým rozhraním 1.0](interface/README.md). Místo UI má jen prostý technický výstup. Nic neposílá mimo prohlížeč a žádá jen o `activeTab` a `scripting`.
+
+Předchozí `AXO-1.2.0-test.1.zip` zůstává v repozitáři jen kvůli přejímce #19. Obsahuje Analyzer 1.4.1 se dvěma známými chybami, nepoužívejte ho.
 
 Distribuované rozšíření v `extension/` a `AXO-1.1.7.zip` zůstává beze změny. Obě lze mít v Chromu vedle sebe.
 
 ## Instalace
 
-1. Stáhněte `AXO-1.2.0-test.1.zip` a rozbalte ho do nové složky. Součet SHA-256 je v souboru `AXO-1.2.0-test.1.zip.sha256`.
+1. Stáhněte `AXO-1.2.1-test.1.zip` a rozbalte ho do nové složky. Součet SHA-256 je v souboru `AXO-1.2.1-test.1.zip.sha256`.
 2. V Chromu 116 nebo novějším otevřete `chrome://extensions` a zapněte **Režim pro vývojáře**.
 3. Zvolte **Načíst rozbalené** a vyberte rozbalenou složku.
 
@@ -43,7 +45,7 @@ Dosavadní panel 1.1.7 a nové jádro vedle sebe, šest vstupů a podmínky z #1
 | Office 365 | 831 → 1 018 | 628 → 711 | 726 | 6 601, 6 637 |
 | Smart TV | 893 → 1 326 | 738 → 816 | 831 | 6 386, 6 434 |
 
-Šipka vede od 1.1.7 k novému jádru.
+Šipka vede od 1.1.7 k novému jádru. Měřeno na sestavení 1.2.0-test.1 s Analyzerem 1.4.1.
 
 - **Kde se čas bere:** většinu tvoří sběr, který je stejný. Rozdíl dělá Analyzer 1.4.1, který porovnává ceny důkladněji než původní `analyze.js`, příprava dat pro UI a vykreslení technického výstupu. U Sigmy je cen nejvíc, proto je tam rozdíl největší.
 - **Paměť:** nové jádro drží data všech oblastí, proto začíná výš. Dalších deset obnov přidá nejvýš 98 KiB, počet uzlů a posluchačů neroste.
