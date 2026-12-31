@@ -7695,41 +7695,59 @@ function createPreviews({ chrome, source, anonymous, allowed, seal: seal2, chang
       seen.fixed = true;
       const most = Math.floor(Math.min(limits.maxHeight, limits.maxPixels / width));
       const until3 = Date.now() + limits.scrollMs;
-      let y = 0, full = 0, grown = 0, first = 0;
-      for (; ; ) {
-        full = await run2(async (y2) => {
-          scrollTo({ top: y2, behavior: "instant" });
-          await new Promise((r) => {
-            requestAnimationFrame(() => setTimeout(r, 40));
-            setTimeout(r, 1e3);
+      const goTo = async (top) => {
+        const move = async (y2) => {
+          scrollTo({ top: y2, left: 0, behavior: "instant" });
+          const drawn2 = await new Promise((r) => {
+            requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => r(true), 30)));
+            setTimeout(() => r(false), 700);
           });
-          return Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0);
-        }, y);
+          return [drawn2, Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0)];
+        };
+        let [drawn, tall] = await run2(move, top);
+        if (!drawn) {
+          await send("Page.captureScreenshot", { format: "jpeg", quality: 1 });
+          [, tall] = await run2(move, top);
+        }
+        return tall;
+      };
+      let y = 0, full = 0, first = 0, late = false;
+      for (; ; ) {
+        full = await goTo(y);
         first ||= full;
-        if (full > first) grown = full;
         step("scrolling", 0.2 + 0.4 * Math.min(1, y / Math.min(full, most)));
-        y += Math.round(height * 0.75);
-        if (y >= Math.min(full, most)) break;
         if (Date.now() > until3) {
-          limit2("STILL_GROWING");
+          late = true;
           break;
         }
+        if (y + height < Math.min(full, most)) y += Math.round(height * 0.75);
+        else {
+          if (full >= most) break;
+          await nap(500);
+          if (await goTo(y) <= full) break;
+        }
       }
-      const reached = Math.min(full, Math.max(height, y));
+      const reached = Math.min(full, y + height);
+      const endless = late || full >= most && full > first * 1.5;
       step("settling", 0.6);
-      const missing = await run2(async (bottom2, ms) => {
-        const end3 = Date.now() + ms;
-        await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 3e3))]);
-        const open2 = () => [...document.images].filter((i) => {
+      await run2(() => Promise.race([document.fonts?.ready.then(() => 1), new Promise((r) => setTimeout(r, 3e3))]));
+      const absent = () => run2((bottom2) => {
+        const list2 = [...document.images].filter((i) => {
           const { top, left, right, width: width2 } = i.getBoundingClientRect();
           return !i.complete && width2 && right > 0 && left < innerWidth && top + scrollY < bottom2 && i.checkVisibility({ visibilityProperty: true, opacityProperty: true });
-        }).length;
-        while (open2() && Date.now() < end3) await new Promise((r) => setTimeout(r, 100));
-        scrollTo({ top: 0, left: 0, behavior: "instant" });
-        await new Promise((r) => setTimeout(r, 350));
-        return open2();
-      }, most, limits.imagesMs);
+        });
+        return [list2.length, list2[0] ? Math.max(0, Math.round(list2[0].getBoundingClientRect().top + scrollY - innerHeight / 2)) : 0];
+      }, most);
+      const imagesUntil = Date.now() + limits.imagesMs;
+      let [missing, at] = await absent();
+      while (missing && Date.now() < imagesUntil) {
+        await goTo(at);
+        await nap(100);
+        [missing, at] = await absent();
+      }
       if (missing) limit2("IMAGES_NOT_LOADED");
+      await goTo(0);
+      await nap(350);
       const look = () => run2(() => {
         const e = document.documentElement;
         return {
@@ -7752,8 +7770,8 @@ function createPreviews({ chrome, source, anonymous, allowed, seal: seal2, chang
       if (measured3.pageWidth > measured3.layoutWidth + 1) limit2("HORIZONTAL_OVERFLOW");
       const whole = Math.max(measured3.pageHeight, Math.round(height / scale));
       let bottom = Math.min(whole, Math.floor(most / scale));
-      if (found.some((l) => l.code === "STILL_GROWING")) bottom = Math.min(bottom, reached);
-      if (bottom < whole) limit2(grown && full > first * 1.5 ? "STILL_GROWING" : "HEIGHT_LIMIT");
+      if (late) bottom = Math.min(bottom, reached);
+      if (bottom < whole || late) limit2(endless ? "STILL_GROWING" : "HEIGHT_LIMIT");
       const parts = [];
       for (let top = 0; top < bottom; top += limits.tile) {
         step("capturing", 0.7 + 0.25 * top / bottom);
@@ -7771,7 +7789,7 @@ function createPreviews({ chrome, source, anonymous, allowed, seal: seal2, chang
       return {
         limits: found,
         state: found.some((l) => PARTIAL.has(l.code)) ? "partial" : "ready",
-        picture: { ...picture, complete: bottom >= whole, pageHeightCssPx: whole, capturedHeightCssPx: bottom },
+        picture: { ...picture, complete: bottom >= whole && !late, pageHeightCssPx: whole, capturedHeightCssPx: bottom },
         run: {
           requestedUrl: seal2(address),
           finalUrl: seal2(seen.address),

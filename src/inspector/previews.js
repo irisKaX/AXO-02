@@ -244,36 +244,57 @@ export function createPreviews({ chrome, source, anonymous, allowed, seal, chang
 
       const most = Math.floor(Math.min(limits.maxHeight, limits.maxPixels / width));
       const until = Date.now() + limits.scrollMs;
-      let y = 0, full = 0, grown = 0, first = 0;
+      /** Scrolls and waits until the page was really drawn there: only then it asks for more. */
+      const goTo = async (top) => {
+        const move = async (y) => {
+          scrollTo({ top: y, left: 0, behavior: "instant" });
+          const drawn = await new Promise((r) => { requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => r(true), 30))); setTimeout(() => r(false), 700); });
+          return [drawn, Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0)];
+        };
+        let [drawn, tall] = await run(move, top);
+        if (!drawn) {
+          // A busy browser leaves out the frames of a tab in the background. A picture makes one.
+          await send("Page.captureScreenshot", { format: "jpeg", quality: 1 });
+          [, tall] = await run(move, top);
+        }
+        return tall;
+      };
+      let y = 0, full = 0, first = 0, late = false;
       for (;;) {
-        full = await run(async (y) => {
-          scrollTo({ top: y, behavior: "instant" });
-          await new Promise((r) => { requestAnimationFrame(() => setTimeout(r, 40)); setTimeout(r, 1000); });
-          return Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0);
-        }, y);
+        full = await goTo(y);
         first ||= full;
-        if (full > first) grown = full;
         step("scrolling", 0.2 + 0.4 * Math.min(1, y / Math.min(full, most)));
-        y += Math.round(height * 0.75);
-        if (y >= Math.min(full, most)) break;
-        if (Date.now() > until) { limit("STILL_GROWING"); break; }
+        if (Date.now() > until) { late = true; break; }
+        if (y + height < Math.min(full, most)) y += Math.round(height * 0.75);
+        else {
+          // The end counts only when nothing more comes. A page without an end stops at the limit.
+          if (full >= most) break;
+          await nap(500);
+          if ((await goTo(y)) <= full) break;
+        }
       }
-      const reached = Math.min(full, Math.max(height, y));
+      const reached = Math.min(full, y + height);
+      const endless = late || (full >= most && full > first * 1.5);
       step("settling", 0.6);
-      const missing = await run(async (bottom, ms) => {
-        const end = Date.now() + ms;
-        await Promise.race([document.fonts?.ready, new Promise((r) => setTimeout(r, 3000))]);
-        const open = () => [...document.images].filter((i) => {
+      await run(() => Promise.race([document.fonts?.ready.then(() => 1), new Promise((r) => setTimeout(r, 3000))]));
+      const absent = () => run((bottom) => {
+        const list = [...document.images].filter((i) => {
           // Images beside the screen, as in a carousel, never load and are not in the picture.
           const { top, left, right, width } = i.getBoundingClientRect();
           return !i.complete && width && right > 0 && left < innerWidth && top + scrollY < bottom && i.checkVisibility({ visibilityProperty: true, opacityProperty: true });
-        }).length;
-        while (open() && Date.now() < end) await new Promise((r) => setTimeout(r, 100));
-        scrollTo({ top: 0, left: 0, behavior: "instant" });
-        await new Promise((r) => setTimeout(r, 350));
-        return open();
-      }, most, limits.imagesMs);
+        });
+        return [list.length, list[0] ? Math.max(0, Math.round(list[0].getBoundingClientRect().top + scrollY - innerHeight / 2)) : 0];
+      }, most);
+      const imagesUntil = Date.now() + limits.imagesMs;
+      let [missing, at] = await absent();
+      while (missing && Date.now() < imagesUntil) {
+        await goTo(at);
+        await nap(100);
+        [missing, at] = await absent();
+      }
       if (missing) limit("IMAGES_NOT_LOADED");
+      await goTo(0);
+      await nap(350);
 
       const look = () => run(() => {
         const e = document.documentElement;
@@ -290,8 +311,8 @@ export function createPreviews({ chrome, source, anonymous, allowed, seal, chang
       if (measured.pageWidth > measured.layoutWidth + 1) limit("HORIZONTAL_OVERFLOW");
       const whole = Math.max(measured.pageHeight, Math.round(height / scale));
       let bottom = Math.min(whole, Math.floor(most / scale));
-      if (found.some((l) => l.code === "STILL_GROWING")) bottom = Math.min(bottom, reached);
-      if (bottom < whole) limit(grown && full > first * 1.5 ? "STILL_GROWING" : "HEIGHT_LIMIT");
+      if (late) bottom = Math.min(bottom, reached);
+      if (bottom < whole || late) limit(endless ? "STILL_GROWING" : "HEIGHT_LIMIT");
 
       // Every part is one drawing of the page scrolled to its top, so a fixed or a
       // sticky bar is in its first place only.
@@ -312,7 +333,7 @@ export function createPreviews({ chrome, source, anonymous, allowed, seal, chang
       return {
         limits: found,
         state: found.some((l) => PARTIAL.has(l.code)) ? "partial" : "ready",
-        picture: { ...picture, complete: bottom >= whole, pageHeightCssPx: whole, capturedHeightCssPx: bottom },
+        picture: { ...picture, complete: bottom >= whole && !late, pageHeightCssPx: whole, capturedHeightCssPx: bottom },
         run: {
           requestedUrl: seal(address), finalUrl: seal(seen.address), redirected: bare(seen.address) !== bare(address), redirects: seen.redirects, status: seen.status,
           startedAt: new Date(started).toISOString(), capturedAt: new Date().toISOString(), durationMs: Date.now() - started,
