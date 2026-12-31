@@ -2,6 +2,8 @@
 
 Navazuje na [1.2.0-test.1](CORE-1.2.0-test.md) a přidává canonical, robots, viewport, velikosti souborů obrázků a snímky celé stránky. Collector 1.1.7 a Analyzer 1.4.1 jsou beze změny, [datové rozhraní](interface/README.md) má verzi 1.1. Místo UI je jen technický výstup.
 
+> **Převzaté vady základu.** Sestavení stojí na commitu 237e767, který [nezávislá kontrola #19](https://github.com/irisKaX/AXO-02/issues/18#issuecomment-8251893715) neschválila. Ceny ani označení „aktuální“ zatím neberte jako spolehlivě ověřené. Podrobnosti jsou v části [Omezení](#omezení).
+
 ## Dva balíčky
 
 Obsahují stejný kód, liší se jen manifestem.
@@ -94,6 +96,17 @@ Medián, 1.2.0 → 1.3.0. Kliknutí 3 měření, obnovení 10 měření. [Úpln�
 - **Opakované snímání:** po první trojici snímků měl panel 2 522 KiB, po páté 2 533 KiB. Karty ani posluchače nepřibyly. Měří se paměť JavaScriptu, ne samotné obrázky.
 
 ## Omezení
+
+**Převzaté z 237e767, opravují se v #18, tady opravené nejsou:**
+
+- **A1, A2:** podmíněná cena nebo popřená platnost může dát falešnou shodu nebo falešný rozdíl.
+- **S1:** změna strukturovaných dat s parametrem v typu (`application/ld+json; charset=UTF-8`), času platnosti nebo `aria-label` výsledek neoznačí jako zastaralý.
+- **S2:** změna krátce po obnovení se projeví až zhruba za sekundu. Stejný hlídač používá i canonical, robots a viewport.
+- **UI1:** technický výstup může u rozporu ukázat nesprávnou dvojici cen.
+
+Větev #18 už obsahuje Analyzer 1.4.2 s opravou A1 a A2. S touto větví koliduje ve čtyřech souborech, dva z nich se generují nebo nesou jen verzi. Po dokončení oprav je potřeba obě větve spojit, sestavit nové ZIPy a zopakovat ověření.
+
+**Nové části:**
 
 - **Přihlášení:** dočasná karta používá cookies tohoto Chromu. Stránku jen pro přihlášené AXO odmítne. Pokud ale veřejná stránka přihlášenému ukazuje třeba jeho jméno, bude na snímku. Snímek zůstává v počítači, dokud ho sami nestáhnete.
 - **Návštěva navíc:** každý profil je běžné načtení stránky, započítá se tedy i do měření návštěvnosti.
