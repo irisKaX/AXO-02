@@ -2684,7 +2684,9 @@ section.inDemo.sheet>.amHead small{background:white;color:#056049;font-weight:60
 @container(max-width:650px){.rvOffers{grid-template-columns:1fr}.rvDemo .ctGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.rvDemo .ovOverview{grid-template-columns:1fr}.rvMobile{min-height:255px}.rvMobile img{width:125px;left:calc(50% - 62px)}.rvDemo .ltTabs{max-width:100%;flex-wrap:wrap}.rvDemo .nxStage .ltTabs:has(label:nth-child(5)):before{display:none}.rvDemo .nxStage .ltTabs:has(label:nth-child(5)) input:checked+.ltName{background:#6D29D9}}
 @media(prefers-reduced-motion:reduce){.rvDemo :is(.dxDock button,.dxNote img,.dxCard img,.rvMobile img,.rvOffer,.ttBar button,.gaPic .nxThumb):hover,.dxCard:has(button:hover) img,.rvMobile:hover img,.dxNote:hover img{transform:none}}
 .nx .amHead.approvedHead small{color:#056049}
-#identita-axo .amHead small{color:#595960}
+:is(#identita-axo,#radio) .amHead small{color:#595960}
+#approvalSummary{display:block;color:#44444d;font-size:13px;font-weight:550;margin-top:8px}
+.filters button[hidden]{display:none}
 .rvDemo .ttInline>.nxHint{right:0;left:auto;translate:none}
 .rvDemo :is(.acList,.alItem) .nxFold>div,.rvDemo .nxStage>.nxFold>div{padding-inline:0;margin-inline:0}
 .rvDemo :is(.acList,.nxStage)>.nxFold>div{margin-inline:0;padding-inline:0}
@@ -2712,14 +2714,14 @@ section.inDemo.sheet>.amHead small{background:white;color:#056049;font-weight:60
 
 </style>
 <header><div><b>AXO</b><span>Design system</span><button class="pill" id="export"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Uložit kopii HTML</button></div></header>
-<main><div class="heading"><div><h1>Katalog komponent</h1><p>Vyber sekci a vyzkoušej si ukázky. U každé položky můžeš uložit rozhodnutí, zdroj i poznámku.</p></div><div class="progress"><div class="line"><small>Rozhodnuto</small><b id="score"></b></div><div class="track"><div id="bar"></div></div><small id="proposals" hidden></small></div></div>
+<main><div class="heading"><div><h1>Katalog komponent</h1><p>Vyber sekci a vyzkoušej si ukázky. Ke každé položce si můžeš uložit zdroj i poznámku.</p></div><div class="progress"><div class="line"><small>Rozhodnuto</small><b id="score"></b></div><div class="track"><div id="bar"></div></div><small id="approvalSummary"></small><small id="proposals" hidden></small></div></div>
 <div class="layout"><aside><nav aria-label="Kategorie"></nav><details><summary>Jak s katalogem pracovat</summary>
 <p>Základy určují společná pravidla. Sdílené komponenty jsou jednotlivé prvky. Vzory použití popisují úkoly, ve kterých se prvky skládají dohromady.</p>
-<p>Začni libovolnou kategorií. U převzatého prvku připiš zdroj, variantu a případná omezení. Nevyřešenou položku můžeš uložit jen s poznámkou. Počítadlo zahrnuje schválené ukázky i položky s rozhodnutím včetně voleb „Odložit“ a „Vyřadit“. Každá položka se započítá jen jednou. Samotná poznámka se jako rozhodnutí nepočítá.</p>
-<p>Štítek Návrh označuje hotovou ukázku, která čeká na schválení. Připravené návrhy mají vlastní počet a mezi rozhodnuté položky se nezapočítávají.</p>
-<p>Ukázky vycházejí z prototypu 27. Filtr „Návrhy“ zobrazí položky čekající na kontrolu. Ukázková data se nepřenášejí do aplikace. Uložením kopie si přeneseš své volby i poznámky do jiného prohlížeče.</p>
+<p>Filtry Schváleno a Odloženo odpovídají stavu návrhů v katalogu. Počítadlo Rozhodnuto zahrnuje i odložené položky. Každou položku započítá jen jednou.</p>
+<p>V seznamu pod ukázkami si můžeš zapsat způsob převzetí, zdroj a poznámku. Tyto volby se ukládají do prohlížeče a nemění společný stav schválení.</p>
+<p>Ukázky vycházejí z prototypu 27. Ukázková data se nepřenášejí do aplikace. Uložením kopie si přeneseš své volby i poznámky do jiného prohlížeče.</p>
 <p>Podklady pro členění</p><p><a href="https://www.w3.org/WAI/ARIA/apg/patterns/" target="_blank" rel="noopener">W3C APG</a> · <a href="https://design-system.service.gov.uk/components/" target="_blank" rel="noopener">GOV.UK</a> · <a href="https://carbondesignsystem.com/components/overview/" target="_blank" rel="noopener">Carbon</a></p></details></aside>
-<div><div class="tools"><button id="categories" class="pill" aria-expanded="false">Kategorie</button><label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Hledat v katalogu" placeholder="Hledat v katalogu…"></label><div class="filters"><button>Vše</button><button>K rozhodnutí</button><button>Rozhodnuto</button><button>Návrhy</button></div></div>
+<div><div class="tools"><button id="categories" class="pill" aria-expanded="false">Kategorie</button><label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Hledat v katalogu" placeholder="Hledat v katalogu…"></label><div class="filters"><button>Vše</button><button>K rozhodnutí</button><button>Rozhodnuto</button><button>Návrhy</button><button>Schváleno</button><button>Odloženo</button></div></div>
 <p id="info"></p><section class="sheet nx" id="barvy" data-navrh="Barvy" data-hledat="role barev kontrast stav význam stav zelená žlutá červená neshoda gradient pozadí" aria-labelledby="barvy-nazev">
 <div class="amHead"><h2 id="barvy-nazev">Barvy</h2><small>Schváleno</small></div>
 <small>AXO · Barvy rozhraní, výsledků a značky</small>
@@ -2884,7 +2886,7 @@ section.inDemo.sheet>.amHead small{background:white;color:#056049;font-weight:60
 MIT License, Copyright (c) 00Kubi (Kubi) -->
 <div class="cbTop"><label><input type="checkbox" autocomplete="off"><span class="axoCyber" aria-hidden="true"><span class="axoCyberBox"><svg viewBox="0 0 12 10"><polyline points="1.5 6 4.5 9 10.5 1"></polyline><path d="M2 5h8"/></svg></span><span class="axoSparks"><i></i><i></i><i></i><i></i></span><span class="axoParticles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>Vybrat vše</label><small id="cbCount" role="status"></small></div><div id="galleryTools" class="inBar" hidden></div><div id="galleryReply" role="status"></div>
 <div class="cbGallery"><label class="cbCard"><div class="cbArt" aria-hidden="true"><b>Oneplay</b></div><div class="cbCaption"><input type="checkbox" autocomplete="off"><span class="axoCyber" aria-hidden="true"><span class="axoCyberBox"><svg viewBox="0 0 12 10"><polyline points="1.5 6 4.5 9 10.5 1"></polyline><path d="M2 5h8"/></svg></span><span class="axoSparks"><i></i><i></i><i></i><i></i></span><span class="axoParticles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><div><b>oneplay.webp</b><small>1 600 × 900 px</small></div></div></label><label class="cbCard"><div class="cbArt" aria-hidden="true"><b>Sport</b></div><div class="cbCaption"><input type="checkbox" checked autocomplete="off"><span class="axoCyber" aria-hidden="true"><span class="axoCyberBox"><svg viewBox="0 0 12 10"><polyline points="1.5 6 4.5 9 10.5 1"></polyline><path d="M2 5h8"/></svg></span><span class="axoSparks"><i></i><i></i><i></i><i></i></span><span class="axoParticles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><div><b>sport.webp</b><small>1 280 × 720 px</small></div></div></label><label class="cbCard"><div class="cbArt" aria-hidden="true"><b>AXO</b></div><div class="cbCaption"><input type="checkbox" autocomplete="off"><span class="axoCyber" aria-hidden="true"><span class="axoCyberBox"><svg viewBox="0 0 12 10"><polyline points="1.5 6 4.5 9 10.5 1"></polyline><path d="M2 5h8"/></svg></span><span class="axoSparks"><i></i><i></i><i></i><i></i></span><span class="axoParticles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><div><b>axo.webp</b><small>960 × 540 px</small></div></div></label></div></section><section id="radio" class="sheet" aria-labelledby="formatTitle">
-<div class="amHead"><h2 id="formatTitle">Přepínače jedné volby</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="formatTitle">Přepínače jedné volby</h2><small>Odloženo</small></div>
 <small>Konvertor obrázků · Ukázkový banner AXO</small>
 <fieldset><legend>Výstupní formát</legend><div class="formatChoices"><label><input type="radio" name="axoBannerFormat" value="WebP" autocomplete="off" checked><span aria-hidden="true"></span><div><b>WebP</b><small>Obrázky pro web</small></div></label><label><input type="radio" name="axoBannerFormat" value="JPG" autocomplete="off"><span aria-hidden="true"></span><div><b>JPG</b><small>Fotografie</small></div></label><label><input type="radio" name="axoBannerFormat" value="PNG" autocomplete="off"><span aria-hidden="true"></span><div><b>PNG</b><small>Bezztrátová grafika</small></div></label></div></fieldset>
 <div class="numFoot"><canvas aria-label="Banner AXO" width="204" height="115"></canvas><div role="status"><b id="fmtName"></b><small id="fmtSize"></small></div><button id="fmtSave" type="button">Stáhnout WebP</button></div></section><section id="vypinac" class="sheet inDemo" aria-labelledby="swTitle">
@@ -3372,271 +3374,271 @@ MIT License, Copyright (c) 00Kubi (Kubi) -->
 <p class="rcTip" id="rcTip">Přes Zpět se vrátíš na detail odkazu. Kliknutím na Odkazy a CTA přejdeš rovnou do seznamu.</p>
 </section>
 <section class="sheet nx rvDemo" id="panel-a-karta" data-navrh="Panel a karta" data-hledat="card panel historie analýz Oneplay NEO+ export CSV" aria-labelledby="panel-a-karta-nazev">
-<div class="amHead"><h2 id="panel-a-karta-nazev">Panel a karta</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="panel-a-karta-nazev">Panel a karta</h2><small>Schváleno</small></div>
 <small>Page Inspector · Historie analýz · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Klikni na jinou kartu. Vybere se celá, akce v panelu patří jen k zobrazené analýze.</p>
 </section>
 <section class="sheet nx rvDemo" id="zahlavi-sekce" data-navrh="Záhlaví sekce" data-hledat="section header nadpis akce popis" aria-labelledby="zahlavi-sekce-nazev">
-<div class="amHead"><h2 id="zahlavi-sekce-nazev">Záhlaví sekce</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="zahlavi-sekce-nazev">Záhlaví sekce</h2><small>Schváleno</small></div>
 <small>Page Inspector · Odkazy a CTA · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Hlavní akce je vpravo. Když je málo místa, akce se přesunou pod text.</p>
 </section>
 <section class="sheet nx rvDemo" id="oddelovac" data-navrh="Oddělovač" data-hledat="divider separator linka skupina" aria-labelledby="oddelovac-nazev">
-<div class="amHead"><h2 id="oddelovac-nazev">Oddělovač</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="oddelovac-nazev">Oddělovač</h2><small>Schváleno</small></div>
 <small>Kancelář · Historie a poznámky · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Svislý oddělovač můžeš táhnout myší nebo posouvat šipkami ← →. Dvojklik vrátí výchozí šířku.</p>
 </section>
 <section class="sheet nx rvDemo" id="seznam-a-polozka" data-navrh="Seznam a položka" data-hledat="list item řádek připnout odebrat" aria-labelledby="seznam-a-polozka-nazev">
-<div class="amHead"><h2 id="seznam-a-polozka-nazev">Seznam a položka</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="seznam-a-polozka-nazev">Seznam a položka</h2><small>Schváleno</small></div>
 <small>Průzkumník · Uložené stránky · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Připnutá stránka se přesune nahoru. Odebranou můžeš hned vrátit.</p>
 </section>
 <section class="sheet nx rvDemo" id="tabulka-dat" data-navrh="Tabulka dat" data-hledat="table data grid řazení sloupce výběr" aria-labelledby="tabulka-dat-nazev">
-<div class="amHead"><h2 id="tabulka-dat-nazev">Tabulka dat</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="tabulka-dat-nazev">Tabulka dat</h2><small>Schváleno</small></div>
 <small>Page Inspector · Obrázky · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Seřaď tabulku kliknutím na záhlaví sloupce. Při posunu do strany zůstává název souboru vidět.</p>
 </section>
 <section class="sheet nx rvDemo" id="prehled-vlastnosti" data-navrh="Přehled vlastností" data-hledat="properties description list vlastnosti alt" aria-labelledby="prehled-vlastnosti-nazev">
-<div class="amHead"><h2 id="prehled-vlastnosti-nazev">Přehled vlastností</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="prehled-vlastnosti-nazev">Přehled vlastností</h2><small>Schváleno</small></div>
 <small>Page Inspector · Detail obrázku · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Najeď na řádek nebo na něj přejdi klávesou Tab a hodnotu zkopíruj.</p>
 </section>
 <section class="sheet nx rvDemo" id="strom" data-navrh="Strom" data-hledat="tree treeview hierarchie struktura nadpisy" aria-labelledby="strom-nazev">
-<div class="amHead"><h2 id="strom-nazev">Strom</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="strom-nazev">Strom</h2><small>Schváleno</small></div>
 <small>Page Inspector · Struktura stránky Oneplay · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Šipky ↑ ↓ mění položku, → větev rozbalí a ← sbalí. Hvězdička rozbalí celou úroveň.</p>
 </section>
 <section class="sheet nx rvDemo" id="rozbalovaci-blok" data-navrh="Rozbalovací blok" data-hledat="accordion disclosure details nálezy" aria-labelledby="rozbalovaci-blok-nazev">
-<div class="amHead"><h2 id="rozbalovaci-blok-nazev">Rozbalovací blok</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="rozbalovaci-blok-nazev">Rozbalovací blok</h2><small>Schváleno</small></div>
 <small>Page Inspector · Nálezy ke kontrole · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Zapni otevírání po jednom a porovnej, jak se seznam chová.</p>
 </section>
 <section class="sheet nx rvDemo" id="stavovy-stitek" data-navrh="Stavový štítek" data-hledat="badge status stav chyba varování" aria-labelledby="stavovy-stitek-nazev">
-<div class="amHead"><h2 id="stavovy-stitek-nazev">Stavový štítek</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="stavovy-stitek-nazev">Stavový štítek</h2><small>Schváleno</small></div>
 <small>Page Inspector · Oblasti analýzy · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Stav vždy popisuje text. Barva a ikona ho jen doplňují.</p>
 </section>
 <section class="sheet nx rvDemo" id="pocet-a-souhrnna-hodnota" data-navrh="Počet a souhrnná hodnota" data-hledat="metric počet součet jednotka filtr" aria-labelledby="pocet-a-souhrnna-hodnota-nazev">
-<div class="amHead"><h2 id="pocet-a-souhrnna-hodnota-nazev">Počet a souhrnná hodnota</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="pocet-a-souhrnna-hodnota-nazev">Počet a souhrnná hodnota</h2><small>Schváleno</small></div>
 <small>Page Inspector · Odkazy · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Kliknutím na počet vyfiltruješ seznam. Druhým kliknutím filtr zrušíš.</p>
 </section>
 <section class="sheet nx rvDemo" id="aktivni-filtr" data-navrh="Aktivní filtr" data-hledat="chip tag filter podmínka" aria-labelledby="aktivni-filtr-nazev">
-<div class="amHead"><h2 id="aktivni-filtr-nazev">Aktivní filtr</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="aktivni-filtr-nazev">Aktivní filtr</h2><small>Schváleno</small></div>
 <small>Page Inspector · Obrázky · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Podmínku odebereš křížkem nebo klávesou Delete.</p>
 </section>
 <section class="sheet nx rvDemo" id="nahled-media" data-navrh="Náhled média" data-hledat="image preview obrázek poměr stran načítání" aria-labelledby="nahled-media-nazev">
-<div class="amHead"><h2 id="nahled-media-nazev">Náhled média</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="nahled-media-nazev">Náhled média</h2><small>Schváleno</small></div>
 <small>Page Inspector · Obrázky · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Přepni stav na nedostupný soubor a zkus ho načíst znovu.</p>
 </section>
 <section class="sheet nx rvDemo" id="blok-zdrojoveho-kodu" data-navrh="Blok zdrojového kódu" data-hledat="code JSON-LD zdroj kopírovat řádky" aria-labelledby="blok-zdrojoveho-kodu-nazev">
-<div class="amHead"><h2 id="blok-zdrojoveho-kodu-nazev">Blok zdrojového kódu</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="blok-zdrojoveho-kodu-nazev">Blok zdrojového kódu</h2><small>Schváleno</small></div>
 <small>Page Inspector · Strukturovaná data stránky Oneplay · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Kliknutím na číslo řádku označíš řádek ke kopírování. Se Shiftem vybereš rozsah.</p>
 </section>
 <section class="sheet nx rvDemo" id="prubeh-operace" data-navrh="Průběh operace" data-hledat="progress průběh procenta převod" aria-labelledby="prubeh-operace-nazev">
-<div class="amHead"><h2 id="prubeh-operace-nazev">Průběh operace</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="prubeh-operace-nazev">Průběh operace</h2><small>Schváleno</small></div>
 <small>Konvertor obrázků · Převod do WebP · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Během převodu nejde spustit druhý. Zrušení ponechá už hotové soubory.</p>
 </section>
 <section class="sheet nx rvDemo" id="nacitani-obsahu" data-navrh="Načítání obsahu" data-hledat="skeleton loading načítání" aria-labelledby="nacitani-obsahu-nazev">
-<div class="amHead"><h2 id="nacitani-obsahu-nazev">Načítání obsahu</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="nacitani-obsahu-nazev">Načítání obsahu</h2><small>Schváleno</small></div>
 <small>Page Inspector · Obrázky · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Rychlá odpověď se zobrazí rovnou. Obrys obsahu se ukáže až po 300 ms čekání.</p>
 </section>
 <section class="sheet nx rvDemo" id="prazdny-stav" data-navrh="Prázdný stav" data-hledat="empty state první použití žádná shoda" aria-labelledby="prazdny-stav-nazev">
-<div class="amHead"><h2 id="prazdny-stav-nazev">Prázdný stav</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="prazdny-stav-nazev">Prázdný stav</h2><small>Schváleno</small></div>
 <small>Page Inspector · Historie analýz · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Každý prázdný stav nabízí krok, kterým se dostaneš dál. Vyzkoušej ho.</p>
 </section>
 <section class="sheet nx rvDemo" id="chybovy-stav" data-navrh="Chybový stav" data-hledat="error chyba selhání opakovat" aria-labelledby="chybovy-stav-nazev">
-<div class="amHead"><h2 id="chybovy-stav-nazev">Chybový stav</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="chybovy-stav-nazev">Chybový stav</h2><small>Schváleno</small></div>
 <small>Kancelář · Poznámka ke stránce · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Uprav text a nech uložení selhat. Rozepsaná poznámka zůstane na místě.</p>
 </section>
 <section class="sheet nx rvDemo" id="upozorneni-v-obsahu" data-navrh="Upozornění v obsahu" data-hledat="alert banner varování informace metadata" aria-labelledby="upozorneni-v-obsahu-nazev">
-<div class="amHead"><h2 id="upozorneni-v-obsahu-nazev">Upozornění v obsahu</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="upozorneni-v-obsahu-nazev">Upozornění v obsahu</h2><small>Schváleno</small></div>
 <small>Page Inspector · Metadata stránky · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Zkrať Title nebo oprav Canonical. Upozornění zmizí, jakmile důvod přestane platit.</p>
 </section>
 <section class="sheet nx rvDemo" id="kratke-potvrzeni" data-navrh="Krátké potvrzení" data-hledat="toast snackbar kopírování zpět" aria-labelledby="kratke-potvrzeni-nazev">
-<div class="amHead"><h2 id="kratke-potvrzeni-nazev">Krátké potvrzení</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="kratke-potvrzeni-nazev">Krátké potvrzení</h2><small>Schváleno</small></div>
 <small>Page Inspector · Kopírování údajů · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Další akce potvrzení nahradí, zprávy se nehromadí. Při najetí myší zůstane zobrazené.</p>
 </section>
 <section class="sheet nx rvDemo" id="napoveda-u-prvku" data-navrh="Nápověda u prvku" data-hledat="tooltip nápověda ikona" aria-labelledby="napoveda-u-prvku-nazev">
-<div class="amHead"><h2 id="napoveda-u-prvku-nazev">Nápověda u prvku</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="napoveda-u-prvku-nazev">Nápověda u prvku</h2><small>Schváleno</small></div>
 <small>Editor obrázků · Nástroje · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">S myší se nápověda ukáže po krátké chvíli, s klávesnicí hned. Esc ji skryje.</p>
 </section>
 <section class="sheet nx rvDemo" id="lokalni-panel" data-navrh="Lokální panel" data-hledat="popover panel sloupce" aria-labelledby="lokalni-panel-nazev">
-<div class="amHead"><h2 id="lokalni-panel-nazev">Lokální panel</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="lokalni-panel-nazev">Lokální panel</h2><small>Schváleno</small></div>
 <small>Page Inspector · Nastavení sloupců · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Změny se projeví hned. Panel zavřeš klávesou Esc nebo kliknutím vedle.</p>
 </section>
 <section class="sheet nx rvDemo" id="modalni-dialog" data-navrh="Modální dialog" data-hledat="modal dialog fokus formulář" aria-labelledby="modalni-dialog-nazev">
-<div class="amHead"><h2 id="modalni-dialog-nazev">Modální dialog</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="modalni-dialog-nazev">Modální dialog</h2><small>Schváleno</small></div>
 <small>Page Inspector · Nová analýza · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">V dialogu zůstává fokus. Po zavření se vrátí na tlačítko, kterým se otevřel.</p>
 </section>
 <section class="sheet nx rvDemo" id="potvrzeni-rizikove-akce" data-navrh="Potvrzení rizikové akce" data-hledat="confirm delete smazat potvrzení" aria-labelledby="potvrzeni-rizikove-akce-nazev">
-<div class="amHead"><h2 id="potvrzeni-rizikove-akce-nazev">Potvrzení rizikové akce</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="potvrzeni-rizikove-akce-nazev">Potvrzení rizikové akce</h2><small>Schváleno</small></div>
 <small>Page Inspector · Historie analýz · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Fokus začíná na bezpečné volbě. Enter hned po otevření nic nesmaže.</p>
 </section>
 <section class="sheet nx rvDemo" id="bocni-panel" data-navrh="Boční panel" data-hledat="drawer sheet detail panel" aria-labelledby="bocni-panel-nazev">
-<div class="amHead"><h2 id="bocni-panel-nazev">Boční panel</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="bocni-panel-nazev">Boční panel</h2><small>Schváleno</small></div>
 <small>Page Inspector · Odkazy · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">V detailu otevři HTML nebo zkopíruj URL. Esc tě vrátí na poslední prohlížený řádek.</p>
 </section>
 <section class="sheet nx rvDemo" id="rozlozeni-aplikace" data-navrh="Rozložení aplikace" data-hledat="dashboard domů navigace dock plocha" aria-labelledby="rozlozeni-aplikace-nazev">
-<div class="amHead"><h2 id="rozlozeni-aplikace-nazev">Rozložení aplikace</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="rozlozeni-aplikace-nazev">Rozložení aplikace</h2><small>Schváleno</small></div>
 <small>AXO · Pracovní plocha · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Přepni modul v levé liště. Nástroje dole zůstávají dostupné i při práci v modulu.</p>
 </section>
 <section class="sheet nx rvDemo" id="widget-modulu" data-navrh="Widget modulu" data-hledat="dashboard sken průzkumník kancelář" aria-labelledby="widget-modulu-nazev">
-<div class="amHead"><h2 id="widget-modulu-nazev">Widget modulu</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="widget-modulu-nazev">Widget modulu</h2><small>Schváleno</small></div>
 <small>AXO · Pracovní plocha · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Spusť sken. Po dokončení otevři výsledek tlačítkem Zobrazit.</p>
 </section>
 <section class="sheet nx rvDemo" id="kontext-stranky" data-navrh="Kontext stránky" data-hledat="URL karty výběr kopie vlastní adresa" aria-labelledby="kontext-stranky-nazev">
-<div class="amHead"><h2 id="kontext-stranky-nazev">Kontext stránky</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="kontext-stranky-nazev">Kontext stránky</h2><small>Schváleno</small></div>
 <small>AXO · Pracovní plocha · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Vyber jinou kartu nebo vlož vlastní adresu. Každá stránka má svůj výsledek.</p>
 </section>
 <section class="sheet nx rvDemo" id="rychle-nastroje" data-navrh="Rychlé nástroje" data-hledat="dock konvertor QR PDF screenshot editor počítadlo čištění URL časovač historie upozornění nastavení slovníček" aria-labelledby="rychle-nastroje-nazev">
-<div class="amHead"><h2 id="rychle-nastroje-nazev">Rychlé nástroje</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="rychle-nastroje-nazev">Rychlé nástroje</h2><small>Schváleno</small></div>
 <small>AXO · Pracovní plocha · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Rozepiš poznámku a otevři nástroj. Časovač může běžet i po zavření panelu.</p>
 </section>
 <section class="sheet nx rvDemo" id="spusteni-a-obnova" data-navrh="Spuštění a obnova" data-hledat="spustit analýzu obnovit aktuálnost" aria-labelledby="spusteni-a-obnova-nazev">
-<div class="amHead"><h2 id="spusteni-a-obnova-nazev">Spuštění a obnova</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="spusteni-a-obnova-nazev">Spuštění a obnova</h2><small>Schváleno</small></div>
 <small>Page Inspector · Analýza stránky · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Při obnově zůstává vidět předchozí výsledek, dokud není hotový nový.</p>
 </section>
 <section class="sheet nx rvDemo" id="dostupnost-zdroje" data-navrh="Dostupnost zdroje" data-hledat="oprávnění zavřená karta zastaralý výsledek" aria-labelledby="dostupnost-zdroje-nazev">
-<div class="amHead"><h2 id="dostupnost-zdroje-nazev">Dostupnost zdroje</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="dostupnost-zdroje-nazev">Dostupnost zdroje</h2><small>Schváleno</small></div>
 <small>Page Inspector · Stránka Oneplay · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Vyzkoušej jednotlivé situace. Uložené výsledky jsou dostupné i bez otevřené karty.</p>
 </section>
 <section class="sheet nx rvDemo" id="prehled-vysledku" data-navrh="Přehled výsledků" data-hledat="souhrn pokrytí oblasti výsledky" aria-labelledby="prehled-vysledku-nazev">
-<div class="amHead"><h2 id="prehled-vysledku-nazev">Přehled výsledků</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="prehled-vysledku-nazev">Přehled výsledků</h2><small>Schváleno</small></div>
 <small>Page Inspector · Analýza stránky Oneplay · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Otevři oblast s nálezem. Po návratu zůstane označená.</p>
 </section>
 <section class="sheet nx rvDemo" id="detail-nalezu" data-navrh="Detail nálezu" data-hledat="nález důkaz zdroj podklad" aria-labelledby="detail-nalezu-nazev">
-<div class="amHead"><h2 id="detail-nalezu-nazev">Detail nálezu</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="detail-nalezu-nazev">Detail nálezu</h2><small>Schváleno</small></div>
 <small>Page Inspector · Nálezy na stránce Oneplay · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Klikni na podklad a uvidíš místo, ze kterého hodnota pochází.</p>
 </section>
 <section class="sheet nx rvDemo" id="porovnani-hodnot" data-navrh="Porovnání hodnot" data-hledat="ceny shoda rozdíl podmínky tarify" aria-labelledby="porovnani-hodnot-nazev">
-<div class="amHead"><h2 id="porovnani-hodnot-nazev">Porovnání hodnot</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="porovnani-hodnot-nazev">Porovnání hodnot</h2><small>Schváleno</small></div>
 <small>Page Inspector · Ceny a nabídky · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Vyber stav a otevři kartu tarifu. V detailu porovnej viditelnou cenu s JSON-LD.</p>
 </section>
 <section class="sheet nx rvDemo" id="nahled-obsahu" data-navrh="Náhled obsahu" data-hledat="zařízení počítač tablet telefon zvětšení" aria-labelledby="nahled-obsahu-nazev">
-<div class="amHead"><h2 id="nahled-obsahu-nazev">Náhled obsahu</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="nahled-obsahu-nazev">Náhled obsahu</h2><small>Schváleno</small></div>
 <small>Page Inspector · Responzivní náhledy · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Vyber tablet, pro který zatím snímek chybí, a doplň ho.</p>
 </section>
 <section class="sheet nx rvDemo" id="historie-kontrol" data-navrh="Historie kontrol" data-hledat="historie záznam čas zdroj" aria-labelledby="historie-kontrol-nazev">
-<div class="amHead"><h2 id="historie-kontrol-nazev">Historie kontrol</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="historie-kontrol-nazev">Historie kontrol</h2><small>Schváleno</small></div>
 <small>Page Inspector · Stránka Oneplay · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Otevři starší záznam a vrať se. Seznam zůstane na stejném místě.</p>
 </section>
 <section class="sheet nx rvDemo" id="hledani-a-filtrovani" data-navrh="Hledání a filtrování" data-hledat="search filter podmínky reset" aria-labelledby="hledani-a-filtrovani-nazev">
-<div class="amHead"><h2 id="hledani-a-filtrovani-nazev">Hledání a filtrování</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="hledani-a-filtrovani-nazev">Hledání a filtrování</h2><small>Schváleno</small></div>
 <small>Page Inspector · Odkazy a CTA · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Zkus spojit hledání „sport“ s typem Tlačítko. U každé volby vidíš počet výsledků předem.</p>
 </section>
 <section class="sheet nx rvDemo" id="vyber-a-davkove-akce" data-navrh="Výběr a dávkové akce" data-hledat="bulk selection hromadné vybrat vše" aria-labelledby="vyber-a-davkove-akce-nazev">
-<div class="amHead"><h2 id="vyber-a-davkove-akce-nazev">Výběr a dávkové akce</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="vyber-a-davkove-akce-nazev">Výběr a dávkové akce</h2><small>Schváleno</small></div>
 <small>Page Inspector · Obrázky · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Shift vybere souvislý rozsah. Jeden obrázek stáhneš přímo, více obrázků v ZIPu. Předání do nástrojů je ukázkové.</p>
 </section>
 <section class="sheet nx rvDemo" id="seznam-a-galerie" data-navrh="Seznam a galerie" data-hledat="list grid galerie zobrazení" aria-labelledby="seznam-a-galerie-nazev">
-<div class="amHead"><h2 id="seznam-a-galerie-nazev">Seznam a galerie</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="seznam-a-galerie-nazev">Seznam a galerie</h2><small>Schváleno</small></div>
 <small>Page Inspector · Obrázky · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Vyber obrázek, posuň se níž a změň zobrazení. Výběr, filtr i místo zůstanou.</p>
 </section>
 <section class="sheet nx rvDemo" id="uprava-na-miste" data-navrh="Úprava na místě" data-hledat="inline edit alt upravit" aria-labelledby="uprava-na-miste-nazev">
-<div class="amHead"><h2 id="uprava-na-miste-nazev">Úprava na místě</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="uprava-na-miste-nazev">Úprava na místě</h2><small>Schváleno</small></div>
 <small>Page Inspector · Alternativní texty · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Enter změnu uloží, Esc ji zahodí. Vyzkoušej i příliš dlouhý text.</p>
 </section>
 <section class="sheet nx rvDemo" id="kopirovani-a-export" data-navrh="Kopírování a export" data-hledat="copy export CSV JSON stáhnout" aria-labelledby="kopirovani-a-export-nazev">
-<div class="amHead"><h2 id="kopirovani-a-export-nazev">Kopírování a export</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="kopirovani-a-export-nazev">Kopírování a export</h2><small>Schváleno</small></div>
 <small>Page Inspector · Odkazy · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Náhled odpovídá tomu, co se zkopíruje nebo stáhne.</p>
 </section>
 <section class="sheet nx rvDemo" id="prijem-a-fronta-souboru" data-navrh="Příjem a fronta souborů" data-hledat="upload queue fronta ověření převod" aria-labelledby="prijem-a-fronta-souboru-nazev">
-<div class="amHead"><h2 id="prijem-a-fronta-souboru-nazev">Příjem a fronta souborů</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="prijem-a-fronta-souboru-nazev">Příjem a fronta souborů</h2><small>Schváleno</small></div>
 <small>Konvertor obrázků · Fronta</small>
 <div class="nxStage"></div>
 <p class="nxTip">Vlož vlastní obrázky, nebo použij ukázkové. Chyba jednoho souboru ostatní nezastaví.</p>
 </section>
 <section class="sheet nx rvDemo" id="pracovni-plocha-media" data-navrh="Pracovní plocha média" data-hledat="crop ořez přiblížení posun zpět" aria-labelledby="pracovni-plocha-media-nazev">
-<div class="amHead"><h2 id="pracovni-plocha-media-nazev">Pracovní plocha média</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="pracovni-plocha-media-nazev">Pracovní plocha média</h2><small>Schváleno</small></div>
 <small>Editor obrázků · Ukázkový banner Oneplay</small>
 <div class="nxStage"></div>
 <p class="nxTip">Výřez táhni myší nebo posouvej šipkami. S klávesou Alt šipky mění jeho velikost.</p>
 </section>
 <section class="sheet nx rvDemo" id="nahled-pred-a-po" data-navrh="Náhled před a po" data-hledat="compare srovnání kvalita WebP" aria-labelledby="nahled-pred-a-po-nazev">
-<div class="amHead"><h2 id="nahled-pred-a-po-nazev">Náhled před a po</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="nahled-pred-a-po-nazev">Náhled před a po</h2><small>Schváleno</small></div>
 <small>Konvertor obrázků · Ukázkový banner Sport</small>
 <div class="nxStage"></div>
 <p class="nxTip">Táhni dělicí čáru přes obrázek. Podržením tlačítka uvidíš celý originál.</p>
 </section>
 <section class="sheet nx rvDemo" id="predani-mezi-nastroji" data-navrh="Předání mezi nástroji" data-hledat="handoff předat editor konvertor" aria-labelledby="predani-mezi-nastroji-nazev">
-<div class="amHead"><h2 id="predani-mezi-nastroji-nazev">Předání mezi nástroji</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="predani-mezi-nastroji-nazev">Předání mezi nástroji</h2><small>Schváleno</small></div>
 <small>Průzkumník, Editor a Konvertor · Ukázková data</small>
 <div class="nxStage"></div>
 <p class="nxTip">Uprav obrázek, předej ho dál a vrať se. Název i úpravy zůstanou.</p>
 </section>
 <section class="sheet nx rvDemo" id="ulozeni-vysledku" data-navrh="Uložení výsledku" data-hledat="save ZIP archiv název formát" aria-labelledby="ulozeni-vysledku-nazev">
-<div class="amHead"><h2 id="ulozeni-vysledku-nazev">Uložení výsledku</h2><small>Návrh</small></div>
+<div class="amHead"><h2 id="ulozeni-vysledku-nazev">Uložení výsledku</h2><small>Schváleno</small></div>
 <small>Konvertor obrázků · Ukázkové bannery</small>
 <div class="nxStage"></div>
 <p class="nxTip">Vyber několik obrázků a zkus archiv ZIP. Stažené soubory jsou skutečné.</p>
@@ -3658,16 +3660,19 @@ try{values=JSON.parse(localStorage.getItem(seed.key))||values}catch{local=false}
 const ownExamples=['Vypínač','Rozbalovací výběr','Kombinované pole','Segmentovaný přepínač','Posuvník','Výběr barvy','Výběr souborů','Hlavní navigace','Navigace v modulu','Záložky','Návrat a cesta k detailu'];
 const el=(tag,c='',t='')=>{let e=document.createElement(tag);e.className=c;e.textContent=t;return e},get=i=>values[i]||(ownExamples.includes(items[i][2])?{d:4,s:'',n:''}:items[i][2]==='Identita AXO'?{d:5,s:'',n:''}:items[i][2]==='Přepínače jedné volby'?{d:5,s:'',n:'Pro výběr formátu používáme schválený segmentovaný přepínač. Kulaté volby zatím nepotřebujeme.'}:{d:0,s:'',n:''}),norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 // Schválení ukázky je nezávislé na lokální volbě zdroje.
-const approved=new Set(all('[data-approved-item]').map(e=>e.dataset.approvedItem));
+const approved=new Set(all('[data-approved-item]').map(e=>e.dataset.approvedItem)),deferred=new Set();
 for(const head of all('section.sheet > .amHead,section.sheet > .linkHead')){
- if(head.querySelector('small')?.textContent.trim()==='Schváleno'){
+ const label=head.dataset.item||head.querySelector('h2').textContent.trim();
+ const status=head.querySelector('small')?.textContent.trim();
+ if(status==='Schváleno'){
   head.classList.add('approvedHead');
-  approved.add(head.dataset.item||head.querySelector('h2').textContent.trim())
- }
+  approved.add(label)
+ }else if(status==='Odloženo')deferred.add(label)
 }
 const cats=[...new Set(items.map(a=>a[1]))];
 const isApproved=i=>approved.has(items[i][2]);
-const done=i=>isApproved(i)||!!get(i).d;
+const isDeferred=i=>deferred.has(items[i][2]);
+const done=i=>isApproved(i)||isDeferred(i)||!!get(i).d;
 // Návrh čeká na schválení. Do rozhodnutých položek se nepočítá.
 const samples=new Map(all('[data-navrh]').map(e=>[e.dataset.navrh,e]));
 for(const sample of all('section.inDemo,section.acSample,#hlavni-navigace,#navigace-v-modulu,#zalozky,#navrat-a-cesta-k-detailu')){
@@ -3675,7 +3680,8 @@ for(const sample of all('section.inDemo,section.acSample,#hlavni-navigace,#navig
  samples.set(head?.dataset.item||sample.querySelector('h2').textContent.trim(),sample)
 }
 const isProposal=i=>samples.has(items[i][2])&&!done(i);
-const tagText=i=>isApproved(i)&&!values[i]?.d?'Schváleno':isProposal(i)?'Návrh':labels[get(i).d];
+const tagText=i=>isApproved(i)?'Schváleno':isDeferred(i)?'Odloženo':isProposal(i)?'Návrh':labels[get(i).d];
+const statusFilters=[()=>true,i=>!done(i),done,isProposal,isApproved,isDeferred];
 function notice(t){let e=$('#feedback');e.textContent=t;e.hidden=false;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,3200)}
 function choose(c){selected=c;q.value='';filter=0;hideMenu();render();window.scrollTo(0,0)}
 function hideMenu(){$('aside').classList.remove('open');$('#categories').setAttribute('aria-expanded','false')}
@@ -3690,6 +3696,11 @@ function render(){
  const visible=new Set();
  for(const sample of samples.values())sample.hidden=true;
  const waiting=items.filter((a,i)=>isProposal(i)).length;
+ const approvedCount=items.filter((a,i)=>isApproved(i)).length, deferredCount=items.filter((a,i)=>isDeferred(i)).length;
+ $('#approvalSummary').textContent='Schváleno '+approvedCount+' · Odloženo '+deferredCount;
+ const complete=approvedCount+deferredCount===items.length;
+ const shown=[true,!complete,!complete,waiting>0,approvedCount>0,deferredCount>0];
+ if(!shown[filter])filter=0;
  $('#proposals').hidden=!waiting;$('#proposals').textContent='Návrhy ke schválení: '+waiting;
  $('#navrat-a-cesta-k-detailu').hidden=$('#zalozky').hidden=$('#navigace-v-modulu').hidden=$('#hlavni-navigace').hidden=$('#vyber-souboru').hidden=$('#vyber-barvy').hidden=$('#posuvnik').hidden=$('#kombinovane-pole').hidden=$('#rozbalovaci-vyber').hidden=$('#vypinac').hidden=$('#radio').hidden=$('#checkbox').hidden=$('#cisla').hidden=$('#hledani').hidden=$('#textarea').hidden=$('#input').hidden=$('#popisek').hidden=$('#lista').hidden=$('#nabidka').hidden=$('#odkazy').hidden=true;
  let nav=$('nav'),root=$('#list'),group='',total=0;root.replaceChildren();nav.replaceChildren();
@@ -3700,7 +3711,7 @@ function render(){
   if(c&&items[ids[0]][0]!==group){group=items[ids[0]][0];nav.append(el('h3','',group))}
   const btn=el('button',c===selected?'active':'',c||'Celý katalog');btn.append(el('small','',num+' / '+ids.length));btn.setAttribute('aria-current',c===selected);btn.onclick=()=>choose(c);nav.append(btn);
   if(!c||selected&&selected!==c)continue;
-  const list=ids.filter(i=>{let v=get(i);return (!filter||(filter===3?isProposal(i):filter===(done(i)?2:1)))&&words.every(w=>norm([...items[i],items[i][2]==="Tlačítko"?"primární sekundární terciární destruktivní stisknutí smazat mazání historie Skenovat kompaktní ověřit odkazy vlastní URL":items[i][2]==="Ikonové tlačítko"?"zavřít detail kopírovat URL HTML export obrys":items[i][2]==="Lišta nástrojů"?"filtry hledání ověřit odkazy export reset CSV CTA":items[i][2]==="Nabídka akcí"?"historie analýz detail smazat":items[i][2]==="Odkaz"?"dlouhá URL externí interní nová karta":items[i][2]==="Návrat a cesta k detailu"?"breadcrumb breadcrumbs drobečková navigace zpět seznam výskyty Sken Oneplay odkazy a CTA":items[i][2]==="Záložky"?"tabs tablist panely karty Sken OG Social Open Graph sdílení Oneplay náhled metadata HTML titulek popis":items[i][2]==="Navigace v modulu"?"module navigation sidebar boční panel levá navigace Sken Page Inspector přehled metadata nadpisy odkazy ceny obrázky náhledy OG Social":items[i][2]==="Hlavní navigace"?"main navigation menu levá lišta postranní navigace ikony Plocha Sken Průzkumník Kancelář moduly":items[i][2]==="Výběr souborů"?"file picker upload drag drop přetažení obrázků konvertor JPG JPEG PNG WebP AVIF BMP ICO GIF SVG":items[i][2]==="Výběr barvy"?"color picker HEX odstín barva pozadí vzorky sytost jas banner editor obrázků QR kód kontrast":items[i][2]==="Posuvník"?"slider range kvalita WebP JPG PNG komprese konvertor obrázků":items[i][2]==="Kombinované pole"?"combobox autocomplete našeptávač historie analýz adresa URL stránky page inspector Oneplay dashboard otevřené karty":items[i][2]==="Rozbalovací výběr"?"select dropdown řazení obrázky page inspector název velikost šířka":items[i][2]==="Vypínač"?"switch zmenšit obrázky konvertor":items[i][2]==="Přepínače jedné volby"?"radio formát webp jpg png":items[i][2]==="Zaškrtávací políčko"?"checkbox obrázky vybrat vše":items[i][2]==="Číselné pole"?"konvertor obrázků šířka výška kvalita webp":items[i][2]==="Vyhledávací pole"?"hledání search odkazy URL Průzkumník O2":items[i][2]==="Víceřádkové pole"?"textarea meta description oneplay":items[i][2]==="Textové pole"?"input URL":items[i][2]==="Odkaz"?"odkazy interní externí v textu metadata oneplay náhled":i===0?palette.flat().join(" ")+" gradient barevná identita":"",samples.get(items[i][2])?.dataset.hledat||'',tagText(i),v.d?labels[v.d]:'',isApproved(i)?'Schváleno':'',v.s,v.n].join(' ')).includes(w))});
+  const list=ids.filter(i=>{let v=get(i);return statusFilters[filter](i)&&words.every(w=>norm([...items[i],items[i][2]==="Tlačítko"?"primární sekundární terciární destruktivní stisknutí smazat mazání historie Skenovat kompaktní ověřit odkazy vlastní URL":items[i][2]==="Ikonové tlačítko"?"zavřít detail kopírovat URL HTML export obrys":items[i][2]==="Lišta nástrojů"?"filtry hledání ověřit odkazy export reset CSV CTA":items[i][2]==="Nabídka akcí"?"historie analýz detail smazat":items[i][2]==="Odkaz"?"dlouhá URL externí interní nová karta":items[i][2]==="Návrat a cesta k detailu"?"breadcrumb breadcrumbs drobečková navigace zpět seznam výskyty Sken Oneplay odkazy a CTA":items[i][2]==="Záložky"?"tabs tablist panely karty Sken OG Social Open Graph sdílení Oneplay náhled metadata HTML titulek popis":items[i][2]==="Navigace v modulu"?"module navigation sidebar boční panel levá navigace Sken Page Inspector přehled metadata nadpisy odkazy ceny obrázky náhledy OG Social":items[i][2]==="Hlavní navigace"?"main navigation menu levá lišta postranní navigace ikony Plocha Sken Průzkumník Kancelář moduly":items[i][2]==="Výběr souborů"?"file picker upload drag drop přetažení obrázků konvertor JPG JPEG PNG WebP AVIF BMP ICO GIF SVG":items[i][2]==="Výběr barvy"?"color picker HEX odstín barva pozadí vzorky sytost jas banner editor obrázků QR kód kontrast":items[i][2]==="Posuvník"?"slider range kvalita WebP JPG PNG komprese konvertor obrázků":items[i][2]==="Kombinované pole"?"combobox autocomplete našeptávač historie analýz adresa URL stránky page inspector Oneplay dashboard otevřené karty":items[i][2]==="Rozbalovací výběr"?"select dropdown řazení obrázky page inspector název velikost šířka":items[i][2]==="Vypínač"?"switch zmenšit obrázky konvertor":items[i][2]==="Přepínače jedné volby"?"radio formát webp jpg png":items[i][2]==="Zaškrtávací políčko"?"checkbox obrázky vybrat vše":items[i][2]==="Číselné pole"?"konvertor obrázků šířka výška kvalita webp":items[i][2]==="Vyhledávací pole"?"hledání search odkazy URL Průzkumník O2":items[i][2]==="Víceřádkové pole"?"textarea meta description oneplay":items[i][2]==="Textové pole"?"input URL":items[i][2]==="Odkaz"?"odkazy interní externí v textu metadata oneplay náhled":i===0?palette.flat().join(" ")+" gradient barevná identita":"",samples.get(items[i][2])?.dataset.hledat||'',tagText(i),v.d?labels[v.d]:'',isApproved(i)?'Schváleno':'',v.s,v.n].join(' ')).includes(w))});
   if(list.some(i=>items[i][2]==='Návrat a cesta k detailu'))$('#navrat-a-cesta-k-detailu').hidden=false;
   if(list.some(i=>items[i][2]==='Záložky'))$('#zalozky').hidden=false;
   if(list.some(i=>items[i][2]==='Navigace v modulu'))$('#navigace-v-modulu').hidden=false;
@@ -3711,7 +3722,7 @@ function render(){
   if(list.some(i=>items[i][2]==='Kombinované pole'))$('#kombinovane-pole').hidden=false;
   if(list.some(i=>items[i][2]==='Rozbalovací výběr'))$('#rozbalovaci-vyber').hidden=false;
   if(list.some(i=>items[i][2]==='Vypínač'))$('#vypinac').hidden=false;
-  if(list.some(i=>items[i][2]==='Přepínače jedné volby'&&get(i).d!==5))$('#radio').hidden=false;
+  if(list.some(i=>items[i][2]==='Přepínače jedné volby'&&!isDeferred(i)&&get(i).d!==5))$('#radio').hidden=false;
   if(list.some(i=>items[i][2]==='Zaškrtávací políčko'))$('#checkbox').hidden=false;
   if(list.some(i=>items[i][2]==='Číselné pole'))$('#cisla').hidden=false;
   if(list.some(i=>items[i][2]==='Vyhledávací pole'))$('#hledani').hidden=false;
@@ -3727,8 +3738,9 @@ function render(){
   let section=el('section'),title=el('h2','',c),sheet=el('div','sheet');title.append(el('small','',group));section.append(title,sheet);
   for(let i of list){
    let a=items[i],v=get(i),row=el('button','row'),txt=el('span','txt');row.id='i'+i;txt.append(el('b','',a[2]),el('small','',a[3]));
-   if(v.s||v.n){let tag=el('small','',v.s?'Zdroj · '+v.s:'S poznámkou');tag.style.cssText='color:#5733bc;overflow-wrap:anywhere';txt.append(tag)}
-   row.append(el('span','id',String(i+1).padStart(2,'0')),txt,el('span',tagText(i)==='Schváleno'?'tag approvedTag':tagText(i)==='Návrh'?'tag proposalTag':'tag s'+v.d,tagText(i)),el('i','','›'));row.onclick=()=>edit(i);sheet.append(row)
+   const details=[values[i]?.d&&!(isDeferred(i)&&v.d===5)?labels[v.d]:'',v.s?'Zdroj · '+v.s:'',v.n?'S poznámkou':''].filter(Boolean);
+   if(details.length){let tag=el('small','',details.join(' · '));tag.style.cssText='color:#5733bc;overflow-wrap:anywhere';txt.append(tag)}
+   row.append(el('span','id',String(i+1).padStart(2,'0')),txt,el('span',tagText(i)==='Schváleno'?'tag approvedTag':isDeferred(i)?'tag s5':tagText(i)==='Návrh'?'tag proposalTag':'tag s'+v.d,tagText(i)),el('i','','›'));row.onclick=()=>edit(i);sheet.append(row)
   }
   root.append(section)
  }
@@ -3737,7 +3749,7 @@ function render(){
  $('#ikonove').hidden=!visible.has('Ikonové tlačítko');
  $('#segment').hidden=!visible.has('Segmentovaný přepínač');
  $('#empty').hidden=!!total;$('#info').textContent='Zobrazeno '+total+' z '+items.length+'  ·  '+(local?'Volby se ukládají v tomto prohlížeči. Pro přenos ulož kopii HTML.':'Ukládání v prohlížeči není dostupné. Před zavřením ulož kopii HTML.');
- all('.filters button').forEach((b,j)=>{b.classList.toggle('active',filter===j);b.setAttribute('aria-pressed',j===filter)})
+ all('.filters button').forEach((b,j)=>{b.hidden=!shown[j];b.classList.toggle('active',filter===j);b.setAttribute('aria-pressed',j===filter)})
 }
 labels.slice(1).forEach((t,j)=>{let l=el('label','choice'),r=el('input');r.type='radio';r.name='decision';r.value=j+1;l.append(r,document.createTextNode(t));$('#choices').append(l)});
 function edit(i){current=i;const sample=samples.get(items[i][2]);$('#toSample').hidden=!sample;if(sample)$('#toSample a').href='#'+sample.id;const a=items[i],v=get(i);$('#path').textContent=a[1];$('#name').textContent=a[2];$('#purpose').textContent=a[3];$('#src').value=v.s;$('#note').value=v.n;all('.choice input').forEach(r=>r.checked=+r.value===v.d);dlg.showModal()}
