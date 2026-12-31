@@ -30,8 +30,8 @@ jobs:
           git diff --exit-code 237e7672df1552c5ea138b19d565a223e3c56520 HEAD -- . ':(exclude)reviews/issue19' ':(exclude).github/workflows/issue-19.yml'
           git worktree add --detach /tmp/axo19/base 4d05b1e058a04bb07325a1a5e21c6bc3a7f69a4c
           rc=0
-          node reviews/issue19/detail.mjs || rc=$?
-          test -s "$OUT/detail.json"
+          node reviews/issue19/detail.mjs --diagnose || rc=$?
+          test -s "$OUT/diagnosis.json"
           echo "Details exit $rc"
       - uses: actions/upload-artifact@v4
         with:
@@ -56,7 +56,7 @@ jobs:
       - run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           dest=reviews/issue19/evidence
-          for f in detail; do
+          for f in diagnosis; do
             file="/tmp/safe/$f.json"
             jq -e 'type == "object"' "$file" >/dev/null
             if grep -Eiq 'Axotest|sentinel|authorization:|cookie:|bearer |<html' "$file"; then exit 1; fi
