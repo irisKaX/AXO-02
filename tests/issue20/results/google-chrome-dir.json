@@ -1,0 +1,129 @@
+{
+ "from": "extension-core",
+ "checks": [
+  {
+   "id": "N00",
+   "what": "oprávnění balíčku",
+   "version": "1.3.0-test.1",
+   "permissions": [
+    "activeTab",
+    "scripting"
+   ],
+   "result": "PASS",
+   "ms": 293
+  },
+  {
+   "id": "N01",
+   "what": "velikosti souborů proti známým bajtům, sdílení, důvody",
+   "summary": {
+    "state": "ready",
+    "measured": 11,
+    "unavailable": 7,
+    "notApplicable": 4,
+    "shown": 15,
+    "shownMeasured": 10,
+    "files": 10,
+    "totalBytes": 67119,
+    "reasons": {
+     "NOT_SELECTED": 3,
+     "NOT_EXPOSED": 2,
+     "LOAD_FAILED": 1,
+     "NOT_A_FILE": 1,
+     "SEVERAL_VERSIONS": 2,
+     "ADDRESS_HIDDEN": 1,
+     "NOT_LOADED": 1
+    }
+   },
+   "compressed": {
+    "id": "file:2",
+    "bytes": 5000,
+    "encodedBytes": 128,
+    "loadedAt": "2026-12-31T10:55:21.486Z",
+    "measuredAt": "2026-12-31T10:55:21.802Z",
+    "method": "resource-timing",
+    "transferredBytes": 428,
+    "type": "image/svg+xml",
+    "usedBy": [
+     "images:3"
+    ]
+   },
+   "cached": {
+    "id": "file:1",
+    "bytes": 12345,
+    "encodedBytes": 12345,
+    "loadedAt": "2026-12-31T10:55:22.054Z",
+    "measuredAt": "2026-12-31T10:55:22.109Z",
+    "method": "resource-timing",
+    "transferredBytes": 0,
+    "type": "image/png",
+    "usedBy": [
+     "images:1",
+     "images:2"
+    ]
+   },
+   "result": "PASS",
+   "ms": 820
+  },
+  {
+   "id": "N02",
+   "what": "odložený obrázek a změna varianty: přeměří se jen soubor, analýza zůstane aktuální",
+   "result": "PASS",
+   "ms": 2444
+  },
+  {
+   "id": "N03",
+   "what": "jiná hustota obrazovky vybere jiný soubor",
+   "result": "PASS",
+   "ms": 1462
+  },
+  {
+   "id": "N04",
+   "what": "hlavičky: bez dotazu nezjištěné, po dotazu zákaz, dotaz je bez cookies",
+   "result": "PASS",
+   "ms": 485
+  },
+  {
+   "id": "N05",
+   "what": "změna canonical, robots a viewportu skriptem výsledek označí",
+   "result": "PASS",
+   "ms": 3944
+  },
+  {
+   "id": "N06",
+   "what": "dvě karty se stejnou adresou a různým obsahem",
+   "result": "PASS",
+   "ms": 437
+  },
+  {
+   "id": "N07",
+   "what": "rychlé obnovy: velikosti i hlavičky patří poslední analýze",
+   "result": "PASS",
+   "ms": 1341
+  },
+  {
+   "id": "N08",
+   "what": "standardní balíček: snímky nedostupné s důvodem, zbytek funguje",
+   "result": "PASS",
+   "ms": 241
+  }
+ ],
+ "files": {
+  "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
+  "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+  "index.html": "11d8b71e8229cb16f2dc77626dfdefc3a18662006c7b86d96ca6c99026b8448a",
+  "inspector.js": "eba63286edbb2c736cd3b5f7a7bbf3058871dea67c45de4c986895c3a6298352",
+  "manifest.json": "564fc0944c60214998f2e205b0a2bd5895216ff302375d9299c39430fc5021df",
+  "signals.js": "b6a8d668e8cc10d83f3087af5bc6db6b25b65dd193b446cac0b588f64e53ad3a",
+  "ui.js": "244688196e39469bac93c8a3eb5c777b23387b84906f57249d373c94f0c2cb94",
+  "watch.js": "76734894f3c637db4220d29dde4a75c464d0b87c23181de939ff926cdba9a29b",
+  "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
+ },
+ "environment": {
+  "distribution": "Google Chrome 159.0.8154.112",
+  "version": "159.0.8154.112",
+  "headless": false,
+  "system": "linux x64",
+  "node": "v22.24.0"
+ },
+ "code": 0
+}
