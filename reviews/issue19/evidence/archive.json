@@ -1,0 +1,58 @@
+{
+  "pin": "237e7672df1552c5ea138b19d565a223e3c56520",
+  "base": "4d05b1e058a04bb07325a1a5e21c6bc3a7f69a4c",
+  "prior": "b520203d21e7c4aa5fdbc1f2a33f4c8dbd3e8afa",
+  "added": [
+    "tests/issue17/results/google-chrome-dir.json",
+    "tests/issue17/results/google-chrome-zip.json"
+  ],
+  "source15IdenticalFiles": 6,
+  "archive": "AXO-1.2.0-test.1.zip",
+  "sha256": "e3722879c014029182f7b1e0f7bf6a64511ca7a4071b3676428b0ef88de6e80a",
+  "identical": [
+    "github-api",
+    "git",
+    "build",
+    "repeat"
+  ],
+  "files": {
+    "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
+    "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+    "index.html": "677338b6e25373668eb43736aa918eea6cdb53186699e8374c065cb6b3e52ecc",
+    "inspector.js": "a57e1777e339c5db49fb0402ffa8eb6236620c500f388f763bb570095654d04d",
+    "manifest.json": "65725bff8bd2d54d5f0be9ad8e1921ebc6fab34dbb422d48589d145f7fa2da08",
+    "ui.js": "f94c883c6b74a5f557a16850f2e4993480a4d34af615dcc5c499f7427b34d7d2",
+    "watch.js": "e904dc928377b78435015627c7aa40bbb57f96da09ff7022533e4ea059d46374",
+    "worker.js": "035dde5a2cc3f734e9f0af99dedfbeac095bd9c12892c0b59aa27b452885e1a7"
+  },
+  "bundled": [
+    "THIRD-PARTY.txt",
+    "collect.js",
+    "inspector.js",
+    "watch.js"
+  ],
+  "manifest": {
+    "manifest_version": 3,
+    "name": "AXO · Page Inspector (testovací jádro)",
+    "version": "1.2.0",
+    "version_name": "1.2.0-test.1",
+    "description": "Testovací sestavení nového jádra AXO. Stránku www.o2.cz kontroluje jen v tomto prohlížeči.",
+    "minimum_chrome_version": "116",
+    "permissions": [
+      "activeTab",
+      "scripting"
+    ],
+    "background": {
+      "service_worker": "worker.js"
+    },
+    "action": {
+      "default_title": "Analyzovat stránku v AXO"
+    }
+  },
+  "negativeControls": {
+    "legacyAnalyzerCheckExit": 1,
+    "swappedBundleAccepted": false,
+    "otherVersionAccepted": false,
+    "oldZipAccepted": false
+  }
+}
