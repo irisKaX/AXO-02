@@ -1,11 +1,11 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "axo-inspector-state-1.0",
+ "$id": "axo-inspector-state-1.1",
  "title": "AXO · stav a data pro uživatelské rozhraní",
  "type": "object",
  "properties": {
   "interfaceVersion": {
-   "const": "1.0"
+   "const": "1.1"
   },
   "example": {
    "type": "boolean",
@@ -88,11 +88,21 @@
     "reopenFromIcon": {
      "type": "boolean",
      "description": "Je nutné kliknout na ikonu AXO na zdrojové stránce."
+    },
+    "capture": {
+     "type": "boolean",
+     "description": "Lze pořídit snímky stránky."
+    },
+    "checkHeaders": {
+     "type": "boolean",
+     "description": "Lze ověřit hlavičky samostatným dotazem."
     }
    },
    "required": [
     "refresh",
-    "reopenFromIcon"
+    "reopenFromIcon",
+    "capture",
+    "checkHeaders"
    ],
    "additionalProperties": false
   },
@@ -262,6 +272,9 @@
      "type": "null"
     }
    ]
+  },
+  "previews": {
+   "$ref": "#/$defs/previews"
   }
  },
  "required": [
@@ -277,7 +290,8 @@
   "source",
   "identity",
   "versions",
-  "data"
+  "data",
+  "previews"
  ],
  "additionalProperties": false,
  "$defs": {
@@ -1175,6 +1189,69 @@
      "items": {
       "type": "string"
      }
+    },
+    "file": {
+     "type": "object",
+     "properties": {
+      "state": {
+       "enum": [
+        "measured",
+        "pending",
+        "outdated",
+        "unavailable",
+        "not-applicable"
+       ]
+      },
+      "reason": {
+       "enum": [
+        null,
+        "PENDING",
+        "MEASURING_FAILED",
+        "NOT_A_FILE",
+        "NOT_SELECTED",
+        "NO_SOURCE",
+        "NOT_LOADED",
+        "LOAD_FAILED",
+        "NO_RECORD",
+        "RECORDS_FULL",
+        "NOT_EXPOSED",
+        "SEVERAL_VERSIONS",
+        "SOURCE_CHANGED",
+        "ELEMENT_GONE",
+        "ADDRESS_HIDDEN",
+        "DATA_UNREADABLE",
+        "BLOB_GONE"
+       ]
+      },
+      "message": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "bytes": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "description": "Bajty souboru po odstranění HTTP komprese. null: nezjištěno, nikdy 0."
+      },
+      "fileId": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "state",
+      "reason",
+      "message",
+      "bytes",
+      "fileId"
+     ],
+     "additionalProperties": false,
+     "description": "Velikost souboru, který tento výskyt zobrazuje."
     }
    },
    "required": [
@@ -1195,7 +1272,8 @@
     "loading",
     "naturalSizePx",
     "renderedSizeCssPx",
-    "findingIds"
+    "findingIds",
+    "file"
    ],
    "additionalProperties": false
   },
@@ -1752,6 +1830,50 @@
          "type": "null"
         }
        ]
+      },
+      "response": {
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "status": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "description": "Stavový kód původní odpovědi, jak ho zná prohlížeč."
+          },
+          "contentType": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "redirectCount": {
+           "type": "integer"
+          },
+          "own": {
+           "type": "boolean",
+           "description": "false: odpověď patří adrese, kterou návštěva začala, stránka ji od té doby změnila."
+          },
+          "source": {
+           "const": "navigation-timing"
+          }
+         },
+         "required": [
+          "status",
+          "contentType",
+          "redirectCount",
+          "own",
+          "source"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Co prohlížeč ví o původní odpovědi. Hlavičky mezi tím nejsou."
       }
      },
      "required": [
@@ -1761,7 +1883,8 @@
       "source",
       "readyState",
       "viewportCssPx",
-      "scrollCssPx"
+      "scrollCssPx",
+      "response"
      ],
      "additionalProperties": false
     },
@@ -1924,6 +2047,173 @@
            "description"
           ]
          }
+        },
+        "canonical": {
+         "type": "object",
+         "properties": {
+          "state": {
+           "enum": [
+            "missing",
+            "empty",
+            "invalid",
+            "ignored",
+            "single",
+            "repeated",
+            "conflicting",
+            "unavailable"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "message": {
+           "type": "string",
+           "description": "Hotová česká věta."
+          },
+          "count": {
+           "type": "integer"
+          },
+          "declaredId": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "Položka s jedinou platnou adresou. Není to canonical zvolený vyhledávačem."
+          },
+          "relation": {
+           "anyOf": [
+            {
+             "enum": [
+              "same",
+              "same-without-fragment",
+              "other-address",
+              "other-host"
+             ]
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Vztah k adrese stránky. Jiná adresa ani doména sama není chyba."
+          },
+          "differs": {
+           "anyOf": [
+            {
+             "type": "array",
+             "items": {
+              "enum": [
+               "protocol",
+               "host",
+               "path",
+               "query",
+               "fragment"
+              ]
+             }
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Čím se vyhodnocená adresa liší od adresy stránky."
+          },
+          "problems": {
+           "type": "array",
+           "items": {
+            "enum": [
+             "RELATIVE",
+             "ALSO_EMPTY",
+             "ALSO_INVALID",
+             "OUTSIDE_HEAD",
+             "IGNORED_ATTRIBUTES",
+             "HAS_FRAGMENT"
+            ]
+           }
+          },
+          "baseOverridden": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/canonicalItem"
+           }
+          }
+         },
+         "required": [
+          "state",
+          "reason",
+          "message",
+          "count",
+          "declaredId",
+          "relation",
+          "differs",
+          "problems",
+          "baseOverridden",
+          "items"
+         ],
+         "additionalProperties": false
+        },
+        "viewport": {
+         "type": "object",
+         "properties": {
+          "state": {
+           "enum": [
+            "missing",
+            "empty",
+            "invalid",
+            "valid",
+            "repeated",
+            "conflicting",
+            "unavailable"
+           ]
+          },
+          "reason": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "message": {
+           "type": "string"
+          },
+          "count": {
+           "type": "integer"
+          },
+          "deviceWidth": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/viewportItem"
+           }
+          }
+         },
+         "required": [
+          "state",
+          "reason",
+          "message",
+          "count",
+          "deviceWidth",
+          "items"
+         ],
+         "additionalProperties": false
+        },
+        "headLinks": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/headLink"
+         },
+         "description": "Další vazby v hlavičce: alternate, hreflang, amphtml, prev, next, ikony."
         }
        },
        "required": [
@@ -1933,7 +2223,10 @@
         "findingIds",
         "coverage",
         "unavailable",
-        "missing"
+        "missing",
+        "canonical",
+        "viewport",
+        "headLinks"
        ],
        "additionalProperties": false
       },
@@ -2011,14 +2304,21 @@
        "type": "object",
        "properties": {
         "state": {
-         "const": "unavailable"
+         "enum": [
+          "ready",
+          "empty",
+          "unavailable"
+         ],
+         "description": "empty: dokument byl prověřený a značka v něm není."
         },
         "count": {
-         "const": 0
+         "type": "integer"
         },
         "items": {
          "type": "array",
-         "maxItems": 0
+         "items": {
+          "$ref": "#/$defs/robotsItem"
+         }
         },
         "findingIds": {
          "type": "array",
@@ -2031,16 +2331,31 @@
          "type": "object",
          "properties": {
           "state": {
-           "const": "unavailable"
+           "enum": [
+            "ready",
+            "unavailable"
+           ]
           },
           "reason": {
-           "const": "NOT_COLLECTED"
+           "enum": [
+            null,
+            "NO_TAG",
+            "NOT_READ",
+            "READING_FAILED"
+           ],
+           "description": "NO_TAG: značka v prověřeném dokumentu chybí."
           },
           "index": {
-           "type": "null"
+           "type": [
+            "boolean",
+            "null"
+           ]
           },
           "follow": {
-           "type": "null"
+           "type": [
+            "boolean",
+            "null"
+           ]
           }
          },
          "required": [
@@ -2050,7 +2365,7 @@
           "follow"
          ],
          "additionalProperties": false,
-         "description": "Pokyn stránky vyhledávačům (index/noindex)."
+         "description": "Pravidla pro všechny roboty podle dokumentu."
         },
         "indexed": {
          "type": "object",
@@ -2072,6 +2387,94 @@
          ],
          "additionalProperties": false,
          "description": "Skutečné zařazení ve vyhledávači. Z pokynu se neodvozuje."
+        },
+        "effective": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/effective"
+         }
+        },
+        "headers": {
+         "$ref": "#/$defs/headers"
+        },
+        "signal": {
+         "type": "object",
+         "properties": {
+          "color": {
+           "enum": [
+            "red",
+            "orange",
+            "green"
+           ]
+          },
+          "code": {
+           "enum": [
+            "NOINDEX_IN_PAGE",
+            "NOINDEX_IN_HEADER",
+            "EXPIRED",
+            "UNCLEAR_RULE",
+            "PAGE_ERROR",
+            "HEADERS_NOT_CHECKED",
+            "HEADERS_CHECK_FAILED",
+            "HEADERS_OF_OTHER_ADDRESS",
+            "NOT_READ",
+            "ALLOWED"
+           ]
+          },
+          "message": {
+           "type": "string"
+          },
+          "agent": {
+           "const": "googlebot"
+          },
+          "decidedBy": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Deklarace, které rozhodly."
+          },
+          "scope": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "source": {
+              "enum": [
+               "live-document",
+               "response-headers",
+               "original-html",
+               "robots-txt"
+              ]
+             },
+             "state": {
+              "enum": [
+               "checked",
+               "checked-separately",
+               "not-checked",
+               "failed"
+              ]
+             }
+            },
+            "required": [
+             "source",
+             "state"
+            ],
+            "additionalProperties": false
+           },
+           "description": "Co bylo prověřeno a co ne."
+          }
+         },
+         "required": [
+          "color",
+          "code",
+          "message",
+          "agent",
+          "decidedBy",
+          "scope"
+         ],
+         "additionalProperties": false,
+         "description": "Údaj pro URL blok. Mluví jen o zákazu indexace, ne o zařazení ve vyhledávači."
         }
        },
        "required": [
@@ -2081,7 +2484,10 @@
         "findingIds",
         "coverage",
         "directive",
-        "indexed"
+        "indexed",
+        "effective",
+        "headers",
+        "signal"
        ],
        "additionalProperties": false
       },
@@ -2237,6 +2643,58 @@
         "elements": {
          "type": "integer",
          "description": "Počet prvků. Jeden prvek může mít víc zdrojů."
+        },
+        "files": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/file"
+         }
+        },
+        "fileSummary": {
+         "type": "object",
+         "properties": {
+          "state": {
+           "enum": [
+            "pending",
+            "ready",
+            "unavailable"
+           ]
+          },
+          "measured": {
+           "type": "integer"
+          },
+          "unavailable": {
+           "type": "integer"
+          },
+          "notApplicable": {
+           "type": "integer"
+          },
+          "files": {
+           "type": "integer"
+          },
+          "totalBytes": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "reasons": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "integer"
+           }
+          }
+         },
+         "required": [
+          "state",
+          "measured",
+          "unavailable",
+          "notApplicable",
+          "files",
+          "totalBytes",
+          "reasons"
+         ],
+         "additionalProperties": false
         }
        },
        "required": [
@@ -2245,7 +2703,9 @@
         "items",
         "findingIds",
         "coverage",
-        "elements"
+        "elements",
+        "files",
+        "fileSummary"
        ],
        "additionalProperties": false
       },
@@ -2460,6 +2920,1034 @@
     "evidence"
    ],
    "additionalProperties": false
+  },
+  "canonicalItem": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "canonical:1 atd. Platí jen uvnitř jednoho snapshotId."
+    },
+    "nodeId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rel": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "raw": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Zápis ve stránce po skrytí citlivých částí. null: atribut href chybí."
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Vyhodnocená adresa se započtením base."
+    },
+    "state": {
+     "enum": [
+      "valid",
+      "empty",
+      "invalid"
+     ]
+    },
+    "relative": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "true: adresa byla zapsaná relativně."
+    },
+    "differs": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "enum": [
+         "protocol",
+         "host",
+         "path",
+         "query",
+         "fragment"
+        ]
+       }
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Čím se vyhodnocená adresa liší od adresy stránky."
+    },
+    "inHead": {
+     "type": "boolean"
+    },
+    "qualifiers": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "hreflang",
+       "lang",
+       "media",
+       "type"
+      ]
+     },
+     "description": "S těmito atributy Google značku nepoužije."
+    },
+    "masked": {
+     "type": "boolean",
+     "description": "Část adresy je skrytá."
+    }
+   },
+   "required": [
+    "id",
+    "nodeId",
+    "rel",
+    "raw",
+    "url",
+    "state",
+    "relative",
+    "differs",
+    "inHead",
+    "qualifiers",
+    "masked"
+   ],
+   "additionalProperties": false
+  },
+  "headLink": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "nodeId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rel": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "raw": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "state": {
+     "enum": [
+      "valid",
+      "empty",
+      "invalid"
+     ]
+    },
+    "relative": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "true: adresa byla zapsaná relativně."
+    },
+    "differs": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "enum": [
+         "protocol",
+         "host",
+         "path",
+         "query",
+         "fragment"
+        ]
+       }
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "Čím se vyhodnocená adresa liší od adresy stránky."
+    },
+    "hreflang": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "media": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "type": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "masked": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "id",
+    "nodeId",
+    "rel",
+    "raw",
+    "url",
+    "state",
+    "relative",
+    "differs",
+    "hreflang",
+    "media",
+    "type",
+    "masked"
+   ],
+   "additionalProperties": false
+  },
+  "rule": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "null: neznámé slovo."
+    },
+    "state": {
+     "enum": [
+      "valid",
+      "invalid",
+      "unknown"
+     ]
+    },
+    "restrictive": {
+     "type": "boolean",
+     "description": "Nejasný zápis obsahuje slovo noindex, nofollow nebo none."
+    },
+    "until": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "expired": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "name",
+    "state"
+   ],
+   "additionalProperties": false
+  },
+  "robotsItem": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "nodeId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "agent": {
+     "type": "string",
+     "description": "robots platí pro všechny."
+    },
+    "content": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "inHead": {
+     "type": "boolean"
+    },
+    "rules": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/rule"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "nodeId",
+    "agent",
+    "content",
+    "inHead",
+    "rules"
+   ],
+   "additionalProperties": false
+  },
+  "effective": {
+   "type": "object",
+   "properties": {
+    "agent": {
+     "enum": [
+      "robots",
+      "googlebot"
+     ]
+    },
+    "declared": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "index": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "null: nejde spolehlivě vyhodnotit."
+    },
+    "follow": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "byDefault": {
+     "type": "boolean",
+     "description": "true: žádná deklarace, platí výchozí povolení."
+    },
+    "indexDecidedBy": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "followDecidedBy": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "unclear": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "conflict": {
+     "type": "boolean"
+    },
+    "expired": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "agent",
+    "declared",
+    "index",
+    "follow",
+    "byDefault",
+    "indexDecidedBy",
+    "followDecidedBy",
+    "unclear",
+    "conflict",
+    "expired"
+   ],
+   "additionalProperties": false,
+   "description": "Součet všech zákazů, které platí pro daného robota."
+  },
+  "viewportItem": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "nodeId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "content": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "inHead": {
+     "type": "boolean"
+    },
+    "state": {
+     "enum": [
+      "valid",
+      "empty",
+      "invalid"
+     ]
+    },
+    "values": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "invalid": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "nodeId",
+    "content",
+    "inHead",
+    "state",
+    "values",
+    "invalid"
+   ],
+   "additionalProperties": false
+  },
+  "headers": {
+   "type": "object",
+   "properties": {
+    "state": {
+     "enum": [
+      "not-observed",
+      "checking",
+      "checked",
+      "failed"
+     ]
+    },
+    "reason": {
+     "enum": [
+      null,
+      "NOT_OBSERVED",
+      "CHECKING",
+      "REQUEST_FAILED",
+      "ADDRESS_HIDDEN",
+      "SOURCE_CHANGED"
+     ]
+    },
+    "message": {
+     "type": "string"
+    },
+    "checkedAt": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "status": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "redirected": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "robots": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "agent": {
+        "type": "string"
+       },
+       "rules": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/rule"
+        }
+       },
+       "ambiguous": {
+        "type": "boolean",
+        "description": "Prohlížeč spojil více hlaviček a část může patřit všem robotům."
+       }
+      },
+      "required": [
+       "id",
+       "agent",
+       "rules",
+       "ambiguous"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "canonical": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "url": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "state": {
+        "enum": [
+         "valid",
+         "empty",
+         "invalid"
+        ]
+       },
+       "relative": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "true: adresa byla zapsaná relativně."
+       },
+       "differs": {
+        "anyOf": [
+         {
+          "type": "array",
+          "items": {
+           "enum": [
+            "protocol",
+            "host",
+            "path",
+            "query",
+            "fragment"
+           ]
+          }
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "description": "Čím se vyhodnocená adresa liší od adresy stránky."
+       }
+      },
+      "required": [
+       "id",
+       "url",
+       "state",
+       "relative",
+       "differs"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "state",
+    "reason",
+    "message",
+    "checkedAt",
+    "status",
+    "redirected",
+    "url",
+    "robots",
+    "canonical"
+   ],
+   "additionalProperties": false,
+   "description": "Hlavičky. Vždy ze samostatného dotazu, nikdy z původní odpovědi."
+  },
+  "file": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "bytes": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "method": {
+     "enum": [
+      "resource-timing",
+      "data-url",
+      "blob"
+     ]
+    },
+    "encodedBytes": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "encodedBodySize: tělo odpovědi před dekódováním HTTP."
+    },
+    "transferredBytes": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "transferSize: přenos sítí. 0 obvykle znamená mezipaměť."
+    },
+    "type": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "loadedAt": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "measuredAt": {
+     "type": "string"
+    },
+    "usedBy": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Všechny výskyty tohoto souboru."
+    }
+   },
+   "required": [
+    "id",
+    "bytes",
+    "method",
+    "encodedBytes",
+    "transferredBytes",
+    "type",
+    "loadedAt",
+    "measuredAt",
+    "usedBy"
+   ],
+   "additionalProperties": false
+  },
+  "previewReason": {
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "code": {
+       "enum": [
+        "NEEDS_PREVIEW_PACKAGE",
+        "NO_ANALYSIS",
+        "SOURCE_CHANGED",
+        "ADDRESS_HIDDEN",
+        "NOT_PUBLIC_PAGE",
+        "REDIRECTED_AWAY",
+        "LOAD_FAILED",
+        "HTTP_ERROR",
+        "NOT_HTML",
+        "TIMEOUT",
+        "WRONG_VIEWPORT",
+        "NAVIGATED",
+        "TAB_CLOSED",
+        "DEBUGGER_REFUSED",
+        "DEBUGGER_DETACHED",
+        "CAPTURE_FAILED",
+        "CANCELLED"
+       ]
+      },
+      "message": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "code",
+      "message"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "preview": {
+   "type": "object",
+   "properties": {
+    "profile": {
+     "enum": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    },
+    "viewport": {
+     "type": "object",
+     "properties": {
+      "width": {
+       "type": "integer"
+      },
+      "height": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "width",
+      "height"
+     ],
+     "additionalProperties": false
+    },
+    "state": {
+     "enum": [
+      "idle",
+      "waiting",
+      "running",
+      "ready",
+      "partial",
+      "error",
+      "cancelled"
+     ],
+     "description": "partial: snímek ukazuje jen začátek stránky."
+    },
+    "step": {
+     "anyOf": [
+      {
+       "enum": [
+        "opening",
+        "loading",
+        "scrolling",
+        "settling",
+        "capturing"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "progress": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "0 až 1"
+    },
+    "reason": {
+     "$ref": "#/$defs/previewReason"
+    },
+    "run": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "requestedUrl": {
+         "type": "string"
+        },
+        "finalUrl": {
+         "type": "string"
+        },
+        "redirected": {
+         "type": "boolean"
+        },
+        "redirects": {
+         "type": "integer"
+        },
+        "status": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "startedAt": {
+         "type": "string"
+        },
+        "capturedAt": {
+         "type": "string"
+        },
+        "durationMs": {
+         "type": "integer"
+        },
+        "load": {
+         "enum": [
+          "new-load"
+         ],
+         "description": "Nové načtení, ne stav původní karty."
+        },
+        "session": {
+         "enum": [
+          "browser-profile"
+         ],
+         "description": "Načteno s cookies tohoto prohlížeče."
+        },
+        "mode": {
+         "type": "object",
+         "properties": {
+          "mobile": {
+           "type": "boolean"
+          },
+          "touch": {
+           "type": "boolean"
+          },
+          "userAgent": {
+           "const": "desktop"
+          }
+         },
+         "required": [
+          "mobile",
+          "touch",
+          "userAgent"
+         ],
+         "additionalProperties": false
+        },
+        "measured": {
+         "type": "object",
+         "properties": {
+          "innerWidth": {
+           "type": "number"
+          },
+          "innerHeight": {
+           "type": "number"
+          },
+          "layoutWidth": {
+           "type": "integer"
+          },
+          "dpr": {
+           "type": "number"
+          },
+          "pageWidth": {
+           "type": "integer"
+          },
+          "pageHeight": {
+           "type": "integer"
+          },
+          "coarsePointer": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "innerWidth",
+          "innerHeight",
+          "layoutWidth",
+          "dpr",
+          "pageWidth",
+          "pageHeight",
+          "coarsePointer"
+         ],
+         "additionalProperties": false,
+         "description": "Co naměřila sama stránka."
+        }
+       },
+       "required": [
+        "requestedUrl",
+        "finalUrl",
+        "redirected",
+        "redirects",
+        "status",
+        "startedAt",
+        "capturedAt",
+        "durationMs",
+        "load",
+        "session",
+        "mode",
+        "measured"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "image": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "url": {
+         "type": "string",
+         "description": "Dočasná adresa blob: v této kartě. Přestane platit zahozením snímku."
+        },
+        "type": {
+         "const": "image/png"
+        },
+        "bytes": {
+         "type": "integer"
+        },
+        "width": {
+         "type": "integer"
+        },
+        "height": {
+         "type": "integer"
+        },
+        "complete": {
+         "type": "boolean"
+        },
+        "pageHeightCssPx": {
+         "type": "integer"
+        },
+        "capturedHeightCssPx": {
+         "type": "integer"
+        },
+        "thumbnail": {
+         "type": "object",
+         "properties": {
+          "url": {
+           "type": "string"
+          },
+          "width": {
+           "type": "integer"
+          },
+          "height": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "url",
+          "width",
+          "height"
+         ],
+         "additionalProperties": false,
+         "description": "Zmenšená první obrazovka."
+        }
+       },
+       "required": [
+        "url",
+        "type",
+        "bytes",
+        "width",
+        "height",
+        "complete",
+        "pageHeightCssPx",
+        "capturedHeightCssPx",
+        "thumbnail"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "limits": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "enum": [
+         "HEIGHT_LIMIT",
+         "STILL_GROWING",
+         "CONTENT_CHANGED",
+         "IMAGES_NOT_LOADED",
+         "LOAD_NOT_FINISHED",
+         "HORIZONTAL_OVERFLOW",
+         "NO_DEVICE_WIDTH",
+         "REDIRECTED"
+        ]
+       },
+       "message": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "code",
+       "message"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "profile",
+    "viewport",
+    "state",
+    "step",
+    "progress",
+    "reason",
+    "run",
+    "image",
+    "limits"
+   ],
+   "additionalProperties": false
+  },
+  "previews": {
+   "type": "object",
+   "properties": {
+    "available": {
+     "type": "boolean"
+    },
+    "state": {
+     "enum": [
+      "unavailable",
+      "idle",
+      "running",
+      "ready",
+      "partial",
+      "error",
+      "cancelled"
+     ]
+    },
+    "reason": {
+     "$ref": "#/$defs/previewReason"
+    },
+    "runId": {
+     "type": "integer"
+    },
+    "snapshotId": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "profiles": {
+     "type": "object",
+     "properties": {
+      "desktop": {
+       "$ref": "#/$defs/preview"
+      },
+      "tablet": {
+       "$ref": "#/$defs/preview"
+      },
+      "mobile": {
+       "$ref": "#/$defs/preview"
+      }
+     },
+     "required": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "available",
+    "state",
+    "reason",
+    "runId",
+    "snapshotId",
+    "profiles"
+   ],
+   "additionalProperties": false,
+   "description": "Snímky stránky. Nezávisí na úspěchu analýzy a neovlivní ji."
   }
  }
 }
