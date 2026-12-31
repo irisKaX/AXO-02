@@ -1,0 +1,77 @@
+name: AXO 19 temporary public and performance checks
+on:
+  push:
+    branches: [codex/review-19-measure]
+    paths: ['.github/workflows/issue-19.yml']
+permissions:
+  contents: read
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [public, timing]
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm ci --ignore-scripts --no-audit --no-fund --prefix reviews/issue19
+          npm ci --ignore-scripts --no-audit --no-fund
+          export AXO_CHROMIUM=$(which google-chrome)
+          "$AXO_CHROMIUM" --version
+          export OUT=/tmp/summary
+          git diff --exit-code 237e7672df1552c5ea138b19d565a223e3c56520 HEAD -- . ':(exclude)reviews/issue19' ':(exclude).github/workflows/issue-19.yml'
+          if [[ "${{ matrix.suite }}" == "public" ]]; then
+            git worktree add --detach /tmp/axo19/base 4d05b1e058a04bb07325a1a5e21c6bc3a7f69a4c
+            rc=0
+            bash reviews/issue19/web.sh || rc=$?
+            test -s "$OUT/live-zip.json"
+            echo "Web exit $rc"
+          else
+            unzip -q AXO-1.2.0-test.1.zip -d /tmp/axo19/original
+            node reviews/issue19/perf.mjs
+            jq -e '.rows.heavy.zip.cold | length==3' "$OUT/perf.json"
+            mv "$OUT/perf.json" "$OUT/perf-separate.json"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review19-${{ matrix.suite }}
+          path: /tmp/summary/
+          retention-days: 1
+          if-no-files-found: error
+  record:
+    needs: measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/review-19-measure
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: review19-*
+          merge-multiple: true
+          path: /tmp/safe
+      - run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          dest=reviews/issue19/evidence
+          for f in live live-source live-zip perf-separate; do
+            file="/tmp/safe/$f.json"
+            jq -e 'type == "object"' "$file" >/dev/null
+            if grep -Eiq 'Axotest|sentinel|authorization:|cookie:|bearer |<html' "$file"; then exit 1; fi
+            install -D -m 644 "$file" "$dest/$f.json"
+            git add -- "$dest/$f.json"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Review #19 measurements $GITHUB_RUN_ID"
+          git push origin HEAD:refs/heads/codex/review-19-measure
