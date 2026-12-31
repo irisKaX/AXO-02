@@ -53,6 +53,13 @@ const cases = [
     'width=device-width',
     { 'X-Robots-Tag': 'bingbot: noindex, unavailable_after: 2020-03-01T10:00:00Z' },
   ],
+  [
+    'two-fields',
+    '/next',
+    'index',
+    'width=device-width',
+    { 'X-Robots-Tag': ['bingbot: noindex', 'unavailable_after: 2020-03-01T10:00:00Z'] },
+  ],
   ['valid-expired', '/next', 'unavailable_after: 2020-03-01T10:00:00Z', 'initial-scale=1', {}],
   [
     'mixed',

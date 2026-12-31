@@ -1,0 +1,268 @@
+[
+  {
+    "id": "desc-code-827",
+    "text": "Jiskra\n827 Kč / měsíc\n\nsamostatně s DPH",
+    "input": [
+      [
+        "827",
+        "Jiskra",
+        null,
+        true
+      ]
+    ],
+    "a": [
+      [
+        "827",
+        "current",
+        true,
+        "unverified",
+        "UNCERTAIN_OFFER"
+      ]
+    ],
+    "b": [
+      [
+        "827",
+        "current",
+        true,
+        "unverified",
+        "UNCERTAIN_OFFER"
+      ]
+    ]
+  },
+  {
+    "id": "card-label-isic-827",
+    "text": "Jiskra\n827 Kč / měsíc\n\nsamostatně s DPH. Pouze pro držitele průkazu ISIC.",
+    "input": [
+      [
+        "827",
+        "Jiskra",
+        null,
+        true
+      ]
+    ],
+    "a": [
+      [
+        "827",
+        "current",
+        true,
+        "match",
+        "OFFER_MATCH"
+      ]
+    ],
+    "b": [
+      [
+        "827",
+        "current",
+        true,
+        "match",
+        "OFFER_MATCH"
+      ]
+    ]
+  },
+  {
+    "id": "card-label-neg-827",
+    "text": "Jiskra\n827 Kč / měsíc\n\nsamostatně s DPH. Od 14. 7. 2027 už tato cena nebude v platnosti.",
+    "input": [
+      [
+        "827",
+        "Jiskra",
+        null,
+        true
+      ]
+    ],
+    "a": [
+      [
+        "827",
+        "following",
+        false,
+        "not-compared",
+        "NOT_CURRENT"
+      ]
+    ],
+    "b": [
+      [
+        "827",
+        "following",
+        false,
+        "not-compared",
+        "NOT_CURRENT"
+      ]
+    ]
+  },
+  {
+    "id": "both-isic-827",
+    "text": "Jiskra\n827 Kč / měsíc\n\nsamostatně s DPH. Pouze pro držitele průkazu ISIC.",
+    "input": [
+      [
+        "827",
+        "Jiskra",
+        null,
+        true
+      ]
+    ],
+    "a": [
+      [
+        "827",
+        "current",
+        true,
+        "match",
+        "OFFER_MATCH"
+      ]
+    ],
+    "b": [
+      [
+        "827",
+        "current",
+        true,
+        "match",
+        "OFFER_MATCH"
+      ]
+    ]
+  },
+  {
+    "id": "faq-inline-code-fold-827",
+    "text": "Jiskra\n827 Kč / měsíc\n\nsamostatně s DPH",
+    "input": [
+      [
+        "827",
+        "Jiskra",
+        null,
+        true
+      ],
+      [
+        "827",
+        "",
+        null,
+        false
+      ]
+    ],
+    "a": [
+      [
+        "827",
+        "current",
+        true,
+        "match",
+        "STATED_PRICE"
+      ]
+    ],
+    "b": [
+      [
+        "827",
+        "current",
+        true,
+        "match",
+        "STATED_PRICE"
+      ]
+    ]
+  },
+  {
+    "id": "card-label-neg-854",
+    "text": "Jiskra\n827 Kč / měsíc\n\nsamostatně s DPH. Od 14. 7. 2027 už tato cena nebude v platnosti.",
+    "input": [
+      [
+        "827",
+        "Jiskra",
+        null,
+        true
+      ]
+    ],
+    "a": [
+      [
+        "827",
+        "following",
+        false,
+        "not-compared",
+        "NOT_CURRENT"
+      ]
+    ],
+    "b": [
+      [
+        "827",
+        "following",
+        false,
+        "not-compared",
+        "NOT_CURRENT"
+      ]
+    ]
+  },
+  {
+    "id": "card-above-neg-854",
+    "text": "Jiskra\n\nOd 14. 7. 2027 už tato cena nebude v platnosti.\n\n827 Kč / měsíc\n\nsamostatně s DPH",
+    "input": [
+      [
+        "827",
+        "Jiskra",
+        null,
+        true
+      ]
+    ],
+    "a": [
+      [
+        "827",
+        "current",
+        true,
+        "mismatch",
+        "OFFER_MISMATCH"
+      ]
+    ],
+    "b": [
+      [
+        "827",
+        "current",
+        true,
+        "mismatch",
+        "OFFER_MISMATCH"
+      ]
+    ]
+  },
+  {
+    "id": "faq-after-code-open-854",
+    "text": "Jiskra\n827 Kč / měsíc\n\nsamostatně s DPH",
+    "input": [
+      [
+        "827",
+        "Jiskra",
+        null,
+        true
+      ],
+      [
+        "854",
+        "",
+        null,
+        true
+      ]
+    ],
+    "a": [
+      [
+        "827",
+        "current",
+        true,
+        "mismatch",
+        "STATED_PRICE"
+      ],
+      [
+        "854",
+        "mention",
+        false,
+        "not-compared",
+        "NOT_CURRENT"
+      ]
+    ],
+    "b": [
+      [
+        "827",
+        "current",
+        true,
+        "mismatch",
+        "STATED_PRICE"
+      ],
+      [
+        "854",
+        "mention",
+        false,
+        "not-compared",
+        "NOT_CURRENT"
+      ]
+    ]
+  }
+]
