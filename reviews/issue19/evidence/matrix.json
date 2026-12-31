@@ -16,7 +16,7 @@
     "wrongNoVerdict": 4,
     "missing": 0,
     "integrity": 0,
-    "proofReview": 32
+    "proofReview": 0
   },
   "after": {
     "total": 258,
@@ -28,7 +28,7 @@
     "wrongNoVerdict": 0,
     "missing": 0,
     "integrity": 0,
-    "proofReview": 32
+    "proofReview": 0
   },
   "newFailures": 0,
   "fixed": 12,

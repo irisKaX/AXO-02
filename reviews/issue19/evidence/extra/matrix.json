@@ -1,0 +1,36 @@
+{
+  "pages": 4,
+  "views": [
+    "desktop",
+    "mobile"
+  ],
+  "inputs": 8,
+  "missingCardSource": 0,
+  "before": {
+    "total": 8,
+    "correct": 8,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "missedMismatch": 0,
+    "justifiedNoVerdict": 4,
+    "wrongNoVerdict": 0,
+    "missing": 0,
+    "integrity": 0,
+    "proofReview": 0
+  },
+  "after": {
+    "total": 8,
+    "correct": 8,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "missedMismatch": 0,
+    "justifiedNoVerdict": 4,
+    "wrongNoVerdict": 0,
+    "missing": 0,
+    "integrity": 0,
+    "proofReview": 0
+  },
+  "newFailures": 0,
+  "fixed": 0,
+  "failed": []
+}

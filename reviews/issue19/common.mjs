@@ -66,11 +66,17 @@ export function verdict(v, source) {
 export function trace(r, price, c) {
   const result = r.results.find((x) => x.id === c.resultId);
   const proofs = (result?.evidenceIds ?? []).map((id) => r.evidence.find((e) => e.id === id)).filter(Boolean);
-  const a = proofs.find((e) => e.occurrenceId === price.sourceId && e.field === 'amount');
-  const b = proofs.find((e) =>
-    c.source === 'structured'
-      ? e.collection === 'blocks' && String(e.excerpt) === String(c.declared)
-      : !['blocks', 'priceSources'].includes(e.collection) && e.excerpt?.includes(c.declared),
+  const a = proofs.find(
+    (e) =>
+      e.occurrenceId === price.sourceId && e.field === 'amount' && result.expected?.evidenceIds?.includes(e.id),
+  );
+  const b = proofs.find(
+    (e) =>
+      result.actual?.evidenceIds?.includes(e.id) &&
+      e.occurrenceId !== price.sourceId &&
+      (c.source === 'structured'
+        ? e.collection === 'blocks' && String(e.excerpt) === String(c.declared)
+        : e.collection === 'priceSources' && e.excerpt?.includes(c.declared)),
   );
   return {
     rule: result?.ruleId,

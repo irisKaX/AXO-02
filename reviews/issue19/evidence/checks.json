@@ -8,7 +8,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "db0c1bfbf3b061ea014985404c3093dd759ae0e4ea9301de545ef07fdc143d91",
+    "c8638f1ec3c27a8265eb5d3ca8db56ab006860a5dcebf74e8f7f79ee1f93d76b",
     [
       "PASS",
       [
@@ -61,7 +61,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "ae97aec8429d35c12897f12782402e1aca81f43b885cd56ee9d5bb3356de54d1",
+    "4ec1abd85d1e0028e1e8ee2e98fcce3dcfb7e19ea7d4c64a5afc1e1e72bb7f5a",
     [
       "NONE",
       [],
@@ -90,7 +90,7 @@
     "2027-07-14T07:16:59.999Z",
     "NONE",
     1,
-    "6002003864bd6c54fa0f4a85ec64f3e508a60e7ccea9dd4b247f8935d35f5a85",
+    "cac740901dcb412751a0c3e594dcbb17765f85e08ef0e7243c90418747504783",
     [
       "NONE",
       [],
@@ -119,7 +119,7 @@
     "2027-07-14T07:17:00.000Z",
     "PASS",
     1,
-    "52c8e334838152e1e13d137027fe35aabd45ceac6548c598007660fa466683bb",
+    "d741c0040260240630aa5a5d9e1c1547397fed1047b896bdf604b3da99864194",
     [
       "PASS",
       [
@@ -172,7 +172,7 @@
     "2027-07-14T07:17:00.001Z",
     "PASS",
     1,
-    "ede40adfef23cd0210a86444f74bb2ab3c843ff34793a631f8fbd596b680bb73",
+    "c799067bfe25027abccd6d3096c6f4d4d84991c82eaba41b2d991b3ce5d0abac",
     [
       "PASS",
       [
@@ -225,7 +225,7 @@
     "2027-07-14T11:42:59.999Z",
     "PASS",
     1,
-    "1999cd09168e4b09c826a087e09239654d40757a056cbc684f298de5cee8d75c",
+    "c9a43a6a3137d1d1d92d608432aaff07294df8ba89477fafd60dd0dddfdf5401",
     [
       "PASS",
       [
@@ -278,7 +278,7 @@
     "2027-07-14T11:43:00.000Z",
     "PASS",
     1,
-    "77d9929da3a38be8025124190fb90b6e652ca717d8e44b0aec7250b0ab8fb40f",
+    "7edcdf22ad71e30affdcc73ad8271420837e69d77abf05ae52ef7ef9c91bf6dc",
     [
       "PASS",
       [
@@ -331,7 +331,7 @@
     "2027-07-14T11:43:00.001Z",
     "NONE",
     1,
-    "16a8f881c8d1ba88b8762a47267fde1a8e79563d74f28ed26f4e3cbdd06a05cc",
+    "941ac6a95903abec0eecb870d11e3d5277ebbc6eb26f04289f316425219e9839",
     [
       "NONE",
       [],
@@ -360,7 +360,7 @@
     "2027-07-13T21:59:59.999Z",
     "NONE",
     1,
-    "18c9533e9143d61ea1f453afe7d597706e2394ae41fdd97023d6df255e0978e7",
+    "c69bdd6a08045c54f9be8e875164c2f6fec6b43c02f156ca3ee4e92ee6c5398c",
     [
       "NONE",
       [],
@@ -389,7 +389,7 @@
     "2027-07-13T22:00:00.000Z",
     "PASS",
     1,
-    "6944c4476fc74f861c64549a6edf7633f0de4b7a7747f1803819418420d61474",
+    "217d64a639398f2aad36eedffc35b4974bebf584ae0569c9b84353c80bdfa941",
     [
       "PASS",
       [
@@ -442,7 +442,7 @@
     "2027-07-13T22:00:00.001Z",
     "PASS",
     1,
-    "f40200c3e0a2ac8a439becd40a03f5f2ab8e622a2e74f93b27adf1db8e1bcf7f",
+    "41e5a84f7a6767e073c2fe20a383e94403ade3857b2c2d81baeebffd7d6494e0",
     [
       "PASS",
       [
@@ -495,7 +495,7 @@
     "2027-07-14T21:59:59.999Z",
     "PASS",
     1,
-    "aff1f66030a214a742fd43f58b81e707622ce9fa9a67f0974cb8cb4d511a11c1",
+    "a0f41b5f7166245be5677be114a4c1e1584f1df4f165eb300ff10fec8811a358",
     [
       "PASS",
       [
@@ -548,7 +548,7 @@
     "2027-07-14T22:00:00.000Z",
     "NONE",
     1,
-    "6c09e6efef1793ebd4f3f5d2fc3e7d108d48efe010e151a0631cdcc27752a68e",
+    "46d36ac6824e95fa084607998bd761a67e8b24871e1d5fde685aae6c879c7a6b",
     [
       "NONE",
       [],
@@ -577,7 +577,7 @@
     "2027-07-14T22:00:00.001Z",
     "NONE",
     1,
-    "b11083d8f638aa8e171b79686b2610233ba5da414f56b665f95bf5fdfde46b8b",
+    "6f56d5499c8ca7b12e39569694ad4e6c99d0f79faf2beb0b6d7e6639baecae5b",
     [
       "NONE",
       [],
@@ -606,7 +606,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "8a50bf5d3e194da4bf10f095c922d6355454112bb083ddd6e6b863f3b0400cf7",
+    "443f2f8b4b93622e05a8e1ab88497ea989364a71fe5a77cbb3b53715df7e7ec9",
     [
       "NONE",
       [],
@@ -635,7 +635,7 @@
     "2027-07-15T10:00:00.000Z",
     "NONE",
     1,
-    "31f983e9b55df6b368c895d74c096dcd5144a14493d340bcfcbaf5328a67c35c",
+    "821bbf42b7d16217523f37bb24d407855bb43aa0f57c363cd279ccb04998bfe3",
     [
       "PASS",
       [
@@ -688,7 +688,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "76de9f119462b0096644d4ad721ba3144ac34c5b60fa2418ebc7b6c8187e4787",
+    "c31668f6be71900390566540de70399e86e5f3b44d93eb1a9869c50989b84842",
     [
       "NONE",
       [],
@@ -717,7 +717,7 @@
     "2027-07-03T10:00:00.000Z",
     "NONE",
     1,
-    "7dca3d38facf81e5125f65a7fabeac998735d4866156f65613b3a38123a31147",
+    "6081a883fd4e27ea34705a6b5e8bb46885477f5a45338d6e2139cc15d0e6be4c",
     [
       "NONE",
       [],
@@ -746,7 +746,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "b631c93d01183cb910d8bb4b43d543cbf84813561e6ff8f416d008587d103407",
+    "427ce6d677875db01760acd0cc124bcd0ebb0a54ed894c1db206f897f7f2bb02",
     [
       "PASS",
       [
@@ -799,7 +799,7 @@
     "2027-07-21T10:00:00.000Z",
     "NONE",
     1,
-    "3e7381fb96107f24969ddf99ef3601a867cd1860a8850f7e663286f0bde1751f",
+    "4ea80043721186daebf45e49694203ca259bf003346b838e42d152bfbbddfd74",
     [
       "PASS",
       [
@@ -840,7 +840,7 @@
     "2027-07-04T10:00:00.000Z",
     "PASS",
     1,
-    "32ec4e74b72c90fe51d3533b6005d9151e37c22ea4a54fd0f89fd901a604fb4e",
+    "d232854b7e915188df2d9b06c3a2dd4676d6bd6802381ac74497ab6d3dd62333",
     [
       "PASS",
       [
@@ -893,7 +893,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "b9188faec477fb592d20f269597b3bdaf2e878407d70ed5230903b9482a038e0",
+    "79e40afdc87b9f80240707f01a747a107b78be84141693c6897eef6e871e4700",
     [
       "NONE",
       [],
@@ -922,7 +922,7 @@
     "2027-07-20T10:00:00.000Z",
     "PASS",
     1,
-    "a53d7c418e163724fe0ca03d68124a79c89aa114ea6327be6c6cdb2683c9ff85",
+    "a62bebf1b6ac1d12e570be96fe645984a1f9024e27685363bfdb4f0c1f9cfc1a",
     [
       "PASS",
       [
@@ -975,7 +975,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "62d2677b2e1061e56542abb9fb74885725496f1ee2b133527f6ed89e123944c7",
+    "81748dc0c314d2b5816c60a40f60cbed5bbbb11d05cbcff5aaf146e08c535014",
     [
       "PASS",
       [
@@ -1016,7 +1016,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "91885f287be8ce5b4eaf42a75798998be19916854d6790f7d56cae8432639f61",
+    "4beae7b6881094ec02bfbaab1456428bf889cfb17b66cad525a84db806a4b07d",
     [
       "PASS",
       [
@@ -1069,7 +1069,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "a399b3cf6d02cf2ae39354a949c6c714d47d5b5142093409385ee79b0f423963",
+    "6b942f44f43635880a48a243de55a706242205143ffd673aad56654ef4a45b6e",
     [
       "PASS",
       [
@@ -1122,7 +1122,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "57bcc42213e8fefbbcfd212fb8e858f490522e770ab25ad62de9be9c63d3de37",
+    "27e97220bd2fe6ef16b24c35b01e4b420476a9c8e565db8738d7b58e1732242e",
     [
       "PASS",
       [
@@ -1175,7 +1175,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "a3daf206fe0217c2b26dae4b3d12fc8e88021c52ca7ea1c6fb02ccf7248fbf06",
+    "51a52d42cc867f3609f699ceb9dba094d5d8903c058cf3ebb012b4c69df2d93b",
     [
       "PASS",
       [
@@ -1228,7 +1228,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "d27ec23cdbe9377bb8c3b28f517036b02ac26dca39b0734201be7ba9b9197c8c",
+    "cc590bbd92d8551534110063cffbaf196deecc9171d2024b45b0bcea78cfaad6",
     [
       "NONE",
       [],
@@ -1257,7 +1257,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "09e77cd7132695f0c2be3ad0007139c9d4f2a059c240edd48656201d0c800282",
+    "77e5a7a381a2cfaf1920042aa39c261ab5468c7fa1f07e7a3c6f76b65b5a8f82",
     [
       "PASS",
       [
@@ -1310,7 +1310,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "44f6a4af370ee24ee8cc400456de7fd46b4bab41edbfc11f63022a7c2b579962",
+    "55a4e1b7696f826d6e1563191381b821ef422ded744d8dbbdf90180e21a2a156",
     [
       "PASS",
       [
@@ -1363,7 +1363,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "d42ef4aeff7eeabc475fee20697d05f36c8737200cd0129fa93043a7a249c466",
+    "5ca86145d807224753057e47c4ca4fbb194220b1afeaf478156402e56bb47e2e",
     [
       "NONE",
       [],
@@ -1392,7 +1392,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "64d6cb780fcc5e9ffd3ed500cd0494f4825fb300d3f04e54d931c2e3f47758ef",
+    "0f06cafcdb4fcf88840e5aa32f4208cc408fa4723920faa5d7efc1f2ecec1ee1",
     [
       "NONE",
       [],
@@ -1433,7 +1433,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "e07164fce90daa67cf7e34e246b309532448b5636b7d312e606359dbe1e3c733",
+    "14fb905482097c44b4a33fab4aa6ed4825732465316791a4cf31f0a839bc0fca",
     [
       "NONE",
       [],
@@ -1462,7 +1462,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "ebec23a7e44e133d28aa2f0cd3b1b9abd6f59967077cc25357c571ee7fd4fa3b",
+    "a43dfa558f757ebe768f2c9a0ef332d5c10cd64bb4c8a501fd1082ee4f143f04",
     [
       "NONE",
       [],
@@ -1491,7 +1491,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "a00a0fbeb38428765f5b2f7f841e986901654a33a2bade1b95553a4c77facbaa",
+    "2f7489c943970140fa0386d70126ad5abaed6b86e321bbb701270cadecb468b7",
     [
       "PASS",
       [
@@ -1544,7 +1544,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "732dfa591fc731ffdedc8a80c2c5c87c7d7a7da47ebab2543427ec9353f58b79",
+    "4b0b4642f5f3defd253caf313463197065e0cb96acb3dcf0867f12f44cac92d5",
     [
       "NONE",
       [],
@@ -1573,7 +1573,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "9ba65a6b18e22ca60bf0491a9ad7b731b550dc1ae2ce8b59e6aadc4435a0c75c",
+    "51aa8ff1d218a10a91f122127e341793a3cb58864b9c1430746cb85a91625a46",
     [
       "NONE",
       [],
@@ -1602,7 +1602,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "fcf80f62f4393628711f47d859b945b8ee23cf4f97796093641e04afd452d182",
+    "fb557cb131bd9d5b52c18b107d114b656116bc04cebae4a43728898b1cf7cea9",
     [
       "PASS",
       [
@@ -1655,7 +1655,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "b2da11167b3074469bdebb5b447929b1f38247dbc61a1834e2f6b4c5839cce55",
+    "987536a194571fbe0619053c7051b57d7f43793b6fd098a69149bebdd18d6531",
     [
       "NONE",
       [],
@@ -1686,7 +1686,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "e9b124d2556cba0d0517f6fcfca1d9f37a14bcfb75a005f9c8653d9feaad5cf5",
+    "6ba10903ac338dfd61f5ecb048e9a4ea12a994af62f80a949932249f0a1fcc4c",
     [
       "PASS",
       [
@@ -1739,7 +1739,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "2346c9afe4d5e8c682964dc10902f97a55c29085aac8025a88dd1a8dbe6ea451",
+    "852695a5351c02af8ced6ba144504a7767f2ee8b968be5e98b620a0f26f23d48",
     [
       "NONE",
       [],
@@ -1770,7 +1770,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "2b652611dfc7371233b9034bac0b5efce7c4f642afd5650045ebe46f21a8a779",
+    "540c2920f237aeeb21a4339667bb37c7768a1fdcf6d394002df9d3a588b1922a",
     [
       "PASS",
       [
@@ -1786,8 +1786,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -1807,8 +1807,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -1823,7 +1823,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "e1ad1fbd32c2a9d391033f3c3398f82b98c2d3d60f3a9c248913f890f8c7b39a",
+    "da0802e9f9c4aa4a373119b073eb87eaa4ffdccd6444b7d01cbe6f1b9bc94d3d",
     [
       "NONE",
       [],
@@ -1852,7 +1852,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "507f6948b76294754dece3481ad1613032fb5be40af9e0821e0d866a999913cc",
+    "c82a2dbecd731c34d294e33ebda97863e081111f01f149ada8036600b1a54065",
     [
       "NONE",
       [],
@@ -1881,7 +1881,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "bbf1ecad9475242e912aace3a04727f2a40fb577cc2980bb6eaba6d0087d5d71",
+    "b546e236b95ea510532b73db8637eb07d79ebd28edb6b56101cec57cd87b9f25",
     [
       "NONE",
       [],
@@ -1910,7 +1910,7 @@
     "2027-07-22T10:00:00.000Z",
     "PASS",
     1,
-    "b7332a1b24a29324e311dcc91075035fd0b223b05c8eec8e12508c4b0604b5bc",
+    "eecba5394bf4a894311d9543ebabecbae59ff78968cc0167bbed5aaeea0177db",
     [
       "PASS",
       [
@@ -1926,8 +1926,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -1947,8 +1947,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -1963,7 +1963,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "dfea960accdcb7e53d75da144cd536a97bd49af34cb3d380db2e5fb077bb162d",
+    "b98acc757c680b863e72d54dcfd4a78caee5244c3be96b0c409e2ecbccec80ce",
     [
       "NONE",
       [],
@@ -1992,7 +1992,7 @@
     "2027-07-22T10:00:00.000Z",
     "PASS",
     1,
-    "42167730908e8a144f659dd1223cf1a4aeb23df0648fdae94311febb62ab65a0",
+    "69e9f6babbec2ceee779f6ae0264ae58f13a21bcda4e1e3c77bb2b35c602712e",
     [
       "PASS",
       [
@@ -2008,8 +2008,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -2029,8 +2029,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -2045,7 +2045,7 @@
     "2027-07-13T10:00:00.000Z",
     "PASS",
     1,
-    "b89f885777a0481b8a294e79159918c014491851678fc8b30bf21e0c2bb11203",
+    "f8e17a18af219043cbb0038cca1d2a9416072c92247aacb832cdb2202145356e",
     [
       "PASS",
       [
@@ -2062,8 +2062,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -2084,8 +2084,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -2100,7 +2100,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "60bfd8555b4e6129577a03967eada1d1f5ce0ad410c1c6db49339608661c9b2c",
+    "d8e08b618112fb0955917a77a3d5d559611ab711f0c1a717d776e183b5550d8e",
     [
       "PASS",
       [
@@ -2116,8 +2116,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -2137,8 +2137,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -2153,7 +2153,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "5c37588d3d9d44a01abdc9be9db35ea9bee3c68ace62bad696172b937aff64ac",
+    "53e3652f2399297fa26e60f239d43364b6bed643cda975df4e162dca76f7b719",
     [
       "NONE",
       [],
@@ -2182,7 +2182,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "5c8ccd8cdc0fe4661a392bb0b5949bf3868f69547b06790d6d00a34315df1613",
+    "591f3e624ec0dca2623ed6f6e18dd76c15207931b2c0b5f3d4126c78fc45e7b4",
     [
       "NONE",
       [],
@@ -2211,7 +2211,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "8a0b724873f618d27be463dd29df189a2978326026ef7ae29d159222c3cfbac7",
+    "51a07f8528f714314b63b31139b0f5916125935cf10b54b73891c32b467fdaaf",
     [
       "NONE",
       [],
@@ -2240,7 +2240,7 @@
     "2027-07-22T10:00:00.000Z",
     "PASS",
     1,
-    "34cdaa88799ef7dfc4352f7adc04ce4f6a2615b0f9830607cd1a5bc380b4d780",
+    "f6650206480180c85560aaaf2da9f5dcb8e5e7d4720fa6e30133fefe4b5e556e",
     [
       "PASS",
       [
@@ -2256,8 +2256,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -2277,8 +2277,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -2293,7 +2293,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "f5f623f0bbc9bac72f1b1138c4b98d73c0332f844b7d797d2ff36a908d74a4ad",
+    "eb7ccebe31a2bfd17f1bc538188663e027830e74307e7fc50f4265db41665d14",
     [
       "NONE",
       [],
@@ -2322,7 +2322,7 @@
     "2027-07-22T10:00:00.000Z",
     "PASS",
     1,
-    "4762bfe0a96358eeb881e70bca785574f07b51054801aecd09f2de4183bd4e9f",
+    "ef215065613c3d1195941c2068b288bcae4f1c369eaf775a2f53a44cfeeca2f9",
     [
       "PASS",
       [
@@ -2338,8 +2338,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -2359,8 +2359,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -2375,7 +2375,7 @@
     "2027-07-13T10:00:00.000Z",
     "PASS",
     1,
-    "56ff30e50be8045672de36fe6d8847bcb966be388146b00d468df6fc6643daa8",
+    "fbacf14ced7a1e7b5ab09afb7e3d6b754a4abfcd24a426e37008e3a022ca26ff",
     [
       "PASS",
       [
@@ -2392,8 +2392,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -2414,8 +2414,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -2430,7 +2430,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "6f73173b15a89146cdaf35381c8069f0a1e31c99dd0e61fdb491cf41d5d221a5",
+    "aebc92ade7a234c634c40206bcc12b3d7c985f11d49c7a31e03d3947566f494e",
     [
       "FAIL",
       [
@@ -2483,7 +2483,7 @@
     "2027-07-14T07:16:59.999Z",
     "NONE",
     1,
-    "654a036379179d8d09bf15a21168edcad6d4cf6220af5511d770e21ca4db03c8",
+    "257731a40d6e1c5109c8f5b0afd74d7255d9890c688bc80fb6453c78ebc88d98",
     [
       "NONE",
       [],
@@ -2512,7 +2512,7 @@
     "2027-07-14T07:17:00.000Z",
     "FAIL",
     1,
-    "1eb526a8e15cb3d1021ac39cb2f29d69255a2d19c2d7c1fa2ea18324cbd63fa5",
+    "f0e7d4b87e3e2c3556d65e9661594a239a03485bc3a4ddc278fc8c79eb5f4566",
     [
       "FAIL",
       [
@@ -2565,7 +2565,7 @@
     "2027-07-14T07:17:00.001Z",
     "FAIL",
     1,
-    "a4a06bdc9280c1799c4ade8de018ac962c8acd283126d9de50b2d66e15b4de9b",
+    "9b2bef152c2c473eeb0de55fb058a7fe5400b4ace41660534344851176755314",
     [
       "FAIL",
       [
@@ -2618,7 +2618,7 @@
     "2027-07-14T11:42:59.999Z",
     "FAIL",
     1,
-    "a4e2f386111189cc041334fac6bbd338f5bbc6c37b2484ecfd72d2dc436bd62d",
+    "3e866066db66cd4f8405ba72d75afa3debad9212d2c55b617fb1165c6194201f",
     [
       "FAIL",
       [
@@ -2671,7 +2671,7 @@
     "2027-07-14T11:43:00.000Z",
     "FAIL",
     1,
-    "3f3fa16904dbea0383196c773feebc422aaf7432ebe2472bc4304368068bc509",
+    "acf94ceea3bc26b35d27e8b41c8b90d28c7b73a421e3df17f8dc71a68a5903e0",
     [
       "FAIL",
       [
@@ -2724,7 +2724,7 @@
     "2027-07-14T11:43:00.001Z",
     "NONE",
     1,
-    "1250b988722a21c2e6bd84fa32bf61a490cdf44beec2b8233c2826a82ae04d66",
+    "868796322b1061f32267f4ae22ae1ae79c9936cf4247cebc4225cf67ac674c2d",
     [
       "NONE",
       [],
@@ -2753,7 +2753,7 @@
     "2027-07-13T21:59:59.999Z",
     "NONE",
     1,
-    "3ccc1511bbd4d83fa65eed6c1ede6f9ef21c1a2756f68e7a9313ea0b1c7c8cca",
+    "a4ff99d880f9632e033dcf81d0cabb33b34e5f4b0a1256d77b38395558140f6e",
     [
       "NONE",
       [],
@@ -2782,7 +2782,7 @@
     "2027-07-13T22:00:00.000Z",
     "FAIL",
     1,
-    "a5e2634ebdff46a2a3101c2a91b8de46ee5a4ee2abca037c751be08d5b157f16",
+    "4673c8dd7aa66c9ea025f5af1beecae25fa80fa25785e0ac9a2e80d7ac541820",
     [
       "FAIL",
       [
@@ -2835,7 +2835,7 @@
     "2027-07-13T22:00:00.001Z",
     "FAIL",
     1,
-    "899093203e060d7f30e23cfabcef3dfd9d6c3f27d7686e7f42d31915e14f742b",
+    "5d42f238862104eb3ea021fdbf1019c7e52c4097dab65924e340136f6a6425fe",
     [
       "FAIL",
       [
@@ -2888,7 +2888,7 @@
     "2027-07-14T21:59:59.999Z",
     "FAIL",
     1,
-    "22bffe9693be00917e1c4a400d3023f46d427fc1430f74d54d51f161f7e52eb4",
+    "3730ceb79257e54da60bcdd34064b47e6529d56f406ba3116b351b586b112935",
     [
       "FAIL",
       [
@@ -2941,7 +2941,7 @@
     "2027-07-14T22:00:00.000Z",
     "NONE",
     1,
-    "d38c1b2ab1b4245d3ecc996f5ac44d2344969850cec4aaf9b4e30d9ce7cacde3",
+    "4d701570d9740f3472c48906f84e0b93cd64b71b9bb3d101a098d6501047106a",
     [
       "NONE",
       [],
@@ -2970,7 +2970,7 @@
     "2027-07-14T22:00:00.001Z",
     "NONE",
     1,
-    "b1b4d6aaa0f827b637f347b4a01dcb377cb7c82863b7e0a0595f4dbd08f65e6e",
+    "9fc69bb551bf24036bad4c547ee67adbd1a946494fee5030039224d98737cbf3",
     [
       "NONE",
       [],
@@ -2999,7 +2999,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "d8a2cd37f7c0585590a61737380bcdf2f971c75063ad2f4cc70daf71a3d606db",
+    "6221dedf7164c1ee6186ecddcddff370b70106ecfaad2746056ef394115479c0",
     [
       "NONE",
       [],
@@ -3028,7 +3028,7 @@
     "2027-07-15T10:00:00.000Z",
     "NONE",
     1,
-    "aa36aab858b8522a2626dcee490c1e470dbdfdbddf982f9143cb63160de92acd",
+    "a626b6e922b2ce97ccdd7241e871444cae7f529fc050cd6886e8f2f8dcecea54",
     [
       "FAIL",
       [
@@ -3081,7 +3081,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "0f002fb835cf25996bcccf15483151197ee3dd08f33bdf1eec58c6bf01475112",
+    "2118941b211e7ee12eae860d60edd3b5a4025a8c20f1375bf426d0f08f76d719",
     [
       "NONE",
       [],
@@ -3110,7 +3110,7 @@
     "2027-07-03T10:00:00.000Z",
     "NONE",
     1,
-    "12ee1e8eb83fe1e02e032c83ea0c59428196045806fb392ada318dffb6696388",
+    "d7c4b32cead808691fc71d1d0819cfa36de8666800733e7954cb8a8eab016c88",
     [
       "NONE",
       [],
@@ -3139,7 +3139,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "0922b1501ce1c1124afe28ff7a9bbc7c0b75808cd2834cc7a1ecc7b4e6d920f7",
+    "bb87df88e8677d6f6841355ec037bd6bb2dcc121fb9b8130bcfc776ac96e60b2",
     [
       "FAIL",
       [
@@ -3192,7 +3192,7 @@
     "2027-07-21T10:00:00.000Z",
     "NONE",
     1,
-    "5b35c147ec015915d4e10e66abbbfac1600ab7011f34fed15483db2ccfc93b82",
+    "3a9c57ee75eb94aac1742d073368b609e024ef059bd7cb67793f5bee8fe4154c",
     [
       "FAIL",
       [
@@ -3233,7 +3233,7 @@
     "2027-07-04T10:00:00.000Z",
     "FAIL",
     1,
-    "780509589af2cfa1b20c92e26a106814295bb56febdd4381de43f2e9ffb2bb66",
+    "e45ba7b298687b7dd0b5f0439b8c9f36cbd1cda7fe210b61dcd6d1a7ba8dfa37",
     [
       "FAIL",
       [
@@ -3286,7 +3286,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "04c4f8378402ad9b845b8f1a1d572479770bba8fcc624b986350120978a293d8",
+    "82af7d9e3c48aa45e1cb412806c178c28661af6fe2fa66daa535139f6ddae635",
     [
       "NONE",
       [],
@@ -3315,7 +3315,7 @@
     "2027-07-20T10:00:00.000Z",
     "FAIL",
     1,
-    "1c9e447dcd8a01101e2071b7cf1def82f96b905ff17600a6012c422a96a58593",
+    "7448f63605bd4af039fafacc244d55b3b1f83e1ba8a6e4f27a6bff574c4634d0",
     [
       "FAIL",
       [
@@ -3368,7 +3368,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "c46563bb6f8dac3f72232487875933de78866a2d0f44bf9aed0ad588bd9778d5",
+    "33e11d6ffd01b857db31e643e1b909a25ecc868a08a048e072c860dd20a59fe4",
     [
       "FAIL",
       [
@@ -3409,7 +3409,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "9f15dc35e4f51892d4d7aafeb3ee4fbe29f05130e31bef3e3e4b6a9128f51e02",
+    "24d1df9e7624e57b76ffbbc0ab8dc2ebb1ca8cdcfdf495cfc3e033ef53bd02a2",
     [
       "FAIL",
       [
@@ -3462,7 +3462,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "d3e4d7ccc0e2ff36353b610b2bb2935ab5ddff10fe7efa22e61a6ced76ffed00",
+    "8c3b687496617176884eb82b04ba9139986084b43f2ab22e71b910ec2e55d450",
     [
       "FAIL",
       [
@@ -3515,7 +3515,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "2c98537b2b9d18a61e7f50868d894c9eca749c5931cd2822aae0d582ebfc61f0",
+    "92cf9f340b3258dcb2ca6dc38a444559b523c8795b6a1d9e906bb85973013587",
     [
       "FAIL",
       [
@@ -3568,7 +3568,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "9bc7b5f29f8413d02835dd84079056dca6a79b5d355d0efd0fb79fec92ca5f04",
+    "1027d35a6c8e36131893212d0e963984d2e8ce2484b1ade97889d52618e68a16",
     [
       "FAIL",
       [
@@ -3621,7 +3621,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "e6f53656fc44d12f72450c4d8f269b1895cdf356206f6ae1ee55d76f1f6f629f",
+    "8645efb82381cbafaa85ed65519d506cc47b779df2df5999149a3191af491d9d",
     [
       "NONE",
       [],
@@ -3650,7 +3650,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "dd2fa3408c19ed8151b243ffd21a38850a8af76b13441969e54283b1b6550a6c",
+    "785f326c19b36422c8db52aafdf4ddb36d6b0dbc95ab03b277e1274075fb27e6",
     [
       "FAIL",
       [
@@ -3703,7 +3703,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "d848986a93529c896b8ae2177113775739595f8d7c41749f98807e51f14edbe2",
+    "3945583d40f6dfedef9ae19ea75969715f5589eb344aaf00ca036380f6bd0da9",
     [
       "FAIL",
       [
@@ -3756,7 +3756,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "25ac5575c54bc15ea825cf19fff4a56d0189312e3a14661e8f2dbbfc32069237",
+    "3bd5f8987d9d101a79c779e6acb3eb9e528cf06f418ef96087ae62e345acdb2a",
     [
       "NONE",
       [],
@@ -3785,7 +3785,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "63e3ff7f4c6d095af837518d02ed1d967132c690aa7fdc1b2cc75b87fa776555",
+    "d343c7e60725b642c53494b5b6a2dbf0bdc905075722e65c669785005497f1c0",
     [
       "NONE",
       [],
@@ -3826,7 +3826,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "5914bfca2ff74b19e1fc1ce9fa57a4c796a4ac479005db9bec2af96cc18f3c10",
+    "046bd9c428683c1ccdf812b6d26086e12a7f95b62a97664b9354caa30c246fa7",
     [
       "NONE",
       [],
@@ -3855,7 +3855,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "44254fc9e6049c987738b28104b4f00556a40e99b71231baf558e4ef7ed97919",
+    "f6e893308be1bf80b1071f08a349acc3cff29c53646583d125ef50c22625effc",
     [
       "NONE",
       [],
@@ -3884,7 +3884,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "e456a37e6d2cad3a90fe942f9ffdeb61f013f2085bd491f5263de7498aa69fc7",
+    "49a76829484632e97b76c7c6f7bbb783ed32467a5fa57157d801b58c4ee777d5",
     [
       "FAIL",
       [
@@ -3937,7 +3937,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "0fd579a620eeb8b4add9023c75940a62af95454fdc0d018f8bc2f23e10df3e39",
+    "1fc382baf1bdd0d1a22c1cf6fdd438a3328d74b4e36b0a704b1f271b9c2fe1c5",
     [
       "NONE",
       [],
@@ -3966,7 +3966,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "e8d02a8c1ed728a2918712d269b462cc92b3188740c555777bde751dcaa55486",
+    "62ba2efacb8b3acfc757dcd7a62a0dc74cfca9b9b329bd108e133b7dacbb58c9",
     [
       "NONE",
       [],
@@ -3995,7 +3995,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "644097d08957b3fd838623c304923a1d9611ac5ba7dd495d2e21037d7cbc69c0",
+    "79654ed584bd922638618dcadab444d5c0f2616910a503b84b63b688aada4f3e",
     [
       "FAIL",
       [
@@ -4048,7 +4048,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "8d8a2ab54d33722a369f483737376a8d9d01b5025517503b7f5e15279a34069b",
+    "5b87b646ad4887de3b5a072b5d855bfdb3e6d597d272f0e675efa4a46ea335b7",
     [
       "NONE",
       [],
@@ -4079,7 +4079,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "4f4f814709518d623b88de8a7c0d3493d233e5a16c065a833188d35b87c8d5a3",
+    "06ca4867a443e2fdec16387b72591cedea75af97f5623545f1230cdc47842d84",
     [
       "FAIL",
       [
@@ -4132,7 +4132,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "2e0e5de55acca2b7fbfc7a9ddbced9f4dc01a5c9ecf7bab6e9c3544825792433",
+    "8feb22a3862ccd9c6f98ba96924fe83ece1cf3183b32f864bde765a68cef4ddc",
     [
       "NONE",
       [],
@@ -4163,7 +4163,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "47a74f765ba26e7fa7dcd60b0c958590ecae79c51bd891596aeacf65a55ee9b4",
+    "33bd05d9d1bb44f93d50cc15c1fb4c1e35e1a83fe2633afac2c084e4022c4f8f",
     [
       "FAIL",
       [
@@ -4172,17 +4172,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -4195,17 +4193,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -4220,7 +4216,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "b0c402ace4215e4c009fa55654e6d040d4419422680f470ce2dc405b703f39f8",
+    "54b00593f0520f9538be1e5af5106bf85b9e55778bdf6fe3056eb6eb4ca28ecc",
     [
       "NONE",
       [],
@@ -4249,7 +4245,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "573d4ebc7832689d444da20af2130b481ec3499ee18f15f9397ea4992cf13424",
+    "1a19448b0f952772308dc4d5beff79641facab6e88760436d605b40adf760c6e",
     [
       "NONE",
       [],
@@ -4278,7 +4274,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "1949b61666e97b5afba9dbaff6b51762ec8578b3ede22e77047b7922281fdeb0",
+    "b94c8b1ca0d8f88def7629269f5e02f6b779fd0e69e5b7a4aacce4728b21a4df",
     [
       "NONE",
       [],
@@ -4307,7 +4303,7 @@
     "2027-07-22T10:00:00.000Z",
     "FAIL",
     1,
-    "fe774c4af7959431450e88ebae1173772237db168fa3f7707d2de1e228522717",
+    "6aa6b009628285e208e4477b3a3e76bd4db2b9eed33ca57b09f313ad7b004306",
     [
       "FAIL",
       [
@@ -4316,17 +4312,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -4339,17 +4333,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -4364,7 +4356,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "ecd75235d0f8c37863cfbcdbfc4fcc2750872723a73f51922775c8b51d17c505",
+    "7c3fcb780a33bc2cc5de1edf7c1664707c8cc6a6364d69e22401190e06a74935",
     [
       "NONE",
       [],
@@ -4393,7 +4385,7 @@
     "2027-07-22T10:00:00.000Z",
     "FAIL",
     1,
-    "990357503ce62e81a1e7988ab63e499c5a5d02044dce82c9a5283bb848264008",
+    "3e444e778c72dd1a8843545d64779b77d9e639f436078d9ab79c3c2a64652bd4",
     [
       "FAIL",
       [
@@ -4402,17 +4394,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -4425,17 +4415,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -4450,7 +4438,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "a3bd3936fcad758dee3a05a58a837b146a8a110ce71429af388ba0e193b923ee",
+    "a822095b91b9467ec270f4aa6a91f97eb5813d725370ccc5f0fc2d4313e162b0",
     [
       "FAIL",
       [
@@ -4460,17 +4448,15 @@
         "PAST_PRICE",
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r19",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e16",
+          "claimPath": "priceSources:3",
           "duplicates": 0
         }
       ]
@@ -4484,17 +4470,15 @@
         "PAST_PRICE",
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r19",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e16",
+          "claimPath": "priceSources:3",
           "duplicates": 0
         }
       ]
@@ -4509,7 +4493,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "a65e4e7015dc6fc75541b90dd92b6ba0e04c04e5bdf40071f8caea624d413983",
+    "94e4a7b627496ee2305b4d8cdef132e1de4e289406ecd891da6f9543edbc7b5f",
     [
       "FAIL",
       [
@@ -4518,17 +4502,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -4541,17 +4523,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -4566,7 +4546,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "02c5bb5aac23f4c451e6b0db6f8bde27cefa2fa6b82f98f6fef45e6ea3932630",
+    "b91c9cbc8f1b3a7f390dd63e91782fdc1bf916db89f3d2725e2f6dce225c4647",
     [
       "NONE",
       [],
@@ -4595,7 +4575,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "cdd4d4eff53c5f584282be7d027744b515fb51f5a2e6f4d2b5723f1896db67df",
+    "c84132b5c0bc56603b1fd12f32f3cdd56b571000360c8ac8f0a2256a96d41097",
     [
       "NONE",
       [],
@@ -4624,7 +4604,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "82ae516872774c6ace38c992faa2966cd1758d76e0d07427077ccb5fd75cc690",
+    "f32ff1506d64659133a08951c3415d887c9141bd92d11a16e8422d0fb2757e1b",
     [
       "NONE",
       [],
@@ -4653,7 +4633,7 @@
     "2027-07-22T10:00:00.000Z",
     "FAIL",
     1,
-    "5c650b821e3ecf8d24c98134cf1c52e47321b2ba86bf8e60fa5d7d1fdd566f3f",
+    "115ce051760e33327a89cc38ed826314680dd2de5898e0c26519673f061e2409",
     [
       "FAIL",
       [
@@ -4662,17 +4642,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -4685,17 +4663,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -4710,7 +4686,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "da2ba7e0bbfeaf89a3cd456df263ffe01745e0eead4812b38888900d696faf82",
+    "b49cd6ce076e13f756e95b6337382fa4f3a02e4ededda0ca2efb50f35e4b4d60",
     [
       "NONE",
       [],
@@ -4739,7 +4715,7 @@
     "2027-07-22T10:00:00.000Z",
     "FAIL",
     1,
-    "1ba02973d851c6aedf4fac718526952b717416b915574bef0e9d07cbbb9d3cb8",
+    "eb6b4c183eb91c8e2079de5478991ecc08d22425a7400e2ab14717a29bb0e0ba",
     [
       "FAIL",
       [
@@ -4748,17 +4724,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -4771,17 +4745,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -4796,7 +4768,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "b9dc8a4a81d8e14e0767012303df10561a7c3ea33e756685de8aec26dde8e6ae",
+    "17104fd24ab6278bc9f591d6368a49e09dd1e5975a5f93a57c6a3757480bebe7",
     [
       "FAIL",
       [
@@ -4806,17 +4778,15 @@
         "PAST_PRICE",
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r19",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e13",
+          "claimPath": "priceSources:3",
           "duplicates": 0
         }
       ]
@@ -4830,17 +4800,15 @@
         "PAST_PRICE",
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r19",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e13",
+          "claimPath": "priceSources:3",
           "duplicates": 0
         }
       ]
@@ -4855,7 +4823,7 @@
     "2027-01-31T22:59:59.999Z",
     "NONE",
     1,
-    "9df4830c7cddb8d13d7bc41baa1840f6f2790bedc23e1b0bad51d2879262e184",
+    "fce9263178efe3a5db949e7502bb53b315fcb63adb51b52da55d3a3c3b4b4335",
     [
       "NONE",
       [],
@@ -4884,7 +4852,7 @@
     "2027-01-31T23:00:00.000Z",
     "FAIL",
     1,
-    "f93059818b489a2b176c9667a9964ee8446e37131b8755b304eaac05e55a0fbe",
+    "a8bda23416ae6eb5238999d8bf9a3d558bfdf8f2353cab98af202f467f5fd268",
     [
       "FAIL",
       [
@@ -4893,17 +4861,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -4916,17 +4882,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -4941,7 +4905,7 @@
     "2027-01-31T23:00:00.001Z",
     "FAIL",
     1,
-    "769ffd7d36f40a3b0e8197257f59acb59f20aa682f7f5c2afbe31e497efd1e09",
+    "1365e2ae6f08c03aa4f07f2212b04296401111ed7a00b93df827224d101e0ee3",
     [
       "FAIL",
       [
@@ -4950,17 +4914,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -4973,17 +4935,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -4998,7 +4958,7 @@
     "2027-01-31T22:59:59.999Z",
     "PASS",
     1,
-    "a59979a91b3b015c2b2d8ebc38f9b56af0ff273b6cd64e1c5f0c12c9f0975a46",
+    "ce0b50511bca89077f79ef5788208cbbd24eb0e1706092c2fa6ecbd8f1deae3f",
     [
       "PASS",
       [
@@ -5014,8 +4974,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5035,8 +4995,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5051,7 +5011,7 @@
     "2027-01-31T23:00:00.000Z",
     "FAIL",
     1,
-    "730bbb605bad628567ec0824223396124a9e7f40bb7e2991868ba8f947bc9863",
+    "ba4d3cc2bbd473f1dd75335a045635b742ec7539786ab9fb79580549d726e814",
     [
       "FAIL",
       [
@@ -5060,17 +5020,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5083,17 +5041,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5108,7 +5064,7 @@
     "2027-01-31T23:00:00.001Z",
     "FAIL",
     1,
-    "5c4c75489cd14df17c0b2af0bb05dca7511641f8dc91711620b0b60310a48421",
+    "a3744197369cb20c6c6a09857432d78b8c0caca4a2e389ad9c6e0d0b340cd977",
     [
       "FAIL",
       [
@@ -5117,17 +5073,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5140,17 +5094,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5165,7 +5117,7 @@
     "2027-01-31T23:00:00.000Z",
     "PASS",
     1,
-    "02e5f6e04c02b4e73e0fdb6fa750dc1f9f9e211221cba390b986c833c90c01b2",
+    "1d17a0d1d98112983d87d48bf1c5a38d2ff96433e4e508280ffb6a33527037b4",
     [
       "PASS",
       [
@@ -5181,8 +5133,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5202,8 +5154,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5218,7 +5170,7 @@
     "2027-01-31T22:59:59.999Z",
     "NONE",
     1,
-    "26714a84dd90956d5e2b6e58f64b845feb487b68cf0d2ddfeddd356b740f3771",
+    "b59a1144fbc5951bc5f9b91590e8166edd657d8dc7d866ac41f71891228f34b4",
     [
       "NONE",
       [],
@@ -5247,7 +5199,7 @@
     "2027-01-31T23:00:00.000Z",
     "FAIL",
     1,
-    "5db114d8def6937e662e788cc520f11412b3eaff93fc723b1e2da4579ad17746",
+    "0709d4078ec5873c27a5a8f744e130f1e800d50fa36bade06c1819b758d92387",
     [
       "FAIL",
       [
@@ -5256,17 +5208,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5279,17 +5229,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5304,7 +5252,7 @@
     "2027-01-31T23:00:00.001Z",
     "FAIL",
     1,
-    "87ebb636b18ead1c98b7d27f5af85d7e700b2e2e5d336e73df886e33086f8405",
+    "c171ec31e5c6efec8eb2470792482dc0b51048cfd6bbbd366df2291e35dc8dec",
     [
       "FAIL",
       [
@@ -5313,17 +5261,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5336,17 +5282,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5361,7 +5305,7 @@
     "2027-01-31T22:59:59.999Z",
     "PASS",
     1,
-    "237dbca1967cb3716198794ec11ac9b719a704b3d812453c345c12675e0a7344",
+    "3d39f956e5fc03ea3b4a8d40e90ee7a65786080effe53ffa4e0277e542b8f2a2",
     [
       "PASS",
       [
@@ -5377,8 +5321,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5398,8 +5342,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5414,7 +5358,7 @@
     "2027-01-31T23:00:00.000Z",
     "FAIL",
     1,
-    "51aa5f1f29fe4a75af11ebc238e3a86c22e04efb545d7d74097edebaf73ca092",
+    "b3f46169d86d8ad9fbce403943143e6f68aea7753fd996826d5be39ef63c4444",
     [
       "FAIL",
       [
@@ -5423,17 +5367,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5446,17 +5388,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5471,7 +5411,7 @@
     "2027-01-31T23:00:00.001Z",
     "FAIL",
     1,
-    "222311b0776441f0ba4535e2668d0e911ccca606e62b2cac28fa430ab976e7d5",
+    "278243c21faf6130d94d1543547c4b36125959bbc987e68b1c5524b3e09e6404",
     [
       "FAIL",
       [
@@ -5480,17 +5420,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5503,17 +5441,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5528,7 +5464,7 @@
     "2027-01-31T23:00:00.000Z",
     "PASS",
     1,
-    "040491a87c171657fedc352d8af01d4d3ad3f9061e6172e4dfcebb38e4c3374d",
+    "e7b16512377d861a70c8bbcf50a3f1f0d6564ef44198e602108905b13adc9ed9",
     [
       "PASS",
       [
@@ -5544,8 +5480,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5565,8 +5501,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -5581,7 +5517,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "45575c16cfa0c62439d114c6e2156464d04dfde5788a43575b8be55a48f3b1a6",
+    "cf19df497d6dcdc5181ddd4cbb00c84ca9d3a38607f67a938c4ec264b5a665d4",
     [
       "PASS",
       [
@@ -5634,7 +5570,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "3ce19ed209deb273cba4f6e603a3df5575c69f1d9ad525c8f476bcf178c20bad",
+    "4a64a0f1676df0c407d3e8477307e21bfd56aa2104e14c08e4b59df9427f35a2",
     [
       "NONE",
       [],
@@ -5663,7 +5599,7 @@
     "2027-07-14T07:16:59.999Z",
     "NONE",
     1,
-    "d90dc74c07faa9474d0994bb35f833ae15cab5160ea7901ad131159ffbee5660",
+    "1435875593433f7054122c712d638c1c7e8cae51778347d181fa7f8df8ec2348",
     [
       "NONE",
       [],
@@ -5692,7 +5628,7 @@
     "2027-07-14T07:17:00.000Z",
     "PASS",
     1,
-    "b290eae6318d465488587849f7c98c46d2e86d379dc91690373721b29897cabe",
+    "bf584e9ae60f560dce95c9d306e247c36165e031eae87a71bc98c40bdf1227bf",
     [
       "PASS",
       [
@@ -5745,7 +5681,7 @@
     "2027-07-14T07:17:00.001Z",
     "PASS",
     1,
-    "3feab9beffa8252c04345b39cf9d6e619e70d11030e8b8cab9c8f845393494e3",
+    "b84e1c9b582115a85eb026aba75a0462e4cbbb7ea1ddd7ad67fd1fcae8493c17",
     [
       "PASS",
       [
@@ -5798,7 +5734,7 @@
     "2027-07-14T11:42:59.999Z",
     "PASS",
     1,
-    "cc5afeda78d3ca25f52915d93823f369e5366ca98fc7e04b7c7c076f4aee7c3a",
+    "6becba94ddb8e9f0724d6fc625e1630589c9a543811bc6c3d6c6e6488e5e99e7",
     [
       "PASS",
       [
@@ -5851,7 +5787,7 @@
     "2027-07-14T11:43:00.000Z",
     "PASS",
     1,
-    "eb9b307a84a106aae118e826b3c588ddc35df7b9b8607e13d52933cbf29b2abc",
+    "80dd9c406fbf7e1f016ef379678d92f216245725c550c1c8b8929b2b35ad1603",
     [
       "PASS",
       [
@@ -5904,7 +5840,7 @@
     "2027-07-14T11:43:00.001Z",
     "NONE",
     1,
-    "566b7c454820787d976bc9c3a68f001e7bd9149130b853430eb41ea8e8f063c9",
+    "00be0fb3edc1adff73ef85e4b471b233bececbac082c6b854a3b4e1cd2fb97fc",
     [
       "NONE",
       [],
@@ -5933,7 +5869,7 @@
     "2027-07-13T21:59:59.999Z",
     "NONE",
     1,
-    "1eecd5ba80688b66e419d3b846b78655f49b448da3d8b5ec8b63990895e70be4",
+    "28a6c07d7c89b57e36b3bafe347c29f837ba86577eba8ff4140022ca5636f3c3",
     [
       "NONE",
       [],
@@ -5962,7 +5898,7 @@
     "2027-07-13T22:00:00.000Z",
     "PASS",
     1,
-    "87e994a2da6b22daf5a478aca2568aeb8437dea63ac225ce97a5569366d212e1",
+    "049537ec87281014378dd217d2ac1fa622da510c26c572c0ea8e2f898d41a2fe",
     [
       "PASS",
       [
@@ -6015,7 +5951,7 @@
     "2027-07-13T22:00:00.001Z",
     "PASS",
     1,
-    "9030402387d5e973d8cf4592d882c2de14daaa883c819ed8a44d84a05bc425e5",
+    "35a2e6778f281ccfea89889a4c906f2e1c079b80a6fdf8e541dfe1235d75f892",
     [
       "PASS",
       [
@@ -6068,7 +6004,7 @@
     "2027-07-14T21:59:59.999Z",
     "PASS",
     1,
-    "e633f010b434777395a72b69e28291967162881cd7c5480a257608edd09788b3",
+    "12edb0c31de0dfd041d740bf784b1e331b69f59a73a9d021340c99eab4149194",
     [
       "PASS",
       [
@@ -6121,7 +6057,7 @@
     "2027-07-14T22:00:00.000Z",
     "NONE",
     1,
-    "011988f98f75dd3ad71e55c76b625c2fcfdff3841e6d353e5ec466023e91fa5b",
+    "77a7720d0d5d059aebf3cc3c4c6ed4efc65b285213614b4388b761d866b29bf3",
     [
       "NONE",
       [],
@@ -6150,7 +6086,7 @@
     "2027-07-14T22:00:00.001Z",
     "NONE",
     1,
-    "0ef706609e88fc6a1f90819bcc0f7711a2fc344344e2fa414598dd2edfdfd612",
+    "047d5930f47b2ede8d3013ae2107650c3056ef96b68958f277c9801a57924066",
     [
       "NONE",
       [],
@@ -6179,7 +6115,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "b87114ea078c608933aec48071410c5219520b99a23a4531ecfb185948fe47cc",
+    "5b364fd74fbb0300c514d0251c6b70b7a635384c8983cc36ffd93a33fd4bda28",
     [
       "NONE",
       [],
@@ -6208,7 +6144,7 @@
     "2027-07-15T10:00:00.000Z",
     "NONE",
     1,
-    "7aca8db5dd70b4736b37ac65ba791cc54d5c4fc88d7baf3892dfc6cf6545439c",
+    "a104cff0420e6f0398b1e9ed50fb7638d42f8f79002d6481991eb5a26701a130",
     [
       "PASS",
       [
@@ -6261,7 +6197,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "ae8d9e94b747a8190684892ea14c250fa2a1c3abffce72b930aaf80357a97a1c",
+    "ba451f5557c72d5db0820a46f14d9c7b5a2d5ca07b404336b866824ff4b03c3c",
     [
       "NONE",
       [],
@@ -6290,7 +6226,7 @@
     "2027-07-03T10:00:00.000Z",
     "NONE",
     1,
-    "f0f670a54f4c7f4d7516092146ae12ae335940457523f8b9d7e2e325b033f4b4",
+    "df0a5ad31953e272ef3850c3e86b7dcb1e6d5d2b93ada6f8f2a83168becf5bdc",
     [
       "NONE",
       [],
@@ -6319,7 +6255,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "b206b1c5bab15c66e1c90d0fd1f3f15bbb45aed977681293506cc1aa96893ae2",
+    "b16ae2624ac4137c873c3169ed048138c0d420e5fbff0dd7bd18715f08c4aabe",
     [
       "PASS",
       [
@@ -6372,7 +6308,7 @@
     "2027-07-21T10:00:00.000Z",
     "NONE",
     1,
-    "428aac388160d4e0b0fdbf7d5f4a42d5552c64fe638c3fbfb1fda28f268684d1",
+    "2f0804fdccb01b0d9cb209ba12ff0289c4790202a0369d0f5ba0fff468928f81",
     [
       "PASS",
       [
@@ -6413,7 +6349,7 @@
     "2027-07-04T10:00:00.000Z",
     "PASS",
     1,
-    "988d7c2a112d5b7e3d4ee8f6681e858274215ac664b8a2cca8b71d79c80b9583",
+    "85e172347006040b40795f31a3f421c78ed49c633b02b0a87e742afffa2dedc8",
     [
       "PASS",
       [
@@ -6466,7 +6402,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "7e382532f5ed24d01361cb22eb69cc9d36b8f1ed798933385c5b8891c513ca68",
+    "35820c168ec9e49b35599620ab9a5a13d3a9803304002eb363c5272f82007122",
     [
       "NONE",
       [],
@@ -6495,7 +6431,7 @@
     "2027-07-20T10:00:00.000Z",
     "PASS",
     1,
-    "df822df443e7f1bd155d60f7fb353b4a62450390f1bed78a94b2c49332dfa9e8",
+    "08b95c1ed2d0c15db3d307fa73e0d13befbdcd5eb151091c4b8506edf0295aca",
     [
       "PASS",
       [
@@ -6548,7 +6484,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "b270a50ab790240056a480d66032a083f474b6aa927762fe49b14c1ae7ffc543",
+    "39b94407feedaff76b2e80e36bde7e03b437e9b0e64b1f1852cc8d6c152dc4cc",
     [
       "PASS",
       [
@@ -6589,7 +6525,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "8529f91833032807cd0c559859bef12bebaef03bcab9b4c1f8a2ed357971b2b2",
+    "b7a1a7a2cceaa446be026a368db20ec8aa4a196ee65c2b76828e9cc831a2618a",
     [
       "PASS",
       [
@@ -6642,7 +6578,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "778a873f6a6f2954c532165d36034fa999a6cdf9fab3b4506475255c96a70785",
+    "8cb5a8339dc4179527b4c26755ea4028ec4a08c317bdbd9dcb60f2c6386cf077",
     [
       "PASS",
       [
@@ -6695,7 +6631,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "61ee85efb86f547f326a5cbf0b4d548148944f12df27dfdbfe7a96502bcd1bbd",
+    "e03b15c694167cabf144d7e171a1960c1f0e7b3a52ddb4075513b777756e0137",
     [
       "PASS",
       [
@@ -6748,7 +6684,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "cc3337908d8a0d81592ae24889eb6abf246d9be75ecc0e2369e81f989c49456d",
+    "3dc1dcb222d34543b49beeb4c217bffc7da3916ce90ba25b9f22163490b7cd10",
     [
       "PASS",
       [
@@ -6801,7 +6737,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "40894ab491d82014a23c5fe2d0e9d6242a9d6fc45771d0c3615390d16531c3a6",
+    "f0130ded97d192d54cc40c4a502213c938405932351e4e314082c9375b642000",
     [
       "NONE",
       [],
@@ -6830,7 +6766,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "b4915dc0b94bdad1fa077bcac35378ec6be0fa1954c0f1a714e222e99d5fca83",
+    "1012975cf613af71daaa3ea1ba3918d1aa2e9901e71a77137fc80e3ee073a361",
     [
       "PASS",
       [
@@ -6883,7 +6819,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "f95449784c95229e2f64cbc2f752c17ec559753a26c619b5d615fec5c6a80227",
+    "8c143ef248a4df74cae821c46ea88fd09796207807801c2682a5bb86dbf5abc6",
     [
       "PASS",
       [
@@ -6936,7 +6872,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "b71b252958edcdf67ef7c7352cdcdd4262d679a29ba0aacb69087dff68616598",
+    "39e572eaf38d22489b037e4048db9d62f0e472a1fb596a79b116fe384aeac683",
     [
       "NONE",
       [],
@@ -6965,7 +6901,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "caed1a3e348094f93fab7b22f5f6cfa1a7e3ca3fc0970938c86573dc345525d1",
+    "6bdfbb814270f2a872416732882b9dafb61d1c26a667dd9ef77688dc3646c5c1",
     [
       "NONE",
       [],
@@ -7006,7 +6942,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "9cd76c0efb1e007a39c010b956dab0d5e898e933bfd4fa3068578cd6f66b5231",
+    "a1fc7640645be998d1cf337e040930772e001ef373887f739bcf5bc926fa18eb",
     [
       "NONE",
       [],
@@ -7035,7 +6971,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "18adebdee92390aff1df40cf994f12b546e4a024456c9f0ff3a377532b127af9",
+    "a87f39a1d87438d5bd5877ade127d71bd8784934980826fb7e7010d5bb331f38",
     [
       "NONE",
       [],
@@ -7064,7 +7000,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "459fb6f30060b95a592ba40887e3a772e625e090bdd98be6331b80b5ff89855c",
+    "2cbb59f241398ff9eb70845239635a77011979116cf5206579e12d7d3f9b1fdd",
     [
       "PASS",
       [
@@ -7117,7 +7053,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "43e3a95274d9d607098e1167dcdd981ca96d98e183b4ebbae3d424c8e9c4055c",
+    "a35ffc0610b1292c94475c35b1f9a54e90039ddbc1202387cb195dd95b6ad38a",
     [
       "NONE",
       [],
@@ -7146,7 +7082,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "621449ab700bbebd7606f22ae5e22cd6349eaaf27c5c9da57a58fe0e0424513a",
+    "48978d572ffc191ade18691524d9e59930a1a4d1e2824da61997e0da82c40952",
     [
       "NONE",
       [],
@@ -7175,7 +7111,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "f33e2ace50ffed52d10cc4351a68fbc07bfadac8d1ac939a8bad40b356605de8",
+    "ec5297de577e7ca83f9d7978f601ebb790d9ea9662c101078a61c21f44f3bc05",
     [
       "PASS",
       [
@@ -7228,7 +7164,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "8ca588332c8f321718d279a4187597e5919c96aac00b7f16fe53b8850cfcb803",
+    "ec4ac22246a6d4cc23505235f8f42ebffa2a7e496a04730b02eda22b679adad3",
     [
       "NONE",
       [],
@@ -7259,7 +7195,7 @@
     "2027-07-14T10:00:00.000Z",
     "PASS",
     1,
-    "04ab0f0f286a6ce6b3ba117e44f4dbec639a31692e92e17bea370384a6c2722f",
+    "a224e22f28fc2c3881b8740891cb8a9e8592d7ae6fb5f66d505ac1cf94104113",
     [
       "PASS",
       [
@@ -7312,7 +7248,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "dfe9d731b5a7a9ac1b4e61309331949b08a9092252f3de6a93fb213bab0997fd",
+    "a6ac850389a76dd633657090c5909c8f08342b384610283b7b2c1f7cae606c56",
     [
       "NONE",
       [],
@@ -7343,7 +7279,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "9bf5272e7d4165c3b11a76c6d2b30d01cd36a22af29f0fc8a35a5ac56cc92b0a",
+    "be3a8757d0a930cf9a79c0d78a74706eebe1cff873cef6d5e8a87c5f43b4fd29",
     [
       "PASS",
       [
@@ -7359,8 +7295,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -7380,8 +7316,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -7396,7 +7332,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "c638013a477c69e61a82ccdff11954bdb5142a5686d7b7b44f15d34225c2c274",
+    "4489cd12512ae9899269b3918eb939042e72ed1eebc02b040b13d75126b6adae",
     [
       "NONE",
       [],
@@ -7425,7 +7361,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "a3ad6ab0af2f72872dfc7adc40825d8a3fa866df899d35fb7c86e4e17ac8d579",
+    "3de9e44a52470ac8b211a8ef2466a5030d54b23d1708ab28534f203bce59081f",
     [
       "NONE",
       [],
@@ -7454,7 +7390,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "0a3dd875c9a8691d0a8d6ee8ed88d73cdf4fcb6697ed30724ef9137f11f3bf36",
+    "41da5a7184be7dc09395a3a4b524ca65e01c690f614bc8d36f0b5dd983d8696f",
     [
       "NONE",
       [],
@@ -7483,7 +7419,7 @@
     "2027-07-22T10:00:00.000Z",
     "PASS",
     1,
-    "6c2c754d9d085d87477539ed5bdd8e52d57f3c8494083943bf8d8f39e0739e1d",
+    "eb12b3d2256f50072473dec6e1654861b4c601c335be522b0aac73e4badb515a",
     [
       "PASS",
       [
@@ -7499,8 +7435,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -7520,8 +7456,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -7536,7 +7472,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "defae21402e966b390830bc8d4a994c555a4fd9a2b04776d8ee6b98c26698d83",
+    "ed6cf58aa3f1a829b2d77cd04c63aea36a2d0b826b1c4f30c4ad7f4293fcd03d",
     [
       "NONE",
       [],
@@ -7565,7 +7501,7 @@
     "2027-07-22T10:00:00.000Z",
     "PASS",
     1,
-    "378493bb3af4791bb0915dd3cad6960ca112a6d746ea4d048d33d77c6f580afd",
+    "58564a14463b240850c99fa1d9d3ee364f26011b1a63ad0dad40d742214d7bd4",
     [
       "PASS",
       [
@@ -7581,8 +7517,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -7602,8 +7538,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -7618,7 +7554,7 @@
     "2027-07-13T10:00:00.000Z",
     "PASS",
     1,
-    "c7a92256fac8a3c60e2c7ffe2b6483ecb7934d9462e94d8188861e3a66984397",
+    "50dc6f7f6a5b50f8f3bf8224a37a4ac88c42cafe342d1685572e2e02c67493ba",
     [
       "PASS",
       [
@@ -7635,8 +7571,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -7657,8 +7593,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -7673,7 +7609,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "a05eec5ccd73941bcf02f58d5234f16acf7464fb588f0639d21b5acbd684d578",
+    "c434ef368ceb63abc4d21eb8f2ddd452de45b42753c58f7dc97bea00415ad574",
     [
       "PASS",
       [
@@ -7689,8 +7625,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -7710,8 +7646,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -7726,7 +7662,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "6899a4a25c6fb5cafcbd74da1127ec687ab581627a38e4f3451aea48187b656a",
+    "a2b90241a19b91e2bd048f46c2368654bd1f2e98b0fdd8fc0649164917385edf",
     [
       "NONE",
       [],
@@ -7755,7 +7691,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "a8f7ff21271caaa890b29fb867063259f98ebbba2a86cb3ab2c2f96b045ab31d",
+    "c86c8532f1a5b14754c7cbf28d12a70812cc622ecea67e184a0fd9006615b6cf",
     [
       "NONE",
       [],
@@ -7784,7 +7720,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "bc8792318360a82d867667d78742500fe92b846e2918fcbabf28898c4e309651",
+    "02ea9c1d25074fcb78213f20037c8819974702f06409dbe2e3fb9eedbc000a12",
     [
       "NONE",
       [],
@@ -7813,7 +7749,7 @@
     "2027-07-22T10:00:00.000Z",
     "PASS",
     1,
-    "e496d3408f19d57299bcc31e76ce0c55c6bd28253990c036c914699eca40eaa0",
+    "31878773d2f0ab3d75fdf8e41ee838dfc00bd2f2152d6ea0759c6819679ba09f",
     [
       "PASS",
       [
@@ -7829,8 +7765,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -7850,8 +7786,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -7866,7 +7802,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "f9710585f381161a3da7203aca14ff47ecc213696c5063f32b810a466b7a7708",
+    "e6c8f217e735c3158371b4ab60fdd1e70bdaa31ba8aa2735837ba3a4efdc539b",
     [
       "NONE",
       [],
@@ -7895,7 +7831,7 @@
     "2027-07-22T10:00:00.000Z",
     "PASS",
     1,
-    "b8346b02ad0a1e4e1f137de095ecf21aa87542a3dd56eafb4840c62d17174e5b",
+    "4b3d88750ef0ee88c19f91e18ef754027d809d1faea610e84ad96fdda405c964",
     [
       "PASS",
       [
@@ -7911,8 +7847,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -7932,8 +7868,8 @@
           "result": "r21",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -7948,7 +7884,7 @@
     "2027-07-13T10:00:00.000Z",
     "PASS",
     1,
-    "42be918c73c50b8f6e891bf7c659edb476b8ad34afde3cc4d5cefd217f796f6a",
+    "e4987a58cd4a8a935ba02572a7a7a664cc2afbcbb159ab969231a05fc875c881",
     [
       "PASS",
       [
@@ -7965,8 +7901,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -7987,8 +7923,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -8003,7 +7939,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "dcec833f5c3e8c58479bda65c07557f96003d70fb9bedbec7611e3a57eb6a476",
+    "d06fbeb6073fa9c093df40a52943f982ea622c3ac5bebc9b137a6a851e2e172d",
     [
       "FAIL",
       [
@@ -8056,7 +7992,7 @@
     "2027-07-14T07:16:59.999Z",
     "NONE",
     1,
-    "031734ac16239410748105c2c414f755363d5a2e6c4cd39c9b6d94ab80e839f0",
+    "f39183381d3f7120b88f52acda32731bf00b38afb60b3035e04606e9f47c82db",
     [
       "NONE",
       [],
@@ -8085,7 +8021,7 @@
     "2027-07-14T07:17:00.000Z",
     "FAIL",
     1,
-    "2d47acbf1024281c8e5d97afe03f140e25c799522c0b97927f21ef1ce80cebea",
+    "43cfe1ca6deb7c67df7d5984cda2197cffda974c871b4a4a0dafcee8a36158e0",
     [
       "FAIL",
       [
@@ -8138,7 +8074,7 @@
     "2027-07-14T07:17:00.001Z",
     "FAIL",
     1,
-    "b2babbc4b09663ffe970fe0a21ffab6d4a9fe71118aedec569f70f3b26255345",
+    "1f32adbb7d2f1b5edee0c4a26867a41dd02e5bd698f0578cb0ae5f3533d4f604",
     [
       "FAIL",
       [
@@ -8191,7 +8127,7 @@
     "2027-07-14T11:42:59.999Z",
     "FAIL",
     1,
-    "f1e1d1eb2548046d493d49c1e2e0c3500483261f824632baf0ee790f13534f8d",
+    "26484561c32fe10f9bb00fa2a42be5e7f6e60bc957ae347ad37a546f555f5186",
     [
       "FAIL",
       [
@@ -8244,7 +8180,7 @@
     "2027-07-14T11:43:00.000Z",
     "FAIL",
     1,
-    "8c7425238256398d0f826cfe83cf558bd1e61a707f4463d19981d948800260a7",
+    "e1866ace881ba527f0f00320bed5972ae3e5ae017dc639960ddeb427a8fff1ef",
     [
       "FAIL",
       [
@@ -8297,7 +8233,7 @@
     "2027-07-14T11:43:00.001Z",
     "NONE",
     1,
-    "90d6bdf48d9377b686941d3cfea5e7a2e79931ef163177d1d02bce60e4ce9af3",
+    "01284bf720d61a77995d1375367b414a2e0478896c07e7b53eb55037a6802408",
     [
       "NONE",
       [],
@@ -8326,7 +8262,7 @@
     "2027-07-13T21:59:59.999Z",
     "NONE",
     1,
-    "bfc3028f8553e7346090c7c45d5ef6f7c52c0f6dbe3321240bfa9681984aa776",
+    "9d68464d6567d230f05bbdb44b3214bf8dffd3648d9b3c1cf757d49f1d4b5886",
     [
       "NONE",
       [],
@@ -8355,7 +8291,7 @@
     "2027-07-13T22:00:00.000Z",
     "FAIL",
     1,
-    "bbbbfbf0c7559a3c9404c759bccd4a08ea0ffbffa01f7b3736046452aae95e62",
+    "3b35e7624bb00bf48c4b1c20157bc8bdfb45a4d8cf26875f29747bb45d540950",
     [
       "FAIL",
       [
@@ -8408,7 +8344,7 @@
     "2027-07-13T22:00:00.001Z",
     "FAIL",
     1,
-    "a9762bab9a28f5e61bf24c5519b8f711d2f5fc97b9160472579a9f51cc8fe669",
+    "61de44ea1b060776959b30b33d012ea7cfd805dedea697b50146b62fffbdee4f",
     [
       "FAIL",
       [
@@ -8461,7 +8397,7 @@
     "2027-07-14T21:59:59.999Z",
     "FAIL",
     1,
-    "eb67caa4e42c217603b2f8a5d5af2927e4a8a4e147b2ebd1659dadc2a3490294",
+    "e5c1920f7e9a3af7d490903227a4b28ea4d95660ac9d16ea48134caa240de537",
     [
       "FAIL",
       [
@@ -8514,7 +8450,7 @@
     "2027-07-14T22:00:00.000Z",
     "NONE",
     1,
-    "e1eabc60e4f81fdf357350cd81b7731449cff152f8c5bd06b7000594448b9acd",
+    "2f45ff6ddf6caad8af17b4bb37bb5bcdc58485a81b25e69c58c2c251d6bf81fa",
     [
       "NONE",
       [],
@@ -8543,7 +8479,7 @@
     "2027-07-14T22:00:00.001Z",
     "NONE",
     1,
-    "11f014316978e10d3d87293d417f609907629957d708ebe11023c42ef69159d7",
+    "4cb92ead090b44db027f35247203cc6f55f123119af64c4b15654c60ed42848a",
     [
       "NONE",
       [],
@@ -8572,7 +8508,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "b923dd7764e13722354350fb236625287385005a17fe316d1d41eaac1d5b006e",
+    "dbef24a18ce7073b263fff7213b50940f3df4973a5d80cedb2ab5db2a3dd8469",
     [
       "NONE",
       [],
@@ -8601,7 +8537,7 @@
     "2027-07-15T10:00:00.000Z",
     "NONE",
     1,
-    "5434a2e0aa4176c26691e48cf75bd17025ddb11122996dab3f38e1d0ba8abf98",
+    "1321080bcd0359bf78b8c7e1cc730837ae00580fedcb90f4044d382e133f234d",
     [
       "FAIL",
       [
@@ -8654,7 +8590,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "b7f9715a211ffcba03698e5fc7931a357670a93f15d3d46f28cb7ca496966331",
+    "84dad235abc95935d22d9efac8dacc47d24d2e9e2f1b722449ed616ce2703de3",
     [
       "NONE",
       [],
@@ -8683,7 +8619,7 @@
     "2027-07-03T10:00:00.000Z",
     "NONE",
     1,
-    "24b519af8b986304420b38997a72cf853ae122c737bd90c0d82b4d209f995181",
+    "8fca58677ebf21e96a95c556bbae9f82694a1005f4d65cbe503c4a7e2a9e6035",
     [
       "NONE",
       [],
@@ -8712,7 +8648,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "57cccd92565b4488e958532c0cc633811cb1d7548d4b5e2f3cdc39cf221138a2",
+    "4179deb5fafc149a6b0d62cdf601f9c57dbcc40c83e38d2f02f421bdfff4d2ab",
     [
       "FAIL",
       [
@@ -8765,7 +8701,7 @@
     "2027-07-21T10:00:00.000Z",
     "NONE",
     1,
-    "32745256f1fea2488f5186e9b7a58ca1eeb70a4e71e3a0daa0de5bbc262c094d",
+    "7f43453c8578f724d4479ed5bc38cd001e1c71322471cb9739d743f1e07ba8af",
     [
       "FAIL",
       [
@@ -8806,7 +8742,7 @@
     "2027-07-04T10:00:00.000Z",
     "FAIL",
     1,
-    "35f8a40d3c857141896f6151e78b3d2a1cf50655697de683a7bcc955a977b51e",
+    "0d1bc2beecf61daacba3c17a27eeac836711905d4fddcec672fbea4e28de436d",
     [
       "FAIL",
       [
@@ -8859,7 +8795,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "4f6c992be5e863c132eaa902e4079440a9fbf397d400ffac2e3a8fc2b5bb1181",
+    "2deb02f26dafacc170e6d0c8167783782f7e0ac98baf88c491cc7d96e96f4756",
     [
       "NONE",
       [],
@@ -8888,7 +8824,7 @@
     "2027-07-20T10:00:00.000Z",
     "FAIL",
     1,
-    "f3cd62449427b1175efa0c5ffb7fda46cac12eb245f4796b3e8c9556fb364f7a",
+    "1ff45ecbfad4a7a01381f3ba08fe5e12b25be00c079f6100aa43b3afc97bb3d2",
     [
       "FAIL",
       [
@@ -8941,7 +8877,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "ca52c266d24f87d9960aacd40554863ff71eabc26c8ebe0472de5ae6d6b0a330",
+    "9c4430f274fa29e27a0e6e85d297e97e21e1cdbde310f71f805b4f2d937739bf",
     [
       "FAIL",
       [
@@ -8982,7 +8918,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "487aa4692d89747305bff0849b0f0892015694dd9c286f8aaf262ee77699527a",
+    "f091ea00e1d6513359acaf0cd130092102a7aea1a7e34336850e84045a383648",
     [
       "FAIL",
       [
@@ -9035,7 +8971,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "68e90fa96b55e0ffe816678cd42006439aa0bc72e447f09b3e97e62bb66f1b41",
+    "b421e76a50f056c73afcf2b257af89999c53355bb3a934889b6f9afece11ed55",
     [
       "FAIL",
       [
@@ -9088,7 +9024,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "faca97a63269f6e42e77de9ddafd16a7dd79b16c9da84b5481d5e9be3bd6e6ed",
+    "40bdae3128f21756faefc083d7c96ffcfb12e61ff98554857228f20c3e0c04f6",
     [
       "FAIL",
       [
@@ -9141,7 +9077,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "b92ecc2deeb015a6f810b7febdb4bffb509e66b656cd6c164534f08cc14ff237",
+    "e1378048355162442a5cea2752dba2eaa37388ff2b9effee9bafbc723da94fbc",
     [
       "FAIL",
       [
@@ -9194,7 +9130,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "100f09779b9a157aa02fa2a25eff0a6e3489671ad45fff8f3a88a52634b08f30",
+    "7dc50426c515fb586f18def59798d2b5e33409a2648878815d5d4770002e6bb1",
     [
       "NONE",
       [],
@@ -9223,7 +9159,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "85c43b875877100b8847cf709b6d849d5d30e9a0dff4ac4c3e6d3a64b00660af",
+    "30990eadbdf3c7b66eadd6e64a0aa36d95d616638b1491ca3f5a6ee218c5e123",
     [
       "FAIL",
       [
@@ -9276,7 +9212,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "8a11005667e7781743a3ee0c86581e67d9c8b558f20e10089a5d40846cc28e5d",
+    "e09c00e2c0e53dd834fc78afe550dcb1d267fd3220a5167472175bdb5f2a9950",
     [
       "FAIL",
       [
@@ -9329,7 +9265,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "0f5e643364e9dddf0d664cb6e68790750d364e8a064f86a2a1ca4ecd2e5aae2b",
+    "9bff98054070c43538f05f637eca896313ef2bc0b9842c8da0db73d347bbc381",
     [
       "NONE",
       [],
@@ -9358,7 +9294,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "2f0a5a14c8cede221beacebcbe308ab945758ef2373c77c3665b4d5edd8cc365",
+    "e4603492e5166aca60bb7f4d4bc3dd927199c007e1aed4684549af5c12528155",
     [
       "NONE",
       [],
@@ -9399,7 +9335,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "38f6b210bc790938114991f336ff337a6a6eba2eb00df3568117ea9f27b1364c",
+    "ba404f66e110563534f3dc62ecc257e0824951893b62cff92d13c5e55eebc1f2",
     [
       "NONE",
       [],
@@ -9428,7 +9364,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "57b762bc0bc43a9852b70d6abce106c87b1cad04cb83f9d2faa5229975a29118",
+    "bbcf1348866bc86fb74c80132b5e00221e440341c574a935da2b281b6865d686",
     [
       "NONE",
       [],
@@ -9457,7 +9393,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "83a636244f38c3c877a674758dee5ded4bb84b0e1ea8551aa94184fb1a07ae03",
+    "f2c0421055ba94486550a73996dcd4d4ff5c89218c98360a241a84cf77217e85",
     [
       "FAIL",
       [
@@ -9510,7 +9446,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "305e2aa3d6876849fd9443cf2ff8874ccb7bb61bcaa3f6128593ce251a926e92",
+    "2c56bf1b2ca7a5db309d9e4cec49133823485295d46c3d687806afecb73acbdd",
     [
       "NONE",
       [],
@@ -9539,7 +9475,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "06a7e212b3e6e64d4812146b22ed08c7be10a0120c4b7a0af3f641e07d3a1272",
+    "16e6d5c85f23ef432da35a32f65661fec4f384eb0a80ac0a7694c957e28b0f88",
     [
       "NONE",
       [],
@@ -9568,7 +9504,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "8174101fb3a7a05c184904effdabfbe2b82a5ac12cce5db004da21924bc0a215",
+    "3f68457202a88867b6c74cde2124085dd6b53df45ac21319ea7e4ffedde1a15b",
     [
       "FAIL",
       [
@@ -9621,7 +9557,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "e3f9675a9642e9ffc1e6f1ad0740f95db4d7fc4ed69306a5191a681d982fd59e",
+    "096d1e9e33e008e66b4165c47a3d6521b926e21b4a6ae6f7cf7c7c88481f785c",
     [
       "NONE",
       [],
@@ -9652,7 +9588,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "86665d8c1f1f480ebf76c9d6a5564226eb7ccc5fc6b5bb16d8209e24295e0f98",
+    "fa8a9d9659d6bc2c0e65c01ea38e5c619f2fee35049d93ecbf183c202180d3a1",
     [
       "FAIL",
       [
@@ -9705,7 +9641,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "25de3f46b0fdfac17e065afa41cc0e54078eb7f76ca673d4c1e825936853df0d",
+    "c2a259ff32056edb45c6afdc52b30a9ee896a422b50d28e571146ccbed19dee5",
     [
       "NONE",
       [],
@@ -9736,7 +9672,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "b2e4aed59da0e258e7859c0e0a3ff9cc7a4f39f46a808105c230df47a55d1a30",
+    "e04d56c97827fcdc8c3a14cb4cb8a3c2289c2eb4e0d70696fb46d86e2a033ce6",
     [
       "FAIL",
       [
@@ -9745,17 +9681,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -9768,17 +9702,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -9793,7 +9725,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "b6d5dd8f0b06816b450d639508fcbe6d27247eeecf8df6876c3000a717c89efe",
+    "eb929320a8321c96e8a7628b998b479a909352ae00fc9379ab7bbb7cac3b92c3",
     [
       "NONE",
       [],
@@ -9822,7 +9754,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "4491cf1e7f1a0dd7bde495e36291184c1bebe63835226b39d634695581bc6790",
+    "ff2bfee2f951aa00e485673992b9a97818ea0359884e5e796569a9cfcc86b56c",
     [
       "NONE",
       [],
@@ -9851,7 +9783,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "966a253d48a137604d147404581c952cc4dd62450309390d5efd3146032ca21e",
+    "289dc26ff2281f9a229063473c58e7499c651377891b08720178aebbcd4af44b",
     [
       "NONE",
       [],
@@ -9880,7 +9812,7 @@
     "2027-07-22T10:00:00.000Z",
     "FAIL",
     1,
-    "6ff2ce1d93bccc791bc8f7b2b55db348218f471a3c9736453e004a45a9f1ae4e",
+    "ccf6bf397ce623acf42ced4dddf88e48336595ecefc27c1b4193122917db4ec1",
     [
       "FAIL",
       [
@@ -9889,17 +9821,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -9912,17 +9842,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -9937,7 +9865,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "d90186a084bdacaa8cc48bb45d2d7352da100cfd3ffa3ae9c1b67bd490cc8e94",
+    "263ada750bee589589c9f4a3a498728f4aaea4c9a91b5ac40f4117ceed909b2c",
     [
       "NONE",
       [],
@@ -9966,7 +9894,7 @@
     "2027-07-22T10:00:00.000Z",
     "FAIL",
     1,
-    "290c5097f76e30e70d6703fcba71473ccade5869c0d7ff5572a7e51660d3c390",
+    "6c6114ad8a985a57257bdaccf51a303cb93db8af371a3785b8159ac5a036ae72",
     [
       "FAIL",
       [
@@ -9975,17 +9903,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -9998,17 +9924,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e23",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -10023,7 +9947,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "530a1b47502a90d0fed9ca0d2d3e79bd1041f9428d8104e14b01618b84730990",
+    "89775e34ed5b4ba6180a47394ff5a657bb624e2993d70d8a98fea6f97c4760ac",
     [
       "FAIL",
       [
@@ -10033,17 +9957,15 @@
         "PAST_PRICE",
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r19",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e16",
+          "claimPath": "priceSources:3",
           "duplicates": 0
         }
       ]
@@ -10057,17 +9979,15 @@
         "PAST_PRICE",
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r19",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e16",
+          "claimPath": "priceSources:3",
           "duplicates": 0
         }
       ]
@@ -10082,7 +10002,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "c5910a4a0f2dd4241ba291df771f72e4d66103710a7d1008189f7cbf42cf29bf",
+    "a9d2e5341c277656124c5567edd5cfa19db44d89cf879e19dda9fef50105024f",
     [
       "FAIL",
       [
@@ -10091,17 +10011,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10114,17 +10032,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10139,7 +10055,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "6116e6c026c9bb99afadadbddbb7770ed2947d09adbe52b08b71807d2379ce1d",
+    "2e48cdb2ea4fd67a108c292774e4155e27198e6849484b4937e544faa73aa10e",
     [
       "NONE",
       [],
@@ -10168,7 +10084,7 @@
     "2027-07-14T10:00:00.000Z",
     "NONE",
     1,
-    "9a6c9704ff37e08f3cff3b9f43c2fe2ba5e6be648ff06735ba84dafe8a270e8a",
+    "a6a13b68fba0c63e353c913478358d388352ecc623824eee053f924f7094f33b",
     [
       "NONE",
       [],
@@ -10197,7 +10113,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "3d023b3b13be355fdfd8d649345b7d81b6a6cd99e2f757ed3d75e150dec4b0cc",
+    "d354e54b63aa45351b516035bd1dc0ff7b4827d39c931e5c40423a51cfb61983",
     [
       "NONE",
       [],
@@ -10226,7 +10142,7 @@
     "2027-07-22T10:00:00.000Z",
     "FAIL",
     1,
-    "6e0eca613a7abb2f4616dbba0036e704c532123fc777aaaafd8e2f5bcc5bc803",
+    "f8968ea88e660ed0e9da4b50e74cd24b7e6c9f7049b3dc61d0e7ac476d045488",
     [
       "FAIL",
       [
@@ -10235,17 +10151,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -10258,17 +10172,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -10283,7 +10195,7 @@
     "2027-07-19T10:00:00.000Z",
     "NONE",
     1,
-    "7b1f843dc26d272a662be539f9ab0bc62d76e8c6370b7612a2e509c6cd8d27ea",
+    "64319c5cf26279f6076c38782076f2ece9ebbe67fc0a641b62d0578200f3c38f",
     [
       "NONE",
       [],
@@ -10312,7 +10224,7 @@
     "2027-07-22T10:00:00.000Z",
     "FAIL",
     1,
-    "dbaed7c7d06abedf61f4863b601adfd4a88a8305330691f4abf519495afe0b69",
+    "bc59841fb986242a0aa10b678dd465da96a3477f0274307957b48dd2d4430318",
     [
       "FAIL",
       [
@@ -10321,17 +10233,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -10344,17 +10254,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r21",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e20",
+          "claimPath": "priceSources:4",
           "duplicates": 0
         }
       ]
@@ -10369,7 +10277,7 @@
     "2027-07-14T10:00:00.000Z",
     "FAIL",
     1,
-    "196eb6058be31d50cfcfc552b4d395b88560d2d62dbb3b47b181ab941010cda6",
+    "50b5bbb4a71fb931b0a60bcb0ce494e1b3bee190b74a80d2297540c11e8f1747",
     [
       "FAIL",
       [
@@ -10379,17 +10287,15 @@
         "PAST_PRICE",
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r19",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e13",
+          "claimPath": "priceSources:3",
           "duplicates": 0
         }
       ]
@@ -10403,17 +10309,15 @@
         "PAST_PRICE",
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r19",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e13",
+          "claimPath": "priceSources:3",
           "duplicates": 0
         }
       ]
@@ -10428,7 +10332,7 @@
     "2027-01-31T22:59:59.999Z",
     "NONE",
     1,
-    "3155212291b897f9f0efb1b2fe28e4ee9678ac6c4360fd91d4510cdc6a125996",
+    "4f5d1264d6be3b35fa6ce44a7604504d0a2e5227a36ec6a295afc05a80ba3167",
     [
       "NONE",
       [],
@@ -10457,7 +10361,7 @@
     "2027-01-31T23:00:00.000Z",
     "FAIL",
     1,
-    "56bfade3e2ff00c43521e93f5e73a6e4dc4083bffcffc7b2c111c37dd95e197e",
+    "5d09ee0e047c343b6c00f231627b6e7373c878b82e78c761dca9e193e736be19",
     [
       "FAIL",
       [
@@ -10466,17 +10370,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10489,17 +10391,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10514,7 +10414,7 @@
     "2027-01-31T23:00:00.001Z",
     "FAIL",
     1,
-    "0d4a7a0b24013f77322f278d9b556a421ce20db90ca8e2342c4e524a97c96fec",
+    "dbe1e5c23108ff920a335f68bbe74195da8d072587df50f7ccc8674abe766e3f",
     [
       "FAIL",
       [
@@ -10523,17 +10423,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10546,17 +10444,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10571,7 +10467,7 @@
     "2027-01-31T22:59:59.999Z",
     "PASS",
     1,
-    "5491aaa2d6fa6750bec4460c9d899f19b5eb938a34cb145f90c865d9e648ba87",
+    "6d08389f8a3820e3c393e1527308d4e3a0b437eedce3b94d36c0464e9f552ece",
     [
       "PASS",
       [
@@ -10587,8 +10483,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10608,8 +10504,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10624,7 +10520,7 @@
     "2027-01-31T23:00:00.000Z",
     "FAIL",
     1,
-    "b0858f39494692c416260a5a9b9335e0b76a294d85a64882b9d8f2af95e0c21b",
+    "132096c02c260e0d6045e80608ac7f0c9c445fc140efd0efa76d735be94c8e16",
     [
       "FAIL",
       [
@@ -10633,17 +10529,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10656,17 +10550,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10681,7 +10573,7 @@
     "2027-01-31T23:00:00.001Z",
     "FAIL",
     1,
-    "f508af9089e13d746b62c3294994b462669ad05e0b88e7f1fb95196ebf36df8f",
+    "ff0ee71af91bd4d0e0147d0e21d34f9e63fd4c1effb809849a8d0441481ec0c2",
     [
       "FAIL",
       [
@@ -10690,17 +10582,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10713,17 +10603,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10738,7 +10626,7 @@
     "2027-01-31T23:00:00.000Z",
     "PASS",
     1,
-    "df2372b155d30760cece9078a40a84e5d8b50349e87626918a96a70c6525d0dd",
+    "38c9b80b2677e5202a31b4835730e2fc2403a5102cff774c6cda335748093f46",
     [
       "PASS",
       [
@@ -10754,8 +10642,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10775,8 +10663,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e15",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10791,7 +10679,7 @@
     "2027-01-31T22:59:59.999Z",
     "NONE",
     1,
-    "39b319ee8035e01f72d38919a2e1832318d983b889830dc1a01a973bf5415978",
+    "205e755671c2b697a417eff8d4b4c96579f0c329ddcf8a8535c17637ca353f23",
     [
       "NONE",
       [],
@@ -10820,7 +10708,7 @@
     "2027-01-31T23:00:00.000Z",
     "FAIL",
     1,
-    "219f7b6d01f65553e85ddb7fb3a4a604ba93d84cbd9f311528b373bde9e15d67",
+    "8006851ec967c8675a4f57b6d4003f740155ac61f855005e0729e30e7d4236b2",
     [
       "FAIL",
       [
@@ -10829,17 +10717,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10852,17 +10738,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10877,7 +10761,7 @@
     "2027-01-31T23:00:00.001Z",
     "FAIL",
     1,
-    "e6ae1a53d4725e780867ed8779fc67c36d9c49c67ead8d0b7292967f02c8cda1",
+    "58f9cd2c664fc2ad4a25822da64db0e0787bd587fbdf5a885c0a15d40fc675a4",
     [
       "FAIL",
       [
@@ -10886,17 +10770,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10909,17 +10791,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10934,7 +10814,7 @@
     "2027-01-31T22:59:59.999Z",
     "PASS",
     1,
-    "4e6982dc5ece9ac52e9fb890f24e2bce1d508de14726d1b1ed6abe7ab5803908",
+    "8bc8bca9a7cec265704ff445e13d3cee1130e32e7c5f74bc38056a6e1d09f635",
     [
       "PASS",
       [
@@ -10950,8 +10830,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10971,8 +10851,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -10987,7 +10867,7 @@
     "2027-01-31T23:00:00.000Z",
     "FAIL",
     1,
-    "48991237226ed6a03c0651c5e5d0454501765b6d5f682bcdc7344403f940f82d",
+    "a65a49c451dbde1cf30e33bc4cc4d3e129e0e185d2c0f75fb35104f729d8faee",
     [
       "FAIL",
       [
@@ -10996,17 +10876,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -11019,17 +10897,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -11044,7 +10920,7 @@
     "2027-01-31T23:00:00.001Z",
     "FAIL",
     1,
-    "b02a014c7357044cd4a4cb869df31d2164df2c94295b8aeae2ff7e11ce859765",
+    "7ea61bf863bc3c551d38cac11113abc2fffeafce5f5d2c8b73272bcd6a8a0fa9",
     [
       "FAIL",
       [
@@ -11053,17 +10929,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -11076,17 +10950,15 @@
       [
         "STATED_PRICE"
       ],
-      [
-        "check-evidence"
-      ],
+      [],
       [
         {
           "rule": "PRICE.STATED",
           "result": "r18",
           "status": "FAIL",
           "priceProof": "e1",
-          "claimProof": null,
-          "claimPath": null,
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -11101,7 +10973,7 @@
     "2027-01-31T23:00:00.000Z",
     "PASS",
     1,
-    "7dddb6022f7289bf83425f9ac025835c3c63f50fb7f9bda1ef48fd890eda882d",
+    "344fc5fe3bb865a5b8588533d40740c76363903e2c47c2fc2c03125ae4289cb7",
     [
       "PASS",
       [
@@ -11117,8 +10989,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]
@@ -11138,8 +11010,8 @@
           "result": "r18",
           "status": "PASS",
           "priceProof": "e1",
-          "claimProof": "e2",
-          "claimPath": "visible:7",
+          "claimProof": "e8",
+          "claimPath": "priceSources:2",
           "duplicates": 0
         }
       ]

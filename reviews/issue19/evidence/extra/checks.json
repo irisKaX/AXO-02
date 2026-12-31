@@ -1,0 +1,330 @@
+[
+  [
+    "desktop",
+    "subject-same-683",
+    683,
+    683,
+    "structured",
+    "2027-07-15T10:00:00.000Z",
+    "PASS",
+    1,
+    "bede401e602f52f05be55c53f0e0002adff3d82d3e41d0b906ef5b1c436c22df",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "subject-conflict-683",
+    683,
+    683,
+    "structured",
+    "2027-07-15T10:00:00.000Z",
+    "NONE",
+    1,
+    "e94876bd2d4ff0d3e8c90a32dd0b58c6db09f89fc1f9fcdca1d2eb7ea19d0cbf",
+    [
+      "NONE",
+      [],
+      [
+        "CONFLICTING_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "CONFLICTING_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "desktop",
+    "subject-same-691",
+    683,
+    691,
+    "structured",
+    "2027-07-15T10:00:00.000Z",
+    "FAIL",
+    1,
+    "8e65da67d2a0267aa9f7933a9ca55d83cefd63b316d64cc377ec8d7d4ce1d3a5",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "desktop",
+    "subject-conflict-691",
+    683,
+    691,
+    "structured",
+    "2027-07-15T10:00:00.000Z",
+    "NONE",
+    1,
+    "a66c94ec41db6dbd5e4c89172aeb3a72d3a72f4a1660d4e7e7e2851bc4394ee3",
+    [
+      "NONE",
+      [],
+      [
+        "CONFLICTING_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "CONFLICTING_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "subject-same-683",
+    683,
+    683,
+    "structured",
+    "2027-07-15T10:00:00.000Z",
+    "PASS",
+    1,
+    "b9862c8e5fcb5a0e54418399014f206017bc2b3558fae0d9c010e2b231748bfb",
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "PASS",
+      [
+        "683"
+      ],
+      [
+        "OFFER_MATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "PASS",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "subject-conflict-683",
+    683,
+    683,
+    "structured",
+    "2027-07-15T10:00:00.000Z",
+    "NONE",
+    1,
+    "554615c77a62a532c4690a19fdbda13f8a4b48a76d4e242de9c8d2024f4910f3",
+    [
+      "NONE",
+      [],
+      [
+        "CONFLICTING_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "CONFLICTING_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ],
+  [
+    "mobile",
+    "subject-same-691",
+    683,
+    691,
+    "structured",
+    "2027-07-15T10:00:00.000Z",
+    "FAIL",
+    1,
+    "f74ef5d32c020568ee3cc57b011c7df9563c89c113b08f129b94d45a66d78497",
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ],
+    [
+      "FAIL",
+      [
+        "691"
+      ],
+      [
+        "OFFER_MISMATCH"
+      ],
+      [],
+      [
+        {
+          "rule": "OFFER.AMOUNT",
+          "result": "r17",
+          "status": "FAIL",
+          "priceProof": "e1",
+          "claimProof": "e18",
+          "claimPath": "/offers/0/price",
+          "duplicates": 0
+        }
+      ]
+    ]
+  ],
+  [
+    "mobile",
+    "subject-conflict-691",
+    683,
+    691,
+    "structured",
+    "2027-07-15T10:00:00.000Z",
+    "NONE",
+    1,
+    "da6ded6e049f034ba4b7e038a1447c790fb92679052b2576bdac6f6fffe5fe4a",
+    [
+      "NONE",
+      [],
+      [
+        "CONFLICTING_VALIDITY"
+      ],
+      [],
+      []
+    ],
+    [
+      "NONE",
+      [],
+      [
+        "CONFLICTING_VALIDITY"
+      ],
+      [],
+      []
+    ]
+  ]
+]

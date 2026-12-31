@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { matrix } from './matrix.mjs';
+import { matrix, supplemental } from './matrix.mjs';
 import {
   browser,
   collect,
@@ -17,7 +17,7 @@ import {
 import { buildData } from '../../src/inspector/model.js';
 const analyze = await parse(),
   chrome = await browser(),
-  cases = matrix(),
+  cases = process.argv.includes('--extra') ? supplemental() : matrix(),
   rows = [],
   records = {};
 const equal = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);

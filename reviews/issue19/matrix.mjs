@@ -208,3 +208,20 @@ export function matrix() {
   return cases;
 }
 export { plan, ld, off, faq };
+export function supplemental() {
+  const cases = [];
+  for (const q of [683, 691])
+    for (const same of [true, false]) {
+      const at = same ? '2027-07-14T07:17:00Z' : end;
+      const source = off(q, { description: 'Cena platí od 2027-07-14T09:17:00+02:00.', validFrom: at });
+      cases.push({
+        id: 'subject-' + (same ? 'same' : 'conflict') + '-' + q,
+        html: documentFor(plan(), ld([source])),
+        source: 'structured',
+        p: 683,
+        q,
+        tests: [{ time: month(15), want: same ? (q === 683 ? 'PASS' : 'FAIL') : 'NONE' }],
+      });
+    }
+  return cases;
+}
