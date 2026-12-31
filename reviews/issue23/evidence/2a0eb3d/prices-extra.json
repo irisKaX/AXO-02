@@ -1,0 +1,10 @@
+[
+  {"row":0,"id":"subject-same-683","view":"desktop","key":"PASS","got":"PASS","ui":"match","reasons":["OFFER_MATCH"],"errors":[],"amounts":["683"],"proof":[["r17","e1","e18","/offers/0/price"]]},
+  {"row":1,"id":"subject-conflict-683","view":"desktop","key":"NONE","got":"NONE","ui":"unverified","reasons":["CONFLICTING_VALIDITY"],"errors":[],"amounts":[],"proof":[]},
+  {"row":2,"id":"subject-same-691","view":"desktop","key":"FAIL","got":"FAIL","ui":"mismatch","reasons":["OFFER_MISMATCH"],"errors":[],"amounts":["691"],"proof":[["r17","e1","e18","/offers/0/price"]]},
+  {"row":3,"id":"subject-conflict-691","view":"desktop","key":"NONE","got":"NONE","ui":"unverified","reasons":["CONFLICTING_VALIDITY"],"errors":[],"amounts":[],"proof":[]},
+  {"row":4,"id":"subject-same-683","view":"mobile","key":"PASS","got":"PASS","ui":"match","reasons":["OFFER_MATCH"],"errors":[],"amounts":["683"],"proof":[["r17","e1","e18","/offers/0/price"]]},
+  {"row":5,"id":"subject-conflict-683","view":"mobile","key":"NONE","got":"NONE","ui":"unverified","reasons":["CONFLICTING_VALIDITY"],"errors":[],"amounts":[],"proof":[]},
+  {"row":6,"id":"subject-same-691","view":"mobile","key":"FAIL","got":"FAIL","ui":"mismatch","reasons":["OFFER_MISMATCH"],"errors":[],"amounts":["691"],"proof":[["r17","e1","e18","/offers/0/price"]]},
+  {"row":7,"id":"subject-conflict-691","view":"mobile","key":"NONE","got":"NONE","ui":"unverified","reasons":["CONFLICTING_VALIDITY"],"errors":[],"amounts":[],"proof":[]}
+]

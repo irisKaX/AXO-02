@@ -19,3 +19,24 @@ Při opakování vycházet z kroků přípravy v [návodu](METHOD.md). Vytvořit
 ## Pozdější změny zdrojů ve stejné větvi
 
 V [d800d42](https://github.com/irisKaX/AXO-02/commit/d800d42806e4c9c27cd11b6a5ea29f3054184329) jsem samostatně vyhodnotil čtyři kombinace parametrů přímo přes parseViewport a summarizeViewport. Oproti oběma starším verzím se u obou smíšených vstupů vrací `partly-invalid` se jménem chybného parametru. Platný případ zůstal platný a chybná šířka nula neplatná. **PASS pouze pro tyto funkce**. [Skript](viewport.mjs) lze spustit jako `node reviews/issue23/viewport.mjs` ve stromu s danými revizemi. [Výstup](evidence/viewport-followup.json). Nová podmínka v živém testu vyžaduje ověřené hlavičky. Nový test zoomu v [c011348](https://github.com/irisKaX/AXO-02/commit/c0113481438442a59d89a6c8fb136b1c2146db19) změnil výhradně testovací soubor. Ani jednu úpravu testu nepovažuji za nový úspěšný běh archivu.
+
+**Doba platnosti robots v 1.3.2.** [Nový pokus](evidence/8a1c0c4/navigation-b-zip.json) se skutečným přechodem platného data v otevřeném panelu stále selhal. Zelená ALLOWED ještě 2 461 ms za mezí i po novém dotazu na hlavičky, EXPIRED až po obnově. Oprava nejasné syntaxe v této revizi neřeší samotný běh času.
+
+## Cílené ověření nové verze #18 po změně v průběhu přejímky
+
+[2a0eb3d48301c11af3e0000e9597c3acb9509e5c](https://github.com/irisKaX/AXO-02/commit/2a0eb3d48301c11af3e0000e9597c3acb9509e5c), Analyzer 1.4.3, původní AXO-1.2.3-test.1.zip, SHA-256 `15fde181229acd6ea5096f42f462d8c4a28b2a135b05af40f4e0a5af031236bf`. [Příprava a export](post18.py) ověřují archiv proti souborům tohoto stromu. Sady i cenové klíče jsou stejné jako při hlavní přejímce. Čerstvé snímky generují vlastní identifikátory. Při každém průchodu dostala 1.4.3 a připnutá B úplně stejný vstup. Ve všech 480 řádcích jsem zkontroloval shodu významových vstupů i všech vyhodnocení referenční 1.4.1 a kontrolní 1.4.2 se začátkem přejímky.
+
+- **PASS pro cílené opakování cen.** Archivní klíč [254/258](evidence/2a0eb3d/prices-matrix.json), po zohlednění období 258/258, [doplněk 8/8](evidence/2a0eb3d/prices-extra.json), [nové případy 214/214](evidence/2a0eb3d/prices-new.json). V této sadě se ztratilo 0 dříve správných výsledků a zbývá 0 falešných rozhodnutí, včetně opačného směru podmínky a podmínky ve vedlejší větě. [Souhrn](evidence/2a0eb3d/prices.json).
+- **PASS u dvou reprodukcí aktuálnosti.** V reálném Chrome po změně [průhlednosti přes třídu i atribut](evidence/2a0eb3d/sessions-a-zip.json) a po [uplynutí validThrough](evidence/2a0eb3d/period-a-zip.json) je výsledek již automaticky stale/outdated. Starší data v objektu zůstávají. UI musí respektovat stav.
+- Výsledky nejsou schválením nového ZIPu. Všechny původní brány a zkoušky #23 se vztahují k připnutým verzím.
+
+Po vytvoření prostředí z [návodu](METHOD.md) lze doplněk zopakovat samostatně.
+
+```bash
+git worktree add --detach "$D/post18" 2a0eb3d48301c11af3e0000e9597c3acb9509e5c
+python3 "$R/post18.py" "$D"
+ORIGINAL="$D/spot18/pkg/a" xvfb-run -a node "$R/transitions.mjs" "$D/spot18" a
+ORIGINAL="$D/spot18/pkg/a" xvfb-run -a node "$R/boundary.mjs" "$D/spot18" a
+node "$D/spot18/prices.mjs" "$D/spot18"
+python3 "$R/post18.py" "$D" --export
+```

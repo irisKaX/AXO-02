@@ -22,13 +22,15 @@ U obou stran určit stejným postupem produkt, variantu, závazek, segment, jedn
 
 **Originály A a B.** `validThrough` leží 15 s za začátkem pokusu. V reálném čase ještě 3 254 a 3 286 ms za hranicí po výslovném ověření hlásí panel `current / match`. Teprve nový sken přejde na `PAST_PRICE / unverified`. [Reprodukce](boundary.mjs), [A](evidence/period-a-zip.json), [B](evidence/period-b-zip.json).
 
-Výpočet k okamžiku sběru je správný. Kontrola dokumentu nepřepočítává samotný čas. U výsledku evidovat nejbližší začátek či konec použitého období, při jeho dosažení stáhnout výrok a znovu jej ověřit. Totéž při návratu k pozastavenému panelu. Obdobně chránit časová omezení robots. Samostatně testovat snímek před mezí, na mezi, po ní a otevřený panel při přechodu.
+Výpočet k okamžiku sběru je správný. Kontrola dokumentu nepřepočítává samotný čas. U výsledku evidovat nejbližší začátek či konec použitého období, při jeho dosažení stáhnout výrok a znovu jej ověřit. Totéž při návratu k pozastavenému panelu. Totéž se přímo projevilo u expirace pravidel robots v B. Samostatně testovat snímek před mezí, na mezi, po ní a otevřený panel při přechodu.
 
 ## P1 · Zelená navzdory nejasnému omezení indexace
 
 **B, složka a originál.** Přidat `unavailable_after: neurceno` do meta robots a ověřit hlavičky odpovědí 200 bez zákazu. Detail má stav invalid, souhrn přesto `ALLOWED / green`. Platí i pro chybný termín v HTTP. Pouze ve složce jsem přidal dvě fyzická pole X-Robots-Tag. Po `bingbot: noindex` následuje obecný prošlý termín. Po spojení polí prohlížečem AXO vztáhne druhé omezení jen na předchozího robota a vrátí zelenou. Správné je alespoň upozornění na nejasný rozsah. Ověřený prošlý termín a jednoznačný zákaz pro Googlebot jsou červené. Samotné nofollow není zákaz indexace.
 
 [Čtení data](../../src/inspector/seo.js#L25) neoznačí neplatné omezení příznakem restrictive, [rozhodnutí](../../src/inspector/seo.js#L62) právě tento příznak vyžaduje. Dát přednost známému zákazu, u každého nečitelného omezení nebo ztracené hranice pole označit nejistotu a její zdroj. [Vstupy](seo.mjs), [deset ze složky](evidence/seo-b-source.json), [devět z originálu](evidence/seo-b-zip.json). [Novější větev](FOLLOWUP.md) má zde dílčí ověřenou opravu.
+
+**Další projev při otevřeném panelu.** V [původním B](evidence/navigation-b-zip.json) jsem v DOM nastavil bezchybné ISO datum o 15 sekund později, hned zkontroloval hlavičky a čekal. Poté jsem zopakoval ověření aktuálnosti i anonymní GET. Ještě 2 766 ms po mezi byl stav current a barva zelená. Po obnovení byl výsledek červený EXPIRED. [Skript](navigation.mjs) současně prokazuje správnou reakci na změnu base a rozlišení navigační odpovědi a následného HTTP dotazu. Termín musí zneplatnit i výrok odvozený z dosud otevřeného dokumentu, a to i kdyby se jeho obsah neměnil.
 
 ## P1 · Na snímku je obsah přihlášeného uživatele
 

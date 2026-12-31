@@ -112,13 +112,14 @@ done
 export ORIGINAL="$D/pkg/b"
 xvfb-run -a node "$R/seo.mjs" "$D" b
 xvfb-run -a node "$R/seo.mjs" "$D" b source
+xvfb-run -a node "$R/navigation.mjs" "$D" b
 xvfb-run -a node "$R/capture.mjs" "$D" b
 export ORIGINAL="$D/pkg/c"
 xvfb-run -a node "$R/capture.mjs" "$D" c
 xvfb-run -a node "$R/capture.mjs" "$D" c source
 ```
 
-Při reprodukování soukromé barvy vrací capture kód 1. Kontroly cen, relace a SEO ukládají měření včetně nežádoucích výsledků. Samotné dokončení skriptu tedy není produktový PASS. `seo.mjs` dostal po prvním měření jeden případ navíc se dvěma fyzickými hlavičkami. Prvních devět případů je v původním ZIPu, všech deset ve složce. Zdroje jsou vlastní HTML pod lokální řízenou doménou, mapování veškerého provozu na loopback nebo zachycení požadavku před sítí. Syntetická barva rozlišuje privátní odpověď. Do výsledků se z obrazu přenášejí pouze tři čísla RGB.
+Při reprodukování soukromé barvy vrací capture kód 1. Kontroly cen, relace a SEO ukládají měření včetně nežádoucích výsledků. Samotné dokončení skriptu tedy není produktový PASS. `seo.mjs` dostal po prvním měření jeden případ navíc se dvěma fyzickými hlavičkami. U původního ZIPu bylo ověřeno devět případů, ve složce deset včetně přidaného two-fields. Dnešní skript má pro obě varianty všech deset. Zdroje jsou vlastní HTML pod lokální řízenou doménou, mapování veškerého provozu na loopback nebo zachycení požadavku před sítí. Syntetická barva rozlišuje privátní odpověď. Do výsledků se z obrazu přenášejí pouze tři čísla RGB.
 
 **Přizpůsobení starších testů.** [prepare.py](prepare.py) čte původní soubory přes git show z 382215c. Do pracovního prostoru každé revize připravuje dočasné kopie. `contract`, `matrix`, `privacy` a měřicí `perf` zůstaly obsahově beze změny. V common a mv3 se pro každý běh kontroluje správný SHA a jméno archivu, 1.1 vyžaduje navíc signals.js ve zdrojové stránce. U samostatného C se kontroluje existující oprávnění debugger. V native se mění očekávaný manifest, Analyzer 1.4.2, v B také verze rozhraní 1.1, načtení signals.js a účinek explicitního meta noindex z nezjištěného null na false. Skutečné zařazení do indexu zůstává null. Při prvním nastavení jsem omylem vyžadoval signals.js v panelu. Adaptér nyní rozlišuje panel a stránku. Původní neúspěch nastal před kontrolou dat. Kontrola částek `assess` je vyňata z původního skriptu, model se předává jako argument podle skutečné revize. [Rozbor klíče a výsledků](REGRESSIONS.md).
 

@@ -1,0 +1,101 @@
+{
+  "new": {
+    "n": 214,
+    "old": {
+      "raw": 134,
+      "key": 134,
+      "falseMatch": 38,
+      "falseMismatch": 38,
+      "missed": 0,
+      "lost": 0,
+      "missing": 4,
+      "errors": 0
+    },
+    "b": {
+      "raw": 142,
+      "key": 142,
+      "falseMatch": 34,
+      "falseMismatch": 34,
+      "missed": 0,
+      "lost": 0,
+      "missing": 4,
+      "errors": 0
+    },
+    "current18": {
+      "raw": 214,
+      "key": 214,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missed": 0,
+      "lost": 0,
+      "missing": 0,
+      "errors": 0
+    }
+  },
+  "matrix": {
+    "n": 258,
+    "old": {
+      "raw": 230,
+      "key": 234,
+      "falseMatch": 12,
+      "falseMismatch": 12,
+      "missed": 0,
+      "lost": 0,
+      "missing": 0,
+      "errors": 0
+    },
+    "b": {
+      "raw": 254,
+      "key": 258,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missed": 0,
+      "lost": 0,
+      "missing": 0,
+      "errors": 0
+    },
+    "current18": {
+      "raw": 254,
+      "key": 258,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missed": 0,
+      "lost": 0,
+      "missing": 0,
+      "errors": 0
+    }
+  },
+  "extra": {
+    "n": 8,
+    "old": {
+      "raw": 8,
+      "key": 8,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missed": 0,
+      "lost": 0,
+      "missing": 0,
+      "errors": 0
+    },
+    "b": {
+      "raw": 8,
+      "key": 8,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missed": 0,
+      "lost": 0,
+      "missing": 0,
+      "errors": 0
+    },
+    "current18": {
+      "raw": 8,
+      "key": 8,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missed": 0,
+      "lost": 0,
+      "missing": 0,
+      "errors": 0
+    }
+  }
+}
