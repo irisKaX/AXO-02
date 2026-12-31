@@ -4,8 +4,8 @@
   {
    "id": "K00",
    "what": "načtený kód je ten ze zdroje, oprávnění jsou jen activeTab a scripting",
-   "result": "TEST",
-   "error": "browserContext.waitForEvent: Timeout 15000ms exceeded while waiting for event \"page\""
+   "version": "1.2.3-test.1",
+   "result": "PASS"
   },
   {
    "id": "K01",
@@ -153,13 +153,13 @@
     "mala": [
      2,
      3,
-     4,
-     4
+     3,
+     2
     ],
     "velka": [
-     2,
-     2,
      1,
+     1,
+     2,
      2
     ]
    },
@@ -178,7 +178,7 @@
   {
    "id": "K23",
    "what": "konec platnosti uplyne při otevřeném panelu beze změny stránky (#23)",
-   "afterEndMs": 2,
+   "afterEndMs": 1,
    "result": "PASS"
   }
  ],
@@ -200,5 +200,5 @@
   "system": "linux x64",
   "node": "v22.24.0"
  },
- "code": 2
+ "code": 0
 }
