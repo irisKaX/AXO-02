@@ -1,0 +1,1081 @@
+{
+  "a": {
+    "offline": {
+      "commit": "39a78fbd6666709196e73245036b5eef577612f9",
+      "clean": true,
+      "sha256": {
+        "zip": "1018c0c8a4c023235d6e79b674951302295ceb52a62a93665810ee6e0498d877",
+        "collect": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+        "src": "8fc3e418b2938414c3ede86511f93b330d3a443e",
+        "tests": "3d2cfb50174640b7b46524b00475ed0b0bcae9b3"
+      },
+      "zip": "AXO-1.1.7.zip",
+      "node": "v24.22.3",
+      "at": "2026-12-31T15:32:12.102Z",
+      "code": 1,
+      "results": [
+        {
+          "name": "build",
+          "exit": 0,
+          "seconds": 1,
+          "skipLines": 0
+        },
+        {
+          "name": "package",
+          "exit": 0,
+          "seconds": 0,
+          "verifiedZips": [],
+          "skipLines": 0
+        },
+        {
+          "name": "same-zip",
+          "exit": 0,
+          "seconds": 0,
+          "skipLines": 0
+        },
+        {
+          "name": "zip-equals-sources",
+          "exit": 0,
+          "seconds": 378,
+          "python": [
+            44
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "analyzer",
+          "exit": 1,
+          "seconds": 31,
+          "node": [
+            {
+              "tests": 234,
+              "pass": 233,
+              "fail": 1,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0
+            }
+          ],
+          "failedTests": [
+            "adversarial repetitions stay fast"
+          ],
+          "timesOfFailedTestsMs": [
+            1653.588934
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "python-security",
+          "exit": 0,
+          "seconds": 41,
+          "browser": [
+            "N2 PASS"
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "python-dom",
+          "exit": 1,
+          "seconds": 123,
+          "python": [
+            6
+          ],
+          "pythonFailures": [
+            "test_n9_named_fields",
+            "test_n9_named_fields"
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "python-context",
+          "exit": 0,
+          "seconds": 464,
+          "python": [
+            10
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "python-collector",
+          "exit": 0,
+          "seconds": 25,
+          "passLines": 4,
+          "skipLines": 0
+        },
+        {
+          "name": "python-prices",
+          "exit": 0,
+          "seconds": 85,
+          "python": [
+            12
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "python-images",
+          "exit": 0,
+          "seconds": 18,
+          "passLines": 4,
+          "skipLines": 0
+        },
+        {
+          "name": "python-live_guard",
+          "exit": 0,
+          "seconds": 24,
+          "browser": [
+            "N13 PASS",
+            "N13 PASS",
+            "N13 PASS"
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "python-run",
+          "exit": 0,
+          "seconds": 26,
+          "passLines": 1,
+          "skipLines": 0
+        },
+        {
+          "name": "python-compare",
+          "exit": 0,
+          "seconds": 833,
+          "collectorMeasurements": [
+            "table | 1.1.6 | verified 1800 | median 3508.7 ms | p95 6733.1 | IQR 3044.3-5852.0 | min 1660.9 max 6948.6",
+            "table | 1.1.7 | verified 1800 | median 4145.1 ms | p95 7042.0 | IQR 3083.7-6153.4 | min 2193.9 max 7450",
+            "cards | 1.1.6 | verified 2000 | median 5116.0 ms | p95 6806.1 | IQR 3707.8-6150.9 | min 2417.9 max 8100.3",
+            "cards | 1.1.7 | verified 2000 | median 6466.1 ms | p95 8678.5 | IQR 4603.2-7561.1 | min 3301.5 max 8812",
+            "2000 ranges in one paragraph | 1.1.6 | verified 2000 | median 3975.1 ms | p95 9033.7 | IQR 3242.6-6791.9 | min 2524.8 max 10300.2",
+            "2000 ranges in one paragraph | 1.1.7 | verified 2000 | median 3834.4 ms | p95 7154.6 | IQR 2438.0-5221.5 | min 1811.2 max 7494.8",
+            "500 ranges split by markup | 1.1.6 | verified 500 | median 1520.6 ms | p95 2884.8 | IQR 1005.5-2544.4 | min 834.8 max 3042.7",
+            "500 ranges split by markup | 1.1.7 | verified 500 | median 1677.3 ms | p95 3188.5 | IQR 1198.5-2695.2 | min 707.4 max 3199.1"
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "performance",
+          "exit": 0,
+          "seconds": 426,
+          "performance": [
+            {
+              "size": 200,
+              "batch": 1,
+              "version": "1.0.2",
+              "median": 362.58,
+              "p95": 900.15
+            },
+            {
+              "size": 200,
+              "batch": 1,
+              "version": "1.4.2",
+              "median": 677.58,
+              "p95": 1386.98
+            },
+            {
+              "size": 200,
+              "batch": 2,
+              "version": "1.0.2",
+              "median": 441.44,
+              "p95": 1219.33
+            },
+            {
+              "size": 200,
+              "batch": 2,
+              "version": "1.4.2",
+              "median": 561.18,
+              "p95": 1401.17
+            },
+            {
+              "size": 200,
+              "batch": 3,
+              "version": "1.0.2",
+              "median": 453.53,
+              "p95": 675.85
+            },
+            {
+              "size": 200,
+              "batch": 3,
+              "version": "1.4.2",
+              "median": 601.74,
+              "p95": 899.99
+            },
+            {
+              "size": 800,
+              "batch": 1,
+              "version": "1.0.2",
+              "median": 1712.46,
+              "p95": 3517.97
+            },
+            {
+              "size": 800,
+              "batch": 1,
+              "version": "1.4.2",
+              "median": 3235.11,
+              "p95": 5672.16
+            },
+            {
+              "size": 800,
+              "batch": 2,
+              "version": "1.0.2",
+              "median": 1371.45,
+              "p95": 2164.29
+            },
+            {
+              "size": 800,
+              "batch": 2,
+              "version": "1.4.2",
+              "median": 2508.53,
+              "p95": 3271.17
+            },
+            {
+              "size": 800,
+              "batch": 3,
+              "version": "1.0.2",
+              "median": 1494.63,
+              "p95": 2813.01
+            },
+            {
+              "size": 800,
+              "batch": 3,
+              "version": "1.4.2",
+              "median": 1864.18,
+              "p95": 3728.92
+            }
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "native",
+          "exit": 1,
+          "seconds": 49,
+          "runnerCodes": [
+            1
+          ],
+          "browser": [
+            "N0 PASS",
+            "N1 PASS",
+            "N2 PASS",
+            "N3 PRODUCT"
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "reference-offline",
+          "exit": 0,
+          "seconds": 265,
+          "offlineReference": "Běhy: 76, selhání nástroje: 0, falešné shody: 0, falešné chyby: 0, nové chyby: 0, ztracené: 0, doložené změny: 0, opravené: 0",
+          "skipLines": 0
+        }
+      ]
+    },
+    "interface": {
+      "exit": 1,
+      "node": [
+        {
+          "tests": 22,
+          "pass": 21,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ],
+      "failedTests": [
+        "a change nobody has examined yet ends the confirmation at once"
+      ],
+      "timesOfFailedTestsMs": [
+        207.987384
+      ]
+    },
+    "core": {
+      "exit": 1,
+      "runnerCodes": [
+        0,
+        1
+      ],
+      "node": [
+        {
+          "tests": 22,
+          "pass": 22,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ],
+      "browser": [
+        "K00 PASS",
+        "K01 PASS",
+        "K02 PASS",
+        "K03 PASS",
+        "K04 PASS",
+        "K05 PASS",
+        "K06 PASS",
+        "K07 PASS",
+        "K08 PASS",
+        "K09 PASS",
+        "K10 PASS",
+        "K11 PASS",
+        "K12 PASS",
+        "K13 PASS",
+        "K14 PASS",
+        "K15 PASS",
+        "K16 PASS",
+        "K17 PASS",
+        "K18 PASS",
+        "K19 PASS",
+        "K20 PASS",
+        "K21 PASS",
+        "K00 PASS",
+        "K01 PASS",
+        "K02 PASS",
+        "K03 PASS",
+        "K04 PASS",
+        "K05 PASS",
+        "K06 PASS",
+        "K07 PASS",
+        "K08 PASS",
+        "K09 PASS",
+        "K10 PASS",
+        "K11 PASS",
+        "K12 PASS",
+        "K13 PASS",
+        "K14 PASS",
+        "K15 PASS",
+        "K16 PASS",
+        "K17 PASS",
+        "K18 PASS",
+        "K19 PASS",
+        "K20 PRODUCT",
+        "K21 PASS"
+      ],
+      "verifiedZips": [
+        "32cf18e84fdeef75e94c97dae4d68615bb8e1568467ecaaa21eef35234a25173"
+      ]
+    },
+    "interface2": {
+      "exit": 0,
+      "node": [
+        {
+          "tests": 22,
+          "pass": 22,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ]
+    },
+    "dom2": {
+      "exit": 0,
+      "python": [
+        6
+      ]
+    },
+    "chain": {
+      "exit": 1,
+      "node": [
+        {
+          "tests": 234,
+          "pass": 233,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ],
+      "failedTests": [
+        "adversarial repetitions stay fast"
+      ],
+      "timesOfFailedTestsMs": [
+        3981.747106
+      ]
+    },
+    "native2": {
+      "exit": 0,
+      "runnerCodes": [
+        0
+      ],
+      "browser": [
+        "N0 PASS",
+        "N1 PASS",
+        "N2 PASS",
+        "N3 PASS"
+      ]
+    },
+    "unit": {
+      "exit": 1,
+      "node": [
+        {
+          "tests": 234,
+          "pass": 233,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ],
+      "failedTests": [
+        "adversarial repetitions stay fast"
+      ],
+      "timesOfFailedTestsMs": [
+        2567.695154
+      ]
+    },
+    "core2": {
+      "exit": 0,
+      "runnerCodes": [
+        0,
+        0
+      ],
+      "node": [
+        {
+          "tests": 22,
+          "pass": 22,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ],
+      "browser": [
+        "K00 PASS",
+        "K01 PASS",
+        "K02 PASS",
+        "K03 PASS",
+        "K04 PASS",
+        "K05 PASS",
+        "K06 PASS",
+        "K07 PASS",
+        "K08 PASS",
+        "K09 PASS",
+        "K10 PASS",
+        "K11 PASS",
+        "K12 PASS",
+        "K13 PASS",
+        "K14 PASS",
+        "K15 PASS",
+        "K16 PASS",
+        "K17 PASS",
+        "K18 PASS",
+        "K19 PASS",
+        "K20 PASS",
+        "K21 PASS",
+        "K00 PASS",
+        "K01 PASS",
+        "K02 PASS",
+        "K03 PASS",
+        "K04 PASS",
+        "K05 PASS",
+        "K06 PASS",
+        "K07 PASS",
+        "K08 PASS",
+        "K09 PASS",
+        "K10 PASS",
+        "K11 PASS",
+        "K12 PASS",
+        "K13 PASS",
+        "K14 PASS",
+        "K15 PASS",
+        "K16 PASS",
+        "K17 PASS",
+        "K18 PASS",
+        "K19 PASS",
+        "K20 PASS",
+        "K21 PASS"
+      ],
+      "verifiedZips": [
+        "32cf18e84fdeef75e94c97dae4d68615bb8e1568467ecaaa21eef35234a25173"
+      ]
+    }
+  },
+  "b": {
+    "offline": {
+      "commit": "545a6b852cbf5cc62d0b965c59502c59d164f22f",
+      "clean": true,
+      "sha256": {
+        "zip": "1018c0c8a4c023235d6e79b674951302295ceb52a62a93665810ee6e0498d877",
+        "collect": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+        "src": "21db781d4f5eb3b2e3866ddba022c17dc68815c7",
+        "tests": "cc74e03e0a991dec3d6312e353f21dca6a74bdcc"
+      },
+      "zip": "AXO-1.1.7.zip",
+      "node": "v24.22.3",
+      "at": "2026-12-31T15:32:57.131Z",
+      "code": 1,
+      "results": [
+        {
+          "name": "build",
+          "exit": 0,
+          "seconds": 1,
+          "skipLines": 0
+        },
+        {
+          "name": "package",
+          "exit": 0,
+          "seconds": 0,
+          "verifiedZips": [],
+          "skipLines": 0
+        },
+        {
+          "name": "same-zip",
+          "exit": 0,
+          "seconds": 0,
+          "skipLines": 0
+        },
+        {
+          "name": "zip-equals-sources",
+          "exit": 0,
+          "seconds": 371,
+          "python": [
+            44
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "analyzer",
+          "exit": 1,
+          "seconds": 33,
+          "node": [
+            {
+              "tests": 234,
+              "pass": 233,
+              "fail": 1,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0
+            }
+          ],
+          "failedTests": [
+            "adversarial repetitions stay fast"
+          ],
+          "timesOfFailedTestsMs": [
+            1752.004591
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "python-security",
+          "exit": 0,
+          "seconds": 35,
+          "browser": [
+            "N2 PASS"
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "python-dom",
+          "exit": 0,
+          "seconds": 114,
+          "python": [
+            6
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "python-context",
+          "exit": 0,
+          "seconds": 461,
+          "python": [
+            10
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "python-collector",
+          "exit": 0,
+          "seconds": 20,
+          "passLines": 4,
+          "skipLines": 0
+        },
+        {
+          "name": "python-prices",
+          "exit": 0,
+          "seconds": 83,
+          "python": [
+            12
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "python-images",
+          "exit": 0,
+          "seconds": 25,
+          "passLines": 4,
+          "skipLines": 0
+        },
+        {
+          "name": "python-live_guard",
+          "exit": 0,
+          "seconds": 27,
+          "browser": [
+            "N13 PASS",
+            "N13 PASS",
+            "N13 PASS"
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "python-run",
+          "exit": 0,
+          "seconds": 22,
+          "passLines": 1,
+          "skipLines": 0
+        },
+        {
+          "name": "python-compare",
+          "exit": 0,
+          "seconds": 875,
+          "collectorMeasurements": [
+            "table | 1.1.6 | verified 1800 | median 3743.1 ms | p95 7240.0 | IQR 2456.1-5368.2 | min 1747.1 max 7340",
+            "table | 1.1.7 | verified 1800 | median 4524.0 ms | p95 7761.7 | IQR 3081.9-6776.9 | min 1828.1 max 8591.3",
+            "cards | 1.1.6 | verified 2000 | median 5558.5 ms | p95 7341.8 | IQR 3928.1-6867.0 | min 2258.9 max 8684.7",
+            "cards | 1.1.7 | verified 2000 | median 6102.4 ms | p95 8222.6 | IQR 5474.8-6774.6 | min 4508.3 max 9349.1",
+            "2000 ranges in one paragraph | 1.1.6 | verified 2000 | median 4453.5 ms | p95 7265.3 | IQR 3842.0-6457.4 | min 2352.1 max 7482.9",
+            "2000 ranges in one paragraph | 1.1.7 | verified 2000 | median 4966.4 ms | p95 8687.8 | IQR 3149.5-7345.0 | min 2025.5 max 8743.2",
+            "500 ranges split by markup | 1.1.6 | verified 500 | median 1950.2 ms | p95 3320.3 | IQR 1444.4-2451.7 | min 663.8 max 3585.3",
+            "500 ranges split by markup | 1.1.7 | verified 500 | median 2173.1 ms | p95 3640.6 | IQR 1472.9-2686.3 | min 780.8 max 3844.5"
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "performance",
+          "exit": 0,
+          "seconds": 418,
+          "performance": [
+            {
+              "size": 200,
+              "batch": 1,
+              "version": "1.0.2",
+              "median": 347.59,
+              "p95": 734.81
+            },
+            {
+              "size": 200,
+              "batch": 1,
+              "version": "1.4.2",
+              "median": 667.42,
+              "p95": 1157.34
+            },
+            {
+              "size": 200,
+              "batch": 2,
+              "version": "1.0.2",
+              "median": 307.48,
+              "p95": 697.59
+            },
+            {
+              "size": 200,
+              "batch": 2,
+              "version": "1.4.2",
+              "median": 411.14,
+              "p95": 1192.17
+            },
+            {
+              "size": 200,
+              "batch": 3,
+              "version": "1.0.2",
+              "median": 318.59,
+              "p95": 484.64
+            },
+            {
+              "size": 200,
+              "batch": 3,
+              "version": "1.4.2",
+              "median": 486.98,
+              "p95": 1009.87
+            },
+            {
+              "size": 800,
+              "batch": 1,
+              "version": "1.0.2",
+              "median": 1507.51,
+              "p95": 3180.76
+            },
+            {
+              "size": 800,
+              "batch": 1,
+              "version": "1.4.2",
+              "median": 2989.24,
+              "p95": 5043.77
+            },
+            {
+              "size": 800,
+              "batch": 2,
+              "version": "1.0.2",
+              "median": 1579.31,
+              "p95": 2194.36
+            },
+            {
+              "size": 800,
+              "batch": 2,
+              "version": "1.4.2",
+              "median": 2398.13,
+              "p95": 4310.3
+            },
+            {
+              "size": 800,
+              "batch": 3,
+              "version": "1.0.2",
+              "median": 1428.72,
+              "p95": 3273.84
+            },
+            {
+              "size": 800,
+              "batch": 3,
+              "version": "1.4.2",
+              "median": 2470.8,
+              "p95": 3745.67
+            }
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "native",
+          "exit": 0,
+          "seconds": 54,
+          "runnerCodes": [
+            0
+          ],
+          "browser": [
+            "N0 PASS",
+            "N1 PASS",
+            "N2 PASS",
+            "N3 PASS"
+          ],
+          "skipLines": 0
+        },
+        {
+          "name": "reference-offline",
+          "exit": 0,
+          "seconds": 295,
+          "offlineReference": "Běhy: 76, selhání nástroje: 0, falešné shody: 0, falešné chyby: 0, nové chyby: 0, ztracené: 0, doložené změny: 0, opravené: 0",
+          "skipLines": 0
+        }
+      ]
+    },
+    "interface": {
+      "exit": 0,
+      "node": [
+        {
+          "tests": 96,
+          "pass": 96,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ]
+    },
+    "core": {
+      "exit": 1,
+      "runnerCodes": [
+        1
+      ],
+      "node": [
+        {
+          "tests": 96,
+          "pass": 96,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ],
+      "browser": [
+        "K00 PASS",
+        "K01 PASS",
+        "K02 PASS",
+        "K03 PASS",
+        "K04 PASS",
+        "K05 PASS",
+        "K06 PASS",
+        "K07 PASS",
+        "K08 PASS",
+        "K09 PASS",
+        "K10 PASS",
+        "K11 PASS",
+        "K12 PASS",
+        "K13 PASS",
+        "K14 PASS",
+        "K15 PASS",
+        "K16 PASS",
+        "K17 PASS",
+        "K18 PASS",
+        "K19 PASS",
+        "K20 PRODUCT",
+        "K21 PASS"
+      ],
+      "verifiedZips": [
+        "e419f09c30d4e6faccbb05386ad81de41864ae6a73aa5bbf5989927ebcc16429",
+        "1c47b3d174f463dd1cff1ddd1c8bdc72e00c4fcb90732de152cdc561e25851b9"
+      ]
+    },
+    "chain": {
+      "exit": 1,
+      "node": [
+        {
+          "tests": 234,
+          "pass": 233,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ],
+      "failedTests": [
+        "adversarial repetitions stay fast"
+      ],
+      "timesOfFailedTestsMs": [
+        2098.635545
+      ]
+    },
+    "collector": {
+      "exit": 0,
+      "python": [
+        44
+      ]
+    },
+    "reference": {
+      "exit": 0,
+      "node": [
+        {
+          "tests": 120,
+          "pass": 120,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ]
+    },
+    "check": {
+      "exit": 0,
+      "unchangedUnproven": 3,
+      "confirmedEnds": 4,
+      "totals": [
+        [
+          "32",
+          "60",
+          "32",
+          "68"
+        ],
+        [
+          "56",
+          "60",
+          "56",
+          "56"
+        ],
+        [
+          "56",
+          "60",
+          "56",
+          "56"
+        ],
+        [
+          "56",
+          "60",
+          "56",
+          "56"
+        ],
+        [
+          "56",
+          "60",
+          "56",
+          "56"
+        ]
+      ]
+    },
+    "13": {
+      "exit": 1,
+      "node": [
+        {
+          "tests": 279,
+          "pass": 277,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ],
+      "failedTests": [
+        "06 two reads of one context around the animation: 108 against 110",
+        "06 a pause of the component at 58 decides nothing, the end does"
+      ],
+      "timesOfFailedTestsMs": [
+        4725.876611,
+        5854.93047
+      ],
+      "acceptanceOK": 34
+    },
+    "14": {
+      "exit": 0,
+      "node": [
+        {
+          "tests": 243,
+          "pass": 243,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ]
+    },
+    "17": {
+      "exit": null
+    },
+    "unit": {
+      "exit": 1,
+      "node": [
+        {
+          "tests": 234,
+          "pass": 233,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ],
+      "failedTests": [
+        "adversarial repetitions stay fast"
+      ],
+      "timesOfFailedTestsMs": [
+        1881.633163
+      ]
+    },
+    "core2": {
+      "exit": 5,
+      "xvfbCleanupError": true,
+      "runnerCodes": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "node": [
+        {
+          "tests": 96,
+          "pass": 96,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ],
+      "browser": [
+        "K00 PASS",
+        "K01 PASS",
+        "K02 PASS",
+        "K03 PASS",
+        "K04 PASS",
+        "K05 PASS",
+        "K06 PASS",
+        "K07 PASS",
+        "K08 PASS",
+        "K09 PASS",
+        "K10 PASS",
+        "K11 PASS",
+        "K12 PASS",
+        "K13 PASS",
+        "K14 PASS",
+        "K15 PASS",
+        "K16 PASS",
+        "K17 PASS",
+        "K18 PASS",
+        "K19 PASS",
+        "K20 PASS",
+        "K21 PASS",
+        "K00 PASS",
+        "K01 PASS",
+        "K02 PASS",
+        "K03 PASS",
+        "K04 PASS",
+        "K05 PASS",
+        "K06 PASS",
+        "K07 PASS",
+        "K08 PASS",
+        "K09 PASS",
+        "K10 PASS",
+        "K11 PASS",
+        "K12 PASS",
+        "K13 PASS",
+        "K14 PASS",
+        "K15 PASS",
+        "K16 PASS",
+        "K17 PASS",
+        "K18 PASS",
+        "K19 PASS",
+        "K20 PASS",
+        "K21 PASS",
+        "N00 PASS",
+        "N01 PASS",
+        "N02 PASS",
+        "N03 PASS",
+        "N04 PASS",
+        "N05 PASS",
+        "N09 PASS",
+        "N06 PASS",
+        "N07 PASS",
+        "N08 PASS",
+        "N00 PASS",
+        "N01 PASS",
+        "N02 PASS",
+        "N03 PASS",
+        "N04 PASS",
+        "N05 PASS",
+        "N09 PASS",
+        "N06 PASS",
+        "N07 PASS",
+        "P01 PASS",
+        "P02 PASS",
+        "P03 PASS",
+        "P04 PASS",
+        "P05 PASS",
+        "P13 PASS",
+        "P06 PASS",
+        "P07 PASS",
+        "P08 PASS",
+        "P09 PRODUCT",
+        "P10 PASS",
+        "P11 PASS",
+        "P12 PASS"
+      ],
+      "verifiedZips": [
+        "e419f09c30d4e6faccbb05386ad81de41864ae6a73aa5bbf5989927ebcc16429",
+        "1c47b3d174f463dd1cff1ddd1c8bdc72e00c4fcb90732de152cdc561e25851b9"
+      ]
+    },
+    "counters2": {
+      "exit": null
+    }
+  },
+  "P09": [
+    {
+      "exit": 0,
+      "runnerCodes": [
+        0
+      ],
+      "browser": [
+        "P09 PASS"
+      ]
+    },
+    {
+      "exit": 0,
+      "runnerCodes": [
+        0
+      ],
+      "browser": [
+        "P09 PASS"
+      ]
+    },
+    {
+      "exit": 0,
+      "runnerCodes": [
+        0
+      ],
+      "browser": [
+        "P09 PASS"
+      ]
+    }
+  ]
+}

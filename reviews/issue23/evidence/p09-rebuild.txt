@@ -1,0 +1,3 @@
+PRODUCT     P09 uživatel přejde jinam a má zvětšený web: fokus ani zoom se nezmění, snímek má přesnou šířku (15440 ms): fokus a zoom: ["visible",1200,1] místo ["visible",800,1.5]
+kód 1
+xvfb-run: error: problem while cleaning up temporary directory
