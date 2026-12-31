@@ -4,15 +4,15 @@
   {
    "id": "K00",
    "what": "načtený kód je ten ze zdroje, oprávnění jsou jen activeTab a scripting",
-   "version": "1.2.2-test.1",
-   "result": "PASS"
+   "result": "TEST",
+   "error": "browserContext.waitForEvent: Timeout 15000ms exceeded while waiting for event \"page\""
   },
   {
    "id": "K01",
    "what": "ikona → karta → sběr → analýza → výsledek, rozdíl 317 a 324 i s důkazem, shoda, neověřeno",
    "versions": {
     "collector": "1.1.7",
-    "analyzer": "1.4.2",
+    "analyzer": "1.4.3",
     "output": "1.0",
     "ruleset": "1.0",
     "policy": "1.0"
@@ -151,16 +151,16 @@
    "what": "po změně ceny přestane být výsledek aktuální hned, i na velké stránce (#19 S2)",
    "times": {
     "mala": [
-     1,
      2,
-     2,
-     2
+     3,
+     4,
+     4
     ],
     "velka": [
-     3,
+     2,
+     2,
      1,
-     1,
-     1
+     2
     ]
    },
    "result": "PASS"
@@ -169,16 +169,27 @@
    "id": "K21",
    "what": "shoda s daty a rozdíl s FAQ ukážou každý svou částku (#19 UI1)",
    "result": "PASS"
+  },
+  {
+   "id": "K22",
+   "what": "prohozená viditelnost dvou cen beze změny textu (#23)",
+   "result": "PASS"
+  },
+  {
+   "id": "K23",
+   "what": "konec platnosti uplyne při otevřeném panelu beze změny stránky (#23)",
+   "afterEndMs": 2,
+   "result": "PASS"
   }
  ],
  "files": {
   "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
   "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
   "index.html": "677338b6e25373668eb43736aa918eea6cdb53186699e8374c065cb6b3e52ecc",
-  "inspector.js": "f2b6ba6072437ed27e4ce51601a3343f9dee7dddd3186d55c8a3a4c4e8933f9f",
-  "manifest.json": "dea185604142de2c983f2195c892f03a38c14b8cfee10221e9982d9788f83dcc",
+  "inspector.js": "bf69fb444e6a0e8601f4030a5780516c15612428920f81d0bd1212593975c020",
+  "manifest.json": "a8e20f0e0fecae2d2bb334e90dd625d8728d44f6f6e327d0f8ac1619f6440a27",
   "ui.js": "bcec69e862b80809a3e86b76bac3fe1be6f26c85256408baedf28a4ad40606a9",
-  "watch.js": "d52f9d075850c0d28f5a4b0c67985d41a47c9a1eaaf6432750d4e51ec7192b6c",
+  "watch.js": "d1446fcc393857003e7acde14b57e316fbfebbe0b722d85c4c76b5ab60ee6be9",
   "worker.js": "035dde5a2cc3f734e9f0af99dedfbeac095bd9c12892c0b59aa27b452885e1a7"
  },
  "environment": {
@@ -189,5 +200,5 @@
   "system": "linux x64",
   "node": "v22.24.0"
  },
- "code": 0
+ "code": 2
 }
