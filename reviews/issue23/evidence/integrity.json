@@ -15,10 +15,10 @@
     },
     "manifest": {
       "manifest_version": 3,
-      "name": "AXO \u00b7 Page Inspector (testovac\u00ed j\u00e1dro)",
+      "name": "AXO · Page Inspector (testovací jádro)",
       "version": "1.2.2",
       "version_name": "1.2.2-test.1",
-      "description": "Testovac\u00ed sestaven\u00ed nov\u00e9ho j\u00e1dra AXO. Str\u00e1nku www.o2.cz kontroluje jen v tomto prohl\u00ed\u017ee\u010di.",
+      "description": "Testovací sestavení nového jádra AXO. Stránku www.o2.cz kontroluje jen v tomto prohlížeči.",
       "minimum_chrome_version": "116",
       "permissions": [
         "activeTab",
@@ -28,7 +28,7 @@
         "service_worker": "worker.js"
       },
       "action": {
-        "default_title": "Analyzovat str\u00e1nku v AXO"
+        "default_title": "Analyzovat stránku v AXO"
       }
     },
     "buildTreeZip": "32cf18e84fdeef75e94c97dae4d68615bb8e1568467ecaaa21eef35234a25173"
@@ -50,10 +50,10 @@
     },
     "manifest": {
       "manifest_version": 3,
-      "name": "AXO \u00b7 Page Inspector (testovac\u00ed j\u00e1dro)",
+      "name": "AXO · Page Inspector (testovací jádro)",
       "version": "1.3.1",
       "version_name": "1.3.1-test.1",
-      "description": "Testovac\u00ed sestaven\u00ed nov\u00e9ho j\u00e1dra AXO. Str\u00e1nku www.o2.cz kontroluje jen v tomto prohl\u00ed\u017ee\u010di.",
+      "description": "Testovací sestavení nového jádra AXO. Stránku www.o2.cz kontroluje jen v tomto prohlížeči.",
       "minimum_chrome_version": "116",
       "permissions": [
         "activeTab",
@@ -63,7 +63,7 @@
         "service_worker": "worker.js"
       },
       "action": {
-        "default_title": "Analyzovat str\u00e1nku v AXO"
+        "default_title": "Analyzovat stránku v AXO"
       }
     },
     "buildTreeZip": "e419f09c30d4e6faccbb05386ad81de41864ae6a73aa5bbf5989927ebcc16429"
@@ -85,10 +85,10 @@
     },
     "manifest": {
       "manifest_version": 3,
-      "name": "AXO \u00b7 Page Inspector (testovac\u00ed j\u00e1dro se sn\u00edmky)",
+      "name": "AXO · Page Inspector (testovací jádro se snímky)",
       "version": "1.3.1",
       "version_name": "1.3.1-test.1-snimky",
-      "description": "Testovac\u00ed sestaven\u00ed AXO se sn\u00edmky str\u00e1nky. Nav\u00edc pou\u017e\u00edv\u00e1 opr\u00e1vn\u011bn\u00ed debugger, jen pro vlastn\u00ed do\u010dasnou kartu.",
+      "description": "Testovací sestavení AXO se snímky stránky. Navíc používá oprávnění debugger, jen pro vlastní dočasnou kartu.",
       "minimum_chrome_version": "116",
       "permissions": [
         "activeTab",
@@ -99,7 +99,7 @@
         "service_worker": "worker.js"
       },
       "action": {
-        "default_title": "Analyzovat str\u00e1nku v AXO"
+        "default_title": "Analyzovat stránku v AXO"
       }
     },
     "buildTreeZip": "1c47b3d174f463dd1cff1ddd1c8bdc72e00c4fcb90732de152cdc561e25851b9"

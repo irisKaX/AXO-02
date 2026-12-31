@@ -1,0 +1,277 @@
+{
+  "examples": [
+    [
+      "done.json",
+      "done",
+      "current",
+      true
+    ],
+    [
+      "empty.json",
+      "empty",
+      "current",
+      true
+    ],
+    [
+      "error.json",
+      "error",
+      "none",
+      false
+    ],
+    [
+      "idle.json",
+      "idle",
+      "none",
+      false
+    ],
+    [
+      "loading.json",
+      "loading",
+      "none",
+      false
+    ],
+    [
+      "partial.json",
+      "partial",
+      "current",
+      true
+    ],
+    [
+      "stale-content.json",
+      "stale",
+      "outdated",
+      true
+    ],
+    [
+      "stale-document.json",
+      "stale",
+      "none",
+      false
+    ],
+    [
+      "unavailable-closed.json",
+      "unavailable",
+      "none",
+      false
+    ],
+    [
+      "unavailable-page.json",
+      "unavailable",
+      "none",
+      false
+    ],
+    [
+      "unavailable-permission.json",
+      "unavailable",
+      "none",
+      false
+    ],
+    [
+      "unconfirmed.json",
+      "done",
+      "unconfirmed",
+      true
+    ]
+  ],
+  "checks": {
+    "snapshot": {
+      "accepted": false,
+      "code": "INCONSISTENT_RESULT"
+    },
+    "document": {
+      "accepted": false,
+      "code": "INCONSISTENT_RESULT"
+    },
+    "time": {
+      "accepted": false,
+      "code": "INCONSISTENT_RESULT"
+    },
+    "collector": {
+      "accepted": false,
+      "code": "INCONSISTENT_RESULT"
+    },
+    "output": {
+      "accepted": false,
+      "code": "UNSUPPORTED_REPORT"
+    },
+    "orphan": {
+      "accepted": false,
+      "code": "INCONSISTENT_RESULT"
+    },
+    "analyzer": {
+      "accepted": false,
+      "code": "UNSUPPORTED_REPORT"
+    },
+    "foreignAmount": {
+      "accepted": false,
+      "code": "INCONSISTENT_RESULT"
+    },
+    "foreignProof": {
+      "accepted": false,
+      "code": "INCONSISTENT_RESULT"
+    },
+    "foreignResult": {
+      "accepted": false,
+      "code": "INCONSISTENT_RESULT"
+    },
+    "missingOffer": {
+      "accepted": false,
+      "code": "INCONSISTENT_RESULT"
+    },
+    "duplicateId": {
+      "accepted": false,
+      "code": "INCONSISTENT_RESULT"
+    },
+    "sectionOrphan": {
+      "accepted": false,
+      "code": "INCONSISTENT_RESULT"
+    },
+    "linkOmitted": {
+      "accepted": false,
+      "code": "INCONSISTENT_RESULT"
+    }
+  },
+  "simulated": {
+    "states": [
+      {
+        "id": 0,
+        "sequence": 0,
+        "status": "idle",
+        "display": "none",
+        "reason": null,
+        "data": null,
+        "source": null
+      },
+      {
+        "id": 1,
+        "sequence": 1,
+        "status": "loading",
+        "display": "none",
+        "reason": null,
+        "data": null,
+        "source": null
+      },
+      {
+        "id": 2,
+        "sequence": 2,
+        "status": "loading",
+        "display": "none",
+        "reason": null,
+        "data": null,
+        "source": null
+      },
+      {
+        "id": 2,
+        "sequence": 3,
+        "status": "done",
+        "display": "unconfirmed",
+        "reason": "CHECKING",
+        "data": "Aktuální obsah",
+        "source": "Aktuální obsah"
+      },
+      {
+        "id": 2,
+        "sequence": 4,
+        "status": "done",
+        "display": "current",
+        "reason": null,
+        "data": "Aktuální obsah",
+        "source": "Aktuální obsah"
+      },
+      {
+        "id": 3,
+        "sequence": 5,
+        "status": "loading",
+        "display": "none",
+        "reason": null,
+        "data": null,
+        "source": "Aktuální obsah"
+      },
+      {
+        "id": 3,
+        "sequence": 6,
+        "status": "done",
+        "display": "unconfirmed",
+        "reason": "CHECKING",
+        "data": "Tarify Alfa",
+        "source": "Tarify Alfa"
+      },
+      {
+        "id": 3,
+        "sequence": 7,
+        "status": "done",
+        "display": "current",
+        "reason": null,
+        "data": "Tarify Alfa",
+        "source": "Tarify Alfa"
+      },
+      {
+        "id": 3,
+        "sequence": 8,
+        "status": "done",
+        "display": "unconfirmed",
+        "reason": "PERMISSION_LOST",
+        "data": "Tarify Alfa",
+        "source": "Tarify Alfa"
+      },
+      {
+        "id": 4,
+        "sequence": 9,
+        "status": "loading",
+        "display": "none",
+        "reason": null,
+        "data": null,
+        "source": "Tarify Alfa"
+      },
+      {
+        "id": 5,
+        "sequence": 10,
+        "status": "unavailable",
+        "display": "none",
+        "reason": "PERMISSION_REQUIRED",
+        "data": null,
+        "source": "Tarify Alfa"
+      },
+      {
+        "id": 6,
+        "sequence": 11,
+        "status": "loading",
+        "display": "none",
+        "reason": null,
+        "data": null,
+        "source": "Tarify Alfa"
+      },
+      {
+        "id": 6,
+        "sequence": 12,
+        "status": "error",
+        "display": "none",
+        "reason": "COLLECTION_FAILED",
+        "data": null,
+        "source": "Tarify Alfa"
+      },
+      {
+        "id": 7,
+        "sequence": 13,
+        "status": "loading",
+        "display": "none",
+        "reason": null,
+        "data": null,
+        "source": "Tarify Alfa"
+      },
+      {
+        "id": 8,
+        "sequence": 14,
+        "status": "unavailable",
+        "display": "none",
+        "reason": "TAB_CLOSED",
+        "data": null,
+        "source": "Tarify Alfa"
+      }
+    ],
+    "revoked": "unconfirmed",
+    "afterLateSame": "unconfirmed",
+    "lateDiscarded": true,
+    "errors": []
+  }
+}

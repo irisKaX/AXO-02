@@ -1,0 +1,96 @@
+{
+  "source": {
+    "split": {
+      "hits": [],
+      "redacted": true,
+      "retained": true
+    },
+    "meta": {
+      "hits": [],
+      "redacted": true,
+      "retained": true
+    },
+    "ld": {
+      "hits": [],
+      "redacted": true,
+      "retained": true
+    },
+    "hidden": {
+      "hits": [],
+      "redacted": true,
+      "retained": true
+    },
+    "control": {
+      "hits": [],
+      "redacted": false,
+      "retained": true
+    },
+    "login": {
+      "hits": [],
+      "redacted": true,
+      "retained": true
+    },
+    "alt": {
+      "hits": [],
+      "redacted": true,
+      "retained": true
+    },
+    "aria": {
+      "hits": [],
+      "redacted": true,
+      "retained": true
+    },
+    "instructions": {
+      "hits": [],
+      "redacted": false,
+      "retained": true
+    }
+  },
+  "zip": {
+    "split": {
+      "hits": [],
+      "redacted": true,
+      "retained": true
+    },
+    "meta": {
+      "hits": [],
+      "redacted": true,
+      "retained": true
+    },
+    "ld": {
+      "hits": [],
+      "redacted": true,
+      "retained": true
+    },
+    "hidden": {
+      "hits": [],
+      "redacted": true,
+      "retained": true
+    },
+    "control": {
+      "hits": [],
+      "redacted": false,
+      "retained": true
+    },
+    "login": {
+      "hits": [],
+      "redacted": true,
+      "retained": true
+    },
+    "alt": {
+      "hits": [],
+      "redacted": true,
+      "retained": true
+    },
+    "aria": {
+      "hits": [],
+      "redacted": true,
+      "retained": true
+    },
+    "instructions": {
+      "hits": [],
+      "redacted": false,
+      "retained": true
+    }
+  }
+}

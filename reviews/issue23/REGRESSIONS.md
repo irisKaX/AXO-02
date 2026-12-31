@@ -1,0 +1,37 @@
+# Osm původních nálezů a nezávislé cenové zkoušky
+
+Výchozí [reprodukce #19](https://github.com/irisKaX/AXO-02/blob/382215cce5f5d4135c5e36e7158f53ffd65fad0e/reviews/issue19/FINDINGS.md), [původní očekávání](https://github.com/irisKaX/AXO-02/blob/382215cce5f5d4135c5e36e7158f53ffd65fad0e/reviews/issue19/EXPECTATIONS.md) a [doplněk ke čtyřem sporným případům](https://github.com/irisKaX/AXO-02/blob/382215cce5f5d4135c5e36e7158f53ffd65fad0e/reviews/issue19/ADDENDUM.md). Před první zkouškou #23 jsem zapsal [plán a nová očekávání](PLAN.md).
+
+A je [#18 39a78fb](https://github.com/irisKaX/AXO-02/tree/39a78fbd6666709196e73245036b5eef577612f9), B je [#21 545a6b8](https://github.com/irisKaX/AXO-02/tree/545a6b852cbf5cc62d0b965c59502c59d164f22f). Závěr ve sloupcích platí pro **přesnou reprodukci**. Volnější, uživatelsky podstatnější otázku řeší pravý sloupec a [závěrečný verdikt](README.md).
+
+| #19 a původní problém | A | B | Nové pozorování na obou připnutých verzích |
+|---|---|---|---|
+| A1. Severka 683 samostatně s DPH, kód, ISIC, vyloučené prodejny nebo kód za cenou ve FAQ proti 683 / 691. Dříve 10 falešných shod a 10 rozporů. | PASS | PASS | Všech 20 nyní bez verdiktu. Širší ochrana podmínek **FAIL** při záměně strany nebo oddělení věty. |
+| A2. „Od 14. 7. 2027 nebude tato cena platná.“ Dříve ve 12 hodin dvě shody a dva rozpory s neplatnou nabídkou. | PASS | PASS | Všechny čtyři bez verdiktu. **FAIL** pro některé varianty popření přímo na kartě a pro přechod času v otevřeném panelu. |
+| S1. Přepsat jen cenu 691 → 735 uvnitř JSON-LD s parametrem charset. Dále změnit čas, popisek, roli. Původně se i po kontrole drželo current. | PASS | PASS | Devět z devíti editací v každé ze čtyř kombinací verze a původu balíčku došlo k outdated. Nový sběr načetl změnu. K19 přidal 15 druhů změn na každý běh. **FAIL** při přepnutí přes průhlednost. |
+| S2. Ihned po potvrzení změnit 317 → 318 na Alfě. Původní první odvolání po 961,8 a 974,2 ms. | PASS | PASS | Stejné dva rychlé zápisy nyní 1,4 a 0,4 ms v A, 2,3 a 0,6 ms v B. I u většího obsahu je nutné měřit první ztrátu jistoty a teprve poté dokončení kontroly. |
+| S3. Po odnětí přístupu odpovědět přes starý port zprávou same. Dříve unconfirmed → current. | PASS | PASS | Stav zůstal unconfirmed. Při dalším pokusu PERMISSION_REQUIRED bez dat. Pozdní zpráva byla vložena na řízeném rozhraní Chrome. Skutečné odepření u druhé karty se zkoušelo zvlášť v prohlížeči. |
+| I1. Změnit částku, důkaz, výsledek nebo vazbu při jinak platném tvaru. Některé záměny dříve prošly. | PASS | PASS | 14/14 odmítnutých vstupů v každé verzi včetně cizí částky, důkazu, chybějící nabídky a duplicitního ID. 12/12 a 17/17 platných příkladů. |
+| UI1. Karta 683, deklarace 683, FAQ 691. Dříve byl u rozdílu vysvětlující pár 683 a 683. | PASS | PASS | Na skutečném panelu v obou podobách obou verzí jsou vidět 683 → data 683 PASS a FAQ 691 FAIL. Dvě různá ID výsledků. Samostatný případ 683 proti 691 v JSON-LD vede na `/offers/0/price`. |
+| T1. V historii byly dohledatelné jen dvě změny původních očekávání, dokumentace mluvila i o třetí. | PASS | PASS | [Porovnání historie](https://github.com/irisKaX/AXO-02/compare/6a4a873...8daf9a5) po odlišení nově přidaných řádků skutečně mění jen hodinu bez zóny uprostřed intervalu a jiný produkt uvnitř téže nabídky. [Opravené vysvětlení](../../ANALYZER-1.4.1.md) souhlasí. |
+
+**Přímé stopy.** [A kontrakt](evidence/a-contract.json), [B kontrakt](evidence/b-contract.json), [A složka](evidence/a-native-source.json), [A ZIP](evidence/a-native-zip.json), [B složka](evidence/b-native-source.json), [B ZIP](evidence/b-native-zip.json), [A K00–K21](evidence/a-K.json), [B K00–K21](evidence/b-K.json), [měření změn a odezvy](FIELD.md). Čtení panelu v původním testu #19 zachycuje přímo předaný model a stav přes nezastavující diagnostické body. Filtr ani změna sekce nevyvolaly další analýzu.
+
+## Zachování klíče a oddělení příčin
+
+- [Generátor](prices.mjs) přebírá vstupy a párovací kontroly z připnutého #19. Každý starý řádek musí před výpočtem souhlasit ve všech sedmi polích (rozvržení, ID, dvě částky, zdroj, čas, očekávání). Při neshodě test skončí. Každý běh 1.4.1 z [237e767](https://github.com/irisKaX/AXO-02/tree/237e7672df1552c5ea138b19d565a223e3c56520) i oba běhy 1.4.2 dostanou identickou serializaci čerstvého snímku. Collector je ve třech sestaveních bajtově totožný. Pro časovou zkoušku se ve vstupu mění jen čas snímku. Každý report čte příslušný model daného stromu. Verze se nepřepisují.
+- [Původních 258](evidence/prices-matrix.json) má sloupec `want` beze změny. Výsledek podle něj je 230/258 v čerstvě přepočtené 1.4.1 a 254/258 v obou 1.4.2. Dvě ceny × dvě šířky k 15. 7. 2027 ve 12 hodin v Praze dávají čtyři řádky `conflict-683/691`. Začátek Offer je 14. 7. v 09:17 +02, začátek jeho UnitPriceSpecification ve 13:43 +02. Obě omezení mohou platit současně. Ve 12 hodin 14. 7. platí teprve první, takže neporovnat. Druhý den platí obě. Samostatný sloupec `key` zde připouští shodu 683 a neshodu 691.
+- Při tomto výkladu vychází 234/258 → 258/258 v A i B, z toho 56 shod, 64 rozporů a 138 případů bez výroku. Z původně správných výsledků nezmizel žádný. [Osm doplňků](evidence/prices-extra.json) s dvojím počátkem nad **jednou** nabídkou dává 8/8 ve všech třech verzích. Rozporná tvrzení se nesrovnala, různé zápisy stejného okamžiku ano.
+- Čas v Praze 1. 2. 2027 00:00 odpovídá 31. 1. 23:00 UTC. Například `oneplay-announcement-fold` jednu ms před mezí zachovává 199 Kč, 249 je ANNOUNCED_PRICE a vztah neověřený. Na mezi i jednu ms po ní zůstává na viditelné kartě 199, proti platným 249 už jde o rozdíl +50 Kč. Při současné změně obou cen je shoda. Totéž pro otevřenou odpověď. Celkem 28 původních kontrol Oneplay a 24 nových s číselným datem. Vedle toho jsou v nové sadě oba výskyty 02:30 při podzimním návratu času a jarní přechod. Samostatný běh skutečného panelu bez změny systémového času odhalil problém se zastaráváním.
+- [Nových 214 řádků](evidence/prices-new.json) je zvláštní cílená zátěžová sada včetně dvou šířek, částek a více časů, nikoli odhad četnosti chyb na O₂. A i B vracejí stejné výsledky, **142 správných** podle mechanického klíče, 34 falešných shod, 34 falešných rozdílů, u čtyř se nenašla aktuální položka. Všech 30 plánovaných shod i 30 rozporů zůstalo, v 82 případech správně chybí rozhodnutí. Žádná nová ztráta vůči 1.4.1, kde bylo v této nové sadě správně 134. U rozhodnutých cen nebyla nalezena chyba ve dvojici čísel, znaménku rozdílu, odkazech na důkazy ani převodu do modelu. Problém nastává už při rozhodnutí, zda je vůbec dovoleno obě částky srovnat.
+
+### Které případy selhaly
+
+| Řádky v nové sadě | Počet | Pozorování |
+|---|---:|---|
+| `card-label`, `card-above`, `card-after` pro kód, ISIC a podmínku nákupu tabletu | 36 | Srovnání omezené a neomezené sazby. |
+| `card-above-neg` a `card-after-neg` | 8 | Popření platnosti mimo vlastní text cenového štítku se při srovnání ztratí. |
+| `faq-after-code`, `faq-above-code`, `faq-inline-code` | 24 | Omezení ve větě téže odpovědi se ignoruje při otevřeném i zavřeném FAQ. |
+| `card-label-neg` | 4 | Příznak `MISSING` měří nenalezení aktuální ceny. [Detailní kontrola](evidence/details.json) dokládá 827 v modelu jako `following / NOT_CURRENT`, bez verdiktu. Zadržení je bezpečné, ale věta o ukončení platnosti nedokládá budoucí nástup ceny. Částka se ze sběru neztratila. |
+
+Všechny počty se týkají jedné verze, ne součtu A a B. [Agregace](evidence/prices.json) · [detailní skript](details.mjs) · [předem zapsané scénáře](PLAN.md).
