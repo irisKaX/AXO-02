@@ -10,6 +10,8 @@ const known = new Map(
     .flatMap((set) => get('visible/sets/' + set))
     .map((p) => [p.page, p]),
 );
+import { unseen } from '../../src/analyzer/visibility.js';
+const numbers = process.argv.includes('--numbers');
 const diagnose = process.argv.includes('--diagnose');
 const smoke = process.argv.includes('--smoke');
 const compare = await parse(),
@@ -41,6 +43,47 @@ async function inspect(page, p, view, phase) {
         comparisons: v?.comparisons.map((c) => [c.source, c.status, c.reasonCode]),
       };
     });
+  if (numbers) {
+    const counts = {},
+      verify = (n) => Number(String(n).replace(/\s/g, '').replace(',', '.'));
+    const sources = s.priceSources.filter((x) => x.visibility.check);
+    const coords = [];
+    for (const x of sources) {
+      const v = r.visiblePrices.find((t) => t.sourceId === x.occurrenceId);
+      const reason = ['header', 'footer', 'menu', 'navigation', 'megamenu', 'dialog', 'search'].some(
+        (k) => x.areas[k],
+      )
+        ? 'OUTSIDE_CONTENT'
+        : unseen(x, s.snapshot.viewport.width);
+      const key = v
+        ? String(v.amount).replace(',', '.') === String(x.amount).replace(',', '.')
+          ? 'EQUAL'
+          : verify(v.amount) === verify(x.amount)
+            ? 'FORMATTING'
+            : 'CHANGED'
+        : reason || 'NO_REASON';
+      counts[key] = (counts[key] ?? 0) + 1;
+      if (!v && x.visibility.state === 'offscreen')
+        coords.push({
+          reason,
+          x: Math.round(x.visibility.rect[0]),
+          width: Math.round(x.visibility.rect[2]),
+          viewport: s.snapshot.viewport.width,
+          clip: x.visibility.clip,
+          occlusion: x.visibility.occlusion,
+        });
+    }
+    return {
+      page: p.page,
+      view,
+      phase,
+      utc: new Date().toISOString(),
+      sources: sources.length,
+      reported: r.visiblePrices.length,
+      counts,
+      coords,
+    };
+  }
   const args = {
     og: sec.openGraph.items.map((x) => [x.path, x.value, x.property, !!x.evidenceId]),
     actions: sec.actions.items.map((x) => [x.path, x.text, x.element, x.url]),
@@ -311,11 +354,11 @@ try {
   await b.close();
 }
 result.views.sort((a, b) => a.page.localeCompare(b.page) || a.view.localeCompare(b.view));
-if (!diagnose) {
+if (!diagnose && !numbers) {
   for (const row of result.views) {
     delete row.audit.ctaDiff;
     delete row.audit.buckets;
   }
 }
-save(smoke ? 'detail-smoke.json' : diagnose ? 'diagnosis.json' : 'detail.json', result);
+save(smoke ? 'detail-smoke.json' : numbers ? 'numbers.json' : diagnose ? 'diagnosis.json' : 'detail.json', result);
 if (result.blocked.length) process.exitCode = 3;
