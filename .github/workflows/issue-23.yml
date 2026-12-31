@@ -1,0 +1,66 @@
+name: AXO 23 temporary public measurements
+on:
+  push:
+    branches: [codex/review-23-measure]
+    paths: ['.github/workflows/issue-23.yml']
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [a, b, c]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          git diff --exit-code 545a6b852cbf5cc62d0b965c59502c59d164f22f HEAD -- . ':(exclude)reviews/issue23' ':(exclude).github/workflows/issue-23.yml'
+          npm ci --no-fund --no-audit --ignore-scripts --prefix reviews/issue23
+          bash reviews/issue23/public.sh ${{ matrix.version }} /tmp/summary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review23-${{ matrix.version }}
+          path: /tmp/summary/*.json
+          retention-days: 1
+          if-no-files-found: error
+  record:
+    needs: public
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/review-23-measure
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: review23-*
+          merge-multiple: true
+          path: /tmp/safe
+      - run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          dest=reviews/issue23/evidence/public
+          for name in field-a field-b k90-a k90-b l01-b l01-c timing-a timing-b; do
+            f="/tmp/safe/$name.json"
+            if [[ ! -s "$f" ]]; then continue; fi
+            jq -e 'type == "object"' "$f" >/dev/null
+            if grep -Eiq 'sentinel|authorization:|cookie:|bearer |<html|data:image|[?&][a-z]+=' "$f"; then exit 1; fi
+            install -D -m 644 "$f" "$dest/$name.json"
+            git add -- "$dest/$name.json"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Review #23 signed-out results $GITHUB_RUN_ID"
+          git push origin HEAD:refs/heads/codex/review-23-measure
