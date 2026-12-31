@@ -266,17 +266,71 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  .slThumb{border-color:Canvas}.slThumb:before{background:HighlightText}
  .slRange input:focus-visible+.slTrack .slThumb{outline-color:CanvasText}
 }
+.tag.approvedTag{background:white;color:#056049;font-weight:600}
+#brand.noPalette>:not(.proposal),#brand.noButtons>.proposal:not(#ikonove),#brand.noIcons>#ikonove{display:none}
+#brand.noPalette>.proposal[data-approved-item="Tlačítko"],#brand.noPalette.noButtons>#ikonove{margin-top:0;border-top:0;padding-top:0}
+#vyber-barvy{--paint:#6D29D9;--hue:hsl(263 100% 50%);padding:20px;margin-bottom:20px;scroll-margin-top:12vh;container-type:inline-size}
+#vyber-barvy .amHead small{color:#0050FF;background:white;font-weight:600}
+.cpEditor{display:grid;grid-template-columns:minmax(274px,40%) minmax(0,1fr);gap:clamp(22px,4cqw,38px);margin-top:18px;border-top:1px solid #edecf3;padding-top:18px;font-size:14px}
+.cpControls,.cpResult{display:flex;flex-direction:column;min-width:0}
+.cpHeading,.cpPalette,.cpHexRow,.cpActions,#cpSwatches{display:flex;align-items:center}
+.cpHeading{font-weight:600;justify-content:space-between;margin-bottom:13px}
+.cpHeading small,#cpBrandLabel{font-size:13px;color:#585568;font-weight:400}
+.cpPalette{justify-content:space-between;gap:8px;margin-bottom:18px}
+#cpSwatches{gap:clamp(9px,1.55cqw,14px)}
+#cpSwatches button{display:grid;place-items:center;position:relative;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px #16161722;transition:transform .15s,box-shadow .15s}
+#cpSwatches button:hover{transform:translateY(-2px)}
+#cpSwatches button:active{transform:scale(.94)}
+#cpSwatches button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #16161720,0 0 0 3px white,0 0 0 5px var(--ring)}
+#cpSwatches button:after{content:"";width:6px;height:12px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg) scale(0);transition:transform .18s cubic-bezier(.22,1,.36,1)}
+#cpSwatches button[aria-pressed=true]:after{transform:translateY(-2px) rotate(45deg) scale(1)}
+#cpSwatches button:focus-visible{outline:2px solid #161617;outline-offset:7px}
+#cpPad{position:relative;cursor:crosshair;touch-action:none;user-select:none;flex:1;min-height:145px}
+#cpPad:before{content:"";position:absolute;inset:0;border-radius:11px;box-shadow:inset 0 0 0 1px #16161721;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent),var(--hue)}
+#cpPad input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;margin:0}
+#cpPoint{position:absolute;left:var(--sx);top:var(--sy);width:18px;height:18px;cursor:grab;border:3px solid white;box-shadow:0 0 0 1px #16161788,0 1px 5px #16161755,inset 0 0 0 1px #16161733;border-radius:50%;background:var(--paint);transform:translate(-50%,-50%);transition:width .15s,height .15s}
+#cpPad:active #cpPoint{cursor:grabbing;width:24px;height:24px}
+#cpPad:has(:focus-visible){outline:3px solid #6D29D9;outline-offset:3px}
+#cpPad:has(:focus-visible):after{position:absolute;content:attr(data-readout);bottom:8px;left:8px;font-size:12px;font-variant-numeric:tabular-nums;background:#161617;color:white;border-radius:6px;padding:4px 8px;pointer-events:none}
+#cpPad.readAbove:has(:focus-visible):after{top:8px;bottom:auto}
+.cpSpectrum{flex:none;height:48px;margin:0 -1px}
+.cpSpectrum .slTrack{height:12px;top:calc(50% - 6px);background:linear-gradient(90deg,red,#ff0,lime,cyan,blue,magenta,red)}
+.cpSpectrum .slThumb,.cpSpectrum input:active+.slTrack .slThumb{background:var(--hue);border-width:3px;box-shadow:0 0 0 1px #16161755,0 1px 5px #16161733}
+.cpSpectrum .slThumb:before{display:none}
+.cpHexRow{gap:12px;font-weight:600}
+.cpHexBox{flex:1;display:flex;align-items:center;gap:10px;min-width:0;height:44px;padding:0 6px 0 12px;border:1px solid #bcb9c9;border-radius:11px;transition:border-color .15s,box-shadow .15s}
+.cpHexBox:hover{border-color:#6D29D9}
+.cpHexBox:focus-within{border-color:#6D29D9;box-shadow:inset 0 0 0 1px #6D29D9,0 0 0 4px #6D29D91A}
+.cpHexBox i{flex:none;width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1px #16161726;background:var(--paint)}
+#cpHex{background:transparent;min-width:0;flex:1;height:100%;font:600 15px ui-monospace,monospace;letter-spacing:.25px;caret-color:#6D29D9;padding:0;border:0;outline:none}
+.cpHexBox:has([aria-invalid=true]){border-color:#C61836;box-shadow:inset 0 0 0 1px #C61836}
+#cpCopy{width:30px;height:30px;display:grid;place-items:center;color:#585568;border-radius:50%;transition:background .15s,color .15s}
+#cpCopy:hover{background:#6D29D9;color:white}
+#cpError:not(:empty){font-size:13px;color:#C61836;margin-top:8px}
+#cpPreview{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;outline:1px solid #1616171c;outline-offset:-1px}
+.cpActions{gap:22px;justify-content:flex-end;margin-top:auto;padding-top:16px}
+.cpActions button{height:44px;font-weight:600;color:#6D29D9}
+#cpReset:hover{color:#4B13BF;text-decoration:underline;text-underline-offset:4px}
+#cpSave{border-radius:11px;padding:0 18px;background:#6D29D9;color:white;transition:background .15s,transform 90ms}
+#cpSave:hover{background:#4B13BF}
+#cpSave:active{transform:scale(.98)}
+#cpCopy:disabled,#cpSave:disabled{background:#EAE7F2;color:#645E76;cursor:not-allowed;transform:none}
+@container(max-width:670px){#cpSwatches button{width:28px;height:28px}#cpSwatches{gap:10px}.cpActions{gap:16px}#cpPad{min-height:122px}}
+@container(max-width:590px){.cpEditor{grid-template-columns:minmax(242px,46%) minmax(0,1fr);gap:20px}#cpSwatches{gap:9px}#cpSwatches button{width:26px;height:26px}.cpActions{gap:14px}#cpSave{padding-inline:13px}}
+@container(max-width:476px){.cpEditor{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#cpSwatches button,#cpSwatches button:after,#cpPoint,.cpHexBox,#cpCopy,#cpSave{transition:none}#cpSwatches button:is(:hover,:active),#cpSave:active{transform:none}}
+@media(forced-colors:active){#cpPad,#cpSwatches button,.cpHexBox i,.cpSpectrum .slTrack,.cpSpectrum .slThumb{forced-color-adjust:none}.cpHexBox:focus-within{outline:2px solid Highlight}}
 </style>
 <header><div><b>AXO</b><span>Design system</span><button class="pill" id="export"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Uložit kopii HTML</button></div></header>
 <main><div class="heading"><div><h1>Katalog komponent</h1><p>Otevři položku a rozhodni, odkud ji pro AXO vezmeme. Zdroj i poznámku můžeš přidat později.</p></div><div class="progress"><div class="line"><small>Rozhodnuto</small><b id="score"></b></div><div class="track"><div id="bar"></div></div></div></div>
 <div class="layout"><aside><nav aria-label="Kategorie"></nav><details><summary>Jak s katalogem pracovat</summary>
 <p>Základy určují společná pravidla. Sdílené komponenty jsou jednotlivé prvky. Vzory použití popisují úkoly, ve kterých se prvky skládají dohromady.</p>
-<p>Začni libovolnou kategorií. U převzatého prvku připiš zdroj, variantu a případná omezení. Nevyřešenou položku můžeš uložit jen s poznámkou. „Odložit“ i „Vyřadit“ se počítají jako rozhodnutí o rozsahu.</p>
+<p>Začni libovolnou kategorií. U převzatého prvku připiš zdroj, variantu a případná omezení. Nevyřešenou položku můžeš uložit jen s poznámkou. Počítadlo zahrnuje schválené ukázky i položky s rozhodnutím včetně voleb „Odložit“ a „Vyřadit“. Každá položka se započítá jen jednou. Samotná poznámka se jako rozhodnutí nepočítá.</p>
 <p>Schválená identita je samostatný krok. Položka Barvy zůstává otevřená, dokud neurčíme role barev v rozhraní. Katalog neobsahuje žádné vzory z prototypu. Uložením kopie si přeneseš své volby i poznámky do jiného prohlížeče.</p>
 <p>Podklady pro členění</p><p><a href="https://www.w3.org/WAI/ARIA/apg/patterns/" target="_blank" rel="noopener">W3C APG</a> · <a href="https://design-system.service.gov.uk/components/" target="_blank" rel="noopener">GOV.UK</a> · <a href="https://carbondesignsystem.com/components/overview/" target="_blank" rel="noopener">Carbon</a></p></details></aside>
 <div><div class="tools"><button id="categories" class="pill" aria-expanded="false">Kategorie</button><label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Hledat v katalogu" placeholder="Hledat v katalogu…"></label><div class="filters"><button>Vše</button><button>K rozhodnutí</button><button>Rozhodnuto</button></div></div>
-<p id="info"></p><div id="brand"><div class="line"><h2>Barevná identita AXO</h2><span class="ok">Schváleno</span></div><small>Kliknutím na vzorek zkopíruješ HEX nebo CSS.</small><div class="samples"></div><div class="proposal"><div><b>Primární tlačítko · Schváleno</b><small>Fialová #6D29D9 s bílým textem</small></div><button type="button" class="demo" aria-label="Spustit analýzu – ukázka stisknutí">Spustit analýzu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div><div class="proposal"><div><b>Po najetí myší · Schváleno</b><small>Tmavě fialová #4B13BF · Přechod 150 ms</small></div><span class="hoverDemo">Spustit analýzu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div><div class="proposal"><div><b>Při stisknutí · Schváleno</b><small>Zmenšení o 2 % · Přechod 90 ms</small></div><span class="pressDemo">Spustit analýzu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div><div class="proposal"><div><b>Probíhající analýza · Schváleno</b><small>Tři animované tečky · Kliknutím spustíš ukázku na 3 sekundy.</small></div><button type="button" class="demo" id="busyDemo" aria-live="polite">Spustit analýzu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div><div class="proposal"><div><b>Nedostupná akce · Schváleno</b><small id="disabledHint">Nejdřív vyber stránku k analýze.</small></div><button type="button" class="demo" disabled aria-describedby="disabledHint">Spustit analýzu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div><div class="proposal"><div><b>Ovládání klávesnicí · Schváleno</b><small>Klávesou Tab přejdi na aktivní tlačítko. Rámeček ukazuje, které spustíš Enterem.</small></div><span class="focusDemo">Spustit analýzu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div><section id="sekundarni" class="proposal"><div><b>Sekundární tlačítko · Schváleno</b><small>Page Inspector · Ukázka akcí</small></div><div class="pair"><button type="button" class="demo alt" aria-controls="historyPreview" aria-expanded="false">Historie</button><button type="button" class="demo" id="pairRun" aria-live="polite">Spustit analýzu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div><small style="flex-basis:100%">Tlačítka mají standardně jen text. Výjimkou jsou šipky a výslovně schválené ikony, například pro mazání.</small><div id="historyPreview" hidden><b>Historie analýz · Ukázková data</b><small>HBO Max k Oneplay · 13:20</small><small>Sport na Oneplay · 10:45</small></div></section><section id="terciarni" class="proposal"><div><b>Terciární tlačítko · Schváleno</b><small>Historie analýz · Ukázková data</small></div><button type="button" id="moreRuns" aria-expanded="false" aria-controls="extraRuns">Zobrazit více</button><div class="runList"><div>HBO Max k Oneplay<time>13:20</time></div><div>Sport na Oneplay<time>10:45</time></div><div id="extraRuns" hidden><div>Mobilní tarify NEO+<time>09:36</time></div><div>Internet na doma<time>08:54</time></div></div></div></section><section id="mazani" class="proposal"><div><b>Destruktivní tlačítko · Schváleno</b><small>Ukázka potvrzení · Smazat analýzu stránky HBO Max k Oneplay?</small></div><div class="pair"><button type="button" class="demo alt">Zrušit</button><button type="button" class="demo danger">Smazat analýzu</button></div><div role="status" hidden></div><button type="button" class="again" hidden>Zopakovat ukázku</button></section><section id="ikonove" class="proposal"><b>Ikonové tlačítko · Schváleno</b><button type="button" class="reopen" aria-controls="sampleDetail" hidden>Znovu otevřít detail</button><div id="sampleDetail"><div><b>Detail analýzy</b><small>HBO Max k Oneplay · 13:20</small></div><div class="closeWrap"><button type="button" aria-label="Zavřít detail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div aria-hidden="true">Zavřít detail</div></div></div></section></div><section id="odkazy" class="sheet" aria-labelledby="linkTitle">
-<div class="linkHead"><h2 id="linkTitle">Odkazy</h2><small>Schváleno</small></div>
+<p id="info"></p><div id="brand"><div class="line"><h2>Barevná identita AXO</h2><span class="ok">Schváleno</span></div><small>Kliknutím na vzorek zkopíruješ HEX nebo CSS.</small><div class="samples"></div><div class="proposal" data-approved-item="Tlačítko"><div><b>Primární tlačítko · Schváleno</b><small>Fialová #6D29D9 s bílým textem</small></div><button type="button" class="demo" aria-label="Spustit analýzu – ukázka stisknutí">Spustit analýzu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div><div class="proposal"><div><b>Po najetí myší · Schváleno</b><small>Tmavě fialová #4B13BF · Přechod 150 ms</small></div><span class="hoverDemo">Spustit analýzu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div><div class="proposal"><div><b>Při stisknutí · Schváleno</b><small>Zmenšení o 2 % · Přechod 90 ms</small></div><span class="pressDemo">Spustit analýzu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div><div class="proposal"><div><b>Probíhající analýza · Schváleno</b><small>Tři animované tečky · Kliknutím spustíš ukázku na 3 sekundy.</small></div><button type="button" class="demo" id="busyDemo" aria-live="polite">Spustit analýzu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div><div class="proposal"><div><b>Nedostupná akce · Schváleno</b><small id="disabledHint">Nejdřív vyber stránku k analýze.</small></div><button type="button" class="demo" disabled aria-describedby="disabledHint">Spustit analýzu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div><div class="proposal"><div><b>Ovládání klávesnicí · Schváleno</b><small>Klávesou Tab přejdi na aktivní tlačítko. Rámeček ukazuje, které spustíš Enterem.</small></div><span class="focusDemo">Spustit analýzu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div><section id="sekundarni" class="proposal"><div><b>Sekundární tlačítko · Schváleno</b><small>Page Inspector · Ukázka akcí</small></div><div class="pair"><button type="button" class="demo alt" aria-controls="historyPreview" aria-expanded="false">Historie</button><button type="button" class="demo" id="pairRun" aria-live="polite">Spustit analýzu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div><small style="flex-basis:100%">Tlačítka mají standardně jen text. Výjimkou jsou šipky a výslovně schválené ikony, například pro mazání.</small><div id="historyPreview" hidden><b>Historie analýz · Ukázková data</b><small>HBO Max k Oneplay · 13:20</small><small>Sport na Oneplay · 10:45</small></div></section><section id="terciarni" class="proposal"><div><b>Terciární tlačítko · Schváleno</b><small>Historie analýz · Ukázková data</small></div><button type="button" id="moreRuns" aria-expanded="false" aria-controls="extraRuns">Zobrazit více</button><div class="runList"><div>HBO Max k Oneplay<time>13:20</time></div><div>Sport na Oneplay<time>10:45</time></div><div id="extraRuns" hidden><div>Mobilní tarify NEO+<time>09:36</time></div><div>Internet na doma<time>08:54</time></div></div></div></section><section id="mazani" class="proposal"><div><b>Destruktivní tlačítko · Schváleno</b><small>Ukázka potvrzení · Smazat analýzu stránky HBO Max k Oneplay?</small></div><div class="pair"><button type="button" class="demo alt">Zrušit</button><button type="button" class="demo danger">Smazat analýzu</button></div><div role="status" hidden></div><button type="button" class="again" hidden>Zopakovat ukázku</button></section><section id="ikonove" class="proposal" data-approved-item="Ikonové tlačítko"><b>Ikonové tlačítko · Schváleno</b><button type="button" class="reopen" aria-controls="sampleDetail" hidden>Znovu otevřít detail</button><div id="sampleDetail"><div><b>Detail analýzy</b><small>HBO Max k Oneplay · 13:20</small></div><div class="closeWrap"><button type="button" aria-label="Zavřít detail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div aria-hidden="true">Zavřít detail</div></div></div></section></div><section id="odkazy" class="sheet" aria-labelledby="linkTitle">
+<div class="linkHead" data-item="Odkaz"><h2 id="linkTitle">Odkazy</h2><small>Schváleno</small></div>
 <small>Page Inspector · Ukázková analýza stránky Oneplay</small>
 <div class="linkExample"><div><b>Interní odkaz</b><small>Ve stejné kartě</small></div><div>Page Inspector <span aria-hidden="true"> / </span> <a href="#metadata-oneplay">Metadata stránky</a></div></div>
 <div class="linkExample"><div><b>Externí odkaz</b><small>V nové kartě</small></div><div><a href="https://www.o2.cz/osobni/oneplay" target="_blank" rel="noopener noreferrer" aria-label="o2.cz/osobni/oneplay (otevře se v nové kartě)">o2.cz/osobni/oneplay<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
@@ -297,7 +351,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 <label class="ltSearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Hledat v odkazech" placeholder="Hledat text nebo URL"></label>
 <!-- From Uiverse.io by 00Kubi - https://uiverse.io/00Kubi/smooth-pug-7
 MIT License, Copyright (c) 00Kubi (Kubi), 00Kubi (Kubi) -->
-<div class="ltTabs" role="radiogroup" aria-label="Typ odkazu"><label class="ltOption"><input type="radio" name="axoLinkType" autocomplete="off" value="Vše" checked><span class="ltName">Vše</span></label><label class="ltOption"><input type="radio" name="axoLinkType" autocomplete="off" value="Interní"><span class="ltName">Interní</span></label><label class="ltOption"><input type="radio" name="axoLinkType" autocomplete="off" value="Externí"><span class="ltName">Externí</span></label></div>
+<div class="ltTabs" data-approved-item="Segmentovaný přepínač" role="radiogroup" aria-label="Typ odkazu"><label class="ltOption"><input type="radio" name="axoLinkType" autocomplete="off" value="Vše" checked><span class="ltName">Vše</span></label><label class="ltOption"><input type="radio" name="axoLinkType" autocomplete="off" value="Interní"><span class="ltName">Interní</span></label><label class="ltOption"><input type="radio" name="axoLinkType" autocomplete="off" value="Externí"><span class="ltName">Externí</span></label></div>
 <button type="button" id="ltClear">Resetovat</button><button type="button" id="ltExport">Exportovat vše</button></div>
 <div class="ltMeta"><div role="status" id="ltCount"></div><small>Export všech odkazů do CSV</small></div>
 <div id="ltList" role="region" aria-label="Výsledky vyhledávání odkazů" tabindex="0"></div></section><section id="popisek" class="sheet" aria-labelledby="fieldTitle">
@@ -432,6 +486,41 @@ MIT License, Copyright (c) 00Kubi (Kubi) -->
  <button type="button" id="slSave" disabled>Stáhnout WebP</button>
 </div>
 </section>
+<section id="vyber-barvy" class="sheet" aria-labelledby="cpTitle">
+<div class="amHead"><h2 id="cpTitle">Výběr barvy</h2><small>Návrh</small></div>
+<small>Editor obrázků · Ukázkový banner AXO</small>
+<div class="cpEditor">
+ <div class="cpControls" role="group" aria-labelledby="cpLabel">
+  <div class="cpHeading" id="cpLabel">Barva pozadí</div>
+  <div class="cpPalette"><span id="cpBrandLabel">Barvy AXO</span><div id="cpSwatches" role="group" aria-labelledby="cpBrandLabel"></div></div>
+  <div id="cpPad" role="group" aria-label="Sytost a jas">
+   <input type="range" id="cpSat" aria-label="Sytost" min="0" max="100" step="1" autocomplete="off">
+   <input type="range" id="cpValue" aria-label="Jas" aria-orientation="vertical" min="0" max="100" step="1" autocomplete="off">
+   <span id="cpPoint" aria-hidden="true"></span>
+  </div>
+  <div class="slRange cpSpectrum">
+   <input type="range" id="cpHue" aria-label="Odstín" min="0" max="360" step="1" autocomplete="off">
+   <div class="slTrack" aria-hidden="true"><span class="slThumb"></span></div>
+  </div>
+  <div class="cpHexRow">
+   <label for="cpHex">HEX</label>
+   <div class="cpHexBox">
+    <i aria-hidden="true"></i>
+    <input id="cpHex" type="text" value="#6D29D9" autocomplete="off" spellcheck="false" aria-describedby="cpError">
+    <button id="cpCopy" type="button" aria-label="Kopírovat HEX">
+     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>
+    </button>
+   </div>
+  </div>
+ </div>
+ <div class="cpResult">
+  <div class="cpHeading">Náhled <small>960 × 540 px</small></div>
+  <canvas id="cpPreview" width="960" height="540" aria-label="Banner AXO"></canvas>
+  <div class="cpActions"><button type="button" id="cpReset">Resetovat</button><button type="button" id="cpSave">Stáhnout PNG</button></div>
+ </div>
+</div>
+<div id="cpError" role="alert"></div>
+</section>
 <div id="list"></div><div id="empty" class="sheet" hidden>Tomuto výběru zatím nic neodpovídá.<button id="reset">Zobrazit celý katalog</button></div></div></div></main>
 <dialog aria-labelledby="name"><form><div class="line"><span class="eyebrow" id="path"></span><button type="button" id="x" aria-label="Zavřít bez uložení">×</button></div><h2 id="name"></h2><p id="purpose"></p>
 <fieldset><legend>Jak s položkou naložíme?</legend><div id="choices"></div></fieldset>
@@ -448,7 +537,16 @@ let selected='',filter=0,current=0,values=seed.values,timer,local=true;
 try{values=JSON.parse(localStorage.getItem(seed.key))||values}catch{local=false}
 const ownExamples=['Vypínač','Rozbalovací výběr','Kombinované pole','Segmentovaný přepínač','Posuvník'];
 const el=(tag,c='',t='')=>{let e=document.createElement(tag);e.className=c;e.textContent=t;return e},get=i=>values[i]||(ownExamples.includes(items[i][2])?{d:4,s:'',n:''}:items[i][2]==='Přepínače jedné volby'?{d:5,s:'',n:'Pro výběr formátu používáme schválený segmentovaný přepínač. Kulaté volby zatím nepotřebujeme.'}:{d:0,s:'',n:''}),norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const cats=[...new Set(items.map(a=>a[1]))],done=i=>!!get(i).d;
+// Schválení ukázky je nezávislé na lokální volbě zdroje.
+const approved=new Set(all('[data-approved-item]').map(e=>e.dataset.approvedItem));
+for(const head of all('section.sheet > .amHead,section.sheet > .linkHead')){
+ if(head.querySelector('small')?.textContent.trim()==='Schváleno')
+  approved.add(head.dataset.item||head.querySelector('h2').textContent.trim())
+}
+const cats=[...new Set(items.map(a=>a[1]))];
+const isApproved=i=>approved.has(items[i][2]);
+const done=i=>isApproved(i)||!!get(i).d;
+const tagText=i=>isApproved(i)&&!values[i]?.d?'Schváleno':labels[get(i).d];
 function notice(t){let e=$('#feedback');e.textContent=t;e.hidden=false;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,3200)}
 function choose(c){selected=c;q.value='';filter=0;hideMenu();render();window.scrollTo(0,0)}
 function hideMenu(){$('aside').classList.remove('open');$('#categories').setAttribute('aria-expanded','false')}
@@ -460,8 +558,8 @@ for(const [name,value] of palette){
  $('.samples').append(tile)
 }
 function render(){
- $('#brand').hidden=filter===2||!!(selected&&selected!==items[0][1])||!norm('Barevná identita AXO barvy gradient primární sekundární terciární destruktivní ikonové zavřít detail tlačítko smazat mazání historie zobrazit více '+palette.flat().join(' ')).includes(norm(q.value.trim()));
- $('#posuvnik').hidden=$('#kombinovane-pole').hidden=$('#rozbalovaci-vyber').hidden=$('#vypinac').hidden=$('#radio').hidden=$('#checkbox').hidden=$('#cisla').hidden=$('#hledani').hidden=$('#textarea').hidden=$('#input').hidden=$('#popisek').hidden=$('#lista').hidden=$('#nabidka').hidden=$('#odkazy').hidden=true;
+ const visible=new Set();
+ $('#vyber-barvy').hidden=$('#posuvnik').hidden=$('#kombinovane-pole').hidden=$('#rozbalovaci-vyber').hidden=$('#vypinac').hidden=$('#radio').hidden=$('#checkbox').hidden=$('#cisla').hidden=$('#hledani').hidden=$('#textarea').hidden=$('#input').hidden=$('#popisek').hidden=$('#lista').hidden=$('#nabidka').hidden=$('#odkazy').hidden=true;
  let nav=$('nav'),root=$('#list'),group='',total=0;root.replaceChildren();nav.replaceChildren();
  let words=norm(q.value.trim()).split(/\s+/);
  for(let c of ['',...cats]){
@@ -470,7 +568,8 @@ function render(){
   if(c&&items[ids[0]][0]!==group){group=items[ids[0]][0];nav.append(el('h3','',group))}
   const btn=el('button',c===selected?'active':'',c||'Celý katalog');btn.append(el('small','',num+' / '+ids.length));btn.setAttribute('aria-current',c===selected);btn.onclick=()=>choose(c);nav.append(btn);
   if(!c||selected&&selected!==c)continue;
-  const list=ids.filter(i=>{let v=get(i);return (!filter||filter===(v.d?2:1))&&words.every(w=>norm([...items[i],items[i][2]==="Posuvník"?"slider range kvalita WebP komprese konvertor obrázků":items[i][2]==="Kombinované pole"?"combobox autocomplete našeptávač historie analýz adresa URL stránky page inspector Oneplay":items[i][2]==="Rozbalovací výběr"?"select dropdown řazení obrázky page inspector název velikost šířka":items[i][2]==="Vypínač"?"switch zmenšit obrázky konvertor":items[i][2]==="Přepínače jedné volby"?"radio formát webp jpg png":items[i][2]==="Zaškrtávací políčko"?"checkbox obrázky vybrat vše":items[i][2]==="Číselné pole"?"konvertor obrázků šířka výška kvalita webp":items[i][2]==="Vyhledávací pole"?"hledání search odkazy URL":items[i][2]==="Víceřádkové pole"?"textarea meta description oneplay":items[i][2]==="Textové pole"?"input URL":items[i][2]==="Odkaz"?"odkazy interní externí v textu metadata oneplay náhled":i===0?palette.flat().join(" ")+" gradient barevná identita":"",labels[v.d],v.s,v.n].join(' ')).includes(w))});
+  const list=ids.filter(i=>{let v=get(i);return (!filter||filter===(done(i)?2:1))&&words.every(w=>norm([...items[i],items[i][2]==="Tlačítko"?"primární sekundární terciární destruktivní stisknutí smazat mazání historie":items[i][2]==="Ikonové tlačítko"?"zavřít detail":items[i][2]==="Výběr barvy"?"color picker HEX odstín barva pozadí vzorky sytost jas banner editor obrázků":items[i][2]==="Posuvník"?"slider range kvalita WebP komprese konvertor obrázků":items[i][2]==="Kombinované pole"?"combobox autocomplete našeptávač historie analýz adresa URL stránky page inspector Oneplay":items[i][2]==="Rozbalovací výběr"?"select dropdown řazení obrázky page inspector název velikost šířka":items[i][2]==="Vypínač"?"switch zmenšit obrázky konvertor":items[i][2]==="Přepínače jedné volby"?"radio formát webp jpg png":items[i][2]==="Zaškrtávací políčko"?"checkbox obrázky vybrat vše":items[i][2]==="Číselné pole"?"konvertor obrázků šířka výška kvalita webp":items[i][2]==="Vyhledávací pole"?"hledání search odkazy URL":items[i][2]==="Víceřádkové pole"?"textarea meta description oneplay":items[i][2]==="Textové pole"?"input URL":items[i][2]==="Odkaz"?"odkazy interní externí v textu metadata oneplay náhled":i===0?palette.flat().join(" ")+" gradient barevná identita":"",tagText(i),v.d?labels[v.d]:'',isApproved(i)?'Schváleno':'',v.s,v.n].join(' ')).includes(w))});
+  if(list.some(i=>items[i][2]==='Výběr barvy'))$('#vyber-barvy').hidden=false;
   if(list.some(i=>items[i][2]==='Posuvník'))$('#posuvnik').hidden=false;
   if(list.some(i=>items[i][2]==='Kombinované pole'))$('#kombinovane-pole').hidden=false;
   if(list.some(i=>items[i][2]==='Rozbalovací výběr'))$('#rozbalovaci-vyber').hidden=false;
@@ -486,15 +585,23 @@ function render(){
   if(list.some(i=>items[i][2]==='Nabídka akcí'))$('#nabidka').hidden=false;
   if(list.some(i=>items[i][2]==='Odkaz'))$('#odkazy').hidden=false;
   if(!list.length)continue;
+  for(const i of list)visible.add(items[i][2]);
   total+=list.length;
   let section=el('section'),title=el('h2','',c),sheet=el('div','sheet');title.append(el('small','',group));section.append(title,sheet);
   for(let i of list){
    let a=items[i],v=get(i),row=el('button','row'),txt=el('span','txt');row.id='i'+i;txt.append(el('b','',a[2]),el('small','',a[3]));
    if(v.s||v.n){let tag=el('small','',v.s?'Zdroj · '+v.s:'S poznámkou');tag.style.cssText='color:#5733bc;overflow-wrap:anywhere';txt.append(tag)}
-   row.append(el('span','id',String(i+1).padStart(2,'0')),txt,el('span','tag s'+v.d,labels[v.d]),el('i','','›'));row.onclick=()=>edit(i);sheet.append(row)
+   row.append(el('span','id',String(i+1).padStart(2,'0')),txt,el('span',tagText(i)==='Schváleno'?'tag approvedTag':'tag s'+v.d,tagText(i)),el('i','','›'));row.onclick=()=>edit(i);sheet.append(row)
   }
   root.append(section)
  }
+ const brand=$('#brand');
+ const colors=visible.has('Barvy'),buttons=visible.has('Tlačítko'),icons=visible.has('Ikonové tlačítko');
+ brand.hidden=!(colors||buttons||icons);
+ brand.classList.toggle('noPalette',!colors);
+ brand.classList.toggle('noButtons',!buttons);
+ brand.classList.toggle('noIcons',!icons);
+ if(visible.has('Segmentovaný přepínač'))$('#lista').hidden=false;
  $('#empty').hidden=!!total;$('#info').textContent='Zobrazeno '+total+' z '+items.length+'  ·  '+(local?'Volby se ukládají v tomto prohlížeči. Pro přenos ulož kopii HTML.':'Ukládání v prohlížeči není dostupné. Před zavřením ulož kopii HTML.');
  all('.filters button').forEach((b,j)=>{b.classList.toggle('active',filter===j);b.setAttribute('aria-pressed',j===filter)})
 }
@@ -502,7 +609,7 @@ labels.slice(1).forEach((t,j)=>{let l=el('label','choice'),r=el('input');r.type=
 function edit(i){current=i;const a=items[i],v=get(i);$('#path').textContent=a[1];$('#name').textContent=a[2];$('#purpose').textContent=a[3];$('#src').value=v.s;$('#note').value=v.n;all('.choice input').forEach(r=>r.checked=+r.value===v.d);dlg.showModal()}
 $('#undo').onclick=()=>all('.choice input').forEach(r=>r.checked=false);
 $('#x').onclick=$('#cancel').onclick=()=>dlg.close();
-$('form').onsubmit=e=>{e.preventDefault();let v={d:Number($('.choice input:checked')?.value||0),s:$('#src').value.trim(),n:$('#note').value.trim()};
+$('dialog form').onsubmit=e=>{e.preventDefault();let v={d:Number($('.choice input:checked')?.value||0),s:$('#src').value.trim(),n:$('#note').value.trim()};
  if(v.s||v.d||v.n||items[current][2]==='Přepínače jedné volby'||ownExamples.includes(items[current][2]))values[current]=v;else delete values[current];
  try{localStorage.setItem(seed.key,JSON.stringify(values));local=true}catch{local=false}
  dlg.close();render();$('#i'+current)?.focus({preventScroll:true});notice(local?'Uloženo v prohlížeči':'Změna platí do zavření. Ulož kopii HTML.')
@@ -532,6 +639,7 @@ $('#export').onclick=()=>{
  clone.querySelector('#rozbalovaci-vyber').outerHTML=ddOriginal;
  clone.querySelector('#kombinovane-pole').outerHTML=mxOriginal;
  clone.querySelector('#posuvnik').outerHTML=slOriginal;
+ clone.querySelector('#vyber-barvy').outerHTML=cpOriginal;
  const blob=new Blob(['<!doctype html>\n',clone.outerHTML],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='AXO-Katalog-'+new Date().toISOString().slice(0,10)+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),20000)
 };
 const busyButton=document.getElementById('busyDemo'),demoOriginal=busyButton.outerHTML;
@@ -935,6 +1043,127 @@ const swOriginal=document.getElementById('vypinac').outerHTML;
  updateSize()
 }
 const formatOriginal=document.querySelector('#radio').outerHTML;
+const cpOriginal=$('#vyber-barvy').outerHTML;
+{
+ const panel=$('#vyber-barvy'),pad=$('#cpPad'),sat=$('#cpSat'),value=$('#cpValue'),hue=$('#cpHue');
+ const hex=$('#cpHex'),swatches=$('#cpSwatches'),copy=$('#cpCopy'),save=$('#cpSave'),error=$('#cpError');
+ const canvas=$('#cpPreview'),ctx=canvas.getContext('2d'),initial=hex.defaultValue;
+ const clamp=x=>Math.min(1,Math.max(0,x));
+ let h=0,s=0,v=0,paint=initial;
+ function ink(code){
+  const [r,g,b]=code.slice(1).match(/../g).map(part=>parseInt(part,16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
+  return .2126*r+.7152*g+.0722*b>.2?'#161617':'#FFFFFF'
+ }
+ function drawBanner(){
+  const fg=ink(paint);
+  ctx.fillStyle=paint;ctx.fillRect(0,0,960,540);
+  ctx.strokeStyle=fg;ctx.lineWidth=2;
+  for(let i=0;i<27;i++){
+   ctx.globalAlpha=.16+i*.016;
+   for(const [x,y] of [[-12,5],[972,535]]){
+    ctx.beginPath();ctx.ellipse(x,y,96+i*10,325-i*6,-.8+i*.025,0,Math.PI*2);ctx.stroke()
+   }
+  }
+  ctx.globalAlpha=1;ctx.font='900 246px Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  ctx.letterSpacing='3px';ctx.fillStyle=fg;ctx.fillText('AXO',481,358);
+  canvas.setAttribute('aria-label','Banner AXO na pozadí '+paint)
+ }
+ function colorCode(){
+  const f=n=>{
+   const k=(n+h/60)%6;
+   return Math.round(255*v*(1-s*Math.max(0,Math.min(k,4-k,1)))).toString(16).padStart(2,'0')
+  };
+  return ('#'+f(5)+f(3)+f(1)).toUpperCase()
+ }
+ function paintUI(keepInput=false){
+  paint=colorCode();
+  if(!keepInput)hex.value=paint;
+  hex.removeAttribute('aria-invalid');error.textContent='';copy.disabled=save.disabled=false;
+  panel.style.setProperty('--paint',paint);
+  panel.style.setProperty('--hue','hsl('+h+' 100% 50%)');
+  pad.style.setProperty('--sx',100*s+'%');pad.style.setProperty('--sy',100*(1-v)+'%');
+  sat.value=Math.round(s*100);value.value=Math.round(v*100);hue.value=Math.round(h);
+  for(const field of [sat,value,hue])field.setAttribute('aria-valuetext',field.value+(field===hue?'°':' %'));
+  pad.classList.toggle('readAbove',v<.35);
+  pad.dataset.readout='Sytost '+sat.value+' % · Jas '+value.value+' %';
+  hue.parentElement.style.setProperty('--progress',h/3.6+'%');
+  for(const button of swatches.children)button.setAttribute('aria-pressed',String(button.dataset.color===paint));
+  drawBanner()
+ }
+ function setCode(code,keepInput=false){
+  const [r,g,b]=code.slice(1).match(/../g).map(part=>parseInt(part,16)/255);
+  v=Math.max(r,g,b);
+  const delta=v-Math.min(r,g,b);
+  s=v?delta/v:0;
+  if(delta)h=(360+60*(v===r?(g-b)/delta:v===g?(b-r)/delta+2:(r-g)/delta+4))%360;
+  paintUI(keepInput)
+ }
+ for(const [name,code] of palette.filter(([,code])=>code.startsWith('#'))){
+  const button=el('button');button.type='button';button.dataset.color=code;
+  button.style.backgroundColor=code;button.style.color=ink(code);
+  button.style.setProperty('--ring',code==='#FFFFFF'?'#161617':code);
+  button.setAttribute('aria-label',name+' '+code);
+  button.onclick=()=>setCode(code);swatches.append(button)
+ }
+ function point(e){
+  const rect=pad.getBoundingClientRect();
+  s=clamp((e.clientX-rect.left)/rect.width);v=clamp(1-(e.clientY-rect.top)/rect.height);
+  paintUI()
+ }
+ pad.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  e.preventDefault();sat.focus({preventScroll:true});pad.setPointerCapture(e.pointerId);point(e)
+ };
+ pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))point(e)};
+ pad.onpointerup=e=>{if(pad.hasPointerCapture(e.pointerId))pad.releasePointerCapture(e.pointerId)};
+ sat.oninput=()=>{s=sat.valueAsNumber/100;paintUI()};
+ value.oninput=()=>{v=value.valueAsNumber/100;paintUI()};
+ hue.oninput=()=>{h=hue.valueAsNumber;paintUI()};
+ pad.onkeydown=e=>{
+  if(!e.key.startsWith('Arrow')||e.metaKey||e.altKey||e.ctrlKey)return;
+  e.preventDefault();
+  const amount=(e.shiftKey?10:1)/100;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft')s=clamp(s+(e.key==='ArrowRight'?amount:-amount));
+  else v=clamp(v+(e.key==='ArrowUp'?amount:-amount));
+  paintUI()
+ };
+ hue.onkeydown=e=>{
+  if(e.shiftKey&&e.key.startsWith('Arrow')){
+   e.preventDefault();h=Math.max(0,Math.min(360,h+(['ArrowRight','ArrowUp'].includes(e.key)?10:-10)));paintUI()
+  }
+ };
+ function readCode(commit){
+  let raw=hex.value.trim().replace(/^#/,'');
+  if(/^[a-f\d]{3}$/i.test(raw))raw=raw.replace(/./g,c=>c+c);
+  if(/^[a-f\d]{6}$/i.test(raw)){setCode('#'+raw,!commit);return true}
+  copy.disabled=save.disabled=true;
+  const invalid=commit||!/^[a-f\d]{0,6}$/i.test(raw);
+  hex.setAttribute('aria-invalid',String(invalid));
+  error.textContent=invalid?'Zadej 3 nebo 6 znaků HEX, třeba #6D29D9.':'';
+  return false
+ }
+ hex.oninput=()=>readCode(false);
+ hex.onblur=()=>readCode(true);
+ hex.onkeydown=e=>{
+  if(e.key==='Enter'){e.preventDefault();if(readCode(true))hex.select()}
+  if(e.key==='Escape'){e.preventDefault();paintUI();hex.select()}
+ };
+ copy.onclick=async()=>{
+  const text=paint;
+  try{await navigator.clipboard.writeText(text);notice('Zkopírováno · '+text)}
+  catch{hex.focus();hex.select();notice('Kód je vybraný. Zkopíruj ho klávesovou zkratkou.')}
+ };
+ $('#cpReset').onclick=()=>setCode(initial);
+ save.onclick=()=>{
+  const name='AXO-'+paint.slice(1)+'.png';
+  canvas.toBlob(blob=>{
+   if(!blob){notice('Banner se nepodařilo uložit.');return}
+   const a=el('a'),url=URL.createObjectURL(blob);
+   a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),20000)
+  },'image/png')
+ };
+ setCode(initial)
+}
 const slOriginal=$('#posuvnik').outerHTML;
 function setupQualitySlider(banner){
  const range=$('#slQuality'),number=$('#slNumber'),minus=$('#slMinus'),plus=$('#slPlus');
