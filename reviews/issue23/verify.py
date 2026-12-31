@@ -130,7 +130,7 @@ for origin in ['source','zip']:
     assert image['rows'][-1][-1] == 'NOT_EXPOSED'
 assert load('capture-b-zip')['guest']['requests'] == []
 print("K, N, P, live observations, SEO, images and private-content failure verified")
-print("This checks evidence consistency. It is not a product PASS.")
+
 
 for branch in ['', '8a1c0c4/', '4ef4115/']:
     nav=load(branch+'navigation-b-zip')
@@ -154,3 +154,31 @@ for rev in ['8a1c0c4', '4ef4115']:
     r=load(rev+'/capture-c-zip')
     assert all(r[t]['code']=='ANONYMOUS_NOT_ALLOWED' and not r[t]['requests'] for t in ['guest','signed'])
 print('Follow-up findings checked separately')
+
+gates = load('gates')
+for k, n in [('a', 14), ('b', 16)]:
+    group = gates[k]
+    report = group['offline']
+    assert report['commit'] == archives[k]['commit'] and report['clean'] and report['code']==1
+    assert len(report['results'])==17 and sum(x['exit']==0 for x in report['results'])==n
+    assert group['collector']['python']==[44] and group['reference']['node'][0]['pass']==120
+    assert group['check']['confirmedEnds']==4 and group['check']['totals'][-1]==['56','60','56','56']
+    assert group['13']['acceptanceOK']==34
+    for name,total in [('chain',234), ('unit',234), ('unit2',234), ('plain',234), ('13',279),
+                       ('14',243), ('15',137), ('17',138)]:
+        row=group[name]['node'][0]
+        failures=int(name in ('chain','unit'))+2*int(k=='b' and name=='13')
+        assert (row['tests'],row['pass'],row['fail'])==(total,total-failures,failures)
+        assert not row['skipped'] and not row['cancelled']
+    assert group['replay']['replay'][-1]['numbers']['správné']==1366
+    assert group['core2']['node'][0]['pass']==(22 if k=='a' else 96)
+    assert [s for s in group['core']['browser'] if not s.endswith('PASS')]==['K20 PRODUCT']
+    assert [s for s in group['core2']['browser'] if not s.endswith('PASS')]==([] if k=='a' else ['P09 PRODUCT'])
+    assert len(group['core2']['browser'])==(44 if k=='a' else 76)
+assert gates['b']['core2']['xvfbCleanupError'] and gates['b']['core2']['exit']==5
+assert gates['b']['counters2']['node'][0]['pass']==27
+assert gates['a']['dom2']['exit']==gates['a']['native2']['exit']==gates['a']['interface2']['exit']==0
+assert all(r['exit']==0 for r in gates['P09']) and len(gates['P09'])==3
+assert len(load('redaction-alone'))==26 and all(r['ok'] for r in load('redaction-alone'))
+print('All project run counts and reported failures checked')
+print('These are evidence consistency checks. The product verdict is FAIL.')

@@ -71,21 +71,22 @@ Výkonové srovnání v performance má 2 velikosti × 3 série × 2 verze, 20 m
 | check:core znovu | **PASS**, 22/22 rozhraní, K 22/22 ze složky i sestaveného ZIPu, exit 0 | **FAIL**, 96/96 rozhraní, K 22/22 ze složky i sestaveného ZIPu. V sestaveném B 10/10 N, v sestaveném C 21/22 N a P. [Znovu selhal P09](evidence/p09-rebuild.txt). Test rozšíření kód 1, po něm xvfb-run oznámil problém s úklidem dočasného adresáře a celý příkaz skončil kódem 5 |
 
 Chyba obalu Xvfb při ukončení není důkazem zapomenuté karty rozšíření. Předcházela jí přímo změřená změna zoomu ve zdrojové kartě. Samostatnou variantu B lze hodnotit bez snímání. Úspěch jejích K a N na druhý pokus nemění P1 doložené nezávislými případy.
-### Stav delších sad
 
-Souběžně probíhají oddělené části check:analyzer. Hodnota null u exit v průběžné evidenci znamená probíhající příkaz.
+### Dokončené části check:analyzer
+
+V obou verzích samostatné opakování check:analyzer a samostatná sada Node za souběhu opět skončily 233/234. Při postupném spuštění po skončení ostatních sad prošlo všech 234/234 v A i B s volbou --test-concurrency=1. Pak jsem v každé kopii znovu spustil také výchozí node --test tests/*.mjs bez této volby, obě 234/234 včetně dlouhých vstupů (plain v evidenci). V [samostatném měření](evidence/redaction-alone.json) bylo maximum z 13 vstupů 380 ms a 370 ms. Zatížení ovlivňuje výsledek, při překročení limitu test hodnotil dobu výpočtu. Samotné zachování soukromí ověřují jiné testy. Původní neúspěch celého příkazu ponechávám. U níže uvedených dokončených sad Node bylo 0 přeskočených a 0 zrušených testů.
 
 | Část za prvním přerušením | A | B |
 |---|---|---|
 | check:collector | 44/44 | 44/44 |
 | reference a visible, pět souborů Node | 120/120 | 120/120 |
 | tests/reference/check.mjs | exit 0 | exit 0 |
-| check:issue13 | Probíhá | acceptance 34/34, Node 277/279, dva případy počítadel výše. Soubor counters.mjs při samostatném opakování 27/27 |
-| check:issue14 | Ve frontě | 243/243 |
-| check:issue17 | Ve frontě | 138/138 |
-| issue15/new.mjs | Ve frontě | 137/137 |
-| issue15/replay.mjs | Ve frontě | 1 366/1 366 |
+| check:issue13 | acceptance 34/34, Node 279/279 | acceptance 34/34, Node 277/279, dva případy počítadel výše. Soubor counters.mjs při samostatném opakování 27/27 |
+| check:issue14 | 243/243 | 243/243 |
+| check:issue17 | 138/138 | 138/138 |
+| issue15/new.mjs | 137/137 | 137/137 |
+| issue15/replay.mjs | 1 366/1 366 | 1 366/1 366 |
 
 V [referenční kontrole](../../tests/reference/check.mjs) se u kandidáta z 111 tvrzení v obou revizích ověřilo 56 z 60 rozhodnutelných, z nich 56 správně. Oprávněných nejistot 51, další čtyři zůstaly bez doloženého konce animace. U čtyř doplňkových ověření skutečného cíle došlo ke dvěma správným potvrzením a dvěma správným neshodám. Čtyři původní neurčité výsledky tím nezapočítávám jako potvrzení.
 
-Replay #15 porovnává se starším Analyzerem 1.3.0 na 4bf61ec, který měl v tomto běhu 1 198 správných. B zlepšuje 168 a nezhoršuje žádný. Tato sada má vlastní rozsah a kontrolní klíč, nezahrnuje nové výměny stran a oddělené podmínky z [nezávislé sady](REGRESSIONS.md).
+Replay #15 porovnává se starším Analyzerem 1.3.0 na 4bf61ec, který měl v tomto běhu 1 198 správných. A i B zlepšují 168 a nezhoršují žádný. V B byl vyplněn prázdný adresář mezipaměti, A nad stejným Collectorem znovu použila 582 uložených vstupních snímků. Výstupy Analyzeru byly v obou případech znovu vypočteny. Tato sada má vlastní rozsah a kontrolní klíč, nezahrnuje nové výměny stran a oddělené podmínky z [nezávislé sady](REGRESSIONS.md).

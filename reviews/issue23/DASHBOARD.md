@@ -4,7 +4,7 @@
 
 ## Co bylo skutečně zkontrolováno
 
-[Prototyp 27](https://github.com/irisKaX/AXO-02/blob/3dfca816a4e3f3ceb20d976975946134a8f3bd9e/prototypes/AXO-prototyp-27.html) jsem četl z připnutého souboru v main. SHA-256 `7100eab39c86c922b98ddc5616aa9be3cad7773de2bc40fb7068c676a21e093e`. Živá Pages v tomto prostředí vracela 403. Kontroloval jsem volbu stránky (ř. 18664), podmínku pro výsledek a akce (18803–18828) i vstup, směrování a popisky dashboardu (19398). Jde o porovnání s [kontraktem](../../interface/README.md) a reálnými událostmi v rozšíření. Implementace ani uživatelská přejímka nového UI nebyly zadány.
+[Prototyp 27](https://github.com/irisKaX/AXO-02/blob/3dfca816a4e3f3ceb20d976975946134a8f3bd9e/prototypes/AXO-prototyp-27.html) jsem četl z připnutého souboru v main. SHA-256 `7100eab39c86c922b98ddc5616aa9be3cad7773de2bc40fb7068c676a21e093e`. Živá Pages v tomto prostředí vracela 403. Stejný SHA-256 jsem ověřil i po posunu main na 24ee2939c11ccff5a54db11e93f8e20384d79967. Kontroloval jsem volbu stránky (ř. 18664), podmínku pro výsledek a akce (18803–18828) i vstup, směrování a popisky dashboardu (19398). Jde o porovnání s [kontraktem](../../interface/README.md) a reálnými událostmi v rozšíření. Implementace ani uživatelská přejímka nového UI nebyly zadány.
 
 **Stav vázaný jen na URL je nedostatečný.** Dvě karty se stejnou adresou ukázaly 683 a 748 Kč. Znovunačtení na stejné adrese může znamenat jiný dokument. Do nového dashboardu nepřenášet pravidlo `inspection.url === currentUrl()` jako důkaz totožnosti. Vázat relaci na zdrojovou kartu, dokument a požadavek.
 

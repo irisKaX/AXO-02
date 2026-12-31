@@ -4,7 +4,7 @@
 
 [Zadání #23](https://github.com/irisKaX/AXO-02/issues/23) · [podklady #20](https://github.com/irisKaX/AXO-02/issues/20) · [pravidla pro dashboard](DASHBOARD.md) · [příčiny a reprodukce](FINDINGS.md) · [původní regrese a ceny](REGRESSIONS.md) · [živý web a časy](FIELD.md) · [počty a neúspěchy testů](TESTS.md) · [příkazy](METHOD.md) · [novější větev posouzena zvlášť](FOLLOWUP.md)
 
-**Důležitý posun po začátku kontroly.** V [doplňku](FOLLOWUP.md) má nová 1.4.3 všech 214/214 nových cenových případů správně. Společný základ 1.3.3 už v cílených zkouškách stahuje zastaralé výsledky a odstranil zjištěné chyby robots, canonical a viewportu. Doporučuji jej jako dalšího kandidáta pro úplné ověření. U nových snímků je při stávajícím oprávnění ověřeno bezpečné odmítnutí. Skutečné snímání po povolení anonymního režimu zůstalo BLOCKED. Tyto pozdější archivy nebyly předmětem úplné přejímky.
+**Důležitý posun po začátku kontroly.** V [doplňku](FOLLOWUP.md) má nová 1.4.3 všech 214/214 nových cenových případů správně. Společný základ 1.3.3 už v cílených zkouškách stahuje zastaralé výsledky a odstranil zjištěné chyby robots, canonical a viewportu. Pro další přejímku doporučuji [7f18ae3](https://github.com/irisKaX/AXO-02/commit/7f18ae3e903e7c05e6858a29149a280fc81355d0) se shodným AXO-1.3.3-test.1.zip. U nových snímků je při stávajícím oprávnění ověřeno bezpečné odmítnutí. Skutečné snímání po povolení anonymního režimu zůstalo BLOCKED. Tyto pozdější archivy nebyly předmětem úplné přejímky.
 
 ## Co bylo přijímáno
 
@@ -18,17 +18,17 @@
 
 ## Verdikty podle balíčku
 
-### A · Jádro z PR 18
+### PR 18
 
-**FAIL.** Všech osm přesných reprodukcí #19 prošlo, ve stejném stavu zůstaly i v B. Rozšíření vstupů odhalilo P1 v porovnávání nabídek a dva způsoby poskytování zastaralého rozhodnutí. Výsledky vysvětlují, proč úspěšný běh původních testů k přijetí nestačí. Rozhraní 1.0 navíc neposkytuje doplňky #21.
+**A · FAIL.** Všech osm přesných reprodukcí #19 prošlo, ve stejném stavu zůstaly i v B. Rozšíření vstupů odhalilo P1 v porovnávání nabídek a dva způsoby poskytování zastaralého rozhodnutí. Výsledky vysvětlují, proč úspěšný běh původních testů k přijetí nestačí. Rozhraní 1.0 navíc neposkytuje doplňky #21.
 
-### B · Základ z PR 21
+### PR 21
 
-**FAIL.** Samostatné posouzení bez vlivu C. Stejné tři problémy jako v A, navíc P1 u robots a P2 v canonical a viewportu. Použitelný základ pro vývoj interní čtečky nad rozhraním 1.1. Vykreslení kontrolovaného obsahu a důkazů nesmí vyznít jako schválení správnosti.
+**B · FAIL.** Samostatné posouzení bez vlivu C. Stejné tři problémy jako v A, navíc P1 u robots a P2 v canonical a viewportu. Použitelný základ pro vývoj interní čtečky nad rozhraním 1.1. Vykreslení kontrolovaného obsahu a důkazů nesmí vyznít jako schválení správnosti.
 
-### C · Snímky z PR 21
+### Snímky z PR 21
 
-**FAIL.** Samostatný důvod P1 je reprodukovatelné pořízení přihlášeného obsahu ve složce i originálním ZIPu. P2 je ztráta uživatelského zvětšení ve dvou úplných bězích. Příčina druhého jevu není uzavřená. Základ sdílí stejné moduly s B. Tuto variantu bych nepoužil ani jako výchozí pro práci na dashboardu. O debuggeru rozhodne Iris odděleně.
+**C · FAIL.** Samostatný důvod P1 je reprodukovatelné pořízení přihlášeného obsahu ve složce i originálním ZIPu. P2 je ztráta uživatelského zvětšení ve dvou úplných bězích. Příčina druhého jevu není uzavřená. Základ sdílí stejné moduly s B. Tuto variantu bych nepoužil ani jako výchozí pro práci na dashboardu. O debuggeru rozhodne Iris odděleně.
 
 ## Přehled ověření
 

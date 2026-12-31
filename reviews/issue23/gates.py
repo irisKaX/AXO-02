@@ -67,7 +67,7 @@ for k in 'ab':
         suite['offline']=doc
     else:
         print('offline pending',k)
-    for name in ('interface','core','interface2','dom2','chain','collector','reference','check','13','14','17','15','replay','native2','unit','core2','unit2','counters2','13again','native3','core3','interface3'):
+    for name in ('interface','core','interface2','dom2','chain','collector','reference','check','13','14','17','15','replay','native2','unit','core2','unit2','counters2','13again','native3','core3','interface3','plain'):
         t=k+'-'+name
         if not (log/(t+'.log')).exists(): continue
         s=text(log/(t+'.log'))

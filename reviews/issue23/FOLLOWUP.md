@@ -66,3 +66,7 @@ do
 done
 ORIGINAL="$D/spot21/pkg/c" xvfb-run -a node "$R/capture.mjs" "$D/spot21" c
 ```
+
+### Srovnání s hlavami PR před předáním
+
+Při poslední kontrole se obě větve znovu posunuly. Na [#18 a29d83a](https://github.com/irisKaX/AXO-02/commit/a29d83aff1953d951ecfbb9e878aaf85efa4b082) vůči 2a0eb3d jsem ověřil nulový rozdíl zdrojů, rozhraní, složky rozšíření a ZIPu 1.2.3. Rozdíl je ve volbě testů check:issue17 a uložených výsledcích. Na [#21 7f18ae3](https://github.com/irisKaX/AXO-02/commit/7f18ae3e903e7c05e6858a29149a280fc81355d0) vůči 4ef4115 jsou také beze změny zdroje, rozhraní, složky i oba ZIPy 1.3.3. Liší se dokumentace, spouštění a soubory testů a měření. Ověřeno rovněž předkovství a29d83a v 7f18ae3. Další kontrolu bych připnul k tomuto přesnému společnému základu, pokud mezitím nevznikne nová distribuce. Nové běhy autora nepřičítám k vlastním.
