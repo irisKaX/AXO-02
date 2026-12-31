@@ -144,3 +144,21 @@ ORIGINAL="$D/pkg/c" xvfb-run -a node "$R/zoom.mjs" "$D" c
   done
 )
 ```
+
+### Přepočet důkazů
+
+`python3 reviews/issue23/verify.py` z kořene této větve ověřuje místní archivní otisky proti gitu, přepočítá původní i doplňkové cenové klíče, zkontroluje počty a obsah událostí, výsledky prohlížeče včetně nežádoucích výsledků i oddělený doplněk. Potřebuje historii A a B. Úspěch tohoto kontrolního skriptu znamená soulad zprávy s důkazy. Některé kontroly záměrně vyžadují reprodukci chyby na původním kódu.
+
+Pro vlastní běhy lze zapisovat lokální protokoly do `$D/log`. V [gates.py](gates.py) jsou jména souborů a pravidla anonymizace. Ukázka pro `b-interface` po instalaci závislostí v kopii bc.
+
+```bash
+(
+  cd "$D/bc" || exit
+  export NODE_OPTIONS="--require=$R/path.cjs"
+  status=0
+  npm run check:interface > "$D/log/b-interface.log" 2>&1 || status=$?
+  printf '%s\n' "$status" > "$D/log/b-interface.rc"
+)
+```
+
+Po všech měřeních vytvoří `python3 "$R/gates.py" "$D"` nový přehled ve složce evidence. Před spuštěním si ponechat původní verzi jako referenci. Skript čte výstup sady offline přímo z adresářů a-final a b-final, ostatní podle jmen v log. Suffix 2 označuje opakování. Běhy counters2 používají `node --test tests/issue13/counters.mjs`, unit2 používají `node --test --test-concurrency=1 tests/*.mjs`. Diagnostický skript redaction-time lze zopakovat samostatně po skončení všech ostatních příkazů.

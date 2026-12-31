@@ -74,3 +74,18 @@ Chyba obalu Xvfb při ukončení není důkazem zapomenuté karty rozšíření.
 ### Stav delších sad
 
 Souběžně probíhají oddělené části check:analyzer. Hodnota null u exit v průběžné evidenci znamená probíhající příkaz.
+
+| Část za prvním přerušením | A | B |
+|---|---|---|
+| check:collector | 44/44 | 44/44 |
+| reference a visible, pět souborů Node | 120/120 | 120/120 |
+| tests/reference/check.mjs | exit 0 | exit 0 |
+| check:issue13 | Probíhá | acceptance 34/34, Node 277/279, dva případy počítadel výše. Soubor counters.mjs při samostatném opakování 27/27 |
+| check:issue14 | Ve frontě | 243/243 |
+| check:issue17 | Ve frontě | 138/138 |
+| issue15/new.mjs | Ve frontě | 137/137 |
+| issue15/replay.mjs | Ve frontě | 1 366/1 366 |
+
+V [referenční kontrole](../../tests/reference/check.mjs) se u kandidáta z 111 tvrzení v obou revizích ověřilo 56 z 60 rozhodnutelných, z nich 56 správně. Oprávněných nejistot 51, další čtyři zůstaly bez doloženého konce animace. U čtyř doplňkových ověření skutečného cíle došlo ke dvěma správným potvrzením a dvěma správným neshodám. Čtyři původní neurčité výsledky tím nezapočítávám jako potvrzení.
+
+Replay #15 porovnává se starším Analyzerem 1.3.0 na 4bf61ec, který měl v tomto běhu 1 198 správných. B zlepšuje 168 a nezhoršuje žádný. Tato sada má vlastní rozsah a kontrolní klíč, nezahrnuje nové výměny stran a oddělené podmínky z [nezávislé sady](REGRESSIONS.md).
