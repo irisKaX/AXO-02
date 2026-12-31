@@ -2,7 +2,7 @@
 // user interface shows. Nothing is measured or judged again here: amounts, words
 // and verdicts come from the core, this module only links them by identity. A
 // pair that does not belong together, or a link that leads nowhere, is refused.
-export const INTERFACE_VERSION = "1.0";
+export const INTERFACE_VERSION = "1.1";
 export const SECTIONS = [
   "metadata",
   "openGraph",

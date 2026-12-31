@@ -31,7 +31,8 @@
         images: [],
         prices: [],
         text: [],
-        visibility: []
+        visibility: [],
+        files: []
       };
       for (const root of roots()) {
         const each = (selector, read) => root.querySelectorAll(selector).forEach(read);
@@ -39,6 +40,11 @@
           "meta[name],meta[property]",
           (e) => parts.metadata.push(e.getAttribute("name") ?? e.getAttribute("property"), e.content)
         );
+        each("link[rel],base[href]", (e) => {
+          const rel = (e.getAttribute("rel") ?? "base").toLowerCase();
+          if (/\b(?:base|canonical|alternate|amphtml|prev|next|shortlink)\b/.test(rel) && !/stylesheet/.test(rel))
+            parts.metadata.push(rel, ...["href", "hreflang", "media", "type"].map((a) => e.getAttribute(a) ?? "-"));
+        });
         each('script[type="application/ld+json"]', (e) => parts.structuredData.push(e.textContent));
         each(
           "[itemprop],[property]:not(meta)",
@@ -61,6 +67,7 @@
             e.getAttribute("alt") ?? "-"
           )
         );
+        each("img", (e) => parts.files.push(e.currentSrc, e.complete && e.naturalWidth > 0));
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
         for (let n = walker.nextNode(); n; n = walker.nextNode()) {
           if (SKIP.has(n.parentElement?.tagName)) continue;
@@ -75,7 +82,7 @@
         const shown = root === document ? document.body : root.host;
         parts.visibility.push(steady(shown?.innerText ?? ""));
       }
-      const out = { address: hash(location.href), viewport: innerWidth };
+      const out = { address: hash(location.href), viewport: innerWidth + "/" + devicePixelRatio };
       for (const [key, list] of Object.entries(parts)) out[key] = hash(list.join(""));
       return out;
     }
@@ -91,6 +98,7 @@
         for (const root of roots())
           if (!observed.has(root)) {
             observed.add(root);
+            for (const event of ["load", "error"]) root.addEventListener(event, (e) => e.target?.localName === "img" && touched(), true);
             observer.observe(root, {
               subtree: true,
               childList: true,
@@ -119,7 +127,11 @@
         const { port, base } = entry;
         try {
           if (!base) return port.postMessage({ type: "lost" });
-          const areas = Object.keys(now).filter((k) => now[k] !== base[k]);
+          const areas = Object.keys(now).filter((k) => k !== "files" && now[k] !== base[k]);
+          if (!areas.length && now.files !== base.files) {
+            base.files = now.files;
+            port.postMessage({ type: "images" });
+          }
           port.postMessage(areas.length ? { type: "changed", areas } : { type: "same" });
           if (areas.length) ports.delete(entry);
         } catch {
@@ -133,6 +145,7 @@
         port.onMessage.addListener((message) => {
           if (message?.type === "watch") {
             entry.base = memory.filter(([time]) => time <= message.time).at(-1)?.[1] ?? null;
+            entry.base &&= { ...entry.base };
             ports.add(entry);
           }
           observe();

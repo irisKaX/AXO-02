@@ -13,3 +13,17 @@ chrome.action.onClicked.addListener(async (tab) => {
   await chrome.windows.update(panel.windowId, { focused: true });
   await chrome.runtime.sendMessage({ type: "axo-open", tabId: source }).catch(() => {});
 });
+
+// A page of results that takes pictures names its temporary tab here. When the page
+// disappears in the middle, the tab is closed for it. Its messages keep this alive.
+chrome.runtime.onConnect.addListener((port) => {
+  if (port.name !== "axo-previews") return;
+  const tabs = new Set();
+  port.onMessage.addListener(({ opened, closed }) => {
+    if (opened) tabs.add(opened);
+    tabs.delete(closed);
+  });
+  port.onDisconnect.addListener(() => {
+    for (const id of tabs) chrome.tabs.remove(id).catch(() => {});
+  });
+});

@@ -1,5 +1,6 @@
 // The one shape a user interface receives, whatever happened.
 import { INTERFACE_VERSION } from "./model.js";
+import { initialPreviews } from "./previews.js";
 
 export const STATUSES = [
   "idle",
@@ -55,6 +56,7 @@ export function makeState({
   versions = null,
   requestId = 0,
   sequence = 0,
+  previews = initialPreviews(),
   example = false,
 }) {
   if (!STATUSES.includes(status)) throw new Error("status " + status);
@@ -80,11 +82,17 @@ export function makeState({
       ? "none"
       : ({ current: "current", outdated: "outdated" }[state.state] ?? "unconfirmed"),
     reason: reason && { code: reason, message },
-    can: { refresh, reopenFromIcon: reopen },
+    can: {
+      refresh,
+      reopenFromIcon: reopen,
+      capture: !!data && previews.available && previews.state !== "running",
+      checkHeaders: !!data && status !== "stale" && data.sections.robots.headers?.state !== "checking",
+    },
     freshness: state,
     source,
     identity,
     versions,
     data,
+    previews,
   });
 }
