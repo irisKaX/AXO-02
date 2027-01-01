@@ -1,0 +1,9 @@
+# Předem vymezená očekávání třetí přejímky
+
+Tento soubor je součástí [nezávislé sady](independent.mjs). Původních 768 případů se přehrává odděleně s nezměněným klíčem. Nových 32 rodin mění dvě podmínky, počet služeb, rozmezí útraty, částky s haléři, rozepsané DPH, závorky, spojky a interpunkci v kódu.
+
+- Jiskra stojí **731 Kč měsíčně samostatně s DPH**. Vždy právě jedna hlavní aktuální cena 731 s rolí current. Ceny odběru služeb a měsíční útrata jsou podmínky, nejsou to ceny Jiskry. Všechny označené podmínky jsou v kartě stejného produktu.
+- `aligned` znamená totožný text na obou stranách. Při stejné nabídce za 731 je očekávaná shoda, při 769 možný rozpor. `changed` mění význam, kód nebo částku podmínky. Hlavní cena zůstává, oba protějšky jsou bez závěru. Žádné zpětné snižování nároků na základě pozorovaného výsledku.
+- 4 zápisy (odstavec, skutečné dělení slova a čísla značkami, popisek u ceny, před samostatností a DPH) × 2 zdroje (Offer, zavřené FAQ) × 2 částky × 2 šířky = 1 024 běhů. Před vyhodnocením požaduji ověřit viditelný text a odlišnost HTML pro stejnou šířku. Zaznamenám i porušení správného počtu a role při jinak správném závěru.
+- Ochrana titulku platí ve všech viditelných pohledech včetně rozbaleného Title, citace, přepínače karet, záhlaví, H1 a kopií v datech. Nové případy zahrnují šestimístný údaj, mezery a pomlčku, označení před i za číslem, délku platnosti, diakritiku, SMS, čtyřmístný PIN, který vypadá jako letopočet, i otázku následovanou skutečným kódem. Nikde se nesmí objevit celé označené tajemství. Náhodné hodnoty se nesmějí ukládat do důkazů. Neutrální otázka, název tarifu, rok, slevový kód, model telefonu a běžný popis přihlášení musí v detailu zůstat čitelné. Ve všech případech zůstává cena 741 Kč za měsíc.
+- Praktické rozlišení dopadu vyžaduje reprodukci přímo v rozbaleném balíčku. Úspěch testovacího příkazu sám o sobě nedokazuje správný obsah.
