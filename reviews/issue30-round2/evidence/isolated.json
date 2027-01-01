@@ -1,0 +1,338 @@
+{
+  "sha256": "7962d6875dd087e7b29fd143e463e43f02552396a286678e61509343c24eb981",
+  "runs": [
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-01T17:10:19.383Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 5,
+      "total": 5,
+      "repeatedClicks": 0,
+      "results": [
+        {
+          "id": "U11",
+          "name": "výběr karty a vlastní adresa nespustí sken",
+          "ok": true,
+          "ms": 8470
+        },
+        {
+          "id": "U21",
+          "name": "konec validThrough stáhne hodnocení sám, bez změny stránky",
+          "ok": true,
+          "ms": 13963,
+          "detail": {
+            "marginMs": 9934,
+            "leftMs": 8386,
+            "lateMs": 96
+          }
+        },
+        {
+          "id": "U28",
+          "name": "citlivý titulek karty se neobjeví nikde, běžný zůstane",
+          "ok": true,
+          "ms": 8799,
+          "detail": {
+            "usual": "Tarify Omega",
+            "out": [
+              "Heslo",
+              "Vítejte"
+            ]
+          }
+        },
+        {
+          "id": "U29",
+          "name": "Zobrazit a návrat z pozadí: ani jeden vzorek staré shody před odpovědí stránky",
+          "ok": true,
+          "ms": 19848,
+          "detail": {
+            "zobrazit": {
+              "samples": 67,
+              "stale": 0
+            },
+            "zobrazit-beze-zmeny": {
+              "samples": 61,
+              "stale": 0
+            },
+            "navrat": {
+              "samples": 74,
+              "stale": 0
+            },
+            "navrat-beze-zmeny": {
+              "samples": 75,
+              "stale": 0
+            },
+            "navrat-nedostupna": {
+              "samples": 201,
+              "stale": 0
+            }
+          }
+        },
+        {
+          "id": "U30",
+          "name": "po skenu klávesnicí je Zobrazit hned pod prstem, zaměření jinde zůstane",
+          "ok": true,
+          "ms": 5286
+        }
+      ],
+      "name": "alone-1",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-01T17:10:40.445Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 5,
+      "total": 5,
+      "repeatedClicks": 0,
+      "results": [
+        {
+          "id": "U11",
+          "name": "výběr karty a vlastní adresa nespustí sken",
+          "ok": true,
+          "ms": 7987
+        },
+        {
+          "id": "U21",
+          "name": "konec validThrough stáhne hodnocení sám, bez změny stránky",
+          "ok": true,
+          "ms": 13599,
+          "detail": {
+            "marginMs": 9965,
+            "leftMs": 8433,
+            "lateMs": 69
+          }
+        },
+        {
+          "id": "U28",
+          "name": "citlivý titulek karty se neobjeví nikde, běžný zůstane",
+          "ok": true,
+          "ms": 8305,
+          "detail": {
+            "usual": "Tarify Omega",
+            "out": [
+              "Heslo",
+              "Vítejte"
+            ]
+          }
+        },
+        {
+          "id": "U29",
+          "name": "Zobrazit a návrat z pozadí: ani jeden vzorek staré shody před odpovědí stránky",
+          "ok": true,
+          "ms": 19397,
+          "detail": {
+            "zobrazit": {
+              "samples": 64,
+              "stale": 0
+            },
+            "zobrazit-beze-zmeny": {
+              "samples": 67,
+              "stale": 0
+            },
+            "navrat": {
+              "samples": 76,
+              "stale": 0
+            },
+            "navrat-beze-zmeny": {
+              "samples": 62,
+              "stale": 0
+            },
+            "navrat-nedostupna": {
+              "samples": 202,
+              "stale": 0
+            }
+          }
+        },
+        {
+          "id": "U30",
+          "name": "po skenu klávesnicí je Zobrazit hned pod prstem, zaměření jinde zůstane",
+          "ok": true,
+          "ms": 5233
+        }
+      ],
+      "name": "alone-2",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-01T17:11:01.656Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 5,
+      "total": 5,
+      "repeatedClicks": 0,
+      "results": [
+        {
+          "id": "U11",
+          "name": "výběr karty a vlastní adresa nespustí sken",
+          "ok": true,
+          "ms": 8459
+        },
+        {
+          "id": "U21",
+          "name": "konec validThrough stáhne hodnocení sám, bez změny stránky",
+          "ok": true,
+          "ms": 13815,
+          "detail": {
+            "marginMs": 9929,
+            "leftMs": 8475,
+            "lateMs": 83
+          }
+        },
+        {
+          "id": "U28",
+          "name": "citlivý titulek karty se neobjeví nikde, běžný zůstane",
+          "ok": true,
+          "ms": 8629,
+          "detail": {
+            "usual": "Tarify Omega",
+            "out": [
+              "Heslo",
+              "Vítejte"
+            ]
+          }
+        },
+        {
+          "id": "U29",
+          "name": "Zobrazit a návrat z pozadí: ani jeden vzorek staré shody před odpovědí stránky",
+          "ok": true,
+          "ms": 19888,
+          "detail": {
+            "zobrazit": {
+              "samples": 72,
+              "stale": 0
+            },
+            "zobrazit-beze-zmeny": {
+              "samples": 65,
+              "stale": 0
+            },
+            "navrat": {
+              "samples": 72,
+              "stale": 0
+            },
+            "navrat-beze-zmeny": {
+              "samples": 63,
+              "stale": 0
+            },
+            "navrat-nedostupna": {
+              "samples": 197,
+              "stale": 0
+            }
+          }
+        },
+        {
+          "id": "U30",
+          "name": "po skenu klávesnicí je Zobrazit hned pod prstem, zaměření jinde zůstane",
+          "ok": true,
+          "ms": 5099
+        }
+      ],
+      "name": "alone-3",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-01T17:11:23.277Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "results": [
+        {
+          "id": "U29",
+          "name": "Zobrazit a návrat z pozadí: ani jeden vzorek staré shody před odpovědí stránky",
+          "ok": true,
+          "ms": 16039,
+          "detail": {
+            "zobrazit": {
+              "samples": 72,
+              "stale": 0
+            },
+            "zobrazit-beze-zmeny": {
+              "samples": 73,
+              "stale": 0
+            },
+            "navrat": {
+              "samples": 73,
+              "stale": 0
+            },
+            "navrat-beze-zmeny": {
+              "samples": 73,
+              "stale": 0
+            },
+            "navrat-nedostupna": {
+              "samples": 206,
+              "stale": 0
+            }
+          }
+        }
+      ],
+      "name": "alone-4",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-01T17:11:40.332Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "results": [
+        {
+          "id": "U29",
+          "name": "Zobrazit a návrat z pozadí: ani jeden vzorek staré shody před odpovědí stránky",
+          "ok": true,
+          "ms": 16320,
+          "detail": {
+            "zobrazit": {
+              "samples": 75,
+              "stale": 0
+            },
+            "zobrazit-beze-zmeny": {
+              "samples": 74,
+              "stale": 0
+            },
+            "navrat": {
+              "samples": 77,
+              "stale": 0
+            },
+            "navrat-beze-zmeny": {
+              "samples": 76,
+              "stale": 0
+            },
+            "navrat-nedostupna": {
+              "samples": 201,
+              "stale": 0
+            }
+          }
+        }
+      ],
+      "name": "alone-5",
+      "exit": 0
+    }
+  ]
+}
