@@ -1510,7 +1510,7 @@ body>footer.axo-bar strong{white-space:nowrap;font-size:calc(1.14 * var(--r));le
 
 /* PI3 – historická analýza jako režim Page Inspectoru */
 #app .archive .ar-details:not([hidden]){display:flex;flex-direction:column;overflow:visible;padding:0;gap:clamp(10px,1.5vh,14px);min-width:0}
-.hv-context,.hv-actions,.hv-page>div,.hv-band,.hv-moment,.hv-versions{display:flex;align-items:center;min-width:0}
+.hv-context,.hv-actions,.hv-page>div{display:flex;align-items:center;min-width:0}
 .hv-context{gap:clamp(12px,1.3vw,20px);flex:none;color:var(--ink)}
 #app .archive .hv-context button{white-space:nowrap}
 #app .archive .hv-context .hv-back{display:inline-flex;align-items:center;gap:9px;flex:none;min-height:44px;padding:0 17px 0 13px;border:1.5px solid #6d29d9;border-radius:12px;background:white;color:#6d29d9;font:650 15px AxInter,sans-serif;transition:background .18s,color .18s}
@@ -1532,34 +1532,6 @@ body>footer.axo-bar strong{white-space:nowrap;font-size:calc(1.14 * var(--r));le
 #app .archive .hv-context .hv-actions button.ab-secondary{background:white;color:var(--ink);border:1px solid #16161736;padding:0 17px}
 #app .archive .hv-context .hv-actions button.ab-secondary:enabled:hover{border-color:#6d29d9;color:#6d29d9}
 #app .archive .hv-context .hv-actions button:disabled{color:#71717a;background:#f0f0f2;border-color:transparent;cursor:default}
-
-/* Modrý pás drží pohromadě čas záznamu a přepínání verzí. */
-.hv-band{flex:none;justify-content:space-between;gap:20px;min-height:58px;padding:6px 8px 6px 16px;border-radius:15px;background:#0050ff;color:white}
-.hv-moment{gap:12px;flex:none}
-.hv-moment svg{width:25px;height:25px;flex:none}
-.hv-moment b{display:block;font:700 15.5px/1.3 AxInter,sans-serif;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
-.hv-moment small{display:block;font:500 13px/1.35 AxInter,sans-serif}
-#app .archive .hv-single{color:white;margin:0 10px 0 0;font:500 14px/1.4 AxInter,sans-serif}
-.hv-versions{gap:4px;justify-content:flex-end}
-#app .archive .hv-versions button{border:0;background:none;color:white;cursor:pointer;flex:none}
-#app .archive .hv-versions>button{display:flex;align-items:center;gap:3px;height:36px;padding:0 8px;border-radius:10px;font:650 13px AxInter,sans-serif;transition:background .16s}
-.hv-versions>button svg{width:17px;height:17px;transition:transform .2s var(--ax-ease)}
-.hv-older svg{rotate:180deg}
-#app .archive .hv-versions>button:enabled:hover{background:#0038b8}
-.hv-older:enabled:hover svg,.hv-newer:enabled:hover svg{transform:translateX(2px)}
-#app .archive .hv-versions>button:disabled{opacity:.5;cursor:default}
-.hv-track{position:relative;display:flex;min-width:0;padding:3px;gap:2px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:12px;background:#0038b8}
-.hv-track::-webkit-scrollbar{display:none}
-.hv-pin{position:absolute;top:3px;bottom:3px;left:0;border-radius:9px;background:white;transition:transform .34s var(--ax-ease),width .34s var(--ax-ease)}
-#app .archive .hv-track [role=radio]{position:relative;padding:4px 12px;border-radius:9px;text-align:left;transition:color .2s,background .16s}
-#app .archive .hv-track [role=radio]:not([aria-checked=true]):hover{background:#0050ff}
-#app .archive .hv-track [aria-checked=true]{color:#0038b8;cursor:default}
-#app .archive .hv-track b{display:block;font:650 13.5px/1.35 AxInter,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
-.hv-track b span{font-weight:500}
-.hv-track small{display:flex;align-items:center;gap:4px;font:500 12px/1.35 AxInter,sans-serif;white-space:nowrap}
-.hv-track small svg{width:13px;height:13px;stroke-width:2.2}
-#app .archive .hv-band button:focus-visible{outline:2px solid white;outline-offset:-2px}
-#app .archive .hv-track [aria-checked=true]:focus-visible{outline-color:#161617}
 
 .hv-say{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hv-stage{flex:1;min-height:0;min-width:0;overflow:clip;overflow-clip-margin:4px}
@@ -1589,59 +1561,7 @@ body>footer.axo-bar strong{white-space:nowrap;font-size:calc(1.14 * var(--r));le
 #app .layout.ov .pi-head .hv-step button:is(:hover,:focus-visible){background:#6d29d9;color:white}
 .hv-step button:first-child svg{rotate:180deg}
 .hv-step svg{width:19px;height:19px}
-.hv-cover{display:grid;gap:8px;font:650 14px/1.3 AxInter,sans-serif;width:clamp(210px,22vw,300px)}
-.hv-cover>div{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.hv-cover i{height:7px;border-radius:4px;background:#1ee308}
-.hv-cover i[data-tone=bad]{background:#ef233c}.hv-cover i[data-tone=warn]{background:#faa307}
-.hv-cover i[data-tone=part]{background:repeating-linear-gradient(115deg,#faa307 0 4px,white 4px 7px)}
-.hv-cover i[data-tone=none]{background:repeating-linear-gradient(115deg,#a9a9b2 0 4px,white 4px 7px)}
 .hv-stage .pi-mark[data-tone=part]:after{background:transparent;box-shadow:none;border:1.75px dashed #faa307;width:11px;height:11px;box-sizing:border-box}
-
-/* Přehled: nejdřív nálezy, vedle nich všechny oblasti */
-.hv-over{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:var(--space)}
-.hv-panel{display:flex;flex-direction:column;min-height:0;border:1px solid var(--rule);border-radius:var(--round);background:white;overflow:hidden}
-#app .hv-panel header{display:flex;align-items:center;justify-content:space-between;flex:none;min-height:0;height:auto;margin:0;padding:11px 18px;border-bottom:1px solid var(--rule)}
-#app .hv-panel h2{margin:0;font:700 clamp(25px,2vw,30px)/1.1 AxBig,sans-serif;letter-spacing:-.02em;color:#161617}
-.hv-panel header span,.hv-group-head>span{min-width:28px;padding:4px 8px;border-radius:9px;text-align:center;font:700 14px/1.3 AxInter,sans-serif;background:#ef233c;color:white;font-variant-numeric:tabular-nums}
-.hv-panel header span[data-tone=ok]{background:#1ee308;color:#161617}
-.hv-panel header span[data-tone=none]{background:#161617}
-.hv-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 10px 8px}
-.hv-scroll:focus-visible{outline-offset:-3px}
-.hv-group+.hv-group{border-top:1px solid var(--rule);margin-top:6px}
-#app .hv-stage :is(.hv-group button){display:flex;align-items:center;gap:12px;width:100%;border:0;background:white;color:var(--ink);text-align:left;cursor:pointer;border-radius:11px;padding:8px;transition:background .15s,color .15s}
-#app .hv-stage .hv-group .hv-group-head{padding-block:11px 7px;gap:9px;font:700 15px/1.3 AxInter,sans-serif;background:white}
-#app .hv-stage .hv-group .hv-group-head:hover{color:#6d29d9}
-.hv-panel .hv-group-head>span{min-width:0;padding:0;background:none;color:#c61836;font-size:15px}
-.hv-group svg{width:18px;height:18px;flex:none}
-.hv-group button>svg:last-child{margin-left:auto;color:#6d29d9;transition:transform .2s var(--ax-ease)}
-.hv-group button:hover>svg:last-child{transform:translateX(3px)}
-#app .hv-stage .hv-item:is(:hover,:focus-visible){background:#f5f5f6}
-#app .hv-stage .hv-item.hv-was{box-shadow:inset 3px 0 #6d29d9;border-radius:4px 11px 11px 4px}
-.hv-item>img{width:62px;height:40px;object-fit:cover;border-radius:8px;flex:none}
-.hv-item>i{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:10px;background:#ef233c;color:white}
-.hv-item>span:not(.hv-pair){min-width:0;flex:1}
-.hv-item strong{display:block;font:650 15px/1.35 AxInter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hv-item small{display:block;font:400 13px/1.4 AxInter,sans-serif;color:#585568}
-.hv-pair{display:grid;grid-template-columns:auto auto;gap:0 9px;align-items:baseline;text-align:right;font:650 14px/1.35 AxInter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.hv-pair small{text-align:left}.hv-pair em{font-style:normal;color:#c61836}
-#app .hv-stage .hv-group .hv-rest{color:#6d29d9;font:650 14px AxInter,sans-serif;width:auto}
-#app .hv-stage .hv-group .hv-rest:hover{text-decoration:underline;text-underline-offset:3px}
-.hv-lost{margin:0 8px 11px;font-size:13.5px;line-height:1.45;color:#585568}
-.hv-warn{display:flex;gap:11px;margin:12px 8px 6px;padding:2px 0 2px 12px;border-left:4px solid #faa307;font:400 13.5px/1.45 AxInter,sans-serif;color:#585568}
-.hv-warn[data-tone=info]{border-color:#0050ff}
-.hv-warn svg{display:none}
-.hv-warn b{display:block;color:var(--ink);font-size:14px}
-.hv-cards{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(min-content,1fr);gap:10px;min-height:0;overflow:auto;padding:1px;margin:-1px}
-#app .ov .hv-cards .hv-card{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:left;cursor:pointer;background:white;border:1px solid var(--rule);border-radius:var(--round);padding:clamp(9px,1.35vh,15px) 14px;min-width:0;color:var(--ink)}
-#app .ov .hv-cards .hv-card:first-child{grid-column:1/-1}
-#app .ov .hv-cards .hv-card:is(:hover,:focus-visible){border-color:#6d29d9}
-#app .ov .hv-card .sumTop{font-size:15px;font-weight:700}
-#app .ov .hv-card .sumTop svg{width:17px;height:17px;color:#6d29d9;transition:transform .2s var(--ax-ease)}
-#app .ov .hv-card:hover .sumTop svg{transform:translateX(3px)}
-.hv-info{font-size:13px;line-height:1.4;color:#585568;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hv-tone{display:flex;align-items:center;gap:6px;margin-top:auto;font:650 13.5px/1.4 AxInter,sans-serif;white-space:nowrap}
-.hv-tone svg{width:16px;height:16px;flex:none;stroke-width:2.2}
-.hv-tone[data-tone=bad]{color:#c61836}.hv-tone[data-tone=ok]{color:#066444}.hv-tone:is([data-tone=warn],[data-tone=part]){color:#954000}.hv-tone[data-tone=none]{color:#585568}
 
 /* Konkrétní nález uvnitř oblasti */
 #app .ov .tiles article.hv-hit,#app .ov .price-card.hv-hit{border-color:#ef233c;box-shadow:inset 0 0 0 1px #ef233c}
@@ -1714,17 +1634,10 @@ body>footer.axo-bar strong{white-space:nowrap;font-size:calc(1.14 * var(--r));le
 @media(max-height:690px){
  #app .archive .ar-details:not([hidden]){gap:9px}
  #app .archive .hv-context :is(.hv-back,.hv-actions button:is(.ab-primary,.ab-secondary)){min-height:40px}
- .hv-band{min-height:50px;padding-block:3px;border-radius:13px}
- #app .archive .hv-track [role=radio]{padding-block:2px}
  #app .hv-stage .pi-head .pi-title p{font-size:13.5px}
- #app .hv-panel header{padding-block:8px}
- .hv-cards{gap:8px}
 }
 @media(max-width:1180px){
  #app .hv-ro .hv-find #lk-filters{grid-template-columns:repeat(4,minmax(0,1fr)) 44px 44px}
- .hv-band{gap:12px;padding-left:13px}
- #app .archive .hv-versions>button span{display:none}
- #app .archive .hv-track [role=radio]{padding-inline:9px}
 }
 @media(max-width:1040px){
  #app .hv-ro #lk-results :is(th,td):nth-child(3){display:none}#app .hv-ro #lk-results :is(th,td):first-child{width:42%}
@@ -1733,18 +1646,12 @@ body>footer.axo-bar strong{white-space:nowrap;font-size:calc(1.14 * var(--r));le
 @media(max-width:980px){
  #app .archive .hv-context .hv-back{font-size:14px;padding-inline:10px 13px}
  #app .archive .hv-context .hv-actions button:is(.ab-primary,.ab-secondary){font-size:14px;padding-inline:12px}
- .hv-moment svg{display:none}
- .hv-moment b{font-size:14px}.hv-moment small{font-size:12px}
- .hv-over{gap:11px}
- .hv-cover{width:190px;font-size:13px}
- #app .hv-stage .hv-item>i,.hv-item>img{width:34px;height:34px}
- .hv-pair small{display:none}.hv-pair{grid-template-columns:auto}
  #app .layout.ov .pi-head.hv-head .hv-tools>button{padding-inline:11px;font-size:13px}
  .hv-step span{min-width:80px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
  #app .hv-stage .emView .nxPicture,.hv-now{animation:none}
- .hv-pin,.hv-context svg,.hv-band svg,.hv-stage svg{transition:none}
+ .hv-context svg,.hv-stage svg{transition:none}
 }
 
 /* PI2.4 */
@@ -3018,6 +2925,125 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 :host(#shot) input[type=checkbox]:active{scale:.91}
 :host(#shot) input[type=checkbox]:focus-visible{outline:2px solid var(--ax-brand);outline-offset:2px}
 :host(#shot) input[type=checkbox]:disabled{opacity:.5;cursor:not-allowed}
+</style>
+<style id="pi281">
+/* PI2.8.1 · Katalog 35, 36, 43–45, 47, 66 a 70 */
+#app .archive .ar-details{--line:#e7e7eb;--ink:#161617;--sub:#585568;--pad:clamp(14px,1.35vw,22px);scrollbar-gutter:auto}
+#app .archive .ar-details :is(.hr-report,.hv-stage,#hr-menu)[hidden]{display:none!important}
+#app .archive .ar-details:not([hidden]){gap:0}
+#app .archive .hv-context{padding:0 1px clamp(10px,1.65vh,18px);border-bottom:1px solid var(--rule);position:relative;z-index:8}
+#app .archive .hv-context .hv-back{font-size:14px;min-height:44px}
+#app .archive .hv-context .hv-page{border-left:1px solid var(--rule);padding-left:var(--pad)}
+#app .archive .hv-context .hv-page strong{font-size:clamp(25px,2.25vw,32px)}
+#app .archive .hv-context .hv-actions .hv-compare{font:650 14px AxInter,sans-serif;min-height:44px;border-radius:11px}
+.hr-more{position:relative}
+#app .archive .hv-context .hr-menuBtn{display:grid;place-items:center;width:44px;height:44px;background:white;border-radius:11px;border:1px solid #16161736;color:var(--ink);transition:color .16s,background .16s}
+#app .archive #hr-menu{position:absolute;right:0;top:calc(100% + 8px);padding:6px;border-radius:15px;box-shadow:0 10px 32px #21154d22;border:1px solid #e6e4ee;background:white;animation:ax-in .16s var(--ax-ease)}
+#app .archive #hr-menu button{display:flex;align-items:center;gap:12px;width:100%;padding:0 14px;min-height:42px;border:0;border-radius:10px;font:500 14px AxInter,sans-serif;background:white;color:var(--ink)}
+#app .archive #hr-menu button:is(:hover,:focus-visible){color:white;background:#6d29d9}
+#app .archive .hr-date{display:flex;align-items:center;gap:9px;font:500 14px AxInter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:2px}
+#app .archive .hr-date [role=combobox]{font:500 14px AxInter,sans-serif;gap:10px;min-width:218px;min-height:44px}
+#app .archive .hr-date [role=listbox]{min-width:290px;max-width:330px}
+#app .archive .hr-date .hr-clock,#app .archive .hr-date>svg{color:#6d29d9;transform:none;width:19px;height:19px}
+#app .archive .hr-date [role=combobox] span{flex:1}
+#app .hv-stage{margin-top:16px}
+#app .hv-stage>.layout.ov{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+#app .hv-stage>.layout.ov>.pi-rail{display:none}
+#app .hv-stage>.layout.ov>.ovmain{grid-column:1/-1;width:100%;height:100%;margin:0;min-width:0}
+#app .archive .hr-report{min-height:0;flex:1;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;color:var(--ink);font:400 14px/1.45 AxInter,sans-serif;padding:0 4px 2px 0;scrollbar-gutter:stable;scroll-padding-block:6px;overflow-anchor:none}
+.hr-heading{display:flex;align-items:center;gap:18px;margin:clamp(12px,2vh,22px) 0 clamp(12px,1.8vh,19px)}
+#app .archive .hr-heading h1{font:700 clamp(32px,3vw,46px)/1.06 AxBig,sans-serif;margin:0;letter-spacing:-.02em;color:var(--ink);outline:none}
+#app .archive .hr-heading .hv-badge{border-left:1px solid var(--rule);padding-left:18px;font-size:14px}
+.hr-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:15px;background:#f6f6f7;padding:clamp(11px,1.75vh,18px) 0}
+.hr-stats>div{display:flex;align-items:center;gap:14px;min-width:0;padding:0 clamp(16px,2vw,36px)}
+.hr-stats>div+div{border-left:1px solid #dcdce1}
+#app .archive .hr-stats svg{width:25px;height:25px;flex:none;color:#0050ff;stroke-width:1.9}
+#app .archive .hr-stats [data-metric=hit] svg{color:#ef233c}
+#app .archive .hr-stats [data-metric=manual] svg{color:#e58500}
+#app .archive .hr-stats [data-metric=clear] svg{color:#09843b}
+.hr-stats small{display:block;font:500 13px/1.4 AxInter,sans-serif;color:var(--sub)}
+.hr-stats b{display:block;font:700 clamp(18px,1.43vw,22px)/1.28 AxInter,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin-top:1px}
+#app .archive .hr-summary{color:var(--sub);margin:14px 0 0;font:500 14px/1.45 AxInter,sans-serif}
+.hr-list{margin-top:clamp(14px,2vh,20px);border:1px solid var(--rule);border-radius:16px;background:white}
+.hr-group+.hr-group{border-top:1px solid var(--line)}
+#app .archive .hr-group h2{margin:0;padding:0}
+#app .archive .hr-head{display:grid;align-items:center;grid-template-columns:minmax(205px,25%) minmax(0,1fr) max-content 20px;gap:18px;width:100%;min-height:clamp(56px,8.35vh,80px);padding:10px var(--pad);background:none;border:0;border-radius:14px;text-align:left;color:var(--ink);font:400 14px/1.4 AxInter,sans-serif;letter-spacing:0;transition:color .16s}
+.hr-label{display:flex;align-items:center;gap:14px}
+.hr-label b{font-size:15px;font-weight:650;letter-spacing:-.02em;transition:color .16s}
+#app .hr-label svg{width:21px;height:21px;color:#6d29d9;flex:none}
+.hr-note{color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .hr-head>svg{width:19px;height:19px;color:var(--sub);transition:transform .22s var(--ax-ease),color .16s}
+#app .archive .hr-head:is(:hover,:focus-visible,[aria-expanded=true]) :is(b,svg:last-child:not(.hr-state svg)){color:#6d29d9}
+#app .archive .hr-head[aria-expanded=true]>svg{transform:rotate(180deg)}
+#app .archive .hr-head:focus-visible,#app .archive .hr-hit:focus-visible{outline:2px solid #6d29d9;outline-offset:-4px}
+#app .archive .hr-state{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font:600 13.5px/1.35 AxInter,sans-serif;color:var(--sub)}
+#app .archive .hr-state svg{width:17px;height:17px;flex:none;stroke-width:2.1}
+#app .archive .hr-state[data-tone=bad]{color:#c61836}
+#app .archive .hr-state[data-tone=ok]{color:#056049}
+#app .archive .hr-state[data-tone=warn]{color:#a33a00}
+#app .archive .hr-state[data-tone=warn] svg{color:#e58500}
+.hr-body{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .23s var(--ax-ease),opacity .18s}
+.hr-body[inert]{grid-template-rows:0fr;opacity:0}
+.hr-body>div{min-height:0;overflow:hidden}
+.hr-inner{padding:0 var(--pad) 14px calc(35px + var(--pad));min-width:0}
+#app .archive .hr-inner p,#app .archive .hr-view p{margin:0 0 12px;color:var(--sub);font:400 14px/1.5 AxInter,sans-serif}
+#app .archive .hr-link{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0;border:0;border-radius:6px;color:#6d29d9;background:none;font:600 14px AxInter,sans-serif;transition:color .16s,transform 90ms}
+#app .archive .hr-link:hover{color:#4b13bf;text-decoration:underline;text-underline-offset:4px}
+#app .archive .hr-link svg{width:17px;height:17px;transition:transform .18s var(--ax-ease)}
+#app .archive .hr-link:hover svg{transform:translateX(2px)}
+#app .archive .hr-hit,.hr-fact{display:flex;align-items:center;gap:14px;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);background:white;min-height:45px;padding:9px 0;color:var(--ink);font:400 14px/1.45 AxInter,sans-serif;overflow-wrap:anywhere}
+.hr-fact b{min-width:112px}
+#app .archive .hr-hit{padding-inline:10px;border-radius:8px}
+#app .archive .hr-hit b{margin-right:auto}
+#app .archive .hr-hit:hover{color:#6d29d9}
+.hr-hit>svg{width:17px;height:17px}
+.hr-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:3px;margin:-3px}
+#app .archive .hr-gallery+.hr-link{margin-top:8px}
+#app .archive .hr-image{display:flex;align-items:center;gap:clamp(12px,1.1vw,20px);border-radius:14px;border:1px solid var(--rule);padding:13px;text-align:left;background:white;color:var(--ink);font:400 14px/1.42 AxInter,sans-serif;min-width:0;transition:border-color .16s,box-shadow .16s}
+#app .archive .hr-image:is(:hover,:focus-visible){border-color:#6d29d9;box-shadow:inset 0 0 0 1px #6d29d9;outline:none}
+.hr-thumb{display:grid;place-items:center;position:relative;flex:0 0 40%;min-width:0;height:clamp(115px,15vh,158px);border-radius:9px;overflow:hidden;background:#f5f5f6}
+.hr-thumb img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#app .archive .hr-thumb svg{position:absolute;right:7px;bottom:7px;width:29px;height:29px;color:white;background:#6d29d9;padding:5px;border-radius:8px;opacity:0;transform:scale(.88);transition:opacity .15s,transform .2s}
+#app .archive .hr-image:is(:hover,:focus-visible) .hr-thumb svg{opacity:1;transform:none}
+.hr-data{min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.hr-data strong{font-size:16px;letter-spacing:-.025em;margin-top:4px}
+.hr-data small,.hr-alt{color:var(--sub);font-size:13px}
+#app .archive .ab-modal[data-mode=media]{width:min(720px,90vw)}
+.hr-view{padding:18px 24px}
+.hr-view img{width:100%;height:clamp(150px,43vh,440px);object-fit:contain;border-radius:12px;background:#f5f5f6}
+.hr-view>div{display:flex;justify-content:space-between;align-items:baseline;margin:15px 0 0}
+.hr-view small{color:#585568}
+.hr-report .hv-empty{display:grid;justify-items:center;text-align:center;padding:36px 0}
+.hr-report .hv-empty h3{margin:12px 0 0;font:700 32px AxBig,sans-serif}
+@media(max-height:700px){
+ #app .archive .hr-head{min-height:clamp(46px,8.5vh,58px);padding-block:8px}
+ #app .hr-heading{margin-block:10px}
+ #app .archive .hr-heading h1{font-size:32px}
+ .hr-stats{padding-block:9px}
+ .hr-list{margin-top:12px}
+}
+@media(max-width:1100px){
+ #app .archive .hr-head{grid-template-columns:196px minmax(0,1fr) max-content 18px;gap:12px}
+ .hr-label b{font-size:14px}
+ .hr-label{gap:9px}
+ .hr-stats>div{gap:9px;padding-inline:12px}
+ .hr-inner{padding-left:var(--pad)}
+ .hr-data strong{font-size:14px}
+ .hr-data small{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#app .archive .ar-details *{animation:none!important;transition:none!important}}
+
+#app .archive .hr-heading,.hr-stats,.hr-list{min-width:0}
+#app .archive .hr-heading h1:focus-visible{outline:none}
+#app .archive .hv-context .hr-menuBtn:is(:hover,[aria-expanded=true]){color:white;background:#6d29d9;border-color:transparent}
+#app .archive .hr-body[inert] button{pointer-events:none}
+#app .archive .hr-link:active,#app .archive .hr-menuBtn:active{transform:scale(.98)}
+#app .archive .hr-report .hr-group button:focus-visible{outline:2px solid #6d29d9;outline-offset:-3px}
+#app .archive .hr-group .hr-note{white-space:normal;text-wrap:pretty;overflow-wrap:anywhere}
+#app .archive .hr-view :is(b,p){overflow-wrap:anywhere}
+#app .archive .hr-stats [data-metric=neutral] svg{color:#585568}
+@media(max-height:570px){#app .archive .hr-head{min-height:44px;padding-block:6px}.hr-heading{margin-block:8px}.hr-list{margin-top:10px}}
+
 </style>
 <style id="qt11">
 /* From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/afraid-yak-30
@@ -5432,7 +5458,7 @@ function select(label,options,change,start=0,counts){
  }
  function open(){
   if(counts){options=counts();paint()}
-  const r=button.getBoundingClientRect(),area=box.closest('.ovmain,.ar-list,.ab-fields,#cv.multi').getBoundingClientRect();
+  const r=button.getBoundingClientRect(),area=box.closest('.ovmain,.ar-list,.ar-details,.ab-fields,#cv.multi').getBoundingClientRect();
   const below=area.bottom-r.bottom-12,above=r.top-area.top-12,up=below<list.scrollHeight+2&&above>below;
   list.classList.toggle('atEnd',r.left+list.offsetWidth>area.right);
   list.style.setProperty('--shift',Math.max(0,area.left-(r.right-list.offsetWidth))+'px');
@@ -19953,14 +19979,7 @@ function hvHeader(title,saved){
  const i=names.indexOf(title),esc=axoLinks.escape,{states,hits}=saved;
  const line=(tone,text)=>\`<p class="hv-line" data-tone="\${tone}">\${axoLinks.icon(hvTones[tone])}<span>\${esc(text)}</span></p>\`;
  let sub,tools='';
- if(saved.r.failed){
-  sub=line('bad','Stránku se nepodařilo načíst');
- }else if(i<0){
-  const n=hvHits(saved.r);
-  sub=\`<p>\${n&&hits.some(h=>h.key!=='')?'Vyber nález a otevře se přímo v místě problému.':'Stav stránky v době analýzy.'}</p>\`;
-  const done=hvChecked(states);
-  tools=saved.r.snapshot?\`<div class="hv-cover"><b>Zkontrolováno \${done} ze 7 oblastí</b><div aria-hidden="true">\${states.map(([tone],k)=>\`<i data-tone="\${tone}" data-ax-tip="\${names[k]} · \${esc(states[k][2])}"></i>\`).join('')}</div></div>\`:'';
- }else{
+ if(i>=0){
   const [tone,,tip]=states[i],list=hits.filter(h=>h.area===i&&h.key!=='');
   sub=line(tone,tip);
   const filterable=(i===2||i===3||i===4)&&!saved.hitsOnly;
@@ -20464,44 +20483,83 @@ function openArchive(origin,initial=-1,current=false){
   dialog.showModal();dlg('#ab-title').tabIndex=-1;dlg('#ab-title').focus({preventScroll:true});
  }
 
- // PI3 – Historická analýza je režim Page Inspectoru nad uloženým záznamem.
- // Oblasti kreslí stejné obrazovky jako živá analýza, jen dostanou data ze záznamu.
+ // PI2.8.1 · Report pracuje pouze s vybraným uloženým záznamem.
  function openDetail(id){
   const top=sc.scrollTop,versions=source.filter(x=>x.address===source[id].address);
-  let index=versions.indexOf(source[id]),area=-1,step=-1,saved,last='';
+  let index=versions.indexOf(source[id]),area=-1,step=-1,saved;
   const prefs={net:socialPlatform,mode:'grid'},views=new Map();
   const target='https://www.'+source[id].address,name=source[id].r[0];
   const at=s=>detail.querySelector(s);
   const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||!!parent.document.querySelector('.shell.still');
   const time=v=>(v.r[2].match(/(\\d{1,2}:\\d{2})(:\\d{2})?\\s*$/)||[,''])[1];
   const date=v=>{const d=new Date(v.date*86400000);return Number.isFinite(d.getTime())?d.toLocaleDateString('cs-CZ',{timeZone:'UTC'}):v.r[2]};
-  const dayName=v=>v.date===today?'Dnes':v.date===today-1?'Včera':date(v);
   const stamp=v=>date(v)+' v '+time(v);
   const clock=rpSvg('<path d="M3 11a9 9 0 1 1 2.8 7.5M3 4v7h7M12 7v5l3 2"/>');
   const copy=rpSvg('<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>');
-  const chev=icon('chevron-right'),count=versions.length;
+  const count=versions.length;
   list.hidden=true;detail.hidden=false;syncArchiveTarget();
   detail.innerHTML=\`
    <div class="hv-context">
     <button type="button" class="hv-back">\${back}<span>Zpět do historie</span></button>
     <div class="hv-page"><strong>\${esc(name)}</strong><div><span data-raw>\${esc(target)}</span><button type="button" class="hv-copy" aria-label="Kopírovat URL" data-ax-tip="Kopírovat URL">\${copy}</button></div></div>
-    <div class="hv-actions"><button type="button" class="ab-secondary hv-compare">Porovnat</button><button type="button" class="ab-primary hv-scan">Skenovat znovu</button></div>
+    <div class="hv-actions">
+     <div class="axo-dd hr-date"></div>
+     <button type="button" class="ab-secondary hv-compare">Porovnat</button>
+     <div class="hr-more"><button type="button" class="hr-menuBtn" aria-controls="hr-menu" aria-expanded="false" aria-label="Další akce" data-ax-tip="Další akce">\${rpSvg('<path stroke-width="3.5" d="M5 12h.01M12 12h.01M19 12h.01"/>')}</button>
+      <div id="hr-menu" hidden><button type="button" class="hv-scan">\${rpSvg('<path d="M20 5v6h-6M4 19v-6h6M5 8a8 8 0 0 1 15 3M4 13a8 8 0 0 0 15 3"/>')}Skenovat znovu</button>
+      <button type="button" class="hr-copy">\${copy}Kopírovat URL</button></div>
+     </div>
+    </div>
    </div>
-   <section class="hv-band" aria-label="Uložený stav a verze stránky">
-    <div class="hv-moment">\${clock}<div><b></b><small></small></div></div>
-    \${count>1?\`<div class="hv-versions">
-     <button type="button" class="hv-older">\${chev}<span>Starší</span></button>
-     <div class="hv-track" role="radiogroup" aria-label="Verze stránky podle data analýzy"><i class="hv-pin" aria-hidden="true"></i>\${versions.map((v,i)=>{
-      const kind=hvKind(v.r),state=v.r.failed?'Neúspěšná':hvHitsLabel(v.hits);
-      return \`<button type="button" role="radio" data-version="\${i}" aria-label="\${stamp(v)} · \${hvKinds[kind][0]} · \${state}"><b>\${dayName(v)} <span>\${time(v)}</span></b><small>\${icon(v.r.failed||v.hits?'circle-x':v.r.partial||v.hits==null?'circle-dashed':'circle-check')}\${state}</small></button>\`;
-     }).reverse().join('')}</div>
-     <button type="button" class="hv-newer"><span>Novější</span>\${chev}</button>
-    </div>\`:'<p class="hv-single">Jediná uložená verze této stránky</p>'}
-   </section>
    <div class="hv-say" role="status" aria-atomic="true"></div>
-   <div class="hv-stage"></div>\`;
-  const stage=at('.hv-stage'),msg=at('.hv-say'),compare=at('.hv-compare'),track=at('.hv-track'),pin=at('.hv-pin');
-  const older=at('.hv-older'),newer=at('.hv-newer'),radios=[...detail.querySelectorAll('[data-version]')];
+   <div class="hr-report" role="region" aria-label="Výsledky uložené analýzy"></div>
+   <div class="hv-stage" hidden></div>\`;
+  const stage=at('.hv-stage'),report=at('.hr-report'),msg=at('.hv-say'),compare=at('.hv-compare');
+  const more=at('.hr-more'),menu=at('#hr-menu'),menuBtn=at('.hr-menuBtn');
+  const backBtn=at('.hv-back');
+  let returnTo,expanded=new Set(),showAll=false;
+  const dateChoice=at('.hr-date');
+  function chooseDate(){
+   const options=versions.map((v,i)=>[i,date(v)+' · '+time(v)]);
+   if(count===1){dateChoice.innerHTML=clock+'<span>'+esc(options[0][1])+'</span>';return}
+   axoFilter(dateChoice,'hr-version','Datum analýzy',options,index,
+    i=>versions[i].r.failed?'Neúspěšná':hvHitsLabel(versions[i].hits),i=>switchTo(i));
+   const control=at('#hr-version');
+   control.insertAdjacentHTML('afterbegin',clock);
+   control.firstElementChild.setAttribute('class','hr-clock');
+   control.removeAttribute('title');
+  }
+  chooseDate();
+  function menuOpen(on,focus=false){
+   menu.hidden=!on;menuBtn.setAttribute('aria-expanded',String(on));
+   if(focus)(on?menu.firstElementChild:menuBtn).focus({preventScroll:true});
+  }
+  menuBtn.onclick=()=>menuOpen(menu.hidden,true);
+  more.onfocusout=e=>{if(!more.contains(e.relatedTarget))menuOpen(false)};
+  more.onkeydown=e=>{
+   if(e.key==='Escape'&&!menu.hidden){e.preventDefault();e.stopPropagation();menuOpen(false,true)}
+   if(['ArrowDown','ArrowUp'].includes(e.key)){
+    e.preventDefault();
+    if(menu.hidden)menuOpen(true,true);
+    else (e.target===menu.firstElementChild?menu.lastElementChild:menu.firstElementChild).focus()
+   }
+  };
+  at('.hr-copy').onclick=()=>{menuOpen(false,true);at('.hv-copy').click()};
+  detail.onpointerdown=e=>{if(!more.contains(e.target))menuOpen(false)};
+  // Stejná sada ikon jako v navigaci živého Inspectoru.
+  const glyphs=document.createElement('template');
+  glyphs.innerHTML=sideNav('Přehled',hvStates(source[id].r));
+  const symbols=[...glyphs.content.querySelectorAll('[data-pi-area]')].map(b=>b.querySelector('svg').outerHTML);
+  const mark=(tone,label)=>\`<span class="hr-state" data-tone="\${tone}">\${icon(hvTones[tone])}\${esc(label)}</span>\`;
+  const action=(key,text)=>\`<button type="button" class="hr-link" \${key}>\${esc(text)}\${icon('chevron-right')}</button>\`;
+  function switchTo(i){
+   if(i===index||!versions[i])return;
+   index=i;
+   at('.axoSelect')?.set(i);
+   if(versions[i].r.failed)expanded.clear();
+   showAll=false;renderReport();
+   at('#hr-version')?.focus({preventScroll:true});
+  }
 
   function otherVersion(){
    if(versions[index].r.failed)return -1;
@@ -20539,64 +20597,188 @@ function openArchive(origin,initial=-1,current=false){
    if(label)label.textContent=step<0?hvHitsLabel(n):'Nález '+(step+1)+' ze '+n;
   }
   const stateView=(pic,title,text,buttons)=>\`<section class="hv-empty emView">\${historyPicture(pic,100).outerHTML}<h3>\${esc(title)}</h3><p>\${esc(text)}</p>\${buttons?'<div>'+buttons+'</div>':''}</section>\`;
-  const rescan=kind=>\`<button type="button" class="\${kind}" data-hv-scan>Skenovat znovu</button>\`;
-  const frame=(title,html,cl='')=>{stage.innerHTML=\`<div class="layout ov hv-ro \${cl}">\${sideNav(title==='Přehled analýzy'?'Přehled':title,saved.states)}<div class="ovmain">\${hvHeader(title,saved)}\${html}</div></div>\`};
+  // Ilustrace patří pouze k ukázkovým záznamům prototypu.
+  function preview(a){
+   if(!saved.r.example)return imSrc(a);
+   if(a[0]==='oneplay-hero.webp')return socialArt;
+   const titles={'extra-sport.jpg':'Extra Sport','mobilni-banner.webp':'Oneplay v mobilu','komfort.png':'Komfort','extra-zabava.webp':'Extra Zábava','maximum.webp':'Maximum','max-banner.webp':'HBO Max','hbo-serialy.webp':'Seriály','oneplay-sport.webp':'Sport','fotbal.webp':'Fotbal','hokej.webp':'Hokej'};
+   const title=titles[a[0]];
+   if(!title)return imSrc(a);
+   const portrait=a[3]>a[2],height=Math.round(640*a[3]/a[2]);
+   const c=['#126c59','#1658c5','#a42e85','#342a80'].indexOf(a[9]);
+   const color=['#00e39c','#258bff','#ff67aa','#9753ff'][c]||'#6d29d9';
+   const decoration=portrait?'<g transform="translate(220 316) rotate(9 100 180)"><rect width="210" height="398" rx="33" fill="#121022" stroke="white" stroke-width="8"/><rect x="10" y="12" width="190" height="374" rx="25" fill="url(#bg)"/><rect x="73" y="17" width="64" height="13" rx="7"/><path fill="white" d="M75 143v100l84-50z"/></g>':'';
+   const art=\`<svg xmlns="http://www.w3.org/2000/svg" width="\${a[2]}" height="\${a[3]}" viewBox="0 0 640 \${height}">
+    <defs><linearGradient id="bg" x2="1" y2="0.35"><stop stop-color="#060941"/><stop offset=".68" stop-color="\${a[9]}"/><stop offset="1" stop-color="\${color}"/></linearGradient></defs>
+    <rect width="640" height="\${height}" fill="url(#bg)"/>
+    <g fill="none" stroke="\${color}" stroke-width="17" opacity=".58">\${Array.from({length:8},(_,k)=>\`<circle cx="\${portrait?330:585+12*k}" cy="\${portrait?488:height/2}" r="\${110+19*k}"/>\`).join('')}</g>\${decoration}
+    <g transform="translate(43 \${portrait?156:height/2})" fill="white" font-family="Arial,sans-serif" font-weight="bold"><text y="-30" font-size="24">oneplay</text><text y="34" font-size="56">\${title}</text><rect y="55" width="70" height="6" rx="3" fill="#ffde00"/></g></svg>\`;
+   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art)
+  }
+  const specs=a=>a[1]+' · '+a[2]+' × '+a[3]+' px · '+a[4]+' kB';
+  const locationOf=a=>a[7]?a[7][0].toLocaleUpperCase('cs')+a[7].slice(1):'Umístění neuloženo';
+  function altState(a){
+   return a[5]===null?mark('warn','Chybí atribut alt'):a[5]===''?mark('part','Prázdný alt'):mark('ok','Alt vyplněn')
+  }
+  function showImage(i){
+   const a=saved.images[i];
+   dialog.dataset.mode='media';
+   dialog.innerHTML=heading(esc(a[0]))+\`<div class="hr-view">
+    <img alt="Náhled souboru \${esc(a[0])}" src="\${preview(a)}">
+    <div>\${altState(a)}<p data-raw>\${esc(specs(a))}</p></div>
+    <p><b>Umístění</b> · \${esc(locationOf(a))} · \${a[6]?'Viditelný':'Skrytý při analýze'}</p>
+    <p>\${a[5]===null?'Atribut alt v uloženém záznamu chybí. U obrázku s informací doplň stručný popis. U čistě dekorativního obrázku použij prázdný alt.':a[5]===''?'Atribut alt je prázdný. U dekorativního obrázku je to v pořádku.':'<b>Alternativní text</b> · '+esc(a[5])}</p>
+    <small>Ukázkový náhled · \${stamp(versions[index])}</small></div>\`;
+   dialog.showModal();
+  }
+  function imageBody(){
+   const pics=saved.images,missing=pics.filter(a=>a[5]===null),limited=saved.hitsOnly&&pics.length<saved.r[5];
+   const toggle=missing.length&&pics.length>missing.length;
+   const order=pics.map((a,i)=>i).sort((a,b)=>Number(pics[b][5]===null)-Number(pics[a][5]===null));
+   const cards=order.filter(i=>!missing.length||showAll||pics[i][5]===null).map(i=>{
+    const a=pics[i];
+    return \`<button type="button" class="hr-image" data-pic="\${i}" aria-label="Zvětšit náhled · \${esc(a[0])} · \${esc(locationOf(a))}" aria-describedby="hr-info-\${i}">
+     <span class="hr-thumb"><img src="\${preview(a)}" alt="">\${rpSvg('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6M7 10h6"/>')}</span>
+     <span class="hr-data" id="hr-info-\${i}">\${altState(a)}<strong data-raw>\${esc(a[0])}</strong>
+      <span>\${esc(locationOf(a))}\${a[6]?'':' · Skrytý při analýze'}</span><small data-raw>\${esc(specs(a))}</small>
+      \${a[5]?'<span class="hr-alt">Alt · '+esc(a[5])+'</span>':''}</span></button>\`
+   }).join('');
+   const label=showAll?'Zobrazit jen obrázky bez altu':'Zobrazit '+(pics.length<5?'všechny ':'všech ')+hvPlural(pics.length,'obrázek','obrázky','obrázků');
+   return \`\${limited?'<p>Uložily se jen obrázky s nálezem. Ostatní náhledy v této analýze chybí.</p>':''}
+    \${missing.length?'<p>U informativních obrázků doplň stručný popis. U dekorativních použij prázdný alt.</p>':''}
+    <div class="hr-gallery">\${cards}</div>\${toggle?action('data-gallery',label):''}\`;
+  }
 
-  function failed(){
+  function synopsis(i){
+   const {r,states}=saved,[tone,n,tip]=states[i];
+   if(tone==='none')return r.partial?tip:'Podrobnosti se neuložily';
+   const num=(v,a,b,c)=>Number.isFinite(v)?hvPlural(v,a,b,c):'';
+   return [
+    n?tip:'Titulek a popis stránky',
+    num(r[3],'nadpis','nadpisy','nadpisů')+(hvKnown(r[8])?' · H1 '+r[8]:''),
+    r.snapshot?.checked!=null?tip:num(r[4],'odkaz a CTA','odkazy a CTA','odkazů a CTA'),
+    n?tip:saved.prices?num(saved.prices.length,'nabídka','nabídky','nabídek'):tip,
+    num(r[5],'obrázek','obrázky','obrázků'),
+    saved.views?.note?'Výsledky bez snímků':r.snapshot?.screens?num(r.snapshot.screens.filter(x=>x.src).length,'snímek','snímky','snímků'):tip,
+    n?tip:'Náhled sdílení stránky'
+   ][i];
+  }
+  function status(i){
+   const [tone,n]=saved.states[i];
+   if(n){
+    if(i===0)return mark('warn',n+' doporučení');
+    if(i===4)return mark('warn',n+' bez altu');
+    return mark(tone==='part'?'warn':tone,i===3&&saved.hits.some(h=>h.pair)?hvPlural(n,'rozdílná cena','rozdílné ceny','rozdílných cen'):hvHitsLabel(n));
+   }
+   if(!saved.r.snapshot&&tone!=='none')return mark('part','Jen souhrn');
+   return mark(tone,({ok:'V pořádku',warn:'Ruční kontrola',part:'Částečně',none:saved.r.partial?'Neověřeno':'Neuloženo',bad:'Nález'})[tone]);
+  }
+  function detailsFor(i){
+   const {r,hits,states}=saved,items=hits.filter(h=>h.area===i&&h.key!=='');
+   const [tone,n,tip]=states[i];
+   const fact=(label,value)=>\`<div class="hr-fact"><b>\${esc(label)}</b><span>\${esc(value)}</span></div>\`;
+   if(i===4&&saved.images)return saved.images.length?imageBody():'<p>V této analýze nejsou žádné obrázky.</p>';
+   if(!hvDetail(r,i)){
+    const better=versions.findIndex(v=>v.r!==r&&hvDetail(v.r,i)&&!v.r.snapshot?.hitsOnly);
+    return '<p>'+esc(tone==='none'&&r.partial?tip:'Podrobnosti se do této analýzy neuložily.')+'</p>'+
+      (better>=0?action('data-other="'+better+'"','Otevřít analýzu z '+stamp(versions[better])):action('data-again','Skenovat znovu'));
+   }
+   let data='';
+   if(i===0)data=fact('Title',r[6])+fact('Description',hvKnown(r[7])?r[7]:'Neuloženo');
+   else if(i===1)data=fact('Hlavní nadpis',r[8]||'Neuloženo');
+   else if(i===2&&items.length)data=items.map(h=>\`<button class="hr-hit" data-find="\${esc(h.key)}"><b>\${esc(h.title)}</b>\${mark('bad',h.note)}\${icon('chevron-right')}</button>\`).join('');
+   else if(i===3&&items.length)data=items.map(h=>fact(h.title,h.pair?'Na stránce '+h.pair[0]+' · ve strukturovaných datech '+h.pair[1]:h.note)).join('');
+   else if(i===5&&r.snapshot.viewChecks)data='<p>'+esc(r.snapshot.viewChecks.join('  /  '))+'</p>';
+   else if(i===6&&saved.og?.ogUrl)data=fact('og:url',saved.og.ogUrl);
+   else data='<p>'+esc(tip)+'</p>';
+   if(i===2&&saved.hitsOnly)data+='<p>V záznamu jsou pouze odkazy s nálezem.</p>';
+   if(i===2&&r.snapshot.checked!=null)data+='<p>U zbývajících '+(r[4]-r.snapshot.checked)+' odkazů chybí odpověď.</p>';
+   const label=['Podrobnosti metadat','Zobrazit strukturu nadpisů',saved.hitsOnly?'Detail odkazů':'Zobrazit všechny odkazy','Zobrazit nabídky','Zobrazit obrázky','Otevřít náhledy','Zobrazit náhled sdílení'][i];
+   return data+(i===3&&!saved.prices.length||i===5&&!r.snapshot.screens?'':action('data-full="'+i+'"',label));
+  }
+  function group(i){
+   const on=expanded.has(i);
+   return \`<section class="hr-group"><h2><button class="hr-head" id="hr-head-\${i}" aria-expanded="\${on}" aria-controls="hr-body-\${i}" data-open="\${i}">
+    <span class="hr-label">\${symbols[i]}<b>\${names[i]}</b></span>
+    <span class="hr-note">\${esc(synopsis(i))}</span>\${status(i)}\${icon('chevron-down')}</button></h2>
+    <div id="hr-body-\${i}" class="hr-body" role="region" aria-labelledby="hr-head-\${i}" \${on?'':'inert'}>
+     <div><div class="hr-inner">\${on?detailsFor(i):''}</div></div></div></section>\`
+  }
+  function renderReport(){
+   area=-1;step=-1;
+   const v=versions[index],r=v.r;
+   saved=open(v,false);
+   const {states}=saved,kind=hvKind(r);
+   stage.hidden=true;stage.replaceChildren();report.hidden=false;
+   backBtn.querySelector('span').textContent='Zpět do historie';
+   const other=otherVersion();
+   compare.disabled=other<0;
+   compare.dataset.axTip=other<0?'Porovnání vyžaduje dvě analýzy s výsledky.':'Porovnat s analýzou z '+stamp(versions[other]);
+   const done=hvChecked(states),sum=hvHits(r);
+   const clear=states.filter(([t,n])=>!n&&t==='ok').length;
+   const manual=states.filter(([t,n])=>t==='warn'&&!n).length;
+   const metric=(ic,label,value,tone)=>\`<div data-metric="\${tone}">\${ic}<div><small>\${label}</small><b>\${value}</b></div></div>\`;
+   const units=n=>hvPlural(n,'oblast','oblasti','oblastí');
+   const summary=kind==='summary'?'Uložil se jen souhrn. Podrobnosti jsou dostupné pouze u některých oblastí.':r.partial?'Část kontroly se nepodařilo dokončit. Počty vycházejí z dostupných výsledků.':'';
+   const priority=i=>{const [t,n]=states[i];return n?0:t==='warn'?1:t==='ok'?3:2};
+   const order=[2,4,3,0,5,1,6].sort((a,b)=>priority(a)-priority(b)||states[b][1]-states[a][1]);
    const good=versions.findIndex(v=>!v.r.failed);
-   frame('Přehled analýzy',stateView('fault','Stránku se nepodařilo analyzovat','V době kontroly nebylo možné načíst obsah stránky, proto v záznamu nejsou žádné výsledky. Nový pokus se uloží samostatně.',
-    '<button type="button" class="nxBtn" data-hv-scan>Zkusit znovu</button>'+(good>=0?\`<button type="button" class="nxBtn ghost" data-hv-version="\${good}">Otevřít verzi z \${stamp(versions[good])}</button>\`:'')),'hv-fill');
-   stage.querySelectorAll('[data-pi-area]').forEach(b=>b.setAttribute('aria-disabled','true'));
+   const fail=stateView('fault','Analýza se nezdařila','Stránku se nepodařilo načíst. V této analýze nejsou žádné výsledky.',action('data-again','Zkusit znovu')+(good>=0?action('data-other="'+good+'"','Otevřít poslední dostupnou analýzu'):''));
+   report.innerHTML=\`<div class="hr-heading"><h1 tabindex="-1">Přehled analýzy</h1>\${hvBadge(r)}</div>\`+
+    (r.failed?fail:\`<div class="hr-stats">
+      \${metric(icon('layers'),'Zkontrolováno',r.snapshot?done+' ze 7 oblastí':'—','done')}
+      \${metric(icon('locate-fixed'),'Nálezy',sum??'—',sum?'hit':'neutral')}
+      \${metric(icon('triangle-alert'),'Ruční kontrola',r.snapshot?units(manual):'—','manual')}
+      \${metric(icon('circle-check'),'Bez nálezů',r.snapshot?units(clear):'—','clear')}</div>
+     \${summary?'<p class="hr-summary">'+summary+'</p>':''}
+     <div class="hr-list">\${order.map(group).join('')}</div>\`);
+   msg.textContent=stamp(v)+' · '+hvKinds[kind][0]+(r.failed?'':' · '+hvHitsLabel(sum));
+   report.scrollTop=0;
+   if(!calm())report.animate([{opacity:.35,translate:'0 4px'},{opacity:1,translate:'0 0'}],{duration:210,easing:'ease-out'});
+   if(expanded.size)bring(at('#hr-head-'+[...expanded].at(-1)));
   }
-  // Oblast, ze které zůstal jen souhrn nebo která neproběhla.
-  function brief(i){
-   const r=saved.r,val=x=>Number.isFinite(x)?x:'—',[tone,,tip]=saved.states[i];
-   if(i===3&&saved.prices)return frame(names[i],stateView('search','Žádné ceny ani nabídky','V době analýzy na stránce nebyly žádné cenové nabídky.'),'hv-fill');
-   const facts={1:[['Nadpisů celkem',val(r[3])],['Hlavní nadpis · H1',hvKnown(r[8])?r[8]:'—']],2:[['Odkazy a CTA',val(r[4])],['S problémem',val(r[9])]],4:[['Obrázky',val(r[5])],['Bez altu',val(r[10])]]}[i]||[];
-   const shown=facts.some(([,x])=>x!=='—'),better=versions.findIndex(v=>v!==versions[index]&&hvDetail(v.r,i)&&!v.r.snapshot?.hitsOnly);
-   const text=['Titulek ani popis se do záznamu neuložily.','Zůstal jen počet a hlavní nadpis. Struktura stránky v záznamu není.','Zůstaly jen počty. Konkrétní odkazy a jejich adresy v záznamu nejsou.','Ceny a nabídky se do záznamu neuložily.','Zůstaly jen počty. Náhledy, názvy a popisy obrázků v záznamu nejsou.','Snímky stránky se do záznamu neuložily.','Údaje pro sdílení se do záznamu neuložily.'][i];
-   const skipped=r.partial&&tone==='none';
-   frame(names[i],(shown?\`<div class="hv-facts">\${facts.map(([k,x])=>\`<div><span>\${k}</span><b>\${esc(x)}</b></div>\`).join('')}</div>\`:'')+
-    stateView(skipped?'fault':'lock',skipped?'Tato kontrola neproběhla':'Podrobnosti nejsou v záznamu',skipped?tip+'. Ostatní oblasti analýzy to neovlivnilo.':text,
-     (better>=0?\`<button type="button" class="nxBtn" data-hv-version="\${better}">Otevřít verzi z \${stamp(versions[better])}</button>\`:'')+\`<button type="button" class="nxBtn \${better>=0?'ghost':''}" data-hv-scan>Skenovat znovu</button>\`),'hv-fill');
+  function bring(head){
+   if(!head)return;
+   const node=head.closest('.hr-group'),box=report.getBoundingClientRect(),r=node.getBoundingClientRect();
+   const delta=Math.min(r.top-box.top-4,Math.max(0,r.bottom-box.bottom+6));
+   if(delta)report.scrollBy({top:delta,behavior:calm()?'instant':'smooth'});
   }
-  function overviewScreen(){
-   const r=saved.r,s=r.snapshot,{states,hits}=saved,n=hvHits(r),kind=hvKind(r);
-   const chars=t=>Array.from(t).length,val=x=>Number.isFinite(x)?x:'—';
-   const thumb=h=>h.thumb?\`<img src="\${h.thumb}" alt="">\`:\`<i>\${icon(h.area===2?'unlink':'circle-x')}</i>\`;
-   const groups=names.map((title,i)=>{
-    const items=hits.filter(h=>h.area===i),total=states[i][1];
-    if(!total)return '';
-    const exact=items.filter(h=>h.key!==''),shown=exact.slice(0,4);
-    return \`<section class="hv-group"><button type="button" class="hv-group-head" data-hv-area="\${i}"><b>\${({0:'Metadata',2:'Odkazy s problémem',3:'Rozdílné ceny',4:'Obrázky bez altu'})[i]||title}</b><span>\${total}</span>\${chev}</button>\${
-     shown.map(h=>\`<button type="button" class="hv-item" data-hv-go="\${h.area}:\${esc(h.key)}">\${thumb(h)}<span><strong>\${esc(h.title)}</strong><small>\${esc(h.note)}</small></span>\${h.pair?\`<span class="hv-pair"><small>Na stránce</small>\${h.pair[0]}<small>V datech</small><em>\${h.pair[1]}</em></span>\`:''}\${chev}</button>\`).join('')}\${
-     exact.length>4?\`<button type="button" class="hv-rest" data-hv-area="\${i}">Zobrazit všech \${exact.length}</button>\`:''}\${
-     exact.length?'':'<p class="hv-lost">Zůstal jen počet. Konkrétní položky v záznamu nejsou.</p>'}</section>\`;
-   }).join('');
-   const missed=states.map(([tone],i)=>tone==='none'||tone==='part'?names[i]:'').filter(Boolean);
-   const note=kind==='partial'&&missed.length?\`<p class="hv-warn">\${icon('circle-dashed')}<span><b>Výsledek není úplný</b>Chybí nebo nebylo dokončeno: \${missed.join(', ')}.</span></p>\`:
-    kind==='summary'?\`<p class="hv-warn" data-tone="info">\${icon('circle-dashed')}<span><b>Uložil se jen souhrn</b>Známe počty a základní texty, podrobnosti v záznamu nejsou.</span></p>\`:'';
-   const found=\`<section class="hv-panel hv-found" aria-labelledby="hv-found"><header><h2 id="hv-found">Nálezy</h2><span data-tone="\${n?'bad':n===0&&kind==='full'?'ok':'none'}">\${n??'—'}</span></header><div class="hv-scroll" tabindex="0" role="region" aria-label="Seznam nálezů">\${note}\${groups||
-     stateView(n===0?'done':'lock',n===0?'Bez nálezů':'Nálezy nejsou v záznamu',n===0?(kind==='full'?'Všechny oblasti prošly kontrolou bez problémů.':'V uložené části jsme nenašli žádný problém.'):'Počet nálezů se neuložil.')}</div></section>\`;
-   const images=s?.screens?.filter(x=>x.src).length;
-   const info=[
-    hvKnown(r[6])?\`Title \${chars(r[6])} / 60 · Description \${hvKnown(r[7])?chars(r[7])+' / 160':'—'}\`:'Neuloženo',
-    hvKnown(r[3])?hvPlural(r[3],'nadpis','nadpisy','nadpisů')+(hvKnown(r[8])?' · H1 '+r[8]:''):'Neuloženo',
-    hvKnown(r[4])?hvPlural(r[4],'odkaz nebo CTA','odkazy a CTA','odkazů a CTA'):'Neuloženo',
-    s?.prices?(s.prices.length?hvPlural(s.prices.length,'nabídka','nabídky','nabídek'):'Stránka je bez cen'):'Neuloženo',
-    hvKnown(r[5])?hvPlural(r[5],'obrázek','obrázky','obrázků'):'Neuloženo',
-    images?hvPlural(images,'snímek','snímky','snímků'):s?.viewChecks?'Výsledek bez snímků':'Neuloženo',
-    s?.og?'og:title, og:description, og:url':'Neuloženo'
-   ];
-   const word=([tone,k])=>k?hvHitsLabel(k):({ok:'V pořádku',warn:'Ruční kontrola',part:'Jen souhrn',none:'Není v záznamu',bad:'Nález'})[tone];
-   const cards=names.map((title,i)=>{
-    const [tone,k]=states[i],skipped=tone==='none'&&r.partial,t=k?'bad':tone;
-    return \`<button type="button" class="sumCard hv-card" data-hv-area="\${i}"><span class="sumTop">\${title}\${chev}</span><span class="hv-info">\${esc(info[i])}</span><span class="hv-tone" data-tone="\${t}">\${icon(hvTones[t])}\${skipped?'Neproběhlo':tone==='part'&&r.partial?(k?hvHitsLabel(k)+' · nedokončeno':'Nedokončeno'):word(states[i])}</span></button>\`;
-   }).join('');
-   frame('Přehled analýzy',\`<div class="hv-over">\${found}<section class="hv-cards" aria-label="Oblasti analýzy">\${cards}</section></div>\`,'hv-overview');
-   const was=[...stage.querySelectorAll('[data-hv-go]')].find(b=>b.dataset.hvGo===last);
-   if(was){was.classList.add('hv-was');was.scrollIntoView({block:'nearest'})}
-  }
+  report.onclick=e=>{
+   const b=e.target.closest('button');
+   if(!b)return;
+   const d=b.dataset;
+   if('open' in d){
+    const i=+d.open,on=!expanded.has(i),body=at('#hr-body-'+i);
+    if(on){expanded.add(i);body.querySelector('.hr-inner').innerHTML=detailsFor(i)}
+    else expanded.delete(i);
+    b.setAttribute('aria-expanded',String(on));body.inert=!on;
+    if(on){
+     const fit=()=>{if(report.isConnected&&!report.hidden&&!body.inert&&b.isConnected)bring(b)};
+     if(calm())fit();else setTimeout(fit,245);
+    }
+   }else if('gallery' in d){
+    const box=b.closest('.hr-inner');
+    showAll=!showAll;box.innerHTML=imageBody();
+    const jump=showAll?saved.images.filter(a=>a[5]===null).length:0;
+    const dest=box.querySelectorAll('.hr-image')[jump]||box.querySelector('[data-gallery]');
+    dest?.focus({preventScroll:true});
+    if(showAll)dest?.scrollIntoView({block:'nearest',behavior:calm()?'instant':'smooth'});else bring(at('#hr-head-4'));
+   }else if('pic' in d)showImage(+d.pic);
+   else if('again' in d)at('.hv-scan').click();
+   else if('other' in d)switchTo(+d.other);
+   else if('full' in d||'find' in d){
+    returnTo=b;
+    const find='find' in d;
+    area=find?2:+d.full;
+    report.hidden=true;stage.hidden=false;
+    backBtn.querySelector('span').textContent='Zpět na přehled';
+    saved=open(versions[index],find);step=-1;
+    screen();paintTools();
+    if(find)reveal(d.find,true);
+    else stage.querySelector('h1')?.focus({preventScroll:true});
+   }
+  };
+
   function notice(){
    const s=saved.r.snapshot,head=stage.querySelector('.pi-head');
    let title,text,button='';
@@ -20613,49 +20795,9 @@ function openArchive(origin,initial=-1,current=false){
   }
   function screen(){
    const i=area;
-   if(saved.r.failed)return failed();
-   if(i<0)return overviewScreen();
-   if(!hvDetail(saved.r,i)||i===3&&!saved.prices.length)return brief(i);
    saved.total=saved.r[i===2?4:5];
    [()=>metadataScreen(saved),()=>headingPreview(saved),()=>makeLinks(saved).mount(),()=>priceScreen(saved),()=>imagesScreen(saved),()=>responsiveViews(saved),()=>socialScreen(saved)][i]();
    notice();
-  }
-  function paint({only=false,shift=0}={}){
-   const v=versions[index],r=v.r,n=v.hits,kind=hvKinds[hvKind(r)][0];
-   if(r.failed)area=-1;
-   step=-1;saved=open(v,only);screen();paintTools();
-   at('.hv-moment b').textContent='Uložený stav z '+stamp(v);
-   at('.hv-moment small').textContent=kind+' · '+(count>1?index===0?'Nejnovější verze':'Starší verze':'Jen pro čtení');
-   radios.forEach(b=>{const on=+b.dataset.version===index;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1});
-   if(older){older.disabled=index===count-1;newer.disabled=index===0}
-   movePin();
-   const other=otherVersion();
-   compare.disabled=other<0;
-   compare.dataset.axTip=count<2?'Pro tuto URL je uložená jen jedna analýza.':other<0?'Porovnání vyžaduje dvě analýzy s výsledky.':'Porovnat s verzí z '+stamp(versions[other]);
-   msg.textContent=(area<0?'Přehled analýzy':names[area])+' · '+stamp(v)+' · '+kind+' · '+hvHitsLabel(n);
-   if(calm())return;
-   const main=stage.querySelector('.ovmain');
-   main?.animate([{opacity:0,transform:shift?'translateX('+shift*14+'px)':'translateY(5px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.22,1,.36,1)'});
-  }
-  function movePin(){
-   const on=radios.find(b=>+b.dataset.version===index);
-   if(!on)return;
-   pin.style.width=on.offsetWidth+'px';pin.style.transform='translateX('+on.offsetLeft+'px)';
-   track.scrollTo({left:on.offsetLeft-(track.clientWidth-on.offsetWidth)/2,behavior:calm()?'instant':'smooth'});
-  }
-  function switchTo(i,focus){
-   if(!versions[i]||i===index)return;
-   const shift=i>index?-1:1,only=!!saved.only,hand=at('.hv-moment svg');
-   index=i;
-   paint({only:only&&hvStates(versions[i].r)[area]?.[1]>0,shift});
-   // Hodiny se pootočí směrem, kterým se v čase posouváš.
-   if(!calm())hand.animate([{transform:'rotate(0)'},{transform:'rotate('+shift*360+'deg)'}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'});
-   if(focus!==false)radios.find(b=>+b.dataset.version===i)?.focus({preventScroll:true});
-  }
-  function go(i,only=false){
-   if(saved.r.failed)return;
-   area=i;paint({only});
-   stage.querySelector('.pi-rail .active')?.focus({preventScroll:true});
   }
   const place=key=>[...stage.querySelectorAll('[data-hv]')].find(el=>el.dataset.hv===area+':'+key);
   function reveal(key,focus){
@@ -20675,34 +20817,22 @@ function openArchive(origin,initial=-1,current=false){
    const d=b.dataset,rail=b.closest('.pi-rail');
    if(!rail&&!Object.keys(d).some(k=>k.startsWith('hv')))return;
    e.stopPropagation();
-   if(rail){
-    const i=[...rail.querySelectorAll('button')].indexOf(b)-1;
-    if(b.getAttribute('aria-disabled')!=='true'&&i!==area)go(i);
-   }else if('hvGo' in d){
-    const [i,...key]=d.hvGo.split(':');
-    last=d.hvGo;area=+i;paint({only:true});reveal(key.join(':'),true);
-   }else if('hvArea' in d)go(+d.hvArea,saved.states[d.hvArea][1]>0&&b.matches('.hv-group-head,.hv-rest'));
+   if(rail)return;
    else if('hvStep' in d){
     const all=areaHits(),n=step<0?(+d.hvStep>0?0:all.length-1):(step+ +d.hvStep+all.length)%all.length;
     reveal(all[n].key,false);
    }else if('hvOnly' in d){
     step=-1;saved.api.only(!saved.only);stage.querySelector('[data-hv-only]')?.focus({preventScroll:true});
    }else if('hvRest' in d)saved.api.unverified();
-   else if('hvVersion' in d)switchTo(+d.hvVersion);
-   else if('hvScan' in d)at('.hv-scan').click();
   },true);
-  if(track){
-   radios.forEach(b=>b.onclick=()=>switchTo(+b.dataset.version));
-   const nudge=(b,by)=>b.onclick=()=>{switchTo(index+by,false);if(b.disabled)radios.find(x=>+x.dataset.version===index).focus({preventScroll:true})};
-   nudge(older,1);nudge(newer,-1);
-   track.onkeydown=e=>{
-    const next={ArrowLeft:index+1,ArrowDown:index+1,ArrowRight:index-1,ArrowUp:index-1,Home:count-1,End:0}[e.key];
-    if(next===undefined)return;
-    e.preventDefault();switchTo(Math.max(0,Math.min(count-1,next)));
-   };
-   const fit=new ResizeObserver(()=>track.isConnected?movePin():fit.disconnect());fit.observe(track);
-  }
   at('.hv-back').onclick=()=>{
+   if(!stage.hidden){
+    stage.hidden=true;stage.replaceChildren();report.hidden=false;
+    CSS.highlights?.delete('excess-saved');
+    area=-1;backBtn.querySelector('span').textContent='Zpět do historie';
+    returnTo?.focus({preventScroll:true});return
+   }
+   detail.onpointerdown=null;
    detail.hidden=true;detail.replaceChildren();list.hidden=false;syncArchiveTarget();
    CSS.highlights?.delete('excess-saved');
    fitRows();sc.scrollTop=top;
@@ -20722,6 +20852,7 @@ function openArchive(origin,initial=-1,current=false){
    }
   };
   at('.hv-scan').onclick=()=>{
+   menuOpen(false,true);
    if(axoDashboard.archiveScan({url:target,name:versions[index].r[0]})){observer.disconnect();syncArchiveTarget();return}
    dialog.dataset.mode='pair';dialog.innerHTML=heading('Sken nelze spustit')+'<p class="ab-note">Počkej na dokončení aktivního skenu nebo vyber jinou ukázkovou stránku.</p>';
    dialog.showModal();
@@ -20730,7 +20861,7 @@ function openArchive(origin,initial=-1,current=false){
    const other=otherVersion();
    if(versions[other])comparePair([versions[index],versions[other]].sort((a,b)=>b.i-a.i));
   };
-  paint();at('.pi-head h1').focus({preventScroll:true});
+  renderReport();at('.hr-heading h1').focus({preventScroll:true});
  }
  panel.onkeydown=ev=>{if(dialog.open)return;if(ev.key==='Escape'){if(ev.target===input&&input.value)return;if(!detail.hidden&&(detail.querySelector('dialog[open]')||ev.target.closest('input,.ht-code,.lk-snippet,[aria-expanded=true]')))return;ev.stopPropagation();if(detail.hidden)close();else detail.querySelector('.hv-back').click()}};
  filter();
