@@ -1,0 +1,101 @@
+{
+  "info": {
+    "sha": "7962d6875dd087e7b29fd143e463e43f02552396a286678e61509343c24eb981",
+    "chrome": "159.0.8154.112",
+    "width": 1366,
+    "height": 768,
+    "headless": false,
+    "fixture": true,
+    "manifest": "1.5.1-test.1",
+    "granted": {
+      "origins": [],
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ]
+    },
+    "requestsFromPanel": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "id": "pair",
+      "format": "label",
+      "source": "structured",
+      "q": 647,
+      "want": "PASS",
+      "article": "Vánek\n647 Kč / měsíc\n\nsamostatně s DPH. Cena platí jen s kupóny VELA-44 a RAK-23.",
+      "sha": "9aeab20454c45ad7874eedebadc144a43e57a9596b8b7acb891670ffa615b164",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nSken na stránce žádnou aktuální cenu nenašel.\n0\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 17:39 (17:39:55) Sken na stránce žádnou aktuální cenu nenašel. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Sken tu nic nenašel.",
+      "folds": [],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            647,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "joined",
+      "format": "label",
+      "source": "faq",
+      "q": 647,
+      "want": "NONE",
+      "article": "Vánek\n647 Kč / měsíc\n\nsamostatně s DPH. Cena platí jen se slevovým kódem ALBA8. Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+      "sha": "2a413edfe547064cc24540ab9e3f70fd7fae412d232584db2be1f6f16136d326",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nSprávnost žádné z nalezených cen není ověřená.\n2\nNalezené ceny\n0\nMožné rozpory\n2\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 17:40 (17:40:01) Správnost žádné z nalezených cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Vánek 647 Kč / měsíc · Bez závěru Strukturovaná data stránky neobsahují žádnou nabídku s cenou. Text na stránce 647 Kč Varianta samostatně s DPH. Cena platí jen se slevovým kódem ALBA8. Cena platí jen při odběru služeb za 460 Kč a 945 Kč. Zdroj 647 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně Vánek 945 Kč · Bez závěru",
+      "folds": [
+        "647 Kč / měsíc · Bez závěru",
+        "945 Kč · Bez závěru"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            647,
+            "current",
+            true,
+            "unverified",
+            "NO_DECLARED_OFFER"
+          ],
+          [
+            460,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            945,
+            "current",
+            true,
+            "unverified",
+            "NO_DECLARED_OFFER"
+          ]
+        ]
+      }
+    }
+  ]
+}

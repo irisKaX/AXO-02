@@ -134,7 +134,8 @@ try {
   report.chrome = (await cmd('Browser.getVersion')).product;
   await pause(800);
   id = (await cmd('Extensions.loadUnpacked', { path: D + '/pkg/app' })).id;
-  for (const [mode, changed, delay] of [
+  if(process.argv[3]==='extra') await (await import('./visibility.mjs')).extra({report,open,cmd,wait,activate,edit});
+  else for (const [mode, changed, delay] of [
     ['return-short', true, 1450],
     ['return-long', true, 1450],
     ['return-control', false, 1450],
@@ -246,14 +247,14 @@ try {
     await pause(200);
   }
 } finally {
-  save('background', report);
+  save(process.argv[3]==='extra'?'visibility':'background', report);
   const exit = once(chrome, 'exit');
   await cmd('Browser.close').catch(() => {});
   await exit;
   await server.close();
   fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
 }
-for (const row of report.rows) {
+if(process.argv[3]!=='extra')for (const row of report.rows) {
   assert.equal(row.background[0], 'hidden');
   assert.equal(row.sameDOM, true);
   if (row.reply) {

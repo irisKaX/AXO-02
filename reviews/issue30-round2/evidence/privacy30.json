@@ -1,0 +1,149 @@
+{
+  "info": {
+    "sha": "7962d6875dd087e7b29fd143e463e43f02552396a286678e61509343c24eb981",
+    "chrome": "159.0.8154.112",
+    "width": 1366,
+    "height": 768,
+    "headless": false,
+    "fixture": true,
+    "manifest": "1.5.1-test.1",
+    "granted": {
+      "origins": [],
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ]
+    },
+    "clicks": [
+      [
+        1,
+        766
+      ]
+    ],
+    "requestsFromPanel": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "step": "idle",
+      "phase": "idle",
+      "status": "idle",
+      "display": "none",
+      "request": 0,
+      "view": "home",
+      "found": {
+        "title": [],
+        "source": [],
+        "access": [],
+        "list": [],
+        "visible": [],
+        "html": [],
+        "storage": []
+      }
+    },
+    {
+      "step": "scanned",
+      "phase": "ready",
+      "status": "done",
+      "display": "current",
+      "request": 1,
+      "view": "home",
+      "found": {
+        "title": [],
+        "source": [],
+        "access": [],
+        "list": [],
+        "visible": [],
+        "html": [],
+        "storage": []
+      }
+    },
+    {
+      "step": "choices",
+      "phase": "ready",
+      "status": "done",
+      "display": "current",
+      "request": 1,
+      "view": "home",
+      "found": {
+        "title": [],
+        "source": [],
+        "access": [],
+        "list": [],
+        "visible": [],
+        "html": [],
+        "storage": []
+      }
+    },
+    {
+      "step": "overview",
+      "phase": "ready",
+      "status": "done",
+      "display": "current",
+      "request": 1,
+      "view": "inspector",
+      "found": {
+        "title": [],
+        "source": [],
+        "access": [],
+        "list": [],
+        "visible": [],
+        "html": [],
+        "storage": []
+      }
+    },
+    {
+      "step": "manual",
+      "phase": "ready",
+      "status": "done",
+      "display": "current",
+      "request": 1,
+      "view": "inspector",
+      "found": {
+        "title": [],
+        "source": [],
+        "access": [],
+        "list": [],
+        "visible": [],
+        "html": [],
+        "storage": []
+      }
+    },
+    {
+      "step": "closed",
+      "phase": "blocked",
+      "status": "unavailable",
+      "display": "none",
+      "request": 2,
+      "view": "inspector",
+      "found": {
+        "title": [],
+        "source": [],
+        "access": [],
+        "list": [],
+        "visible": [],
+        "html": [],
+        "storage": []
+      }
+    }
+  ],
+  "consoleHits": 0,
+  "manual": {
+    "rightPage": true,
+    "request": {
+      "phase": "ready",
+      "status": "done",
+      "display": "current",
+      "request": 1,
+      "view": "inspector"
+    },
+    "actual": [
+      [
+        "GET",
+        false
+      ]
+    ],
+    "notice": true
+  },
+  "changed": false
+}
