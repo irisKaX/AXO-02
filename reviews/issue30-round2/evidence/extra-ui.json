@@ -1,0 +1,578 @@
+{
+  "info": {
+    "sha": "7962d6875dd087e7b29fd143e463e43f02552396a286678e61509343c24eb981",
+    "chrome": "159.0.8154.112",
+    "width": 1366,
+    "height": 768,
+    "headless": false,
+    "fixture": true,
+    "manifest": "1.5.1-test.1",
+    "granted": {
+      "origins": [],
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ]
+    },
+    "clicks": [
+      [
+        1,
+        1914
+      ],
+      [
+        1,
+        1445
+      ],
+      [
+        1,
+        682
+      ],
+      [
+        1,
+        1091
+      ],
+      [
+        1,
+        1678
+      ],
+      [
+        1,
+        822
+      ],
+      [
+        1,
+        1285
+      ],
+      [
+        1,
+        1151
+      ],
+      [
+        1,
+        2153
+      ],
+      [
+        1,
+        1771
+      ],
+      [
+        1,
+        2175
+      ],
+      [
+        1,
+        2955
+      ]
+    ],
+    "requestsFromPanel": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "id": "pair",
+      "format": "label",
+      "source": "structured",
+      "q": 647,
+      "want": "PASS",
+      "article": "Vánek\n647 Kč / měsíc\n\nsamostatně s DPH. Cena platí jen s kupóny VELA-44 a RAK-23.",
+      "sha": "9aeab20454c45ad7874eedebadc144a43e57a9596b8b7acb891670ffa615b164",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nSken na stránce žádnou aktuální cenu nenašel.\n0\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 17:39 (17:39:55) Sken na stránce žádnou aktuální cenu nenašel. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Sken tu nic nenašel.",
+      "folds": [],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            647,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "joined",
+      "format": "label",
+      "source": "faq",
+      "q": 647,
+      "want": "NONE",
+      "article": "Vánek\n647 Kč / měsíc\n\nsamostatně s DPH. Cena platí jen se slevovým kódem ALBA8. Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+      "sha": "2a413edfe547064cc24540ab9e3f70fd7fae412d232584db2be1f6f16136d326",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nSprávnost žádné z nalezených cen není ověřená.\n2\nNalezené ceny\n0\nMožné rozpory\n2\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 17:40 (17:40:01) Správnost žádné z nalezených cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Vánek 647 Kč / měsíc · Bez závěru Strukturovaná data stránky neobsahují žádnou nabídku s cenou. Text na stránce 647 Kč Varianta samostatně s DPH. Cena platí jen se slevovým kódem ALBA8. Cena platí jen při odběru služeb za 460 Kč a 945 Kč. Zdroj 647 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně Vánek 945 Kč · Bez závěru",
+      "folds": [
+        "647 Kč / měsíc · Bez závěru",
+        "945 Kč · Bez závěru"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            647,
+            "current",
+            true,
+            "unverified",
+            "NO_DECLARED_OFFER"
+          ],
+          [
+            460,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            945,
+            "current",
+            true,
+            "unverified",
+            "NO_DECLARED_OFFER"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pair",
+      "format": "plain",
+      "source": "structured",
+      "q": 647,
+      "want": "PASS",
+      "article": "Vánek\n647 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen s kupóny VELA-44 a RAK-23.",
+      "sha": "7fcef318be3e482be7b449cb25097cee63c1b0a7e19d6f08be7d52e89109542a",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nStejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená.\n1\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 17:40 (17:40:06) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Vánek 647 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 647 Kč V datech stránky 647 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 647 Kč Varianta samostatně s DPH Zdroje 647 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 647 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "647 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            647,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "prices",
+      "format": "label",
+      "source": "structured",
+      "q": 647,
+      "want": "PASS",
+      "article": "Vánek\n647 Kč / měsíc\n\nsamostatně s DPH. Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+      "sha": "7826d407ff7b82378066f6b7ee1ad21d94206d28aec141d27f28877946d04900",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nStejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená.\n1\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 17:40 (17:40:11) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Vánek 647 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 647 Kč V datech stránky 647 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 647 Kč Varianta samostatně s DPH. Cena platí jen při odběru služeb za 460 Kč a 945 Kč. Zdroje 647 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 647 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "647 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            647,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH"
+          ],
+          [
+            460,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            945,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pair-other",
+      "format": "first",
+      "source": "faq",
+      "q": 713,
+      "want": "NONE",
+      "article": "Vánek\n647 Kč / měsíc\n\nCena platí jen s kupóny VELA-44 a RAK-23.\n\nsamostatně s DPH",
+      "sha": "16217ddecf1ff54ab296b730d78fce1d11ab8c56e26736f58611371b276e3cc6",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nSken na stránce žádnou aktuální cenu nenašel.\n0\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 17:40 (17:40:18) Sken na stránce žádnou aktuální cenu nenašel. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Sken tu nic nenašel.",
+      "folds": [],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            647,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "joined",
+      "format": "plain",
+      "source": "structured",
+      "q": 713,
+      "want": "NONE",
+      "article": "Vánek\n647 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen se slevovým kódem ALBA8. Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+      "sha": "a231fced6c4bf38d5625a596c3fd6410d3f3477d9e664cf7be518a9edbb285c4",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nSprávnost žádné z nalezených cen není ověřená.\n2\nNalezené ceny\n0\nMožné rozpory\n2\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 17:40 (17:40:22) Správnost žádné z nalezených cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Vánek 647 Kč / měsíc · Bez závěru Strukturovaná data stránky neobsahují žádnou nabídku s cenou. Text na stránce 647 Kč Varianta samostatně s DPH Zdroj 647 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně Vánek 945 Kč · Bez závěru",
+      "folds": [
+        "647 Kč / měsíc · Bez závěru",
+        "945 Kč · Bez závěru"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            647,
+            "current",
+            true,
+            "unverified",
+            "NO_DECLARED_OFFER"
+          ],
+          [
+            460,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            945,
+            "current",
+            true,
+            "unverified",
+            "NO_CONFIRMED_COUNTERPART"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "two-clauses",
+      "format": "inline",
+      "source": "faq",
+      "q": 647,
+      "want": "PASS",
+      "article": "Vánek\n647 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen při odběru internetu za 460 Kč a televize za 945 Kč.",
+      "sha": "a0bdbd4750de14661b3fcbcc1158eae8c9600fc58aceb4f383a77f5007745695",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nStejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená.\n1\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 17:40 (17:40:28) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Vánek 647 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 647 Kč V častých dotazech 647 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 647 Kč Varianta samostatně s DPH Zdroje 647 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 647 Kč / měsíc html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 647 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) HTML stránky · Viditelné v okně 647 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) HTML stránky · Viditelné v okně 647 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) HTML stránky · Viditelné v okně Vánek 647 Kč / měsíc samostatně s DPH Cena platí jen při odběru internetu za 460 Kč a televize za 945 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) HTML stránky · Viditelné v okně 647 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) HTML stránky",
+      "folds": [
+        "647 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            647,
+            "current",
+            true,
+            "match",
+            "STATED_PRICE"
+          ],
+          [
+            460,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            945,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "two-clauses",
+      "format": "label",
+      "source": "structured",
+      "q": 713,
+      "want": "FAIL",
+      "article": "Vánek\n647 Kč / měsíc\n\nsamostatně s DPH. Cena platí jen při odběru internetu za 460 Kč a televize za 945 Kč.",
+      "sha": "05daf841b6a01fcec2e04fd1899cd4a5ba75e2a2af91d911c0b8fc3a5a249d14",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nRozpory zkontroluj. Správnost cen není ověřená.\n1\nNalezené ceny\n1\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 17:40 (17:40:35) Rozpory zkontroluj. Správnost cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Vánek 647 Kč / měsíc · Možný rozpor Na stránce 647 Kč V datech stránky 713 Kč Zkontroluj, jestli obě ceny platí za stejných podmínek. Text na stránce 647 Kč Varianta samostatně s DPH. Cena platí jen při odběru internetu za 460 Kč a televize za 945 Kč. Zdroje 647 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 713 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "647 Kč / měsíc · Možný rozpor"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            647,
+            "current",
+            true,
+            "mismatch",
+            "OFFER_MISMATCH"
+          ],
+          [
+            460,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            945,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "range",
+      "format": "plain",
+      "source": "structured",
+      "q": 647,
+      "want": "PASS",
+      "article": "Vánek\n647 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen při měsíční útratě od 800 Kč do 1 800 Kč.",
+      "sha": "19dc1f28a3744ee30988a3c134f15ed03768b007b12d8c1e3c1d4e51ebf91ac6",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nSprávnost žádné z nalezených cen není ověřená.\n1\nNalezené ceny\n0\nMožné rozpory\n1\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 17:40 (17:40:44) Správnost žádné z nalezených cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Vánek 647 Kč / měsíc · Bez závěru Strukturovaná data stránky neobsahují žádnou nabídku s cenou. Text na stránce 647 Kč Varianta samostatně s DPH Zdroj 647 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně",
+      "folds": [
+        "647 Kč / měsíc · Bez závěru"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            647,
+            "current",
+            true,
+            "unverified",
+            "NO_DECLARED_OFFER"
+          ],
+          [
+            800,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "range",
+      "format": "plain",
+      "source": "faq",
+      "q": 647,
+      "want": "PASS",
+      "article": "Vánek\n647 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen při měsíční útratě od 800 Kč do 1 800 Kč.",
+      "sha": "300bbaf8fe637bdb1dd106e747f3a070b0da4e6fb1fc8c55642a4d56ddd4dbb6",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nStejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená.\n1\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 17:40 (17:40:52) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Vánek 647 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 647 Kč V častých dotazech 647 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 647 Kč Varianta samostatně s DPH Zdroje 647 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 647 Kč / měsíc html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 647 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) HTML stránky · Viditelné v okně 647 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) HTML stránky · Viditelné v okně 647 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) HTML stránky · Viditelné v okně Vánek 647 Kč / měsíc samostatně s DPH Cena platí jen při měsíční útratě od 800 Kč do 1 800 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) HTML stránky · Viditelné v okně 647 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) HTML stránky",
+      "folds": [
+        "647 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            647,
+            "current",
+            true,
+            "match",
+            "STATED_PRICE"
+          ],
+          [
+            800,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "two-services",
+      "format": "label",
+      "source": "faq",
+      "q": 713,
+      "want": "FAIL",
+      "article": "Vánek\n647 Kč / měsíc\n\nsamostatně s DPH. Cena platí jen při odběru služeb za 460 Kč a za 945 Kč.",
+      "sha": "e121ee16abb01d1a35bd31c87837e0e42b28766bf8f8314b8398118e4af1db0f",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nRozpory zkontroluj. Správnost cen není ověřená.\n1\nNalezené ceny\n1\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 17:40 (17:40:59) Rozpory zkontroluj. Správnost cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Vánek 647 Kč / měsíc · Možný rozpor Na stránce 647 Kč V častých dotazech 713 Kč Zkontroluj, jestli obě ceny platí za stejných podmínek. Text na stránce 647 Kč Varianta samostatně s DPH. Cena platí jen při odběru služeb za 460 Kč a za 945 Kč. Zdroje 647 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 647 Kč / měsíc html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 647 Kč / měsíc samostatně s DPH. Cena platí jen při odběru služeb za 460 Kč a za 945 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) HTML stránky · Viditelné v okně 647 Kč / měsíc samostatně s DPH. Cena platí jen při odběru služeb za 460 Kč a za 945 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) HTML stránky · Viditelné v okně 647 Kč / měsíc samostatně s DPH. Cena platí jen při odběru služeb za 460 Kč a za 945 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) HTML stránky · Viditelné v okně Vánek 647 Kč / měsíc samostatně s DPH. Cena platí jen při odběru služeb za 460 Kč a za 945 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) HTML stránky · Viditelné v okně 713 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) HTML stránky",
+      "folds": [
+        "647 Kč / měsíc · Možný rozpor"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            647,
+            "current",
+            true,
+            "mismatch",
+            "STATED_PRICE"
+          ],
+          [
+            460,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            945,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "two-services",
+      "format": "first",
+      "source": "structured",
+      "q": 647,
+      "want": "PASS",
+      "article": "Vánek\n647 Kč / měsíc\n\nCena platí jen při odběru služeb za 460 Kč a za 945 Kč.\n\nsamostatně s DPH",
+      "sha": "82df68a50f8f86f49ecb91688b82a28f1b30df5890e3c0723b29697080081ebd",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nStejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená.\n1\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 17:41 (17:41:09) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Vánek 647 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 647 Kč V datech stránky 647 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 647 Kč Varianta Cena platí jen při odběru služeb za 460 Kč a za 945 Kč.samostatně s DPH Zdroje 647 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 647 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "647 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            647,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH"
+          ],
+          [
+            460,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            945,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    }
+  ]
+}
