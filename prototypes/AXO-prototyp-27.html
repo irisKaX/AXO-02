@@ -2923,12 +2923,20 @@ button.ar-line:hover,.ar-reset:hover{background:#f8f8fb}
 .lk .lk-acts .lk-btn:hover,.lk .lk-search .lk-btn:hover{color:var(--violet);background:#f2effe}
 .lk .lk-acts>.lk-icon{margin-left:7px}
 .lk tbody tr:hover .lk-acts>.lk-icon,.lk tbody tr:hover .lk-text strong{color:var(--violet)}
-.lk .lk-badge{gap:5px;font-weight:600;font-size:12px;width:fit-content;padding:5px 8px;border-radius:7px;line-height:16px;white-space:nowrap}
-.lk-badge .lk-icon{width:14px;height:14px;stroke-width:2}
-.lk-green{background:#e5f7ee;color:#00744a}
-.lk-red{background:#ffedf1;color:#c71940}
-.lk-orange{background:#fff1d9;color:#975300}
-.lk-grey{background:#f1f2f5;color:#575864}
+/* Katalog 44 · stejný stav v seznamu, mezi problémy i v detailu odkazu */
+#app #lk-screen :is(.lk-badge,.lk-fault){
+ display:flex;align-items:center;gap:7px;width:fit-content;max-width:100%;
+ font:600 13px/1.35 AxInter,sans-serif;font-variant-numeric:tabular-nums;
+ text-align:left;color:#585568;background:none;padding:0;border:0;border-radius:0
+}
+#app #lk-screen :is(.lk-badge,.lk-fault) .lk-icon{width:17px;height:17px;flex:none;stroke-width:2}
+#app #lk-screen .lk-green{color:#066444}
+#app #lk-screen :is(.lk-red,.lk-fault.is-error){color:#C61836}
+#app #lk-screen :is(.lk-orange,.lk-fault.is-warning){color:#954000}
+#app #lk-screen :is(.lk-orange,.lk-fault.is-warning) .lk-icon{color:#bc6100}
+@media(max-width:1200px){
+ #app #lk-screen #lk-results :is(.lk-badge,.lk-fault){gap:5px;font-size:12.5px}
+}
 .lk .lk-warn,.lk td small.lk-warn{color:#a65500}
 .lk .lk-footnote{font-size:12px;color:var(--muted);padding-bottom:18px;line-height:1.5}
 .lk-empty{text-align:center;padding:36px 12px}
@@ -3378,8 +3386,6 @@ button:hover>.sumTop svg{color:#6941dd}
 .lk .lk-tools{margin:12px 0 9px;color:#676775;font-size:13px}
 .lk #lk-count{font:inherit;color:inherit;margin:0}
 .lk #lk-info{margin-left:auto;padding-right:13px;border-right:1px solid #ddd}
-#lk-issues{color:#6033cf;cursor:pointer;font-size:13px;font-weight:600;border:0;background:white;padding:5px 8px;border-radius:6px}
-#lk-issues[aria-pressed=true],#lk-issues:hover{background:#f0eaff}
 .lk #lk-results{border-radius:0;box-shadow:none}
 .lk th{background:#f4f4f6;color:#53535c;font-size:13px;height:36px;font-weight:550}
 .lk th:first-child{border-radius:8px 0 0 8px}
@@ -4125,13 +4131,13 @@ const axoLinks = (() => {
   const tag=(n=1,group=false)=>n?\`<span class="lk-cta-tag" title="Výzva k akci">\${group?n+'× ':''}CTA</span>\`:'';
   function status(r){
     if(r.button)return ['Neověřeno','Bez URL'];
-    if(r.type==='Kotva') return anchors.has(r.raw)?['Funkční','Nalezena']:['Chyba','Chybí kotva'];
+    if(r.type==='Kotva') return anchors.has(r.raw)?['Funkční','Kotva nalezena']:['Chyba','Chybí kotva'];
     if(!r.href) return [r.raw?'Chyba':'Upozornění',r.local];
     if(!completed.has(r.href)) return ['Neověřeno','Neověřeno'];
     const code=outcome.get(r.raw)||200;
     if([403,405].includes(code))return ['Neověřeno',code+' · Neověřeno'];
     if(code>=400)return ['Chyba',code+' · Chyba'];
-    if(code>=300)return ['Přesměrování',code+' · Přesměr.'];
+    if(code>=300)return ['Přesměrování',code+' · Přesměrováno'];
     return ['Funkční','200 · OK'];
   }
   const problem=r=>!!r.local||status(r)[0]==='Chyba';
@@ -4215,7 +4221,7 @@ const axoLinks = (() => {
     const count=Number(!!state.filters.open)+Number(!!state.filters.rel);
     find('filters').innerHTML=filters.slice(0,4).map(([k,l,v])=>drop([k,l,k==='area'&&!state.whole?[main,faq]:v])).join('')+
       btn('more','Další filtry','sliders-horizontal','Další filtry'+(count?' ('+count+')':''),state.more||count?'lk-on':'')+
-      '<div class="lk-pair">'+btn('reset','Resetovat filtry','rotate-ccw')+btn('export','Exportovat všechny odkazy z celé stránky (CSV)','download')+'</div>';
+      '<div class="lk-pair"><button type="button" data-action="issues" id="lk-issues" aria-controls="lk-results"></button>'+btn('reset','Resetovat filtry','rotate-ccw')+btn('export','Exportovat všechny odkazy z celé stránky (CSV)','download')+'</div>';
     find('filters').querySelector('[data-action="more"]').setAttribute('aria-expanded',state.more);
     find('more').hidden=!state.more;
     find('more').innerHTML=state.more?filters.slice(4).map(drop).join(''):'';
@@ -4243,7 +4249,10 @@ const axoLinks = (() => {
     const toggle=find('issues');
     toggle.disabled=!issues&&!state.issue;
     toggle.dataset.active=String(state.issue);
-    toggle.innerHTML=state.issue?icon('arrow-left')+'Zpět na seznam':issues?'Zobrazit problémy <b>'+issues+'</b>':icon('circle-check')+'Bez zjištěných problémů';
+    const label=state.issue?'Zpět na seznam':issues?'Zobrazit problémy ('+issues+')':'Bez zjištěných problémů';
+    toggle.setAttribute('aria-label',label);
+    toggle.dataset.axTip=label;
+    toggle.innerHTML=state.issue?icon('arrow-left')+'<span hidden>Zpět na seznam</span>':'<b>'+issues+'</b>';
     if(state.issue)find('count').textContent='Problémy · '+items.length+' z '+issues;
     document.querySelector('#lk-screen [data-action=clear]').hidden=!state.q;
     const invalid=matched.filter(r=>!r.href&&!r.button).length;
@@ -4492,7 +4501,7 @@ const axoLinks = (() => {
           <div id="lk-track" hidden><div></div></div>
         </div>
         <div id="lk-filters" class="im-filters"></div><div id="lk-more" class="im-filters" hidden></div>
-        <div class="lk-tools"><button type="button" data-action="issues" id="lk-issues" aria-controls="lk-results"></button><span id="lk-count" aria-live="polite"></span><span id="lk-info" role="status"></span></div>
+        <div class="lk-tools"><span id="lk-count" aria-live="polite"></span><span id="lk-info" role="status"></span></div>
         <div id="lk-omitted"></div><div id="lk-scroll" tabindex="0" role="region" aria-label="Seznam odkazů"><div id="lk-results"></div>
         <p class="lk-footnote">Ukázková data. Kontrola simuluje odpovědi pro interní adresy ve zvoleném rozsahu bez připojení k webu. Kotvy se vyhodnocují zvlášť.</p></div>
       </div>
@@ -19794,28 +19803,42 @@ Error generating stack: \`+o.message+\`
 /* Odkazy – přímý přístup k nálezům v aktuálním rozsahu */
 #app #lk-screen .lk-tools{justify-content:flex-start;gap:14px;margin:8px 0;flex-shrink:0}
 #app #lk-screen #lk-info{border:0;padding:0}
-#app #lk-screen #lk-issues{
- display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:34px;
- background:white;color:#161617;border:1px solid #cccbd1;border-radius:10px;padding:4px 10px;
- font:650 13px/1.2 AxInter,sans-serif;white-space:nowrap;cursor:pointer;
- transition:background .16s,border-color .16s,color .16s,scale .12s
+#app #lk-screen #lk-filters .lk-pair{
+ --lk-side:40px;display:flex;align-items:center;justify-content:center;gap:6px;height:44px
 }
-#app #lk-screen #lk-issues b{background:#cb1535;color:white;display:grid;place-items:center;min-width:21px;height:21px;padding-inline:5px;border-radius:7px;font:700 12px/1 AxInter,sans-serif;font-variant-numeric:tabular-nums}
-#app #lk-screen #lk-issues:is(:hover:enabled,[data-active=true]){background:#6D29D9;border-color:#6D29D9;color:white}
-#app #lk-screen #lk-issues:hover b{background:white;color:#b41431}
+#app #lk-screen #lk-filters .lk-pair .lk-btn{--ax-box:var(--lk-side)}
+#app #lk-screen #lk-issues{
+ display:grid;place-items:center;flex:none;width:var(--lk-side);height:var(--lk-side);
+ color:white;background:#EF233C;border:0;border-radius:10px;padding:0;
+ font:750 19px/1 AxInter,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;
+ transition:background .16s,scale .14s
+}
+#app #lk-screen #lk-issues b{font:inherit}
+#app #lk-screen #lk-issues:hover:enabled{background:#ce1632}
+#app #lk-screen #lk-issues[data-active=true]{background:#6D29D9}
 #app #lk-screen #lk-issues[data-active=true]:hover{background:#541ab0}
-#app #lk-screen #lk-issues:active:enabled{scale:.98}
-#app #lk-screen #lk-issues:disabled{border-color:transparent;cursor:default;padding-inline:0;color:#404048}
-#app #lk-screen #lk-issues svg{height:16px;width:16px}
-#app #lk-screen .lk-fault{display:flex;align-items:center;gap:5px;font:650 12.5px/1.35 AxInter,sans-serif;text-align:left;color:#b81431}
-#app #lk-screen .lk-fault.is-warning{color:#934400}
-#app #lk-screen .lk-fault svg{width:15px;height:15px;flex-shrink:0}
+#app #lk-screen #lk-issues:active:enabled{scale:.95}
+#app #lk-screen #lk-issues:disabled{background:#f3f3f4;color:#646471;cursor:default}
+#app #lk-screen #lk-filters #lk-issues svg{display:block;width:21px;height:21px;stroke-width:2}
+@media(min-width:761px) and (max-width:1150px){
+ #app #lk-screen .ovmain #lk-filters{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(104px,1fr) 116px;gap:6px}
+ #app #lk-screen #lk-filters .lk-pair{--lk-side:36px;gap:4px}
+}
+@media(min-width:761px) and (max-width:1000px){
+ #app #lk-screen .ovmain #lk-filters{grid-template-columns:repeat(4,minmax(0,1fr)) 111px 104px}
+ #app #lk-screen #lk-filters .lk-pair{--lk-side:32px}
+}
+#app #lk-screen #lk-filters > [data-action=more]{width:100%;min-width:0;justify-self:stretch}
+#app #lk-screen #lk-filters .lk-pair{min-width:0}
+@media(min-width:761px) and (max-width:1000px){
+ #app #lk-screen #lk-filters .axoSelect [role=combobox]{padding-inline:7px;gap:3px;font-size:13px}
+ #app #lk-screen #lk-filters .axoSelect [role=combobox] svg{width:16px}
+}
 #app #lk-screen .lk-text .lk-fault{margin-top:4px}
 #app #lk-screen .lk-fault+.lk-fault{margin-top:4px}
-#app #lk-screen #lk-results.checked th:nth-child(4){width:clamp(131px,13vw,164px)}
+#app #lk-screen #lk-results.checked th:nth-child(4){width:clamp(165px,13.7vw,177px)}
 @media(max-height:570px),(max-width:970px){
  #app #lk-screen .lk-tools{margin:4px 0 6px;gap:10px}
- #app #lk-screen #lk-issues{min-height:31px;padding:3px 8px}
 }
 @media(max-height:570px){
  #app #lk-screen:has(#lk-issues[data-active=true]) #lk-results tr[data-row]{height:50px}
