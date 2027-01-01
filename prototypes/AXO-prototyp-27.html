@@ -3306,6 +3306,74 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  #app .pi5 :is(.ht-folding,.ht-elbow svg){transition:none!important}
 }
 </style>
+<style id="pi56">
+/* PI5.6 • Katalog 14, 59, 67. */
+#app .pi5 #ht-dialog[open]{
+ position:fixed;inset:0 0 0 auto;box-sizing:border-box;margin:0;padding:0;
+ display:flex;flex-direction:column;max-width:none;max-height:none;width:min(482px,100%);height:100dvh;
+ background:white;color:#161617;overflow:hidden;border:0;border-radius:0;
+ box-shadow:-12px 0 50px #16161724;animation:ax-slide .24s var(--ax-ease);font:400 14px/1.45 AxInter,sans-serif;
+ --edge:#e5e5e8;--sub:#585568;--pad:24px
+}
+#app .pi5 #ht-dialog[open]::backdrop{background:#10101869;backdrop-filter:blur(3px)}
+#app .pi5 #ht-dialog .h56-top{display:flex;align-items:center;gap:6px;padding:13px 17px;border-bottom:1px solid var(--edge);font-size:15px}
+#app .pi5 #ht-dialog .h56-top strong{margin-left:6px;font-variant-numeric:tabular-nums}
+#app .pi5 .h56-top [data-do=prev] svg{transform:rotate(180deg)}
+#app .pi5 :is(.h56-top,.h56-id) [data-ax]{--ax-box:36px;--ax-round:9px;--ax-glyph:19px}
+#app .pi5 .h56-top [data-do=close],#app .pi5 .h56-id [data-do=copy]{margin-left:auto}
+#app .pi5 #ht-dialog>.ht-toggle{margin:18px var(--pad) 4px;display:grid;grid-template-columns:1fr 1fr;flex:none}
+#app .pi5 #ht-dialog>.ht-toggle button{padding-inline:3px}
+#app .pi5 .h56-body{flex:1;min-height:0;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;padding:0 12px 0 var(--pad)}
+#app .pi5 .h56-body:focus-visible{outline:2px solid #6d29d9;outline-offset:-3px}
+#app .pi5 .h56-inner{padding:14px 0 20px;animation:ax-in .16s ease-out;overflow-wrap:anywhere}
+#app .pi5 .h56-id{display:flex;align-items:center;gap:10px;color:var(--sub);font-weight:550;min-height:36px}
+#app .pi5 .h56-level{font:700 13px AxInter,sans-serif;display:inline-grid;place-items:center;flex:none;min-width:36px;height:26px;border-radius:7px;background:#f2f2f4;color:#585568}
+#app .pi5 :is(.h56-id,.h56-path div:last-child) .h56-level{background:#0050ff;color:white}
+#app .pi5 #ht-dialog h2{margin:4px 0 18px;font:750 24px/1.2 AxInter,sans-serif;color:#161617;letter-spacing:-.035em;white-space:pre-wrap}
+#app .pi5 #ht-dialog h3{margin:0;font:700 17px/1.3 AxInter,sans-serif;letter-spacing:-.02em;color:#161617;display:flex;gap:8px;align-items:center}
+#app .pi5 .h56-alert{margin:0 0 18px;border-left:3px solid var(--tone);padding:2px 0 2px 13px;--tone:#ff6200}
+#app .pi5 .h56-alert[data-tone=bad]{--tone:#ef233c}
+#app .pi5 .h56-alert svg{color:var(--tone);width:19px;height:19px;flex:none}
+#app .pi5 .h56-alert p{margin:7px 0 0}
+#app .pi5 .h56-alert p:first-of-type,#app .pi5 .h56-hint{color:var(--sub)}
+#app .pi5 .h56-hint{margin:0 0 17px}
+#app .pi5 .h56-body dl{margin:0 0 20px}
+#app .pi5 .h56-body dl div{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--edge)}
+#app .pi5 .h56-body dl div:first-child{border-top:1px solid var(--edge)}
+#app .pi5 .h56-body dt{color:var(--sub)}
+#app .pi5 .h56-body dd{display:flex;align-items:center;gap:6px;margin-left:auto;font-weight:650}
+#app .pi5 .h56-body :is(dd,.h56-map) svg{width:17px;height:17px;flex:none}
+#app .pi5 .h56-path div,#app .pi5 .h56-map div{display:flex;gap:10px;align-items:center;margin-top:8px}
+#app .pi5 .h56-path div{margin-left:calc(16px * var(--indent));color:var(--sub)}
+#app .pi5 .h56-path div:last-child{font-weight:650;color:#161617}
+#app .pi5 .h56-map{border:1px solid var(--edge);padding:16px 10px 10px;border-radius:14px}
+#app .pi5 .h56-map h3{padding:0 10px 5px}
+#app .pi5 .h56-map div{padding:9px 10px;border-radius:9px}
+#app .pi5 .h56-map div[aria-current]{background:#0050ff;color:white;font-weight:650}
+#app .pi5 .h56-map div[aria-current] b{background:white;color:#0050ff}
+#app .pi5 .h56-map small{font-size:12px;font-variant-numeric:tabular-nums}
+#app .pi5 .h56-show{display:flex;align-items:center;gap:7px;color:#6d29d9;font:700 14px AxInter,sans-serif;background:transparent;border:0;padding:9px 0;margin-top:12px}
+#app .pi5 .h56-show:hover{color:#4b13bf;text-decoration:underline}
+#app .pi5 .h56-show svg{width:18px;height:18px}
+#app .pi5 .h56-foot{padding:14px var(--pad);border-top:1px solid var(--edge)}
+#app .pi5 .h56-foot button{display:block;width:100%;min-height:44px;background:#6d29d9;color:white;border:0;border-radius:12px;font:700 15px AxInter,sans-serif;transition:background .15s,scale .1s}
+#app .pi5 .h56-foot button:enabled:hover{background:var(--ax-hover)}
+#app .pi5 .h56-foot button:enabled:active{scale:.98}
+#app .pi5 .h56-foot button:disabled{background:#eeeef0;color:#62626c}
+#app .pi5 :is(.h56-foot button,.h56-show):focus-visible{outline:2px solid #6d29d9;outline-offset:3px}
+#app .pi5 .ht-code{position:relative;z-index:1;margin:4px 8px 10px 47px;animation:ax-in .16s ease-out}
+#app .pi5 #ht-dialog .ht-code{margin:4px 0 0}
+#app .pi5 .ht-code .ht-code-top{background:#28282f;font:500 13px AxInter,sans-serif;color:#c9c9d2;gap:7px;padding:6px 9px 6px 16px}
+#app .pi5 .ht-code .ht-code-top b{color:#fff;margin-right:8px}
+#app .pi5 .ht-code .ht-code-top [data-ax]{--ax-box:32px;--ax-glyph:17px;--ax-round:8px;--ax-idle:white;margin-left:0}
+#app .pi5 .ht-code .ht-code-top [data-do=copy-code]{margin-left:auto}
+#app .pi5 .ht-code pre{background:#1b1b20!important;color:#aaaab5}
+#app .pi5 .ht-code .tn{color:#79c5ff}
+#app .pi5 .ht-code .attr{color:#ffc18c}
+#app .pi5 .ht-node[aria-selected=true]>.ht-row .lk-acts button{--ax-hot:#00008c}
+#app .pi5 .hf-entry:focus-within{box-shadow:inset 3px 0 #0050ff}
+@media(prefers-reduced-motion:reduce){#app .pi5 :is(#ht-dialog[open],.h56-inner,.ht-code){animation:none!important}}
+</style>
 <style id="pi55">
 /* PI5.5 • Katalog 43, 44 a 67 */
 #app .pi5 .h55-nav:not([hidden]){display:flex;align-items:center;gap:2px;flex:none;padding:2px;border-radius:10px;background:#f5f5f6}
@@ -22477,7 +22545,7 @@ function piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act,get,highlight}){
       \${r.area!=='Hlavní obsah'&&r.level===2?'<small class="ht-area">'+esc(r.area)+'</small>':''}
      </span>
      <span class="ht-length">\${Array.from(r.text).length} zn.</span>
-     <div class="lk-acts">\${act(r,'locate','Umístění na stránce','locate-fixed')}\${act(r,'copy','Kopírovat nadpis','copy')}\${act(r,'html','Zobrazit HTML','code')}</div>
+     <div class="lk-acts">\${act(r)}</div>
     </div>
     <div class="ht-code" id="ht-src-\${r.id}" hidden></div>
     \${size?\`<div class="ht-folding" \${n.open?'':'inert'}><div role="group">\${children.map(child=>build(child,i+1)).join('')}</div></div>\`:''}
@@ -22537,7 +22605,7 @@ function piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act,get,highlight}){
   for(let p=n.parent;p;p=p.parent)open(p,true);
   sync();
  }
- return {render,click,keys,reveal,first(){pick([...nodes.values()].find(n=>!n.el.classList.contains('hf-context')))}};
+ return {render,click,keys,reveal,select(r){reveal(r);pick(nodes.get(r.id),false);nodes.get(r.id)?.el.focus({preventScroll:true})},first(){pick([...nodes.values()].find(n=>!n.el.classList.contains('hf-context')))}};
 }
 function headingPreview(saved,mode='oneplay'){
 // PI5.4 • Katalog 46, 51 a 71. Filtry ovlivní výsledek, ne stav celé stránky.
@@ -22678,7 +22746,7 @@ function headingPreview(saved,mode='oneplay'){
     <span class="ht-index">\${num(r)}</span><span class="ht-pill">H\${r.level}</span>
     <div class="hf-item"><span class="ht-title">\${highlight(r.text,needle)}</span><small>\${path}</small></div>
     <span class="hf-state">\${r.hidden?hiddenIcon:glyph('M2 12Q12 -4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0')}\${r.hidden?'Skrytý':'Viditelný'}</span>
-    <div class="lk-acts">\${rowAction(r,'locate','Umístění na stránce','locate-fixed')}\${rowAction(r,'copy','Kopírovat nadpis','copy')}\${rowAction(r,'html','Zobrazit HTML','code')}</div>
+    <div class="lk-acts">\${rowTools(r)}</div>
     </div><div class="ht-code" id="ht-src-\${r.id}" hidden></div>\`;
   };
   list.innerHTML=sets.map(set=>{
@@ -22755,7 +22823,132 @@ function headingPreview(saved,mode='oneplay'){
  if(!saved)setupFilters();
  const opened=new Set();
  const rowAction=(r,k,title,ico)=>\`<button class="lk-btn" data-do="\${k}" \${k==='html'?\`aria-expanded="\${opened.has(r.id)}" aria-controls="ht-src-\${r.id}"\`:''} title="\${title}" aria-label="\${title} · \${num(r)}">\${icon(ico)}</button>\`;
- const tree=saved?null:piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act:rowAction,get,highlight});
+  // PI5.6 • Detail a umístění pracují nad stejným výběrem. Zavření nemění strom.
+ const action56=(key,label,ic,attrs='')=>\`<button type="button" data-ax="icon" data-do="\${key}" aria-label="\${label}" data-ax-tip="\${label}" \${attrs}>\${icon(ic)}</button>\`;
+ const rowTools=r=>[
+  action56('locate','Umístění na stránce','locate-fixed','aria-haspopup="dialog"'),
+  action56('copy',r.text.trim()?'Kopírovat nadpis':'Nadpis nemá text ke kopírování','copy',r.text.trim()?'':'disabled'),
+  action56('html','Zobrazit HTML','code',\`aria-expanded="false" aria-controls="ht-src-\${r.id}"\`),
+  action56('detail','Detail nadpisu','panel','aria-haspopup="dialog"')
+ ].join('').replaceAll(' aria-label="',' aria-label="Řádek '+(r.id+1)+', ');
+ function source56(r){
+  const tag='<span class="tn">h'+r.level+'</span>';
+  const attr=r.hidden?' <span class="attr">hidden</span>':'';
+  return \`<section><div class="ht-code-top"><b>HTML</b><span>Řádek \${r.id+1}</span>\${action56('copy-code','Kopírovat HTML','copy')}\${action56('close-code','Skrýt HTML','x')}</div>
+    <pre><code>&lt;\${tag}\${attr}&gt;\${esc(esc(r.text))}&lt;/\${tag}&gt;</code></pre></section>\`;
+ }
+ let results56=[];
+ function open56(r,view='detail',subset){
+  const items=subset||(results56.includes(r)?results56:[r]);
+  const origin=document.activeElement;
+  let index=items.indexOf(r);
+  const title=x=>esc(x.text.trim()?x.text:'Bez textu');
+  const label=x=>\`<b class="h56-level">H\${x.level}</b>\`;
+  const name=x=>\`<span data-raw>\${title(x)}</span>\`;
+  dialog.setAttribute('aria-labelledby','h56-title');
+  dialog.innerHTML=\`<div class="h56-top">
+   \${action56('prev','Předchozí nadpis','chevron-right')}\${action56('next','Další nadpis','chevron-right')}
+   <strong role="status"></strong>\${action56('close','Zavřít detail','x')}
+   </div>
+   <div class="ht-toggle" role="group" aria-label="Zobrazení nadpisu">
+    <button data-do="detail">Detail nadpisu</button><button data-do="locate">Umístění na stránce</button>
+   </div>
+   <div class="h56-body" tabindex="0"></div>
+   <div class="h56-foot"><button data-do="reveal">Ukázat v seznamu</button></div>
+   <div class="lk-toast" role="status"></div>\`;
+  const el=k=>dialog.querySelector('[data-do="'+k+'"]');
+  const body=dialog.querySelector('.h56-body');
+  function facts(){
+   const hits=audit.findings.filter(f=>f.targets.includes(r));
+   const words=Array.from(new Intl.Segmenter('cs',{granularity:'word'}).segment(r.text)).filter(w=>w.isWordLike).length;
+   const length=Array.from(r.text).length;
+   const context=[...r.parents,r];
+   return \`\${hits.map(f=>\`<section class="h56-alert" data-tone="\${f.tone}">
+     <h3>\${icon(f.tone==='bad'?'circle-x':'triangle-alert')}\${esc(f.title)}</h3>
+     <p>\${esc(f.why)}</p><p><b>Doporučení</b> \${esc(f.advice)}</p></section>\`).join('')}
+    <dl><div><dt>Viditelnost</dt><dd>\${r.hidden?hiddenIcon+'Skrytý':'Viditelný'}</dd></div>
+    <div><dt>Délka textu</dt><dd>\${hvPlural(length,'znak','znaky','znaků')}, \${hvPlural(words,'slovo','slova','slov')}</dd></div>
+    <div><dt>Část stránky</dt><dd>\${esc(r.area)}</dd></div></dl>
+    <section class="h56-path"><h3>Hierarchie nadpisu</h3>
+    \${context.map((x,i)=>\`<div style="--indent:\${i}">\${label(x)}\${name(x)}</div>\`).join('')}</section>
+    <button class="h56-show" data-do="source" aria-controls="h56-code" aria-expanded="false">\${icon('code')}<span>Zobrazit HTML</span></button>
+    <div class="ht-code" id="h56-code" hidden></div>\`;
+  }
+  function place(){
+   const area=rows.filter(x=>x.area===r.area),i=area.indexOf(r);
+   const nearby=area.slice(Math.max(0,i-2),i+3);
+   return \`<p class="h56-hint">\${r.hidden?'Nadpis byl při analýze skrytý. Schéma ukazuje jeho místo ve struktuře stránky.':'Schéma ukazuje pořadí nadpisů na ukázkové stránce bez ohledu na aktivní filtry.'}</p>
+   <div class="h56-map"><h3>\${esc(r.area)}</h3>
+   \${nearby.map(x=>\`<div \${x===r?'aria-current="true"':''}><small>\${num(x)}</small>\${label(x)}\${name(x)}\${x.hidden?'<span aria-label="Skrytý" data-ax-tip="Skrytý nadpis">'+hiddenIcon+'</span>':''}</div>\`).join('')}</div>\`;
+  }
+  function paint(){
+   r=items[index];
+   const focused=document.activeElement;
+   el('prev').disabled=index===0;el('next').disabled=index===items.length-1;
+   dialog.querySelector('strong').textContent='Nadpis '+(index+1)+([3,4,6,7].includes(items.length)?' ze ':' z ')+items.length;
+   for(const v of ['locate','detail'])el(v).setAttribute('aria-pressed',String(view===v));
+   el('reveal').disabled=!list.querySelector('.ht-row[data-id="'+r.id+'"]');
+   el('reveal').textContent=el('reveal').disabled?'Nadpis je mimo aktuální výběr':'Ukázat v seznamu';
+   body.innerHTML=\`<div class="h56-inner"><div class="h56-id">\${label(r)}Řádek \${r.id+1}
+    \${r.text.trim()?action56('copy','Kopírovat nadpis','copy'):''}</div>
+    <h2 id="h56-title" data-raw>\${title(r)}</h2>\${view==='locate'?place():facts()}</div>\`;
+   body.scrollTop=0;
+   if(focused?.disabled)el(index?'prev':'next').focus({preventScroll:true});
+   else if(dialog.open&&!focused.isConnected)dialog.focus({preventScroll:true});
+  }
+  function move(delta){
+   if(!items[index+delta])return;
+   index+=delta;paint();
+  }
+  function finish(reveal){
+   dialog.close();
+   if(!reveal){origin?.focus({preventScroll:true});return}
+   const row=list.querySelector('.ht-row[data-id="'+r.id+'"]');
+   if(!row)return;
+   list.classList.add('ht-instant');
+   if(grouped){
+    const fold=row.closest('.ht-folding');
+    if(fold?.inert){fold.inert=false;fold.previousElementSibling.setAttribute('aria-expanded','true')}
+    row.querySelector('[data-do=detail]').focus({preventScroll:true});
+   }else tree.select(r);
+   const box=list.getBoundingClientRect();
+   list.scrollTop+=row.getBoundingClientRect().top-box.top-Math.max(0,(box.height-row.offsetHeight)/3);
+   list.classList.remove('ht-instant');
+  }
+  dialog.oncancel=e=>{e.preventDefault();finish(false)};
+  dialog.onkeydown=e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!window.getSelection().isCollapsed)return;
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();move(e.key==='ArrowRight'?1:-1);
+   }
+  };
+  dialog.onclick=e=>{
+   const b=e.target.closest('button');
+   if(!b){
+    if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left)finish(false);
+    return;
+   }
+   const cmd=b.dataset.do;
+   if(cmd==='close'||cmd==='reveal')return finish(cmd==='reveal');
+   if(cmd==='prev'||cmd==='next')return move(cmd==='next'?1:-1);
+   if(cmd==='copy')return copy(r.text,body.querySelector('h2'),b);
+   if(cmd==='copy-code'){
+    const code=body.querySelector('code');
+    return copy(code.textContent,code,b);
+   }
+   if(cmd==='source'||cmd==='close-code'){
+    const code=body.querySelector('#h56-code'),show=code.hidden;
+    code.hidden=!show;code.innerHTML=show?source56(r):'';
+    el('source').setAttribute('aria-expanded',String(show));
+    el('source').querySelector('span').textContent=show?'Skrýt HTML':'Zobrazit HTML';
+    if(show)body.scrollTop=body.scrollHeight;else el('source').focus();
+    return;
+   }
+   if(view!==cmd){view=cmd;paint()}
+  };
+  paint();dialog.showModal();dialog.focus({preventScroll:true});
+ }
+ const tree=saved?null:piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act:rowTools,get,highlight});
  const mountFindings=audit?.findings.length?pi55Navigator(app.querySelector('.pi5'),audit,tree):null;
  function block(set){
    return set.map(r=>{
@@ -22783,7 +22976,12 @@ function headingPreview(saved,mode='oneplay'){
     const narrowed=!!(level||vis||needle||repeated||issuesOnly||grouped);
     if(narrowed&&priorPosition===null)priorPosition={scope,top:list.scrollTop};
     for(const r of matches)groups.set(r.id,[r]);
-    if(grouped)renderGroups(matches,needle);
+    results56=matches;
+
+    if(grouped){
+     renderGroups(matches,needle);
+     results56=Array.from(list.querySelectorAll('.hf-entry'),el=>rows[+el.dataset.id]);
+    }
     else tree.render(matches,all,scope,narrowed,needle);
     if(!narrowed&&priorPosition){
      if(priorPosition.scope===scope)list.scrollTop=priorPosition.top;
@@ -22842,9 +23040,14 @@ function headingPreview(saved,mode='oneplay'){
     }
     if(btn.dataset.do==='copy-code'){
       const code=btn.closest('section').querySelector('code');
-      return copy(code.textContent,code);
+      return copy(code.textContent,code,saved?undefined:btn);
+    }
+    if(!saved&&btn.dataset.do==='close-code'){
+      const toggle=btn.closest('.ht-code').previousElementSibling.querySelector('[data-do=html]');
+      toggle.click();toggle.focus();return;
     }
     const id=+btn.closest('[data-id]').dataset.id,r=rows[id];
+    if(!saved&&['detail','locate'].includes(btn.dataset.do))return open56(r,btn.dataset.do);
     const set=groups.get(saved&&grouped?r.level+'|'+r.text.trim():id);
     switch(btn.dataset.do){
      case 'branch':
@@ -22855,10 +23058,11 @@ function headingPreview(saved,mode='oneplay'){
       const panel=get('src-'+id),show=panel.hidden;
       if(show)opened.add(id);else opened.delete(id);
       panel.hidden=!show;
-      panel.innerHTML=show?block(set):'';
+      panel.innerHTML=show?(saved?block(set):source56(r)):'';
       btn.setAttribute('aria-expanded',show);
-      btn.title=show?'Skrýt HTML':'Zobrazit HTML';
-      btn.setAttribute('aria-label',btn.title+' · '+num(r));
+      const caption=show?'Skrýt HTML':'Zobrazit HTML';
+      if(saved)btn.title=caption;else btn.dataset.axTip=caption;
+      btn.setAttribute('aria-label',saved?caption+' · '+num(r):'Řádek '+(r.id+1)+', '+caption);
       if(show){
         const bounds=list.getBoundingClientRect();
         const top=btn.closest('.ht-row').getBoundingClientRect().top;
@@ -22872,12 +23076,19 @@ function headingPreview(saved,mode='oneplay'){
    };
  }
  async function copy(value,el,button){
-   const toast=get('toast');
-   try{await navigator.clipboard.writeText(value);window.axDone(button);toast.textContent='Zkopírováno'}
+   const toast=!saved&&dialog.open?dialog.querySelector('.lk-toast'):get('toast');
+   try{
+    await navigator.clipboard.writeText(value);
+    window.axDone(button);
+    toast.textContent=saved?'Zkopírováno':el.matches('code')?'HTML zkopírováno':'Nadpis zkopírován';
+   }
    catch{window.getSelection().selectAllChildren(el);toast.textContent='Zkopíruj výběr ručně'}
-   clearTimeout(timer);timer=setTimeout(()=>toast.textContent='',1800);
+   clearTimeout(timer);
+   if(!saved&&toast!==get('toast'))get('toast').textContent='';
+   timer=setTimeout(()=>toast.textContent='',1800);
  }
  function details(set){
+   if(!saved)return open56(set[0],'locate',set.length>1?set:null);
    dialog.innerHTML=\`<div class="lk-d-top"><b>Umístění na stránce</b><button class="lk-btn" title="Zavřít">\${icon('x')}</button></div>
    <div class="ht-detail"><small>\${saved?'Uložený stav':'Ukázková data'} · \${set.length}×</small>\${set.map(r=>\`<section><small>\${num(r)} · \${r.area} · \${r.hidden?'Skrytý':'Viditelný'}</small>
    \${r.parents.map(p=>'<p>H'+p.level+'　'+esc(p.text)+'</p>').join('')+'<strong>H'+r.level+'　'+esc(r.text)+'</strong>'}</section>\`).join('')}</div>\`;
