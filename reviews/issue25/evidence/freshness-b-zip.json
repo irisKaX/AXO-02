@@ -1,0 +1,344 @@
+{
+  "perms": {
+    "origins": [],
+    "permissions": [
+      "activeTab",
+      "scripting"
+    ]
+  },
+  "manifest": "1.3.3-test.1",
+  "version": "159.0.8154.112",
+  "files": [
+    "THIRD-PARTY.txt",
+    "collect.js",
+    "index.html",
+    "inspector.js",
+    "manifest.json",
+    "signals.js",
+    "ui.js",
+    "watch.js",
+    "worker.js"
+  ],
+  "iconMs": 386,
+  "before": [
+    0,
+    0,
+    "idle",
+    "none",
+    null,
+    []
+  ],
+  "scanMs": 29,
+  "views": [
+    {
+      "row": [
+        1,
+        4,
+        "done",
+        "current",
+        null,
+        [
+          "619"
+        ]
+      ],
+      "sameData": true,
+      "sameIdentity": true,
+      "can": {
+        "refresh": true,
+        "reopenFromIcon": false,
+        "capture": false,
+        "checkHeaders": true
+      }
+    },
+    {
+      "row": [
+        1,
+        4,
+        "done",
+        "current",
+        null,
+        [
+          "619"
+        ]
+      ],
+      "sameData": true,
+      "sameIdentity": true,
+      "can": {
+        "refresh": true,
+        "reopenFromIcon": false,
+        "capture": false,
+        "checkHeaders": true
+      }
+    },
+    {
+      "row": [
+        1,
+        4,
+        "done",
+        "current",
+        null,
+        [
+          "619"
+        ]
+      ],
+      "sameData": true,
+      "sameIdentity": true,
+      "can": {
+        "refresh": true,
+        "reopenFromIcon": false,
+        "capture": false,
+        "checkHeaders": true
+      }
+    }
+  ],
+  "noChange": {
+    "elapsed": 0,
+    "returned": [
+      1,
+      4,
+      "done",
+      "current",
+      null,
+      [
+        "619"
+      ]
+    ],
+    "sameCheck": true
+  },
+  "laterNoChange": [
+    1,
+    4,
+    "done",
+    "current",
+    null,
+    [
+      "619"
+    ]
+  ],
+  "shown": [
+    "641 Kč / měsíc"
+  ],
+  "automatic": [
+    1,
+    4,
+    "done",
+    "current",
+    null,
+    [
+      "619"
+    ]
+  ],
+  "manual": {
+    "elapsed": 0,
+    "returned": [
+      1,
+      4,
+      "done",
+      "current",
+      null,
+      [
+        "619"
+      ]
+    ],
+    "sameCheck": true
+  },
+  "later": [
+    1,
+    5,
+    "stale",
+    "outdated",
+    "CONTENT_CHANGED",
+    [
+      "619"
+    ]
+  ],
+  "refreshed": [
+    2,
+    9,
+    "done",
+    "current",
+    null,
+    [
+      "641"
+    ]
+  ],
+  "flow": [
+    {
+      "ms": 0,
+      "sequence": 0,
+      "request": 0,
+      "status": "idle",
+      "display": "none",
+      "why": null,
+      "hasData": false,
+      "can": {
+        "refresh": false,
+        "reopenFromIcon": false,
+        "capture": false,
+        "checkHeaders": false
+      }
+    },
+    {
+      "ms": 6,
+      "sequence": 1,
+      "request": 1,
+      "status": "loading",
+      "display": "none",
+      "why": null,
+      "hasData": false,
+      "can": {
+        "refresh": false,
+        "reopenFromIcon": false,
+        "capture": false,
+        "checkHeaders": false
+      }
+    },
+    {
+      "ms": 28,
+      "sequence": 2,
+      "request": 1,
+      "status": "done",
+      "display": "unconfirmed",
+      "why": "CHECKING",
+      "hasData": true,
+      "can": {
+        "refresh": true,
+        "reopenFromIcon": false,
+        "capture": false,
+        "checkHeaders": true
+      }
+    },
+    {
+      "ms": 30,
+      "sequence": 3,
+      "request": 1,
+      "status": "done",
+      "display": "current",
+      "why": null,
+      "hasData": true,
+      "can": {
+        "refresh": true,
+        "reopenFromIcon": false,
+        "capture": false,
+        "checkHeaders": true
+      }
+    },
+    {
+      "ms": 30,
+      "sequence": 4,
+      "request": 1,
+      "status": "done",
+      "display": "current",
+      "why": null,
+      "hasData": true,
+      "can": {
+        "refresh": true,
+        "reopenFromIcon": false,
+        "capture": false,
+        "checkHeaders": true
+      }
+    },
+    {
+      "ms": 3538,
+      "sequence": 5,
+      "request": 1,
+      "status": "stale",
+      "display": "outdated",
+      "why": "CONTENT_CHANGED",
+      "hasData": true,
+      "can": {
+        "refresh": true,
+        "reopenFromIcon": false,
+        "capture": false,
+        "checkHeaders": false
+      }
+    },
+    {
+      "ms": 3589,
+      "sequence": 6,
+      "request": 2,
+      "status": "loading",
+      "display": "none",
+      "why": null,
+      "hasData": false,
+      "can": {
+        "refresh": false,
+        "reopenFromIcon": false,
+        "capture": false,
+        "checkHeaders": false
+      }
+    },
+    {
+      "ms": 3742,
+      "sequence": 7,
+      "request": 2,
+      "status": "done",
+      "display": "unconfirmed",
+      "why": "CHECKING",
+      "hasData": true,
+      "can": {
+        "refresh": true,
+        "reopenFromIcon": false,
+        "capture": false,
+        "checkHeaders": true
+      }
+    },
+    {
+      "ms": 3749,
+      "sequence": 8,
+      "request": 2,
+      "status": "done",
+      "display": "current",
+      "why": null,
+      "hasData": true,
+      "can": {
+        "refresh": true,
+        "reopenFromIcon": false,
+        "capture": false,
+        "checkHeaders": true
+      }
+    },
+    {
+      "ms": 3749,
+      "sequence": 9,
+      "request": 2,
+      "status": "done",
+      "display": "current",
+      "why": null,
+      "hasData": true,
+      "can": {
+        "refresh": true,
+        "reopenFromIcon": false,
+        "capture": false,
+        "checkHeaders": true
+      }
+    }
+  ],
+  "sameDoc": true,
+  "distinctSnapshot": true,
+  "teardown": {
+    "before": 10,
+    "after": 10,
+    "atStop": [
+      3,
+      11,
+      "done",
+      "unconfirmed",
+      "CHECKING",
+      [
+        "641"
+      ]
+    ],
+    "afterStop": [
+      3,
+      11,
+      "done",
+      "unconfirmed",
+      "CHECKING",
+      [
+        "641"
+      ]
+    ],
+    "afterStopEvents": 10
+  }
+}
