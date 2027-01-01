@@ -59,6 +59,11 @@ export const pages = [
   { name: "termín bez hodnoty", head: R("unavailable_after"), robots: [null, true], google: [null, true], code: "UNCLEAR_RULE" },
   { name: "termín bez dvojtečky", head: R("unavailable_after 25 Jun 2010"), robots: [null, true], google: [null, true], code: "UNCLEAR_RULE" },
   { name: "nečitelný termín a jasný zákaz", head: R("unavailable_after: neurceno, noindex"), robots: [false, true], google: [false, true], code: "NOINDEX_IN_PAGE" },
+  // #25: Date.parse() moves a day that does not exist into the next month.
+  ...["2099-02-29T08:00:00Z", "2099-02-29", "2099-04-31 08:00:00 UTC", "31 Apr 2099 08:00:00 GMT", "Sunday, 29-Feb-99 08:00:00 GMT", "31-Jun-2099", "0 Jan 2099", "2099-00-10", "25 Jun 203"].map((day) => (
+    { name: "neexistující datum " + day, head: R("unavailable_after: " + day), robots: [null, true], google: [null, true], code: "UNCLEAR_RULE" })),
+  ...["2096-02-29T08:00:00Z", "29 Feb 2096 08:00:00 GMT", "2099-04-30", "2099-12"].map((day) => (
+    { name: "existující datum " + day, head: R("unavailable_after: " + day), robots: [true, true], google: [true, true], code: "HEADERS_NOT_CHECKED" })),
   { name: "budoucí termín ISO", head: R("unavailable_after: 2032-06-25T15:00:00+02:00"), robots: [true, true], google: [true, true], code: "HEADERS_NOT_CHECKED" },
   { name: "robots změněné skriptem", head: R("index"), then: () => { document.querySelector("meta[name=robots]").content = "noindex"; }, robots: [false, true], google: [false, true], code: "NOINDEX_IN_PAGE" },
   // viewport
@@ -90,6 +95,10 @@ export const headers = [
   { name: "uplynulý termín", answer: answer("unavailable_after: 25 Jun 2010 15:00:00 PST"), color: "red", code: "NOINDEX_IN_HEADER" },
   // #23
   { name: "nečitelný termín", head: R("index"), answer: answer("unavailable_after: invalid"), color: "orange", code: "UNCLEAR_RULE" },
+  { name: "neexistující datum v hlavičce", head: R("index"), answer: answer("unavailable_after: 2099-02-29T08:00:00Z"), color: "orange", code: "UNCLEAR_RULE" },
+  { name: "neexistující 31. duben v hlavičce", head: R("index"), answer: answer("unavailable_after: 31 Apr 2099 08:00:00 GMT"), color: "orange", code: "UNCLEAR_RULE" },
+  { name: "neexistující datum za jiným robotem", answer: answer("bingbot: nofollow, unavailable_after: 2099-04-31"), color: "orange", code: "UNCLEAR_RULE" },
+  { name: "přestupný den v hlavičce", head: R("index"), answer: answer("unavailable_after: 2096-02-29T08:00:00Z"), color: "green", code: "ALLOWED" },
   { name: "uplynulý termín za jiným robotem", answer: answer("bingbot: noindex, unavailable_after: 2020-03-01T10:00:00Z"), color: "orange", code: "UNCLEAR_RULE" },
   { name: "nečitelný termín za jiným robotem", answer: answer("bingbot: nofollow, unavailable_after: x"), color: "orange", code: "UNCLEAR_RULE" },
   { name: "nejasný zákaz za jiným robotem", answer: answer("bingbot: nosnippet, noindex nofollow"), color: "orange", code: "UNCLEAR_RULE" },

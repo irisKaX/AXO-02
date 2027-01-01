@@ -8262,8 +8262,19 @@ var split2 = (part2) => {
   return at < 0 ? [part2.trim().toLowerCase(), null] : [part2.slice(0, at).trim().toLowerCase(), part2.slice(at + 1).trim()];
 };
 var known3 = (name) => PLAIN.has(name) || VALUED.has(name);
-var DATE = /^(?:\d{4}-\d\d(?:-\d\d)?(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?\s*(?:Z|UTC|GMT|[+-]\d\d:?\d\d)?)?|(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?\d{1,2}[\s-](?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s-]\d{2,4}(?:\s+\d\d:\d\d(?::\d\d)?\s*(?:[a-z]{1,4}|[+-]\d{4})?)?)$/i;
-var dateOf = (value2) => DATE.test(value2?.trim() ?? "") ? Date.parse(value2) : NaN;
+var DATE = /^(?:\d{4}-\d\d(?:-\d\d)?(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?\s*(?:Z|UTC|GMT|[+-]\d\d:?\d\d)?)?|(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?\d{1,2}[\s-](?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s-](?:\d{4}|\d\d)(?:\s+\d\d:\d\d(?::\d\d)?\s*(?:[a-z]{1,4}|[+-]\d{4})?)?)$/i;
+var MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+var exists = (text2) => {
+  const iso2 = /^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(text2);
+  const [, d, m, y] = iso2 ? [null, iso2[3] ?? 1, +iso2[2], iso2[1]] : /(\d{1,2})[\s-]([a-z]{3})[a-z]*[\s-](\d+)/i.exec(text2);
+  const month = iso2 ? m : MONTHS.indexOf(m.toLowerCase()) + 1;
+  const year = y.length === 2 ? +y + (+y < 50 ? 2e3 : 1900) : +y;
+  return month >= 1 && month <= 12 && +d >= 1 && +d <= new Date(Date.UTC(year, month, 0)).getUTCDate();
+};
+var dateOf = (value2) => {
+  const text2 = value2?.trim() ?? "";
+  return DATE.test(text2) && exists(text2) ? Date.parse(text2) : NaN;
+};
 function parseRules(content2, now = Date.now()) {
   const rules2 = [];
   const parts = String(content2 ?? "").split(",");

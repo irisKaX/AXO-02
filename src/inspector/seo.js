@@ -13,8 +13,21 @@ const known = (name) => PLAIN.has(name) || VALUED.has(name);
 
 // Date.parse() takes nearly any text with a number for a date and mixes up days and
 // months. Only the forms that search engines name are a date: ISO 8601, RFC 822 and 850.
-const DATE = /^(?:\d{4}-\d\d(?:-\d\d)?(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?\s*(?:Z|UTC|GMT|[+-]\d\d:?\d\d)?)?|(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?\d{1,2}[\s-](?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s-]\d{2,4}(?:\s+\d\d:\d\d(?::\d\d)?\s*(?:[a-z]{1,4}|[+-]\d{4})?)?)$/i;
-const dateOf = (value) => (DATE.test(value?.trim() ?? "") ? Date.parse(value) : NaN);
+const DATE = /^(?:\d{4}-\d\d(?:-\d\d)?(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?\s*(?:Z|UTC|GMT|[+-]\d\d:?\d\d)?)?|(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?\d{1,2}[\s-](?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s-](?:\d{4}|\d\d)(?:\s+\d\d:\d\d(?::\d\d)?\s*(?:[a-z]{1,4}|[+-]\d{4})?)?)$/i;
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+// It also moves 29 February 2099 to 1 March. Such a day is no date.
+const exists = (text) => {
+  const iso = /^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(text);
+  const [, d, m, y] = iso ? [null, iso[3] ?? 1, +iso[2], iso[1]] : /(\d{1,2})[\s-]([a-z]{3})[a-z]*[\s-](\d+)/i.exec(text);
+  const month = iso ? m : MONTHS.indexOf(m.toLowerCase()) + 1;
+  // Date.parse() reads the years 00 to 49 as 20xx and 50 to 99 as 19xx.
+  const year = y.length === 2 ? +y + (+y < 50 ? 2000 : 1900) : +y;
+  return month >= 1 && month <= 12 && +d >= 1 && +d <= new Date(Date.UTC(year, month, 0)).getUTCDate();
+};
+const dateOf = (value) => {
+  const text = value?.trim() ?? "";
+  return DATE.test(text) && exists(text) ? Date.parse(text) : NaN;
+};
 
 /** "NoIndex , nofollow" → rules in the order of the declaration. Unknown words are kept as unknown. */
 export function parseRules(content, now = Date.now()) {
