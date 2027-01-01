@@ -10,7 +10,7 @@ UI dostává od jádra jeden objekt **stav** a jen ho vykresluje. Samo nic nemě
 
 Verze 1.1 přidává canonical, robots, viewport, velikosti souborů a snímky stránky. Kde která hodnota je, říká [mapa pro UI](#kde-ui-najde-nové-hodnoty). Co se mění proti 1.0, popisuje [Verzování](#verzování).
 
-Ukázky vytvořil skutečný Collector 1.1.7 a Analyzer 1.4.4 ze smyšlené stránky. Mají `example: true` a pevné identifikátory. Ostrá data mají vždy `example: false`. Shodu ukázek s jádrem i schématem hlídá `npm run check:interface`.
+Ukázky vytvořil skutečný Collector 1.1.7 a Analyzer 1.4.5 ze smyšlené stránky. Mají `example: true` a pevné identifikátory. Ostrá data mají vždy `example: false`. Shodu ukázek s jádrem i schématem hlídá `npm run check:interface`.
 
 ## Rychlý začátek bez Chromu
 

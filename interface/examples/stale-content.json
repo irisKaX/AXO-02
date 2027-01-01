@@ -38,7 +38,7 @@
  },
  "versions": {
   "collector": "1.1.7",
-  "analyzer": "1.4.4",
+  "analyzer": "1.4.5",
   "output": "1.0",
   "ruleset": "1.0",
   "policy": "1.0"

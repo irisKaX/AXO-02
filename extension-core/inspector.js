@@ -293,10 +293,10 @@ function quantities(text2, hint, subject2) {
   for (const match of input.matchAll(numeric)) {
     if (out.length >= 32) return [];
     let before2 = input.slice(Math.max(0, match.index - 45), match.index);
-    const [, bound, amount2, , channel, unit2] = match;
+    const [, bound, amount3, , channel, unit2] = match;
     const family = channel ? "channels" : /\/s|bps/u.test(unit2) ? "speed" : /^(?:gb|mb)$/u.test(unit2) ? "data" : null;
     const range3 = family && lowerEndpoint(before2, bound?.trim());
-    let normalized = decimal(amount2);
+    let normalized = decimal(amount3);
     let { key: key2, qualifier } = family ? measurementScope(family, input, match, hint, range3?.length) : { key: "price", qualifier: bound?.trim() ?? "exact" };
     if (range3) {
       before2 = before2.slice(0, -range3.length);
@@ -1508,7 +1508,7 @@ function visibility(row, width, panels) {
 }
 
 // src/analyzer/report.js
-var ANALYZER_VERSION = "1.4.4";
+var ANALYZER_VERSION = "1.4.5";
 var groups = [
   "meta",
   "headings",
@@ -4235,8 +4235,8 @@ function compareBasis(ctx, { product, prices, structured, pairs, findHTML, mode:
     if (name.length > 512 || ctx.masked(name)) continue;
     const found = clause.exec(clean(name));
     if (!found) continue;
-    const [, bundleTier, amount2, unit2] = found;
-    const stated2 = decimal(amount2.replace(/[ \u00a0]/gu, "").replace(/,[-–]$/u, ""));
+    const [, bundleTier, amount3, unit2] = found;
+    const stated2 = decimal(amount3.replace(/[ \u00a0]/gu, "").replace(/,[-–]$/u, ""));
     const options = pairs?.matches.has(sd) ? [pairs.matches.get(sd)] : findHTML(sd).filter((h) => periodRelation(h.values.period, sd.values.period) === "equal");
     const row = options.length === 1 && options[0].eligibility === "eligible" ? options[0] : null;
     const base = row && sd.eligibility === "eligible" ? baseOf(row, prices, bundleTier, mode2) : null;
@@ -4275,6 +4275,47 @@ function compareBasis(ctx, { product, prices, structured, pairs, findHTML, mode:
       sections: ["offers", "structuredData"]
     });
   }
+}
+
+// src/analyzer/thresholds.js
+var spending = "(?:útrat|odběr|nákup|hodnot|objednáv|dobit|dobíj|vyúčtov|spotřeb|fakturac)\\p{L}*";
+var opener = "(?:při|pokud|podmínk(?:ou|a|y)|za předpokladu|jen když)";
+var measured2 = new RegExp(
+  `(?:^|[^\\p{L}])${opener} [^#]*?${spending}(?: [^#]*)? ?(?:nad|přes|pod|od|do|alespoň|aspoň|minimálně|nejméně|nejvýše|maximálně|v hodnotě|ve výši)$`,
+  "u"
+);
+var bought = new RegExp(
+  `^(?:(?:tato|uvedená|akční) )*(?:cena|nabídka|sazba) (?:\\p{L}+ )*?(?:platí|platná|dostupná)(?: \\p{L}+)* ${opener} [^#]*?${spending}(?: [^#]*)? za$`,
+  "u"
+);
+var listed = /(?:^| )\d[\d .,]*(?:kč|czk|€|eur|,-)? ?(?:a|až|i|do|nebo|–|-|,) ?(?:za |nad |přes |pod |od |do )?$/u;
+var ending = /\n|(?<!\d)[.](?=\s)|[;!?]/u;
+function measures(text2) {
+  let before2 = clean(text2.split(ending).at(-1));
+  for (let last2 = null; last2 !== before2; ) {
+    last2 = before2;
+    before2 = before2.replace(listed, "").trim();
+  }
+  return measured2.test(before2) || bought.test(before2);
+}
+var amount2 = new RegExp("\\d[\\d \\u00a0.]*(?:,\\d+)?\\s*(?:kč|czk|€|eur(?!\\p{L}))", "giu");
+function onlyMeasures(text2) {
+  const found = [...text2.matchAll(amount2)];
+  return found.length > 0 && found.every((m) => measures(text2.slice(0, m.index)));
+}
+function measuresCondition(ctx, row) {
+  if (row.offer.boxId || row.table || row.offer.role !== "unknown") return false;
+  let node2 = row.nodeId;
+  for (let depth = 0; node2 && depth < 4; depth++) {
+    for (const text2 of ctx.byNode.get(node2) ?? []) {
+      if (typeof text2.value !== "string" || text2.value.length > 400) continue;
+      const ref = text2.priceRefs?.find((r) => r?.sourceId === row.occurrenceId);
+      if (Number.isInteger(ref?.offset) && measures(text2.value.slice(0, ref.offset))) return true;
+    }
+    if (node2 === row.offer.cardId) break;
+    node2 = ctx.raw.nodes[node2]?.parentId;
+  }
+  return false;
 }
 
 // src/analyzer/answers.js
@@ -4547,13 +4588,13 @@ function read2(value2, own) {
   });
   return { found, ordered };
 }
-var ending = /^(?:[aeiouyáéíýěů]|ou|em|ém|ám|ům|ím|ým|ech|ách|ích|ých|am[i]|emi|ími|ými|ovi|ové|ho|ého|ího|ému|ímu|mi|ec|ce|ci|cem|ců|cům|cích)?$/u;
+var ending2 = /^(?:[aeiouyáéíýěů]|ou|em|ém|ám|ům|ím|ým|ech|ách|ích|ých|am[i]|emi|ími|ými|ovi|ové|ho|ého|ího|ému|ímu|mi|ec|ce|ci|cem|ců|cům|cích)?$/u;
 function sameWord2(a, b) {
   if (a.word === b.word) return true;
   if (a.kind === "exact" || b.kind === "exact") return false;
   let n = 0;
   while (n < a.word.length && a.word[n] === b.word[n]) n++;
-  return n > 2 && ending.test(a.word.slice(n)) && ending.test(b.word.slice(n));
+  return n > 2 && ending2.test(a.word.slice(n)) && ending2.test(b.word.slice(n));
 }
 function sameCondition(a, b, own = "") {
   const names2 = new Set(clean(own).split(/[^\p{L}\p{N}]+/u));
@@ -4871,6 +4912,7 @@ var besideOld = /* @__PURE__ */ new Set(["emphasis-with-old-price", "beside-old-
 var rate = (row) => /^\//u.test(row.offer.period ?? "");
 function incidental(ctx, row, nearby, boxed) {
   if (!boxed || row.offer.boxId || row.tableAxis || row.offer.role !== "unknown") return false;
+  if (measuresCondition(ctx, row)) return true;
   const words4 = nearby.filter((t) => ctx.visibility(t) === "eligible" && t.priceRefs.length === 1).map((t) => clean2(t.value).replace(clean2(row.raw), " "));
   return words4.some((text2) => new RegExp("\\p{L}{2,}", "u").test(text2)) && !words4.some((text2) => new RegExp("(?:^|[^\\p{L}])(?:cen[auy]|samostatně|spolu)(?!\\p{L})", "u").test(text2));
 }
@@ -4904,10 +4946,10 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
     money2,
     []
   );
-  let amount2 = number2("amount");
-  if (row.kind === "range") amount2 = range2(amount2, number2("endAmount"));
+  let amount3 = number2("amount");
+  if (row.kind === "range") amount3 = range2(amount3, number2("endAmount"));
   if (ctx.masked(row.raw) || row.amountStatus === "ambiguous")
-    amount2 = value(ctx.masked(row.raw) ? "masked" : "ambiguous", [amountId], row.raw);
+    amount3 = value(ctx.masked(row.raw) ? "masked" : "ambiguous", [amountId], row.raw);
   const roleIds = [evidence2("offer.role", offer.role), evidence2("offer.basis", offer.basis)];
   const old = oldPrices.get(offer.previousId);
   const promo = offer.role === "promotional" && besideOld.has(offer.basis) && offer.boxId && old?.offer.boxId === offer.boxId;
@@ -4921,7 +4963,7 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
   const savings = offer.role === "savings" || noted;
   const roleState = promo || regular || savings ? "present" : offer.role === "unknown" ? "absent" : "unavailable";
   const values = {
-    amount: amount2,
+    amount: amount3,
     currency: scalar2(
       ctx,
       [{ value: row.currency, evidenceId: evidence2("currency", row.currency) }],
@@ -4991,7 +5033,7 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
     auxiliary,
     lowest: starts.length > 0,
     // The lowest price itself, not another amount mentioned beside it.
-    floor: starts.length > 0 && starts.every((x) => x === amount2.normalized),
+    floor: starts.length > 0 && starts.every((x) => x === amount3.normalized),
     taxOnly: plain3 ? taxOf(offer.label) : null,
     ids: entries.map((e) => e.evidenceId),
     context: {
@@ -6178,6 +6220,7 @@ function describe(ctx, row, words4, table) {
   else if (offer.role === "regular" && offer.basis === "struck/old-price") role3 = "previous";
   else if (usage.test(line.replace(" #", "")) || usage.test(line.split("#")[0]) || unitRow.test(clean(table?.product)))
     role3 = "usage";
+  else if (measuresCondition(ctx, row)) role3 = "mention";
   else if (/(?:^|\s)(?:teď|nyní|dnes|pak|potom|poté)$/u.test(before2) && inInstalments(ctx, row))
     role3 = /(?:teď|nyní|dnes)$/u.test(before2) ? "one-time" : "instalment";
   else if (later2.test(line) || later2.test(label)) role3 = "following";
@@ -6476,7 +6519,7 @@ function observePrices(ctx) {
     const unit2 = role3 === "usage" && !table && !carded ? new RegExp("^(.*\\p{L}.*?)\\s+(?:je )?za\\s*$", "iu").exec(words4.before)?.[1] : null;
     const stated2 = kind === "text" ? ofOffer.exec(words4.before)?.[1] : null;
     const name = table ? table.product : unit2 ?? title ?? (carded ? offer.name : block?.name ?? byPage?.text ?? stated2?.trim() ?? null);
-    const amount2 = decimal(String(row.amount).replace(/\s/gu, ""));
+    const amount3 = decimal(String(row.amount).replace(/\s/gu, ""));
     const item = {
       id: "v" + (list2.length + 1),
       sourceId: row.occurrenceId,
@@ -6491,7 +6534,7 @@ function observePrices(ctx) {
       },
       variant,
       ...label && !["mention", "savings", "limit"].includes(role3) ? { label } : {},
-      amount: amount2,
+      amount: amount3,
       ...row.kind === "range" ? { endAmount: decimal(row.endAmount) } : {},
       currency: row.currency,
       from,
@@ -6527,7 +6570,7 @@ function observePrices(ctx) {
       item.product = { name: null, cardId: null, headingId: null };
       item.variant = { state: "absent", text: null, mode: null, tax: null };
     }
-    if (ctx.masked(row.raw) || amount2 === null || row.amountStatus === "ambiguous") {
+    if (ctx.masked(row.raw) || amount3 === null || row.amountStatus === "ambiguous") {
       item.status = "UNKNOWN";
       item.reasonCode = ctx.masked(row.raw) ? "MASKED_AMOUNT" : "AMBIGUOUS_AMOUNT";
     } else if (lost) {
@@ -6608,15 +6651,16 @@ function around(ctx, row) {
   if (!place2) return [];
   const { lines, at } = place2;
   const inTable = (l) => row.table && within(ctx, l.nodeId, row.table.tableId);
+  const selling = (l) => priced(l.text) && !onlyMeasures(l.text);
   const same = (l) => l.nodeId === lines[at].nodeId;
-  const apart = new Set(lines.filter((l) => priced(l.text)).map((l) => l.nodeId));
+  const apart = new Set(lines.filter(selling).map((l) => l.nodeId));
   const found = [];
   for (const step2 of [-1, 1]) {
     let own = true, list2 = true;
     for (let i = at + step2; i >= 0 && i < lines.length; i += step2) {
       const line = lines[i];
       own &&= same(line);
-      if (priced(line.text) || inTable(line)) {
+      if (selling(line) || inTable(line)) {
         own = false;
         if (!list2) break;
         continue;
@@ -7008,7 +7052,7 @@ function summarize(ctx) {
     bySource: { structured: count2("structured"), faq: count2("faq") }
   };
 }
-var listed = (e, product) => ({
+var listed2 = (e, product) => ({
   offerId: e.id,
   product: product ?? null,
   name: e.fields.name?.[0]?.value ?? null,
@@ -7021,7 +7065,7 @@ function namesakes(report, item, offerId) {
   const same = report.entities.filter(
     (e) => e.id !== offerId && ["Offer", "AggregateOffer"].includes(e.kind) && name && clean(e.fields.name?.[0]?.value).split(/ [–—-] /u)[0] === name
   );
-  return same.length ? { candidates: same.slice(0, 16).map((e) => listed(e)) } : {};
+  return same.length ? { candidates: same.slice(0, 16).map((e) => listed2(e)) } : {};
 }
 function unassigned(report) {
   const used = new Set(
@@ -7030,7 +7074,7 @@ function unassigned(report) {
   const products = new Map(
     report.relations.filter((r) => r.relation === "offers").map((r) => [r.to, report.entities.find((e) => e.id === r.from)?.fields.name?.[0]?.value])
   );
-  return report.entities.filter((e) => ["Offer", "AggregateOffer"].includes(e.kind) && !used.has(e.id)).slice(0, 16).map((e) => listed(e, products.get(e.id)));
+  return report.entities.filter((e) => ["Offer", "AggregateOffer"].includes(e.kind) && !used.has(e.id)).slice(0, 16).map((e) => listed2(e, products.get(e.id)));
 }
 function comparePrices(ctx, cards) {
   const { report } = ctx;
@@ -7568,7 +7612,7 @@ function buildData(snapshot, report) {
     (id) => findings[id].sections.some((s2) => origin[section2][1].includes(s2))
   );
   const findingsOf = Object.fromEntries(Object.keys(origin).map((s2) => [s2, of(s2)]));
-  const listed2 = (rows2, section2, read3) => rows2.map((row) => ({ ...read3(row), findingIds: [...new Set(findingsOf[section2](row))] }));
+  const listed3 = (rows2, section2, read3) => rows2.map((row) => ({ ...read3(row), findingIds: [...new Set(findingsOf[section2](row))] }));
   const coverageOf = (groups2) => {
     const rows2 = groups2.map((g) => ({ group: g, ...report.coverage[g] }));
     return {
@@ -7599,7 +7643,7 @@ function buildData(snapshot, report) {
   );
   const metadata2 = section(
     "metadata",
-    listed2(rows("meta"), "metadata", (row) => ({
+    listed3(rows("meta"), "metadata", (row) => ({
       ...place(row),
       key: row.key,
       value: row.value,
@@ -7647,7 +7691,7 @@ function buildData(snapshot, report) {
   };
   const headings2 = section(
     "headings",
-    listed2(rows("headings"), "headings", (row) => ({
+    listed3(rows("headings"), "headings", (row) => ({
       ...place(row),
       level: row.level,
       text: row.text
@@ -7691,7 +7735,7 @@ function buildData(snapshot, report) {
     ],
     { limits: ["BUTTONS_WITH_TEXT_ONLY"] }
   );
-  const pictures = listed2(rows("images"), "images", (row) => image(row, snapshot.imageValues));
+  const pictures = listed3(rows("images"), "images", (row) => image(row, snapshot.imageValues));
   const images2 = section("images", pictures, {
     elements: new Set(pictures.map((i) => i.nodeId)).size
   });
@@ -7748,7 +7792,7 @@ function buildData(snapshot, report) {
     withoutAmount: report.visibleWithoutAmount,
     summary: report.priceSummary
   });
-  const blocks = listed2(rows("blocks"), "structuredData", (row) => ({
+  const blocks = listed3(rows("blocks"), "structuredData", (row) => ({
     ...place(row),
     kind: row.kind,
     type: row.type ?? null,
@@ -8111,30 +8155,30 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
           visible: document.visibilityState === "visible"
         };
       });
-      const measured3 = await look();
-      if (measured3.dpr !== 1 || measured3.layoutWidth !== width && !(mobile && measured3.layoutWidth > width)) throw new Stop("WRONG_VIEWPORT");
-      const scale = width / measured3.layoutWidth;
+      const measured4 = await look();
+      if (measured4.dpr !== 1 || measured4.layoutWidth !== width && !(mobile && measured4.layoutWidth > width)) throw new Stop("WRONG_VIEWPORT");
+      const scale = width / measured4.layoutWidth;
       if (scale !== 1) limit2("NO_DEVICE_WIDTH");
-      if (measured3.pageWidth > measured3.layoutWidth + 1) limit2("HORIZONTAL_OVERFLOW");
-      const whole = Math.max(measured3.pageHeight, Math.round(height / scale));
+      if (measured4.pageWidth > measured4.layoutWidth + 1) limit2("HORIZONTAL_OVERFLOW");
+      const whole = Math.max(measured4.pageHeight, Math.round(height / scale));
       let bottom = Math.min(whole, Math.floor(most / scale));
       if (late) bottom = Math.min(bottom, reached);
       if (bottom < whole || late) limit2(endless ? "STILL_GROWING" : "HEIGHT_LIMIT");
       const parts = [];
       for (let top = 0; top < bottom; top += limits.tile) {
         step2("capturing", 0.7 + 0.25 * top / bottom);
-        const { data } = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: top, width: measured3.layoutWidth, height: Math.min(limits.tile, bottom - top), scale } });
+        const { data } = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: top, width: measured4.layoutWidth, height: Math.min(limits.tile, bottom - top), scale } });
         parts.push(await (await fetch("data:image/png;base64," + data)).blob());
       }
       const after = await look();
-      if (after.layoutWidth !== measured3.layoutWidth) throw new Stop("WRONG_VIEWPORT");
-      if (after.pageHeight !== measured3.pageHeight) limit2("CONTENT_CHANGED");
+      if (after.layoutWidth !== measured4.layoutWidth) throw new Stop("WRONG_VIEWPORT");
+      if (after.pageHeight !== measured4.pageHeight) limit2("CONTENT_CHANGED");
       alive();
       if (!allowed(seen.address)) throw new Stop("REDIRECTED_AWAY");
       const open = (await chrome.windows.getAll({ populate: true })).filter((w) => w.incognito).flatMap((w) => w.tabs);
       if (open.some((t) => t.id !== target.tabId)) throw new Stop("ANONYMOUS_IN_USE");
       if (bare2(seen.address) !== bare2(address)) limit2("REDIRECTED");
-      const picture = await join(parts, width, Math.min(width / measured3.layoutWidth, 1) * bottom, height);
+      const picture = await join(parts, width, Math.min(width / measured4.layoutWidth, 1) * bottom, height);
       alive();
       return {
         limits: found,
@@ -8151,8 +8195,8 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
           durationMs: Date.now() - started,
           load: "new-load",
           session: "anonymous",
-          mode: { mobile, touch: measured3.touch, userAgent: "desktop" },
-          measured: { innerWidth: measured3.innerWidth, innerHeight: measured3.innerHeight, layoutWidth: measured3.layoutWidth, dpr: measured3.dpr, pageWidth: measured3.pageWidth, pageHeight: measured3.pageHeight, coarsePointer: measured3.coarsePointer }
+          mode: { mobile, touch: measured4.touch, userAgent: "desktop" },
+          measured: { innerWidth: measured4.innerWidth, innerHeight: measured4.innerHeight, layoutWidth: measured4.layoutWidth, dpr: measured4.dpr, pageWidth: measured4.pageWidth, pageHeight: measured4.pageHeight, coarsePointer: measured4.coarsePointer }
         }
       };
     } finally {
@@ -8688,13 +8732,13 @@ function wantedFiles(data) {
 }
 function withFiles(data, rows, reason = "MEASURING_FAILED") {
   const { images: images2 } = data.sections;
-  const measured3 = new Map((rows ?? []).map((r) => [r.id, r]));
+  const measured4 = new Map((rows ?? []).map((r) => [r.id, r]));
   const wanted = new Set(wantedFiles(data).map((w) => w.id));
   const files = /* @__PURE__ */ new Map();
   const items = images2.items.map((item) => {
     const fixed = answer(item) ?? (wanted.has(item.id) ? null : "NOT_SELECTED");
     if (fixed) return { ...item, file: no(fixed) };
-    const row = measured3.get(item.id);
+    const row = measured4.get(item.id);
     if (!row) return { ...item, file: no(reason) };
     if (row.reason) return { ...item, file: no(FILE_REASONS[row.reason] ? row.reason : "MEASURING_FAILED") };
     const { id: _, key: key2, ...file } = row;
@@ -8774,8 +8818,8 @@ var words3 = list(`
   contract invoice device modem router label back side bottom how what where why must should can cannot may least
   characters letters digits long short strong secure secret private temporary default new old same different
   enter use click contact log login sign user username set stored shown written printed one-time once only always never`);
-var measured2 = String.raw`\d+(?:-?(?:ti|ch|mi)?-?(?:mistn|znakov|cifern)${endings}|[.,:]\d+|\.)?`;
-var vocabulary2 = new RegExp(`^(?:(?:ne|nej)?(?:${described2})${endings}|${words3}|${measured2})$`);
+var measured3 = String.raw`\d+(?:-?(?:ti|ch|mi)?-?(?:mistn|znakov|cifern)${endings}|[.,:]\d+|\.)?`;
+var vocabulary2 = new RegExp(`^(?:(?:ne|nej)?(?:${described2})${endings}|${words3}|${measured3})$`);
 var known4 = (word) => vocabulary2.test(fold(word));
 var tokens2 = (text2) => [...text2.matchAll(/[^\s"'“”„,;:()<>?!…]+/gu)].map((m) => ({ word: m[0].replace(/\.+$/, ""), start: m.index })).filter(({ word }) => /[\p{L}\p{N}]/u.test(word)).map((t) => ({ ...t, end: t.start + t.word.length }));
 var preposition = /^(?:v|ve|na|u|k|ke|pro|do|od|z|ze|s|se|po|pri|podle|pres|pod|za|in|on|at|for|from|by|with|via)$/;

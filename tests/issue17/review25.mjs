@@ -72,8 +72,9 @@ pair("the same, other case", "Nabídka jen pro držitele průkazu ISIC.", "Cena 
 pair("the same, other order of sentences", `${ISIC} ${DIRECT}`, `${DIRECT} ${ISIC}`, true);
 pair("no condition beside", "Neomezené volání a SMS.", "", true);
 
-// The card shows "nad 1 500 Kč" as an amount of its own, so the price stays unverified.
-pair("limit: an amount inside a condition of the card", "Cena platí jen při útratě nad 1 500 Kč.", "Cena platí jen při útratě nad 1 500 Kč.", false);
+// The expectation from before the repair of #25. Analyzer 1.4.4 took the amount inside
+// the condition for another price and left the offer unverified, 1.4.5 reads it (#29).
+pair("the same: Cena platí jen při útratě nad 1 500 Kč.", "Cena platí jen při útratě nad 1 500 Kč.", "Cena platí jen při útratě nad 1 500 Kč.", true);
 
 test("an end at the very moment of the snapshot still has to end", async () => {
   const at = "2027-06-02T16:15:00.000Z";

@@ -916,8 +916,22 @@
     return at < 0 ? [part.trim().toLowerCase(), null] : [part.slice(0, at).trim().toLowerCase(), part.slice(at + 1).trim()];
   };
   var known2 = (name) => PLAIN.has(name) || VALUED.has(name);
-  var DATE = /^(?:\d{4}-\d\d(?:-\d\d)?(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?\s*(?:Z|UTC|GMT|[+-]\d\d:?\d\d)?)?|(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?\d{1,2}[\s-](?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s-]\d{2,4}(?:\s+\d\d:\d\d(?::\d\d)?\s*(?:[a-z]{1,4}|[+-]\d{4})?)?)$/i;
-  var dateOf = (value) => DATE.test(value?.trim() ?? "") ? Date.parse(value) : NaN;
+  var DATE = /^(?:\d{4}-\d\d(?:-\d\d)?(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?\s*(?:Z|UTC|GMT|[+-]\d\d:?\d\d)?)?|(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?\d{1,2}[\s-](?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)[\s-](?:\d{4}|\d\d)(?:\s+\d\d:\d\d(?::\d\d)?\s*(?:[a-z]{1,4}|[+-]\d{4})?)?)$/i;
+  var MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  var exists = (text) => {
+    const [, minute = 0, second = 0] = /\d\d:(\d\d)(?::(\d\d))?/.exec(text) ?? [];
+    const [, hours = 0, minutes = 0] = /:.*[+-](\d\d):?(\d\d)$/.exec(text) ?? [];
+    if (+minute > 59 || +second > 59 || +hours > 14 || +minutes > 59) return false;
+    const iso = /^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(text);
+    const [, d, m, y] = iso ? [null, iso[3] ?? 1, +iso[2], iso[1]] : /(\d{1,2})[\s-]([a-z]{3})[a-z]*[\s-](\d+)/i.exec(text);
+    const month = iso ? m : MONTHS.indexOf(m.toLowerCase()) + 1;
+    const year = y.length === 2 ? +y + (+y < 50 ? 2e3 : 1900) : +y;
+    return month >= 1 && month <= 12 && +d >= 1 && +d <= new Date(Date.UTC(year, month, 0)).getUTCDate();
+  };
+  var dateOf = (value) => {
+    const text = value?.trim() ?? "";
+    return DATE.test(text) && exists(text) ? Date.parse(text) : NaN;
+  };
   function parseRules(content, now = Date.now()) {
     const rules = [];
     const parts = String(content ?? "").split(",");

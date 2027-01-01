@@ -2,7 +2,7 @@
 // Everything shown comes from the state of the core, see interface/README.md.
 import { count, dots, h, icon, redraw, when, at } from "./dom.js";
 import { formatBytes } from "./inspector.js";
-import { findingsOf, searchNote, summary, suspect, toneOf } from "./state.js";
+import { agrees, findingsOf, priceNote, searchNote, summary, suspect, toneOf } from "./state.js";
 
 const AREAS = [
   ["Metadata", "nav-metadata"],
@@ -24,6 +24,22 @@ const STATUS = {
 };
 const TONES = { bad: "Chyba", warn: "Ke kontrole", ok: "V pořádku" };
 const UNKNOWN = "Nezjištěno";
+// Why an area was not read whole. The code stays next to the words, so that it can be looked up.
+const REASONS = {
+  INVALID_JSON_OMITTED: "Blok dat má chybu v zápisu a nejde přečíst",
+  LIMIT_REACHED: "Stránka má víc údajů, než AXO najednou přečte",
+  NUMBER_PRECISION: "Číslo v datech nejde přečíst přesně",
+  UNSUPPORTED_STRUCTURE: "Data mají tvar, kterému AXO nerozumí",
+  INVALID_SCOPE: "Data mají rozsah, kterému AXO nerozumí",
+  UNRESOLVED_REFERENCE: "Data odkazují na položku, která na stránce není",
+  RELATION_CONFLICT: "Vazby v datech si odporují",
+  COLLECTOR_ERROR: "Čtení téhle části skončilo chybou",
+  DOCUMENT_LOADING: "Stránka se při skenu ještě načítala",
+  MISSING_COLLECTION: "Tahle část se nepřečetla",
+  INVALID_PRICE_REFERENCE: "Vazba ceny na nabídku nejde spolehlivě určit",
+  INVALID_IMAGE_REFERENCE: "Adresa obrázku nejde spolehlivě určit",
+  CONFLICTING_HTML: "Stránka uvádí víc různých hodnot",
+};
 const PAGE = 40;
 
 // ---------------------------------------------------------------- overview
@@ -54,7 +70,7 @@ export function renderOverview(box, view, { source }, act) {
   const s = busy ? null : summary(view);
   const open = busy ? null : act.open;
   const look = view.verdicts && s.prices.suspect ? "warn" : null;
-  const scope = view.data && { full: "Kontrola je úplná.", partial: "Kontrola je částečná.", empty: "Kontrola doběhla, nic nenašla." }[view.data.completeness];
+  const scope = view.data && { full: "Sken přečetl celou stránku. Správnost údajů tím není potvrzená.", partial: "Sken přečetl jen část stránky.", empty: "Sken přečetl celou stránku a nic nenašel." }[view.data.completeness];
   redraw(box,
     h("div.layout", null,
       h("nav.areas", { "aria-label": "Page Inspector" },
@@ -67,7 +83,7 @@ export function renderOverview(box, view, { source }, act) {
           h("div.grow", null,
             h("h1", { tabindex: "-1", id: "overview-title" }, "Přehled analýzy"),
             h("p", null, busy ? "Skenuji stránku" : [scope, " ", h("button.textlink", { "data-key": "scope", "aria-haspopup": "dialog", on: { click: () => act.open("scope") } }, "Rozsah kontroly")])),
-          h("div.taken", null, h("small", null, busy ? "Probíhá sken" : "Analyzováno"), h("b", busy ? null : { title: at(source.collectedAt) }, busy ? dots() : h("time", { datetime: source.collectedAt }, when(source.collectedAt)))),
+          h("div.taken", null, h("small", null, busy ? "Probíhá sken" : "Čas skenu"), h("b", busy ? null : { title: at(source.collectedAt) }, busy ? dots() : h("time", { datetime: source.collectedAt }, when(source.collectedAt)))),
           h("button.round", { "data-key": "refresh", id: "refresh", "aria-label": "Obnovit sken", "data-tip": "Obnovit sken", disabled: busy || !view.canRefresh, on: { click: act.refresh } }, icon("refresh", 18)),
           h("button.round", { "data-key": "history", "aria-label": "Historie skenů", "data-tip": "Historie skenů", "data-off": "Historie skenů" }, icon("history", 18))),
         banner(view, act),
@@ -80,8 +96,8 @@ export function renderOverview(box, view, { source }, act) {
             h("span.stats.twin", null, length("Title", s?.title, busy), length("Description", s?.description, busy))),
           card({ key: "links", name: "Odkazy a CTA", text: "Odkazy a tlačítka v obsahu stránky.", section: sections?.links, open },
             bento(busy, [s?.links.all ?? null, "Odkazy"], [s?.links.internal ?? null, "Interní"], [s?.links.actions ?? null, "CTA a tlačítka"])),
-          card({ key: "prices", name: "Ceny a nabídky", text: "Platné ceny a co u nich ověřit.", section: sections?.prices, open },
-            bento(busy, [s?.prices.current ?? null, "Platné ceny"], [s?.prices.suspect ?? null, "Možné rozpory", look], [s?.prices.open ?? null, "Bez závěru"])),
+          card({ key: "prices", name: "Ceny a nabídky", text: s ? priceNote(s.prices) : "Ceny na stránce a co u nich ověřit.", section: sections?.prices, open },
+            bento(busy, [s?.prices.current ?? null, "Nalezené ceny"], [s?.prices.suspect ?? null, "Možné rozpory", look], [s?.prices.open ?? null, "Bez závěru"])),
           card({ key: "images", name: "Obrázky", text: "Obrázky v textu a jejich alternativní texty.", section: sections?.images, open },
             bento(busy, [s?.images.all ?? null, "Obrázky"], [s?.images.missing ?? null, "Bez altu"], [s?.images.empty ?? null, "Prázdný alt"])),
           h("section.card.shot", { "aria-label": "Mobilní náhled" },
@@ -208,19 +224,21 @@ const DETAILS = {
   prices(view) {
     const { prices } = view.data.sections;
     const sourcesOf = { structured: "V datech stránky", faq: "V častých dotazech" };
-    const rank = (p) => (view.verdicts ? { mismatch: 0, unverified: 1 }[p.verdict.state] ?? 2 : 0);
+    const rank = (p) => (view.verdicts ? { mismatch: 0, match: 2 }[p.verdict.state] ?? 1 : 0);
     return {
       title: "Ceny a nabídky",
-      hint: "Ceny si před úpravou webu ověř. AXO zatím neumí spolehlivě porovnat podmínky dvou cen. Shodu proto nepotvrzuje a rozdíl ukazuje jen jako možný rozpor.",
+      hint: "AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř.",
+      lead: h("p.value", null, priceNote(summary(view).prices)),
       entries: prices.items.filter((p) => p.current).sort((a, b) => rank(a) - rank(b)).map((p) => {
-        // The pair that made the contradiction, with its own amount. Not the first one in order.
-        const pair = view.verdicts && suspect(p) ? p.comparisons.find((c) => c.field === "price" && c.status === "FAIL") : null;
+        // The pair that made the verdict, with its own amount. Not the first one in order.
+        const decided = { mismatch: "FAIL", match: "PASS" }[p.verdict.state];
+        const pair = view.verdicts && decided ? p.comparisons.find((c) => c.field === "price" && c.status === decided) : null;
         const offer = pair && prices.declared.find((o) => o.offerId === pair.offerId);
         const name = p.product?.name ?? p.subject?.name ?? "Cena bez názvu nabídky";
-        const state = !view.verdicts ? null : suspect(p) ? "Možný rozpor" : "Bez závěru";
+        const state = !view.verdicts ? null : suspect(p) ? "Možný rozpor" : agrees(p) ? "Stejná částka i v jiném zdroji" : "Bez závěru";
         return entry(name, [money(p.amount, p.currency) + (p.period?.text ? " " + p.period.text : ""), state].filter(Boolean).join(" · "), state && suspect(p) ? "warn" : null, () => [
-          pair && h("div.pair", null, h("span", null, "Na stránce", h("b", null, money(p.amount, p.currency))), h("span.warn", null, sourcesOf[pair.source] ?? "V jiném zdroji", h("b", null, money(pair.declared, p.currency)))),
-          view.verdicts && h("p.hint", null, { mismatch: "Zkontroluj, jestli obě ceny platí za stejných podmínek.", match: "Stejná částka je i v jiném zdroji. Jestli platí za stejných podmínek, AXO zatím nepozná." }[p.verdict.state] ?? p.verdict.explanation),
+          pair && h("div.pair", null, h("span", null, "Na stránce", h("b", null, money(p.amount, p.currency))), h(suspect(p) ? "span.warn" : "span", null, sourcesOf[pair.source] ?? "V jiném zdroji", h("b", null, money(pair.declared, p.currency)))),
+          view.verdicts && h("p.hint", null, { mismatch: "Zkontroluj, jestli obě ceny platí za stejných podmínek.", match: "Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví." }[p.verdict.state] ?? p.verdict.explanation),
           row("Text na stránce", p.raw),
           row("Varianta", p.variant?.text),
           sources(origins(view.data, [...p.evidenceIds.slice(0, 1), ...(pair ? [offer?.priceEvidenceId, ...(offer ? [] : view.data.findings[pair.resultId]?.evidenceIds ?? [])] : [])].filter(Boolean))),
@@ -265,7 +283,7 @@ const DETAILS = {
       entries: Object.entries(sections).map(([key, s]) =>
         entry(SECTION_NAMES[key], states[s.state], s.state === "partial" ? "warn" : null, () => [
           row("Nalezeno", s.state === "unavailable" ? UNKNOWN : count(s.count, "položka", "položky", "položek")),
-          ...(s.coverage?.reasons ?? []).map((code) => row("Důvod", code)),
+          ...(s.coverage?.reasons ?? []).map((code) => row("Důvod", REASONS[code] ? `${REASONS[code]} (${code})` : code)),
           s.coverage?.reasons?.length > 0 && sources(origins(view.data, diagnostics.filter((d) => s.coverage.reasons.includes(d.code) && d.evidenceId && d.collection in s.coverage.groups).map((d) => d.evidenceId).slice(0, 5))),
         ])),
     };
@@ -282,6 +300,9 @@ function decodeName(address) {
 /** The side panel. `kept` remembers what is unfolded inside one snapshot. */
 export function renderDetail(box, key, view, more, kept, close) {
   const { title, hint, lead, entries } = DETAILS[key](view, more);
+  const areas = key === "scope" ? [] : key === "links" ? ["links", "actions"] : [key];
+  // "Nothing found" is a statement only about an area that was read whole.
+  const unread = areas.some((name) => ["partial", "unavailable"].includes(view.data.sections[name].state));
   const shown = entries.slice(0, kept.limit ?? PAGE);
   const again = () => renderDetail(box, key, view, more, kept, close);
   const top = box.querySelector(".detail-body")?.scrollTop ?? 0;
@@ -289,8 +310,10 @@ export function renderDetail(box, key, view, more, kept, close) {
     h("header", null, h("h2", { id: "detail-title", tabindex: "-1" }, title),
       h("button.round", { "data-key": "detail-close", id: "detail-close", "aria-label": "Zavřít detail", on: { click: close } }, icon("x", 18))),
     h("div.detail-body", { tabindex: "-1" },
+      key !== "scope" && row("Čas skenu", `${when(more.source.collectedAt)} (${at(more.source.collectedAt)})`),
       lead, hint && h("p.hint", null, hint),
-      !entries.length && h("p.hint", null, "Na stránce tu nic není."),
+      unread && h("p.hint", null, "Tahle oblast je přečtená jen částečně, něco tu může chybět. Důvod najdeš v Rozsahu kontroly."),
+      !entries.length && !unread && h("p.hint", null, "Sken tu nic nenašel."),
       h("div.folds", null, shown.map((e, i) => {
         const open = kept.open.has(i);
         const body = h("div.fold-in", null, open ? e.body() : null);

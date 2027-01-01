@@ -3,10 +3,11 @@
 import { createInspector, tabFromAddress } from "./inspector.js";
 import { $, at, dots, h, notify } from "./dom.js";
 import { createPicker, goTo, panelOf, tabInfo } from "./source.js";
-import { accepts, present, searchNote } from "./state.js";
+import { accepts, present, searchNote, unanswered } from "./state.js";
 import { renderDetail, renderIntro, renderOverview } from "./overview.js";
 
 const CHECKING_SHOWN_AFTER = 500;
+const ANSWER_EXPECTED_IN = 100;
 let session = null;
 let screen = "home";
 let detail = null;
@@ -35,6 +36,20 @@ function bind(tabId) {
   });
   look();
 }
+/**
+ * The core asks the page about once a second. Before a result is read, it is asked right now.
+ * A living page answers in a few milliseconds. Until a slower one does, no verdict is shown.
+ */
+async function verify() {
+  const mine = session;
+  const asked = (mine.verified = (mine.verified ?? 0) + 1);
+  const late = setTimeout(() => session === mine && ((mine.waiting = true), draw()), ANSWER_EXPECTED_IN);
+  await mine.inspector.checkFreshness().catch(() => {});
+  clearTimeout(late);
+  if (session !== mine || asked !== mine.verified || !mine.waiting) return;
+  mine.waiting = false;
+  draw();
+}
 /** Asks Chrome what the tab shows now. */
 async function look() {
   const mine = session;
@@ -45,7 +60,8 @@ async function look() {
   draw();
 }
 const viewNow = () => {
-  const view = present(session.state, session.tab);
+  const known = present(session.state, session.tab);
+  const view = session.waiting ? unanswered(known) : known;
   view.slow = session.slow;
   view.canRefresh = session.state.can.refresh && session.tab.state === "ready";
   return view;
@@ -180,8 +196,7 @@ function show(next) {
   for (const item of document.querySelectorAll(".nav-item[data-view-to]"))
     if (item.dataset.viewTo === next) item.setAttribute("aria-current", "page");
     else item.removeAttribute("aria-current");
-  // Not every change of a page is announced, a rule added by a script is not (#25). Ask.
-  if (inside) session.inspector.checkFreshness();
+  if (inside) verify();
   if (inside) $("overview-title")?.focus({ preventScroll: true });
   else $("scan-action").focus({ preventScroll: true });
 }
@@ -268,5 +283,4 @@ addEventListener("hashchange", () => tabFromAddress() !== session.tabId && bind(
 
 time();
 setInterval(time, 1000);
-setInterval(() => document.visibilityState === "visible" && session.started && session.state.display === "current" && session.inspector.checkFreshness(), 15000);
 bind(tabFromAddress());

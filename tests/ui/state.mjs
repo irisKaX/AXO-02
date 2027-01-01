@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
-import { accepts, findingsOf, present, searchNote, summary, toneOf } from "../../extension-ui/state.js";
+import { accepts, agrees, findingsOf, present, priceNote, searchNote, summary, toneOf } from "../../extension-ui/state.js";
 import { plain, readAddress } from "../../extension-ui/source.js";
 
 const folder = new URL("../../interface/examples/", import.meta.url);
@@ -36,7 +36,7 @@ test("hodnocení patří jen aktuálnímu výsledku", () => {
     if (!view.data) assert.equal(view.snapshotId, null, name);
     else if (!view.verdicts) {
       const s = summary(view);
-      assert.deepEqual([s.title.tone, s.description.tone, s.h1.tone, s.prices.suspect, s.prices.open], [null, null, null, null, null], name);
+      assert.deepEqual([s.title.tone, s.description.tone, s.h1.tone, s.prices.suspect, s.prices.same, s.prices.open], [null, null, null, null, null, null], name);
     }
   }
 });
@@ -82,7 +82,7 @@ test("nezjištěno není nula", () => {
   const known = summary(view());
   assert.equal(typeof known.links.all, "number");
   const none = summary(view((s) => { for (const k of ["links", "images", "prices", "actions"]) s.data.sections[k].state = "unavailable"; }));
-  assert.deepEqual([none.links.all, none.links.internal, none.links.actions, none.images.all, none.images.missing, none.prices.current, none.prices.suspect, none.prices.open], Array(8).fill(null));
+  assert.deepEqual([none.links.all, none.links.internal, none.links.actions, none.images.all, none.images.missing, none.prices.current, none.prices.suspect, none.prices.same, none.prices.open], Array(9).fill(null));
   // A half read area may say what it found, never that there is nothing.
   const half = summary(view((s) => { const l = s.data.sections.links; l.state = "partial"; l.count = 3; l.items = []; }));
   assert.deepEqual([half.links.all, half.links.internal], [3, null]);
@@ -105,9 +105,11 @@ test("zelená jen když prošlo všechno", () => {
 test("Issue #25: cena ani indexace se nepotvrzují", () => {
   const { prices } = summary(present(samples.done));
   const items = samples.done.data.sections.prices.items.filter((p) => p.current);
-  // A match is not a verdict here. It counts among the prices without a conclusion.
+  // A match has a name of its own since the repaired core (#29). It is no confirmation of the amount,
+  // it must not hide among the prices without a conclusion and every price is in exactly one group.
   assert.ok(items.some((p) => p.verdict.state === "match"));
-  assert.equal(prices.suspect + prices.open, items.length);
+  assert.equal(prices.suspect + prices.same + prices.open, items.length);
+  assert.equal(prices.same, items.filter(agrees).length);
   assert.equal(prices.suspect, items.filter((p) => p.verdict.state === "mismatch").length);
   const signal = samples["search-allowed"].data.sections.robots.signal;
   assert.equal(signal.color, "green");
@@ -121,6 +123,26 @@ test("Issue #25: ani údaj v titulku se nepotvrzuje", () => {
   const [a, b, c] = findingsOf(data, ["a", "b", "c", "chybí"]);
   assert.deepEqual([a.status, b.status, b.severity, c.status], ["UNKNOWN", "FAIL", "warning", "PASS"]);
   assert.equal(toneOf([a, c]), null);
+});
+
+test("Issue #29: nalezená cena není ověřená cena", () => {
+  const view = (verdicts) => present(copy("done", (s) => {
+    const p = s.data.sections.prices, one = p.items.find((x) => x.current);
+    p.items = verdicts.map((state, i) => ({ ...structuredClone(one), priceId: "v" + (i + 1), verdict: { ...one.verdict, state } }));
+    p.count = p.summary.current = verdicts.length;
+  }));
+  const open = summary(view(Array(7).fill("unverified"))).prices;
+  assert.deepEqual(open, { current: 7, suspect: 0, same: 0, open: 7 });
+  assert.match(priceNote(open), /není ověřená/);
+  const same = summary(view(Array(7).fill("match"))).prices;
+  assert.deepEqual(same, { current: 7, suspect: 0, same: 7, open: 0 });
+  assert.match(priceNote(same), /není potvrzená/);
+  const mixed = summary(view(["mismatch", "match", "unverified", "unverified"])).prices;
+  assert.deepEqual(mixed, { current: 4, suspect: 1, same: 1, open: 2 });
+  // Nothing found, nothing known and an old result are three different sentences.
+  const notes = [{ current: 0, suspect: 0, same: 0, open: 0 }, { current: null, suspect: null, same: null, open: null }, { current: 7, suspect: null, same: null, open: null }].map(priceNote);
+  assert.equal(new Set(notes).size, 3);
+  for (const note of notes) assert.doesNotMatch(note, /v pořádku|souhlas|platn/i);
 });
 
 test("vlastní adresa", () => {

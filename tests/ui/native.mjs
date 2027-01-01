@@ -24,6 +24,10 @@ const overview = (p) => p.click(".nav-item[data-view-to=inspector]");
 const home = (p) => p.click(".nav-item[data-view-to=home]");
 const cards = (p) => text(p, ".grid");
 
+const plan = (price, more = "") => `<article class="d3-tariff"><h3>Jantar</h3><div class="d3-tariff__price-container"><div class="d3-tariff__price-comparison"><div class="d3-tariff__price-comparison__box"><strong>${price} Kč / měsíc</strong><div class="d3-text"><p>samostatně s DPH</p></div></div></div></div>${more}</article>`;
+/** Two offers on one place. Which one is seen is decided only by the rules of a style sheet (#25). */
+const swap = `<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Jantar</title><style>#two{opacity:0}</style><style id="rule"></style><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Product", name: "Jantar", offers: [{ "@type": "Offer", name: "měsíčně", price: "619", priceCurrency: "CZK" }] })}</script></head><body><main><h1>Tarify</h1><section id="one">${plan(619)}</section><section id="two">${plan(641)}</section></main></body></html>`;
+
 /** Every test has a Chrome of its own, so four of them may run at once. */
 const TESTS = {
   U01: ["ikona otevře aplikaci nad správnou kartou a sama neskenuje", async (c) => {
@@ -63,7 +67,9 @@ const TESTS = {
     const number = (key, i) => parseInt(stats[key][i]);
     expect(number("links", 0) === 6, "odkazy " + stats.links);
     expect(number("images", 0) === 3 && number("images", 1) === 1 && number("images", 2) === 1, "obrázky " + stats.images);
-    expect(number("prices", 0) === 3 && number("prices", 1) === 1 && number("prices", 2) === 2, "ceny " + stats.prices);
+    expect(number("prices", 0) === 3 && number("prices", 1) === 1 && number("prices", 2) === 1, "ceny " + stats.prices);
+    // One of the three has the same amount in the data of the page. It is said in words, not as a confirmation.
+    expect(/Stejná částka i v jiném zdroji: 1\. Správnost cen tím není potvrzená/.test(await text(p, "[data-card=prices] .card-text")), "věta o cenách");
     await p.click("[data-card=prices]");
     const detail = await text(p, "#detail");
     expect(/Možný rozpor/.test(detail) && /317/.test(detail) && /324/.test(detail) && /nepotvrzuje/.test(detail), detail);
@@ -224,11 +230,13 @@ const TESTS = {
     const q = await c.icon(await c.page("neuplna", broken));
     await scan(q); await overview(q);
     const part = { note: await text(q, ".note"), cards: await cards(q), head: await text(q, ".content-head") };
-    expect(/není nic|Kontrola doběhla/.test(none.note + (await text(p, ".content-head"))), JSON.stringify(none));
+    expect(/není nic|nic nenašel/.test(none.note + (await text(p, ".content-head"))), JSON.stringify(none));
     expect(/Chybí/.test(none.cards) && /nemá hlavní nadpis/.test(none.cards), "chybějící prvky " + none.cards);
-    expect(/Část stránky se nepodařilo přečíst/.test(part.note) && /částečná/.test(part.head), JSON.stringify(part));
+    expect(/Část stránky se nepodařilo přečíst/.test(part.note) && /jen část stránky/.test(part.head), JSON.stringify(part));
     await q.click("[data-key=why]");
     expect(/Přečteno jen částečně/.test(await text(q, "#detail")), "rozsah");
+    const why = await q.evaluate(() => { for (const b of document.querySelectorAll("#detail .fold-head")) b.click(); return document.querySelector("#detail").innerText; });
+    expect(/Blok dat má chybu v zápisu/.test(why) && /INVALID_JSON_OMITTED/.test(why), "důvod " + why);
     return { none, part };
   }],
   U13: ["povolená stránka nemá zelenou indexaci", async (c) => {
@@ -338,9 +346,143 @@ const TESTS = {
     await phase(p, "idle");
     expect(await p.evaluate(() => document.querySelector("#shell").classList.contains("dark")), "tmavý režim");
   }],
+  U19: ["výměna ceny jen přes CSSOM se pozná sama, bez zásahu a bez nového skenu", async (c) => {
+    const tab = await c.page("cssom", swap);
+    const p = await c.icon(tab);
+    await scan(p); await overview(p);
+    expect(/0\s*Možné rozpory/.test(await cards(p)), await cards(p));
+    const began = Date.now();
+    await tab.evaluate(() => { const s = document.querySelector("#rule").sheet; s.insertRule("#one{opacity:0}", 0); s.insertRule("#two{opacity:1}", 1); });
+    await phase(p, "old");
+    const delayMs = Date.now() - began;
+    const left = await p.evaluate(() => ({ dots: document.querySelectorAll("#pane .dot, #pane .findings").length, note: document.querySelector("[data-card=prices] .card-text").innerText }));
+    expect(!left.dots && /předchozímu stavu/.test(left.note), JSON.stringify(left));
+    expect((await board(p)).request === "1", "sken se spustil sám");
+    expect(delayMs < 5000, "prodleva " + delayMs);
+    await p.click("[data-key=again]"); await phase(p, "ready");
+    await p.click("[data-card=prices]");
+    expect(/641 Kč/.test(await text(p, "#detail")) && /Možný rozpor/.test(await text(p, "#detail")), await text(p, "#detail"));
+    return { delayMs };
+  }],
+  U20: ["stránka neodpovídá: hodnocení zmizí, po odpovědi se vrátí", async (c) => {
+    const tab = await c.page("zaseknuta", offers());
+    const p = await c.icon(tab);
+    await scan(p); await overview(p); await home(p);
+    const before = await p.evaluate(() => document.querySelector("#signal").className);
+    expect(before === "red", "před zaseknutím " + before);
+    const stuck = tab.evaluate(() => { const end = performance.now() + 6000; while (performance.now() < end); });
+    await p.waitForTimeout(250);
+    const began = Date.now();
+    await overview(p);
+    await phase(p, "checking", "unsure");
+    const delayMs = Date.now() - began;
+    const marks = await p.evaluate(() => ({ dots: document.querySelectorAll("#pane .dot, #pane .findings").length, signal: document.querySelector("#signal").className, prices: document.querySelector("[data-card=prices]").innerText }));
+    expect(delayMs < 1000, "hodnocení zůstalo " + delayMs + " ms");
+    expect(!marks.dots && !marks.signal && !/Stejná částka/.test(marks.prices), JSON.stringify(marks));
+    await phase(p, "unsure");
+    expect(/Aktuálnost teď nejde ověřit/.test(await text(p, ".note")), await text(p, ".note"));
+    await stuck;
+    await phase(p, "ready");
+    expect((await board(p)).request === "1", "odpověď spustila sken");
+    return { delayMs };
+  }],
+  U21: ["konec validThrough stáhne hodnocení sám, bez změny stránky", async (c) => {
+    const end = new Date(Date.now() + 14000).toISOString();
+    const tab = await c.page("platnost", offers().replaceAll('"priceCurrency":"CZK"', `"priceCurrency":"CZK","validThrough":"${end}"`));
+    const p = await c.icon(tab);
+    await scan(p); await overview(p);
+    expect(/1\s*Možné rozpory/.test(await cards(p)), "před koncem " + (await cards(p)));
+    await phase(p, "old");
+    const lateMs = Date.now() - Date.parse(end);
+    expect(lateMs > 0 && lateMs < 4000, "o " + lateMs + " ms");
+    expect(/Platnost údajů se změnila/.test(await text(p, ".note")), await text(p, ".note"));
+    await p.click("[data-key=again]"); await phase(p, "ready");
+    expect(/0\s*Možné rozpory/.test(await cards(p)) && /3\s*Bez závěru/.test(await cards(p)), "po konci " + (await cards(p)));
+    return { lateMs };
+  }],
+  U22: ["sedm cen bez závěru nevypadá jako sedm ověřených", async (c) => {
+    const tariff = (i) => `<article class="d3-tariff"><h3>Tarif ${"ABCDEFG"[i]}</h3><div class="d3-tariff__price-container"><div class="d3-tariff__price-comparison"><div class="d3-tariff__price-comparison__box"><strong>${311 + 10 * i} Kč / měsíc</strong><div class="d3-text"><p>samostatně s DPH</p></div></div></div></div></article>`;
+    const p = await c.icon(await c.page("sedm", `<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Sedm tarifů</title></head><body><main><h1>Sedm tarifů</h1>${[0, 1, 2, 3, 4, 5, 6].map(tariff).join("")}</main></body></html>`));
+    await scan(p); await overview(p);
+    const card = (await text(p, "[data-card=prices]")).replace(/\s+/g, " ");
+    expect(/7 Nalezené ceny/.test(card) && /0 Možné rozpory/.test(card) && /7 Bez závěru/.test(card) && /Správnost žádné z nalezených cen není ověřená/.test(card), card);
+    const head = await text(p, ".content-head");
+    expect(/Správnost údajů tím není potvrzená/.test(head) && /Čas skenu/.test(head) && !/Kontrola je úplná/.test(head), head);
+    expect(!(await p.$("[data-card=prices] .dot")), "barva u cen");
+    await p.click("[data-card=prices]");
+    const detail = await text(p, "#detail");
+    expect((detail.match(/· Bez závěru/g) ?? []).length === 7 && /Čas skenu/.test(detail) && /není ověřená/.test(detail), detail);
+    expect(!/v pořádku|souhlas|platné ceny/i.test(card + head + detail), "potvrzení");
+  }],
+  U23: ["opačné podmínky nedají rozpor ani stejnou částku, stejné ano", async (c) => {
+    const out = {};
+    for (const [name, left, right, want] of [
+      ["opacne", "do 26 let", "od 26 let", /0\s*Možné rozpory\s*1\s*Bez závěru/],
+      ["stejne", "do 26 let", "do 26 let", /1\s*Možné rozpory\s*0\s*Bez závěru/],
+    ]) {
+      const t = (x) => `Nabídka pouze pro zákazníky ${x}.`;
+      const ld = { "@context": "https://schema.org", "@type": "Product", name: "Jantar", offers: [{ "@type": "Offer", name: "měsíčně", price: "641", priceCurrency: "CZK", description: t(right) }] };
+      const p = await c.icon(await c.page(name, `<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Jantar</title><script type="application/ld+json">${JSON.stringify(ld)}</script></head><body><main><h1>Tarify</h1>${plan(619, `<p>${t(left)}</p>`)}</main></body></html>`));
+      await scan(p); await overview(p);
+      out[name] = (await text(p, "[data-card=prices]")).replace(/\s+/g, " ");
+      expect(want.test(out[name]), name + ": " + out[name]);
+    }
+    return out;
+  }],
+  U24: ["neexistující datum v unavailable_after není povolení", async (c) => {
+    const out = [];
+    for (const date of ["2099-02-29T08:00:00Z", "2099-04-31T08:00:00Z"]) {
+      const p = await c.icon(await c.page("datum-" + out.length, allowed.replace("<title>", `<meta name="robots" content="unavailable_after: ${date}"><title>`)));
+      await scan(p);
+      const s = await p.evaluate(() => [document.querySelector("#signal").className, document.querySelector("#signal").title]);
+      expect(s[0] === "orange" && !/nenašlo/.test(s[1]), JSON.stringify(s));
+      out.push(s);
+    }
+    return out;
+  }],
+  U25: ["pravidelná kontrola nezavírá detail, nehýbe fokusem a neskenuje", async (c) => {
+    const p = await c.icon(await c.page("klid", offers()));
+    await scan(p); await overview(p);
+    await p.click("[data-card=metadata]");
+    await p.click("[data-key=fold-1]");
+    await p.evaluate(() => { window.moved = 0; window.asked = document.querySelector("#detail .fold.open"); new MutationObserver((l) => (window.moved += l.length)).observe(document.querySelector("#pane"), { childList: true, subtree: true }); });
+    await p.waitForTimeout(4500);
+    const s = await p.evaluate(() => ({ moved: window.moved, kept: window.asked.isConnected, open: document.querySelectorAll("#detail .fold.open").length, focus: document.activeElement.dataset.key }));
+    expect(s.moved === 0 && s.kept && s.open === 2 && s.focus === "fold-1", JSON.stringify(s));
+    expect((await board(p)).request === "1" && (await board(p)).phase === "ready", JSON.stringify(await board(p)));
+  }],
+  U26: ["navigace uprostřed skenu: pozdní výsledek staré stránky se neukáže", async (c) => {
+    const rows = Array.from({ length: 4000 }, (_, i) => `<p>Řádek <a href="/osobni/r${i}">odkaz ${i}</a></p>`).join("");
+    const tab = await c.page("pozdni", offers().replace("</main>", rows + "</main>"));
+    await (await c.page("nova", offers({ letter: "Omega" }))).close();
+    const p = await c.icon(tab);
+    await p.evaluate(() => { window.late = []; new MutationObserver(() => { const b = document.querySelector("#board"); if (b.dataset.phase === "ready") window.late.push(b.innerText.slice(0, 200)); }).observe(document.querySelector("#board"), { attributes: true }); });
+    await p.click("#scan-action");
+    await tab.goto("https://www.o2.cz/axo-ui/nova");
+    await p.waitForFunction(() => document.querySelector("#board").dataset.phase !== "busy", null, { timeout: 45000 });
+    await overview(p);
+    await p.waitForTimeout(1500);
+    expect(!/Alfa/.test(await text(p, "#pane")), "údaje opuštěné stránky: " + (await text(p, "#pane")).slice(0, 300));
+    return { phase: (await board(p)).phase };
+  }],
+  U27: ["návrat z jiné karty nespustí sken a výsledek znovu ověří", async (c) => {
+    const tab = await c.page("navrat", offers());
+    const p = await c.icon(tab);
+    await scan(p); await overview(p);
+    await tab.bringToFront();
+    await p.waitForTimeout(3500);
+    await p.bringToFront();
+    await phase(p, "ready");
+    expect((await board(p)).request === "1", "návrat spustil sken");
+    await tab.bringToFront();
+    await tab.evaluate(() => { document.querySelector("strong").textContent = "1 Kč / měsíc"; });
+    await p.bringToFront();
+    await phase(p, "old");
+    expect((await board(p)).request === "1", "změna spustila sken");
+  }],
 };
 
-let environment, files;
+let environment, files, repeatedClicks = 0;
 const queue = Object.entries(TESTS).filter(([id]) => !only || only.includes(id));
 await Promise.all(Array.from({ length: 4 }, async () => {
   for (let next; (next = queue.shift()); ) {
@@ -355,6 +497,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       // Chrome itself reports the missing pictures of the made-up pages, nothing of ours.
       expect(!c.log.length, "chyby v konzoli aplikace: " + c.log.join(" | "));
     } catch (e) { error = e.message; }
+    if (c?.lost.length) { repeatedClicks += c.lost.length; console.log("     ", id, "první kliknutí Chrome nepředal:", c.lost.length); }
     await c?.close().catch(() => {});
     results.push({ id, name, ok: !error, ms: Date.now() - from1, ...(error && { error }), ...(detail && { detail }) });
     console.log(error ? "FAIL" : "ok  ", id, name, error ?? "");
@@ -363,5 +506,5 @@ await Promise.all(Array.from({ length: 4 }, async () => {
 results.sort((a, b) => a.id.localeCompare(b.id));
 const passed = results.filter((r) => r.ok).length;
 console.log(`${passed}/${results.length} · ${from} · ${environment?.browser} · ${Math.round((Date.now() - started) / 1000)} s`);
-if (arg("out")) writeFileSync(arg("out"), JSON.stringify({ from, sha256: from.endsWith(".zip") ? sha(readFileSync(from)) : null, environment, when: new Date(started).toISOString(), pages: "vymyšlené, podstrčené na adresu www.o2.cz", passed, total: results.length, results, files }, null, 2) + "\n");
+if (arg("out")) writeFileSync(arg("out"), JSON.stringify({ from, sha256: from.endsWith(".zip") ? sha(readFileSync(from)) : null, environment, when: new Date(started).toISOString(), pages: "vymyšlené, podstrčené na adresu www.o2.cz", passed, total: results.length, repeatedClicks, results, files }, null, 2) + "\n");
 process.exitCode = passed === results.length ? 0 : 1;

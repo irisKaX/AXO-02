@@ -41,7 +41,7 @@ export async function launch({ from = "extension-ui", browser, viewport = { widt
     return html ? route.fulfill({ contentType: "text/html; charset=utf-8", body: html }) : route.fulfill({ status: 404, body: "" });
   };
   for (const url of ["https://www.o2.cz/axo-ui/**", "https://www.o2.cz/ukazka/**", "https://example.com/**"]) await context.route(url, serve);
-  const log = [];
+  const log = [], lost = [];
 
   /** A made-up page on the address of O2. */
   async function page(name, html, origin = "https://www.o2.cz") {
@@ -79,6 +79,11 @@ export async function launch({ from = "extension-ui", browser, viewport = { widt
     opened?.catch(() => {});
     await cdp.send("Extensions.triggerAction", { id, targetId: target.targetId });
     if (reused) return reused;
+    // Right after the installation Google Chrome grants the access in about one of a hundred cases and
+    // never tells the worker about the click (measured in #29: the worker runs, its listener is not called).
+    // A person clicks again. So does the test, and it writes the repetition into its result.
+    const first = await Promise.race([opened.then(() => true, () => true), new Promise((r) => setTimeout(r, 6000, false))]);
+    if (!first) { lost.push(tab.url()); await cdp.send("Extensions.triggerAction", { id, targetId: target.targetId }); }
     const panel = await opened;
     watch(panel);
     await panel.waitForFunction(() => document.querySelector("#board")?.dataset.phase, null, { timeout: 15000 });
@@ -89,7 +94,7 @@ export async function launch({ from = "extension-ui", browser, viewport = { widt
     panel.on("pageerror", (e) => log.push("pageerror " + e));
   }
   return {
-    context, id, log, pages, page, icon, watch, cdp,
+    context, id, log, lost, pages, page, icon, watch, cdp,
     files: Object.fromEntries(filesIn(extension).map((f) => [f, sha(readFileSync(join(extension, f)))])),
     environment: { browser: execFileSync(path, ["--version"], { encoding: "utf8" }).trim(), headless, system: `${process.platform} ${process.arch}`, node: process.version },
     async close() {

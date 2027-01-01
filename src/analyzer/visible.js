@@ -6,6 +6,7 @@ import { assess, outside, ownTime } from "./applicability.js";
 import { parseDate, readClock } from "./dates.js";
 import { calendarIn, statedValidity, undated } from "./stated-validity.js";
 import { timingText } from "./validity.js";
+import { measuresCondition, onlyMeasures } from "./thresholds.js";
 import { clean, decimal, nameKey } from "./values.js";
 import { conditionIn, conditionsOfCard, restrictionIn, unreadIn } from "./restrictions.js";
 import { conditionsIn, onCard as repeated, states } from "./same-condition.js";
@@ -251,6 +252,7 @@ function describe(ctx, row, words, table) {
     unitRow.test(clean(table?.product))
   )
     role = "usage";
+  else if (measuresCondition(ctx, row)) role = "mention";
   else if (/(?:^|\s)(?:teď|nyní|dnes|pak|potom|poté)$/u.test(before) && inInstalments(ctx, row))
     role = /(?:teď|nyní|dnes)$/u.test(before) ? "one-time" : "instalment";
   else if (later.test(line) || later.test(label)) role = "following";
@@ -810,8 +812,10 @@ function around(ctx, row) {
   if (!place) return [];
   const { lines, at } = place;
   const inTable = (l) => row.table && within(ctx, l.nodeId, row.table.tableId);
+  // "Platí jen při útratě nad 500 Kč" has an amount and is a condition all the same.
+  const selling = (l) => priced(l.text) && !onlyMeasures(l.text);
   const same = (l) => l.nodeId === lines[at].nodeId;
-  const apart = new Set(lines.filter((l) => priced(l.text)).map((l) => l.nodeId));
+  const apart = new Set(lines.filter(selling).map((l) => l.nodeId));
   const found = [];
   for (const step of [-1, 1]) {
     let own = true, // still in the paragraph of the amount
@@ -819,7 +823,7 @@ function around(ctx, row) {
     for (let i = at + step; i >= 0 && i < lines.length; i += step) {
       const line = lines[i];
       own &&= same(line);
-      if (priced(line.text) || inTable(line)) {
+      if (selling(line) || inTable(line)) {
         own = false;
         if (!list) break;
         continue;

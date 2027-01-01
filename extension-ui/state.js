@@ -75,7 +75,7 @@ export function present(state, tab = { state: "ready" }) {
   if (data) {
     if (state.display === "current")
       return end("ready", { kind: "show", label: "Zobrazit" },
-        { partial: ["Kontrola je neúplná", "Část stránky se nepodařilo přečíst."], empty: ["Na stránce nic není", "Sken doběhl, ale nenašel nic, co AXO sleduje."] }[data.completeness] ??
+        { partial: ["Sken je neúplný", "Část stránky se nepodařilo přečíst."], empty: ["Na stránce nic není", "Sken doběhl, ale nenašel nic, co AXO sleduje."] }[data.completeness] ??
           ["Sken je hotový", "Výsledek popisuje stránku v čase skenu."]);
     if (state.display === "outdated") return end("old", state.can.refresh ? AGAIN : GO, words(code, state.reason?.message));
     return end(code === "CHECKING" ? "checking" : "unsure", { kind: "show", label: "Zobrazit" }, words(code));
@@ -89,6 +89,13 @@ export function present(state, tab = { state: "ready" }) {
   return end("blocked", CHOOSE, text);
 }
 
+/** A check was asked for and the page has not answered yet: the numbers stay, no verdict does. */
+export function unanswered(view) {
+  if (view.phase !== "ready") return view;
+  const [title, text] = words("CHECKING");
+  return { ...view, phase: "checking", code: "CHECKING", verdicts: false, title, text };
+}
+
 // ---- numbers and verdicts of the overview ----
 
 /** FAIL wins. A green mark needs every finding to pass, one unknown is enough to lose it. */
@@ -98,7 +105,8 @@ export function toneOf(findings) {
   const known = findings.filter((f) => f.status !== "NOT_APPLICABLE" && f.status !== "INFO");
   return known.length && known.every((f) => f.status === "PASS") ? "ok" : null;
 }
-/** An offer named in the title or the description is paired with the page the same way as a price. */
+/** An offer named in the title or the description is paired by its own rule, without the comparison of
+ * whole conditions that prices got after Issue #25. So it stays a hint. */
 const careful = (f) =>
   f?.ruleId !== "META.MATCH" ? f
   : f.status === "PASS" ? { ...f, status: "UNKNOWN", explanation: "Stejný údaj je i ve viditelném obsahu. Jestli platí za stejných podmínek, AXO zatím nepozná." }
@@ -110,11 +118,22 @@ const counted = (section, n) => (section.state === "unavailable" || (section.sta
 const elements = (items) => new Set(items.map((i) => i.nodeId)).size;
 
 /**
- * Issue #25: the core may pair prices whose conditions differ in the age limit or in the
- * discount code. So a difference is only something to look at and a match is no conclusion.
+ * A found price is not a correct price (Issue #29). Three groups that never overlap and always add up:
+ * a difference to look at, the same amount in another source, and no conclusion at all. Even the second
+ * one says only that two places of the web agree, never that the amount itself is right.
  */
 export const suspect = (p) => p.current && p.verdict.state === "mismatch";
-/** Only a ban is certain. A missing one is no permission, and a wrong date hides one (#25). */
+export const agrees = (p) => p.current && p.verdict.state === "match";
+/** One sentence for the numbers of the prices, so that none of them reads as a confirmation. */
+export function priceNote({ current, suspect, same, open }) {
+  if (current === null) return "Ceny se nepodařilo zjistit.";
+  if (suspect === null) return "Nalezené ceny. Hodnocení patřilo předchozímu stavu stránky.";
+  if (!current) return "Sken na stránce žádnou aktuální cenu nenašel.";
+  if (!suspect && !same) return "Správnost žádné z nalezených cen není ověřená.";
+  if (!same) return "Rozpory zkontroluj. Správnost cen není ověřená.";
+  return `Stejná částka i v jiném zdroji: ${same}. Správnost cen tím není potvrzená.`;
+}
+/** Only a ban is certain. A missing one is no permission. */
 export const searchNote = (signal) => (signal.color === "green" ? { tone: "", message: "Zákaz pro vyhledávače AXO ve stránce nenašlo. Povolení tím nepotvrzuje." } : { tone: signal.color ?? "", message: signal.message });
 
 /** The numbers of the cards. Without valid verdicts they are left out, not guessed. */
@@ -153,7 +172,8 @@ export function summary({ data, verdicts }) {
     prices: {
       current: counted(prices, prices.summary.current),
       suspect: verdicts ? counted(prices, prices.items.filter(suspect).length) : null,
-      open: verdicts ? counted(prices, prices.items.filter((p) => p.current && !suspect(p)).length) : null,
+      same: verdicts ? counted(prices, prices.items.filter(agrees).length) : null,
+      open: verdicts ? counted(prices, prices.items.filter((p) => p.current && !suspect(p) && !agrees(p)).length) : null,
     },
   };
 }

@@ -6,6 +6,7 @@ import { slotPairs } from "./slots.js";
 import { compareBasis } from "./basis.js";
 import { conflict } from "./comparison.js";
 import { mergePeriods, period, periodRelation } from "./periods.js";
+import { measuresCondition } from "./thresholds.js";
 import { clean as fold, decimal, nameKey } from "./values.js";
 import { conditionIn, conditionInName, conditionsOfCard, mentioned } from "./restrictions.js";
 import { conditionsIn, onCard, states } from "./same-condition.js";
@@ -254,6 +255,7 @@ const rate = (row) => /^\//u.test(row.offer.period ?? "");
 // a price box of its own.
 function incidental(ctx, row, nearby, boxed) {
   if (!boxed || row.offer.boxId || row.tableAxis || row.offer.role !== "unknown") return false;
+  if (measuresCondition(ctx, row)) return true;
   const words = nearby
     .filter((t) => ctx.visibility(t) === "eligible" && t.priceRefs.length === 1)
     .map((t) => clean(t.value).replace(clean(row.raw), " "));
