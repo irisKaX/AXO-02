@@ -1,0 +1,167 @@
+{
+  "info": {
+    "sha": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+    "chrome": "159.0.8154.112",
+    "width": 1366,
+    "height": 768,
+    "headless": false,
+    "fixture": true,
+    "manifest": "1.5.2-test.1",
+    "granted": {
+      "origins": [],
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ]
+    },
+    "clicks": [],
+    "requestsFromPanel": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "delay": 0,
+      "at": 26,
+      "initial": [
+        "idle",
+        true
+      ],
+      "stable": [
+        "idle",
+        true
+      ]
+    },
+    {
+      "delay": 50,
+      "at": 108,
+      "initial": [
+        "idle",
+        true
+      ],
+      "stable": [
+        "idle",
+        true
+      ]
+    },
+    {
+      "delay": 450,
+      "at": 490,
+      "initial": [
+        "idle",
+        true
+      ],
+      "stable": [
+        "idle",
+        true
+      ]
+    },
+    {
+      "delay": 0,
+      "at": 20,
+      "initial": [
+        "idle",
+        true
+      ],
+      "stable": [
+        "idle",
+        true
+      ]
+    },
+    {
+      "delay": 50,
+      "at": 70,
+      "initial": [
+        "idle",
+        true
+      ],
+      "stable": [
+        "idle",
+        true
+      ]
+    },
+    {
+      "delay": 450,
+      "at": 489,
+      "initial": [
+        "idle",
+        true
+      ],
+      "stable": [
+        "idle",
+        true
+      ]
+    },
+    {
+      "delay": 0,
+      "at": 18,
+      "initial": [
+        "idle",
+        true
+      ],
+      "stable": [
+        "idle",
+        true
+      ]
+    },
+    {
+      "delay": 50,
+      "at": 85,
+      "initial": [
+        "idle",
+        true
+      ],
+      "stable": [
+        "idle",
+        true
+      ]
+    },
+    {
+      "delay": 450,
+      "at": 462,
+      "initial": [
+        "idle",
+        true
+      ],
+      "stable": [
+        "idle",
+        true
+      ]
+    },
+    {
+      "delay": 0,
+      "at": 166,
+      "initial": [
+        "idle",
+        true
+      ],
+      "stable": [
+        "idle",
+        true
+      ]
+    },
+    {
+      "delay": 50,
+      "at": 80,
+      "initial": [
+        "idle",
+        true
+      ],
+      "stable": [
+        "idle",
+        true
+      ]
+    },
+    {
+      "delay": 450,
+      "at": 461,
+      "initial": [
+        "idle",
+        true
+      ],
+      "stable": [
+        "idle",
+        true
+      ]
+    }
+  ]
+}

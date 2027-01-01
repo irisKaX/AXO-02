@@ -1,0 +1,372 @@
+{
+  "info": {
+    "sha": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+    "chrome": "159.0.8154.112",
+    "width": 1366,
+    "height": 768,
+    "headless": false,
+    "fixture": true,
+    "manifest": "1.5.2-test.1",
+    "granted": {
+      "origins": [],
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ]
+    },
+    "clicks": [
+      [
+        1,
+        1803
+      ],
+      [
+        1,
+        2242
+      ],
+      [
+        1,
+        2356
+      ],
+      [
+        1,
+        1761
+      ]
+    ],
+    "requestsFromPanel": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "id": "original",
+      "label": "Přihlašovací kód je @",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "copy": false
+      },
+      "ok": true
+    },
+    {
+      "id": "original",
+      "label": "Přihlašovací kód je @",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "copy": false
+      },
+      "ok": true
+    },
+    {
+      "id": "tariff",
+      "label": "Tarif Jiskra 741 Kč měsíčně",
+      "secret": false,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "copy": true
+      },
+      "ok": true
+    },
+    {
+      "id": "tariff",
+      "label": "Tarif Jiskra 741 Kč měsíčně",
+      "secret": false,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "copy": true
+      },
+      "ok": true
+    }
+  ]
+}

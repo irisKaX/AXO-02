@@ -1,0 +1,5117 @@
+{
+  "sha": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+  "run": "53196516430",
+  "when": "2027-01-01T20:42:18.587Z",
+  "rows": [
+    {
+      "path": "/osobni/oneplay/hbo-a-max",
+      "stage": "done",
+      "info": {
+        "sha": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+        "chrome": "159.0.8154.112",
+        "width": 1440,
+        "height": 900,
+        "headless": true,
+        "fixture": false,
+        "manifest": "1.5.2-test.1",
+        "granted": {
+          "origins": [],
+          "permissions": [
+            "activeTab",
+            "scripting"
+          ]
+        },
+        "clicks": [
+          [
+            1,
+            207
+          ]
+        ],
+        "requestsFromPanel": 0,
+        "errors": 0
+      },
+      "facts": {
+        "near": [
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "P",
+                "cash": [
+                  200
+                ],
+                "hit": [
+                  "Oneplay",
+                  "HBO Max",
+                  "200 Kč",
+                  "měsíčně"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "DIV",
+                "cash": [
+                  200
+                ],
+                "hit": [
+                  "Oneplay",
+                  "HBO Max",
+                  "200 Kč",
+                  "měsíčně."
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  399
+                ],
+                "hit": [
+                  "399 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  399
+                ],
+                "hit": [
+                  "399 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  399
+                ],
+                "hit": [
+                  "399 Kč",
+                  "samostatně",
+                  "Výhodněji",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  399
+                ],
+                "hit": [
+                  "Komfort",
+                  "HBO Max",
+                  "399 Kč",
+                  "samostatně",
+                  "Výhodněji",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  399
+                ],
+                "hit": [
+                  "Komfort",
+                  "HBO Max",
+                  "399 Kč",
+                  "samostatně",
+                  "Výhodněji",
+                  "O₂",
+                  "Spolu",
+                  "Oneplay",
+                  "zařízení"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  599
+                ],
+                "hit": [
+                  "599 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599
+                ],
+                "hit": [
+                  "599 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599,
+                  549
+                ],
+                "hit": [
+                  "599 Kč",
+                  "samostatně",
+                  "549 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599,
+                  549
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "HBO Max",
+                  "599 Kč",
+                  "samostatně",
+                  "549 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599,
+                  549
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "HBO Max",
+                  "599 Kč",
+                  "samostatně",
+                  "549 Kč",
+                  "O₂",
+                  "Spolu",
+                  "Oneplay",
+                  "zařízení"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  549
+                ],
+                "hit": [
+                  "549 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  549
+                ],
+                "hit": [
+                  "549 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599,
+                  549
+                ],
+                "hit": [
+                  "599 Kč",
+                  "samostatně",
+                  "549 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599,
+                  549
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "HBO Max",
+                  "599 Kč",
+                  "samostatně",
+                  "549 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599,
+                  549
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "HBO Max",
+                  "599 Kč",
+                  "samostatně",
+                  "549 Kč",
+                  "O₂",
+                  "Spolu",
+                  "Oneplay",
+                  "zařízení"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  799
+                ],
+                "hit": [
+                  "799 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799
+                ],
+                "hit": [
+                  "799 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799,
+                  699
+                ],
+                "hit": [
+                  "799 Kč",
+                  "samostatně",
+                  "699 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799,
+                  699
+                ],
+                "hit": [
+                  "Extra Sport",
+                  "HBO Max",
+                  "799 Kč",
+                  "samostatně",
+                  "699 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799,
+                  699
+                ],
+                "hit": [
+                  "Extra Sport",
+                  "HBO Max",
+                  "799 Kč",
+                  "samostatně",
+                  "699 Kč",
+                  "O₂",
+                  "Spolu",
+                  "Oneplay",
+                  "zařízení"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  699
+                ],
+                "hit": [
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  699
+                ],
+                "hit": [
+                  "699 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799,
+                  699
+                ],
+                "hit": [
+                  "799 Kč",
+                  "samostatně",
+                  "699 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799,
+                  699
+                ],
+                "hit": [
+                  "Extra Sport",
+                  "HBO Max",
+                  "799 Kč",
+                  "samostatně",
+                  "699 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799,
+                  699
+                ],
+                "hit": [
+                  "Extra Sport",
+                  "HBO Max",
+                  "799 Kč",
+                  "samostatně",
+                  "699 Kč",
+                  "O₂",
+                  "Spolu",
+                  "Oneplay",
+                  "zařízení"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  999
+                ],
+                "hit": [
+                  "999 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  999
+                ],
+                "hit": [
+                  "999 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  999,
+                  899
+                ],
+                "hit": [
+                  "999 Kč",
+                  "samostatně",
+                  "899 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  999,
+                  899
+                ],
+                "hit": [
+                  "Maximum",
+                  "HBO Max",
+                  "999 Kč",
+                  "samostatně",
+                  "899 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  999,
+                  899
+                ],
+                "hit": [
+                  "Maximum",
+                  "HBO Max",
+                  "999 Kč",
+                  "samostatně",
+                  "899 Kč",
+                  "O₂",
+                  "Spolu",
+                  "Oneplay",
+                  "zařízeních"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  899
+                ],
+                "hit": [
+                  "899 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  899
+                ],
+                "hit": [
+                  "899 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  999,
+                  899
+                ],
+                "hit": [
+                  "999 Kč",
+                  "samostatně",
+                  "899 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  999,
+                  899
+                ],
+                "hit": [
+                  "Maximum",
+                  "HBO Max",
+                  "999 Kč",
+                  "samostatně",
+                  "899 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  999,
+                  899
+                ],
+                "hit": [
+                  "Maximum",
+                  "HBO Max",
+                  "999 Kč",
+                  "samostatně",
+                  "899 Kč",
+                  "O₂",
+                  "Spolu",
+                  "Oneplay",
+                  "zařízeních"
+                ]
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "visible": true,
+            "hit": [
+              "HBO Max",
+              "259 Kč",
+              "měsíčně.",
+              "měsíčního",
+              "Oneplay",
+              "O₂",
+              "výhodněji",
+              "200 Kč"
+            ]
+          },
+          {
+            "visible": true,
+            "hit": [
+              "HBO Max",
+              "259 Kč",
+              "měsíčně.",
+              "měsíčního",
+              "Oneplay",
+              "O₂",
+              "výhodněji",
+              "200 Kč"
+            ]
+          },
+          {
+            "visible": true,
+            "hit": [
+              "HBO Max",
+              "Oneplay",
+              "O₂",
+              "200 Kč",
+              "měsíčně,"
+            ]
+          }
+        ]
+      },
+      "detail": [
+        {
+          "group": "Komfort",
+          "amount": 399,
+          "spolu": false,
+          "solo": true,
+          "hbo": true,
+          "variant": true,
+          "pair": [
+            399,
+            399
+          ]
+        },
+        {
+          "group": "Extra Zábava",
+          "amount": 599,
+          "spolu": false,
+          "solo": true,
+          "hbo": true,
+          "variant": true,
+          "pair": [
+            599,
+            599
+          ]
+        },
+        {
+          "group": "Extra Zábava",
+          "amount": 549,
+          "spolu": true,
+          "solo": false,
+          "hbo": true,
+          "variant": true,
+          "pair": [
+            549,
+            549
+          ]
+        },
+        {
+          "group": "Extra Sport",
+          "amount": 799,
+          "spolu": false,
+          "solo": true,
+          "hbo": true,
+          "variant": true,
+          "pair": [
+            799,
+            799
+          ]
+        },
+        {
+          "group": "Extra Sport",
+          "amount": 699,
+          "spolu": true,
+          "solo": false,
+          "hbo": true,
+          "variant": true,
+          "pair": [
+            699,
+            699
+          ]
+        },
+        {
+          "group": "Maximum",
+          "amount": 999,
+          "spolu": false,
+          "solo": true,
+          "hbo": true,
+          "variant": true,
+          "pair": [
+            999,
+            999
+          ]
+        },
+        {
+          "group": "Maximum",
+          "amount": 899,
+          "spolu": true,
+          "solo": false,
+          "hbo": true,
+          "variant": true,
+          "pair": [
+            899,
+            899
+          ]
+        }
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            200,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            false
+          ],
+          [
+            200,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            false
+          ],
+          [
+            399,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            599,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            549,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            799,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            699,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            999,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            899,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "path": "/osobni/oneplay",
+      "stage": "done",
+      "info": {
+        "sha": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+        "chrome": "159.0.8154.112",
+        "width": 1440,
+        "height": 900,
+        "headless": true,
+        "fixture": false,
+        "manifest": "1.5.2-test.1",
+        "granted": {
+          "origins": [],
+          "permissions": [
+            "activeTab",
+            "scripting"
+          ]
+        },
+        "clicks": [
+          [
+            1,
+            215
+          ]
+        ],
+        "requestsFromPanel": 0,
+        "errors": 0
+      },
+      "facts": {
+        "near": [
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  199
+                ],
+                "hit": [
+                  "199 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  199
+                ],
+                "hit": [
+                  "199 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  199
+                ],
+                "hit": [
+                  "199 Kč",
+                  "samostatně",
+                  "Výhodněji",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  199
+                ],
+                "hit": [
+                  "Komfort",
+                  "199 Kč",
+                  "samostatně",
+                  "Výhodněji",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  199
+                ],
+                "hit": [
+                  "Komfort",
+                  "199 Kč",
+                  "samostatně",
+                  "Výhodněji",
+                  "O₂",
+                  "Spolu",
+                  "Oneplay",
+                  "zařízení"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  399
+                ],
+                "hit": [
+                  "399 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  399
+                ],
+                "hit": [
+                  "399 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  399,
+                  349
+                ],
+                "hit": [
+                  "399 Kč",
+                  "samostatně",
+                  "349 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  399,
+                  349
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "samostatně",
+                  "349 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  399,
+                  349
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "samostatně",
+                  "349 Kč",
+                  "O₂",
+                  "Spolu",
+                  "Oneplay",
+                  "zařízení"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  349
+                ],
+                "hit": [
+                  "349 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  349
+                ],
+                "hit": [
+                  "349 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  399,
+                  349
+                ],
+                "hit": [
+                  "399 Kč",
+                  "samostatně",
+                  "349 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  399,
+                  349
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "samostatně",
+                  "349 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  399,
+                  349
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "samostatně",
+                  "349 Kč",
+                  "O₂",
+                  "Spolu",
+                  "Oneplay",
+                  "zařízení"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  599
+                ],
+                "hit": [
+                  "599 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599
+                ],
+                "hit": [
+                  "599 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599,
+                  499
+                ],
+                "hit": [
+                  "599 Kč",
+                  "samostatně",
+                  "499 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599,
+                  499
+                ],
+                "hit": [
+                  "Extra Sport",
+                  "599 Kč",
+                  "samostatně",
+                  "499 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599,
+                  499
+                ],
+                "hit": [
+                  "Extra Sport",
+                  "599 Kč",
+                  "samostatně",
+                  "499 Kč",
+                  "O₂",
+                  "Spolu",
+                  "Oneplay",
+                  "zařízení"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  499
+                ],
+                "hit": [
+                  "499 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  499
+                ],
+                "hit": [
+                  "499 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599,
+                  499
+                ],
+                "hit": [
+                  "599 Kč",
+                  "samostatně",
+                  "499 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599,
+                  499
+                ],
+                "hit": [
+                  "Extra Sport",
+                  "599 Kč",
+                  "samostatně",
+                  "499 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599,
+                  499
+                ],
+                "hit": [
+                  "Extra Sport",
+                  "599 Kč",
+                  "samostatně",
+                  "499 Kč",
+                  "O₂",
+                  "Spolu",
+                  "Oneplay",
+                  "zařízení"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  799
+                ],
+                "hit": [
+                  "799 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799
+                ],
+                "hit": [
+                  "799 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799,
+                  699
+                ],
+                "hit": [
+                  "799 Kč",
+                  "samostatně",
+                  "699 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799,
+                  699
+                ],
+                "hit": [
+                  "Maximum",
+                  "799 Kč",
+                  "samostatně",
+                  "699 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799,
+                  699
+                ],
+                "hit": [
+                  "Maximum",
+                  "799 Kč",
+                  "samostatně",
+                  "699 Kč",
+                  "O₂",
+                  "Spolu",
+                  "Oneplay",
+                  "zařízeních"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  699
+                ],
+                "hit": [
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  699
+                ],
+                "hit": [
+                  "699 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799,
+                  699
+                ],
+                "hit": [
+                  "799 Kč",
+                  "samostatně",
+                  "699 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799,
+                  699
+                ],
+                "hit": [
+                  "Maximum",
+                  "799 Kč",
+                  "samostatně",
+                  "699 Kč",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799,
+                  699
+                ],
+                "hit": [
+                  "Maximum",
+                  "799 Kč",
+                  "samostatně",
+                  "699 Kč",
+                  "O₂",
+                  "Spolu",
+                  "Oneplay",
+                  "zařízeních"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "P",
+                "cash": [
+                  100
+                ],
+                "hit": [
+                  "výhodnější",
+                  "Oneplay",
+                  "O₂",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně."
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "Maximum"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "výhodněji",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "TD",
+                "cash": [
+                  399
+                ],
+                "hit": [
+                  "399 Kč"
+                ]
+              },
+              {
+                "node": "TR",
+                "cash": [
+                  399,
+                  349,
+                  50
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc"
+                ]
+              },
+              {
+                "node": "TBODY",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "TABLE",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "Samostatně",
+                  "O₂",
+                  "Spolu",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "Maximum"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "výhodněji",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "TD",
+                "cash": [
+                  349
+                ],
+                "hit": [
+                  "349 Kč"
+                ]
+              },
+              {
+                "node": "TR",
+                "cash": [
+                  399,
+                  349,
+                  50
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc"
+                ]
+              },
+              {
+                "node": "TBODY",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "TABLE",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "Samostatně",
+                  "O₂",
+                  "Spolu",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "Maximum"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "výhodněji",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "TD",
+                "cash": [
+                  50
+                ],
+                "hit": [
+                  "50 Kč",
+                  "měsíc"
+                ]
+              },
+              {
+                "node": "TR",
+                "cash": [
+                  399,
+                  349,
+                  50
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc"
+                ]
+              },
+              {
+                "node": "TBODY",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "TABLE",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "Samostatně",
+                  "O₂",
+                  "Spolu",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "Maximum"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "výhodněji",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "TD",
+                "cash": [
+                  599
+                ],
+                "hit": [
+                  "599 Kč"
+                ]
+              },
+              {
+                "node": "TR",
+                "cash": [
+                  599,
+                  499,
+                  100
+                ],
+                "hit": [
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "měsíc"
+                ]
+              },
+              {
+                "node": "TBODY",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "TABLE",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "Samostatně",
+                  "O₂",
+                  "Spolu",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "Maximum"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "výhodněji",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "TD",
+                "cash": [
+                  499
+                ],
+                "hit": [
+                  "499 Kč"
+                ]
+              },
+              {
+                "node": "TR",
+                "cash": [
+                  599,
+                  499,
+                  100
+                ],
+                "hit": [
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "měsíc"
+                ]
+              },
+              {
+                "node": "TBODY",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "TABLE",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "Samostatně",
+                  "O₂",
+                  "Spolu",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "Maximum"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "výhodněji",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "TD",
+                "cash": [
+                  100
+                ],
+                "hit": [
+                  "100 Kč",
+                  "měsíc"
+                ]
+              },
+              {
+                "node": "TR",
+                "cash": [
+                  599,
+                  499,
+                  100
+                ],
+                "hit": [
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "měsíc"
+                ]
+              },
+              {
+                "node": "TBODY",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "TABLE",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "Samostatně",
+                  "O₂",
+                  "Spolu",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "Maximum"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "výhodněji",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "TD",
+                "cash": [
+                  799
+                ],
+                "hit": [
+                  "799 Kč"
+                ]
+              },
+              {
+                "node": "TR",
+                "cash": [
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč",
+                  "100 Kč",
+                  "měsíc"
+                ]
+              },
+              {
+                "node": "TBODY",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "TABLE",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "Samostatně",
+                  "O₂",
+                  "Spolu",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "Maximum"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "výhodněji",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "TD",
+                "cash": [
+                  699
+                ],
+                "hit": [
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "TR",
+                "cash": [
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč",
+                  "100 Kč",
+                  "měsíc"
+                ]
+              },
+              {
+                "node": "TBODY",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "TABLE",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "Samostatně",
+                  "O₂",
+                  "Spolu",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "Maximum"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "výhodněji",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "TD",
+                "cash": [
+                  100
+                ],
+                "hit": [
+                  "100 Kč",
+                  "měsíc"
+                ]
+              },
+              {
+                "node": "TR",
+                "cash": [
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč",
+                  "100 Kč",
+                  "měsíc"
+                ]
+              },
+              {
+                "node": "TBODY",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "TABLE",
+                "cash": [
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "Samostatně",
+                  "O₂",
+                  "Spolu",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "100 Kč",
+                  "Maximum",
+                  "799 Kč",
+                  "699 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč",
+                  "Maximum"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  100,
+                  399,
+                  349,
+                  50,
+                  599,
+                  499,
+                  100,
+                  799,
+                  699,
+                  100
+                ],
+                "hit": [
+                  "Oneplay",
+                  "výhodněji",
+                  "O₂",
+                  "výhodnější",
+                  "Výhodnější",
+                  "Spolu",
+                  "zvýhodnění",
+                  "ušetřit",
+                  "100 Kč",
+                  "měsíčně.",
+                  "Samostatně",
+                  "Úspora",
+                  "Extra Zábava",
+                  "399 Kč",
+                  "349 Kč",
+                  "50 Kč",
+                  "měsíc",
+                  "Extra Sport",
+                  "599 Kč",
+                  "499 Kč"
+                ]
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "visible": true,
+            "hit": [
+              "Oneplay",
+              "199 Kč",
+              "měsíčně"
+            ]
+          },
+          {
+            "visible": true,
+            "hit": [
+              "Komfort",
+              "199 Kč",
+              "měsíčně"
+            ]
+          },
+          {
+            "visible": true,
+            "hit": [
+              "Extra Zábava",
+              "399 Kč",
+              "měsíčně"
+            ]
+          },
+          {
+            "visible": true,
+            "hit": [
+              "199 Kč"
+            ]
+          },
+          {
+            "visible": true,
+            "hit": [
+              "249 Kč"
+            ]
+          },
+          {
+            "visible": true,
+            "hit": [
+              "399 Kč"
+            ]
+          },
+          {
+            "visible": true,
+            "hit": [
+              "449 Kč"
+            ]
+          },
+          {
+            "visible": true,
+            "hit": [
+              "399 Kč"
+            ]
+          },
+          {
+            "visible": true,
+            "hit": [
+              "200 Kč"
+            ]
+          }
+        ]
+      },
+      "detail": [
+        {
+          "group": "Komfort",
+          "amount": 199,
+          "spolu": false,
+          "solo": true,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            199,
+            199
+          ]
+        },
+        {
+          "group": "Extra Zábava",
+          "amount": 399,
+          "spolu": false,
+          "solo": true,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            399,
+            399
+          ]
+        },
+        {
+          "group": "Extra Zábava",
+          "amount": 349,
+          "spolu": true,
+          "solo": false,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            349,
+            349
+          ]
+        },
+        {
+          "group": "Extra Sport",
+          "amount": 599,
+          "spolu": false,
+          "solo": true,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            599,
+            599
+          ]
+        },
+        {
+          "group": "Extra Sport",
+          "amount": 499,
+          "spolu": true,
+          "solo": false,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            499,
+            499
+          ]
+        },
+        {
+          "group": "Maximum",
+          "amount": 799,
+          "spolu": false,
+          "solo": true,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            799,
+            799
+          ]
+        },
+        {
+          "group": "Maximum",
+          "amount": 699,
+          "spolu": true,
+          "solo": false,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            699,
+            699
+          ]
+        },
+        {
+          "group": "Extra Zábava",
+          "amount": 399,
+          "spolu": false,
+          "solo": true,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            399,
+            399
+          ]
+        },
+        {
+          "group": "Extra Zábava",
+          "amount": 349,
+          "spolu": true,
+          "solo": false,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            349,
+            349
+          ]
+        },
+        {
+          "group": "Extra Sport",
+          "amount": 599,
+          "spolu": false,
+          "solo": true,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            599,
+            599
+          ]
+        },
+        {
+          "group": "Extra Sport",
+          "amount": 499,
+          "spolu": true,
+          "solo": false,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            499,
+            499
+          ]
+        },
+        {
+          "group": "Maximum",
+          "amount": 799,
+          "spolu": false,
+          "solo": true,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            799,
+            799
+          ]
+        },
+        {
+          "group": "Maximum",
+          "amount": 699,
+          "spolu": true,
+          "solo": false,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            699,
+            699
+          ]
+        }
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            199,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            399,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            349,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            599,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            499,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            799,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            699,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            50,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            false
+          ],
+          [
+            399,
+            "current",
+            true,
+            "match",
+            "STATED_PRICE",
+            true
+          ],
+          [
+            349,
+            "current",
+            true,
+            "match",
+            "STATED_PRICE",
+            true
+          ],
+          [
+            50,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            true
+          ],
+          [
+            599,
+            "current",
+            true,
+            "match",
+            "STATED_PRICE",
+            true
+          ],
+          [
+            499,
+            "current",
+            true,
+            "match",
+            "STATED_PRICE",
+            true
+          ],
+          [
+            100,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            true
+          ],
+          [
+            799,
+            "current",
+            true,
+            "match",
+            "STATED_PRICE",
+            true
+          ],
+          [
+            699,
+            "current",
+            true,
+            "match",
+            "STATED_PRICE",
+            true
+          ],
+          [
+            100,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            true
+          ],
+          [
+            300,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "path": "/osobni/volani/mobilni-tarify",
+      "stage": "done",
+      "info": {
+        "sha": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+        "chrome": "159.0.8154.112",
+        "width": 1440,
+        "height": 900,
+        "headless": true,
+        "fixture": false,
+        "manifest": "1.5.2-test.1",
+        "granted": {
+          "origins": [],
+          "permissions": [
+            "activeTab",
+            "scripting"
+          ]
+        },
+        "clicks": [
+          [
+            1,
+            202
+          ]
+        ],
+        "requestsFromPanel": 0,
+        "errors": 0
+      },
+      "facts": {
+        "near": [
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "DIV",
+                "cash": [
+                  300
+                ],
+                "hit": [
+                  "ušetříte",
+                  "300 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349,
+                  300,
+                  529,
+                  629,
+                  300,
+                  799,
+                  999,
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců",
+                  "6 GB",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně",
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "799 Kč",
+                  "999 Kč",
+                  "1 199 Kč",
+                  "1 399 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": true,
+            "contexts": [
+              {
+                "node": "S",
+                "cash": [
+                  499
+                ],
+                "hit": [
+                  "499 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  499,
+                  349
+                ],
+                "hit": [
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349,
+                  300,
+                  529,
+                  629,
+                  300,
+                  799,
+                  999,
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců",
+                  "6 GB",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně",
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "799 Kč",
+                  "999 Kč",
+                  "1 199 Kč",
+                  "1 399 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  349
+                ],
+                "hit": [
+                  "349 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  499,
+                  349
+                ],
+                "hit": [
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349,
+                  300,
+                  529,
+                  629,
+                  300,
+                  799,
+                  999,
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců",
+                  "6 GB",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně",
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "799 Kč",
+                  "999 Kč",
+                  "1 199 Kč",
+                  "1 399 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "DIV",
+                "cash": [
+                  300
+                ],
+                "hit": [
+                  "ušetříte",
+                  "300 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  529,
+                  629
+                ],
+                "hit": [
+                  "6 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349,
+                  300,
+                  529,
+                  629,
+                  300,
+                  799,
+                  999,
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců",
+                  "6 GB",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně",
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "799 Kč",
+                  "999 Kč",
+                  "1 199 Kč",
+                  "1 399 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  529
+                ],
+                "hit": [
+                  "529 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  529
+                ],
+                "hit": [
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  529,
+                  629
+                ],
+                "hit": [
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  529,
+                  629
+                ],
+                "hit": [
+                  "6 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349,
+                  300,
+                  529,
+                  629,
+                  300,
+                  799,
+                  999,
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců",
+                  "6 GB",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně",
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "799 Kč",
+                  "999 Kč",
+                  "1 199 Kč",
+                  "1 399 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  629
+                ],
+                "hit": [
+                  "629 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  629
+                ],
+                "hit": [
+                  "629 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  529,
+                  629
+                ],
+                "hit": [
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  529,
+                  629
+                ],
+                "hit": [
+                  "6 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349,
+                  300,
+                  529,
+                  629,
+                  300,
+                  799,
+                  999,
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců",
+                  "6 GB",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně",
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "799 Kč",
+                  "999 Kč",
+                  "1 199 Kč",
+                  "1 399 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "DIV",
+                "cash": [
+                  300
+                ],
+                "hit": [
+                  "ušetříte",
+                  "300 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  799,
+                  999
+                ],
+                "hit": [
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "ušetříte",
+                  "300 Kč",
+                  "799 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "999 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349,
+                  300,
+                  529,
+                  629,
+                  300,
+                  799,
+                  999,
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců",
+                  "6 GB",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně",
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "799 Kč",
+                  "999 Kč",
+                  "1 199 Kč",
+                  "1 399 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  799
+                ],
+                "hit": [
+                  "799 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799
+                ],
+                "hit": [
+                  "799 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799,
+                  999
+                ],
+                "hit": [
+                  "799 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "999 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  799,
+                  999
+                ],
+                "hit": [
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "ušetříte",
+                  "300 Kč",
+                  "799 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "999 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349,
+                  300,
+                  529,
+                  629,
+                  300,
+                  799,
+                  999,
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců",
+                  "6 GB",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně",
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "799 Kč",
+                  "999 Kč",
+                  "1 199 Kč",
+                  "1 399 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  999
+                ],
+                "hit": [
+                  "999 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  999
+                ],
+                "hit": [
+                  "999 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  799,
+                  999
+                ],
+                "hit": [
+                  "799 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "999 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  799,
+                  999
+                ],
+                "hit": [
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "ušetříte",
+                  "300 Kč",
+                  "799 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "999 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349,
+                  300,
+                  529,
+                  629,
+                  300,
+                  799,
+                  999,
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců",
+                  "6 GB",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně",
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "799 Kč",
+                  "999 Kč",
+                  "1 199 Kč",
+                  "1 399 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "DIV",
+                "cash": [
+                  300
+                ],
+                "hit": [
+                  "ušetříte",
+                  "300 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "Neomezeně",
+                  "ušetříte",
+                  "300 Kč",
+                  "1 199 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "1 399 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349,
+                  300,
+                  529,
+                  629,
+                  300,
+                  799,
+                  999,
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců",
+                  "6 GB",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně",
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "799 Kč",
+                  "999 Kč",
+                  "1 199 Kč",
+                  "1 399 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  1199
+                ],
+                "hit": [
+                  "1 199 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  1199
+                ],
+                "hit": [
+                  "1 199 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "1 199 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "1 399 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "Neomezeně",
+                  "ušetříte",
+                  "300 Kč",
+                  "1 199 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "1 399 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349,
+                  300,
+                  529,
+                  629,
+                  300,
+                  799,
+                  999,
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců",
+                  "6 GB",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně",
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "799 Kč",
+                  "999 Kč",
+                  "1 199 Kč",
+                  "1 399 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  1399
+                ],
+                "hit": [
+                  "1 399 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  1399
+                ],
+                "hit": [
+                  "1 399 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "1 199 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "1 399 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "Neomezeně",
+                  "ušetříte",
+                  "300 Kč",
+                  "1 199 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "1 399 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  349,
+                  300,
+                  529,
+                  629,
+                  300,
+                  799,
+                  999,
+                  300,
+                  1199,
+                  1399
+                ],
+                "hit": [
+                  "10 GB",
+                  "ušetříte",
+                  "300 Kč",
+                  "499 Kč",
+                  "349 Kč",
+                  "12 měsíců",
+                  "6 GB",
+                  "529 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "629 Kč",
+                  "samostatně",
+                  "Neomezeně",
+                  "15 Mb/s",
+                  "799 Kč",
+                  "999 Kč",
+                  "1 199 Kč",
+                  "1 399 Kč"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "P",
+                "cash": [
+                  150
+                ],
+                "hit": [
+                  "Sleva",
+                  "150 Kč",
+                  "měsíčně",
+                  "10 GB",
+                  "telefonním"
+                ]
+              }
+            ]
+          }
+        ],
+        "faq": []
+      },
+      "detail": [
+        {
+          "group": "10 GB",
+          "amount": 349,
+          "spolu": false,
+          "solo": false,
+          "hbo": false,
+          "variant": false,
+          "pair": []
+        },
+        {
+          "group": "6 GB",
+          "amount": 529,
+          "spolu": true,
+          "solo": false,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            529,
+            529
+          ]
+        },
+        {
+          "group": "6 GB",
+          "amount": 629,
+          "spolu": false,
+          "solo": true,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            629,
+            629
+          ]
+        },
+        {
+          "group": "Neomezeně",
+          "amount": 799,
+          "spolu": true,
+          "solo": false,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            799,
+            799
+          ]
+        },
+        {
+          "group": "Neomezeně",
+          "amount": 999,
+          "spolu": false,
+          "solo": true,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            999,
+            999
+          ]
+        },
+        {
+          "group": "Neomezeně",
+          "amount": 1199,
+          "spolu": true,
+          "solo": false,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            1199,
+            1199
+          ]
+        },
+        {
+          "group": "Neomezeně",
+          "amount": 1399,
+          "spolu": false,
+          "solo": true,
+          "hbo": false,
+          "variant": true,
+          "pair": [
+            1399,
+            1399
+          ]
+        }
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            300,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            false
+          ],
+          [
+            499,
+            "previous",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            false
+          ],
+          [
+            349,
+            "promotional",
+            true,
+            "unverified",
+            "MISSING_OFFER_PERIOD",
+            false
+          ],
+          [
+            300,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            false
+          ],
+          [
+            529,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            629,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            300,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            false
+          ],
+          [
+            799,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            999,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            300,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            false
+          ],
+          [
+            1199,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            1399,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH",
+            true
+          ],
+          [
+            150,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            false
+          ],
+          [
+            300,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            false
+          ],
+          [
+            150,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "path": "/osobni/internet",
+      "stage": "done",
+      "info": {
+        "sha": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+        "chrome": "159.0.8154.112",
+        "width": 1440,
+        "height": 900,
+        "headless": true,
+        "fixture": false,
+        "manifest": "1.5.2-test.1",
+        "granted": {
+          "origins": [],
+          "permissions": [
+            "activeTab",
+            "scripting"
+          ]
+        },
+        "clicks": [
+          [
+            1,
+            199
+          ]
+        ],
+        "requestsFromPanel": 0,
+        "errors": 0
+      },
+      "facts": {
+        "near": [
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  300
+                ],
+                "hit": [
+                  "300 Kč",
+                  "měsíčně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300
+                ],
+                "hit": [
+                  "Oneplay",
+                  "O₂",
+                  "měsíčně",
+                  "zdarma",
+                  "300 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  299,
+                  599,
+                  399
+                ],
+                "hit": [
+                  "2000 Mb/s",
+                  "Oneplay",
+                  "O₂",
+                  "měsíčně",
+                  "zdarma",
+                  "300 Kč",
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "Spolu",
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně",
+                  "sleva",
+                  "prvních",
+                  "6 měsíců"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": true,
+            "contexts": [
+              {
+                "node": "S",
+                "cash": [
+                  499
+                ],
+                "hit": [
+                  "499 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  499,
+                  299
+                ],
+                "hit": [
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  499,
+                  299,
+                  599,
+                  399
+                ],
+                "hit": [
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  499,
+                  299,
+                  599,
+                  399
+                ],
+                "hit": [
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně",
+                  "sleva",
+                  "prvních",
+                  "6 měsíců"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  299,
+                  599,
+                  399
+                ],
+                "hit": [
+                  "2000 Mb/s",
+                  "Oneplay",
+                  "O₂",
+                  "měsíčně",
+                  "zdarma",
+                  "300 Kč",
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "Spolu",
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně",
+                  "sleva",
+                  "prvních",
+                  "6 měsíců"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  299
+                ],
+                "hit": [
+                  "299 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  499,
+                  299
+                ],
+                "hit": [
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  499,
+                  299,
+                  599,
+                  399
+                ],
+                "hit": [
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  499,
+                  299,
+                  599,
+                  399
+                ],
+                "hit": [
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně",
+                  "sleva",
+                  "prvních",
+                  "6 měsíců"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  299,
+                  599,
+                  399
+                ],
+                "hit": [
+                  "2000 Mb/s",
+                  "Oneplay",
+                  "O₂",
+                  "měsíčně",
+                  "zdarma",
+                  "300 Kč",
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "Spolu",
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně",
+                  "sleva",
+                  "prvních",
+                  "6 měsíců"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": true,
+            "contexts": [
+              {
+                "node": "S",
+                "cash": [
+                  599
+                ],
+                "hit": [
+                  "599 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599,
+                  399
+                ],
+                "hit": [
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  499,
+                  299,
+                  599,
+                  399
+                ],
+                "hit": [
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  499,
+                  299,
+                  599,
+                  399
+                ],
+                "hit": [
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně",
+                  "sleva",
+                  "prvních",
+                  "6 měsíců"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  299,
+                  599,
+                  399
+                ],
+                "hit": [
+                  "2000 Mb/s",
+                  "Oneplay",
+                  "O₂",
+                  "měsíčně",
+                  "zdarma",
+                  "300 Kč",
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "Spolu",
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně",
+                  "sleva",
+                  "prvních",
+                  "6 měsíců"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "STRONG",
+                "cash": [
+                  399
+                ],
+                "hit": [
+                  "399 Kč"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  599,
+                  399
+                ],
+                "hit": [
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  499,
+                  299,
+                  599,
+                  399
+                ],
+                "hit": [
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  499,
+                  299,
+                  599,
+                  399
+                ],
+                "hit": [
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "O₂",
+                  "Spolu",
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně",
+                  "sleva",
+                  "prvních",
+                  "6 měsíců"
+                ]
+              },
+              {
+                "node": "DIV",
+                "cash": [
+                  300,
+                  499,
+                  299,
+                  599,
+                  399
+                ],
+                "hit": [
+                  "2000 Mb/s",
+                  "Oneplay",
+                  "O₂",
+                  "měsíčně",
+                  "zdarma",
+                  "300 Kč",
+                  "499 Kč",
+                  "299 Kč",
+                  "balíčku",
+                  "Spolu",
+                  "599 Kč",
+                  "399 Kč",
+                  "samostatně",
+                  "sleva",
+                  "prvních",
+                  "6 měsíců"
+                ]
+              }
+            ]
+          },
+          {
+            "strike": false,
+            "contexts": [
+              {
+                "node": "P",
+                "cash": [
+                  899
+                ],
+                "hit": [
+                  "O₂",
+                  "měsíce",
+                  "899 Kč",
+                  "slevy",
+                  "Prvních"
+                ]
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "visible": true,
+            "hit": [
+              "slevu",
+              "100 Kč",
+              "O₂",
+              "sleva",
+              "200 Kč"
+            ]
+          },
+          {
+            "visible": true,
+            "hit": [
+              "Oneplay",
+              "balíček",
+              "200 Kč",
+              "Aktivaci",
+              "O₂"
+            ]
+          }
+        ]
+      },
+      "detail": [
+        {
+          "group": "Rychlost",
+          "amount": 299,
+          "spolu": true,
+          "solo": false,
+          "hbo": false,
+          "variant": true,
+          "pair": []
+        },
+        {
+          "group": "Rychlost",
+          "amount": 399,
+          "spolu": false,
+          "solo": true,
+          "hbo": false,
+          "variant": true,
+          "pair": []
+        }
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            300,
+            "savings",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            false
+          ],
+          [
+            499,
+            "previous",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            true
+          ],
+          [
+            299,
+            "promotional",
+            true,
+            "unverified",
+            "NO_DECLARED_OFFER",
+            true
+          ],
+          [
+            599,
+            "previous",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            true
+          ],
+          [
+            399,
+            "promotional",
+            true,
+            "unverified",
+            "NO_DECLARED_OFFER",
+            true
+          ],
+          [
+            899,
+            "following",
+            false,
+            "not-compared",
+            "NOT_CURRENT",
+            false
+          ]
+        ]
+      }
+    }
+  ]
+}

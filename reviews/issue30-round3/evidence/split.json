@@ -1,0 +1,610 @@
+[
+  {
+    "view": "desktop",
+    "id": "coupon-punct",
+    "source": "structured",
+    "q": 583,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "UNCERTAIN_OFFER"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon-punct",
+    "source": "structured",
+    "q": 617,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "UNCERTAIN_OFFER"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon-punct",
+    "source": "faq",
+    "q": 583,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "DIFFERENT_QUALIFICATION"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon-punct",
+    "source": "faq",
+    "q": 617,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "DIFFERENT_QUALIFICATION"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon-swapnum",
+    "source": "structured",
+    "q": 583,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "UNCERTAIN_OFFER"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon-swapnum",
+    "source": "structured",
+    "q": 617,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "UNCERTAIN_OFFER"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon-swapnum",
+    "source": "faq",
+    "q": 583,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "DIFFERENT_QUALIFICATION"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon-swapnum",
+    "source": "faq",
+    "q": 617,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "DIFFERENT_QUALIFICATION"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon",
+    "source": "structured",
+    "q": 583,
+    "want": "PASS",
+    "got": "PASS",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "match"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "OFFER_MATCH"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon",
+    "source": "structured",
+    "q": 617,
+    "want": "FAIL",
+    "got": "FAIL",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "mismatch"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "OFFER_MISMATCH"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon",
+    "source": "faq",
+    "q": 583,
+    "want": "PASS",
+    "got": "PASS",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "match"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "STATED_PRICE"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon",
+    "source": "faq",
+    "q": 617,
+    "want": "FAIL",
+    "got": "FAIL",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "mismatch"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "STATED_PRICE"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon-other",
+    "source": "structured",
+    "q": 583,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "UNCERTAIN_OFFER"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon-other",
+    "source": "structured",
+    "q": 617,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "UNCERTAIN_OFFER"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon-other",
+    "source": "faq",
+    "q": 583,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "DIFFERENT_QUALIFICATION"
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "coupon-other",
+    "source": "faq",
+    "q": 617,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "DIFFERENT_QUALIFICATION"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon-punct",
+    "source": "structured",
+    "q": 583,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "UNCERTAIN_OFFER"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon-punct",
+    "source": "structured",
+    "q": 617,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "UNCERTAIN_OFFER"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon-punct",
+    "source": "faq",
+    "q": 583,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "DIFFERENT_QUALIFICATION"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon-punct",
+    "source": "faq",
+    "q": 617,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "DIFFERENT_QUALIFICATION"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon-swapnum",
+    "source": "structured",
+    "q": 583,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "UNCERTAIN_OFFER"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon-swapnum",
+    "source": "structured",
+    "q": 617,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "UNCERTAIN_OFFER"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon-swapnum",
+    "source": "faq",
+    "q": 583,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "DIFFERENT_QUALIFICATION"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon-swapnum",
+    "source": "faq",
+    "q": 617,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "DIFFERENT_QUALIFICATION"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon",
+    "source": "structured",
+    "q": 583,
+    "want": "PASS",
+    "got": "PASS",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "match"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "OFFER_MATCH"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon",
+    "source": "structured",
+    "q": 617,
+    "want": "FAIL",
+    "got": "FAIL",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "mismatch"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "OFFER_MISMATCH"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon",
+    "source": "faq",
+    "q": 583,
+    "want": "PASS",
+    "got": "PASS",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "match"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "STATED_PRICE"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon",
+    "source": "faq",
+    "q": 617,
+    "want": "FAIL",
+    "got": "FAIL",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "mismatch"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "STATED_PRICE"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon-other",
+    "source": "structured",
+    "q": 583,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "UNCERTAIN_OFFER"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon-other",
+    "source": "structured",
+    "q": 617,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "UNCERTAIN_OFFER"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon-other",
+    "source": "faq",
+    "q": 583,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "DIFFERENT_QUALIFICATION"
+    ]
+  },
+  {
+    "view": "mobile",
+    "id": "coupon-other",
+    "source": "faq",
+    "q": 617,
+    "want": "NONE",
+    "got": "NONE",
+    "ok": true,
+    "current": [
+      [
+        "583",
+        "unverified"
+      ]
+    ],
+    "errors": [],
+    "reasons": [
+      "DIFFERENT_QUALIFICATION"
+    ]
+  }
+]

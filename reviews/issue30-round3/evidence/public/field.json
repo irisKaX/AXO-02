@@ -1,0 +1,2668 @@
+{
+  "sha": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+  "platform": "linux 7.0.0-1024-azure x64",
+  "node": "v24.24.0",
+  "run": "53196516430",
+  "when": "2027-01-01T20:40:01.339Z",
+  "rows": [
+    {
+      "path": "/osobni/oneplay",
+      "stage": "done",
+      "info": {
+        "sha": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+        "chrome": "159.0.8154.112",
+        "width": 1440,
+        "height": 900,
+        "headless": true,
+        "fixture": false,
+        "manifest": "1.5.2-test.1",
+        "granted": {
+          "origins": [],
+          "permissions": [
+            "activeTab",
+            "scripting"
+          ]
+        },
+        "clicks": [
+          [
+            1,
+            311
+          ]
+        ],
+        "requestsFromPanel": 0,
+        "errors": 0
+      },
+      "http": 200,
+      "samePath": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "reference": {
+        "seen": [
+          {
+            "numbers": [
+              199
+            ],
+            "name": "Komfort",
+            "near": [
+              199
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 62,
+            "box": [
+              120,
+              3278,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              399
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              399,
+              349
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 64,
+            "box": [
+              450,
+              3278,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              349
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              399,
+              349
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 64,
+            "box": [
+              570,
+              3278,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              599
+            ],
+            "name": "Extra Sport",
+            "near": [
+              599,
+              499
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 63,
+            "box": [
+              780,
+              3278,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              499
+            ],
+            "name": "Extra Sport",
+            "near": [
+              599,
+              499
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 63,
+            "box": [
+              900,
+              3278,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              799
+            ],
+            "name": "Maximum",
+            "near": [
+              799,
+              699
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 59,
+            "box": [
+              1110,
+              3278,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              699
+            ],
+            "name": "Maximum",
+            "near": [
+              799,
+              699
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 59,
+            "box": [
+              1230,
+              3278,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              100
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              100,
+              399,
+              349,
+              50,
+              599,
+              499,
+              100,
+              799,
+              699,
+              100
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 526,
+            "box": [
+              290,
+              6500,
+              860,
+              66
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              399
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              399,
+              349,
+              50
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 40,
+            "box": [
+              522,
+              6629,
+              200,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              349
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              399,
+              349,
+              50
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 40,
+            "box": [
+              722,
+              6629,
+              183,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              50
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              399,
+              349,
+              50
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 40,
+            "box": [
+              905,
+              6629,
+              244,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              599
+            ],
+            "name": "Extra Sport",
+            "near": [
+              599,
+              499,
+              100
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 40,
+            "box": [
+              522,
+              6671,
+              200,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              499
+            ],
+            "name": "Extra Sport",
+            "near": [
+              599,
+              499,
+              100
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 40,
+            "box": [
+              722,
+              6671,
+              183,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              100
+            ],
+            "name": "Extra Sport",
+            "near": [
+              599,
+              499,
+              100
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 40,
+            "box": [
+              905,
+              6671,
+              244,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              799
+            ],
+            "name": "Maximum",
+            "near": [
+              799,
+              699,
+              100
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 36,
+            "box": [
+              522,
+              6713,
+              200,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              699
+            ],
+            "name": "Maximum",
+            "near": [
+              799,
+              699,
+              100
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 36,
+            "box": [
+              722,
+              6713,
+              183,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              100
+            ],
+            "name": "Maximum",
+            "near": [
+              799,
+              699,
+              100
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 36,
+            "box": [
+              905,
+              6713,
+              244,
+              42
+            ],
+            "inWidth": true
+          }
+        ],
+        "cut": false,
+        "bodyMoney": [
+          200,
+          99,
+          199,
+          399,
+          349,
+          599,
+          499,
+          799,
+          699,
+          100,
+          399,
+          349,
+          50,
+          599,
+          499,
+          100,
+          799,
+          699,
+          100,
+          300,
+          199,
+          199,
+          399,
+          599,
+          799,
+          349,
+          499,
+          699,
+          300,
+          600,
+          25000,
+          199,
+          249,
+          399,
+          449,
+          399,
+          599,
+          649,
+          549,
+          799,
+          879,
+          779,
+          99,
+          149,
+          200,
+          239
+        ]
+      },
+      "idle": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "scanMs": 1117,
+      "first": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "overview": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "prices": "Ceny a nabídky Stejná částka i v jiném zdroji: 13. Správnost cen tím není potvrzená. 13 Nalezené ceny 0 Možné rozpory 0 Bez závěru",
+      "titleMatches": true,
+      "found": [
+        {
+          "label": "Komfort",
+          "amount": 199,
+          "desc": "199 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 1,
+          "sameGroup": 1
+        },
+        {
+          "label": "Extra Zábava",
+          "amount": 399,
+          "desc": "399 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 2,
+          "sameGroup": 2
+        },
+        {
+          "label": "Extra Zábava",
+          "amount": 349,
+          "desc": "349 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 2,
+          "sameGroup": 2
+        },
+        {
+          "label": "Extra Sport",
+          "amount": 599,
+          "desc": "599 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 2,
+          "sameGroup": 2
+        },
+        {
+          "label": "Extra Sport",
+          "amount": 499,
+          "desc": "499 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 2,
+          "sameGroup": 2
+        },
+        {
+          "label": "Maximum",
+          "amount": 799,
+          "desc": "799 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 2,
+          "sameGroup": 2
+        },
+        {
+          "label": "Maximum",
+          "amount": 699,
+          "desc": "699 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 2,
+          "sameGroup": 2
+        },
+        {
+          "label": "Extra Zábava",
+          "amount": 399,
+          "desc": "399 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 2,
+          "sameGroup": 2
+        },
+        {
+          "label": "Extra Zábava",
+          "amount": 349,
+          "desc": "349 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 2,
+          "sameGroup": 2
+        },
+        {
+          "label": "Extra Sport",
+          "amount": 599,
+          "desc": "599 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 2,
+          "sameGroup": 2
+        },
+        {
+          "label": "Extra Sport",
+          "amount": 499,
+          "desc": "499 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 2,
+          "sameGroup": 2
+        },
+        {
+          "label": "Maximum",
+          "amount": 799,
+          "desc": "799 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 2,
+          "sameGroup": 2
+        },
+        {
+          "label": "Maximum",
+          "amount": 699,
+          "desc": "699 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 2,
+          "sameGroup": 2
+        }
+      ],
+      "after": {
+        "seen": [
+          {
+            "numbers": [
+              199
+            ],
+            "name": "Komfort",
+            "near": [
+              199
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 62,
+            "box": [
+              120,
+              3278,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              399
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              399,
+              349
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 64,
+            "box": [
+              450,
+              3278,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              349
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              399,
+              349
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 64,
+            "box": [
+              570,
+              3278,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              599
+            ],
+            "name": "Extra Sport",
+            "near": [
+              599,
+              499
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 63,
+            "box": [
+              780,
+              3278,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              499
+            ],
+            "name": "Extra Sport",
+            "near": [
+              599,
+              499
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 63,
+            "box": [
+              900,
+              3278,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              799
+            ],
+            "name": "Maximum",
+            "near": [
+              799,
+              699
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 59,
+            "box": [
+              1110,
+              3278,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              699
+            ],
+            "name": "Maximum",
+            "near": [
+              799,
+              699
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 59,
+            "box": [
+              1230,
+              3278,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              100
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              100,
+              399,
+              349,
+              50,
+              599,
+              499,
+              100,
+              799,
+              699,
+              100
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 526,
+            "box": [
+              290,
+              6500,
+              860,
+              66
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              399
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              399,
+              349,
+              50
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 40,
+            "box": [
+              522,
+              6629,
+              200,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              349
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              399,
+              349,
+              50
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 40,
+            "box": [
+              722,
+              6629,
+              183,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              50
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              399,
+              349,
+              50
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 40,
+            "box": [
+              905,
+              6629,
+              244,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              599
+            ],
+            "name": "Extra Sport",
+            "near": [
+              599,
+              499,
+              100
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 40,
+            "box": [
+              522,
+              6671,
+              200,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              499
+            ],
+            "name": "Extra Sport",
+            "near": [
+              599,
+              499,
+              100
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 40,
+            "box": [
+              722,
+              6671,
+              183,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              100
+            ],
+            "name": "Extra Sport",
+            "near": [
+              599,
+              499,
+              100
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 40,
+            "box": [
+              905,
+              6671,
+              244,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              799
+            ],
+            "name": "Maximum",
+            "near": [
+              799,
+              699,
+              100
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 36,
+            "box": [
+              522,
+              6713,
+              200,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              699
+            ],
+            "name": "Maximum",
+            "near": [
+              799,
+              699,
+              100
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 36,
+            "box": [
+              722,
+              6713,
+              183,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              100
+            ],
+            "name": "Maximum",
+            "near": [
+              799,
+              699,
+              100
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 36,
+            "box": [
+              905,
+              6713,
+              244,
+              42
+            ],
+            "inWidth": true
+          }
+        ],
+        "cut": false,
+        "bodyMoney": [
+          200,
+          99,
+          199,
+          399,
+          349,
+          599,
+          499,
+          799,
+          699,
+          100,
+          399,
+          349,
+          50,
+          599,
+          499,
+          100,
+          799,
+          699,
+          100,
+          300,
+          199,
+          199,
+          399,
+          599,
+          799,
+          349,
+          499,
+          699,
+          300,
+          600,
+          25000,
+          199,
+          249,
+          399,
+          449,
+          399,
+          599,
+          649,
+          549,
+          799,
+          879,
+          779,
+          99,
+          149,
+          200,
+          239
+        ]
+      },
+      "back": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "again": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 2,
+        "view": "inspector"
+      },
+      "updatedPrices": "Ceny a nabídky Stejná částka i v jiném zdroji: 13. Správnost cen tím není potvrzená. 13 Nalezené ceny 0 Možné rozpory 0 Bez závěru",
+      "passed": true
+    },
+    {
+      "path": "/osobni/oneplay/hbo-a-max",
+      "stage": "done",
+      "info": {
+        "sha": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+        "chrome": "159.0.8154.112",
+        "width": 1440,
+        "height": 900,
+        "headless": true,
+        "fixture": false,
+        "manifest": "1.5.2-test.1",
+        "granted": {
+          "origins": [],
+          "permissions": [
+            "activeTab",
+            "scripting"
+          ]
+        },
+        "clicks": [
+          [
+            1,
+            203
+          ]
+        ],
+        "requestsFromPanel": 0,
+        "errors": 0
+      },
+      "http": 200,
+      "samePath": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "reference": {
+        "seen": [
+          {
+            "numbers": [
+              200
+            ],
+            "name": null,
+            "near": [],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": null,
+            "box": [
+              140,
+              354,
+              570,
+              66
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              200
+            ],
+            "name": "Komfort",
+            "near": [
+              200,
+              399,
+              599,
+              549,
+              799,
+              699,
+              999,
+              899
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 1230,
+            "box": [
+              70,
+              897,
+              1300,
+              40
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              399
+            ],
+            "name": "Komfort",
+            "near": [
+              399
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 72,
+            "box": [
+              120,
+              1103,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              599
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              599,
+              549
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 74,
+            "box": [
+              450,
+              1103,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              549
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              599,
+              549
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 74,
+            "box": [
+              570,
+              1103,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              799
+            ],
+            "name": "Extra Sport",
+            "near": [
+              799,
+              699
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 73,
+            "box": [
+              780,
+              1103,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              699
+            ],
+            "name": "Extra Sport",
+            "near": [
+              799,
+              699
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 73,
+            "box": [
+              900,
+              1103,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              999
+            ],
+            "name": "Maximum",
+            "near": [
+              999,
+              899
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 69,
+            "box": [
+              1110,
+              1103,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              899
+            ],
+            "name": "Maximum",
+            "near": [
+              999,
+              899
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 69,
+            "box": [
+              1230,
+              1103,
+              90,
+              28
+            ],
+            "inWidth": true
+          }
+        ],
+        "cut": false,
+        "bodyMoney": [
+          200,
+          200,
+          399,
+          599,
+          549,
+          799,
+          699,
+          999,
+          899,
+          259,
+          200,
+          200
+        ]
+      },
+      "idle": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "scanMs": 955,
+      "first": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "overview": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "prices": "Ceny a nabídky Stejná částka i v jiném zdroji: 7. Správnost cen tím není potvrzená. 7 Nalezené ceny 0 Možné rozpory 0 Bez závěru",
+      "titleMatches": true,
+      "found": [
+        {
+          "label": "Komfort + HBO Max",
+          "amount": 399,
+          "desc": "399 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 1,
+          "sameGroup": 1
+        },
+        {
+          "label": "Extra Zábava + HBO Max",
+          "amount": 599,
+          "desc": "599 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 1,
+          "sameGroup": 1
+        },
+        {
+          "label": "Extra Zábava + HBO Max",
+          "amount": 549,
+          "desc": "549 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 1,
+          "sameGroup": 1
+        },
+        {
+          "label": "Extra Sport + HBO Max",
+          "amount": 799,
+          "desc": "799 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 1,
+          "sameGroup": 1
+        },
+        {
+          "label": "Extra Sport + HBO Max",
+          "amount": 699,
+          "desc": "699 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 1,
+          "sameGroup": 1
+        },
+        {
+          "label": "Maximum + HBO Max",
+          "amount": 999,
+          "desc": "999 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 1,
+          "sameGroup": 1
+        },
+        {
+          "label": "Maximum + HBO Max",
+          "amount": 899,
+          "desc": "899 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 1,
+          "sameGroup": 1
+        }
+      ],
+      "after": {
+        "seen": [
+          {
+            "numbers": [
+              200
+            ],
+            "name": null,
+            "near": [],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": null,
+            "box": [
+              140,
+              354,
+              570,
+              66
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              200
+            ],
+            "name": "Komfort",
+            "near": [
+              200,
+              399,
+              599,
+              549,
+              799,
+              699,
+              999,
+              899
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 1230,
+            "box": [
+              70,
+              897,
+              1300,
+              40
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              399
+            ],
+            "name": "Komfort",
+            "near": [
+              399
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 72,
+            "box": [
+              120,
+              1103,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              599
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              599,
+              549
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 74,
+            "box": [
+              450,
+              1103,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              549
+            ],
+            "name": "Extra Zábava",
+            "near": [
+              599,
+              549
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 74,
+            "box": [
+              570,
+              1103,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              799
+            ],
+            "name": "Extra Sport",
+            "near": [
+              799,
+              699
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 73,
+            "box": [
+              780,
+              1103,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              699
+            ],
+            "name": "Extra Sport",
+            "near": [
+              799,
+              699
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 73,
+            "box": [
+              900,
+              1103,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              999
+            ],
+            "name": "Maximum",
+            "near": [
+              999,
+              899
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 69,
+            "box": [
+              1110,
+              1103,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              899
+            ],
+            "name": "Maximum",
+            "near": [
+              999,
+              899
+            ],
+            "spolu": true,
+            "hbo": true,
+            "strike": false,
+            "len": 69,
+            "box": [
+              1230,
+              1103,
+              90,
+              28
+            ],
+            "inWidth": true
+          }
+        ],
+        "cut": false,
+        "bodyMoney": [
+          200,
+          200,
+          399,
+          599,
+          549,
+          799,
+          699,
+          999,
+          899,
+          259,
+          200,
+          200
+        ]
+      },
+      "back": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "again": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 2,
+        "view": "inspector"
+      },
+      "updatedPrices": "Ceny a nabídky Stejná částka i v jiném zdroji: 7. Správnost cen tím není potvrzená. 7 Nalezené ceny 0 Možné rozpory 0 Bez závěru",
+      "passed": true
+    },
+    {
+      "path": "/osobni/volani/mobilni-tarify",
+      "stage": "done",
+      "info": {
+        "sha": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+        "chrome": "159.0.8154.112",
+        "width": 1440,
+        "height": 900,
+        "headless": true,
+        "fixture": false,
+        "manifest": "1.5.2-test.1",
+        "granted": {
+          "origins": [],
+          "permissions": [
+            "activeTab",
+            "scripting"
+          ]
+        },
+        "clicks": [
+          [
+            1,
+            190
+          ]
+        ],
+        "requestsFromPanel": 0,
+        "errors": 0
+      },
+      "http": 200,
+      "samePath": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "reference": {
+        "seen": [
+          {
+            "numbers": [
+              300
+            ],
+            "name": "10 GB dat",
+            "near": [
+              300,
+              499,
+              349
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 133,
+            "box": [
+              130,
+              3518,
+              163,
+              22
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              499
+            ],
+            "name": "10 GB dat",
+            "near": [
+              300,
+              499,
+              349
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": true,
+            "len": 133,
+            "box": [
+              204,
+              3615,
+              43,
+              18
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              349
+            ],
+            "name": "10 GB dat",
+            "near": [
+              300,
+              499,
+              349
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 133,
+            "box": [
+              184,
+              3638,
+              81,
+              32
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              300
+            ],
+            "name": "6 GB dat",
+            "near": [
+              300,
+              529,
+              629
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 127,
+            "box": [
+              460,
+              3517,
+              163,
+              22
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              529
+            ],
+            "name": "6 GB dat",
+            "near": [
+              300,
+              529,
+              629
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 127,
+            "box": [
+              450,
+              3620,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              629
+            ],
+            "name": "6 GB dat",
+            "near": [
+              300,
+              529,
+              629
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 127,
+            "box": [
+              570,
+              3620,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              300
+            ],
+            "name": "Neomezeně s 15 Mb/s",
+            "near": [
+              300,
+              799,
+              999
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 150,
+            "box": [
+              790,
+              3517,
+              163,
+              22
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              799
+            ],
+            "name": "Neomezeně s 15 Mb/s",
+            "near": [
+              300,
+              799,
+              999
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 150,
+            "box": [
+              780,
+              3620,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              999
+            ],
+            "name": "Neomezeně s 15 Mb/s",
+            "near": [
+              300,
+              799,
+              999
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 150,
+            "box": [
+              900,
+              3620,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              300
+            ],
+            "name": "Neomezeně s MAX 5G",
+            "near": [
+              300,
+              1199,
+              1399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 145,
+            "box": [
+              1120,
+              3517,
+              163,
+              22
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              1199
+            ],
+            "name": "Neomezeně s MAX 5G",
+            "near": [
+              300,
+              1199,
+              1399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 145,
+            "box": [
+              1110,
+              3620,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              1399
+            ],
+            "name": "Neomezeně s MAX 5G",
+            "near": [
+              300,
+              1199,
+              1399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 145,
+            "box": [
+              1230,
+              3620,
+              90,
+              28
+            ],
+            "inWidth": true
+          }
+        ],
+        "cut": false,
+        "bodyMoney": [
+          2000,
+          1000,
+          300,
+          600,
+          25000,
+          300,
+          499,
+          349,
+          300,
+          529,
+          629,
+          300,
+          799,
+          999,
+          300,
+          1199,
+          1399,
+          150,
+          1,
+          1,
+          4800,
+          2000,
+          1000,
+          300,
+          150,
+          150,
+          300,
+          600,
+          150,
+          300,
+          25000,
+          99
+        ]
+      },
+      "idle": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "scanMs": 825,
+      "first": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "overview": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "prices": "Ceny a nabídky Stejná částka i v jiném zdroji: 6. Správnost cen tím není potvrzená. 7 Nalezené ceny 0 Možné rozpory 1 Bez závěru",
+      "titleMatches": true,
+      "found": [
+        {
+          "label": "10 GB dat",
+          "amount": 349,
+          "desc": "349 Kč na 12 měsíců · Bez závěru",
+          "sameAmount": 1,
+          "sameGroup": 1
+        },
+        {
+          "label": "6 GB dat",
+          "amount": 529,
+          "desc": "529 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 1,
+          "sameGroup": 1
+        },
+        {
+          "label": "6 GB dat",
+          "amount": 629,
+          "desc": "629 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 1,
+          "sameGroup": 1
+        },
+        {
+          "label": "Neomezeně s 15 Mb/s",
+          "amount": 799,
+          "desc": "799 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 1,
+          "sameGroup": 1
+        },
+        {
+          "label": "Neomezeně s 15 Mb/s",
+          "amount": 999,
+          "desc": "999 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 1,
+          "sameGroup": 1
+        },
+        {
+          "label": "Neomezeně s MAX 5G",
+          "amount": 1199,
+          "desc": "1 199 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 1,
+          "sameGroup": 1
+        },
+        {
+          "label": "Neomezeně s MAX 5G",
+          "amount": 1399,
+          "desc": "1 399 Kč · Stejná částka i v jiném zdroji",
+          "sameAmount": 1,
+          "sameGroup": 1
+        }
+      ],
+      "after": {
+        "seen": [
+          {
+            "numbers": [
+              300
+            ],
+            "name": "10 GB dat",
+            "near": [
+              300,
+              499,
+              349
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 133,
+            "box": [
+              130,
+              3518,
+              163,
+              22
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              499
+            ],
+            "name": "10 GB dat",
+            "near": [
+              300,
+              499,
+              349
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": true,
+            "len": 133,
+            "box": [
+              204,
+              3615,
+              43,
+              18
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              349
+            ],
+            "name": "10 GB dat",
+            "near": [
+              300,
+              499,
+              349
+            ],
+            "spolu": false,
+            "hbo": false,
+            "strike": false,
+            "len": 133,
+            "box": [
+              184,
+              3638,
+              81,
+              32
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              300
+            ],
+            "name": "6 GB dat",
+            "near": [
+              300,
+              529,
+              629
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 127,
+            "box": [
+              460,
+              3517,
+              163,
+              22
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              529
+            ],
+            "name": "6 GB dat",
+            "near": [
+              300,
+              529,
+              629
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 127,
+            "box": [
+              450,
+              3620,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              629
+            ],
+            "name": "6 GB dat",
+            "near": [
+              300,
+              529,
+              629
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 127,
+            "box": [
+              570,
+              3620,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              300
+            ],
+            "name": "Neomezeně s 15 Mb/s",
+            "near": [
+              300,
+              799,
+              999
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 150,
+            "box": [
+              790,
+              3517,
+              163,
+              22
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              799
+            ],
+            "name": "Neomezeně s 15 Mb/s",
+            "near": [
+              300,
+              799,
+              999
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 150,
+            "box": [
+              780,
+              3620,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              999
+            ],
+            "name": "Neomezeně s 15 Mb/s",
+            "near": [
+              300,
+              799,
+              999
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 150,
+            "box": [
+              900,
+              3620,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              300
+            ],
+            "name": "Neomezeně s MAX 5G",
+            "near": [
+              300,
+              1199,
+              1399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 145,
+            "box": [
+              1120,
+              3517,
+              163,
+              22
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              1199
+            ],
+            "name": "Neomezeně s MAX 5G",
+            "near": [
+              300,
+              1199,
+              1399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 145,
+            "box": [
+              1110,
+              3620,
+              90,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              1399
+            ],
+            "name": "Neomezeně s MAX 5G",
+            "near": [
+              300,
+              1199,
+              1399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 145,
+            "box": [
+              1230,
+              3620,
+              90,
+              28
+            ],
+            "inWidth": true
+          }
+        ],
+        "cut": false,
+        "bodyMoney": [
+          2000,
+          1000,
+          300,
+          600,
+          25000,
+          300,
+          499,
+          349,
+          300,
+          529,
+          629,
+          300,
+          799,
+          999,
+          300,
+          1199,
+          1399,
+          150,
+          1,
+          1,
+          4800,
+          2000,
+          1000,
+          300,
+          150,
+          150,
+          300,
+          600,
+          150,
+          300,
+          25000,
+          99
+        ]
+      },
+      "back": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "again": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 2,
+        "view": "inspector"
+      },
+      "updatedPrices": "Ceny a nabídky Stejná částka i v jiném zdroji: 6. Správnost cen tím není potvrzená. 7 Nalezené ceny 0 Možné rozpory 1 Bez závěru",
+      "passed": true
+    },
+    {
+      "path": "/osobni/internet",
+      "stage": "done",
+      "info": {
+        "sha": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+        "chrome": "159.0.8154.112",
+        "width": 1440,
+        "height": 900,
+        "headless": true,
+        "fixture": false,
+        "manifest": "1.5.2-test.1",
+        "granted": {
+          "origins": [],
+          "permissions": [
+            "activeTab",
+            "scripting"
+          ]
+        },
+        "clicks": [
+          [
+            1,
+            190
+          ]
+        ],
+        "requestsFromPanel": 0,
+        "errors": 0
+      },
+      "http": 200,
+      "samePath": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "reference": {
+        "seen": [
+          {
+            "numbers": [
+              300
+            ],
+            "name": "Rychlost až 2000 Mb/s",
+            "near": [
+              300,
+              499,
+              299,
+              599,
+              399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 350,
+            "box": [
+              575,
+              1432,
+              114,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              499
+            ],
+            "name": "Rychlost až 2000 Mb/s",
+            "near": [
+              300,
+              499,
+              299,
+              599,
+              399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": true,
+            "len": 350,
+            "box": [
+              570,
+              1569,
+              135,
+              18
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              299
+            ],
+            "name": "Rychlost až 2000 Mb/s",
+            "near": [
+              300,
+              499,
+              299,
+              599,
+              399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 350,
+            "box": [
+              570,
+              1592,
+              135,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              599
+            ],
+            "name": "Rychlost až 2000 Mb/s",
+            "near": [
+              300,
+              499,
+              299,
+              599,
+              399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": true,
+            "len": 350,
+            "box": [
+              735,
+              1569,
+              135,
+              18
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              399
+            ],
+            "name": "Rychlost až 2000 Mb/s",
+            "near": [
+              300,
+              499,
+              299,
+              599,
+              399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 350,
+            "box": [
+              735,
+              1592,
+              135,
+              28
+            ],
+            "inWidth": true
+          }
+        ],
+        "cut": false,
+        "bodyMoney": [
+          300,
+          499,
+          299,
+          599,
+          399,
+          899,
+          100,
+          200,
+          99,
+          200
+        ]
+      },
+      "idle": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "scanMs": 795,
+      "first": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "overview": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "prices": "Ceny a nabídky Správnost žádné z nalezených cen není ověřená. 2 Nalezené ceny 0 Možné rozpory 2 Bez závěru",
+      "titleMatches": true,
+      "found": [
+        {
+          "label": "Rychlost až 2000 Mb/s",
+          "amount": 299,
+          "desc": "299 Kč sleva platí na prvních 6 měsíců · Bez závěru",
+          "sameAmount": 1,
+          "sameGroup": 1
+        },
+        {
+          "label": "Rychlost až 2000 Mb/s",
+          "amount": 399,
+          "desc": "399 Kč sleva platí na prvních 6 měsíců · Bez závěru",
+          "sameAmount": 1,
+          "sameGroup": 1
+        }
+      ],
+      "after": {
+        "seen": [
+          {
+            "numbers": [
+              300
+            ],
+            "name": "Rychlost až 2000 Mb/s",
+            "near": [
+              300,
+              499,
+              299,
+              599,
+              399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 350,
+            "box": [
+              575,
+              1432,
+              114,
+              42
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              499
+            ],
+            "name": "Rychlost až 2000 Mb/s",
+            "near": [
+              300,
+              499,
+              299,
+              599,
+              399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": true,
+            "len": 350,
+            "box": [
+              570,
+              1569,
+              135,
+              18
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              299
+            ],
+            "name": "Rychlost až 2000 Mb/s",
+            "near": [
+              300,
+              499,
+              299,
+              599,
+              399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 350,
+            "box": [
+              570,
+              1592,
+              135,
+              28
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              599
+            ],
+            "name": "Rychlost až 2000 Mb/s",
+            "near": [
+              300,
+              499,
+              299,
+              599,
+              399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": true,
+            "len": 350,
+            "box": [
+              735,
+              1569,
+              135,
+              18
+            ],
+            "inWidth": true
+          },
+          {
+            "numbers": [
+              399
+            ],
+            "name": "Rychlost až 2000 Mb/s",
+            "near": [
+              300,
+              499,
+              299,
+              599,
+              399
+            ],
+            "spolu": true,
+            "hbo": false,
+            "strike": false,
+            "len": 350,
+            "box": [
+              735,
+              1592,
+              135,
+              28
+            ],
+            "inWidth": true
+          }
+        ],
+        "cut": false,
+        "bodyMoney": [
+          300,
+          499,
+          299,
+          599,
+          399,
+          899,
+          100,
+          200,
+          99,
+          200
+        ]
+      },
+      "back": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "again": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 2,
+        "view": "inspector"
+      },
+      "updatedPrices": "Ceny a nabídky Správnost žádné z nalezených cen není ověřená. 2 Nalezené ceny 0 Možné rozpory 2 Bez závěru",
+      "passed": true
+    }
+  ]
+}

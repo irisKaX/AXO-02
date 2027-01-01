@@ -1,0 +1,410 @@
+{
+  "baseline": "dd4ca879bd6e095e6087101f86bd61d8f72163f2",
+  "keyComparison": {
+    "novel": {
+      "keys": [
+        "view",
+        "sha",
+        "visible",
+        "id",
+        "format",
+        "source",
+        "p",
+        "q",
+        "left",
+        "right",
+        "want"
+      ],
+      "identical": 768
+    },
+    "explain": {
+      "keys": [
+        "id",
+        "format",
+        "sha",
+        "q",
+        "offers"
+      ],
+      "identical": 192
+    },
+    "prices25": {
+      "keys": [
+        "id",
+        "view",
+        "p",
+        "q",
+        "source",
+        "time",
+        "want"
+      ],
+      "identical": 432
+    },
+    "oneplay": {
+      "keys": [
+        "view",
+        "open",
+        "structured",
+        "ms",
+        "p",
+        "time",
+        "expected"
+      ],
+      "identical": 48
+    },
+    "dates": {
+      "keys": [
+        "kind",
+        "stamp",
+        "valid",
+        "ms"
+      ],
+      "identical": 48
+    },
+    "new-prices": {
+      "keys": [
+        "view",
+        "id",
+        "source",
+        "q",
+        "want"
+      ],
+      "identical": 176
+    },
+    "split": {
+      "keys": [
+        "view",
+        "id",
+        "source",
+        "q",
+        "want"
+      ],
+      "identical": 32
+    },
+    "headers-b-zip": {
+      "keys": [
+        "id",
+        "meta",
+        "tag",
+        "want"
+      ],
+      "identical": 14
+    }
+  },
+  "novel": {
+    "before": {
+      "n": 768,
+      "correct": 672,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 32,
+      "missingMain": 48,
+      "extra": 32,
+      "got": {
+        "PASS": 208,
+        "FAIL": 208,
+        "NONE": 304,
+        "MISSING": 48
+      },
+      "limits": {}
+    },
+    "after": {
+      "n": 768,
+      "correct": 768,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 0,
+      "missingMain": 0,
+      "extra": 0,
+      "got": {
+        "PASS": 224,
+        "FAIL": 224,
+        "NONE": 320
+      },
+      "limits": {}
+    }
+  },
+  "new-prices": {
+    "before": {
+      "n": 152,
+      "correct": 152,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 0,
+      "missingMain": 0,
+      "extra": 0,
+      "got": {
+        "PASS": 32,
+        "FAIL": 32,
+        "NONE": 88
+      },
+      "limits": {
+        "NONE": 20,
+        "PASS": 2,
+        "FAIL": 2
+      }
+    },
+    "after": {
+      "n": 152,
+      "correct": 152,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 0,
+      "missingMain": 0,
+      "extra": 0,
+      "got": {
+        "PASS": 32,
+        "FAIL": 32,
+        "NONE": 88
+      },
+      "limits": {
+        "NONE": 20,
+        "PASS": 2,
+        "FAIL": 2
+      }
+    }
+  },
+  "split": {
+    "before": {
+      "n": 32,
+      "correct": 32,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 0,
+      "missingMain": 0,
+      "extra": 0,
+      "got": {
+        "NONE": 24,
+        "PASS": 4,
+        "FAIL": 4
+      },
+      "limits": {}
+    },
+    "after": {
+      "n": 32,
+      "correct": 32,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 0,
+      "missingMain": 0,
+      "extra": 0,
+      "got": {
+        "NONE": 24,
+        "PASS": 4,
+        "FAIL": 4
+      },
+      "limits": {}
+    }
+  },
+  "fixedDistinctHtml": 72,
+  "repeatedHtml": [
+    [
+      [
+        "coupon-punct",
+        "desktop",
+        "structured",
+        583,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "desktop",
+        "structured",
+        583,
+        "NONE"
+      ],
+      [
+        "coupon-punct",
+        "mobile",
+        "structured",
+        583,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "mobile",
+        "structured",
+        583,
+        "NONE"
+      ]
+    ],
+    [
+      [
+        "coupon-punct",
+        "desktop",
+        "structured",
+        617,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "desktop",
+        "structured",
+        617,
+        "NONE"
+      ],
+      [
+        "coupon-punct",
+        "mobile",
+        "structured",
+        617,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "mobile",
+        "structured",
+        617,
+        "NONE"
+      ]
+    ],
+    [
+      [
+        "coupon-punct",
+        "desktop",
+        "faq",
+        583,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "desktop",
+        "faq",
+        583,
+        "NONE"
+      ],
+      [
+        "coupon-punct",
+        "mobile",
+        "faq",
+        583,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "mobile",
+        "faq",
+        583,
+        "NONE"
+      ]
+    ],
+    [
+      [
+        "coupon-punct",
+        "desktop",
+        "faq",
+        617,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "desktop",
+        "faq",
+        617,
+        "NONE"
+      ],
+      [
+        "coupon-punct",
+        "mobile",
+        "faq",
+        617,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "mobile",
+        "faq",
+        617,
+        "NONE"
+      ]
+    ]
+  ],
+  "explanation": {
+    "before": 16,
+    "after": 0
+  },
+  "additional": {
+    "n": 1024,
+    "correct": 896,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "missingDecision": 128,
+    "missingMain": 0,
+    "extra": 64,
+    "got": {
+      "PASS": 240,
+      "FAIL": 240,
+      "NONE": 544
+    },
+    "distinctHtml": 512,
+    "distinctRenderedText": 57,
+    "expected": {
+      "PASS": 304,
+      "FAIL": 304,
+      "NONE": 416
+    },
+    "uniqueTrials": 1024,
+    "confusion": {
+      "PASS": {
+        "PASS": 240,
+        "NONE": 64
+      },
+      "FAIL": {
+        "FAIL": 240,
+        "NONE": 64
+      },
+      "NONE": {
+        "NONE": 416
+      }
+    }
+  },
+  "issues": {
+    "colon": {
+      "n": 32,
+      "correct": 0,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 32,
+      "missingMain": 0,
+      "extra": 32,
+      "got": {
+        "NONE": 32
+      }
+    },
+    "parentheses": {
+      "n": 32,
+      "correct": 0,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 32,
+      "missingMain": 0,
+      "extra": 32,
+      "got": {
+        "NONE": 32
+      }
+    },
+    "plus": {
+      "n": 32,
+      "correct": 0,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 32,
+      "missingMain": 0,
+      "extra": 0,
+      "got": {
+        "NONE": 32
+      }
+    },
+    "vat-excluded": {
+      "n": 32,
+      "correct": 0,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 32,
+      "missingMain": 0,
+      "extra": 0,
+      "got": {
+        "NONE": 32
+      }
+    }
+  }
+}

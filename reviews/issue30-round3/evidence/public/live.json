@@ -1,0 +1,90 @@
+{
+  "sha256": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+  "when": "2027-01-01T20:42:17.512Z",
+  "results": [
+    {
+      "name": "oneplay",
+      "status": 200,
+      "at": "2027-01-01T20:42:17.376Z",
+      "scanMs": 2215,
+      "firstResult": "ready",
+      "total": 13,
+      "unseen": 0,
+      "titleMatches": true,
+      "returnWithoutScan": true,
+      "refreshIsNewScan": true,
+      "repeatedClicks": 0,
+      "logCount": 0,
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.24.0"
+      },
+      "error": []
+    },
+    {
+      "name": "hbo-max",
+      "status": 200,
+      "at": "2027-01-01T20:42:16.915Z",
+      "scanMs": 1782,
+      "firstResult": "ready",
+      "total": 7,
+      "unseen": 0,
+      "titleMatches": true,
+      "returnWithoutScan": true,
+      "refreshIsNewScan": true,
+      "repeatedClicks": 0,
+      "logCount": 0,
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.24.0"
+      },
+      "error": []
+    },
+    {
+      "name": "mobilni-tarify",
+      "status": 200,
+      "at": "2027-01-01T20:42:13.943Z",
+      "scanMs": 1879,
+      "firstResult": "ready",
+      "total": 7,
+      "unseen": 0,
+      "titleMatches": true,
+      "returnWithoutScan": true,
+      "refreshIsNewScan": true,
+      "repeatedClicks": 0,
+      "logCount": 0,
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.24.0"
+      },
+      "error": []
+    },
+    {
+      "name": "internet",
+      "status": 200,
+      "at": "2027-01-01T20:42:13.356Z",
+      "scanMs": 2036,
+      "firstResult": "ready",
+      "total": 2,
+      "unseen": 0,
+      "titleMatches": true,
+      "returnWithoutScan": true,
+      "refreshIsNewScan": true,
+      "repeatedClicks": 0,
+      "logCount": 0,
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.24.0"
+      },
+      "error": []
+    }
+  ]
+}
