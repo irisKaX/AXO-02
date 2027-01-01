@@ -4944,8 +4944,9 @@ function htmlLabel(ctx, row, key2, read3) {
   const ev = [ctx.evidence("priceSources", row, { field: field2, excerpt: text2 })];
   if (!text2) return value(node2 ? "empty" : "absent", ev);
   if (ctx.masked(text2)) return value("masked", ev, text2);
+  const solid = (t) => clean(t).replaceAll(" ", "");
   const source = (ctx.byNode.get(node2) ?? []).find(
-    (r) => typeof r.value === "string" && clean(r.value) === clean(text2) && (!r.areas?.priceBox || r.areas.priceBox === row.offer.boxId) && (!r.areas?.product || r.areas.product === row.offer.cardId) && /^(visible|additionalTexts):/.test(r.occurrenceId) && ctx.visibility(r) === "eligible"
+    (r) => typeof r.value === "string" && solid(r.value) === solid(text2) && (!r.areas?.priceBox || r.areas.priceBox === row.offer.boxId) && (!r.areas?.product || r.areas.product === row.offer.cardId) && /^(visible|additionalTexts):/.test(r.occurrenceId) && ctx.visibility(r) === "eligible"
   );
   if (!source) return value("unavailable", ev, text2);
   ev.push(
@@ -4954,7 +4955,7 @@ function htmlLabel(ctx, row, key2, read3) {
       excerpt: source.value
     })
   );
-  const normalized = read3(clean(text2));
+  const normalized = read3(clean(source.value));
   return normalized && normalized !== conflict ? value("present", ev, text2, normalized) : value("ambiguous", ev, text2);
 }
 function nearbyText(ctx, row) {
