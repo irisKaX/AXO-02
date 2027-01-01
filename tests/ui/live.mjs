@@ -12,7 +12,7 @@ const PAGES = [
   ["mobilni-tarify", "https://www.o2.cz/osobni/volani/mobilni-tarify"], ["internet", "https://www.o2.cz/osobni/internet"],
 ];
 async function walk([name, url]) {
-  const c = await launch({ from, browser: arg("browser") });
+  const c = await launch({ live: true, from, browser: arg("browser") });
   const text = (p, q) => p.evaluate((s) => document.querySelector(s)?.innerText.replace(/\s+/g, " ") ?? "", q);
   try {
     const tab = await c.context.newPage();

@@ -317,8 +317,11 @@ const conjunctionEnd = / (?:a|ale|avšak|zatímco|přičemž|ovšem) $/u;
 /** A text without its calendar days. */
 export function undated(value) {
   const { text, found } = calendarIn(value);
-  let rest = text;
+  if (!found.length) return String(value ?? "");
+  // Two codes may differ in their case only, so what stays keeps its letters.
+  const kept = String(value).normalize("NFC").replace(/\s+/gu, " ").trim();
+  let rest = kept.length === text.length ? kept : text;
   for (const f of found.toReversed())
     if (f.start || f.end) rest = rest.slice(0, f.index) + " " + rest.slice(f.index + f.length);
-  return found.length ? rest : String(value ?? "");
+  return rest;
 }

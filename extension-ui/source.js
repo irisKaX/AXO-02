@@ -1,7 +1,7 @@
 // The source tab: what Chrome lets us know about it, and the choice of another one.
 // Only "activeTab" is asked for, so Chrome tells the address of a tab after the icon was
 // clicked in it and of no other. Choosing or typing something never starts a scan.
-import { supportedPage } from "./inspector.js";
+import { publicTab, supportedPage } from "./inspector.js";
 import { $, h, icon } from "./dom.js";
 
 const own = (path) => chrome.runtime.getURL(path);
@@ -14,12 +14,17 @@ export const plain = (address) => {
     return "";
   }
 };
+// The title and the address of a tab pass through publicTab() and nowhere else, so that the head,
+// the list, their names for a screen reader and the title of this window say the same.
 const describe = (tab) =>
   !tab ? { state: "closed" }
   : tab.discarded ? { state: "asleep" }
   : !tab.url ? { state: "locked" }
   : !supportedPage(tab.url) ? { state: "unsupported" }
-  : { state: "ready", url: plain(tab.url), title: tab.title || plain(tab.url) };
+  : named(publicTab(tab));
+/** The same for a page that was read. What the snapshot hid stays marked as hidden. */
+export const titleOf = ({ url, title }) => (title?.includes("⟦AXO-skryto⟧") ? title : publicTab({ url, title: title ?? "" }).title ?? url);
+const named = ({ url, title }) => ({ state: "ready", url, title: title ?? url });
 
 export async function tabInfo(tabId) {
   if (!Number.isInteger(tabId)) return { state: "none" };
@@ -144,6 +149,12 @@ export function createPicker({ current, choose, opened }) {
     loading++;
     form.hidden = list.hidden = true;
     head.hidden = false;
+    // What was offered or typed does not stay behind in the document.
+    tabs = [];
+    active = -1;
+    input.value = "";
+    input.removeAttribute("aria-activedescendant");
+    list.replaceChildren();
     // The button of the card may be gone by now, the address block never is.
     if (focus) (back?.isConnected && back.offsetParent ? back : $("source")).focus();
   }

@@ -17,9 +17,18 @@ const lettered = (text) => /\p{L}/u.test(text);
 const seam = /(?<=(?:Kč|CZK|€|DPH|měsíčně|ročně|měsíc|rok|\b20\d\d|[.:;?!)]))(?=\p{Lu})/gu;
 const ends = /\n|(?<=[:?!])\s+(?=\p{Lu})|(?<!(?:^|\D)\d{1,2}\.)(?<=\.)\s+(?=\p{Lu})/gu;
 
+// "kódem 3.1.X", "kódem LETO!B": the sign belongs to the code. A new sentence that is
+// glued to it begins like one, with a capital and a small letter.
+const coupon = /(?<!\p{L})(?:(?:promo|slevo)?k[oó]d|code|kup[oó]n|voucher|poukaz|poukáz)\p{L}*[\s:=„“"'(–-]+(\S+)/giu;
+function inCode(text) {
+  const spans = [...text.matchAll(coupon)].map((m) => [m.index + m[0].length - m[1].length, m.index + m[0].length]);
+  return (at) => spans.some(([a, b]) => at > a && at < b) && !/^\p{Lu}\p{Ll}/u.test(text.slice(at));
+}
+
 /** Parts of a text with their offsets: lines, sentences and glued lines. */
 export function linesOf(text) {
-  const cuts = [...text.matchAll(ends), ...text.matchAll(seam)]
+  const coded = inCode(text);
+  const cuts = [...text.matchAll(ends), ...[...text.matchAll(seam)].filter((m) => !coded(m.index))]
     .map((m) => [m.index, m.index + m[0].length])
     .sort((a, b) => a[0] - b[0]);
   const found = [];

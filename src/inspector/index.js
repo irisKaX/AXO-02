@@ -5,6 +5,7 @@ import { buildData, CoreError, identityOf, versionsOf } from "./model.js";
 import { makeState } from "./states.js";
 import { filesPending, notObserved, readHeaders, wantedFiles, withFiles, withHeaders, withSignals } from "./extras.js";
 import { createPreviews, refuseSource } from "./previews.js";
+import { secretValue } from "../collector/labels.js";
 import { marker, privacy } from "../collector/privacy.js";
 
 export { INTERFACE_VERSION, SECTIONS } from "./model.js";
@@ -29,6 +30,37 @@ export const tabFromAddress = (hash = globalThis.location?.hash ?? "") =>
 
 /** One address on its own, protected by the rules of the snapshot. */
 const seal = (address) => privacy().seal({ blocks: [], meta: [], links: [{ raw: address, url: address }] }).links[0].url;
+const withoutQuery = (address) => {
+  try {
+    const u = new URL(address);
+    return u.origin + u.pathname;
+  } catch {
+    return "";
+  }
+};
+// A word that no page would put into its name for people. Once the page is read, the rules of
+// the snapshot also know which of them a field or a label calls a secret. Before that nobody does.
+const opaqueWord = (word) =>
+  word.includes("_") || /\p{L}[^\s]*[,;]\S/u.test(word) || (secretValue(word) && !/^\d+\p{L}{1,4}(?:\/\p{L}{1,4})?$/u.test(word));
+// "Váš kód: 4821", "heslo je slunce": short or ordinary, yet said to be one.
+const told = /(?<!\p{L})(?:hesl\p{L}*|passw\p{L}*|passcode|pin\p{L}{0,2}|puk|token\p{L}*|k[oó]d\p{L}{0,3}|code)(?!\p{L})(?:\s*[:=–-]|\s+(?:je|zní|is)(?!\p{L})|\D{0,20}\d)/iu;
+/**
+ * What may be shown about a tab that was not read: its address without the query, and its
+ * title, or null when the title may hold something private. The only way from the raw data of
+ * Chrome to the screen.
+ */
+export function publicTab({ url = "", title = "" } = {}) {
+  const shown = { url: seal(withoutQuery(url)), title: null };
+  const text = title.replace(/\s+/gu, " ").trim();
+  // Before the page names itself Chrome shows its whole address there.
+  const address = url.replace(/^https?:\/\//i, "");
+  const host = address.split(/[/?#]/)[0];
+  if (!text || /^[a-z][a-z\d+.-]*:\/\//i.test(text) || (host && text.toLowerCase().startsWith(host.toLowerCase()) && /^[/?#:]|^$/.test(text.slice(host.length)))) return shown;
+  const safe = privacy().seal({ blocks: [], meta: [{ key: "title", value: text }], links: [] }).meta[0].value;
+  const words = text.split(" ").map((w) => w.replace(/^[^\p{L}\p{N}_]+|[^\p{L}\p{N}_]+$/gu, ""));
+  if (safe === text && !told.test(text) && !words.some(opaqueWord)) shown.title = text;
+  return shown;
+}
 const bare = (address) => address.split("#")[0];
 const WITHOUT_COOKIES = { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" };
 // The moments at which a verdict may change although the page does not. Every source
@@ -71,6 +103,9 @@ export function createInspector({
   // Those who wait for the answer to a question: [its number, what to call].
   let asking = [],
     heard = 0;
+  // Only an answer to this question or to a later one may confirm the result. What the page said
+  // before somebody came back proves nothing about what it shows now.
+  let needed = 0;
   function answered(id = question) {
     heard = Math.max(heard, id);
     const ready = asking.filter(([n]) => n <= id);
@@ -168,6 +203,7 @@ export function createInspector({
     }));
     own.onMessage.addListener((message) => {
       if (own !== port || mine !== run) return;
+      if (message.type === "same" && message.id < needed) return answered(message.id);
       clearTimeout(waiting);
       if (message.type === "same") {
         confirm();
@@ -413,6 +449,7 @@ export function createInspector({
   /** Ends when the source page has answered, or when it is known that it will not. The
    * state it returns, and has published, is the result of this check. */
   async function checkFreshness() {
+    if (port) needed = question + 1;
     await look();
     if (port && held && held.status !== "stale") await answer();
     if (held && state.freshness.checkedAt !== held.freshness.checkedAt) publish(held);
@@ -435,12 +472,12 @@ export function createInspector({
     close();
     doubt("PERMISSION_LOST");
   };
-  // Timers of a panel in the background sleep. What it shows on return is an old
-  // confirmation until the page answers.
+  // What was confirmed in the background is no proof of what the page shows on return,
+  // however short the time was.
   const seen = () => {
     if (globalThis.document?.visibilityState !== "visible") return;
-    const { checkedAt, state: known } = held?.freshness ?? {};
-    if (known === "current" && Date.now() - Date.parse(checkedAt) > 3 * pollMs) doubt("CHECKING");
+    if (port) needed = question + 1;
+    if (held?.freshness.state === "current") doubt("CHECKING");
     look();
   };
   // The icon was clicked again on the source page, which renews the access.

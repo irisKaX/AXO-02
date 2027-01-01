@@ -7,11 +7,12 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { png } from "../inspector/pages.mjs";
+import { lead, serve as https } from "../issue20/server.mjs";
 
 export const sha = (data) => createHash("sha256").update(data).digest("hex");
 const filesIn = (root, at = root) => readdirSync(at, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? filesIn(root, join(at, f.name)) : [relative(root, join(at, f.name))])).sort();
 
-export async function launch({ from = "extension-ui", browser, viewport = { width: 1440, height: 900 }, headless = true } = {}) {
+export async function launch({ from = "extension-ui", browser, viewport = { width: 1440, height: 900 }, headless = true, live = false } = {}) {
   const require = createRequire(import.meta.url);
   let chromium;
   for (const name of ["playwright", "/opt/node-tools/node_modules/playwright"])
@@ -25,22 +26,21 @@ export async function launch({ from = "extension-ui", browser, viewport = { widt
   // The package is tried unpacked from the very ZIP that is handed over.
   if (from.endsWith(".zip")) execFileSync("python3", ["-I", "-c", "import sys,zipfile;zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])", from, extension]);
   else cpSync(from, extension, { recursive: true });
+  // Made-up pages come from a local HTTPS server under the name www.o2.cz. A route of the test tool
+  // does not see the first request of a tab that the extension itself opens (U11, finding of #30).
+  const pages = {};
+  const server = live ? null : await https(({ path }) => {
+    if (path.endsWith(".png")) return { body: png, headers: { "content-type": "image/png" } };
+    return pages[path] ? { body: pages[path], headers: { "cache-control": "no-store" } } : null;
+  });
   const context = await chromium.launchPersistentContext(join(folder, "profile"), {
     executablePath: path, headless, locale: "cs-CZ", timezoneId: "Europe/Prague", viewport,
-    ...(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}),
-    args: ["--enable-unsafe-extension-debugging", ...(process.getuid?.() === 0 ? ["--no-sandbox"] : [])],
+    ...(live && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}),
+    args: ["--enable-unsafe-extension-debugging", ...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), ...(server ? lead(server.port) : [])],
     ignoreDefaultArgs: ["--disable-extensions"],
   });
   const cdp = await context.browser().newBrowserCDPSession();
   const { id } = await cdp.send("Extensions.loadUnpacked", { path: extension });
-  const pages = {};
-  const serve = (route) => {
-    const { pathname } = new URL(route.request().url());
-    if (pathname.endsWith(".png")) return route.fulfill({ contentType: "image/png", body: png });
-    const html = pages[pathname];
-    return html ? route.fulfill({ contentType: "text/html; charset=utf-8", body: html }) : route.fulfill({ status: 404, body: "" });
-  };
-  for (const url of ["https://www.o2.cz/axo-ui/**", "https://www.o2.cz/ukazka/**", "https://example.com/**"]) await context.route(url, serve);
   const log = [], lost = [];
 
   /** A made-up page on the address of O2. */
@@ -99,6 +99,7 @@ export async function launch({ from = "extension-ui", browser, viewport = { widt
     environment: { browser: execFileSync(path, ["--version"], { encoding: "utf8" }).trim(), headless, system: `${process.platform} ${process.arch}`, node: process.version },
     async close() {
       await context.close();
+      await server?.close();
       rmSync(folder, { recursive: true, force: true });
     },
   };

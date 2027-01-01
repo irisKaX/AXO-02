@@ -35,47 +35,122 @@ for (const [form, word] of [
 const denial =
   /^(?:ne|nikoli|nikoliv|není|nejsou|nelze|ne(?:plat|vzt|bud|můž|zís|sm[íě])\p{L}*|kromě|vyjma|výjimkou)$/u;
 const either = /^(?:nebo|anebo|či|buď)$/u;
-const ticket = /^(?:kód|kup[oó]n|voucher)\p{L}*$/u;
+const both = /^(?:a|i|také|zároveň|současně)$/u;
+const ticket = /^(?:(?:promo|slevo)?k[oó]d|code|kup[oó]n|voucher|poukaz|poukáz)\p{L}*$/u;
 const common = new Set("dph sms mms gb mb kb tb o2 czk kč jen jenom pouze a i".split(" "));
 const often = /^(?:(?:měsíčně|ročně|denně|týdně)|(?:měsíc|rok))$/u;
 
-const words = /\d+(?:[ \u00a0.]\d{3}(?!\d))*(?:,\d+)?(?![\p{L}\d])|[\p{L}\p{N}₂]+|%/gu;
+const words = /\d+(?:[ \u00a0.]\d{3}(?!\d))*(?:,\d+)?(?![\p{L}\d])|[\p{L}\p{N}₂]+|[,%]/uy;
+// A code is one identifier with every character, its order and its case. "NORD-21-76"
+// is not "NORD-76-21", "VLNA-29" is not "VLNA_29". So it is cut out whole, before the
+// sentence around it falls into words.
+const invisible = /[\u00ad\u200b-\u200d\u2060\ufeff]/gu;
+const run = /\S+/uy;
+const opening = /^[„“”"'‚‘’«»()[\]{}<>:=–—]+/u;
+const closing = /[.,;:!?„“”"'‚‘’«»()[\]{}<>]+$/u;
+const joint = /[\p{L}\p{N}]+(?:[-_./+&#*@=~][\p{L}\p{N}]+)+|[\p{L}\p{N}]*_[\p{L}\p{N}_]*/uy;
+// Cut short, hidden, or broken off at a hyphen: nobody knows which code it is.
+const unfinished = (raw, name) => /⟦|…|\.{3}/u.test(raw) || /^[-_/+]|[-_/+]$/u.test(name);
+const listing = /^["“”'’)]*(?:,|\s+(?:a|i|nebo|anebo|či)\s)/u;
+/** Outside the words "kód" or "kupón" only a spelling that no ordinary word has is a code. */
+function codeLike(raw, loud) {
+  const parts = raw.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  if (!/\p{L}/u.test(raw) || parts.some((p) => p.length > 1 && common.has(clean(p)))) return false;
+  return raw.includes("_") || /\d/u.test(raw) || (!loud && !/\p{Ll}/u.test(raw));
+}
+function tokensOf(text, loud, own) {
+  const tokens = [];
+  let coded = false, // behind "kód": the next run is the code
+    passed = false; // … and only little words stood between
+  for (let at = 0; at < text.length; ) {
+    if (/\s/u.test(text[at])) {
+      at++;
+      continue;
+    }
+    if (coded) {
+      run.lastIndex = at;
+      const [whole] = run.exec(text);
+      const lead = opening.exec(whole)?.[0].length ?? 0;
+      if (lead === whole.length) {
+        at += lead;
+        continue;
+      }
+      const raw = whole.slice(lead);
+      const name = raw.replace(closing, "");
+      const word = clean(name);
+      const marked = /[\d⟦]/u.test(name) || (!loud && /\p{Lu}/u.test(name) && !/\p{Ll}/u.test(name));
+      const plain = filler.test(word) || direction.has(word) || either.test(word) || denial.test(word);
+      // "300 Kč" behind "kupón v hodnotě" is an amount.
+      const amount = /^\d[\d.,]*$/u.test(name) && /^[\s\d.,]*(?:kč|czk|%|€)/iu.test(text.slice(at + lead));
+      if (name && !amount && (marked || (!passed && !plain))) {
+        tokens.push({ raw: name, word: name, code: true, broken: unfinished(raw, name) });
+        at += lead + name.length;
+        // "kódem LETO a ZIMA", "LETO nebo ZIMA": the next one is a code too.
+        coded = passed = listing.test(text.slice(at));
+        continue;
+      }
+      if (!filler.test(word) && !either.test(word)) coded = false;
+      passed = true;
+    }
+    joint.lastIndex = at;
+    const compound = joint.exec(text)?.[0];
+    if (compound && codeLike(compound, loud) && !clean(compound).split(/[^\p{L}\p{N}]+/u).every((p) => own.has(p))) {
+      const broken = /^[-_/+]/u.test(text.slice(at + compound.length)) || unfinished("", compound);
+      tokens.push({ raw: compound, word: compound, code: true, broken });
+      at += compound.length;
+      continue;
+    }
+    words.lastIndex = at;
+    const raw = words.exec(text)?.[0];
+    if (!raw) {
+      at++;
+      continue;
+    }
+    const word = clean(raw);
+    tokens.push({ raw, word });
+    at += raw.length;
+    if (ticket.test(word)) {
+      coded = true;
+      passed = false;
+    }
+  }
+  return tokens;
+}
 function read(value, own) {
-  const text = undated(value).normalize("NFC");
+  const text = undated(value).normalize("NFC").replace(invisible, "").replace(/[\u2010\u2011]/gu, "-");
   const loud = !/\p{Ll}/u.test(text);
-  const tokens = [...text.matchAll(words)].map(([raw]) => ({ raw, word: clean(raw) }));
+  const tokens = tokensOf(text, loud, own);
   const found = [];
   let ordered = false,
-    spoken = null, // the last word that is no filler stands directly in front
-    coded = false;
-  tokens.forEach(({ raw, word }, i) => {
+    joined = false, // only "a" or a comma stands between this exact word and the last one
+    spoken = null; // the last word that is no filler stands directly in front
+  tokens.forEach(({ raw, word, code, broken }, i) => {
     const next = tokens[i + 1]?.word;
     const capital = !loud && /\p{Lu}/u.test(raw) && !/\p{Ll}/u.test(raw) && raw.length > 1;
-    const add = (kind, name) => {
-      found.push({ kind, word: name });
+    const add = (kind, name, form = kind) => {
+      found.push({ kind, word: name, form, joined });
+      joined = false;
       spoken = name;
     };
-    const wasCoded = coded;
-    coded = ticket.test(word);
-    if (coded) return add("word", word);
+    if (code) return add(broken ? "broken" : "exact", word, "code");
+    if (word === "," || both.test(word)) return void (joined = true);
+    if (word === "%") return;
+    if (ticket.test(word)) return add("word", word);
     const count = /^\d/u.test(word) && !/\p{L}/u.test(word) ? word.replace(/[ \u00a0.]/gu, "") : "";
     if (count || number(word) > 0) {
       // The price itself: "Jiskra 299 Kč měsíčně pouze pro studenty".
       const price =
         /^(?:kč|czk)$/u.test(next ?? "") && spoken === null && tokens[i - 1]?.word !== "při";
-      return price ? undefined : add("exact", count || String(number(word)));
+      return price ? undefined : add("exact", count || String(number(word)), "number");
     }
-    // A code is that code and no other, also a short one or one that is a usual word.
-    if (wasCoded && (capital || /\d/u.test(word) || (!filler.test(word) && !direction.has(word))))
-      return add("exact", word);
     if (/\d/u.test(word) && !common.has(word)) return add("exact", word);
-    if (either.test(word)) return ((ordered = true), add("exact", "nebo"));
-    if (denial.test(word)) return ((ordered = true), add("exact", "ne"));
+    if (either.test(word)) return ((ordered = true), add("exact", "nebo", "turn"));
+    if (denial.test(word)) return ((ordered = true), add("exact", "ne", "turn"));
     if (direction.has(word)) {
       // The tax is compared elsewhere.
       if (word === "bez" && next === "dph") return;
       ordered = true;
-      return add("exact", direction.get(word));
+      return add("exact", direction.get(word), "turn");
     }
     if (own.has(word)) return;
     if (capital && !common.has(word)) return add("exact", word);
@@ -85,12 +160,22 @@ function read(value, own) {
     if (filler.test(word) || common.has(word)) return;
     add("word", word);
   });
+  // Which of two amounts or codes belongs to which word is told only by their places.
+  // "300 Kč a 900 Kč" is one list and reads the same from both ends.
+  if (found.filter((w) => w.kind === "exact").length > 1) ordered = true;
+  for (let i = 0; i < found.length; i++) {
+    let end = i + 1;
+    while (end < found.length && found[end].joined && found[end].form === found[i].form && /^(?:code|number)$/u.test(found[i].form)) end++;
+    if (end - i > 1) found.splice(i, end - i, ...found.slice(i, end).sort((a, b) => (a.word < b.word ? -1 : 1)));
+    i = end - 1;
+  }
   return { found, ordered };
 }
 // "držitele" and "držitelům" are one word, "zaměstnance" and "zaměstnavatele" two.
 const ending =
   /^(?:[aeiouyáéíýěů]|ou|em|ém|ám|ům|ím|ým|ech|ách|ích|ých|am[i]|emi|ími|ými|ovi|ové|ho|ého|ího|ému|ímu|mi|ec|ce|ci|cem|ců|cům|cích)?$/u;
 function sameWord(a, b) {
+  if (a.kind === "broken" || b.kind === "broken") return false;
   if (a.word === b.word) return true;
   if (a.kind === "exact" || b.kind === "exact") return false;
   let n = 0;

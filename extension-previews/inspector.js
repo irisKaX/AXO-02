@@ -558,10 +558,12 @@ function withoutGifts(value2, price2) {
 var conjunctionEnd = / (?:a|ale|avšak|zatímco|přičemž|ovšem) $/u;
 function undated(value2) {
   const { text: text2, found } = calendarIn(value2);
-  let rest = text2;
+  if (!found.length) return String(value2 ?? "");
+  const kept = String(value2).normalize("NFC").replace(/\s+/gu, " ").trim();
+  let rest = kept.length === text2.length ? kept : text2;
   for (const f of found.toReversed())
     if (f.start || f.end) rest = rest.slice(0, f.index) + " " + rest.slice(f.index + f.length);
-  return found.length ? rest : String(value2 ?? "");
+  return rest;
 }
 
 // src/analyzer/applicability.js
@@ -1508,7 +1510,7 @@ function visibility(row, width, panels) {
 }
 
 // src/analyzer/report.js
-var ANALYZER_VERSION = "1.4.5";
+var ANALYZER_VERSION = "1.4.6";
 var groups = [
   "meta",
   "headings",
@@ -4289,9 +4291,12 @@ var bought = new RegExp(
   "u"
 );
 var listed = /(?:^| )\d[\d .,]*(?:kč|czk|€|eur|,-)? ?(?:a|až|i|do|nebo|–|-|,) ?(?:za |nad |přes |pod |od |do )?$/u;
+var comma = /, ?(?:za |nad |přes |pod |od |do )?$/u;
+var continued = /^\d[\d .,]*(?:kč|czk|€|eur|,-)? ?(?:a|až|i|nebo|,) ?(?:za |nad |přes |pod |od |do )?\d/u;
 var ending = /\n|(?<!\d)[.](?=\s)|[;!?]/u;
-function measures(text2) {
+function measures(text2, rest = "") {
   let before2 = clean(text2.split(ending).at(-1));
+  if (comma.test(before2) && !continued.test(clean(rest.split(/\n/u)[0]))) return false;
   for (let last2 = null; last2 !== before2; ) {
     last2 = before2;
     before2 = before2.replace(listed, "").trim();
@@ -4301,16 +4306,16 @@ function measures(text2) {
 var amount2 = new RegExp("\\d[\\d \\u00a0.]*(?:,\\d+)?\\s*(?:kč|czk|€|eur(?!\\p{L}))", "giu");
 function onlyMeasures(text2) {
   const found = [...text2.matchAll(amount2)];
-  return found.length > 0 && found.every((m) => measures(text2.slice(0, m.index)));
+  return found.length > 0 && found.every((m) => measures(text2.slice(0, m.index), text2.slice(m.index)));
 }
 function measuresCondition(ctx, row) {
-  if (row.offer.boxId || row.table || row.offer.role !== "unknown") return false;
+  if (row.table) return false;
   let node2 = row.nodeId;
   for (let depth = 0; node2 && depth < 4; depth++) {
     for (const text2 of ctx.byNode.get(node2) ?? []) {
       if (typeof text2.value !== "string" || text2.value.length > 400) continue;
       const ref = text2.priceRefs?.find((r) => r?.sourceId === row.occurrenceId);
-      if (Number.isInteger(ref?.offset) && measures(text2.value.slice(0, ref.offset))) return true;
+      if (Number.isInteger(ref?.offset) && measures(text2.value.slice(0, ref.offset), text2.value.slice(ref.offset))) return true;
     }
     if (node2 === row.offer.cardId) break;
     node2 = ctx.raw.nodes[node2]?.parentId;
@@ -4328,8 +4333,14 @@ var orderOf = (id) => Number(/-n(\d+)$/u.exec(id ?? "")?.[1] ?? NaN);
 var lettered = (text2) => new RegExp("\\p{L}", "u").test(text2);
 var seam = new RegExp("(?<=(?:Kč|CZK|€|DPH|měsíčně|ročně|měsíc|rok|\\b20\\d\\d|[.:;?!)]))(?=\\p{Lu})", "gu");
 var ends = new RegExp("\\n|(?<=[:?!])\\s+(?=\\p{Lu})|(?<!(?:^|\\D)\\d{1,2}\\.)(?<=\\.)\\s+(?=\\p{Lu})", "gu");
+var coupon = new RegExp(`(?<!\\p{L})(?:(?:promo|slevo)?k[oó]d|code|kup[oó]n|voucher|poukaz|poukáz)\\p{L}*[\\s:=„“"'(–-]+(\\S+)`, "giu");
+function inCode(text2) {
+  const spans = [...text2.matchAll(coupon)].map((m) => [m.index + m[0].length - m[1].length, m.index + m[0].length]);
+  return (at) => spans.some(([a, b]) => at > a && at < b) && !new RegExp("^\\p{Lu}\\p{Ll}", "u").test(text2.slice(at));
+}
 function linesOf(text2) {
-  const cuts = [...text2.matchAll(ends), ...text2.matchAll(seam)].map((m) => [m.index, m.index + m[0].length]).sort((a, b) => a[0] - b[0]);
+  const coded = inCode(text2);
+  const cuts = [...text2.matchAll(ends), ...[...text2.matchAll(seam)].filter((m) => !coded(m.index))].map((m) => [m.index, m.index + m[0].length]).sort((a, b) => a[0] - b[0]);
   const found = [];
   let from = 0;
   for (const [a, b] of [...cuts, [text2.length, text2.length]]) {
@@ -4545,40 +4556,108 @@ for (const [form, word] of [
   direction.set(form, word);
 var denial = new RegExp("^(?:ne|nikoli|nikoliv|není|nejsou|nelze|ne(?:plat|vzt|bud|můž|zís|sm[íě])\\p{L}*|kromě|vyjma|výjimkou)$", "u");
 var either = /^(?:nebo|anebo|či|buď)$/u;
-var ticket = new RegExp("^(?:kód|kup[oó]n|voucher)\\p{L}*$", "u");
+var both = /^(?:a|i|také|zároveň|současně)$/u;
+var ticket = new RegExp("^(?:(?:promo|slevo)?k[oó]d|code|kup[oó]n|voucher|poukaz|poukáz)\\p{L}*$", "u");
 var common = new Set("dph sms mms gb mb kb tb o2 czk kč jen jenom pouze a i".split(" "));
 var often = /^(?:(?:měsíčně|ročně|denně|týdně)|(?:měsíc|rok))$/u;
-var words2 = /\d+(?:[ \u00a0.]\d{3}(?!\d))*(?:,\d+)?(?![\p{L}\d])|[\p{L}\p{N}₂]+|%/gu;
+var words2 = /\d+(?:[ \u00a0.]\d{3}(?!\d))*(?:,\d+)?(?![\p{L}\d])|[\p{L}\p{N}₂]+|[,%]/uy;
+var invisible = /[\u00ad\u200b-\u200d\u2060\ufeff]/gu;
+var run = /\S+/uy;
+var opening = /^[„“”"'‚‘’«»()[\]{}<>:=–—]+/u;
+var closing = /[.,;:!?„“”"'‚‘’«»()[\]{}<>]+$/u;
+var joint2 = /[\p{L}\p{N}]+(?:[-_./+&#*@=~][\p{L}\p{N}]+)+|[\p{L}\p{N}]*_[\p{L}\p{N}_]*/uy;
+var unfinished = (raw, name) => /⟦|…|\.{3}/u.test(raw) || /^[-_/+]|[-_/+]$/u.test(name);
+var listing = /^["“”'’)]*(?:,|\s+(?:a|i|nebo|anebo|či)\s)/u;
+function codeLike(raw, loud) {
+  const parts = raw.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  if (!new RegExp("\\p{L}", "u").test(raw) || parts.some((p) => p.length > 1 && common.has(clean(p)))) return false;
+  return raw.includes("_") || /\d/u.test(raw) || !loud && !new RegExp("\\p{Ll}", "u").test(raw);
+}
+function tokensOf(text2, loud, own) {
+  const tokens3 = [];
+  let coded = false, passed = false;
+  for (let at = 0; at < text2.length; ) {
+    if (/\s/u.test(text2[at])) {
+      at++;
+      continue;
+    }
+    if (coded) {
+      run.lastIndex = at;
+      const [whole] = run.exec(text2);
+      const lead2 = opening.exec(whole)?.[0].length ?? 0;
+      if (lead2 === whole.length) {
+        at += lead2;
+        continue;
+      }
+      const raw2 = whole.slice(lead2);
+      const name = raw2.replace(closing, "");
+      const word2 = clean(name);
+      const marked = /[\d⟦]/u.test(name) || !loud && new RegExp("\\p{Lu}", "u").test(name) && !new RegExp("\\p{Ll}", "u").test(name);
+      const plain3 = filler.test(word2) || direction.has(word2) || either.test(word2) || denial.test(word2);
+      const amount3 = /^\d[\d.,]*$/u.test(name) && /^[\s\d.,]*(?:kč|czk|%|€)/iu.test(text2.slice(at + lead2));
+      if (name && !amount3 && (marked || !passed && !plain3)) {
+        tokens3.push({ raw: name, word: name, code: true, broken: unfinished(raw2, name) });
+        at += lead2 + name.length;
+        coded = passed = listing.test(text2.slice(at));
+        continue;
+      }
+      if (!filler.test(word2) && !either.test(word2)) coded = false;
+      passed = true;
+    }
+    joint2.lastIndex = at;
+    const compound = joint2.exec(text2)?.[0];
+    if (compound && codeLike(compound, loud) && !clean(compound).split(/[^\p{L}\p{N}]+/u).every((p) => own.has(p))) {
+      const broken = /^[-_/+]/u.test(text2.slice(at + compound.length)) || unfinished("", compound);
+      tokens3.push({ raw: compound, word: compound, code: true, broken });
+      at += compound.length;
+      continue;
+    }
+    words2.lastIndex = at;
+    const raw = words2.exec(text2)?.[0];
+    if (!raw) {
+      at++;
+      continue;
+    }
+    const word = clean(raw);
+    tokens3.push({ raw, word });
+    at += raw.length;
+    if (ticket.test(word)) {
+      coded = true;
+      passed = false;
+    }
+  }
+  return tokens3;
+}
 function read2(value2, own) {
-  const text2 = undated(value2).normalize("NFC");
+  const text2 = undated(value2).normalize("NFC").replace(invisible, "").replace(/[\u2010\u2011]/gu, "-");
   const loud = !new RegExp("\\p{Ll}", "u").test(text2);
-  const tokens3 = [...text2.matchAll(words2)].map(([raw]) => ({ raw, word: clean(raw) }));
+  const tokens3 = tokensOf(text2, loud, own);
   const found = [];
-  let ordered = false, spoken = null, coded = false;
-  tokens3.forEach(({ raw, word }, i) => {
+  let ordered = false, joined2 = false, spoken = null;
+  tokens3.forEach(({ raw, word, code, broken }, i) => {
     const next = tokens3[i + 1]?.word;
     const capital = !loud && new RegExp("\\p{Lu}", "u").test(raw) && !new RegExp("\\p{Ll}", "u").test(raw) && raw.length > 1;
-    const add = (kind, name) => {
-      found.push({ kind, word: name });
+    const add = (kind, name, form = kind) => {
+      found.push({ kind, word: name, form, joined: joined2 });
+      joined2 = false;
       spoken = name;
     };
-    const wasCoded = coded;
-    coded = ticket.test(word);
-    if (coded) return add("word", word);
+    if (code) return add(broken ? "broken" : "exact", word, "code");
+    if (word === "," || both.test(word)) return void (joined2 = true);
+    if (word === "%") return;
+    if (ticket.test(word)) return add("word", word);
     const count2 = /^\d/u.test(word) && !new RegExp("\\p{L}", "u").test(word) ? word.replace(/[ \u00a0.]/gu, "") : "";
     if (count2 || number(word) > 0) {
       const price2 = /^(?:kč|czk)$/u.test(next ?? "") && spoken === null && tokens3[i - 1]?.word !== "při";
-      return price2 ? void 0 : add("exact", count2 || String(number(word)));
+      return price2 ? void 0 : add("exact", count2 || String(number(word)), "number");
     }
-    if (wasCoded && (capital || /\d/u.test(word) || !filler.test(word) && !direction.has(word)))
-      return add("exact", word);
     if (/\d/u.test(word) && !common.has(word)) return add("exact", word);
-    if (either.test(word)) return ordered = true, add("exact", "nebo");
-    if (denial.test(word)) return ordered = true, add("exact", "ne");
+    if (either.test(word)) return ordered = true, add("exact", "nebo", "turn");
+    if (denial.test(word)) return ordered = true, add("exact", "ne", "turn");
     if (direction.has(word)) {
       if (word === "bez" && next === "dph") return;
       ordered = true;
-      return add("exact", direction.get(word));
+      return add("exact", direction.get(word), "turn");
     }
     if (own.has(word)) return;
     if (capital && !common.has(word)) return add("exact", word);
@@ -4586,10 +4665,18 @@ function read2(value2, own) {
     if (filler.test(word) || common.has(word)) return;
     add("word", word);
   });
+  if (found.filter((w) => w.kind === "exact").length > 1) ordered = true;
+  for (let i = 0; i < found.length; i++) {
+    let end2 = i + 1;
+    while (end2 < found.length && found[end2].joined && found[end2].form === found[i].form && /^(?:code|number)$/u.test(found[i].form)) end2++;
+    if (end2 - i > 1) found.splice(i, end2 - i, ...found.slice(i, end2).sort((a, b) => a.word < b.word ? -1 : 1));
+    i = end2 - 1;
+  }
   return { found, ordered };
 }
 var ending2 = /^(?:[aeiouyáéíýěů]|ou|em|ém|ám|ům|ím|ým|ech|ách|ích|ých|am[i]|emi|ími|ými|ovi|ové|ho|ého|ího|ému|ímu|mi|ec|ce|ci|cem|ců|cům|cích)?$/u;
 function sameWord2(a, b) {
+  if (a.kind === "broken" || b.kind === "broken") return false;
   if (a.word === b.word) return true;
   if (a.kind === "exact" || b.kind === "exact") return false;
   let n = 0;
@@ -4911,8 +4998,9 @@ function unsafePriceContext(ctx, row, texts) {
 var besideOld = /* @__PURE__ */ new Set(["emphasis-with-old-price", "beside-old-price"]);
 var rate = (row) => /^\//u.test(row.offer.period ?? "");
 function incidental(ctx, row, nearby, boxed) {
-  if (!boxed || row.offer.boxId || row.tableAxis || row.offer.role !== "unknown") return false;
+  if (!boxed || row.tableAxis) return false;
   if (measuresCondition(ctx, row)) return true;
+  if (row.offer.boxId || row.offer.role !== "unknown") return false;
   const words4 = nearby.filter((t) => ctx.visibility(t) === "eligible" && t.priceRefs.length === 1).map((t) => clean2(t.value).replace(clean2(row.raw), " "));
   return words4.some((text2) => new RegExp("\\p{L}{2,}", "u").test(text2)) && !words4.some((text2) => new RegExp("(?:^|[^\\p{L}])(?:cen[auy]|samostatně|spolu)(?!\\p{L})", "u").test(text2));
 }
@@ -5818,8 +5906,8 @@ function subtitles(ctx, card2) {
     (r) => parent && r.nodeId !== card2.headingId && ctx.raw.nodes[r.nodeId]?.parentId === parent && r.aggregates?.length && !r.priceRefs?.length && ctx.visibility(r) === "eligible"
   );
   if (lines.length !== 1 || lines[0].aggregates.length !== 1) return [];
-  const opening = rows.find((r) => r.occurrenceId === lines[0].aggregates[0]);
-  return opening && ["strong", "b", "a"].includes(ctx.raw.nodes[opening.nodeId]?.tag) && clean(lines[0].value).startsWith(clean(opening.value)) ? [opening] : [];
+  const opening2 = rows.find((r) => r.occurrenceId === lines[0].aggregates[0]);
+  return opening2 && ["strong", "b", "a"].includes(ctx.raw.nodes[opening2.nodeId]?.tag) && clean(lines[0].value).startsWith(clean(opening2.value)) ? [opening2] : [];
 }
 function compareProducts(ctx, entities) {
   const byId = new Map(entities.map((e) => [e.id, e]));
@@ -6492,13 +6580,13 @@ function observePrices(ctx) {
     const block = offer.block;
     const carded = !!offer.cardId && offer.nameStatus === "known" && !!offer.headingId;
     const words4 = wording(ctx, row, table ? row.table.cellId : offer.cardId ?? block?.id);
-    const { role: told, from, others } = describe(ctx, row, words4, table);
+    const { role: told2, from, others } = describe(ctx, row, words4, table);
     const limits = limitsOf(ctx, row, words4, table);
-    const selling = ["current", "promotional", "mention"].includes(told);
+    const selling = ["current", "promotional", "mention"].includes(told2);
     const time = phase(ctx, limits);
     const spoken = selling && (time === "future" || time === "uncertain" && limits.from) ? "following" : (
       // "317 Kč do 1. 1. 2026" says itself that it is over.
-      selling && time === "past" ? "previous" : told
+      selling && time === "past" ? "previous" : told2
     );
     const tag = !lettered2(words4.before) && new RegExp("^\\/\\s*\\p{L}", "u").test(words4.after);
     const said3 = spoken === "mention" && carded && tag ? "current" : spoken;
@@ -6510,8 +6598,8 @@ function observePrices(ctx) {
     const label = variant.state === "present" && variant.text !== "bez DPH" ? null : labelOf(ctx, words4);
     const pays = unitOf(
       `${words4.before} # ${words4.after}`.replace(" # ", " "),
-      told === "usage" ? table?.product : null,
-      ...told === "usage" ? [] : licensed(row.offer.label, table?.variant, offer.name)
+      told2 === "usage" ? table?.product : null,
+      ...told2 === "usage" ? [] : licensed(row.offer.label, table?.variant, offer.name)
     );
     const kind = table ? "table" : carded ? "card" : block || byPage ? "block" : "text";
     const title = headline(ctx, row, carded ? offer.headingId : block?.headingId);
@@ -7374,13 +7462,13 @@ function compareMetadata(ctx, cards) {
 // src/analyzer/index.js
 function analyze(request) {
   try {
-    return run(request);
+    return run2(request);
   } finally {
     forgetText();
     forgetDates(null);
   }
 }
-function run(request) {
+function run2(request) {
   const ctx = context(request);
   if (!ctx.raw) return ctx.report;
   forgetDates();
@@ -8074,7 +8162,7 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
       if (seen.status >= 400) throw new Stop("HTTP_ERROR");
       await nap(300);
       let world, inWorld;
-      const run2 = async (body, ...values) => {
+      const run3 = async (body, ...values) => {
         if (world !== seen.loader) {
           ({ executionContextId: inWorld } = await send("Page.createIsolatedWorld", { frameId: seen.frame, worldName: "axo-previews" }));
           world = seen.loader;
@@ -8083,7 +8171,7 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
         if (exceptionDetails) throw new Stop("CAPTURE_FAILED", "evaluate");
         return result.value;
       };
-      if (!/html/.test(await run2(() => document.contentType))) throw new Stop("NOT_HTML");
+      if (!/html/.test(await run3(() => document.contentType))) throw new Stop("NOT_HTML");
       seen.fixed = true;
       const most = Math.floor(Math.min(limits.maxHeight, limits.maxPixels / width));
       const until3 = Date.now() + limits.scrollMs;
@@ -8096,10 +8184,10 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
           });
           return [drawn2, Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0)];
         };
-        let [drawn, tall] = await run2(move, top);
+        let [drawn, tall] = await run3(move, top);
         if (!drawn) {
           await send("Page.captureScreenshot", { format: "jpeg", quality: 1 });
-          [, tall] = await run2(move, top);
+          [, tall] = await run3(move, top);
         }
         return tall;
       };
@@ -8122,8 +8210,8 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
       const reached = Math.min(full, y + height);
       const endless = late || full >= most && full > first * 1.5;
       step2("settling", 0.6);
-      await run2(() => Promise.race([document.fonts?.ready.then(() => 1), new Promise((r) => setTimeout(r, 3e3))]));
-      const absent = () => run2((bottom2) => {
+      await run3(() => Promise.race([document.fonts?.ready.then(() => 1), new Promise((r) => setTimeout(r, 3e3))]));
+      const absent = () => run3((bottom2) => {
         const list2 = [...document.images].filter((i) => {
           const { top, left, right, width: width2 } = i.getBoundingClientRect();
           return !i.complete && width2 && right > 0 && left < innerWidth && top + scrollY < bottom2 && i.checkVisibility({ visibilityProperty: true, opacityProperty: true });
@@ -8140,7 +8228,7 @@ function createPreviews({ chrome, source, allowed, seal: seal2, changed, limits:
       if (missing) limit2("IMAGES_NOT_LOADED");
       await goTo(0);
       await nap(350);
-      const look = () => run2(() => {
+      const look = () => run3(() => {
         const e = document.documentElement;
         return {
           innerWidth,
@@ -8843,7 +8931,7 @@ function publicStatement(text2) {
   }
   return true;
 }
-function unfinished(text2) {
+function unfinished2(text2) {
   const all = tokens2(text2);
   const last2 = all.at(-1);
   return !last2 || filler2.test(fold(last2.word)) || preposition.test(fold(last2.word)) || /^(?:jako|as)$/i.test(last2.word);
@@ -9299,7 +9387,7 @@ function labelSpans(text2, remember2, mode2 = "string") {
       if (!value2.trim() || value2.includes(marker)) continue;
       if (publicStatement2(value2)) {
         const below2 = rest.slice(length).match(/^\s*\n\s*([^\n<>]*)/);
-        if (below2 && (mode2 !== "layout" || unfinished(value2)) && bareValue(below2[1]) && !quantity.test(below2[1]))
+        if (below2 && (mode2 !== "layout" || unfinished2(value2)) && bareValue(below2[1]) && !quantity.test(below2[1]))
           hide(at + length + below2[0].length - below2[1].length, at + length + below2[0].length, label.name);
         continue;
       }
@@ -9692,6 +9780,27 @@ function supportedPage(address) {
 }
 var tabFromAddress = (hash = globalThis.location?.hash ?? "") => /^#\d+$/.test(hash) ? Number(hash.slice(1)) : null;
 var seal = (address) => privacy().seal({ blocks: [], meta: [], links: [{ raw: address, url: address }] }).links[0].url;
+var withoutQuery = (address) => {
+  try {
+    const u = new URL(address);
+    return u.origin + u.pathname;
+  } catch {
+    return "";
+  }
+};
+var opaqueWord = (word) => word.includes("_") || new RegExp("\\p{L}[^\\s]*[,;]\\S", "u").test(word) || secretValue(word) && !new RegExp("^\\d+\\p{L}{1,4}(?:\\/\\p{L}{1,4})?$", "u").test(word);
+var told = new RegExp("(?<!\\p{L})(?:hesl\\p{L}*|passw\\p{L}*|passcode|pin\\p{L}{0,2}|puk|token\\p{L}*|k[oó]d\\p{L}{0,3}|code)(?!\\p{L})(?:\\s*[:=–-]|\\s+(?:je|zní|is)(?!\\p{L})|\\D{0,20}\\d)", "iu");
+function publicTab({ url: url2 = "", title = "" } = {}) {
+  const shown = { url: seal(withoutQuery(url2)), title: null };
+  const text2 = title.replace(/\s+/gu, " ").trim();
+  const address = url2.replace(/^https?:\/\//i, "");
+  const host = address.split(/[/?#]/)[0];
+  if (!text2 || /^[a-z][a-z\d+.-]*:\/\//i.test(text2) || host && text2.toLowerCase().startsWith(host.toLowerCase()) && /^[/?#:]|^$/.test(text2.slice(host.length))) return shown;
+  const safe = privacy().seal({ blocks: [], meta: [{ key: "title", value: text2 }], links: [] }).meta[0].value;
+  const words4 = text2.split(" ").map((w) => w.replace(/^[^\p{L}\p{N}_]+|[^\p{L}\p{N}_]+$/gu, ""));
+  if (safe === text2 && !told.test(text2) && !words4.some(opaqueWord)) shown.title = text2;
+  return shown;
+}
 var bare3 = (address) => address.split("#")[0];
 var WITHOUT_COOKIES = { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" };
 var momentsOf = (report, data) => [report.scope?.nextMoment, ...robotsMoments(data)];
@@ -9716,8 +9825,9 @@ function createInspector({
   limits: { collectMs = 3e4, answerMs = 2e3, pollMs = 1e3, extraMs = 8e3, previews: previewLimits } = {}
 } = {}) {
   const listeners = /* @__PURE__ */ new Set();
-  let run2 = 0, sequence = 0, stopped = false, port = null, waiting = 0, beat = 0, question = 0, alarm = 0;
+  let run3 = 0, sequence = 0, stopped = false, port = null, waiting = 0, beat = 0, question = 0, alarm = 0;
   let asking = [], heard = 0;
+  let needed = 0;
   function answered(id = question) {
     heard = Math.max(heard, id);
     const ready = asking.filter(([n]) => n <= id);
@@ -9738,7 +9848,7 @@ function createInspector({
   function publish(next) {
     if (stopped) return;
     last2 = next;
-    state = makeState({ ...next, previews: previews.get(), requestId: run2, sequence: ++sequence });
+    state = makeState({ ...next, previews: previews.get(), requestId: run3, sequence: ++sequence });
     for (const listener of [...listeners])
       try {
         listener(state);
@@ -9786,7 +9896,7 @@ function createInspector({
   function gone(reason) {
     const source = held?.source ?? state.source;
     if (state.status === "unavailable" && state.reason.code === reason) return;
-    run2++;
+    run3++;
     close();
     previews.discard();
     held = null;
@@ -9811,7 +9921,8 @@ function createInspector({
       ...chromeDocumentId ? { documentId: chromeDocumentId } : { frameId: 0 }
     });
     own.onMessage.addListener((message) => {
-      if (own !== port || mine !== run2) return;
+      if (own !== port || mine !== run3) return;
+      if (message.type === "same" && message.id < needed) return answered(message.id);
       clearTimeout(waiting);
       if (message.type === "same") {
         confirm();
@@ -9837,7 +9948,7 @@ function createInspector({
     });
     own.onDisconnect.addListener(() => {
       void chrome.runtime.lastError;
-      if (own !== port || mine !== run2) return;
+      if (own !== port || mine !== run3) return;
       port = null;
       lost(mine, true);
     });
@@ -9862,11 +9973,11 @@ function createInspector({
   async function lost(mine, disconnected = false) {
     clearTimeout(waiting);
     const tab = await chrome.tabs.get(tabId).catch(() => null);
-    if (mine !== run2 || !held) return;
+    if (mine !== run3 || !held) return;
     if (!tab) return gone("TAB_CLOSED");
     if (tab.discarded) return gone("TAB_DISCARDED");
     const alive = await sameDocument();
-    if (mine !== run2 || !held) return;
+    if (mine !== run3 || !held) return;
     if (alive === false || alive === null && disconnected)
       return outdate("DOCUMENT_REPLACED", [], false);
     if (held.status === "stale") return;
@@ -9892,8 +10003,8 @@ function createInspector({
   }
   async function refresh() {
     if (stopped) return;
-    const mine = ++run2;
-    const current = () => mine === run2 && !stopped;
+    const mine = ++run3;
+    const current = () => mine === run3 && !stopped;
     close();
     previews.discard();
     const before2 = held?.source ?? state.source;
@@ -9982,15 +10093,15 @@ function createInspector({
   async function measureFiles(mine) {
     const own = ++measuring;
     const rows = await inDocument(held.identity.chromeDocumentId, (wanted) => globalThis.__axoSignals1.measure(wanted), [wantedFiles(held.data)]).catch(() => null);
-    if (mine !== run2 || own !== measuring || !held?.data || stopped) return;
+    if (mine !== run3 || own !== measuring || !held?.data || stopped) return;
     held = { ...held, data: withFiles(held.data, Array.isArray(rows) ? rows : null) };
     publish(held);
   }
   async function checkHeaders() {
     if (!state.can.checkHeaders || !held?.data || overdue()) return;
-    const mine = run2;
+    const mine = run3;
     const set = (headers) => {
-      if (mine !== run2 || !held?.data || stopped) return;
+      if (mine !== run3 || !held?.data || stopped) return;
       const data = withHeaders(held.data, headers);
       held = { ...held, data, until: Math.min(held.until, firstOf(robotsMoments(data))) };
       publish(held);
@@ -10027,9 +10138,10 @@ function createInspector({
   function look() {
     if (stopped || !held || overdue()) return;
     if (port) ask({ type: "check" });
-    else return lost(run2);
+    else return lost(run3);
   }
   async function checkFreshness() {
+    if (port) needed = question + 1;
     await look();
     if (port && held && held.status !== "stale") await answer2();
     if (held && state.freshness.checkedAt !== held.freshness.checkedAt) publish(held);
@@ -10043,15 +10155,15 @@ function createInspector({
     look();
   };
   const revoked = async () => {
-    const mine = run2;
-    if (!held || await sameDocument() !== null || mine !== run2) return;
+    const mine = run3;
+    if (!held || await sameDocument() !== null || mine !== run3) return;
     close();
     doubt("PERMISSION_LOST");
   };
   const seen = () => {
     if (globalThis.document?.visibilityState !== "visible") return;
-    const { checkedAt, state: known5 } = held?.freshness ?? {};
-    if (known5 === "current" && Date.now() - Date.parse(checkedAt) > 3 * pollMs) doubt("CHECKING");
+    if (port) needed = question + 1;
+    if (held?.freshness.state === "current") doubt("CHECKING");
     look();
   };
   const asked = (message, sender) => {
@@ -10092,7 +10204,7 @@ function createInspector({
     capture: (names2) => previews.capture(names2),
     cancelCapture: () => previews.cancel(),
     stop() {
-      run2++;
+      run3++;
       previews.discard();
       stopped = true;
       bind(false);
@@ -10110,6 +10222,7 @@ export {
   STATUSES,
   createInspector,
   formatBytes,
+  publicTab,
   supportedPage,
   tabFromAddress
 };

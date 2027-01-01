@@ -2,17 +2,17 @@
 // person asks for. One page belongs to one source tab, "index.html#<tab>" (worker.js).
 import { createInspector, tabFromAddress } from "./inspector.js";
 import { $, at, dots, h, notify } from "./dom.js";
-import { createPicker, goTo, panelOf, tabInfo } from "./source.js";
+import { createPicker, goTo, panelOf, tabInfo, titleOf } from "./source.js";
 import { accepts, present, searchNote, unanswered } from "./state.js";
 import { renderDetail, renderIntro, renderOverview } from "./overview.js";
 
 const CHECKING_SHOWN_AFTER = 500;
-const ANSWER_EXPECTED_IN = 100;
 let session = null;
 let screen = "home";
 let detail = null;
 let slow = 0;
 let drawn = "";
+let resume = false;
 
 // ---------------------------------------------------------------- one source tab
 /** Everything about one tab in one object. An answer for a former one finds nobody here. */
@@ -38,16 +38,26 @@ function bind(tabId) {
 }
 /**
  * The core asks the page about once a second. Before a result is read, it is asked right now.
- * A living page answers in a few milliseconds. Until a slower one does, no verdict is shown.
+ * All verdicts leave at once, in the same step that uncovers the result, and come back only with
+ * the answer to this very question. A living page answers in a few milliseconds.
  */
+function withhold() {
+  session.verified = (session.verified ?? 0) + 1;
+  session.waiting = true;
+  draw();
+  return session.verified;
+}
 async function verify() {
   const mine = session;
-  const asked = (mine.verified = (mine.verified ?? 0) + 1);
-  const late = setTimeout(() => session === mine && ((mine.waiting = true), draw()), ANSWER_EXPECTED_IN);
+  const asked = withhold();
+  clearTimeout(mine.late);
+  mine.late = setTimeout(() => session === mine && mine.waiting && ((mine.slow = true), draw()), CHECKING_SHOWN_AFTER);
   await mine.inspector.checkFreshness().catch(() => {});
-  clearTimeout(late);
-  if (session !== mine || asked !== mine.verified || !mine.waiting) return;
+  // Somebody left again or asked once more: only the last question counts.
+  if (session !== mine || asked !== mine.verified) return;
+  clearTimeout(mine.late);
   mine.waiting = false;
+  if (mine.state.freshness.reason !== "CHECKING") mine.slow = false;
   draw();
 }
 /** Asks Chrome what the tab shows now. */
@@ -97,7 +107,8 @@ async function choose(tabId) {
 function draw() {
   const view = viewNow();
   const { state, tab } = session;
-  const source = view.data ? state.source : tab;
+  // The title of a result has gone through the rules of the snapshot. Here it may say no more than before it.
+  const source = view.data ? { ...state.source, title: titleOf(state.source) } : tab;
   const title = source.title || { checking: "Zjišťuji stránku", none: "Vyber stránku", closed: "Karta je zavřená", locked: "Karta bez přístupu", asleep: "Karta je uspaná", unsupported: "Jiná stránka" }[tab.state] || "Stránka bez názvu";
   const address = source.url ?? { locked: "Klikni v ní na ikonu AXO", unsupported: "AXO skenuje www.o2.cz", none: "Otevři stránku na www.o2.cz" }[tab.state] ?? "";
   $("source-title").textContent = title;
@@ -113,7 +124,7 @@ function draw() {
   document.title = source.title ? `${source.title} – AXO` : "AXO";
 
   drawCard(view);
-  Object.assign($("board").dataset, { phase: view.phase, status: state.status, display: state.display, request: state.requestId });
+  Object.assign($("board").dataset, { phase: view.phase, status: state.status, display: view.phase === "checking" && state.display === "current" ? "unconfirmed" : state.display, request: state.requestId });
   drawPane(view);
 }
 
@@ -128,6 +139,8 @@ function drawCard(view) {
     : view.title + ".";
   if (text.textContent !== words) text.textContent = words;
   const busy = view.phase === "busy";
+  // A button that is switched off loses the keyboard. It gets it back, unless the person went on.
+  if (busy && document.activeElement === button) resume = true;
   const label = busy ? "Skenuji" : view.action?.label ?? "Skenovat";
   button.disabled = busy || session.tab.state === "checking" && idle;
   button.setAttribute("aria-busy", String(busy));
@@ -136,7 +149,12 @@ function drawCard(view) {
     button.dataset.label = label;
     button.replaceChildren(label, ...(busy ? [dots()] : []));
   }
+  if (resume && !button.disabled) {
+    resume = false;
+    if (screen === "home" && document.activeElement === document.body) button.focus({ preventScroll: true });
+  }
 }
+for (const sign of ["pointerdown", "keydown", "focusin"]) document.addEventListener(sign, () => (resume = false), true);
 
 function drawPane(view) {
   const { state } = session;
@@ -187,7 +205,8 @@ function show(next) {
   if (screen === next) return;
   screen = next;
   const inside = next === "inspector";
-  if (!inside) closeDetail(false);
+  if (inside) verify();
+  else closeDetail(false);
   $("board").dataset.view = next;
   $("home").hidden = $("modules").hidden = inside;
   $("work").hidden = !inside;
@@ -196,7 +215,6 @@ function show(next) {
   for (const item of document.querySelectorAll(".nav-item[data-view-to]"))
     if (item.dataset.viewTo === next) item.setAttribute("aria-current", "page");
     else item.removeAttribute("aria-current");
-  if (inside) verify();
   if (inside) $("overview-title")?.focus({ preventScroll: true });
   else $("scan-action").focus({ preventScroll: true });
 }
@@ -278,7 +296,13 @@ chrome.tabs.onRemoved.addListener((id) => id === session.tabId && look());
 chrome.runtime.onMessage.addListener((message, sender) => {
   if (sender.id === chrome.runtime.id && message?.type === "axo-open" && message.tabId === session.tabId) look();
 });
-document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && (time(), look()));
+// The verdicts leave already on the way out, so the first picture on return has none.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return void withhold();
+  time();
+  look();
+  verify();
+});
 addEventListener("hashchange", () => tabFromAddress() !== session.tabId && bind(tabFromAddress()));
 
 time();

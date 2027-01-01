@@ -9,7 +9,7 @@ const args = process.argv.slice(2), take = (name) => { const i = args.indexOf("-
 const from = take("from"), browser = take("browser"), out = take("out");
 const WINDOW = 10000;
 const measure = async (url) => {
-  const c = await launch({ from, browser });
+  const c = await launch({ live: true, from, browser });
   try {
     const tab = await c.context.newPage();
     await tab.goto(url, { waitUntil: "load", timeout: 60000 });

@@ -161,10 +161,12 @@ function htmlLabel(ctx, row, key, read) {
   const ev = [ctx.evidence("priceSources", row, { field, excerpt: text })];
   if (!text) return value(node ? "empty" : "absent", ev);
   if (ctx.masked(text)) return value("masked", ev, text);
+  // Two paragraphs of a label come glued together, the text of the page keeps them apart.
+  const solid = (t) => fold(t).replaceAll(" ", "");
   const source = (ctx.byNode.get(node) ?? []).find(
     (r) =>
       typeof r.value === "string" &&
-      fold(r.value) === fold(text) &&
+      solid(r.value) === solid(text) &&
       (!r.areas?.priceBox || r.areas.priceBox === row.offer.boxId) &&
       (!r.areas?.product || r.areas.product === row.offer.cardId) &&
       /^(visible|additionalTexts):/.test(r.occurrenceId) &&
@@ -177,7 +179,7 @@ function htmlLabel(ctx, row, key, read) {
       excerpt: source.value,
     }),
   );
-  const normalized = read(fold(text));
+  const normalized = read(fold(source.value));
   return normalized && normalized !== conflict
     ? value("present", ev, text, normalized)
     : value("ambiguous", ev, text);
@@ -254,8 +256,9 @@ const rate = (row) => /^\//u.test(row.offer.period ?? "");
 // Amounts inside a sentence of the card ("SMS za 2 Kč") when the card has
 // a price box of its own.
 function incidental(ctx, row, nearby, boxed) {
-  if (!boxed || row.offer.boxId || row.tableAxis || row.offer.role !== "unknown") return false;
+  if (!boxed || row.tableAxis) return false;
   if (measuresCondition(ctx, row)) return true;
+  if (row.offer.boxId || row.offer.role !== "unknown") return false;
   const words = nearby
     .filter((t) => ctx.visibility(t) === "eligible" && t.priceRefs.length === 1)
     .map((t) => clean(t.value).replace(clean(row.raw), " "));
