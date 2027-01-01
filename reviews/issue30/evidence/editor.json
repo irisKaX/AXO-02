@@ -1,0 +1,774 @@
+{
+  "sha": "58ed3484c10d306e0add9a33baffabc7bda888d4f0ac099987f206f16c36012a",
+  "chrome": "159.0.8154.112",
+  "width": 1366,
+  "height": 768,
+  "headless": false,
+  "fixture": true,
+  "manifest": "1.5.0-test.1",
+  "granted": {
+    "origins": [],
+    "permissions": [
+      "activeTab",
+      "scripting"
+    ]
+  },
+  "clicks": [
+    [
+      1,
+      1921
+    ],
+    [
+      1,
+      921
+    ],
+    [
+      1,
+      1172
+    ],
+    [
+      1,
+      1011
+    ],
+    [
+      1,
+      1043
+    ],
+    [
+      1,
+      1230
+    ],
+    [
+      1,
+      814
+    ],
+    [
+      1,
+      1200
+    ],
+    [
+      1,
+      641
+    ],
+    [
+      1,
+      699
+    ]
+  ],
+  "requestsFromPanel": 0,
+  "errors": 0,
+  "trials": [
+    {
+      "id": "seven",
+      "first": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "article": "Sada M\n533 Kč / měsíc\n\nsamostatně s DPH",
+      "tabToScan": 19,
+      "scanMs": 4613,
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "tabToShow": 33,
+      "card": "Ceny a nabídky Správnost žádné z nalezených cen není ověřená. 7 Nalezené ceny 0 Možné rozpory 7 Bez závěru",
+      "caption": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 1. 1. 2027 14:39",
+      "time": "2027-01-01T13:39:17.609Z",
+      "tabToDetail": 7,
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 14:39 (14:39:17) Správnost žádné z nalezených cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Sada M 533 Kč / měsíc · Bez závěru Strukturovaná data stránky neobsahují žádnou nabídku s cenou. Text na stránce 533 Kč Varianta samostatně s DPH Zdroj 533 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně Sada N 544 Kč / měsíc · Bez závěru Sada P 555 Kč / měsíc · Bez závěru Sada Q 566 Kč / měsíc · Bez závěru Sada R 577 Kč / měsíc · Bez závěru Sada S 588 Kč / měsíc · Bez závěru Sada T 599 Kč / měsíc · Bez závěru",
+      "folds": [
+        "533 Kč / měsíc · Bez závěru",
+        "544 Kč / měsíc · Bez závěru",
+        "555 Kč / měsíc · Bez závěru",
+        "566 Kč / měsíc · Bez závěru",
+        "577 Kč / měsíc · Bez závěru",
+        "588 Kč / měsíc · Bez závěru",
+        "599 Kč / měsíc · Bez závěru"
+      ],
+      "focal": "detail-title",
+      "tabToFold": 2,
+      "returnFocus": "card-prices",
+      "tabToHome": 17,
+      "homeAgain": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "tabToReturn": 0,
+      "sameTime": true,
+      "returned": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "stale": {
+        "phase": "old",
+        "status": "stale",
+        "display": "outdated",
+        "request": 1,
+        "view": "inspector"
+      },
+      "tabToRefresh": 4,
+      "fresh": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 2,
+        "view": "inspector"
+      },
+      "newTime": true,
+      "after": [
+        "689 Kč / měsíc · Bez závěru",
+        "544 Kč / měsíc · Bez závěru",
+        "555 Kč / měsíc · Bez závěru",
+        "566 Kč / měsíc · Bez závěru",
+        "577 Kč / měsíc · Bez závěru",
+        "588 Kč / měsíc · Bez závěru",
+        "599 Kč / měsíc · Bez závěru"
+      ],
+      "final": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 2,
+        "view": "inspector"
+      }
+    },
+    {
+      "id": "coupon-swapnum",
+      "q": 583,
+      "source": "structured",
+      "first": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "article": "Zefír\n583 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen se slevovým kódem NORD-21-76.",
+      "scanMs": 1210,
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "card": "Ceny a nabídky Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. 1 Nalezené ceny 0 Možné rozpory 0 Bez závěru",
+      "caption": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 1. 1. 2027 14:39",
+      "time": "2027-01-01T13:39:32.024Z",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 14:39 (14:39:32) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Zefír 583 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 583 Kč V datech stránky 583 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 583 Kč Varianta samostatně s DPH Zdroje 583 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 583 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "583 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "focal": "detail-title",
+      "final": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      }
+    },
+    {
+      "id": "coupon-swapnum",
+      "q": 617,
+      "source": "faq",
+      "first": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "article": "Zefír\n583 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen se slevovým kódem NORD-21-76.",
+      "scanMs": 1727,
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "card": "Ceny a nabídky Rozpory zkontroluj. Správnost cen není ověřená. 1 Nalezené ceny 1 Možné rozpory 0 Bez závěru",
+      "caption": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 1. 1. 2027 14:39",
+      "time": "2027-01-01T13:39:38.584Z",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 14:39 (14:39:38) Rozpory zkontroluj. Správnost cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Zefír 583 Kč / měsíc · Možný rozpor Na stránce 583 Kč V častých dotazech 617 Kč Zkontroluj, jestli obě ceny platí za stejných podmínek. Text na stránce 583 Kč Varianta samostatně s DPH Zdroje 583 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 583 Kč / měsíc html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 583 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) HTML stránky · Viditelné v okně 583 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) HTML stránky · Viditelné v okně 583 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) HTML stránky · Viditelné v okně Zefír 583 Kč / měsíc samostatně s DPH Cena platí jen se slevovým kódem NORD-21-76. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) HTML stránky · Viditelné v okně 617 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) HTML stránky",
+      "folds": [
+        "583 Kč / měsíc · Možný rozpor"
+      ],
+      "focal": "detail-title",
+      "final": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      }
+    },
+    {
+      "id": "coupon-punct",
+      "q": 583,
+      "source": "faq",
+      "first": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "article": "Zefír\n583 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen se slevovým kódem VLNA-29.",
+      "scanMs": 899,
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "card": "Ceny a nabídky Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. 1 Nalezené ceny 0 Možné rozpory 0 Bez závěru",
+      "caption": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 1. 1. 2027 14:39",
+      "time": "2027-01-01T13:39:42.946Z",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 14:39 (14:39:42) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Zefír 583 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 583 Kč V častých dotazech 583 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 583 Kč Varianta samostatně s DPH Zdroje 583 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 583 Kč / měsíc html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 583 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) HTML stránky · Viditelné v okně 583 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) HTML stránky · Viditelné v okně 583 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) HTML stránky · Viditelné v okně Zefír 583 Kč / měsíc samostatně s DPH Cena platí jen se slevovým kódem VLNA-29. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) HTML stránky · Viditelné v okně 583 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) HTML stránky",
+      "folds": [
+        "583 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "focal": "detail-title",
+      "final": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      }
+    },
+    {
+      "id": "coupon-punct",
+      "q": 617,
+      "source": "structured",
+      "first": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "article": "Zefír\n583 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen se slevovým kódem VLNA-29.",
+      "scanMs": 1309,
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "card": "Ceny a nabídky Rozpory zkontroluj. Správnost cen není ověřená. 1 Nalezené ceny 1 Možné rozpory 0 Bez závěru",
+      "caption": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 1. 1. 2027 14:39",
+      "time": "2027-01-01T13:39:47.181Z",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 14:39 (14:39:47) Rozpory zkontroluj. Správnost cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Zefír 583 Kč / měsíc · Možný rozpor Na stránce 583 Kč V datech stránky 617 Kč Zkontroluj, jestli obě ceny platí za stejných podmínek. Text na stránce 583 Kč Varianta samostatně s DPH Zdroje 583 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 617 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "583 Kč / měsíc · Možný rozpor"
+      ],
+      "focal": "detail-title",
+      "final": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      }
+    },
+    {
+      "id": "label-two",
+      "q": 583,
+      "source": "faq",
+      "first": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "article": "Zefír\n583 Kč / měsíc\n\nsamostatně s DPH. Cena platí jen při odběru služeb za 300 Kč a 900 Kč.",
+      "scanMs": 1109,
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "card": "Ceny a nabídky Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. 2 Nalezené ceny 1 Možné rozpory 0 Bez závěru",
+      "caption": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 1. 1. 2027 14:39",
+      "time": "2027-01-01T13:39:53.336Z",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 14:39 (14:39:53) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Zefír 900 Kč · Možný rozpor Na stránce 900 Kč V častých dotazech 583 Kč Zkontroluj, jestli obě ceny platí za stejných podmínek. Text na stránce 900 Kč Varianta samostatně s DPH. Cena platí jen při odběru služeb za 300 Kč a 900 Kč. Zdroje 900 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) HTML stránky · Viditelné v okně samostatně s DPH. Cena platí jen při odběru služeb za 300 Kč a 900 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) HTML stránky · Viditelné v okně samostatně s DPH. Cena platí jen při odběru služeb za 300 Kč a 900 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) HTML stránky · Viditelné v okně 583 Kč / měsíc samostatně s DPH. Cena platí jen při odběru služeb za 300 Kč a 900 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) HTML stránky · Viditelné v okně 583 Kč / měsíc samostatně s DPH. Cena platí jen při odběru služeb za 300 Kč a 900 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) HTML stránky · Viditelné v okně 583 Kč / měsíc samostatně s DPH. Cena platí jen při odběru služeb za 300 Kč a 900 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) HTML stránky · Viditelné v okně Zefír 583 Kč / měsíc samostatně s DPH. Cena platí jen při odběru služeb za 300 Kč a 900 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) HTML stránky · Viditelné v okně 583 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) HTML stránky Zefír 583 Kč / měsíc · Stejná částka i v jiném zdroji",
+      "folds": [
+        "900 Kč · Možný rozpor",
+        "583 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "focal": "detail-title",
+      "final": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      }
+    },
+    {
+      "id": "label-two",
+      "q": 617,
+      "source": "structured",
+      "first": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "article": "Zefír\n583 Kč / měsíc\n\nsamostatně s DPH. Cena platí jen při odběru služeb za 300 Kč a 900 Kč.",
+      "scanMs": 892,
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "card": "Ceny a nabídky Správnost žádné z nalezených cen není ověřená. 2 Nalezené ceny 0 Možné rozpory 2 Bez závěru",
+      "caption": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 1. 1. 2027 14:39",
+      "time": "2027-01-01T13:39:58.587Z",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 14:39 (14:39:58) Správnost žádné z nalezených cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Zefír 583 Kč / měsíc · Bez závěru Strukturovaná data stránky neobsahují žádnou nabídku s cenou. Text na stránce 583 Kč Varianta samostatně s DPH. Cena platí jen při odběru služeb za 300 Kč a 900 Kč. Zdroj 583 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně Zefír 900 Kč · Bez závěru",
+      "folds": [
+        "583 Kč / měsíc · Bez závěru",
+        "900 Kč · Bez závěru"
+      ],
+      "focal": "detail-title",
+      "final": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      }
+    },
+    {
+      "id": "two",
+      "q": 583,
+      "source": "faq",
+      "first": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "article": "Zefír\n583 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen při odběru služeb za 300 Kč a 900 Kč.",
+      "scanMs": 941,
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "card": "Ceny a nabídky Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. 1 Nalezené ceny 0 Možné rozpory 0 Bez závěru",
+      "caption": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 1. 1. 2027 14:40",
+      "time": "2027-01-01T13:40:02.460Z",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 14:40 (14:40:02) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Zefír 583 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 583 Kč V častých dotazech 583 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 583 Kč Varianta samostatně s DPH Zdroje 583 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 583 Kč / měsíc html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 583 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) HTML stránky · Viditelné v okně 583 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) HTML stránky · Viditelné v okně 583 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) HTML stránky · Viditelné v okně Zefír 583 Kč / měsíc samostatně s DPH Cena platí jen při odběru služeb za 300 Kč a 900 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) HTML stránky · Viditelné v okně 583 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) HTML stránky",
+      "folds": [
+        "583 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "focal": "detail-title",
+      "final": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      }
+    },
+    {
+      "id": "two",
+      "q": 617,
+      "source": "structured",
+      "first": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "article": "Zefír\n583 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen při odběru služeb za 300 Kč a 900 Kč.",
+      "scanMs": 1450,
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "card": "Ceny a nabídky Rozpory zkontroluj. Správnost cen není ověřená. 1 Nalezené ceny 1 Možné rozpory 0 Bez závěru",
+      "caption": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 1. 1. 2027 14:40",
+      "time": "2027-01-01T13:40:06.398Z",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 14:40 (14:40:06) Rozpory zkontroluj. Správnost cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Zefír 583 Kč / měsíc · Možný rozpor Na stránce 583 Kč V datech stránky 617 Kč Zkontroluj, jestli obě ceny platí za stejných podmínek. Text na stránce 583 Kč Varianta samostatně s DPH Zdroje 583 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 617 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "583 Kč / měsíc · Možný rozpor"
+      ],
+      "focal": "detail-title",
+      "final": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      }
+    },
+    {
+      "id": "threshold",
+      "q": 583,
+      "source": "structured",
+      "first": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "article": "Zefír\n583 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen při útratě nad 1 500 Kč.",
+      "scanMs": 1065,
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "card": "Ceny a nabídky Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. 1 Nalezené ceny 0 Možné rozpory 0 Bez závěru",
+      "caption": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 1. 1. 2027 14:40",
+      "time": "2027-01-01T13:40:11.044Z",
+      "detail": "Ceny a nabídky Čas skenu 1. 1. 2027 14:40 (14:40:11) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Zefír 583 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 583 Kč V datech stránky 583 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 583 Kč Varianta samostatně s DPH Zdroje 583 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 583 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "583 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "focal": "detail-title",
+      "final": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      }
+    }
+  ],
+  "sizes": [
+    {
+      "width": 1366,
+      "height": 768,
+      "overflow": 0,
+      "cols": [
+        [
+          132,
+          39,
+          414,
+          27,
+          0,
+          "15px"
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          "15.709px"
+        ],
+        [
+          132,
+          105,
+          1183,
+          539,
+          0,
+          "15px"
+        ],
+        [
+          360,
+          105,
+          955,
+          539,
+          0,
+          "15px"
+        ],
+        [
+          777,
+          84,
+          560,
+          582,
+          0,
+          "15px"
+        ],
+        [
+          1273,
+          105,
+          40,
+          40,
+          0,
+          "15px"
+        ],
+        [
+          803,
+          302,
+          499,
+          59,
+          0,
+          "17.55px"
+        ],
+        [
+          819,
+          332,
+          437,
+          18,
+          0,
+          "13px"
+        ],
+        [
+          1223,
+          116,
+          40,
+          40,
+          30,
+          "15px"
+        ]
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overflow": 0,
+      "cols": [
+        [
+          123,
+          35,
+          402,
+          26,
+          0,
+          "15px"
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          "14.72px"
+        ],
+        [
+          123,
+          98,
+          1109,
+          507,
+          0,
+          "15px"
+        ],
+        [
+          340,
+          98,
+          892,
+          507,
+          0,
+          "15px"
+        ],
+        [
+          693,
+          78,
+          560,
+          548,
+          0,
+          "15px"
+        ],
+        [
+          1189,
+          98,
+          40,
+          40,
+          0,
+          "15px"
+        ],
+        [
+          719,
+          294,
+          499,
+          59,
+          0,
+          "17.55px"
+        ],
+        [
+          735,
+          325,
+          437,
+          18,
+          0,
+          "13px"
+        ],
+        [
+          1130,
+          107,
+          40,
+          40,
+          30,
+          "15px"
+        ]
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": 0,
+      "cols": [
+        [
+          152,
+          45,
+          470,
+          32,
+          0,
+          "15px"
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          "16.56px"
+        ],
+        [
+          152,
+          121,
+          1231,
+          637,
+          0,
+          "15px"
+        ],
+        [
+          409,
+          121,
+          974,
+          637,
+          0,
+          "15px"
+        ],
+        [
+          846,
+          98,
+          560,
+          682,
+          0,
+          "15px"
+        ],
+        [
+          1342,
+          121,
+          40,
+          40,
+          0,
+          "15px"
+        ],
+        [
+          872,
+          317,
+          509,
+          59,
+          0,
+          "17.55px"
+        ],
+        [
+          888,
+          348,
+          447,
+          18,
+          0,
+          "13px"
+        ],
+        [
+          1291,
+          134,
+          40,
+          40,
+          30,
+          "15px"
+        ]
+      ]
+    }
+  ],
+  "observed": {
+    "sha": "58ed3484c10d306e0add9a33baffabc7bda888d4f0ac099987f206f16c36012a",
+    "chrome": "159.0.8154.112",
+    "width": 1366,
+    "height": 768,
+    "headless": false,
+    "fixture": true,
+    "manifest": "1.5.0-test.1",
+    "granted": {
+      "origins": [],
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ]
+    },
+    "clicks": [
+      [
+        1,
+        1921
+      ],
+      [
+        1,
+        921
+      ],
+      [
+        1,
+        1172
+      ],
+      [
+        1,
+        1011
+      ],
+      [
+        1,
+        1043
+      ],
+      [
+        1,
+        1230
+      ],
+      [
+        1,
+        814
+      ],
+      [
+        1,
+        1200
+      ],
+      [
+        1,
+        641
+      ],
+      [
+        1,
+        699
+      ]
+    ],
+    "requestsFromPanel": 0,
+    "errors": 0
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "info": {
+    "sha": "58ed3484c10d306e0add9a33baffabc7bda888d4f0ac099987f206f16c36012a",
+    "chrome": "159.0.8154.112",
+    "width": 1366,
+    "height": 768,
+    "headless": false,
+    "fixture": true,
+    "manifest": "1.5.0-test.1",
+    "granted": {
+      "origins": [],
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ]
+    },
+    "clicks": [
+      [
+        1,
+        860
+      ],
+      [
+        1,
+        635
+      ],
+      [
+        1,
+        1024
+      ],
+      [
+        1,
+        841
+      ],
+      [
+        1,
+        1404
+      ],
+      [
+        1,
+        522
+      ]
+    ],
+    "requestsFromPanel": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "mode": "show",
+      "scanMs": 1077,
+      "sameHtml": true,
+      "visible": [
+        "591 Kč / měsíc"
+      ],
+      "afterTwoFrames": 8,
+      "old": {
+        "phase": "old",
+        "status": "stale",
+        "display": "outdated",
+        "request": 1,
+        "view": "inspector"
+      },
+      "frames": [
+        [
+          -33,
+          "frame",
+          "1",
+          "ready",
+          "current",
+          "visible",
+          false,
+          false,
+          null
+        ],
+        [
+          41,
+          "show",
+          "1",
+          "ready",
+          "current",
+          "visible",
+          true,
+          true,
+          "Ceny a nabídky Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. 1 Nalezené ceny 0 Možné rozpory 0 Bez závěru"
+        ],
+        [
+          661,
+          "frame",
+          "1",
+          "checking",
+          "current",
+          "visible",
+          true,
+          false,
+          "Ceny a nabídky Nalezené ceny. Hodnocení patřilo předchozímu stavu stránky. 1 Nalezené ceny – Možné rozpory – Bez závěru"
+        ],
+        [
+          1514,
+          "frame",
+          "1",
+          "old",
+          "outdated",
+          "visible",
+          true,
+          false,
+          "Ceny a nabídky Nalezené ceny. Hodnocení patřilo předchozímu stavu stránky. 1 Nalezené ceny – Možné rozpory – Bez závěru"
+        ]
+      ],
+      "fresh": [
+        "591 Kč / měsíc · Možný rozpor"
+      ]
+    },
+    {
+      "mode": "show2",
+      "scanMs": 1000,
+      "sameHtml": true,
+      "visible": [
+        "591 Kč / měsíc"
+      ],
+      "afterTwoFrames": 88,
+      "old": {
+        "phase": "old",
+        "status": "stale",
+        "display": "outdated",
+        "request": 1,
+        "view": "inspector"
+      },
+      "frames": [
+        [
+          -134,
+          "frame",
+          "1",
+          "ready",
+          "current",
+          "visible",
+          false,
+          false,
+          null
+        ],
+        [
+          130,
+          "show",
+          "1",
+          "ready",
+          "current",
+          "visible",
+          true,
+          true,
+          "Ceny a nabídky Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. 1 Nalezené ceny 0 Možné rozpory 0 Bez závěru"
+        ],
+        [
+          343,
+          "frame",
+          "1",
+          "checking",
+          "current",
+          "visible",
+          true,
+          false,
+          "Ceny a nabídky Nalezené ceny. Hodnocení patřilo předchozímu stavu stránky. 1 Nalezené ceny – Možné rozpory – Bez závěru"
+        ],
+        [
+          1428,
+          "frame",
+          "1",
+          "old",
+          "outdated",
+          "visible",
+          true,
+          false,
+          "Ceny a nabídky Nalezené ceny. Hodnocení patřilo předchozímu stavu stránky. 1 Nalezené ceny – Možné rozpory – Bez závěru"
+        ]
+      ],
+      "fresh": [
+        "591 Kč / měsíc · Možný rozpor"
+      ]
+    },
+    {
+      "mode": "background",
+      "scanMs": 846,
+      "sameHtml": true,
+      "visible": [
+        "591 Kč / měsíc"
+      ],
+      "afterTwoFrames": 9,
+      "old": {
+        "phase": "old",
+        "status": "stale",
+        "display": "outdated",
+        "request": 1,
+        "view": "inspector"
+      },
+      "frames": [
+        [
+          -3191,
+          "frame",
+          "1",
+          "ready",
+          "current",
+          "visible",
+          true,
+          true,
+          "Ceny a nabídky Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. 1 Nalezené ceny 0 Možné rozpory 0 Bez závěru"
+        ],
+        [
+          1241,
+          "frame",
+          "1",
+          "old",
+          "outdated",
+          "visible",
+          true,
+          false,
+          "Ceny a nabídky Nalezené ceny. Hodnocení patřilo předchozímu stavu stránky. 1 Nalezené ceny – Možné rozpory – Bez závěru"
+        ]
+      ],
+      "fresh": [
+        "591 Kč / měsíc · Možný rozpor"
+      ]
+    },
+    {
+      "mode": "silent",
+      "scanMs": 1915,
+      "duringSilence": {
+        "phase": "unsure",
+        "status": "done",
+        "display": "unconfirmed",
+        "request": 1,
+        "view": "inspector"
+      },
+      "card": "Ceny a nabídky\nNalezené ceny. Hodnocení patřilo předchozímu stavu stránky.\n1\nNalezené ceny\n–\nMožné rozpory\n–\nBez závěru",
+      "recovered": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "frames": [
+        [
+          -54,
+          "frame",
+          "1",
+          "ready",
+          "current",
+          "visible",
+          true,
+          true,
+          "Ceny a nabídky Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. 1 Nalezené ceny 0 Možné rozpory 0 Bez závěru"
+        ],
+        [
+          2786,
+          "frame",
+          "1",
+          "unsure",
+          "unconfirmed",
+          "visible",
+          true,
+          false,
+          "Ceny a nabídky Nalezené ceny. Hodnocení patřilo předchozímu stavu stránky. 1 Nalezené ceny – Možné rozpory – Bez závěru"
+        ],
+        [
+          5349,
+          "frame",
+          "1",
+          "ready",
+          "current",
+          "visible",
+          true,
+          true,
+          "Ceny a nabídky Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. 1 Nalezené ceny 0 Možné rozpory 0 Bez závěru"
+        ]
+      ]
+    },
+    {
+      "mode": "poll",
+      "before": {
+        "ms": 10044,
+        "taskMs": 1,
+        "scriptMs": 0,
+        "cpuPct": 0.01
+      },
+      "scanMs": 444,
+      "watched": {
+        "ms": 10045,
+        "taskMs": 20,
+        "scriptMs": 12,
+        "cpuPct": 0.2
+      },
+      "sameHtml": true,
+      "visible": [
+        "591 Kč / měsíc"
+      ],
+      "afterTwoFrames": 13,
+      "old": {
+        "phase": "old",
+        "status": "stale",
+        "display": "outdated",
+        "request": 1,
+        "view": "inspector"
+      },
+      "frames": [
+        [
+          -16,
+          "frame",
+          "1",
+          "ready",
+          "current",
+          "visible",
+          true,
+          true,
+          "Ceny a nabídky Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. 1 Nalezené ceny 0 Možné rozpory 0 Bez závěru"
+        ],
+        [
+          743,
+          "frame",
+          "1",
+          "old",
+          "outdated",
+          "visible",
+          true,
+          false,
+          "Ceny a nabídky Nalezené ceny. Hodnocení patřilo předchozímu stavu stránky. 1 Nalezené ceny – Možné rozpory – Bez závěru"
+        ]
+      ],
+      "fresh": [
+        "591 Kč / měsíc · Možný rozpor"
+      ]
+    },
+    {
+      "mode": "large",
+      "before": {
+        "ms": 10033,
+        "taskMs": 3,
+        "scriptMs": 0,
+        "cpuPct": 0.03
+      },
+      "scanMs": 3015,
+      "watched": {
+        "ms": 10040,
+        "taskMs": 314,
+        "scriptMs": 305,
+        "cpuPct": 3.13
+      },
+      "sameHtml": true,
+      "visible": [
+        "591 Kč / měsíc"
+      ],
+      "afterTwoFrames": 108,
+      "old": {
+        "phase": "old",
+        "status": "stale",
+        "display": "outdated",
+        "request": 1,
+        "view": "inspector"
+      },
+      "frames": [
+        [
+          -751,
+          "frame",
+          "1",
+          "checking",
+          "current",
+          "visible",
+          true,
+          false,
+          "Ceny a nabídky Nalezené ceny. Hodnocení patřilo předchozímu stavu stránky. 1 Nalezené ceny – Možné rozpory – Bez závěru"
+        ],
+        [
+          -476,
+          "frame",
+          "1",
+          "ready",
+          "current",
+          "visible",
+          true,
+          true,
+          "Ceny a nabídky Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. 1 Nalezené ceny 0 Možné rozpory 0 Bez závěru"
+        ],
+        [
+          9376,
+          "frame",
+          "1",
+          "old",
+          "outdated",
+          "visible",
+          true,
+          false,
+          "Ceny a nabídky Nalezené ceny. Hodnocení patřilo předchozímu stavu stránky. 1 Nalezené ceny – Možné rozpory – Bez závěru"
+        ]
+      ],
+      "fresh": [
+        "591 Kč / měsíc · Možný rozpor"
+      ]
+    }
+  ]
+}
