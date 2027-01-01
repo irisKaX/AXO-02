@@ -2933,18 +2933,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 [data-tone=ok]{--signal:#098446;--accent:#066444}
 #app .pi4 [data-tone=warn]{--signal:#ff7900;--accent:#ff6200}
 #app .pi4 [data-tone=bad]{--signal:#ef233c;--accent:#c61836}
-#app .layout.pi4 .pi-title{display:flex;align-items:center;gap:15px;flex-wrap:wrap;row-gap:2px}
-#app .layout.pi4 .pi-title h1{margin:0}
-#app .layout.ov.pi4 .pi-head .pi-title p{flex-basis:100%;font-size:clamp(13px,1.43cqw,15px);line-height:1.32;color:var(--sub4);text-wrap:pretty}
+#app .layout:is(.pi4,.pi5) .pi-title{display:flex;align-items:center;gap:15px;flex-wrap:wrap;row-gap:2px}
+#app .layout:is(.pi4,.pi5) .pi-title h1{margin:0}
+#app .layout.ov:is(.pi4,.pi5) .pi-head .pi-title p{flex-basis:100%;font-size:clamp(13px,1.43cqw,15px);line-height:1.32;color:var(--sub4);text-wrap:pretty}
 /* Katalog 02, 44. Souhrn v záhlaví používá plný štítek jako v konvertoru. */
-#app .layout.ov.pi4 .pi-head .pi-title .m6-badge{
+#app .layout.ov:is(.pi4,.pi5) .pi-head .pi-title .m6-badge{
  display:inline-flex;align-items:center;gap:6px;max-width:100%;margin:0;padding:6px 11px;
  border-radius:7px;background:#545260;color:white;font:650 clamp(13px,1.35cqw,14px)/1.25 AxInter,sans-serif;letter-spacing:-.012em;
 }
-#app .layout.ov.pi4 .pi-head .pi-title .m6-badge[data-tone=warn]{background:var(--accent);color:#101310}
-#app .layout.ov.pi4 .pi-head .pi-title .m6-badge[data-tone=ok]{background:#1ee308;color:#101310}
-#app .layout.ov.pi4 .pi-head .pi-title .m6-badge[data-tone=bad]{background:#c61836}
-#app .pi4 .pi-title .m6-badge svg{flex:none;width:1.24em;height:1.24em;stroke-width:2.4;color:inherit}
+#app .layout.ov:is(.pi4,.pi5) .pi-head .pi-title .m6-badge[data-tone=warn]{background:var(--accent);color:#101310}
+#app .layout.ov:is(.pi4,.pi5) .pi-head .pi-title .m6-badge[data-tone=ok]{background:#1ee308;color:#101310}
+#app .layout.ov:is(.pi4,.pi5) .pi-head .pi-title .m6-badge[data-tone=bad]{background:#c61836}
+#app :is(.pi4,.pi5) .pi-title .m6-badge svg{flex:none;width:1.24em;height:1.24em;stroke-width:2.4;color:inherit}
 #app .pi4 .m4-state svg{height:1.22em;width:1.22em;color:var(--signal);stroke-width:2.1}
 #app .pi4 .m4-grid{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:var(--space4);flex:1 0 auto;align-content:stretch;min-height:min-content;padding:2px;font:400 clamp(14px,1.52cqw,17px)/1.44 AxInter,sans-serif;letter-spacing:-.014em;color:var(--ink)}
 #app .pi4 .m4-stack{display:grid;grid-template-rows:auto auto auto;min-height:0;gap:var(--space4);grid-template-columns:minmax(0,1fr)}
@@ -3142,6 +3142,56 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 .m4-result .m4-source small{overflow-wrap:anywhere}
 #app .pi4 .m4-grid .m4-field .m4-value textarea{min-width:0}
 </style>
+<style id="pi51">
+/* PI5.1–2 • Aktuální analýza. Katalog 44 a 45. */
+#app .layout.ov.pi5>.ovmain{container-type:inline-size;--sub4:#585568;--p5-space:clamp(10px,1.9vh,18px)}
+#app .layout.ov.pi5 .ovhead.pi-head{padding-bottom:0;border-bottom:0;margin:0 0 var(--p5-space)}
+#app .pi5 .pi-title .m6-badge{--accent:#ff6200}
+#app .pi5 .p5-summary{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:var(--p5-space);flex:none;margin:0 0 var(--p5-space)}
+#app .pi5 .p5-primary{display:flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:14px;padding:4px 10px 4px 5px;min-width:0;background:white;transition:border-color .18s,box-shadow .18s}
+#app .pi5 .p5-intro{display:flex;align-items:center;text-align:left;gap:clamp(10px,1.4cqw,20px);padding:5px 0 5px 10px;flex:1;min-width:0;border:0;border-radius:9px;color:var(--ink);background:none}
+#app .pi5 .p5-h1{font:700 clamp(38px,6.8vh,52px)/1 AxBig,sans-serif;letter-spacing:-.025em;color:#098446;flex:none}
+#app .pi5 .p5-primary[data-tone=bad] .p5-h1{color:#ef233c}
+#app .pi5 .p5-primary[data-tone=warn] .p5-h1{color:#ff6200}
+#app .pi5 .p5-body{border-left:1px solid var(--rule);padding-left:clamp(10px,1.4cqw,20px);display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+#app .pi5 .p5-body strong{color:inherit;font:700 clamp(16px,1.9cqw,18px)/1.22 AxInter,sans-serif;letter-spacing:-.025em;text-wrap:pretty}
+#app .pi5 .p5-body small{display:flex;gap:6px;align-items:center;color:#585568;font:500 clamp(12px,1.35cqw,14px)/1.3 AxInter,sans-serif;text-wrap:pretty}
+#app .pi5 .p5-body svg{flex:none;width:16px;height:16px}
+#app .pi5 .p5-actions{display:flex;align-items:center;gap:3px;flex:none}
+#app .pi5 .p5-actions [data-ax=icon]{--ax-box:34px;--ax-round:9px}
+#app .pi5 button.p5-intro:enabled:hover{color:#6d29d9}
+#app .pi5 .p5-primary:has(.p5-intro[aria-pressed=true]){border-color:#0050ff;box-shadow:inset 0 0 0 1px #0050ff}
+#app .pi5 .p5-primary .p5-intro[aria-pressed=true]{color:#0050ff}
+#app .pi5 .p5-levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:14px;background:#f6f6f7;padding:5px}
+#app .pi5 .p5-levels button{position:relative;display:grid;align-content:center;justify-items:center;gap:2px;min-width:0;min-height:clamp(50px,9.7vh,70px);border:0;border-radius:10px;background:transparent;color:var(--ink);padding:5px 2px;transition:background .18s,color .18s,box-shadow .18s,transform .18s}
+#app .pi5 .p5-levels button+button:before{content:'';position:absolute;left:0;top:17%;height:66%;width:1px;background:#dbdade}
+#app .pi5 .p5-levels b{font:700 clamp(22px,2.7cqw,28px)/1.06 AxInter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#app .pi5 .p5-levels span{font:600 clamp(13px,1.48cqw,15px)/1.2 AxInter,sans-serif;color:#585568}
+#app .pi5 .p5-levels button:disabled{color:#777487;cursor:default}
+#app .pi5 .p5-levels :disabled span{color:inherit}
+#app .pi5 .p5-levels button:enabled:not([aria-pressed=true]):hover{background:white;color:#6d29d9;box-shadow:0 0 0 1px #ccccd2,0 5px 12px #16161713;transform:translateY(-2px);z-index:1}
+#app .pi5 .p5-levels button[aria-pressed=true]{background:#0050ff;color:white;box-shadow:none}
+#app .pi5 .p5-levels button:is([aria-pressed=true],:enabled:hover) span{color:inherit}
+#app .pi5 .p5-levels button:is([aria-pressed=true],:enabled:hover):before,#app .pi5 .p5-levels button:is([aria-pressed=true],:enabled:hover)+button:before{opacity:0}
+#app .pi5 .p5-levels button:enabled:active{transform:scale(.97)}
+#app .pi5 .p5-summary button:focus-visible{outline:2px solid #6d29d9;outline-offset:2px;z-index:2}
+@container(max-width:810px){
+ #app .pi5 .p5-summary{grid-template-columns:1fr 1fr}
+ #app .pi5 .p5-actions [data-ax=icon]{--ax-box:30px}
+ #app .pi5 .p5-intro{padding-left:6px}
+}
+@container(max-width:590px){
+ #app .pi5 .p5-summary{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ #app .pi5 .p5-summary button{transition:none!important;transform:none!important}
+}
+#app .pi5 .p5-gap{padding:3px 10px;border-left:3px solid #ff6200;font:500 14px/1.35 AxInter,sans-serif;margin:0 0 var(--p5-space);overflow-wrap:anywhere}
+
+#app .pi5 .p5-levels button[aria-pressed=true]:hover{background:#003dd0}
+#app .pi5 .p5-intro:disabled{opacity:1;cursor:default}
+#app .pi5 .p5-levels button:enabled,#app .pi5 button.p5-intro:enabled{cursor:pointer}
+</style>
 <style id="pi31">
 /* PI3.1–2. Katalog 44, 45, 66 */
 #app .p3>.ovmain{--pg:clamp(10px,1.8vh,18px);--p3-sub:#585568;--p3-line:#e4e3e8;font-variant-numeric:tabular-nums;overflow-y:auto}
@@ -3237,6 +3287,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .p3 .p3-info b small{font-size:.77em;font-weight:450;color:var(--p3-sub);letter-spacing:-.02em}
 #app .p3 .p3-info .p3-h1 b{font:700 clamp(30px,min(4.5cqw,6.6vh),48px)/1 AxBig,sans-serif}
 #app .p3 [data-area="1"][data-tone=bad] .p3-h1 b{color:var(--signal)}
+#app .p3 .p3-info .p3-h1[data-review] b{color:#ff6200}
 #app .p3 .p3-info .p3-pics{padding-left:6px;max-width:34%}
 #app .p3 .p3-info .p3-pics img{width:clamp(30px,4cqw,52px);height:clamp(24px,4.2vh,40px);object-fit:cover}
 #app .p3 .p3-info .p3-og img{height:clamp(24px,5.5vh,43px);display:block}
@@ -20544,8 +20595,7 @@ function piOverviewData(report){
   const n=Array.from(v||'').length;
   return !n?title+' chybí.':title+(n>max?' přesahuje doporučení o ':' je kratší o ')+hvPlural(n>max?n-max:min-n,'znak','znaky','znaků')+'.';
  }).join(' ');
- const headings=summaryHeadings(),h1=headings.filter(x=>x.level===1);
- const gaps=headings.filter((x,i)=>i&&x.level>headings[i-1].level+1).length;
+ const headings=summaryHeadings(),{h1,state:headingState}=piHeadingCheck(headings);
  const diff=report.prices.filter(p=>p.state==='diff'),unknown=report.prices.filter(p=>p.state==='unknown');
  const priceNote=diff.length===1?diff[0].name+' stojí v tarifce '+diff[0].price+' Kč, ve strukturovaných datech je '+diff[0].sd+' Kč.':diff.length?'Ceny některých tarifů se liší od údajů v JSON-LD.':unknown.length?'Pro část tarifů chybí cena v datech.':'Ceny v tarifkách odpovídají údajům v JSON-LD.';
  const og=ogPageSnapshot,check=ogUrlReport(og.ogUrl,og.page,og.canonical,og.response);
@@ -20553,7 +20603,7 @@ function piOverviewData(report){
  const ok=hint=>['ok',0,hint];
  const states=[
   outside.length?[outside.some(([v])=>!v)?'bad':'warn',outside.length,metaNote]:ok('Titulek i popis mají doporučenou délku.'),
-  gaps||h1.length!==1?[h1.length!==1?'bad':'warn',gaps+Number(h1.length!==1),!h1.length?'Hlavní nadpis chybí.':h1.length>1?'Stránka má více hlavních nadpisů.':'V hierarchii chybí úroveň nadpisu.']:ok('Nadpisy na sebe správně navazují.'),
+  headingState,
   issues.length?['bad',issues.length,linkNote]:ok(linkNote),
   diff.length?['bad',diff.length,priceNote]:unknown.length?['warn',0,priceNote]:ok(priceNote),
   report.missing?['warn',report.missing,report.missing===1?'U jednoho obrázku chybí atribut alt.':report.missing===2?'Dvěma obrázkům chybí atribut alt.':'U '+report.missing+' obrázků chybí atribut alt.']:ok('Všechny obrázky mají atribut alt.'),
@@ -20614,7 +20664,7 @@ function overview(){
   const matched=report.prices.length-diff.length-unknown.length;
   const extras=[
    stat(Array.from(report.title||'').length,'Titulek',60,'Doporučená délka je 30 až 60 znaků.')+stat(Array.from(report.description||'').length,'Popis',160,'Doporučená délka je 120 až 160 znaků.'),
-   \`<span class="p3-h1" data-ax-tip="\${esc(h1.length===1?h1[0].text:states[1][2])}"><b>H1</b></span>\`+stat(headings.length,'Nadpisů'),
+   \`<span class="p3-h1" \${h1.length>1||h1[0]?.hidden?"data-review":""} data-ax-tip="\${esc(h1.length===1?h1[0].text:states[1][2])}"><b>H1</b></span>\`+stat(headings.length,'Nadpisů'),
    stat(links.length,scope==='Celá stránka'?'Celá stránka':'V obsahu')+stat(links.filter(l=>l.type==='Interní').length,'Interní')+stat(links.filter(l=>l.cta).length,'CTA'),
    stat(matched,'Shoda')+stat(diff.length,'Neshoda')+stat(unknown.length,'Nelze porovnat',null,unknown.map(x=>x.name+' – '+x.note).join(', ')),
    stat(report.images,'Celkem')+stat(report.empty,'Prázdný alt',null,'U dekorativních obrázků může být prázdný alt záměrný.')+\`<span class="p3-pics">\${missing.slice(0,2).map(thumb).join('')}</span>\`,
@@ -21728,7 +21778,7 @@ function inspectorHeader(title,saved){
  const descriptions={
   'Přehled analýzy':report?.full?'Výsledky kontroly stránky '+report.name:'Dostupné údaje pro stránku '+report?.name,
   'Metadata':'Titulek, popis, kanonická URL a pokyny pro vyhledávače',
-  'Nadpisy':'Hierarchie a viditelnost nadpisů H1 až H6',
+  'Nadpisy':'Struktura nadpisů stránky, jejich pořadí a viditelnost',
   'Odkazy a CTA':'Cílové adresy odkazů a akce tlačítek',
   'Ceny a nabídky':'Ceny v tarifkách a strukturovaných datech',
   'Obrázky':'Soubory, rozměry a alternativní texty',
@@ -21805,6 +21855,72 @@ function summaryHeadings(){ const rows=[],stack=[];
  for(const t of ['Mobilní tarify','Internet','Oneplay'])add(3,t,true,'Navigace');
  add(2,'Kontakty',false,'Patička');add(2,'Podpora',false,'Patička');
 return rows}
+// PI5.1 – stav je vždy za celou stránku, nezávisle na filtrech seznamu.
+function piHeadingCheck(rows){
+ const h1=rows.filter(r=>r.level===1);
+ const gaps=rows.filter((r,i)=>i>0&&r.level>rows[i-1].level+1);
+ const missing=!h1.length, several=h1.length>1, hidden=h1.length===1&&h1[0].hidden;
+ const count=gaps.length+Number(missing||several||hidden);
+ const tone=missing?'bad':count?'warn':'ok';
+ const note=missing?'Hlavní nadpis chybí.':several?'Stránka má více hlavních nadpisů.':hidden?'Hlavní nadpis je skrytý.':gaps.length?'V hierarchii chybí úroveň nadpisu.':'Nadpisy na sebe správně navazují.';
+ return {h1,gaps,state:[tone,count,note]};
+}
+function piHeadingSummary(app,rows,hiddenIcon,glyph,copy,details){
+ const {escape:esc,icon}=axoLinks;
+ const {h1,gaps,state:[tone,count]}=piHeadingCheck(rows);
+ const single=h1.length===1,first=h1[0];
+ const label=!count?'Struktura je v pořádku':!first?'Chybí hlavní nadpis H1':count>1?count+' doporučení':!single?'Více nadpisů H1':first.hidden?'Hlavní nadpis je skrytý':'Vynechaná úroveň nadpisu';
+ const badge=document.createElement('span');
+ badge.className='m6-badge';
+ badge.dataset.tone=tone;
+ badge.setAttribute('role','status');
+ badge.innerHTML=icon({ok:'circle-check',warn:'triangle-alert',bad:'circle-x'}[tone])+'<span>'+esc(label)+'</span>';
+ app.querySelector('.pi-title h1').after(badge);
+ const primary=!first?'bad':!single||first.hidden?'warn':'ok';
+ const heading=!first?'Hlavní nadpis chybí':single?first.text:hvPlural(h1.length,'hlavní nadpis','hlavní nadpisy','hlavních nadpisů');
+ const subtitle=!first?'Doplň H1, který vystihuje obsah stránky.':!single?'Ověř, který nadpis má být hlavní.':first.hidden?hiddenIcon+'Skrytý. Ověř jeho viditelnost.':glyph('M2 12Q12 -4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0')+'Viditelný';
+ const action=(id,name,ic)=>\`<button data-ax="icon" data-p5="\${id}" data-ax-tip="\${name}" aria-label="\${name}">\${icon(ic)}</button>\`;
+ const block=app.querySelector('.p5-summary');
+ const tag=first?'button':'div';
+ block.innerHTML=\`<section class="p5-primary" aria-label="Hlavní nadpis" data-tone="\${primary}">
+   <\${tag} class="p5-intro" \${first?'data-level="1" aria-pressed="false" data-ax-tip="Zobrazit pouze H1"':''}>
+    <span class="p5-h1">H1</span><span class="p5-body"><strong>\${esc(heading)}</strong><small>\${subtitle}</small></span>
+   </\${tag}>
+   \${first?\`<div class="p5-actions">\${action('locate',single?'Umístění na stránce':'Ukázat všechny výskyty','locate-fixed')}\${single?action('copy','Kopírovat hlavní nadpis','copy'):''}</div>\`:''}
+  </section>
+  <div class="p5-levels" role="group" aria-label="Filtrovat podle úrovně nadpisu">\${[2,3,4,5,6].map(n=>\`<button data-level="\${n}" aria-pressed="false"><b></b><span>H\${n}</span></button>\`).join('')}</div>\`;
+ if(first)block.querySelector('[data-p5=locate]').onclick=()=>details(h1);
+ if(single){
+  const button=block.querySelector('[data-p5=copy]');
+  button.onclick=()=>copy(first.text,block.querySelector('strong'),button);
+ }
+ if(gaps.length){
+  const hint=document.createElement('div');
+  hint.className='p5-gap';
+  const gap=gaps[0];
+  hint.textContent='Po H'+rows[rows.indexOf(gap)-1].level+' následuje H'+gap.level+'. Zkontroluj úroveň nadpisu „'+gap.text+'“.';
+  block.after(hint);
+ }
+ return (counts,level)=>{
+  block.querySelectorAll('[data-level]').forEach(button=>{
+   const n=+button.dataset.level,active=n===level,value=counts[n-1];
+   button.setAttribute('aria-pressed',String(active));
+   button.dataset.axTip=active?'Zrušit filtr H'+n:'Zobrazit pouze H'+n;
+   button.disabled=!active&&!value;
+   if(n===1){
+    if(button.disabled)button.dataset.axTip='H1 neodpovídá filtrům';
+    return;
+   }
+   const number=button.querySelector('b');
+   if(number.textContent!==String(value)){
+    if(number.textContent&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+     number.animate([{opacity:.55,transform:'translateY(2px)'},{opacity:1,transform:'none'}],{duration:160,easing:'ease-out'});
+    number.textContent=value;
+   }
+   button.setAttribute('aria-label','H'+n+', '+hvPlural(value,'nadpis','nadpisy','nadpisů'));
+  });
+ };
+}
 function headingPreview(saved){
  const app=saved?saved.host:piApp,section='Nadpisy';
  if(!saved)piSection(section);
@@ -21815,9 +21931,9 @@ function headingPreview(saved){
  const glyph=d=>\`<svg class="lk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="\${d}"/></svg>\`;
  const hiddenIcon=glyph('M3 3l18 18M10 5q7-1 12 7l-3 4M6 6l-4 6q6 10 15 6M10 10a3 3 0 0 0 4 4');
  const toggle=(key,values)=>\`<div class="ht-toggle" role="group" aria-label="\${key==='vis'?'Viditelnost':'Rozsah'}">\${values.map((v,i)=>\`<button data-\${key}="\${i}">\${v}</button>\`).join('')}</div>\`;
- app.innerHTML=\`<div class="layout ov im-screen lk ht\${saved?' hv-ro':''}">\${sideNav(section,saved?.states)}<div class="ovmain">
+ app.innerHTML=\`<div class="layout ov im-screen lk ht\${saved?' hv-ro':' pi5'}">\${sideNav(section,saved?.states)}<div class="ovmain">
  \${inspectorHeader('Nadpisy',saved)}
- <div class="im-stats" id="ht-stats"></div>
+ \${saved?'<div class="im-stats" id="ht-stats"></div>':'<div class="p5-summary"></div>'}
  <div class="ht-bar"><div class="lk-search">\${icon('search')}<input id="ht-q" placeholder="Hledat nadpis…" aria-label="Hledat nadpis" autocomplete="off"><button id="ht-clear" class="lk-btn" title="Vymazat hledání" hidden>\${icon('x')}</button></div>
  \${toggle('vis',['Všechny','Viditelné','Skryté'])}\${toggle('scope',['Obsah stránky','Celá stránka'])}
  <button class="lk-btn" id="ht-group">\${icon('layers')}Seskupit shodné</button>
@@ -21827,9 +21943,11 @@ function headingPreview(saved){
  <div id="ht-list" role="region" aria-label="Seznam nadpisů" tabindex="0"></div>
  </div><dialog id="ht-dialog"></dialog><div class="lk-toast" id="ht-toast" role="status"></div></div>\`;
  const get=k=>app.querySelector('#ht-'+k);
- let vis=0,scope=saved?1:0,level=0,grouped=false,closed=new Set(),timer;
+ let vis=0,scope=1,level=0,grouped=false,closed=new Set(),timer;
  const q=get('q'),list=get('list'),dialog=get('dialog');
  const setPressed=(k,v)=>app.querySelectorAll('[data-'+k+']').forEach(b=>b.setAttribute('aria-pressed',+b.dataset[k]===v));
+ const stats=saved?get('stats'):app.querySelector('.p5-summary');
+ const updateSummary=saved?null:piHeadingSummary(app,rows,hiddenIcon,glyph,copy,details);
  const opened=new Set();
  function block(set){
    return set.map(r=>{
@@ -21842,14 +21960,16 @@ function headingPreview(saved){
  function render(reset=true){
    if(reset)opened.clear();
    const all=rows.filter(r=>scope||r.area==='Hlavní obsah');
-   const counts=[1,2,3,4,5,6].map(l=>all.filter(r=>r.level===l).length);
-   get('stats').innerHTML=counts.map((n,i)=>\`<button class="ht-l\${i+1} \${level===i+1?'sel':''}" data-level="\${i+1}" aria-pressed="\${level===i+1}" \${n?'':'disabled'}><span>H\${i+1}</span><b>\${n}</b></button>\`).join('');
+   const needle=fold(q.value);
+   const filtered=all.filter(r=>(!vis||r.hidden===(vis===2))&&fold(r.text).includes(needle));
+   const counts=[1,2,3,4,5,6].map(l=>(saved?all:filtered).filter(r=>r.level===l).length);
+   if(updateSummary)updateSummary(counts,level);
+   else stats.innerHTML=counts.map((n,i)=>\`<button class="ht-l\${i+1} \${level===i+1?'sel':''}" data-level="\${i+1}" aria-pressed="\${level===i+1}" \${n?'':'disabled'}><span>H\${i+1}</span><b>\${n}</b></button>\`).join('');
    setPressed('vis',vis);setPressed('scope',scope);
    get('group').setAttribute('aria-pressed',grouped);
    get('clear').hidden=!q.value;
-   get('reset').disabled=!(vis||scope!==(saved?1:0)||level||q.value||grouped||closed.size);
-   const needle=fold(q.value);
-   const matches=all.filter(r=>(!level||level===r.level)&&(!vis||r.hidden===(vis===2))&&fold(r.text).includes(needle));
+   get('reset').disabled=!(vis||scope!==1||level||q.value||grouped||closed.size);
+   const matches=filtered.filter(r=>!level||level===r.level);
    const ids=new Set(matches.map(r=>r.id));
    const parents=r=>r.parents.filter(x=>ids.has(x.id));
    const branches=new Set(matches.flatMap(r=>parents(r).map(x=>x.id)));
@@ -21867,7 +21987,15 @@ function headingPreview(saved){
     if(!groups.has(k))groups.set(k,[]);
     groups.get(k).push(r);
    }
-   get('total').textContent=grouped?'Skupiny: '+groups.size+' · Výskyty: '+matches.length:'Zobrazeno '+groups.size+' z '+all.length+' nadpisů';
+   if(saved)get('total').textContent=grouped?'Skupiny: '+groups.size+' · Výskyty: '+matches.length:'Zobrazeno '+groups.size+' z '+all.length+' nadpisů';
+   else{
+    const total=get('total');
+    const shown=hvPlural(groups.size,'nadpis','nadpisy','nadpisů');
+    const subject=scope?'na celé stránce':'v hlavním obsahu';
+    total.textContent=grouped?hvPlural(groups.size,'skupina','skupiny','skupin')+' ('+hvPlural(matches.length,'výskyt','výskyty','výskytů')+')':
+     matches.length===all.length&&groups.size===matches.length?shown+' '+subject:
+     'Zobrazeno '+groups.size+' z '+all.length+' nadpisů '+subject;
+   }
    list.innerHTML=[...groups.values()].map(set=>{
     const r=set[0], multi=set.length>1,expand=!grouped&&branches.has(r.id),hide=set.every(x=>x.hidden);
     const act=(k,title,ico)=>\`<button class="lk-btn" data-do="\${k}" \${k==='html'?\`aria-expanded="\${opened.has(r.id)}" aria-controls="ht-src-\${r.id}"\`:''} title="\${title}" aria-label="\${title} · \${num(r)}">\${icon(ico)}</button>\`;
@@ -21936,10 +22064,17 @@ function headingPreview(saved){
    }
  });
  function refresh(){closed.clear();render()}
- get('stats').onclick=e=>{const b=e.target.closest('button');if(b){level=level===+b.dataset.level?0:+b.dataset.level;refresh();get('stats').querySelector('[data-level="'+b.dataset.level+'"]').focus({preventScroll:true})}};
+ stats.onclick=e=>{
+  const button=e.target.closest('button[data-level]');
+  if(!button)return;
+  const n=+button.dataset.level;
+  level=level===n?0:n;
+  refresh();
+  stats.querySelector('[data-level="'+n+'"]').focus({preventScroll:true});
+ };
  q.oninput=refresh;
  get('clear').onclick=()=>{q.value='';refresh();q.focus()};
- get('reset').onclick=()=>{vis=level=0;scope=saved?1:0;grouped=false;q.value='';refresh()};
+ get('reset').onclick=()=>{vis=level=0;scope=1;grouped=false;q.value='';refresh()};
  get('group').onclick=()=>{grouped=!grouped;refresh()};
  app.querySelectorAll('[data-vis]').forEach(b=>b.onclick=()=>{vis=+b.dataset.vis;refresh()});
  app.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{scope=+b.dataset.scope;refresh()});
