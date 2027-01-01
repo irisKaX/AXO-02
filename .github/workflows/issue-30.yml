@@ -20,7 +20,7 @@ jobs:
       - run: |
           git diff --exit-code d27a503b32347613652f7a5ed79de1dcad558893 HEAD -- . ':(exclude)reviews/issue30' ':(exclude).github/workflows/issue-30.yml'
           npm ci --no-fund --no-audit --ignore-scripts --prefix reviews/issue30
-          bash reviews/issue30/public.sh /tmp/summary
+          bash reviews/issue30/public.sh /tmp/summary context
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -48,7 +48,7 @@ jobs:
       - run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           dest=reviews/issue30/evidence/public
-          for name in field narrow live; do
+          for name in context; do
             f="/tmp/safe/$name.json"
             if [[ ! -s "$f" ]]; then continue; fi
             jq -e 'type == "object"' "$f" >/dev/null
