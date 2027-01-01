@@ -1,0 +1,116 @@
+{
+  "commit": "930c31f489896cd0517777e56e6697e9f1998655",
+  "archive": "AXO-1.5.2-test.1.zip",
+  "sha256": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+  "gitBlob": "0fd2443ae8eb58c40c708b4fdf4106bfe27fbc90",
+  "ancestors": {
+    "main": "26cfed6dd5be9610cd2a42b24ffea9509fa85a37",
+    "18": "773b813902713cf3c9a00719b83aa6e195c7847b",
+    "21": "0f69126f0b3a2fc988433be94b644a589a8ac7ab",
+    "27": "5fbcd7409fa11ba40d63845cdbcf271a07e8c2b4"
+  },
+  "rebuilt": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+  "manifest": {
+    "manifest_version": 3,
+    "name": "AXO (testovací verze)",
+    "version": "1.5.2",
+    "version_name": "1.5.2-test.1",
+    "description": "Testovací verze AXO s Plochou a Přehledem stránky. Stránky www.o2.cz kontroluje jen v tomto prohlížeči.",
+    "minimum_chrome_version": "116",
+    "permissions": [
+      "activeTab",
+      "scripting"
+    ],
+    "background": {
+      "service_worker": "worker.js"
+    },
+    "action": {
+      "default_title": "Otevřít AXO pro tuto stránku"
+    }
+  },
+  "files": {
+    "LICENSES-UI.txt": "24b4332746dc2609b162232c9f220f0dc550c2dd5f6b05581c5fa147e3a0601e",
+    "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
+    "app.js": "8dcbec5fe166ff271d70045d85ddc7c866941124b73d83461f4ecd6456096105",
+    "collect.js": "b0d41238c4f8b29dd99444bbd7e268e7130914a2ce3980684d4af4fdd6f6731e",
+    "dom.js": "1cd876ccdb471aa63fb4ace906d655fcce95449708d091a4c7e4faeee8e91c1b",
+    "fonts/big-shoulders-700.woff": "24f6433fa669126038510a131acfbf4a5591d1b8d75dc7999e8eef0bb235e2a9",
+    "fonts/inter-400.woff": "9a01b6c236f25ddbe8d382e4927d4edb9fa070211821604236607450a65fe262",
+    "fonts/inter-600-900.woff": "f0b79c7372ed209da23a3b5ac8969e77c52c17da7962bb1fda49a62402d607ea",
+    "icons.svg": "e528d3b7bc0cd8d48bb757b5793cf568fa786ba829c0bf9bf35a79cac233b895",
+    "img/explorer.webp": "3acaf0f5c63b22d08e6c34ab34ef1b8aa88e6165fd08768d237b824df1a8fd9e",
+    "img/logo.png": "d34d4b7d4efd03f5359cfb35e02c82269cd82dc83dad49a64b37d5ee217ff936",
+    "img/note.webp": "7faff9545a888590ac8c3945627011055f8a7c3ce62dd15333f7a9d621b11106",
+    "img/office.webp": "6821d5202fcc2315d6bf8695c4fcc030f5f3c5dfa9a9aac578f980a9a12baea7",
+    "img/scan-dark.webp": "c4c76eae87f06921d3f5c6251963d144795e1afa29743c3cd5450bc06e72d822",
+    "img/scan.webp": "4cb811cba3022f0a69c8f16ce304d7bc3916830054c32738d659b6affebb097e",
+    "img/weather.webp": "6d4fb6624ae990da9e2aee4ce5e4798db250ef6545763d9755495665a793387e",
+    "img/workspace-dark.webp": "eb3e9a47c893d317e16edc7a1791822cdfb704cdda29d31a0a7c78727639584d",
+    "img/workspace.webp": "7acdaf1a4811c39a540588e63af4565fff331e6b60bb5181060e1dae2c3fcda9",
+    "index.html": "f305368482c7dd35dd55e3f48fae7c9896434e9f3dc2c003b6b6128b48bfa6db",
+    "inspector.css": "2740d444a156c776aa1b60870a9956320de9651f67201bc7d4573a5c28e7553b",
+    "inspector.js": "a8305d8fdde7d1ffd2c61ebe95c4cb0519e8c4cf101d2f72b48ff7b7d7eaf0c2",
+    "manifest.json": "5f01a90858540716a317eeeecc2b3fb7c540367fbc3034ad35bfb06d81cb7421",
+    "overview.js": "8a0aa93c45a391392f8804a14ae94db02b1e0ffdf31e47304827ed97f12ccbc6",
+    "shell.css": "ffbfdbaf192be9328b2a1b4836991c32c1ee6cae0289cbd0c1292dec906dd94a",
+    "signals.js": "048132cfb825700166a2114562861387d393435947a9e727eb7dae5a4e783527",
+    "source.js": "ecef1f62dce68a8842db01e80ebd5c52059b54fb34eb39b40bd399eb3e55a0c7",
+    "state.js": "85c63b933d8fa41526e50e2d0ef03e1c2fcdecf155d3edbc0448853baed69de2",
+    "watch.js": "65958d0ee21982cc4b0dcaf10067586e0f317e438e19c8c2415679d6d4e437aa",
+    "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
+  },
+  "changedMain": [
+    "M\t.gitignore",
+    "M\tREADME.md",
+    "M\tbuild.mjs",
+    "M\textension/collect.js",
+    "M\textension/manifest.json",
+    "M\tpackage-lock.json",
+    "M\tpackage.json",
+    "M\tsrc/collector/dom.js",
+    "M\tsrc/collector/index.js",
+    "M\tsrc/collector/markup.js",
+    "M\tsrc/collector/prices.js",
+    "M\tsrc/collector/privacy.js",
+    "M\tsrc/collector/visibility.js",
+    "M\ttests/live.py",
+    "M\ttests/run.py",
+    "M\ttests/security.py"
+  ],
+  "diff21": [
+    "src/analyzer/answers.js",
+    "src/analyzer/offers.js",
+    "src/analyzer/report.js",
+    "src/analyzer/restrictions.js",
+    "src/analyzer/same-condition.js",
+    "src/analyzer/sentences.js",
+    "src/analyzer/stated-validity.js",
+    "src/analyzer/thresholds.js",
+    "src/analyzer/visible.js",
+    "src/collector/codes.js",
+    "src/collector/counters.js",
+    "src/collector/index.js",
+    "src/collector/labels.js",
+    "src/collector/markup.js",
+    "src/collector/prices.js",
+    "src/collector/privacy.js",
+    "src/inspector/index.js",
+    "src/inspector/model.js"
+  ],
+  "diff27": [
+    "extension-ui/app.js",
+    "extension-ui/collect.js",
+    "extension-ui/inspector.js",
+    "extension-ui/manifest.json",
+    "extension-ui/overview.js",
+    "extension-ui/signals.js",
+    "extension-ui/source.js",
+    "extension-ui/state.js",
+    "extension-ui/watch.js"
+  ],
+  "reviews": {
+    "19": "382215cce5f5d4135c5e36e7158f53ffd65fad0e",
+    "23": "ff686d82603e224b81cbed5a5754b9ca4857d475",
+    "25": "d38b94cdedcf0bc8f1a0d798355465848cc2d169"
+  }
+}
