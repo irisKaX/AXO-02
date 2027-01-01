@@ -2933,18 +2933,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 [data-tone=ok]{--signal:#098446;--accent:#066444}
 #app .pi4 [data-tone=warn]{--signal:#ff7900;--accent:#ff6200}
 #app .pi4 [data-tone=bad]{--signal:#ef233c;--accent:#c61836}
-#app .layout:is(.pi4,.pi5,.pi6) .pi-title{display:flex;align-items:center;gap:15px;flex-wrap:wrap;row-gap:2px}
-#app .layout:is(.pi4,.pi5,.pi6) .pi-title h1{margin:0}
-#app .layout.ov:is(.pi4,.pi5,.pi6) .pi-head .pi-title p{flex-basis:100%;font-size:clamp(13px,1.43cqw,15px);line-height:1.32;color:var(--sub4);text-wrap:pretty}
+#app .layout:is(.pi4,.pi5,.pi6,.pi7) .pi-title{display:flex;align-items:center;gap:15px;flex-wrap:wrap;row-gap:2px}
+#app .layout:is(.pi4,.pi5,.pi6,.pi7) .pi-title h1{margin:0}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7) .pi-head .pi-title p{flex-basis:100%;font-size:clamp(13px,1.43cqw,15px);line-height:1.32;color:var(--sub4);text-wrap:pretty}
 /* Katalog 02, 44. Souhrn v záhlaví používá plný štítek jako v konvertoru. */
-#app .layout.ov:is(.pi4,.pi5,.pi6) .pi-head .pi-title .m6-badge{
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7) .pi-head .pi-title .m6-badge{
  display:inline-flex;align-items:center;gap:6px;max-width:100%;margin:0;padding:6px 11px;
  border-radius:7px;background:#545260;color:white;font:650 clamp(13px,1.35cqw,14px)/1.25 AxInter,sans-serif;letter-spacing:-.012em;
 }
-#app .layout.ov:is(.pi4,.pi5,.pi6) .pi-head .pi-title .m6-badge[data-tone=warn]{background:var(--accent);color:#101310}
-#app .layout.ov:is(.pi4,.pi5,.pi6) .pi-head .pi-title .m6-badge[data-tone=ok]{background:#1ee308;color:#101310}
-#app .layout.ov:is(.pi4,.pi5,.pi6) .pi-head .pi-title .m6-badge[data-tone=bad]{background:#c61836}
-#app :is(.pi4,.pi5,.pi6) .pi-title .m6-badge svg{flex:none;width:1.24em;height:1.24em;stroke-width:2.4;color:inherit}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7) .pi-head .pi-title .m6-badge[data-tone=warn]{background:var(--accent);color:#101310}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7) .pi-head .pi-title .m6-badge[data-tone=ok]{background:#1ee308;color:#101310}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7) .pi-head .pi-title .m6-badge[data-tone=bad]{background:#c61836}
+#app :is(.pi4,.pi5,.pi6,.pi7) .pi-title .m6-badge svg{flex:none;width:1.24em;height:1.24em;stroke-width:2.4;color:inherit}
 #app .pi4 .m4-state svg{height:1.22em;width:1.22em;color:var(--signal);stroke-width:2.1}
 #app .pi4 .m4-grid{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:var(--space4);flex:1 0 auto;align-content:stretch;min-height:min-content;padding:2px;font:400 clamp(14px,1.52cqw,17px)/1.44 AxInter,sans-serif;letter-spacing:-.014em;color:var(--ink)}
 #app .pi4 .m4-stack{display:grid;grid-template-rows:auto auto auto;min-height:0;gap:var(--space4);grid-template-columns:minmax(0,1fr)}
@@ -3094,18 +3094,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  :root:not([data-static]) #app .pi4 .m5-stage.m5-switch{animation:m5-enter .21s ease-out}
 }
 @keyframes m5-enter{from{opacity:.55;transform:translateY(2px)}}
-#app .layout.ov:is(.pi4,.pi5,.pi6) .pi-head .analysis-tools .m4-examples{display:inline-flex!important;align-items:center;width:auto;height:auto;gap:4px;padding:3px 4px;margin:-3px -4px;border-radius:6px;color:#6d29d9;background:white;font:650 13px/1.3 AxInter,sans-serif;transition:background .15s,color .15s}
-#app .layout.ov:is(.pi4,.pi5,.pi6) .pi-head .analysis-tools .m4-examples:hover{color:white;background:#6d29d9}
-#app :is(.pi4,.pi5,.pi6) .m4-examples svg{width:15px;height:15px}
-#app :is(.pi4,.pi5,.pi6) .m4-modal{width:min(580px,95vw);padding:21px;overflow:auto;scrollbar-gutter:auto}
-#app :is(.pi4,.pi5,.pi6) .m4-modal .p2-options{gap:7px}
-#app :is(.pi4,.pi5,.pi6) .m4-modal .p2-options button{display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;border-radius:11px;padding:9px 10px;text-align:left;color:var(--ink);border:1px solid var(--rule);font:650 14px/1.25 AxInter,sans-serif;transition:background .16s,color .16s}
-#app :is(.pi4,.pi5,.pi6) .m4-modal small{display:block;color:var(--sub4);font-size:12px;font-weight:450;margin-top:3px}
-#app :is(.pi4,.pi5,.pi6) .m4-modal .p2-options button[aria-pressed=true]{color:#0050ff;box-shadow:inset 0 0 0 1px #0050ff;border-color:#0050ff}
-#app :is(.pi4,.pi5,.pi6) .m4-modal .p2-options button:hover{color:#fff;background:#6d29d9;border-color:#6d29d9;box-shadow:none}
-#app :is(.pi4,.pi5,.pi6) .m4-modal .p2-options button:hover :is(svg,small){color:inherit}
-#app :is(.pi4,.pi5,.pi6) .m4-modal button:focus-visible,#app :is(.pi4,.pi5,.pi6) .m4-examples:focus-visible{outline:2px solid #6d29d9;outline-offset:2px}
-#app :is(.pi4,.pi5,.pi6) .m4-modal .p2-dialog-title button{border:0;cursor:pointer}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7) .pi-head .analysis-tools .m4-examples{display:inline-flex!important;align-items:center;width:auto;height:auto;gap:4px;padding:3px 4px;margin:-3px -4px;border-radius:6px;color:#6d29d9;background:white;font:650 13px/1.3 AxInter,sans-serif;transition:background .15s,color .15s}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7) .pi-head .analysis-tools .m4-examples:hover{color:white;background:#6d29d9}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-examples svg{width:15px;height:15px}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal{width:min(580px,95vw);padding:21px;overflow:auto;scrollbar-gutter:auto}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal .p2-options{gap:7px}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal .p2-options button{display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;border-radius:11px;padding:9px 10px;text-align:left;color:var(--ink);border:1px solid var(--rule);font:650 14px/1.25 AxInter,sans-serif;transition:background .16s,color .16s}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal small{display:block;color:var(--sub4);font-size:12px;font-weight:450;margin-top:3px}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal .p2-options button[aria-pressed=true]{color:#0050ff;box-shadow:inset 0 0 0 1px #0050ff;border-color:#0050ff}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal .p2-options button:hover{color:#fff;background:#6d29d9;border-color:#6d29d9;box-shadow:none}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal .p2-options button:hover :is(svg,small){color:inherit}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal button:focus-visible,#app :is(.pi4,.pi5,.pi6,.pi7) .m4-examples:focus-visible{outline:2px solid #6d29d9;outline-offset:2px}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal .p2-dialog-title button{border:0;cursor:pointer}
 #app .pi4 .m4-robots dl{align-content:space-evenly}
 #app .pi4 .m4-field:has(textarea:not([hidden])) .m4-head{margin-bottom:5px}
 #app .pi4 .m4-field .m4-value:has(textarea:not([hidden])){margin-bottom:4px}
@@ -3117,9 +3117,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 .m4-robots[data-tone=bad] dd[data-alert],#app .pi4 .m4-robots[data-tone=warn] dd[data-alert]{color:var(--accent)}
 #app .pi4 .m4-field .m4-state svg{flex:none}
 @media(max-height:550px){
- #app :is(.pi4,.pi5,.pi6) .m4-modal{padding:14px 18px;max-height:96vh}
- #app :is(.pi4,.pi5,.pi6) .m4-modal p{margin:6px 0 10px}
- #app :is(.pi4,.pi5,.pi6) .m4-modal .p2-options button{padding:6px 9px}
+ #app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal{padding:14px 18px;max-height:96vh}
+ #app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal p{margin:6px 0 10px}
+ #app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal .p2-options button{padding:6px 9px}
 }
 @container(max-width:745px){
  #app .pi4 .m4-stack+.m4-stack{grid-template-rows:auto auto}
@@ -3134,11 +3134,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  #app .pi4 .m4-field .m4-value p{font-size:.96em}
  #app .pi4 .m4-grid{font-size:13px}
 }
-#app :is(.pi4,.pi5,.pi6) .m4-modal .p2-options button[data-case=clean]:not(:hover) svg{color:#098446}
-#app :is(.pi4,.pi5,.pi6) .m4-modal .p2-options button[data-tone=bad]:not(:hover) svg{color:#ef233c}
-#app :is(.pi4,.pi5,.pi6) .m4-modal .p2-options button[data-tone=warn]:not(:hover) svg{color:#ff7900}
-#app :is(.pi4,.pi5,.pi6) .m4-modal .p2-options button[data-tone=none]:not(:hover) svg{color:#62626c}
-#app :is(.pi4,.pi5,.pi6) .m4-modal .p2-options button[aria-pressed=true]:not(:hover) small{color:#0050ff}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal .p2-options button[data-case=clean]:not(:hover) svg{color:#098446}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal .p2-options button[data-tone=bad]:not(:hover) svg{color:#ef233c}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal .p2-options button[data-tone=warn]:not(:hover) svg{color:#ff7900}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal .p2-options button[data-tone=none]:not(:hover) svg{color:#62626c}
+#app :is(.pi4,.pi5,.pi6,.pi7) .m4-modal .p2-options button[aria-pressed=true]:not(:hover) small{color:#0050ff}
 #app .pi4 .m4-result .m4-source small{overflow-wrap:anywhere}
 #app .pi4 .m4-grid .m4-field .m4-value textarea{min-width:0}
 </style>
@@ -3363,13 +3363,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app :is(.pi5,.pi6) :is(.h56-foot button,.h56-show):focus-visible{outline:2px solid #6d29d9;outline-offset:3px}
 #app .pi5 .ht-code{position:relative;z-index:1;margin:4px 8px 10px 47px;animation:ax-in .16s ease-out}
 #app .pi5 #ht-dialog .ht-code{margin:4px 0 0}
-#app :is(.pi5,.pi6) .ht-code .ht-code-top{background:#28282f;font:500 13px AxInter,sans-serif;color:#c9c9d2;gap:7px;padding:6px 9px 6px 16px}
-#app :is(.pi5,.pi6) .ht-code .ht-code-top b{color:#fff;margin-right:8px}
-#app :is(.pi5,.pi6) .ht-code .ht-code-top [data-ax]{--ax-box:32px;--ax-glyph:17px;--ax-round:8px;--ax-idle:white;margin-left:0}
-#app :is(.pi5,.pi6) .ht-code .ht-code-top :is([data-do=copy-code],[data-action=code]){margin-left:auto}
-#app :is(.pi5,.pi6) .ht-code pre{background:#1b1b20!important;color:#aaaab5}
-#app :is(.pi5,.pi6) .ht-code .tn{color:#79c5ff}
-#app :is(.pi5,.pi6) .ht-code .attr{color:#ffc18c}
+#app :is(.pi5,.pi6,.pi7) .ht-code .ht-code-top{background:#28282f;font:500 13px AxInter,sans-serif;color:#c9c9d2;gap:7px;padding:6px 9px 6px 16px}
+#app :is(.pi5,.pi6,.pi7) .ht-code .ht-code-top b{color:#fff;margin-right:8px}
+#app :is(.pi5,.pi6,.pi7) .ht-code .ht-code-top [data-ax]{--ax-box:32px;--ax-glyph:17px;--ax-round:8px;--ax-idle:white;margin-left:0}
+#app :is(.pi5,.pi6,.pi7) .ht-code .ht-code-top :is([data-do=copy-code],[data-action=code]){margin-left:auto}
+#app :is(.pi5,.pi6,.pi7) .ht-code pre{background:#1b1b20!important;color:#aaaab5}
+#app :is(.pi5,.pi6,.pi7) .ht-code .tn{color:#79c5ff}
+#app :is(.pi5,.pi6,.pi7) .ht-code .attr{color:#ffc18c}
 #app .pi5 .ht-node[aria-selected=true]>.ht-row .lk-acts button{--ax-hot:#00008c}
 #app .pi5 .hf-entry:focus-within{box-shadow:inset 3px 0 #0050ff}
 @media(prefers-reduced-motion:reduce){#app .pi5 :is(#ht-dialog[open],.h56-inner,.ht-code),#app #lk-screen.pi6 :is(#lk-grid,.six-detail) .ht-code{animation:none!important}}
@@ -3419,6 +3419,192 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  #app .pi5 #ht-issues span{display:none}
 }
 @media(prefers-reduced-motion:reduce){#app .pi5 .h55-note{animation:none}}
+</style>
+<style id="pi7">
+#app .layout.ov.pi7>.ovmain{container-type:inline-size;--sub4:#585568;--accent:#ff6200;--sp:clamp(10px,1.55vh,16px);--edge:#dedee3;--ink:#161617}
+#app .layout.ov.pi7 .ovhead.pi-head{padding-bottom:0;border-bottom:0;margin:0 0 var(--sp)}
+#app .layout.ov.pi7 .pi-title{column-gap:12px}
+#app .pi7 .p7-summary{display:flex;gap:6px;flex-wrap:wrap}
+#app .pi7 .p7-summary button{border:0;cursor:pointer;transition:filter .15s,scale .12s}
+#app .pi7 .p7-summary button:hover{filter:brightness(.91)}
+#app .pi7 button:enabled:active{scale:.98}
+#app .pi7 button:focus-visible{outline:2px solid #6d29d9;outline-offset:2px}
+#app .pi7 [hidden]{display:none!important}
+#app .pi7 .p7-bar{display:grid;grid-template-columns:repeat(4,1fr);padding:4px;gap:4px;margin-bottom:var(--sp);background:#f5f5f6;border-radius:14px;flex:none}
+#app .pi7 [data-result]{--mark:#0050ff;display:flex;align-items:center;gap:9px;padding:10px clamp(10px,1.8cqw,20px);position:relative;font:600 clamp(13px,1.6cqw,16px)/1.2 AxInter,sans-serif;background:transparent;color:var(--ink);border:0;border-radius:10px;transition:background .16s,box-shadow .16s,color .16s}
+#app .pi7 [data-result=ok]{--mark:#078443}
+#app .pi7 [data-result=diff]{--mark:#c61836}
+#app .pi7 [data-result=unknown]{--mark:#ff6200}
+#app .pi7 [data-result] svg{color:var(--mark);width:21px;height:21px;flex:none}
+#app .pi7 [data-result] b{margin-left:auto;font:750 clamp(22px,2.7cqw,28px)/1.2 AxInter,sans-serif;font-variant-numeric:tabular-nums}
+#app .pi7 [data-result]+button:before{content:'';position:absolute;left:-2px;top:20%;bottom:20%;width:1px;background:#d9d9df}
+#app .pi7 [data-result]:disabled{color:#71717b;cursor:default}
+#app .pi7 [data-result]:disabled svg{color:inherit}
+#app .pi7 [data-result]:enabled:is(:hover,[aria-pressed=true]){background:white;box-shadow:inset 0 0 0 2px var(--mark)}
+#app .pi7 [data-result=all][aria-pressed=true]{background:#0050ff;color:white}
+#app .pi7 [data-result=all][aria-pressed=true] svg{color:white}
+#app .pi7 [data-result]:is(:hover,[aria-pressed=true]):before,#app .pi7 [data-result]:is(:hover,[aria-pressed=true])+button:before{opacity:0}
+@container(max-width:785px){#app .pi7 [data-result]{gap:5px;padding:9px 8px}#app .pi7 [data-result] svg{width:17px;height:17px}}
+#app .pi7 .costtools{gap:12px}
+#app .pi7 .costfilter{gap:9px;min-width:0}
+#app .pi7 .costfilter:only-of-type{flex:0 1 540px}
+#app .pi7 .costfilter>span{white-space:nowrap}
+#app .pi7 .costfilter .ht-toggle{min-width:0}
+#app .pi7 .costfilter .ht-toggle>button{padding:0 8px;white-space:nowrap}
+#app .pi7 .costinfo{padding:5px 0;min-height:36px;font:500 13px AxInter,sans-serif;color:var(--sub4);justify-content:flex-start}
+#app .pi7 .p7-clear{background:white;border:1px solid var(--edge);border-radius:8px;font:650 13px AxInter,sans-serif;color:#0050ff;display:flex;align-items:center;padding:4px 8px;gap:7px}
+#app .pi7 .p7-clear svg{width:15px;height:15px}
+#app .pi7 .p7-clear:hover{background:#0050ff;color:white}
+@container(max-width:940px){#app .pi7 .costfilter{align-items:stretch;flex-direction:column;gap:4px}#app .pi7 .costtools{align-items:end}}
+#app .pi7 .ovmain>#costrows{margin:0 -8px 0 -7px;padding:5px 7px 10px;gap:clamp(11px,1.5cqw,18px);scrollbar-gutter:stable;min-height:0}
+#app .pi7 .ovmain>#costrows.p7-one{grid-template-columns:1fr}
+#app .pi7 [data-state=diff]{--tone:#c61836;--sig:#c61836}
+#app .pi7 [data-state=unknown]{--tone:#161617;--sig:#ff6200}
+#app .pi7 [data-state=ok]{--tone:#076640;--sig:#078443}
+#app .pi7 .p7-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;background:white;cursor:pointer;text-align:left;border:1px solid var(--edge);border-radius:16px;padding:clamp(12px,1.45cqw,20px) clamp(14px,1.85cqw,24px);color:var(--ink);font:500 14px/1.3 AxInter,sans-serif;transition:border-color .18s,translate .18s,box-shadow .18s;overflow-wrap:anywhere}
+#app .pi7 .p7-card:hover{translate:0 -2px;border-color:#6d29d9;box-shadow:0 6px 15px #27175612}
+#app .pi7 .p7-top,#app .pi7 .p7-state{display:flex;align-items:center;gap:6px}
+#app .pi7 .p7-top b{font:750 clamp(18px,2.2cqw,24px)/1.2 AxInter,sans-serif;letter-spacing:-.03em;margin-right:auto}
+#app .pi7 .p7-state{font:700 clamp(13px,1.5cqw,15px)/1.22 AxInter,sans-serif;color:var(--tone);gap:5px;flex:none}
+#app .pi7 .p7-state svg{width:17px;height:17px;color:var(--sig);stroke-width:2.4}
+#app .pi7 .p7-top>svg{width:18px;height:18px;color:#6d29d9;flex:none;transition:translate .18s}
+#app .pi7 .p7-card:hover .p7-top>svg{translate:2px 0}
+#app .pi7 .p7-pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--edge);margin-top:11px;padding-top:10px}
+#app .pi7 .p7-pair>span+span{border-left:1px solid var(--edge);padding-left:clamp(11px,1.7cqw,20px)}
+#app .pi7 .p7-pair small,#app .pi7 .p7-variant{display:block;color:var(--sub4);font:500 clamp(13px,1.5cqw,15px)/1.3 AxInter,sans-serif}
+#app .pi7 .p7-variant{margin-top:4px}
+#app .pi7 .p7-pair strong{display:flex;gap:4px 7px;align-items:baseline;flex-wrap:wrap;font:730 clamp(23px,2.7cqw,31px)/1.2 AxInter,sans-serif;letter-spacing:-.04em;margin-top:3px}
+#app .pi7 .p7-pair strong.p7-word{font-size:clamp(18px,2.2cqw,23px);color:#585568;letter-spacing:-.022em}
+#app .pi7 .p7-pair em{font:500 13px AxInter,sans-serif;letter-spacing:0;color:var(--sub4)}
+#app .pi7 [data-state=diff] .p7-pair>span+span strong{color:var(--tone)}
+#app .pi7 .p7-why{font:550 clamp(13px,1.48cqw,15px)/1.4 AxInter,sans-serif;margin-top:10px;border-left:3px solid var(--sig);padding-left:9px}
+@container(max-width:780px){#app .pi7 .p7-pair em{flex-basis:100%}#app .pi7 .p7-pair small{font-size:12px}}
+#app .pi7 .p7-bar [data-result=all][aria-pressed=true]:enabled{background:#0050ff;color:white;box-shadow:none}
+#app .pi7 .p7-bar [data-result=all][aria-pressed=true]:enabled:hover{background:#00008c}
+#app .pi7 .p7-walk{display:flex;align-items:center;margin-left:auto;gap:7px;--ax-box:29px;--ax-glyph:17px}
+#app .pi7 .p7-walk b{color:#161617}
+#app .pi7 [data-p7=back] svg,#app .pi7 [data-p7=prev] svg{rotate:180deg}
+#app .pi7 .p7-link{display:inline-flex;align-items:center;gap:6px;border:0;font:700 14px AxInter,sans-serif;color:#6d29d9;background:transparent;padding:5px;border-radius:7px;cursor:pointer}
+#app .pi7 .p7-link:hover{color:#4b13bf;text-decoration:underline}
+#app .pi7 .p7-advice{border-left:3px solid var(--sig);padding-left:14px;font:450 15px/1.45 AxInter,sans-serif;color:#161617;margin:6px 3px}
+#app .pi7 .p7-advice b{font-size:17px;letter-spacing:-.02em}
+#app .pi7 .p7-advice p{margin:4px 0 0;text-wrap:pretty}
+#app .pi7 .p7-dialog{width:min(980px,94vw);margin:auto;inset:0;max-height:92dvh;background:white;color:#161617;overflow:auto;overscroll-behavior:contain;border:0;border-radius:20px;box-shadow:0 20px 70px #17133233;padding:0;--sub4:#585568;--edge:#dedee3;font:450 14px/1.45 AxInter,sans-serif}
+#app .pi7 .p7-dialog::backdrop{background:#16152866}
+#app .pi7 .p7-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:17px 24px;background:white;border-bottom:1px solid var(--edge)}
+#app .pi7 .p7-head>div{margin-right:auto}
+#app .pi7 .p7-head small{color:var(--sub4);font-size:13px}
+#app .pi7 .p7-head h2{margin:2px 0 0;font:700 33px/1 AxBig,sans-serif}
+#app .pi7 .p7-head [data-p7=close]{margin-left:10px}
+#app .pi7 .p7-body{display:grid;grid-template-columns:1fr 1.17fr;gap:25px;padding:22px 24px}
+#app .pi7 .p7-body>div{min-width:0;overflow-wrap:anywhere;container-type:inline-size}
+#app .pi7 .p7-dialog .p7-pair strong{font-size:24px}
+#app .pi7 .p7-dialog .p7-pair .p7-word{font-size:19px}
+#app .pi7 .p7-dialog .p7-pair em{flex-basis:100%}
+#app .pi7 .p7-explain{margin:14px 0 0;font:650 15px/1.4 AxInter,sans-serif}
+#app .pi7 .p7-dialog .p7-advice{margin:17px 0;font-size:14px}
+#app .pi7 .p7-dialog dl{margin:18px 0 0}
+#app .pi7 .p7-dialog dl div{display:flex;gap:12px;justify-content:space-between;border-top:1px solid var(--edge);padding:8px 0}
+#app .pi7 .p7-dialog dt{color:var(--sub4)}
+#app .pi7 .p7-dialog dd{margin:0;text-align:right;font-weight:650}
+@media(max-width:820px){#app .pi7 .p7-body{grid-template-columns:1fr}}
+#app .pi7 .p7-actions{display:flex;flex-wrap:wrap;justify-content:space-between;margin:9px -5px 0}
+#app .pi7 .p7-proof .ht-toggle{display:flex;width:100%;margin-bottom:14px}
+#app .pi7 .p7-proof .ht-toggle button{flex:1}
+#app .pi7 .p7-proof .ht-toggle button:disabled{opacity:.55;cursor:default}
+#app .pi7 .ht-code{margin:0}
+#app .pi7 .ht-code .ht-code-top button{margin-left:auto}
+#app .pi7 .ht-code pre{display:block;padding:13px 0;max-height:51vh;overflow:auto;overscroll-behavior:contain}
+#app .pi7 .ht-code pre:before{display:none}
+#app .pi7 .p7-line{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding-right:12px;line-height:1.75}
+#app .pi7 .p7-line button{font:inherit;color:#b5b5c1;background:none;border:0;border-right:1px solid #ffffff25;text-align:right;padding:0 12px 0 0;cursor:pointer;align-self:stretch}
+#app .pi7 .p7-line button:focus-visible{outline-offset:-2px;outline-color:white}
+#app .pi7 .p7-line[data-price=true]{background:#ffffff12;box-shadow:inset 3px 0 #79c5ff}
+#app .pi7 .p7-line:has(button:hover){background:#ffffff22}
+#app .pi7 .p7-line:has(button[aria-pressed=true]){background:#462790;box-shadow:inset 3px 0 #bc9cff}
+#app .pi7 .p7-value{color:#abe3af}
+#app .pi7 .p7-hint{font:500 13px/1.45 AxInter,sans-serif;color:#585568}
+#app .pi7 .p7-map{padding:18px;border:1px solid #dedee3;border-radius:14px}
+#app .pi7 .p7-map p{margin:6px 0 14px;color:#585568}
+#app .pi7 .p7-map div{padding:10px;display:flex;justify-content:space-between;align-items:center;border-radius:9px;gap:12px}
+#app .pi7 .p7-map div[aria-current=true]{background:#0050ff;color:white}
+#app .pi7 .p7-toast:not(:empty){position:sticky;bottom:15px;margin:-44px auto 6px;padding:10px 15px;border-radius:11px;width:max-content;background:#161617;color:white;font:650 14px AxInter,sans-serif;pointer-events:none}
+#app .pi7 .p7-source .ht-code .ht-code-top button[data-ax]{margin-left:auto}
+#app .pi7 .p7-line button[data-line]{border-radius:0}
+#app .pi7 .p7-dialog p.p7-explain{color:var(--ink,#161617)}
+#app .pi7 .p7-dialog .p7-advice p{color:#353541}
+@media(max-height:700px){
+ #app .pi7 .p7-head{padding:10px 20px}
+ #app .pi7 .p7-body{padding:14px 20px}
+ #app .pi7 .p7-dialog .p7-advice,#app .pi7 .p7-dialog dl{margin:11px 0 0}
+ #app .pi7 .p7-dialog dl div{padding:5px 0}
+ #app .pi7 .p7-dialog .p7-explain{margin-top:8px}
+ #app .pi7 .p7-proof .ht-toggle{margin-bottom:10px}
+ #app .pi7 .p7-line{line-height:1.55}
+}
+#app .pi7 .p7-date{font:650 13px/1.35 AxInter,sans-serif;color:#0050ff;margin-top:9px}
+#app .pi7 .p7-dialog dt{flex:none}
+#app .pi7 .p7-dialog dd{max-width:66%}
+#app .pi7 .p7-dialog .p7-facts{--ink:#161617}
+#app .pi7 .m4-modal .p2-options button>svg{width:20px;height:20px;flex:none}
+#app .pi7 .m4-modal .p2-options button span{text-align:left}
+#app .pi7 .p7-proof button:disabled{pointer-events:none}
+#app .pi7 [data-state=diff][data-difference=false] .p7-pair>span+span strong{color:#161617}
+#app .pi7 .p7-map button{display:flex;width:100%;text-align:left;align-items:center;gap:12px;padding:10px 8px;cursor:pointer;background:white;font:650 15px AxInter,sans-serif;color:#161617;border:0;border-bottom:1px solid #dedee3}
+#app .pi7 .p7-map button:last-child{border-bottom:0}
+#app .pi7 .p7-map button small{display:block;font:500 13px AxInter,sans-serif;color:#585568;margin-top:3px}
+#app .pi7 .p7-map button[data-error=true] :is(b,small){color:#c61836;font-weight:700}
+#app .pi7 .p7-map button b{margin-left:auto}
+#app .pi7 .p7-map button svg{width:18px;height:18px;color:#6d29d9}
+#app .pi7 .p7-map button:hover{box-shadow:inset 0 0 0 1px #6d29d9;border-radius:9px;color:#6d29d9}
+#app .pi7 .p7-spot{display:block;margin:10px 4px}
+#app .pi7 .p7-empty{grid-column:1/-1;display:grid;justify-items:center;gap:12px;padding:clamp(15px,5vh,50px) 12px;text-align:center}
+#app .pi7 .p7-empty h2{margin:0;font:750 22px/1.2 AxInter,sans-serif;letter-spacing:-.03em}
+#app .pi7 .p7-empty p{margin:0 0 5px;color:#585568;max-width:49ch;font:450 15px/1.45 AxInter,sans-serif;text-wrap:pretty}
+#app .pi7 .p7-empty .lk-btn{padding:0 19px;height:44px;background:#6d29d9;color:white;font:650 15px AxInter,sans-serif;border:0;border-radius:12px}
+#app .pi7 .p7-empty .lk-btn:hover{background:#4b13bf}
+#app .pi7 .m4-modal{--rule:#dedee3;--ink:#161617;--sub4:#585568;--violet:#6d29d9}
+/* PI7.11 – odezva, klávesnice a menší okna */
+#app .pi7 .m4-modal [data-case=clean]:not(:hover) svg{color:#078443}
+#app .pi7 .p7-summary:empty{display:none}
+#app .pi7 .p7-summary [aria-pressed=true]{box-shadow:0 0 0 2px white,0 0 0 3px currentColor}
+#app .pi7 .p7-summary [data-tone=bad][aria-pressed=true]{box-shadow:0 0 0 2px white,0 0 0 3px #c61836}
+#app .pi7 .p7-card:focus-visible{outline-offset:1px}
+#app .pi7 .p7-card:enabled:active{scale:.993}
+#app .pi7 .p7-bar [data-result]:not([aria-pressed=true]):enabled:hover{box-shadow:inset 0 0 0 1px var(--mark)}
+#app .pi7 .p7-bar [data-result][aria-pressed=true]:enabled:hover{box-shadow:inset 0 0 0 2px var(--mark),0 2px 6px #16161722}
+#app .pi7 .p7-bar [data-result=all][aria-pressed=true]:enabled:hover{box-shadow:none}
+@container(max-width:780px){
+ #app .layout.ov.pi7 .pi-head .pi-title h1{font-size:30px}
+ #app .layout.ov.pi7 .pi-head .pi-title .m6-badge{font-size:12px;padding:5px 7px;gap:4px}
+ #app .pi7 .p7-bar{grid-template-columns:1fr .9fr 1fr 1.22fr}
+ #app .pi7 [data-result] span{font-size:12px}
+ #app .pi7 .costfilter:only-of-type{align-items:center;flex-direction:row;gap:10px}
+ #app .pi7 .p7-top b{font-size:17px}
+ #app .pi7 .p7-state{font-size:12px}
+ #app .pi7 .p7-card{padding:10px 12px}
+ #app .pi7 .p7-pair{margin-top:7px;padding-top:7px}
+ #app .pi7 .p7-pair strong{font-size:21px}
+ #app .pi7 .p7-why{margin-top:6px}
+ #app .pi7 .p7-one .p7-pair em{flex-basis:auto}
+}
+@media(max-height:540px){
+ #app .pi7 .p7-dialog .p7-body{padding:11px 17px}
+ #app .pi7 .p7-head{padding:8px 17px}
+ #app .pi7 .p7-dialog .p7-advice{font-size:13px;margin-top:8px}
+ #app .pi7 .p7-dialog dl div{padding:4px 0}
+ #app .pi7 .p7-dialog .p7-facts .p7-pair em{flex-basis:auto}
+ #app .pi7 .ht-code pre{max-height:57vh}
+}
+@media(prefers-reduced-motion:no-preference){
+ #app .pi7 .p7-dialog[open]{animation:pi2-enter .22s ease-out}
+ #app .pi7 :is(.p7-card,.p7-advice,.p7-empty,.p7-source>div,.p7-toast:not(:empty)){animation:ax-in .18s ease-out}
+ #app .pi7 button{transition-duration:.18s}
+}
+@media(prefers-reduced-motion:reduce){
+ #app .pi7 *,#app .pi7 *:before,#app .pi7 *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ #app .pi7 .p7-card:hover,#app .pi7 .p7-card:hover svg{translate:none}
+}
 </style>
 <style id="pi6">
 #app .layout.ov.pi6>.ovmain{container-type:inline-size;--sub4:#585568;--accent:#ff6200;--sp:clamp(9px,1.55vh,16px);--edge:#dedee3;--brand:#6d29d9;--text:#161617}
@@ -6323,7 +6509,7 @@ window.axoPrices=function(saved){
  const host=saved?saved.host:app;
  host.replaceChildren(template.cloneNode(true));host.querySelector('.cost').classList.toggle('hv-ro',!!saved);
  host.querySelector('.cost aside').outerHTML=sideNav('Ceny a nabídky',saved?.states);host.querySelector('[data-price-head]').outerHTML=inspectorHeader('Ceny a nabídky',saved);
- activate(saved,host)
+ if(saved)activate(saved,host);else mountPrices7(host.querySelector(".cost"));
 };
 })();
 <\/script>
@@ -8250,6 +8436,397 @@ function socialScreen(saved){
   });
   select(app.querySelector('#og-'+net27));
 }
+// PI7.1 – rozhraní aktuální analýzy. Archiv nadále používá svůj uložený snímek.
+const priceSessions7=new WeakMap();
+function prices7(report){
+ if(!priceSessions7.has(report))priceSessions7.set(report,{mode:'oneplay',offer:'Samostatně',kind:'',status:'all'});
+ return priceSessions7.get(report);
+}
+// PI7.3 – volby i počty vycházejí ze stejných variant.
+function sampleRows7(state){
+ const base=['Samostatně','O2 Spolu'].flatMap((offer,i)=>summaryPrices(i).map((r,j)=>({...r,id:i+'-'+j,offer,kind:'Běžná',unit:'měsíčně'})));
+ const model=(row,extra)=>({...row,...extra});
+ if(state.mode==='time')return [
+  model(base[0],{future:249,from:'1. 2. 2027',context:'Od 1. 2. 2027 je v FAQ oznámena cena 249 Kč. Současná cena 199 Kč se s ní neporovnává.'}),
+  model(base[1],{kind:'Akční',price:299,sd:299,until:'2027-01-31',terms:'První tři měsíce pro nové zákazníky',regular:399}),
+  model(base[2],{name:'HBO Max',kind:'Akční',price:0,sd:0,until:'2026-12-27',terms:'První měsíc za 0 Kč'}),
+  model(base[5],{kind:'Akční',price:249,sd:249,until:'2027-01-31',terms:'Při aktivaci s internetem',regular:349})
+ ];
+ if(state.mode==='units')return [
+  model(base[1],{minimum:true}),
+  model(base[0],{sdUnit:'ročně'}),
+  model(base[6],{terms:'Pouze s další službou v O2 Spolu'})
+ ];
+ if(state.mode==='places')return [
+  model(base[2],{sd:599,others:[['Srovnávací tabulka',599],['FAQ',599],['Banner',549]]}),
+  model(base[0],{others:[['Srovnávací tabulka',199],['FAQ',249,'2027-02-01']]}),
+  model(base[6],{others:[['Banner',499]]})
+ ];
+ if(state.mode==='clean')return base.slice(0,4).map(x=>({...x,sd:x.price}));
+ if(state.mode==='empty'||state.mode==='failed')return [];
+ if(state.mode==='missing')return base.slice(0,4).map(x=>({...x,sd:null}));
+ if(state.mode==='complete')return base.slice(0,3);
+ if(state.mode==='partial')return [base[0],model(base[1],{ambiguous:true,sd:null}),model(base[2],{pending:true,sd:null})];
+ return base;
+}
+// PI7.9 – referenční tarifka, její varianta a datum ukázkového snímku.
+function offers7(state){
+ const day='2027-01-02';
+ return sampleRows7(state).map(r=>{
+  const expired=!!r.until&&r.until<day;
+  const places=[['Tarifka',r.price],...(r.others||[])].map(([label,price,from])=>({label,price,from,later:!!from&&from>day}));
+  const conflict=places.find(x=>!x.later&&x.price!==r.price);
+  const review=typeof r.price!=='number'||r.sd==null||r.minimum;
+  const state=expired||conflict?'diff':review?'unknown':r.sd!==r.price||r.sdUnit&&r.sdUnit!==r.unit?'diff':'ok';
+  const difference=r.sd!=null&&typeof r.price==='number'&&r.sd!==r.price;
+  const note=expired?'Akce již skončila':conflict?'Rozpor na stránce':review?'Je potřeba ověřit cenu':state==='ok'?'Shoda':'Neshoda';
+  return {...r,expired,places,conflict,state,difference,note};
+ });
+}
+function scope7(state){
+ return offers7(state).filter(x=>(!state.offer||x.offer===state.offer)&&(!state.kind||x.kind===state.kind));
+}
+function reason7(r){
+ if(r.ambiguous)return 'Nabídce odpovídá více záznamů v datech.';
+ if(r.pending)return 'Kontrola se přerušila před načtením dat.';
+ if(r.conflict)return r.conflict.label+' uvádí '+r.conflict.price+' Kč místo '+r.price+' Kč v tarifce.';
+ if(r.expired)return 'Akce skončila 27. 12. 2026, ale je stále viditelná.';
+ if(r.minimum)return 'Tarifka uvádí cenu od určité částky, data pevnou cenu.';
+ if(r.sdUnit)return 'Cena je na stránce měsíční, v datech roční.';
+ return '';
+}
+function summary7(report){
+ const state=prices7(report),scope=scope7(state);
+ const diff=scope.filter(x=>x.state==='diff'),unknown=scope.filter(x=>x.state==='unknown');
+ const place=state.offer||'Všechny varianty';
+ const priceNote=!scope.length?state.mode==='failed'?'Ceny se nepodařilo načíst.':state.mode==='empty'?'Stránka neobsahuje nabídky.':'Ve výběru nejsou ceny k porovnání.':diff.length?reason7(diff[0])||diff[0].name+' ('+diff[0].offer+') má na stránce '+diff[0].price+' Kč a v datech '+diff[0].sd+' Kč.':unknown.length?unknown[0].name+' ('+unknown[0].offer+') vyžaduje kontrolu.':'Ceny se shodují pro výběr „'+place+'“.';
+ return {scope,diff,unknown,priceNote};
+}
+function mountPrices7(root){
+ const report=axoDashboard.currentReport(),s=prices7(report);
+ const {escape:esc,icon}=axoLinks,q=sel=>root.querySelector(sel),all=sel=>Array.from(root.querySelectorAll(sel));
+ if(s.status==='issues')s.status='all';
+ const out=q('#costrows'),title=q('.pi-title');
+ root.classList.add('pi7');
+ title.querySelector('h1').insertAdjacentHTML('afterend','<div class="p7-summary" aria-live="polite"></div>');
+ const badge=(tone,key,text)=>\`<button class="m6-badge" data-tone="\${tone}" data-view="\${key}" aria-pressed="\${s.status===key}">\${icon(tone==='bad'?'circle-x':tone==='warn'?'triangle-alert':'circle-check')}\${text}</button>\`;
+ // PI7.2 – opakovaným stiskem se výběr ruší.
+ const metrics=[['all','Celkem','layers'],['ok','Shoda','circle-check'],['diff','Neshoda','circle-x'],['unknown','Nelze porovnat','triangle-alert']];
+ q('#cost-stats').outerHTML=\`<div class="p7-bar" role="group" aria-label="Stav nabídky">\${metrics.map(([k,label,ic])=>\`<button data-result="\${k}">\${icon(ic)}<span>\${label}</span><b></b></button>\`).join('')}</div>\`;
+ let items=[];
+ function options(){
+  const controls=q('.costtools');
+  controls.querySelectorAll('.costfilter').forEach(el=>el.remove());
+  const source=offers7(s);
+  for(const [key,title] of [['offer','Typ nabídky'],['kind','Typ ceny']]){
+   const choices=[...new Set(source.map(r=>r[key]))];
+   if(choices.length<2){s[key]='';continue}
+   if(!choices.includes(s[key]))s[key]='';
+   controls.querySelector('#costreset').insertAdjacentHTML('beforebegin',\`<div class="costfilter"><span>\${title}</span><div class="ht-toggle" role="group" aria-label="\${title}">\${['',...choices].map(label=>\`<button data-\${key}="\${esc(label)}">\${esc(label||'Všechny')}</button>\`).join('')}</div></div>\`);
+  }
+  controls.hidden=!source.length||!controls.querySelector('.costfilter');
+ }
+ options();
+ // PI7.4 – dvě srovnatelné hodnoty a slovní stav.
+ const money=n=>typeof n==='number'?n.toLocaleString('cs-CZ')+' Kč':n||'Cena chybí';
+ const date7=value=>value.split('-').reverse().map(Number).join('. ');
+ const validity=r=>r.until?(r.expired?'Akce skončila ':'Akce do ')+date7(r.until):r.future?'Od '+r.from+' nově '+money(r.future):'';
+ const labels={ok:'Shoda',diff:'Neshoda',unknown:'K ověření'};
+ const tag=r=>r.conflict?'Rozpor na stránce':r.expired?'Po platnosti':labels[r.state];
+ const mark=r=>\`<span class="p7-state">\${icon({ok:'circle-check',diff:'circle-x',unknown:'triangle-alert'}[r.state])}\${tag(r)}</span>\`;
+ function why(r){
+  if(reason7(r))return reason7(r);
+  if(r.state==='ok')return '';
+  if(r.state==='unknown')return typeof r.price==='string'?'V tarifce chybí konkrétní částka.':'Ve strukturovaných datech chybí cena.';
+  return 'V datech je cena o '+money(Math.abs(r.sd-r.price))+(r.sd>r.price?' vyšší.':' nižší.');
+ }
+ function pair(r){
+  const cell=(title,n,sd=false)=>\`<span><small>\${title}</small><strong class="\${typeof n==='number'?'':'p7-word'}">\${!sd&&r.minimum?'od ':''}\${esc(money(n))}\${typeof n==='number'?\`<em>\${sd&&r.sdUnit||r.unit}</em>\`:''}</strong></span>\`;
+  return \`<span class="p7-pair">\${cell('Na stránce',r.price)}\${cell('Strukturovaná data',r.ambiguous?'Více variant':r.pending?'Neověřeno':r.sd,true)}</span>\`;
+ }
+ function card(r,i){
+  return \`<button type="button" class="p7-card" data-state="\${r.state}" data-difference="\${r.difference}" data-card="\${i}" aria-haspopup="dialog">
+    <span class="p7-top"><b>\${esc(r.name)}</b>\${mark(r)}\${icon('chevron-right')}</span>
+    \${!s.offer&&q('[data-offer]')||!s.kind&&q('[data-kind]')?\`<span class="p7-variant">\${r.offer}, \${r.kind.toLowerCase()} cena</span>\`:''}
+    \${pair(r)}\${r.places.length>1?\`<span class="p7-date">\${hvPlural(r.places.length,'výskyt','výskyty','výskytů')} na stránce</span>\`:''}\${validity(r)&&!r.expired?\`<span class="p7-date">\${validity(r)}</span>\`:''}\${why(r)?\`<span class="p7-why">\${esc(why(r))}</span>\`:''}
+   </button>\`;
+ }
+ // PI7.5 – průchod nálezy zachovává rozsah i původní filtr.
+ function advice(r){
+  if(r.ambiguous)return 'Porovnej identifikátory produktů a podmínky nabídek. Bez jednoznačné shody nelze vybrat správnou cenu.';
+  if(r.pending)return 'Zopakuj kontrolu cen a počkej na načtení strukturovaných dat.';
+  if(r.conflict)return 'V části „'+r.conflict.label+'“ oprav cenu na '+money(r.price)+'. Tarifka a JSON-LD se shodují.';
+  if(r.expired)return 'Odstraň skončenou akci ze stránky a ověř platnost nabídky v JSON-LD. Částka 0 Kč sama o sobě není chyba.';
+  if(r.minimum)return 'Ověř, pro kterou variantu platí nejnižší cena a zda je v datech správně popsána.';
+  if(r.sdUnit)return 'Zkontroluj období v priceSpecification. Tarifka uvádí cenu za měsíc, částku neměň.';
+  if(r.context)return r.context;
+  if(r.places.some(x=>x.later))return 'Cena ve FAQ platí až od 1. 2. 2027. Do porovnání se zahrnují jen aktuální částky.';
+  if(r.state==='ok')return 'Částka a měna odpovídají údajům ve viditelné nabídce.';
+  if(r.state==='unknown')return typeof r.price==='string'?'Ověř, zda má být v tarifce uvedena konkrétní cena. Z textu „Výhodněji“ nelze částku určit.':'Zkontroluj, zda má tato varianta v JSON-LD vlastní nabídku a vyplněnou cenu v Kč.';
+  return 'U nabídky '+r.name+' zkontroluj položku offers.price v JSON-LD. Podle aktuální tarifky má být '+money(r.price)+'.';
+ }
+ const tool=(cmd,title,ic,attrs='')=>\`<button type="button" data-ax="icon" data-p7="\${cmd}" data-ax-tip="\${title}" aria-label="\${title}" \${attrs}>\${icon(ic)}</button>\`;
+ const action=(cmd,text)=>\`<button class="p7-link" data-p7="\${cmd}">\${text}</button>\`;
+ const recommendation=r=>\`<div class="p7-advice" data-state="\${r.state}"><b>\${r.state==='ok'?'Výsledek kontroly':'Doporučení'}</b><p>\${esc(advice(r))}</p></div>\`;
+ let at=0,previous='all',previousTop=0;
+ const info=q('.costinfo');
+ info.insertAdjacentHTML('beforeend','<div class="p7-walk"></div>');
+ function walk(n){
+  if(!items.length)return;
+  at=Math.min(items.length-1,Math.max(0,n));
+  const box=q('.p7-walk'),r=items[at];
+  box.innerHTML=(items.length>1?tool('back','Předchozí nález','chevron-right',at===0?'disabled':''):'')+\`<b role="status">Nález \${at+1} z \${items.length}</b>\`+(items.length>1?tool('next','Další nález','chevron-right',at===items.length-1?'disabled':''):'')+action('leave','Zpět na nabídky');
+  out.classList.add('p7-one');out.innerHTML=card(r,at)+recommendation(r);out.scrollTop=0;
+ }
+ function findings(scope){
+  const box=q('.p7-walk');
+  box.innerHTML='';
+  if(s.status==='issues'&&items.length){walk(at);return}
+  if(s.status==='issues')box.innerHTML=action('leave','Zpět na nabídky');
+  else if(['diff','unknown'].includes(s.status)&&items.length===1)out.insertAdjacentHTML('beforeend',recommendation(items[0]));
+  else if(scope.some(r=>r.state!=='ok')&&s.status!=='ok'&&items.length)box.innerHTML=action('issues','Projít nálezy');
+ }
+ // PI7.6 – dialog zachovává pořadí vyfiltrovaných nabídek.
+ const dlg=document.createElement('dialog');
+ dlg.className='p7-dialog';dlg.setAttribute('aria-labelledby','p7-title');root.append(dlg);
+ let index=0,origin;
+ // PI7.7 – ukázkové podklady se vytvářejí vždy ze stejné nabídky.
+ let activeSource='',lines=[],picked=new Set(),anchor=-1,noticeTimer;
+ let spot=0;
+ function sources(r){
+  const offer={'@type':'Offer',name:r.offer+' – '+r.kind.toLowerCase()+' cena',price:r.sd,priceCurrency:'CZK'};
+  if(r.until)offer.priceValidUntil=r.until;
+  if(r.terms)offer.description=r.terms;
+  if(r.sdUnit)offer.priceSpecification={'@type':'UnitPriceSpecification',price:r.sd,priceCurrency:'CZK',unitCode:'ANN'};
+  const json=r.sd==null?'':JSON.stringify({'@context':'https://schema.org','@type':'Product',name:'Oneplay '+r.name,offers:offer},null,2);
+  const current=r.places[spot]||r.places[0];
+  const html=['<article>',...(spot?['  <p>'+esc(current.label)+'</p>']:[]),...(current.later?['  <p>Od '+date7(current.from)+'</p>']:[]), '  <h3>Oneplay '+esc(r.name)+'</h3>','  <p>'+esc(r.offer)+'</p>', ...(r.terms?['  <p>'+esc(r.terms)+'</p>']:[]), ...(r.until?['  <p>Platí do '+date7(r.until)+'</p>']:[]), '  <strong>'+(r.minimum?'od ':'')+esc(money(current.price))+(typeof r.price==='number'?' '+r.unit:'')+'</strong>','</article>'].join('\\n');
+  return {json,html};
+ }
+ function evidence(r){
+  spot=0;
+  const has=sources(r).json;
+  activeSource=r.conflict?'place':has?'json':'html';
+  return \`<div class="ht-toggle" role="group" aria-label="Podklady">\${[['json','JSON-LD'],['html','HTML'],['place','Umístění']].map(([key,title])=>\`<button data-proof="\${key}" \${!has&&key==='json'?'disabled':''}>\${title}</button>\`).join('')}</div>
+  <div class="p7-source"></div>\${has?'':\`<p class="p7-hint">\${reason7(r)||'Pro tuto variantu chybí cena v JSON-LD.'}</p>\`}\`;
+ }
+ function location7(r){
+  if(r.places.length>1)return \`<div class="p7-map"><b>Výskyty na stránce</b><p>\${esc(r.name)}, \${r.offer}</p>\${r.places.map((x,i)=>\`<button data-spot="\${i}" data-error="\${x===r.conflict}"><span>\${x.label}<small>\${x.later?'Od '+date7(x.from):!i?'Referenční cena':r.conflict===x?'Rozdíl '+money(Math.abs(r.price-x.price)):'Shoda'}</small></span><b>\${money(x.price)}</b>\${icon('chevron-right')}</button>\`).join('')}</div>\`;
+  return \`<div class="p7-map"><b>Umístění v ukázce Oneplay</b><p>Hlavní obsah → Tarify → \${r.offer}</p>\${offers7(s).filter(x=>x.offer===r.offer&&x.kind===r.kind).map(x=>\`<div aria-current="\${r.id===x.id}"><span>\${esc(x.name)}</span><b>\${esc(money(x.price))}</b></div>\`).join('')}</div>\`;
+ }
+ function showSource(key){
+  const r=items[index],panel=q('.p7-source');
+  activeSource=key;anchor=-1;picked.clear();
+  all('[data-proof]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.proof===key)));
+  if(key==='place'){panel.innerHTML=location7(r);return}
+  lines=sources(r)[key].split('\\n');
+  const json=key==='json',name=json?'JSON-LD':'HTML';
+  const markLine=line=>json?esc(line).replace(/(&quot;.*?&quot;)(?=:)|(&quot;.*?&quot;)|(\\d+(?:\\.\\d+)?)/g,(m,k,v)=>'<span class="'+(k?'tn':v?'p7-value':'attr')+'">'+m+'</span>'):esc(line).replace(/(&lt;\\/?)(\\w+)(&gt;)/g,'$1<span class="tn">$2</span>$3');
+  const link=!json&&r.places.length>1?action('place','← Výskyty na stránce')+\`<b class="p7-spot">\${esc(r.places[spot].label)}</b>\`:'';
+  panel.innerHTML=link+\`<div class="ht-code"><div class="ht-code-top"><b>\${name}</b><span role="status">\${hvPlural(lines.length,'řádek','řádky','řádků')}</span>\${tool('copy-source','Kopírovat zdroj','copy')}</div><pre><code>\${lines.map((l,i)=>\`<span class="p7-line" data-price="\${json?l.includes('"price":'):l.includes('<strong>')}"><button data-line="\${i}" aria-label="Vybrat řádek \${i+1}" aria-pressed="false">\${i+1}</button><span>\${markLine(l)}</span></span>\`).join('')}</code></pre></div>\`;
+ }
+ function selectLine(i,range){
+  if(range&&anchor>=0){
+   picked.clear();
+   for(let j=Math.min(anchor,i);j<=Math.max(anchor,i);j++)picked.add(j);
+  }else{
+   if(picked.has(i))picked.delete(i);else picked.add(i);
+   anchor=i;
+  }
+  all('.p7-line button').forEach(b=>b.setAttribute('aria-pressed',String(picked.has(+b.dataset.line))));
+  q('.ht-code-top span').textContent=picked.size?'Vybráno '+picked.size+' z '+lines.length:hvPlural(lines.length,'řádek','řádky','řádků');
+  const label=picked.size?'Kopírovat výběr':'Kopírovat zdroj',copy=q('[data-p7=copy-source]');
+  copy.dataset.axTip=label;copy.setAttribute('aria-label',label);
+ }
+ async function copy7(text){
+  let message='Zkopírováno';
+  try{await navigator.clipboard.writeText(text)}catch{message='Kopírování se nezdařilo'}
+  const note=q('.p7-toast');if(!note)return;
+  note.textContent=message;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>note.textContent='',2100);
+ }
+ function report7(r){
+  return [report.url,'Oneplay '+r.name+' ('+r.offer+', '+r.kind.toLowerCase()+' cena)',tag(r),'Na stránce '+(r.minimum?'od ':'')+money(r.price)+' '+r.unit,'V JSON-LD '+(r.pending?'neověřeno':r.ambiguous?'více variant':money(r.sd))+(r.sd!=null?' '+(r.sdUnit||r.unit):''),r.terms,validity(r),why(r),advice(r)].filter(Boolean).join('\\n');
+ }
+ function detail(i){
+  if(!items[i])return;
+  index=i;
+  const r=items[i],already=dlg.open;
+  const fields=[['Typ nabídky',r.offer],['Typ ceny',r.kind+' cena'],['Období',r.unit],['Zdroj ceny','Viditelná tarifka']];
+  if(r.places.length>1)fields.push(['Výskyty na stránce',r.places.length]);
+  if(r.terms)fields.push(['Podmínky',r.terms]);
+  if(r.regular)fields.push(['Po skončení akce',money(r.regular)+' měsíčně']);
+  if(validity(r))fields.push(['Platnost',validity(r)]);
+  const nav=items.length>1?tool('prev','Předchozí nabídka','chevron-right',i===0?'disabled':'')+\`<b>\${i+1} z \${items.length}</b>\`+tool('forward','Další nabídka','chevron-right',i===items.length-1?'disabled':''):'';
+  dlg.dataset.state=r.state;dlg.dataset.difference=r.difference;
+  dlg.innerHTML=\`<div class="p7-head"><div><small>Detail nabídky</small><h2 id="p7-title">\${esc(r.name)}</h2></div>\${nav}\${tool('close','Zavřít detail','x')}</div>
+   <div class="p7-body"><div class="p7-facts">\${mark(r)}\${pair(r)}
+   \${why(r)?\`<p class="p7-explain">\${esc(why(r))}</p>\`:''}
+   \${recommendation(r)}<dl>\${fields.map(([key,val])=>\`<div><dt>\${key}</dt><dd>\${esc(val)}</dd></div>\`).join('')}</dl>
+   <div class="p7-actions">\${action('place','Ukázat na stránce')}\${action('copy-report',r.state==='ok'?'Kopírovat výsledek':'Kopírovat nález')}</div>
+   </div><div class="p7-proof">\${evidence(r)}</div></div><div class="p7-toast" role="status"></div>\`;
+  showSource(activeSource);
+  if(!already){origin=document.activeElement;dlg.showModal()}
+  const next=already?['prev','forward']:['close'];
+  (next.map(key=>dlg.querySelector('[data-p7="'+key+'"]:enabled')).find(Boolean)||dlg.querySelector('[data-p7=close]')).focus({preventScroll:true});
+  dlg.scrollTop=0;
+ }
+ function step(cmd){
+  const pos=index+(cmd==='prev'?-1:1);
+  if(!items[pos])return;
+  detail(pos);
+  dlg.querySelector('[data-p7="'+cmd+'"]:enabled')?.focus({preventScroll:true});
+ }
+ dlg.onkeydown=e=>{
+  if(e.metaKey||e.altKey||e.ctrlKey||e.shiftKey||!getSelection().isCollapsed)return;
+  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?'forward':'prev')}
+ };
+ dlg.onclick=e=>{
+  const cmd=e.target.closest('button')?.dataset.p7;
+  const b=e.target.closest('button');
+  if(b?.hasAttribute('data-spot')){spot=+b.dataset.spot;showSource('html');q('.p7-source [data-p7=place]').focus({preventScroll:true})}
+  if(b?.hasAttribute('data-line'))selectLine(+b.dataset.line,e.shiftKey);
+  if(b?.dataset.proof)showSource(b.dataset.proof);
+  if(cmd==='place'){showSource('place');(q('[data-spot="'+spot+'"]')||q('[data-proof=place]')).focus()}
+  if(cmd==='copy-source')copy7(lines.filter((l,i)=>!picked.size||picked.has(i)).join('\\n'));
+  if(cmd==='copy-report')copy7(report7(items[index]));
+  if(cmd==='prev'||cmd==='forward')step(cmd);
+  if(cmd==='close')dlg.close();
+  if(e.target===dlg){
+   const b=dlg.getBoundingClientRect();
+   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close();
+  }
+ };
+ dlg.onclose=()=>{
+  if(s.status==='issues')walk(index);
+  const target=q('[data-card="'+index+'"]')||origin;
+  target?.focus({preventScroll:true});
+  target?.scrollIntoView({block:'nearest'});
+  dlg.replaceChildren();
+ };
+ // PI7.8 – ukázky se vztahují k jednomu snímku, nezávisí na datu v zařízení.
+ const samples=[
+  ['oneplay','Oneplay','Běžné ceny samostatně a v O2 Spolu','layers'],
+  ['time','Platnost cen','Akce, skončená nabídka a změna ceny od února','triangle-alert'],
+  ['places','Výskyty cen','Tarifka, srovnávací tabulka, FAQ a banner','circle-x'],
+  ['clean','Bez nálezů','Všechny ceny se shodují','circle-check'],
+  ['empty','Bez nabídek','Stránka neobsahuje žádné tarifky','layers'],
+  ['missing','Bez JSON-LD','Na stránce jsou jen viditelné ceny','triangle-alert'],
+  ['partial','Neúplná analýza','Nejasné přiřazení a přerušená kontrola','triangle-alert'],
+  ['complete','Po dokončení','Doplněné výsledky neúplné kontroly','layers'],
+  ['failed','Chyba načtení','Kontrola s možností opakování','circle-x'],
+  ['units','Podmínky cen','Cena od určité částky a jiné účtovací období','circle-x']
+ ];
+ const picker=document.createElement('dialog');
+ picker.className='p2-chooser m4-modal';picker.setAttribute('aria-labelledby','p7-choose');
+ root.append(picker);
+ const trigger=q('.ovdate small');
+ function exampleLabel(){
+  const name=s.mode==='oneplay'?'Ukázky stavů':samples.find(x=>x[0]===s.mode)[1];
+  trigger.innerHTML=\`<button type="button" class="m4-examples" aria-haspopup="dialog">\${name} \${icon('chevron-down')}</button>\`;
+ }
+ exampleLabel();
+ trigger.onclick=()=>{
+  picker.innerHTML=\`<div class="p2-dialog-title"><h2 id="p7-choose">Ukázky stavů</h2>\${tool('dismiss','Zavřít','x')}</div>
+  <p>Modelové ceny Oneplay k 2. 1. 2027. Výběr se projeví i v Přehledu této analýzy.</p>
+  <div class="p2-options">\${samples.map(([id,label,hint,ic])=>\`<button data-case="\${id}" data-tone="\${ic==='circle-x'?'bad':ic==='layers'||ic==='circle-check'?'ok':'warn'}" aria-pressed="\${id===s.mode}">\${icon(ic)}<span>\${label}<small>\${hint}</small></span></button>\`).join('')}</div>\`;
+  picker.showModal();picker.querySelector('[aria-pressed=true]').focus();
+ };
+ picker.onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b){const box=picker.getBoundingClientRect();if(e.target!==picker||e.clientX>=box.left&&e.clientX<=box.right&&e.clientY>=box.top&&e.clientY<=box.bottom)return}
+  picker.close();
+  if(!b?.dataset.case)return;
+  chooseMode(b.dataset.case);
+ };
+ function chooseMode(mode){
+  Object.assign(s,{mode,offer:mode==='oneplay'?'Samostatně':'',kind:'',status:'all'});
+  previous='all';at=0;previousTop=0;options();exampleLabel();draw();
+  trigger.querySelector('button').focus({preventScroll:true});
+ }
+ // PI7.10 – chybějící údaje, prázdný výběr a přerušená kontrola.
+ function noItems(scope){
+  const [pic,heading,note,cmd,label]=s.mode==='failed'?
+    ['changed','Ceny se nepodařilo načíst','Při načítání nabídek se přerušilo spojení. Ostatní části analýzy jsou dostupné.','retry','Zkusit znovu']:
+   s.mode==='empty'?['search','Na stránce nejsou nabídky','Kontrola nenašla žádné tarifky ani srovnatelné ceny.','sample','Vybrat jinou ukázku']:
+   !scope.length?['search','Pro tuto variantu nejsou uvedené ceny','Změň typ ceny nebo zobraz všechny dostupné nabídky.','clear','Všechny nabídky']:
+   ['search','Žádná nabídka neodpovídá filtru',s.status==='diff'?'V této variantě nebyla nalezena neshoda.':'Zvolený stav se v této variantě nevyskytuje.','unfilter','Zrušit filtr stavu'];
+  out.innerHTML=\`<div class="p7-empty" role="status">\${historyPicture(pic,90).outerHTML}<h2>\${heading}</h2><p>\${note}</p><button class="lk-btn lk-primary" data-p7="\${cmd}">\${label}</button></div>\`;
+ }
+ function draw(){
+  const {scope,diff,unknown}=summary7(report);
+  const rank={diff:0,unknown:1,ok:2};
+  const mixed=offers7(s).some(r=>r.expired||r.conflict);
+  metrics[2][1]=mixed?'Problémy':'Neshoda';
+  q('[data-result=diff] span').textContent=metrics[2][1];
+  const badges=[diff.length&&badge('bad','diff',mixed?hvPlural(diff.length,'problém','problémy','problémů'):hvPlural(diff.length,'neshoda','neshody','neshod')),unknown.length&&badge('warn','unknown',unknown.length+' k ověření')].filter(Boolean).join('');
+  q('.p7-summary').innerHTML=badges||(scope.length?badge('ok','ok','Bez nálezů'):'');
+  piUpdateMarks();
+  items=scope.filter(r=>s.status==='all'||s.status==='issues'&&(previous==='diff'||previous==='unknown'?previous===r.state:r.state!=='ok')||r.state===s.status);
+  items.sort((a,b)=>rank[a.state]-rank[b.state]);
+  all('[data-result]').forEach(b=>{
+   const k=b.dataset.result,n=scope.filter(x=>k==='all'||x.state===k).length;
+   b.disabled=!n&&k!=='all'&&s.status!==k;b.setAttribute('aria-pressed',String(s.status===k));
+   const count=b.querySelector('b');
+   if(count.textContent!==String(n)){
+    if(count.textContent&&!matchMedia('(prefers-reduced-motion: reduce)').matches)count.animate([{opacity:.3,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:170});
+    count.textContent=n;
+   }
+  });
+  for(const key of ['offer','kind'])all('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===s[key])));
+  const current=s.status==='issues'?'Jen nálezy':metrics.find(m=>m[0]===s.status)?.[1];
+  q('.costinfo span').textContent=s.status==='issues'?'Jen nálezy':'Zobrazeno '+items.length+' z '+hvPlural(scope.length,'nabídky','nabídek','nabídek');
+  q('.costinfo').querySelector('.p7-clear')?.remove();
+  if(!['all','issues'].includes(s.status))q('.costinfo').insertAdjacentHTML('beforeend',\`<button class="p7-clear" data-view="all" aria-label="Zrušit filtr \${current}">\${current} \${icon('x')}</button>\`);
+  q('#costreset').disabled=!s.offer&&!s.kind&&s.status==='all';
+
+  out.classList.toggle('p7-one',items.length===1);
+  out.innerHTML=items.map(card).join('');
+  out.scrollTop=0;
+  findings(scope);
+  const empty=!scope.length;
+  q('.p7-bar').hidden=empty;info.hidden=empty;
+  if(!items.length)noItems(scope);
+  if(s.mode==='partial'&&s.status!=='issues')q('.p7-walk').insertAdjacentHTML('beforeend',action('retry','Dokončit kontrolu'));
+
+ }
+ function view(k){s.status=k;draw()}
+ root.addEventListener('keydown',e=>{if(e.key==='Delete'&&e.target.closest('.p7-clear'))e.target.click()});
+ root.priceView=k=>{previous='all';at=0;view(k)};
+ function navigate(cmd){
+  if(cmd==='issues'){previous=s.status;previousTop=out.scrollTop;at=0;view('issues')}
+  else if(cmd==='leave'){view(previous);out.scrollTop=previousTop}
+  else if(cmd==='next'||cmd==='back')walk(at+(cmd==='next'?1:-1));
+  else return false;
+  (q('.p7-walk [data-p7="'+cmd+'"]:enabled')||q('.p7-walk button:enabled')||q('[data-result=all]')).focus({preventScroll:true});
+  return true;
+ }
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.hasAttribute('data-card')){detail(+b.dataset.card);return}
+  if(b.dataset.p7==='sample'){trigger.querySelector('button').click();return}
+  if(b.dataset.p7==='retry'){
+   if(s.mode==='partial'){chooseMode('complete');return}
+   chooseMode('oneplay');return;
+  }
+  if(b.dataset.p7==='clear'||b.dataset.p7==='unfilter'){
+   if(b.dataset.p7==='clear')s.kind=s.offer='';
+   view('all');q('[data-result=all]').focus();return;
+  }
+  if(navigate(b.dataset.p7))return;
+  const k=b.dataset.view||b.dataset.result;
+  if(k){view(s.status===k?'all':k);if(b.dataset.view)(q('[data-view="'+k+'"]')||q('[data-result=all]')).focus({preventScroll:true});return}
+  if(b.hasAttribute('data-offer')||b.hasAttribute('data-kind'))at=0;
+  if(b.hasAttribute('data-offer'))s.offer=b.dataset.offer;
+  else if(b.hasAttribute('data-kind'))s.kind=b.dataset.kind;
+  else if(b.id==='costreset'){s.offer=s.kind='';s.status='all';at=0}
+  else return;
+  draw();
+  if(b.id==='costreset')q('[data-result=all]').focus({preventScroll:true});
+ });
+ draw();
+}
+
 function priceScreen(saved){window.axoPrices(saved)}
 const app=document.querySelector('#app'), piApp=app, names=['Metadata','Nadpisy','Odkazy a CTA','Ceny a nabídky','Obrázky','Responzivní náhledy','OG Social'];let section='Přehled';const piSection=n=>{section=n};let level=0,mode='Strom',query='',scenario='ok',offer='Samostatně',priceType='Běžná cena';const tariffs=['Komfort','Extra Zábava','Extra Sport','Maximum'];const prices=[199,399,599,799];
 function home(){axoDashboard.home()}
@@ -21667,8 +22244,7 @@ function piOverviewData(report){
   return !n?title+' chybí.':title+(n>max?' přesahuje doporučení o ':' je kratší o ')+hvPlural(n>max?n-max:min-n,'znak','znaky','znaků')+'.';
  }).join(' ');
  const headings=summaryHeadings(),{h1,state:headingState}=piHeadingCheck(headings);
- const diff=report.prices.filter(p=>p.state==='diff'),unknown=report.prices.filter(p=>p.state==='unknown');
- const priceNote=diff.length===1?diff[0].name+' stojí v tarifce '+diff[0].price+' Kč, ve strukturovaných datech je '+diff[0].sd+' Kč.':diff.length?'Ceny některých tarifů se liší od údajů v JSON-LD.':unknown.length?'Pro část tarifů chybí cena v datech.':'Ceny v tarifkách odpovídají údajům v JSON-LD.';
+ const {diff,unknown,priceNote,scope:priceScope}=summary7(report);
  const og=ogPageSnapshot,check=ogUrlReport(og.ogUrl,og.page,og.canonical,og.response);
  const screens=report.views.images.filter(Boolean).length;
  const ok=hint=>['ok',0,hint];
@@ -21676,12 +22252,12 @@ function piOverviewData(report){
   outside.length?[outside.some(([v])=>!v)?'bad':'warn',outside.length,metaNote]:ok('Titulek i popis mají doporučenou délku.'),
   headingState,
   issues.length?[issues.some(x=>x.status[0]==='Chyba')?'bad':'warn',issues.length,linkNote]:ok(linkNote),
-  diff.length?['bad',diff.length,priceNote]:unknown.length?['warn',0,priceNote]:ok(priceNote),
+  diff.length||unknown.length?[diff.length?'bad':'warn',diff.length+unknown.length,priceNote]:priceScope.length?ok(priceNote):['none',0,priceNote],
   report.missing?['warn',report.missing,report.missing===1?'U jednoho obrázku chybí atribut alt.':report.missing===2?'Dvěma obrázkům chybí atribut alt.':'U '+report.missing+' obrázků chybí atribut alt.']:ok('Všechny obrázky mají atribut alt.'),
   [screens===3?'manual':'none',0,screens===3?'Vzhled stránky vyžaduje ruční kontrolu.':'K dispozici je '+screens+' ze 3 snímků.'],
   check.state?[check.state===2?'bad':'warn',check.rows.filter(row=>row.state).length,'Adresa pro sdílení vyžaduje kontrolu.']:ok('Adresa pro sdílení odpovídá stránce.')
  ];
- return {states,links,scope,headings,h1,diff,unknown,screens};
+ return {states,links,scope,headings,h1,diff,unknown,screens,priceScope};
 }
 function overview(){
  section='Přehled';
@@ -21713,13 +22289,15 @@ function overview(){
  function highlight(tone){
   selection=tone;
   for(const button of strip.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.tone===tone));
-  for(const card of root.querySelectorAll('.p3-card'))card.classList.toggle('p3-match',tone!=='all'&&(card.dataset.tone===tone||card.dataset.area==='2'&&card.dataset.tones?.includes(tone)));
+  for(const card of root.querySelectorAll('.p3-card'))card.classList.toggle('p3-match',tone!=='all'&&(card.dataset.tone===tone||['2','3'].includes(card.dataset.area)&&card.dataset.tones?.includes(tone)));
  }
  function update(){
-  const {states,links,scope,headings,h1,diff,unknown,screens}=piOverviewData(report);
+  const {states,links,scope,headings,h1,diff,unknown,screens,priceScope}=piOverviewData(report);
   const linkTones=links.filter(x=>x.hit).map(x=>x.status[0]==='Chyba'?'bad':'warn');
-  const areas=t=>states.filter(([tone],i)=>i===2&&linkTones.length?linkTones.includes(t):tone===t).length;
-  const count=t=>states.reduce((n,[tone,v],i)=>n+(i===2&&t?linkTones.filter(k=>k===t).length:!t||t===tone?v:0),0);
+  const priceTones=diff.map(()=>'bad').concat(unknown.map(()=>'warn'));
+  const tones=(i,tone)=>i===2&&linkTones.length?linkTones:i===3&&priceTones.length?priceTones:[tone];
+  const areas=t=>states.filter(([tone],i)=>tones(i,tone).includes(t)).length;
+  const count=t=>states.reduce((n,[tone,v],i)=>n+(!t?v:(i===2||i===3)&&v?tones(i,tone).filter(k=>k===t).length:t===tone?v:0),0);
   const affected=states.filter(([,n])=>n).length,done=states.length-areas('none');
   const resultLabel=hvHitsLabel(count())+(affected?(affected===4?' ve ':' v ')+affected+' '+(affected===1?'oblasti':'oblastech'):'');
   if(title.textContent!==resultLabel)title.textContent=resultLabel;
@@ -21733,12 +22311,12 @@ function overview(){
    metric('ok','circle-check','Bez nálezů',areaCount('ok'));
   if(strip.contentKey!==stripHTML){strip.contentKey=stripHTML;strip.innerHTML=stripHTML}
   const missing=imData.filter(a=>a[5]===null);
-  const matched=report.prices.length-diff.length-unknown.length;
+  const matched=priceScope.length-diff.length-unknown.length;
   const extras=[
    stat(Array.from(report.title||'').length,'Titulek',60,'Doporučená délka je 30 až 60 znaků.')+stat(Array.from(report.description||'').length,'Popis',160,'Doporučená délka je 120 až 160 znaků.'),
    \`<span class="p3-h1" \${h1.length>1||h1[0]?.hidden?"data-review":""} data-ax-tip="\${esc(h1.length===1?h1[0].text:states[1][2])}"><b>H1</b></span>\`+stat(headings.length,'Nadpisů'),
    stat(links.length,scope==='Celá stránka'?'Celá stránka':'V obsahu')+stat(links.filter(l=>l.type==='Interní').length,'Interní')+stat(links.filter(l=>l.cta).length,'CTA'),
-   stat(matched,'Shoda')+stat(diff.length,'Neshoda')+stat(unknown.length,'Nelze porovnat',null,unknown.map(x=>x.name+' – '+x.note).join(', ')),
+   stat(matched,'Shoda')+stat(diff.length,diff.some(r=>r.expired||r.conflict)?'Problémy':'Neshoda')+stat(unknown.length,'Nelze porovnat',null,unknown.map(x=>x.name+' – '+x.note).join(', ')),
    stat(report.images,'Celkem')+stat(report.empty,'Prázdný alt',null,'U dekorativních obrázků může být prázdný alt záměrný.')+\`<span class="p3-pics">\${missing.slice(0,2).map(thumb).join('')}</span>\`,
    '',
    \`<span class="p3-og"><span class="p3-preview"></span><strong>\${esc(report.title)}</strong></span>\`
@@ -21746,7 +22324,7 @@ function overview(){
   for(const card of root.querySelectorAll('.p3-card')){
    const i=+card.dataset.area,[tone,n,note]=states[i];
    card.dataset.tone=tone;
-   const label=n?(i===0&&tone==='warn'?n+' doporučení':i===3?plural(n,'neshoda','neshody','neshod'):i===4?n+' bez altu':i===2?plural(n,'problém','problémy','problémů'):hvHitsLabel(n)):({ok:'V pořádku',manual:'Ruční kontrola',none:'Částečně',warn:'K ověření'})[tone];
+   const label=n?(i===0&&tone==='warn'?n+' doporučení':i===3?hvHitsLabel(n):i===4?n+' bez altu':i===2?plural(n,'problém','problémy','problémů'):hvHitsLabel(n)):({ok:'V pořádku',manual:'Ruční kontrola',none:'Částečně',warn:'K ověření'})[tone];
    const state=\`<span class="p3-state">\${icon(toneIcon[tone])}\${label}</span>\`;
    const name=\`<span class="p3-name">\${symbols[i]}\${i===5?'Mobilní náhled':names[i]}</span>\`;
    if(i===5){
@@ -21756,6 +22334,7 @@ function overview(){
     mobile.dataset.axTip='Dostupné snímky '+screens+' ze 3';
     continue;
    }
+   if(i===3)card.dataset.tones=[diff.length?'bad':'',unknown.length?'warn':''].join(' ');
    if(i===2)card.dataset.tones=linkTones.join(' ');
    const direct=n&&[0,2,3,4].includes(i);
    const signature=JSON.stringify([tone,n,note,extras[i]]);
@@ -21793,7 +22372,7 @@ function overview(){
    if(toggle&&only!==(toggle.dataset.active==='true'))toggle.click();
    if(!only)app.querySelector('#lk-screen [data-action="reset"]')?.click();
   }
-  if(i===3&&only)app.querySelector('[data-result="diff"]')?.click();
+  if(i===3)app.querySelector('.pi7')?.priceView(only?'issues':'all');
   if(i===4&&only)app.querySelector('[data-quick="missing"]')?.focus({preventScroll:true});
  };
  update();
@@ -22854,7 +23433,7 @@ function inspectorHeader(title,saved){
   'Metadata':'Titulek, popis, kanonická URL a pokyny pro vyhledávače',
   'Nadpisy':'Struktura nadpisů stránky, jejich pořadí a viditelnost',
   'Odkazy a CTA':'Kontrola cílových adres, funkčnosti odkazů a akcí tlačítek',
-  'Ceny a nabídky':'Ceny v tarifkách a strukturovaných datech',
+  'Ceny a nabídky':'Kontrola cen na stránce a jejich shody se strukturovanými daty',
   'Obrázky':'Soubory, rozměry a alternativní texty',
   'Responzivní náhledy':'Snímky stránky v době kontroly',
   'OG Social':'Údaje Open Graph a náhledy sdílení'
