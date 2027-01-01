@@ -1,0 +1,209 @@
+{
+  "from": "extension-core",
+  "checks": [
+    {
+      "id": "K00",
+      "what": "načtený kód je ten ze zdroje, oprávnění jsou jen activeTab a scripting",
+      "version": "1.3.5-test.1",
+      "result": "PASS"
+    },
+    {
+      "id": "K01",
+      "what": "ikona → karta → sběr → analýza → výsledek, rozdíl 317 a 324 i s důkazem, shoda, neověřeno",
+      "versions": {
+        "collector": "1.1.7",
+        "analyzer": "1.4.5",
+        "output": "1.0",
+        "ruleset": "1.0",
+        "policy": "1.0"
+      },
+      "visible": "317",
+      "declared": "324",
+      "pointer": "/@graph/0/offers/0/price",
+      "summary": {
+        "version": "1.0",
+        "visible": 3,
+        "current": 3,
+        "read": 3,
+        "compared": 2,
+        "confirmed": 1,
+        "contradicted": 1,
+        "contradictions": [
+          {
+            "visibleIds": [
+              "v1"
+            ],
+            "resultIds": [
+              "r33"
+            ]
+          }
+        ],
+        "bySource": {
+          "structured": 1,
+          "faq": 0
+        }
+      },
+      "freshness": "current",
+      "result": "PASS"
+    },
+    {
+      "id": "K02",
+      "what": "přepnutí oblasti a filtru nespustí nový sběr",
+      "areas": 9,
+      "result": "PASS"
+    },
+    {
+      "id": "K03",
+      "what": "prázdná stránka je empty, částečně čitelná partial",
+      "result": "PASS"
+    },
+    {
+      "id": "K04",
+      "what": "změna ceny označí výsledek jako zastaralý, obnova vrátí novou cenu",
+      "areas": [
+        "prices",
+        "text",
+        "visibility"
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "K05",
+      "what": "změna bez významu pro obsah (třída, odpočet) výsledek neznehodnotí",
+      "result": "PASS"
+    },
+    {
+      "id": "K06",
+      "what": "SPA navigace a změna šířky",
+      "result": "PASS"
+    },
+    {
+      "id": "K07",
+      "what": "znovunačtení odstraní data, obnova přečte nový dokument",
+      "result": "PASS"
+    },
+    {
+      "id": "K08",
+      "what": "přechod na jiný web: žádná stará data, obnova nic cizího nečte",
+      "reason": "PERMISSION_REQUIRED",
+      "result": "PASS"
+    },
+    {
+      "id": "K09",
+      "what": "návrat z mezipaměti (Zpět) neoživí starý výsledek jako aktuální",
+      "result": "PASS"
+    },
+    {
+      "id": "K10",
+      "what": "zavřená karta",
+      "result": "PASS"
+    },
+    {
+      "id": "K11",
+      "what": "dvě karty: každý výsledek patří své kartě",
+      "result": "PASS"
+    },
+    {
+      "id": "K12",
+      "what": "rychlé opakování: platí jen poslední analýza",
+      "last": 7,
+      "during": "stale DOCUMENT_REPLACED",
+      "result": "PASS"
+    },
+    {
+      "id": "K13",
+      "what": "uspaný service worker: výsledek zůstává hlídaný, ikona dál funguje",
+      "result": "PASS"
+    },
+    {
+      "id": "K14",
+      "what": "druhé kliknutí použije stejný panel a obnoví ho, i z panelu samotného",
+      "result": "PASS"
+    },
+    {
+      "id": "K15",
+      "what": "bez kliknutí v kartě chybí oprávnění, bez karty zdroj, cizí web se nečte",
+      "result": "PASS"
+    },
+    {
+      "id": "K16",
+      "what": "neodpovídající stránka: sběr skončí časovým limitem, nic se nezveřejní pozdě",
+      "result": "PASS"
+    },
+    {
+      "id": "K17",
+      "what": "citlivá hodnota není v panelu, ve stavu ani v konzoli, rozšíření nic neposílá",
+      "result": "PASS"
+    },
+    {
+      "id": "K18",
+      "what": "otevřené shadow DOM a skrytý text a cena přeškrtnutá jen stylem: změna se pozná",
+      "result": "PASS"
+    },
+    {
+      "id": "K19",
+      "what": "každý vstup sběru se hlídá (#19 S1)",
+      "changes": 15,
+      "result": "PASS"
+    },
+    {
+      "id": "K20",
+      "what": "po změně ceny přestane být výsledek aktuální hned, i na velké stránce (#19 S2)",
+      "times": {
+        "mala": [
+          5,
+          51,
+          3,
+          14
+        ],
+        "velka": [
+          11,
+          15,
+          23,
+          2
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "K21",
+      "what": "shoda s daty a rozdíl s FAQ ukážou každý svou částku (#19 UI1)",
+      "result": "PASS"
+    },
+    {
+      "id": "K22",
+      "what": "prohozená viditelnost dvou cen beze změny textu (#23)",
+      "result": "PASS"
+    },
+    {
+      "id": "K23",
+      "what": "konec platnosti uplyne při otevřeném panelu beze změny stránky (#23)",
+      "afterEndMs": 2,
+      "result": "PASS"
+    },
+    {
+      "id": "K24",
+      "what": "ruční kontrola skončí až odpovědí stránky, výsledek je hned po ní (#25)",
+      "result": "PASS"
+    }
+  ],
+  "files": {
+    "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
+    "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+    "index.html": "11d8b71e8229cb16f2dc77626dfdefc3a18662006c7b86d96ca6c99026b8448a",
+    "inspector.js": "6de85cce5dd269f0d4f3b5ab9cfe25f9eeb8980ee356d59f6eac5855a6ed04b3",
+    "manifest.json": "41e55eb669260118bfcc3469927800fff1365a949b35616f0aa6fac8b31b775b",
+    "signals.js": "edf8af2f8ce45ec5b574026afa524784ce2f86562dd685b174e8c11f3d55ed0e",
+    "ui.js": "02a276de473cee9a2b98ce66911a565a94ee875a770a02874b1ce33c38e10c2b",
+    "watch.js": "5a07e26197f9d4c658515b8a1f818f7ceb69f62e9c31025db3e166acd57081ae",
+    "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
+  },
+  "environment": {
+    "distribution": "Google Chrome 159.0.8154.112",
+    "version": "159.0.8154.112",
+    "headless": true,
+    "system": "linux x64",
+    "node": "v24.22.3"
+  },
+  "code": 0
+}

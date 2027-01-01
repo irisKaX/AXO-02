@@ -101,7 +101,9 @@ async function busy(tab) {
   };
 }
 try {
-  for (const mode of ['show', 'show2', 'background', 'silent', 'poll', 'large']) {
+  for (const mode of process.argv[3] === 'quiet'
+    ? ['poll', 'large', 'poll', 'large']
+    : ['show', 'show2', 'background', 'silent', 'poll', 'large']) {
     const tab = await load('/osobni/' + mode);
     const p = await icon(tab);
     const row = { mode };
@@ -163,7 +165,7 @@ try {
       await p.locator('[data-card=prices]').click();
       row.fresh = await p.locator('#detail .fold-head small').allInnerTexts();
     }
-    save('watch', report);
+    save(process.argv[3] === 'quiet' ? 'quiet' : 'watch', report);
     console.log(
       mode,
       row.frames.map((a) => [a[0], a[3], a[5], a[6]]),
@@ -173,6 +175,6 @@ try {
     await tab.close();
   }
 } finally {
-  save('watch', report);
+  save(process.argv[3] === 'quiet' ? 'quiet' : 'watch', report);
   await env.close();
 }

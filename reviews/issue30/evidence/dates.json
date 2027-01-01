@@ -1,0 +1,650 @@
+[
+  {
+    "kind": "meta",
+    "stamp": "2028-02-29T11:24:37.000Z",
+    "valid": true,
+    "ms": -1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": false
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2028-02-29T11:24:37.000Z",
+    "valid": true,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2028-02-29T11:24:37.000Z",
+    "valid": true,
+    "ms": 1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2028-02-29T12:24:37+01:00",
+    "valid": true,
+    "ms": -1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": false
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2028-02-29T12:24:37+01:00",
+    "valid": true,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2028-02-29T12:24:37+01:00",
+    "valid": true,
+    "ms": 1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "Tue, 29 Feb 2028 11:24:37 GMT",
+    "valid": true,
+    "ms": -1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": false
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "Tue, 29 Feb 2028 11:24:37 GMT",
+    "valid": true,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "Tue, 29 Feb 2028 11:24:37 GMT",
+    "valid": true,
+    "ms": 1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "Tuesday, 29-Feb-28 11:24:37 GMT",
+    "valid": true,
+    "ms": -1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": false
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "Tuesday, 29-Feb-28 11:24:37 GMT",
+    "valid": true,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "Tuesday, 29-Feb-28 11:24:37 GMT",
+    "valid": true,
+    "ms": 1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2027-02-29T11:24:37Z",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2100-02-29T10:00:00Z",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2028-02-30T00:02:36+01:00",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2029-04-31T23:00:00-03:00",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2028-11-31",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "29 Feb 2099 16:00:00 GMT",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "31-Apr-27 15:15:50 GMT",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2028-10-11T04:60:00Z",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2028-12-00",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2028-13-01",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2028-10-12T11:32:00+0290",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "meta",
+    "stamp": "2028-01-21T11:62:00Z",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2028-02-29T11:24:37.000Z",
+    "valid": true,
+    "ms": -1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": false
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2028-02-29T11:24:37.000Z",
+    "valid": true,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2028-02-29T11:24:37.000Z",
+    "valid": true,
+    "ms": 1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2028-02-29T12:24:37+01:00",
+    "valid": true,
+    "ms": -1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": false
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2028-02-29T12:24:37+01:00",
+    "valid": true,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2028-02-29T12:24:37+01:00",
+    "valid": true,
+    "ms": 1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "Tue, 29 Feb 2028 11:24:37 GMT",
+    "valid": true,
+    "ms": -1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": false
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "Tue, 29 Feb 2028 11:24:37 GMT",
+    "valid": true,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "Tue, 29 Feb 2028 11:24:37 GMT",
+    "valid": true,
+    "ms": 1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "Tuesday, 29-Feb-28 11:24:37 GMT",
+    "valid": true,
+    "ms": -1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": false
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "Tuesday, 29-Feb-28 11:24:37 GMT",
+    "valid": true,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "Tuesday, 29-Feb-28 11:24:37 GMT",
+    "valid": true,
+    "ms": 1,
+    "r": {
+      "name": "unavailable_after",
+      "state": "valid",
+      "until": "2028-02-29T11:24:37.000Z",
+      "expired": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2027-02-29T11:24:37Z",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2100-02-29T10:00:00Z",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2028-02-30T00:02:36+01:00",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2029-04-31T23:00:00-03:00",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2028-11-31",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "29 Feb 2099 16:00:00 GMT",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "31-Apr-27 15:15:50 GMT",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2028-10-11T04:60:00Z",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2028-12-00",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2028-13-01",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2028-10-12T11:32:00+0290",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  },
+  {
+    "kind": "header",
+    "stamp": "2028-01-21T11:62:00Z",
+    "valid": false,
+    "ms": 0,
+    "r": {
+      "name": "unavailable_after",
+      "state": "invalid",
+      "until": null,
+      "expired": false,
+      "restrictive": true
+    },
+    "ok": true
+  }
+]

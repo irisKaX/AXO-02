@@ -1,0 +1,272 @@
+{
+  "from": "AXO-1.5.0-test.1.zip",
+  "sha256": "58ed3484c10d306e0add9a33baffabc7bda888d4f0ac099987f206f16c36012a",
+  "environment": {
+    "browser": "Google Chrome 159.0.8154.112",
+    "headless": true,
+    "system": "linux x64",
+    "node": "v24.22.3"
+  },
+  "when": "2027-01-01T13:32:05.151Z",
+  "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+  "passed": 26,
+  "total": 27,
+  "repeatedClicks": 0,
+  "results": [
+    {
+      "id": "U01",
+      "name": "ikona otevře aplikaci nad správnou kartou a sama neskenuje",
+      "ok": true,
+      "ms": 4869
+    },
+    {
+      "id": "U02",
+      "name": "sken, Zobrazit, důkaz Title a návrat bez dalšího skenu",
+      "ok": true,
+      "ms": 6647
+    },
+    {
+      "id": "U03",
+      "name": "souhrn odpovídá stránce",
+      "ok": true,
+      "ms": 5279,
+      "detail": {
+        "links": [
+          "6 Odkazy",
+          "2 Interní",
+          "2 CTA a tlačítka"
+        ],
+        "prices": [
+          "3 Nalezené ceny",
+          "1 Možné rozpory",
+          "1 Bez závěru"
+        ],
+        "images": [
+          "3 Obrázky",
+          "1 Bez altu",
+          "1 Prázdný alt"
+        ]
+      }
+    },
+    {
+      "id": "U04",
+      "name": "změna obsahu stáhne hodnocení i otevřený detail, obnova vrátí nové",
+      "ok": true,
+      "ms": 6648
+    },
+    {
+      "id": "U05",
+      "name": "změna jen v pravidlech stylů se projeví nejpozději po návratu na Přehled",
+      "ok": true,
+      "ms": 4027,
+      "detail": {
+        "beforeReturn": "ready"
+      }
+    },
+    {
+      "id": "U06",
+      "name": "nové načtení a jiná adresa: staré údaje hned zmizí",
+      "ok": true,
+      "ms": 6066
+    },
+    {
+      "id": "U07",
+      "name": "karta odejde na cizí web, zavření karty",
+      "ok": true,
+      "ms": 4603
+    },
+    {
+      "id": "U08",
+      "name": "zavření během výsledku a během skenu",
+      "ok": true,
+      "ms": 5976
+    },
+    {
+      "id": "U09",
+      "name": "dvě karty se stejnou adresou se nespletou",
+      "ok": true,
+      "ms": 9408
+    },
+    {
+      "id": "U10",
+      "name": "během skenu nejde spustit druhý a staré údaje nejsou vidět",
+      "ok": true,
+      "ms": 12388
+    },
+    {
+      "id": "U11",
+      "name": "výběr karty a vlastní adresa nespustí sken",
+      "ok": false,
+      "ms": 8170,
+      "error": "chrome-error://chromewebdata/"
+    },
+    {
+      "id": "U12",
+      "name": "prázdná a neúplná stránka se liší",
+      "ok": true,
+      "ms": 3921,
+      "detail": {
+        "none": {
+          "note": "Na stránce není nic, co AXO sleduje\nStránka se přečetla celá. Prázdný výsledek neznamená, že je v pořádku.",
+          "cards": "Nadpisy\nHlavní nadpis stránky v době skenu.\nH1\nStránka nemá hlavní nadpis\nMetadata\nDélka titulku a popisu ve znacích.\nChybí\nTitle\nChybí\nDescription\nOdkazy a CTA\nOdkazy a tlačítka v obsahu stránky.\n0\nOdkazy\n0\nInterní\n0\nCTA a tlačítka\nCeny a nabídky\nSken na stránce žádnou aktuální cenu nenašel.\n0\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru\nObrázky\nObrázky v textu a jejich alternativní texty.\n0\nObrázky\n0\nBez altu\n0\nPrázdný alt\nMobilní náhled\nSnímek stránky při analýze.\nSnímek tu zatím není\nTahle testovací verze stránku nefotí. Snímky vyžadují další oprávnění Chromu.\n390 × 844 px\nVšechny náhledy"
+        },
+        "part": {
+          "note": "Část stránky se nepodařilo přečíst\nNeúplné oblasti: OG Social, Strukturovaná data. Pomlčka znamená, že hodnotu AXO nezná.\nZobrazit důvody",
+          "cards": "Nadpisy\nHlavní nadpis stránky v době skenu.\nH1\nStránka nemá hlavní nadpis\nMetadata\nDélka titulku a popisu ve znacích.\n15\nznaků\nTitle\nChybí\nDescription\nOdkazy a CTA\nOdkazy a tlačítka v obsahu stránky.\n1\nOdkazy\n1\nInterní\n0\nCTA a tlačítka\nCeny a nabídky\nSken na stránce žádnou aktuální cenu nenašel.\n0\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru\nObrázky\nObrázky v textu a jejich alternativní texty.\n0\nObrázky\n0\nBez altu\n0\nPrázdný alt\nMobilní náhled\nSnímek stránky při analýze.\nSnímek tu zatím není\nTahle testovací verze stránku nefotí. Snímky vyžadují další oprávnění Chromu.\n390 × 844 px\nVšechny náhledy",
+          "head": "Přehled analýzy\n\nSken přečetl jen část stránky. Rozsah kontroly\n\nČas skenu\n1. 1. 2027 14:32"
+        }
+      }
+    },
+    {
+      "id": "U13",
+      "name": "povolená stránka nemá zelenou indexaci",
+      "ok": true,
+      "ms": 3094,
+      "detail": [
+        "orange",
+        "V HTML zákaz indexace není. Hlavičky odpovědi nejsou ověřené, mohou indexaci zakázat."
+      ]
+    },
+    {
+      "id": "U14",
+      "name": "bez přístupu a bez karty",
+      "ok": true,
+      "ms": 4331
+    },
+    {
+      "id": "U15",
+      "name": "nehotové části mají vysvětlení a nic neshodí, ani Upozornění",
+      "ok": true,
+      "ms": 5780
+    },
+    {
+      "id": "U16",
+      "name": "jen klávesnicí, viditelný fokus, omezený pohyb",
+      "ok": true,
+      "ms": 5663
+    },
+    {
+      "id": "U17",
+      "name": "dlouhý název, dlouhá adresa a čtyři velikosti okna bez přetečení",
+      "ok": true,
+      "ms": 6371
+    },
+    {
+      "id": "U18",
+      "name": "ikona podruhé použije stejnou aplikaci, tmavý režim vydrží",
+      "ok": true,
+      "ms": 4847
+    },
+    {
+      "id": "U19",
+      "name": "výměna ceny jen přes CSSOM se pozná sama, bez zásahu a bez nového skenu",
+      "ok": true,
+      "ms": 5879,
+      "detail": {
+        "delayMs": 1259
+      }
+    },
+    {
+      "id": "U20",
+      "name": "stránka neodpovídá: hodnocení zmizí, po odpovědi se vrátí",
+      "ok": true,
+      "ms": 9858,
+      "detail": {
+        "delayMs": 779
+      }
+    },
+    {
+      "id": "U21",
+      "name": "konec validThrough stáhne hodnocení sám, bez změny stránky",
+      "ok": true,
+      "ms": 15969,
+      "detail": {
+        "lateMs": 122
+      }
+    },
+    {
+      "id": "U22",
+      "name": "sedm cen bez závěru nevypadá jako sedm ověřených",
+      "ok": true,
+      "ms": 4771
+    },
+    {
+      "id": "U23",
+      "name": "opačné podmínky nedají rozpor ani stejnou částku, stejné ano",
+      "ok": true,
+      "ms": 4823,
+      "detail": {
+        "opacne": "Ceny a nabídky Správnost žádné z nalezených cen není ověřená. 1 Nalezené ceny 0 Možné rozpory 1 Bez závěru",
+        "stejne": "Ceny a nabídky Rozpory zkontroluj. Správnost cen není ověřená. 1 Nalezené ceny 1 Možné rozpory 0 Bez závěru"
+      }
+    },
+    {
+      "id": "U24",
+      "name": "neexistující datum v unavailable_after není povolení",
+      "ok": true,
+      "ms": 4662,
+      "detail": [
+        [
+          "orange",
+          "Pravidlo pro roboty je zapsané tak, že ho nejde spolehlivě vyhodnotit."
+        ],
+        [
+          "orange",
+          "Pravidlo pro roboty je zapsané tak, že ho nejde spolehlivě vyhodnotit."
+        ]
+      ]
+    },
+    {
+      "id": "U25",
+      "name": "pravidelná kontrola nezavírá detail, nehýbe fokusem a neskenuje",
+      "ok": true,
+      "ms": 8634
+    },
+    {
+      "id": "U26",
+      "name": "navigace uprostřed skenu: pozdní výsledek staré stránky se neukáže",
+      "ok": true,
+      "ms": 9577,
+      "detail": {
+        "phase": "gone"
+      }
+    },
+    {
+      "id": "U27",
+      "name": "návrat z jiné karty nespustí sken a výsledek znovu ověří",
+      "ok": true,
+      "ms": 6196
+    }
+  ],
+  "files": {
+    "LICENSES-UI.txt": "24b4332746dc2609b162232c9f220f0dc550c2dd5f6b05581c5fa147e3a0601e",
+    "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
+    "app.js": "6ab7216b159a2e40cc4eb86b00cc9982f031fe5cc00899c2d951fa5837bf4a6c",
+    "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+    "dom.js": "1cd876ccdb471aa63fb4ace906d655fcce95449708d091a4c7e4faeee8e91c1b",
+    "fonts/big-shoulders-700.woff": "24f6433fa669126038510a131acfbf4a5591d1b8d75dc7999e8eef0bb235e2a9",
+    "fonts/inter-400.woff": "9a01b6c236f25ddbe8d382e4927d4edb9fa070211821604236607450a65fe262",
+    "fonts/inter-600-900.woff": "f0b79c7372ed209da23a3b5ac8969e77c52c17da7962bb1fda49a62402d607ea",
+    "icons.svg": "e528d3b7bc0cd8d48bb757b5793cf568fa786ba829c0bf9bf35a79cac233b895",
+    "img/explorer.webp": "3acaf0f5c63b22d08e6c34ab34ef1b8aa88e6165fd08768d237b824df1a8fd9e",
+    "img/logo.png": "d34d4b7d4efd03f5359cfb35e02c82269cd82dc83dad49a64b37d5ee217ff936",
+    "img/note.webp": "7faff9545a888590ac8c3945627011055f8a7c3ce62dd15333f7a9d621b11106",
+    "img/office.webp": "6821d5202fcc2315d6bf8695c4fcc030f5f3c5dfa9a9aac578f980a9a12baea7",
+    "img/scan-dark.webp": "c4c76eae87f06921d3f5c6251963d144795e1afa29743c3cd5450bc06e72d822",
+    "img/scan.webp": "4cb811cba3022f0a69c8f16ce304d7bc3916830054c32738d659b6affebb097e",
+    "img/weather.webp": "6d4fb6624ae990da9e2aee4ce5e4798db250ef6545763d9755495665a793387e",
+    "img/workspace-dark.webp": "eb3e9a47c893d317e16edc7a1791822cdfb704cdda29d31a0a7c78727639584d",
+    "img/workspace.webp": "7acdaf1a4811c39a540588e63af4565fff331e6b60bb5181060e1dae2c3fcda9",
+    "index.html": "f305368482c7dd35dd55e3f48fae7c9896434e9f3dc2c003b6b6128b48bfa6db",
+    "inspector.css": "2740d444a156c776aa1b60870a9956320de9651f67201bc7d4573a5c28e7553b",
+    "inspector.js": "6de85cce5dd269f0d4f3b5ab9cfe25f9eeb8980ee356d59f6eac5855a6ed04b3",
+    "manifest.json": "79a4a42f8798c335a2d36a429d155e30f6b8ac5a48995ecdb8bc3fcdec9a3df9",
+    "overview.js": "8a0aa93c45a391392f8804a14ae94db02b1e0ffdf31e47304827ed97f12ccbc6",
+    "shell.css": "ffbfdbaf192be9328b2a1b4836991c32c1ee6cae0289cbd0c1292dec906dd94a",
+    "signals.js": "edf8af2f8ce45ec5b574026afa524784ce2f86562dd685b174e8c11f3d55ed0e",
+    "source.js": "0b59c8f8635fb6e108f5da6869162aa003d73363f8c9826bea3b21726be365ac",
+    "state.js": "85c63b933d8fa41526e50e2d0ef03e1c2fcdecf155d3edbc0448853baed69de2",
+    "watch.js": "5a07e26197f9d4c658515b8a1f818f7ceb69f62e9c31025db3e166acd57081ae",
+    "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
+  }
+}

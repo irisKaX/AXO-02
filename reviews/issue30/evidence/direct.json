@@ -1,0 +1,27 @@
+{
+  "from": "AXO-1.5.0-test.1.zip",
+  "sha256": "58ed3484c10d306e0add9a33baffabc7bda888d4f0ac099987f206f16c36012a",
+  "when": "2027-01-01T13:41:24.015Z",
+  "results": [
+    {
+      "name": "oneplay",
+      "url": "https://www.o2.cz/osobni/oneplay",
+      "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "name": "hbo-max",
+      "url": "https://www.o2.cz/osobni/oneplay/hbo-a-max",
+      "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "name": "mobilni-tarify",
+      "url": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+      "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "name": "internet",
+      "url": "https://www.o2.cz/osobni/internet",
+      "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    }
+  ]
+}
