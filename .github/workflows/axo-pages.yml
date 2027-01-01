@@ -27,7 +27,7 @@ jobs:
       - name: Check out the reviewed Quick Tools preview
         uses: actions/checkout@v6
         with:
-          ref: 8edd0e44ed88169f0250a68311ac3710a15524ca
+          ref: 24699bffa42d93e0faca49395c7673ad87f134b2
           path: qt-preview
           persist-credentials: false
           sparse-checkout-cone-mode: false
