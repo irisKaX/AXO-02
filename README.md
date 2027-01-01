@@ -1,6 +1,6 @@
 # AXO · Rozšíření pro editory webu O2
 
-**Aktuálně probíhá fáze 2.** Společný balíček [1.5.0-test.1](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8281525575) z [PR #31](https://github.com/irisKaX/AXO-02/pull/31) [neprošel nezávislou kontrolou](https://github.com/irisKaX/AXO-02/issues/30#issuecomment-8282790960). Čekáme na opravy čtyř chyb a nové předání.
+**Aktuálně probíhá fáze 2.** [Balíček 1.5.1-test.1](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8285473876) z [PR #31](https://github.com/irisKaX/AXO-02/pull/31) opravil čtyři původní případy. [Druhá nezávislá kontrola](https://github.com/irisKaX/AXO-02/issues/30#issuecomment-8286425373) odhalila tři další blokující chyby. Další postup a odložené návrhy jsou v [plánu vývoje](ROADMAP.md).
 
 **[Plán vývoje a stav projektu](ROADMAP.md)** · [Claude · společný ZIP #29](https://github.com/irisKaX/AXO-02/issues/29) · [Codex · nezávislé ověření #30](https://github.com/irisKaX/AXO-02/issues/30)
 

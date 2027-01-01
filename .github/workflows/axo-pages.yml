@@ -24,6 +24,15 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Check out the reviewed Quick Tools preview
+        uses: actions/checkout@v6
+        with:
+          ref: 24699bffa42d93e0faca49395c7673ad87f134b2
+          path: qt-preview
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prototypes/AXO-prototyp-27.html
       - name: Prepare the standalone prototype and catalogue
         run: |
           file=prototypes/AXO-prototyp-27.html
@@ -31,6 +40,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/site/prototypes"
           cp "$file" "$RUNNER_TEMP/site/index.html"
           cp "$file" "$RUNNER_TEMP/site/$file"
+          test -s "qt-preview/$file" && test ! -L "qt-preview/$file" || exit 1
+          cp "qt-preview/$file" "$RUNNER_TEMP/site/prototypes/AXO-prototyp-27-QT.html"
           test -s katalog/index.html && test ! -L katalog/index.html || exit 1
           mkdir -p "$RUNNER_TEMP/site/katalog"
           cp katalog/index.html "$RUNNER_TEMP/site/katalog/index.html"
