@@ -2939,7 +2939,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 .pi-title p svg,#app .pi4 .m4-state svg{height:1.22em;width:1.22em;color:var(--signal);stroke-width:2.1}
 #app .pi4 .m4-grid{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:var(--space4);flex:1 0 auto;align-content:stretch;min-height:min-content;padding:2px;font:400 clamp(14px,1.52cqw,17px)/1.44 AxInter,sans-serif;letter-spacing:-.014em;color:var(--ink)}
 #app .pi4 .m4-stack{display:grid;grid-template-rows:auto auto auto;min-height:0;gap:var(--space4);grid-template-columns:minmax(0,1fr)}
- #app .pi4 .m4-stack+.m4-stack{grid-template-rows:minmax(min-content,1.08fr) minmax(min-content,1fr)}
+ #app .pi4 .m4-stack+.m4-stack{grid-template-rows:auto auto}
 #app .pi4 .m4-card{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:clamp(13px,1.55cqw,19px);padding:clamp(12px,2.2vh,22px) clamp(13px,1.7cqw,24px);gap:clamp(8px,1.7vh,17px);background:#fff;min-width:0;scroll-margin-block:6px}
 #app .pi4 .m4-head,#app .pi4 .m4-state,#app .pi4 .m4-head h2,#app .pi4 .m4-tools,#app .pi4 .m4-meter,#app .pi4 .m4-source,#app .pi4 .m4-draft{display:flex;align-items:center}
 #app .pi4 .m4-head{justify-content:space-between;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line4);padding-bottom:clamp(8px,1.65vh,16px)}
@@ -2952,11 +2952,28 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 .m4-field:first-child .m4-value{font-size:1.13em;font-weight:650;line-height:1.34;letter-spacing:-.026em}
 #app .pi4 .m4-tools{margin:-5px 0 0 0;gap:2px}
 #app .pi4 .m4-tools button{--ax-box:34px;--ax-round:9px}
-#app .pi4 .m4-meter{gap:14px;min-width:0;margin-top:auto}
-#app .pi4 .m4-track{flex:1;background:#ebebef;height:6px;border-radius:20px;overflow:hidden}
-#app .pi4 .m4-track i{display:block;height:100%;border-radius:inherit;background:var(--signal);transition:width .18s,background .18s}
-#app .pi4 .m4-count{font-size:.92em;white-space:nowrap;color:var(--sub4);cursor:help;font-variant-numeric:tabular-nums}
-#app .pi4 .m4-count b{font-size:1.18em;color:var(--ink)}
+/* PI4 – počet znaků a redakční doporučení jsou nezávislé na náhledu. */
+#app .pi4 .m4-meter{gap:clamp(12px,1.6cqw,20px);min-width:0;margin-top:auto;font-variant-numeric:tabular-nums;line-height:1.15}
+#app .pi4 .m4-count{display:grid;justify-items:center;gap:1px;color:var(--sub4);font-size:clamp(11.5px,1.22cqw,14px);min-width:3.75em}
+#app .pi4 .m4-count b{font:750 clamp(22px,2.52cqw,31px)/1 AxInter,sans-serif;letter-spacing:-.05em;color:var(--ink);font-variant-numeric:tabular-nums}
+#app .pi4 .m4-scale{flex:1;display:grid;gap:6px;min-width:0;border-left:1px solid var(--line4);padding:0 6px 0 clamp(14px,1.9cqw,24px)}
+#app .pi4 .m4-track{position:relative;display:grid;grid-template-columns:18% 64% 18%;align-items:center;height:17px}
+#app .pi4 .m4-track span{height:9px;background:repeating-linear-gradient(90deg,#c7c7d0 0 3px,transparent 3px 7px);border-radius:1px}
+#app .pi4 .m4-track span:nth-child(2){height:13px;background:repeating-linear-gradient(90deg,#098446 0 3px,transparent 3px 7px);box-shadow:inset -2px 0 #098446}
+#app .pi4 .m4-track i{height:18px;width:10px;box-sizing:border-box;position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 1.5px var(--signal),0 2px 6px #0002;background:var(--signal);border-radius:6px;transition:left .26s cubic-bezier(.22,1,.36,1),box-shadow .18s,background .18s}
+#app .pi4 .m4-legend{display:grid;grid-template-columns:36% 28% 36%;justify-items:center;align-items:center;font-size:clamp(11.5px,1.2cqw,14px);color:var(--sub4);white-space:nowrap;letter-spacing:-.015em}
+#app .pi4 .m4-legend span:nth-child(2){color:#066444;font-weight:650}
+#app .pi4 .m4-legend b{color:var(--ink);font-weight:700}
+@media(max-height:570px){
+ #app .pi4 .m4-scale{gap:4px}
+ #app .pi4 .m4-track{height:15px}
+ #app .pi4 .m4-count b{font-size:21px}
+}
+@container(max-width:465px){
+ #app .pi4 .m4-scale{padding-left:9px}
+ #app .pi4 .m4-legend{grid-template-columns:auto auto auto;justify-content:space-between}
+ #app .pi4 .m4-meter{gap:6px}
+}
 #app .pi4 .m4-advice{display:grid;gap:2px;font-size:.95em;color:var(--sub4);line-height:1.34;padding-left:11px;border-left:3px solid var(--signal)}
 #app .pi4 .m4-advice strong{color:var(--ink);font-weight:650}
 #app .pi4 .m4-source{gap:10px;font-size:.95em;line-height:1.4;overflow-wrap:anywhere}
@@ -3030,20 +3047,47 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 .m4-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
 #app .pi4 .m4-controls .ht-toggle{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:139px;min-height:0;height:auto;border-color:var(--rule);border-radius:11px;padding:3px;gap:2px}
 #app .pi4 .m4-controls .ht-toggle button{min-height:31px;height:auto;padding:0 3px;border-radius:8px;font-size:clamp(12.5px,1.3cqw,14px);font-weight:650}
-#app .pi4 .m4-result{width:100%;margin:auto;transition:width .24s cubic-bezier(.22,1,.36,1);min-width:0}
-#app .pi4 .m4-result.m4-small{width:min(89%,350px);padding-inline:10px;border-inline:1px solid var(--rule)}
-#app .pi4 .m4-source{font:400 14px/1.26 AxInter,sans-serif}
-#app .pi4 .m4-result .m4-link{color:#1a0dab;margin:8px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 clamp(17px,1.85cqw,20px)/1.2 Arial,sans-serif;letter-spacing:0}
-#app .pi4 .m4-snippet{font:400 clamp(13px,1.45cqw,15px)/1.4 Arial,sans-serif;letter-spacing:0;color:#44444f;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:2}
-#app .pi4 .m4-small .m4-link{font-size:18px}
-#app .pi4 .m4-small .m4-snippet{font-size:14px;-webkit-line-clamp:3}
-#app .pi4 .m4-result .m4-empty{color:var(--sub4);font-style:italic}
-#app .pi4 .m4-robots dl div{gap:4px 10px}
-@media(max-height:560px){
- #app .pi4 .m4-controls .ht-toggle button{min-height:28px;padding-inline:3px}
- #app .pi4 .m4-source{font-size:13px}
- #app .pi4 .m4-result .m4-link{margin:5px 0 2px}
+@media(min-height:621px) and (max-height:740px){
+ #app .pi4 .m4-card{padding-block:clamp(10px,1.75vh,14px);gap:clamp(8px,1.35vh,11px)}
+ #app .pi4 .m4-head{padding-bottom:8px}
 }
+@media(min-height:741px){
+ #app .pi4 .m4-card{padding-block:clamp(12px,1.94vh,20px);gap:clamp(9px,1.55vh,16px)}
+}
+/* Stejný model výsledku pro kartu i zvětšení. Přepnutí nemění rozměry mřížky. */
+#app .pi4 .m4-search .m4-head{flex-wrap:nowrap}
+#app .pi4 .m4-head .m5-zoom{--ax-box:32px;--ax-round:9px;margin:-6px -4px -6px 0}
+#app .pi4 .m5-stage{position:relative;min-width:0;min-height:145px;flex:1;display:grid;place-items:center;isolation:isolate}
+#app .pi4 .m4-result{position:absolute;width:520px;transform-origin:center;transform:scale(var(--fit,1));font-family:Arial,sans-serif;color:#202124;letter-spacing:normal}
+#app .pi4 .m4-result.m4-small{width:350px}
+#app .pi4 .m4-result .m4-source{font:400 14px/17px Arial,sans-serif;gap:10px}
+#app .pi4 .m4-result .m4-source small{font:400 12px/16px Arial,sans-serif;color:#4d5156}
+#app .pi4 .m4-result :is(.m4-link,.m4-snippet){display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;letter-spacing:normal}
+#app .pi4 .m4-result .m4-link{color:#1a0dab;margin:6px 0 3px;font:400 21px/25px Arial,sans-serif;-webkit-line-clamp:2}
+#app .pi4 .m4-result .m4-snippet{margin:0;color:#4d5156;font:400 16px/21px Arial,sans-serif;-webkit-line-clamp:2}
+#app .pi4 .m4-small .m4-link{font:400 18px/22px Arial,sans-serif}
+#app .pi4 .m4-small .m4-snippet{font:400 14px/19px Arial,sans-serif;-webkit-line-clamp:3}
+#app .pi4 .m4-result .m4-empty{color:var(--sub4);font-style:italic}
+#app .pi4 .m5-stage{overflow:clip;contain:layout paint}
+#app .pi4 .m5-stage .m4-result{left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--fit,1))}
+#app .pi4 .m5-dialog{width:min(624px,94vw);padding:24px}
+#app .pi4 .m5-dialog .m5-stage{margin:20px auto;height:165px}
+#app .pi4 .m5-dialog .m4-controls{margin-top:16px}
+#app .pi4 .m5-dialog .m5-help{padding-top:14px;border-top:1px solid var(--line4);font:400 14px/1.5 AxInter,sans-serif;margin:0;color:var(--sub4)}
+#app .pi4 .m5-dialog .m5-help b{color:var(--ink)}
+#app .pi4 .m5-dialog .m4-source img{flex:none}
+#app .pi4 .m5-dialog .m4-result p{margin-block:0}
+#app .pi4 .m5-dialog .m4-result .m4-link{margin-block:6px 3px}
+#app .pi4 .m5-dialog .p2-dialog-title button{border:0;cursor:pointer}
+#app .pi4 .m5-dialog .p2-dialog-title h2{font-size:32px}
+@media(max-height:560px){
+ #app .pi4 .m5-stage{min-height:128px}
+ #app .pi4 .m4-controls .ht-toggle button{min-height:28px;padding-inline:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+ :root:not([data-static]) #app .pi4 .m5-stage.m5-switch{animation:m5-enter .21s ease-out}
+}
+@keyframes m5-enter{from{opacity:.55;transform:translateY(2px)}}
 #app .layout.ov.pi4 .pi-head .analysis-tools .m4-examples{display:inline-flex!important;align-items:center;width:auto;height:auto;gap:4px;padding:3px 4px;margin:-3px -4px;border-radius:6px;color:#6d29d9;background:white;font:650 13px/1.3 AxInter,sans-serif;transition:background .15s,color .15s}
 #app .layout.ov.pi4 .pi-head .analysis-tools .m4-examples:hover{color:white;background:#6d29d9}
 #app .pi4 .m4-examples svg{width:15px;height:15px}
@@ -6406,8 +6450,8 @@ function pi4Check(field,value){
  const n=Array.from(value||'').length,empty=!value?.trim(),long=n>max,short=n<min;
  const tone=empty?'bad':long||short?'warn':'ok';
  const delta=hvPlural(long?n-max:min-n,'znak','znaky','znaků');
- const action=empty?'Doplň '+noun+' stránky.':long?'Zkrať '+noun+' alespoň o '+delta+'.':short?'Zvaž doplnění '+(key==='title'?'titulku':'popisu')+' o '+delta+'.':'';
- const reason=empty||short?(key==='title'?'Uveď hlavní téma stránky a název služby.':'Shrň, co na stránce návštěvník najde.'):long?'Ve výsledcích vyhledávání se konec textu nemusí zobrazit.':'';
+ const action=empty?'Doplň '+noun+' stránky.':long?(key==='title'?'Titulek':'Popis')+' je o '+delta+' delší, než AXO doporučuje.':short?'Zvaž doplnění '+(key==='title'?'titulku':'popisu')+' o '+delta+'.':'';
+ const reason=empty||short?(key==='title'?'Uveď hlavní téma stránky a název služby.':'Shrň, co na stránce návštěvník najde.'):long?'Dej to nejdůležitější na začátek a zvaž zkrácení textu.':'';
  return {tone,n,action,reason,status:empty?'Chybí':long?'Doporučujeme zkrátit':short?'Doporučujeme rozšířit':'V pořádku'};
 }
 function pi4Metadata(app,icon,pageUrl,mode="oneplay"){
@@ -6428,8 +6472,12 @@ function pi4Metadata(app,icon,pageUrl,mode="oneplay"){
   <div class="m4-value"><p data-raw></p><textarea hidden rows="1" spellcheck="false" aria-labelledby="m4-label-\${i}" aria-describedby="m4-help-\${i}"></textarea>
    <div class="m4-tools">\${tool('edit','Upravit '+f.noun,editIcon)}\${tool('copy','Kopírovat '+f.noun,ui('copy'))}</div>
   </div>
-  <div class="m4-meter"><div class="m4-track" aria-hidden="true"><i></i></div>
-   <span class="m4-count" tabindex="0" aria-label="Doporučená délka je \${f.min} až \${f.max} znaků." data-ax-tip="Doporučená délka je \${f.min} až \${f.max} znaků."><b></b> / \${f.max} znaků</span>
+  <div class="m4-meter" role="group" aria-labelledby="m4-label-\${i}">
+   <span class="m4-count" aria-live="polite"><b></b><span></span></span>
+   <div class="m4-scale" data-ax-tip="Doporučené rozmezí AXO. Google pevný limit znaků neurčuje.">
+    <div class="m4-track" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+    <div class="m4-legend"><span>Min. <b>\${f.min}</b></span><span>Doporučení AXO</span><span>Max. <b>\${f.max}</b></span></div>
+   </div>
   </div>
   <div class="m4-advice" id="m4-help-\${i}" aria-live="polite"><strong></strong><span></span></div>
   <div class="m4-draft" hidden><span data-ax-tip="Návrh zůstane u tohoto skenu do obnovení stránky.">Návrh</span><button type="button" data-act="restore">Obnovit původní text</button><button type="button" data-act="done">Hotovo</button></div>
@@ -6461,11 +6509,12 @@ function pi4Metadata(app,icon,pageUrl,mode="oneplay"){
  <div class="m4-grid"><div class="m4-stack">\${pi4Fields.map(fieldCard).join('')}\${canonHTML}</div>
  <div class="m4-stack">
   <section class="m4-card m4-search">
-   <div class="m4-head"><h2 data-ax-tip="Orientační náhled. Vyhledávač může zobrazit jiný text.">\${icon('search')}Náhled ve vyhledávání</h2></div>
+   <div class="m4-head"><h2 data-ax-tip="Orientační náhled. Vyhledávač může zobrazit jiný text.">\${icon('search')}Náhled ve vyhledávání</h2>
+   <button type="button" class="m5-zoom" data-ax="icon" aria-label="Zvětšit náhled" data-ax-tip="Zvětšit náhled" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></button></div>
    <div class="m4-controls">\${toggle('m4-device','Zařízení','Počítač','Mobil')}\${toggle('m4-versions','Verze textu','Původní','Návrh',1)}</div>
-   <div class="m4-result" role="group">
+   <div class="m5-stage"><div class="m4-result" role="group">
    <div class="m4-source"><img width="28" height="28" alt="" src="\${pi4Favicon}"><div>o2.cz<small>\${esc(pageUrl.origin+pageUrl.pathname.replaceAll('/',' › '))}</small></div></div>
-   <p class="m4-link" data-raw></p><p class="m4-snippet" data-raw></p></div>
+   <p class="m4-link" data-raw></p><p class="m4-snippet" data-raw></p></div></div>
   </section>
   \${robotHTML}
  </div></div>
@@ -6528,6 +6577,54 @@ function pi4Metadata(app,icon,pageUrl,mode="oneplay"){
  const device=q('.m4-device'),versions=q('.m4-versions'),preview=q('.m4-result');
  const press=(group,index)=>Array.from(group.children).forEach((el,j)=>el.setAttribute('aria-pressed',String(j===index)));
  const typeset=s=>s.replace(/(^|[\\s„(])([vV][eE]|[aAiIkKoOsSuUvVzZ]) +(?=\\S)/gu,'$1$2\\u00a0');
+ // Rozměry jsou ilustrativní. Náhled se škáluje až po zalomení textu.
+ const stage=q('.m5-stage'),zoom=q('.m5-zoom');
+ const detail=document.createElement('dialog');
+ detail.className='p2-chooser m5-dialog';
+ detail.setAttribute('aria-labelledby','m5-title');
+ detail.innerHTML=\`<div class="p2-dialog-title"><h2 id="m5-title">Náhled ve vyhledávání</h2><button type="button" data-ax="icon" aria-label="Zavřít">\${ui('x')}</button></div>
+  <div class="m5-help"><b>Orientační náhled.</b> Google může podle dotazu vybrat jiný úryvek ze stránky. Kolik textu zobrazí, závisí i na šířce písmen a zařízení.</div>\`;
+ root.append(detail);
+ function fitPreview(frame){
+  const result=frame.querySelector('.m4-result');
+  if(!result||!frame.clientWidth)return;
+  const scale=Math.min(1,frame.clientWidth/result.offsetWidth,frame.clientHeight/result.offsetHeight);
+  result.style.setProperty('--fit',String(scale));
+ }
+ const sizing=new ResizeObserver(entries=>{
+  if(!root.isConnected){sizing.disconnect();return}
+  entries.forEach(({target})=>fitPreview(target));
+ });
+ sizing.observe(stage);
+ zoom.onclick=()=>{
+  const controls=q('.m4-controls').cloneNode(true),large=stage.cloneNode(true);
+  large.classList.remove('m5-switch');
+  detail.querySelector('.m5-help').before(controls,large);
+  for(const name of ['device','versions']){
+   const group=controls.querySelector('.m4-'+name);
+   Array.from(group.children).forEach((el,j)=>{
+    el.classList.remove('ax-burst');
+    el.onclick=()=>{
+     const source=name==='device'?device:versions;
+     source.children[j].click();
+     press(group,j);
+     large.replaceChildren(preview.cloneNode(true));
+     fitPreview(large);
+    };
+   });
+  }
+  detail.showModal();
+  fitPreview(large);
+  sizing.observe(large);
+  detail.onclose=()=>{sizing.unobserve(large);large.remove();controls.remove();zoom.focus({preventScroll:true})};
+ };
+ detail.querySelector('button').onclick=()=>detail.close();
+ detail.addEventListener('click',e=>{
+  if(e.target!==detail)return;
+  const r=detail.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close();
+ });
+
  function renderPreview(edited=false){
   const modified=drafts.some((v,j)=>v!==saved[j]);
   versions.hidden=!modified;
@@ -6539,11 +6636,13 @@ function pi4Metadata(app,icon,pageUrl,mode="oneplay"){
   q('.m4-snippet').textContent=typeset(description.trim())||'Chybí popis stránky';
   q('.m4-link').classList.toggle('m4-empty',!title.trim());
   q('.m4-snippet').classList.toggle('m4-empty',!description.trim());
+  fitPreview(stage);
   preview.setAttribute('aria-label',(original?'Původní text':modified?'Návrh':'Text při analýze')+(preview.classList.contains('m4-small')?' na mobilu':' na počítači'));
  }
  for(const group of [device,versions])Array.from(group.children).forEach((el,j)=>el.onclick=()=>{
   press(group,j);
   if(group===device)preview.classList.toggle('m4-small',!!j);
+  stage.classList.remove('m5-switch');void stage.offsetWidth;stage.classList.add('m5-switch');
   renderPreview();
  });
 
@@ -6570,7 +6669,10 @@ function pi4Metadata(app,icon,pageUrl,mode="oneplay"){
    copy.dataset.axTip=changed?'Kopírovat upravený '+f.noun:'Kopírovat '+f.noun;
    copy.setAttribute('aria-label',copy.dataset.axTip);
    get('.m4-count b').textContent=n;
-   get('.m4-track i').style.width=Math.min(100,n*100/f.max)+'%';
+   get('.m4-count span').textContent=n===1?'znak':n>=2&&n<=4?'znaky':'znaků';
+   get('.m4-count').setAttribute('aria-label',hvPlural(n,'znak','znaky','znaků'));
+   const pos=n<f.min?Math.min(15,18*n/f.min):n>f.max?82+Math.max(3,18*(n-f.max)/(f.max*.16)):18+64*(n-f.min)/(f.max-f.min);
+   get('.m4-track').style.setProperty('--pos',Math.min(pos,100)+'%');
    get('.m4-advice').hidden=!action;
    get('.m4-advice strong').textContent=action;
    get('.m4-advice span').textContent=reason;
