@@ -26,6 +26,12 @@ export const offers = ({ letter = "Alfa", price = 317, declared = price + 7 } = 
       `<button type="button">Zvolit ${letter}</button>` +
       `<img src="/ukazka/signal.png" width="96" height="48" alt="Signál ${letter}"><img src="/ukazka/pozadi.png" width="40" height="20" alt=""><img src="/ukazka/bez-popisu.png" width="40" height="20"></main>`,
   );
+/** A small page with a relative canonical, a viewport and no rule for robots. */
+export const allowed = doc(
+  `<title>Povolená ukázka</title><meta name="description" content="Malá stránka pro vývoj rozhraní."><meta name="viewport" content="width=device-width, initial-scale=1">` +
+    `<link rel="canonical" href="/osobni/povolena"><link rel="alternate" hreflang="cs" href="${ORIGIN}/osobni/povolena">`,
+  `<main><h1>Povolená ukázka</h1><img src="/ukazka/signal.png" width="96" height="48" alt="Signál"><img src="/ukazka/signal.png" width="48" height="24" alt="Signál malý"><img src="/ukazka/chybi.png" width="40" height="20" alt="Chybí"></main>`,
+);
 export const empty = doc("", "<p>Bez nabídky</p>");
 export const broken = doc(
   `<title>Neúplná stránka</title><script type="application/ld+json">{"@type":</script>`,

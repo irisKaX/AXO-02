@@ -1,6 +1,6 @@
 // The smallest possible view of the interface state. It draws and decides nothing.
 // A new user interface replaces index.html and this file, see interface/README.md.
-import { createInspector, SECTIONS } from "./inspector.js";
+import { createInspector, formatBytes, SECTIONS } from "./inspector.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, text, ...children) => {
@@ -45,6 +45,7 @@ function draw() {
     }
   }
   $("result").replaceChildren(...list);
+  pictures(state);
 }
 function details(data, finding, title) {
   const box = el("details", null, el("summary", title));
@@ -83,7 +84,113 @@ function prices(data) {
     });
 }
 const SOURCES = { structured: "data", faq: "FAQ" };
-inspector.subscribe(draw);
+
+// ---- search engines, sizes and pictures: one place of the state for each value ----
+const NAMES = { desktop: "Desktop", tablet: "Tablet", mobile: "Mobil" };
+const STEPS = { opening: "otevírám kartu", loading: "načítám", scrolling: "procházím stránku", settling: "čekám na písma a obrázky", capturing: "snímám" };
+const STATES = { idle: "zatím nepořízeno", waiting: "čeká", running: "probíhá", ready: "hotovo", partial: "ČÁSTEČNÝ SNÍMEK", error: "chyba", cancelled: "zrušeno" };
+let chosen = "desktop",
+  shown = null,
+  drawn = "";
+
+function seo({ data, can }) {
+  $("headers").disabled = !can.checkHeaders;
+  const signal = data?.sections.robots.signal;
+  $("signal").dataset.color = signal?.color ?? "";
+  $("signal").textContent = signal ? `${signal.message} (${signal.code})` : "Bez dat";
+  const rows = [];
+  if (data) {
+    const { metadata, robots } = data.sections;
+    const { canonical, viewport } = metadata;
+    const rules = (r) => `index ${r.index ?? "?"}, follow ${r.follow ?? "?"}${r.conflict ? ", rozpor" : ""} ← ${[...new Set([...r.indexDecidedBy, ...r.followDecidedBy])].join(", ") || "výchozí"}`;
+    rows.push(["Canonical", canonical.message], ...canonical.items.map((c) => [c.id, `${c.raw ?? "(bez href)"} → ${c.url ?? c.state}${c.differs?.length ? `, liší se: ${c.differs}` : ""}`]));
+    if (canonical.problems.length) rows.push(["Upozornění", canonical.problems.join(", ")]);
+    rows.push(...robots.items.map((r) => [r.id, `${r.agent}: ${r.content}`]), ...robots.effective.map((r) => ["Pravidla " + r.agent, rules(r)]));
+    rows.push(["Viewport", viewport.message], ...viewport.items.map((v) => [v.id, v.content ?? "(bez content)"]));
+    const { response } = data.page;
+    rows.push(["Původní odpověď", response ? `HTTP ${response.status ?? "?"}, přesměrování ${response.redirectCount}${response.own ? "" : ", patří předchozí adrese"}` : "nezjištěno"]);
+    rows.push(["Hlavičky", `${robots.headers.message}${robots.headers.state === "checked" ? ` HTTP ${robots.headers.status}, X-Robots-Tag: ${robots.headers.robots.length || "není"}, canonical v hlavičce: ${robots.headers.canonical.map((c) => c.url).join() || "není"}` : ""}`]);
+  }
+  $("seo").replaceChildren(...rows.flatMap(([a, b]) => [el("dt", a), el("dd", b)]));
+}
+function files({ data }) {
+  const images = data?.sections.images;
+  $("filesummary").textContent = images
+    ? `Zobrazené obrázky img se známou velikostí: ${images.fileSummary.shownMeasured} z ${images.fileSummary.shown}. Všechny zápisy: změřeno ${images.fileSummary.measured}, nezjištěno ${images.fileSummary.unavailable}, netýká se ${images.fileSummary.notApplicable}. Souborů ${images.files.length}, celkem ${formatBytes(images.fileSummary.totalBytes)}. 1 kB = 1 000 B, 1 MB = 1 000 kB.`
+    : "";
+  const box = $("files");
+  while (box.children.length > 1) box.lastChild.remove();
+  if (!images || !box.open) return;
+  const byId = Object.fromEntries(images.files.map((f) => [f.id, f]));
+  for (const item of images.items) {
+    if (item.file.state === "not-applicable") continue;
+    const file = byId[item.file.fileId];
+    const row = el("div", null, el("b", formatBytes(item.file.bytes)), el("span", `${(item.url ?? "").slice(0, 160)} [${item.kind}] ` + (file ? `${file.bytes} B, ${file.method}, ${file.loadedAt ?? file.measuredAt}, použito ${file.usedBy.length}×` : item.file.message)));
+    row.className = "file";
+    box.append(row);
+  }
+}
+function pictures({ previews, can }) {
+  $("previews").textContent = previews.reason?.message ?? `Stav: ${STATES[previews.state] ?? previews.state}. Snímek je nové načtení veřejné adresy, ne obraz rozbalené původní karty.`;
+  $("all").disabled = !can.capture;
+  $("cancel").disabled = previews.state !== "running";
+  const now = Object.values(previews.profiles);
+  // The buttons are redrawn only when they change, so the keyboard keeps its place.
+  const key = JSON.stringify([now.map((p) => [p.state, p.step, p.reason?.code, p.image?.url]), can.capture, chosen]);
+  if (key === drawn) return;
+  drawn = key;
+  const had = document.activeElement?.dataset?.key;
+  const button = (name, text, run, off) => {
+    const b = el("button", text);
+    b.type = "button";
+    b.disabled = off;
+    b.dataset.key = name;
+    b.onclick = run;
+    return b;
+  };
+  $("profiles").replaceChildren(
+    ...now.map((p) => {
+      const line = el("p", `${NAMES[p.profile]} ${p.viewport.width}×${p.viewport.height}: ${STATES[p.state]}${p.step ? ` – ${STEPS[p.step]}` : ""}${p.reason ? ` – ${p.reason.message}` : ""} `);
+      line.dataset.profile = p.profile;
+      line.dataset.state = p.state;
+      line.append(button(p.profile + "-make", p.state === "idle" ? "Pořídit" : "Pořídit znovu", () => inspector.capture(p.profile), !can.capture));
+      if (p.image) {
+        line.append(button(p.profile + "-show", "Zobrazit", () => { chosen = p.profile; draw(); }, false));
+        const save = el("a", ` Stáhnout PNG (${formatBytes(p.image.bytes)})`);
+        save.href = p.image.url;
+        save.download = `axo-${p.profile}-${p.image.width}x${p.image.height}${p.image.complete ? "" : "-castecny"}.png`;
+        line.append(save);
+      }
+      return line;
+    }),
+  );
+  if (had) document.querySelector(`[data-key="${had}"]`)?.focus();
+  const view = previews.profiles[chosen].image ? previews.profiles[chosen] : now.find((p) => p.image);
+  $("view").hidden = !view;
+  $("facts").textContent = view
+    ? `${NAMES[view.profile]}: ${view.image.width}×${view.image.height} px, zachyceno ${view.run.capturedAt}, ${view.run.finalUrl}, okno ${view.run.measured.layoutWidth}×${view.run.measured.innerHeight}, DPR ${view.run.measured.dpr}. ${view.limits.map((l) => l.message).join(" ")}`
+    : "";
+  if (shown !== (view?.image.url ?? null)) {
+    shown = view?.image.url ?? null;
+    const img = view && new Image(view.image.width, view.image.height);
+    if (img) [img.src, img.alt] = [shown, `Snímek stránky, ${NAMES[view.profile]}`];
+    $("view").replaceChildren(...(img ? [img] : []));
+  }
+  const thumb = previews.profiles.mobile.image?.thumbnail;
+  $("small").hidden = !thumb;
+  if (thumb) $("small").src = thumb.url;
+  else $("small").removeAttribute("src");
+}
+inspector.subscribe((state) => {
+  draw();
+  seo(state);
+  files(state);
+});
+$("files").ontoggle = () => files(inspector.getState());
+$("headers").onclick = () => inspector.checkHeaders();
+$("all").onclick = () => inspector.capture();
+$("cancel").onclick = () => inspector.cancelCapture();
+$("fit").onchange = () => $("view").classList.toggle("fit", $("fit").checked);
 $("section").onchange = $("filter").onchange = draw;
 $("refresh").onclick = () => inspector.refresh();
 $("check").onclick = () => inspector.checkFreshness();

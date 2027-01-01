@@ -31,6 +31,33 @@ test("every example obeys the schema and every status has one", async () => {
 test("the examples are the output of today's Collector and Analyzer", async () => {
   assert.deepEqual(JSON.parse(JSON.stringify(await make())), stored);
 });
+test("a reader of interface 1.0 finds everything where it was", async () => {
+  // The old schema without its ban on additions and without the three constants that
+  // said "not collected yet" for the robots.
+  const old = await json(new URL("./state-1.0.schema.json", import.meta.url));
+  (function open(x) {
+    if (!x || typeof x !== "object") return;
+    delete x.additionalProperties;
+    Object.values(x).forEach(open);
+  })(old);
+  old.properties.interfaceVersion = {};
+  const sections = old.$defs.data.properties.sections.properties;
+  const { indexed } = sections.robots.properties;
+  sections.robots.properties = { indexed };
+  const reads = new Ajv.default({ strict: false }).compile(old);
+  for (const [name, state] of Object.entries(stored)) assert.ok(reads(state), name + " " + JSON.stringify(reads.errors?.slice(0, 2)));
+});
+test("the examples show every colour, sizes with reasons and pictures of every kind", () => {
+  const { sections } = stored.done.data;
+  assert.equal(sections.robots.signal.color, "red");
+  assert.equal(stored["search-unverified"].data.sections.robots.signal.color, "orange");
+  assert.equal(stored["search-allowed"].data.sections.robots.signal.color, "green");
+  const { images } = stored["search-unverified"].data.sections;
+  assert.deepEqual(images.files.map((f) => [f.bytes, f.usedBy.length]), [[68, 2]]);
+  assert.ok(images.items.some((i) => i.file.reason === "LOAD_FAILED" && i.file.bytes === null));
+  assert.deepEqual(Object.values(stored["previews-problems"].previews.profiles).map((p) => p.state), ["error", "cancelled", "partial"]);
+  assert.equal(stored.done.previews.reason.code, "NEEDS_PREVIEW_PACKAGE");
+});
 test("the example shows a difference with both amounts and the way to both sources", () => {
   const { sections, evidence, findings } = stored.done.data;
   const [alfa, beta, gama] = sections.prices.items;

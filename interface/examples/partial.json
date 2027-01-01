@@ -1,5 +1,5 @@
 {
- "interfaceVersion": "1.0",
+ "interfaceVersion": "1.1",
  "example": true,
  "sequence": 0,
  "requestId": 1,
@@ -8,7 +8,9 @@
  "reason": null,
  "can": {
   "refresh": true,
-  "reopenFromIcon": false
+  "reopenFromIcon": false,
+  "capture": false,
+  "checkHeaders": true
  },
  "freshness": {
   "state": "current",
@@ -51,6 +53,13 @@
    "scrollCssPx": {
     "x": 0,
     "y": 0
+   },
+   "response": {
+    "status": 200,
+    "contentType": "text/html",
+    "redirectCount": 0,
+    "own": true,
+    "source": "navigation-timing"
    }
   },
   "limits": {
@@ -130,22 +139,7 @@
     },
     "unavailable": [
      {
-      "key": "canonical",
-      "state": "unavailable",
-      "reason": "NOT_COLLECTED"
-     },
-     {
       "key": "keywords",
-      "state": "unavailable",
-      "reason": "NOT_COLLECTED"
-     },
-     {
-      "key": "viewport",
-      "state": "unavailable",
-      "reason": "NOT_COLLECTED"
-     },
-     {
-      "key": "hreflang",
       "state": "unavailable",
       "reason": "NOT_COLLECTED"
      },
@@ -157,7 +151,29 @@
     ],
     "missing": [
      "description"
-    ]
+    ],
+    "canonical": {
+     "state": "missing",
+     "count": 0,
+     "declaredId": null,
+     "relation": null,
+     "differs": null,
+     "problems": [],
+     "reason": null,
+     "message": "Stránka nemá značku canonical.",
+     "baseOverridden": false,
+     "items": []
+    },
+    "viewport": {
+     "state": "missing",
+     "count": 0,
+     "deviceWidth": null,
+     "invalid": [],
+     "reason": null,
+     "message": "Stránka nemá značku viewport.",
+     "items": []
+    },
+    "headLinks": []
    },
    "openGraph": {
     "state": "partial",
@@ -195,21 +211,83 @@
     "missing": []
    },
    "robots": {
-    "state": "unavailable",
+    "state": "empty",
     "count": 0,
     "items": [],
     "findingIds": [],
     "coverage": null,
     "directive": {
-     "state": "unavailable",
-     "reason": "NOT_COLLECTED",
-     "index": null,
-     "follow": null
+     "state": "ready",
+     "reason": "NO_TAG",
+     "index": true,
+     "follow": true
     },
     "indexed": {
      "state": "unavailable",
      "reason": "REQUIRES_SEARCH_ENGINE",
      "value": null
+    },
+    "effective": [
+     {
+      "agent": "robots",
+      "declared": [],
+      "index": true,
+      "follow": true,
+      "byDefault": true,
+      "indexDecidedBy": [],
+      "followDecidedBy": [],
+      "unclear": [],
+      "conflict": false,
+      "expired": false
+     },
+     {
+      "agent": "googlebot",
+      "declared": [],
+      "index": true,
+      "follow": true,
+      "byDefault": true,
+      "indexDecidedBy": [],
+      "followDecidedBy": [],
+      "unclear": [],
+      "conflict": false,
+      "expired": false
+     }
+    ],
+    "headers": {
+     "state": "not-observed",
+     "reason": "NOT_OBSERVED",
+     "message": "Hlavičky původní odpovědi rozšíření nevidí. Ověřit je jde samostatným dotazem.",
+     "checkedAt": null,
+     "status": null,
+     "redirected": null,
+     "url": null,
+     "robots": [],
+     "canonical": []
+    },
+    "signal": {
+     "color": "orange",
+     "code": "HEADERS_NOT_CHECKED",
+     "message": "V HTML zákaz indexace není. Hlavičky odpovědi nejsou ověřené, mohou indexaci zakázat.",
+     "agent": "googlebot",
+     "decidedBy": [],
+     "scope": [
+      {
+       "source": "live-document",
+       "state": "checked"
+      },
+      {
+       "source": "response-headers",
+       "state": "not-checked"
+      },
+      {
+       "source": "original-html",
+       "state": "not-checked"
+      },
+      {
+       "source": "robots-txt",
+       "state": "not-checked"
+      }
+     ]
     }
    },
    "headings": {
@@ -360,7 +438,19 @@
      },
      "reasons": []
     },
-    "elements": 0
+    "elements": 0,
+    "files": [],
+    "fileSummary": {
+     "state": "ready",
+     "measured": 0,
+     "unavailable": 0,
+     "notApplicable": 0,
+     "shown": 0,
+     "shownMeasured": 0,
+     "files": 0,
+     "totalBytes": 0,
+     "reasons": {}
+    }
    },
    "structuredData": {
     "state": "partial",
@@ -1037,6 +1127,60 @@
     "observed": 1,
     "field": "blocks",
     "redacted": false
+   }
+  }
+ },
+ "previews": {
+  "available": false,
+  "state": "unavailable",
+  "reason": {
+   "code": "NEEDS_PREVIEW_PACKAGE",
+   "message": "Snímky umí jen testovací balíček AXO se snímky, který má oprávnění debugger."
+  },
+  "runId": 0,
+  "snapshotId": null,
+  "profiles": {
+   "desktop": {
+    "profile": "desktop",
+    "viewport": {
+     "width": 1440,
+     "height": 810
+    },
+    "state": "idle",
+    "step": null,
+    "progress": null,
+    "reason": null,
+    "run": null,
+    "image": null,
+    "limits": []
+   },
+   "tablet": {
+    "profile": "tablet",
+    "viewport": {
+     "width": 768,
+     "height": 1024
+    },
+    "state": "idle",
+    "step": null,
+    "progress": null,
+    "reason": null,
+    "run": null,
+    "image": null,
+    "limits": []
+   },
+   "mobile": {
+    "profile": "mobile",
+    "viewport": {
+     "width": 390,
+     "height": 844
+    },
+    "state": "idle",
+    "step": null,
+    "progress": null,
+    "reason": null,
+    "run": null,
+    "image": null,
+    "limits": []
    }
   }
  }

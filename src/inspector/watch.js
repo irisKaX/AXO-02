@@ -35,6 +35,11 @@ import { uniqueId } from "../collector/dom.js";
   const JSON_LD = (e) =>
     e.localName === "script" &&
     (e.getAttribute("type") ?? "").split(";")[0].trim().toLowerCase() === "application/ld+json";
+  // The addresses a page declares about itself. A stylesheet or a preload is no content.
+  const RELATION = (e) =>
+    e.localName === "link" &&
+    /\b(?:canonical|alternate|amphtml|prev|next|shortlink)\b/i.test(e.getAttribute("rel") ?? "") &&
+    !/stylesheet/i.test(e.getAttribute("rel"));
   function areaOf(e) {
     if (e.closest("head") || e.localName === "meta") return "metadata";
     if (e.hasAttribute("itemprop") || e.hasAttribute("itemscope") || e.hasAttribute("typeof"))
@@ -100,6 +105,7 @@ import { uniqueId } from "../collector/dom.js";
       prices: [],
       text: [],
       visibility: [],
+      files: [],
     };
     const places = roots();
     const seen = judge(places.flatMap((root) => [...root.querySelectorAll("*")]));
@@ -109,7 +115,15 @@ import { uniqueId } from "../collector/dom.js";
           parts.structuredData.push(e.textContent);
           continue;
         }
-        if (/^(?:script|style|noscript|template|link)$/.test(e.localName)) continue;
+        if (e.localName === "link") {
+          if (RELATION(e))
+            for (const name of ["rel", "href", "hreflang", "media", "type"])
+              parts.metadata.push(name, e.getAttribute(name) ?? "-");
+          continue;
+        }
+        // Which file is shown is no content: only the sizes of the files depend on it.
+        if (e.localName === "img") parts.files.push(e.currentSrc, e.complete && e.naturalWidth > 0);
+        if (/^(?:script|style|noscript|template)$/.test(e.localName)) continue;
         const area = areaOf(e);
         // A role or a link that is gone leaves no attribute behind, only its element.
         if (area !== "text") parts[area].push(e.localName);
@@ -139,7 +153,7 @@ import { uniqueId } from "../collector/dom.js";
       const lines = (shown?.innerText ?? "").split("\n");
       parts.visibility.push(...lines.map((line) => steady(line)));
     }
-    const out = { address: hash(location.href), viewport: innerWidth };
+    const out = { address: hash(location.href), viewport: innerWidth + "/" + devicePixelRatio };
     for (const [key, list] of Object.entries(parts)) out[key] = hash(list.join("\u0001"));
     return out;
   }
@@ -167,7 +181,7 @@ import { uniqueId } from "../collector/dom.js";
         const texts = (list) => steady([...list].map((n) => n.textContent).join(""), e);
         if (all.every((n) => n.nodeType === 3))
           return texts(record.addedNodes) !== texts(record.removedNodes);
-        return all.some((n) => !/^(?:SCRIPT|STYLE|LINK|#comment)$/.test(n.nodeName) || JSON_LD(n));
+        return all.some((n) => !/^(?:SCRIPT|STYLE|LINK|#comment)$/.test(n.nodeName) || JSON_LD(n) || RELATION(n));
       }
       if (!noise.test(name)) return target.getAttribute(name) !== record.oldValue;
       // A class may strike or hide a price at once, an animation far from it may not.
@@ -180,6 +194,7 @@ import { uniqueId } from "../collector/dom.js";
       for (const root of roots())
         if (!observed.has(root)) {
           observed.add(root);
+          for (const event of ["load", "error"]) root.addEventListener(event, (e) => e.target?.localName === "img" && touched(false), true);
           observer.observe(root, {
             subtree: true,
             childList: true,
@@ -228,7 +243,11 @@ import { uniqueId } from "../collector/dom.js";
       const { base } = entry;
       entry.doubted = false;
       if (!base) return send(entry, { type: "lost", id });
-      const areas = Object.keys(now).filter((k) => now[k] !== base[k]);
+      const areas = Object.keys(now).filter((k) => k !== "files" && now[k] !== base[k]);
+      if (!areas.length && now.files !== base.files) {
+        base.files = now.files;
+        send(entry, { type: "images" });
+      }
       send(entry, areas.length ? { type: "changed", areas, id } : { type: "same", id, cost });
       if (areas.length) ports.delete(entry); // said once, a new collection asks again
     }
@@ -240,6 +259,7 @@ import { uniqueId } from "../collector/dom.js";
         if (message?.type === "watch") {
           // The look that was taken right before the snapshot with this time.
           entry.base = memory.filter(([time]) => time <= message.time).at(-1)?.[1] ?? null;
+          entry.base &&= { ...entry.base };
           ports.add(entry);
         }
         const begin = performance.now();

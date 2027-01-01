@@ -503,6 +503,7 @@
     };
     const noise = /^(?:class|style|tabindex|nonce|data-(?!bg$|src$|srcset$).*|aria-(?:live|busy|current|selected|pressed|valuenow|valuetext|activedescendant))$/i;
     const JSON_LD = (e) => e.localName === "script" && (e.getAttribute("type") ?? "").split(";")[0].trim().toLowerCase() === "application/ld+json";
+    const RELATION = (e) => e.localName === "link" && /\b(?:canonical|alternate|amphtml|prev|next|shortlink)\b/i.test(e.getAttribute("rel") ?? "") && !/stylesheet/i.test(e.getAttribute("rel"));
     function areaOf(e) {
       if (e.closest("head") || e.localName === "meta") return "metadata";
       if (e.hasAttribute("itemprop") || e.hasAttribute("itemscope") || e.hasAttribute("typeof"))
@@ -563,7 +564,8 @@
         images: [],
         prices: [],
         text: [],
-        visibility: []
+        visibility: [],
+        files: []
       };
       const places = roots();
       const seen = judge(places.flatMap((root) => [...root.querySelectorAll("*")]));
@@ -573,7 +575,14 @@
             parts.structuredData.push(e.textContent);
             continue;
           }
-          if (/^(?:script|style|noscript|template|link)$/.test(e.localName)) continue;
+          if (e.localName === "link") {
+            if (RELATION(e))
+              for (const name of ["rel", "href", "hreflang", "media", "type"])
+                parts.metadata.push(name, e.getAttribute(name) ?? "-");
+            continue;
+          }
+          if (e.localName === "img") parts.files.push(e.currentSrc, e.complete && e.naturalWidth > 0);
+          if (/^(?:script|style|noscript|template)$/.test(e.localName)) continue;
           const area = areaOf(e);
           if (area !== "text") parts[area].push(e.localName);
           for (const { name, value } of e.attributes)
@@ -598,7 +607,7 @@
         const lines = (shown?.innerText ?? "").split("\n");
         parts.visibility.push(...lines.map((line) => steady(line)));
       }
-      const out = { address: hash(location.href), viewport: innerWidth };
+      const out = { address: hash(location.href), viewport: innerWidth + "/" + devicePixelRatio };
       for (const [key, list2] of Object.entries(parts)) out[key] = hash(list2.join(""));
       return out;
     }
@@ -621,7 +630,7 @@
           const texts = (list2) => steady([...list2].map((n) => n.textContent).join(""), e);
           if (all.every((n) => n.nodeType === 3))
             return texts(record.addedNodes) !== texts(record.removedNodes);
-          return all.some((n) => !/^(?:SCRIPT|STYLE|LINK|#comment)$/.test(n.nodeName) || JSON_LD(n));
+          return all.some((n) => !/^(?:SCRIPT|STYLE|LINK|#comment)$/.test(n.nodeName) || JSON_LD(n) || RELATION(n));
         }
         if (!noise.test(name)) return target.getAttribute(name) !== record.oldValue;
         return /^(?:class|style)$/.test(name) && /\d\s*(?:Kč|CZK|€)/.test(e.textContent.slice(0, 2e4));
@@ -631,6 +640,7 @@
         for (const root of roots())
           if (!observed.has(root)) {
             observed.add(root);
+            for (const event of ["load", "error"]) root.addEventListener(event, (e) => e.target?.localName === "img" && touched(false), true);
             observer.observe(root, {
               subtree: true,
               childList: true,
@@ -675,7 +685,11 @@
         const { base } = entry;
         entry.doubted = false;
         if (!base) return send(entry, { type: "lost", id });
-        const areas = Object.keys(now).filter((k) => now[k] !== base[k]);
+        const areas = Object.keys(now).filter((k) => k !== "files" && now[k] !== base[k]);
+        if (!areas.length && now.files !== base.files) {
+          base.files = now.files;
+          send(entry, { type: "images" });
+        }
         send(entry, areas.length ? { type: "changed", areas, id } : { type: "same", id, cost });
         if (areas.length) ports.delete(entry);
       }
@@ -686,6 +700,7 @@
         port.onMessage.addListener((message) => {
           if (message?.type === "watch") {
             entry.base = memory.filter(([time]) => time <= message.time).at(-1)?.[1] ?? null;
+            entry.base &&= { ...entry.base };
             ports.add(entry);
           }
           const begin = performance.now();

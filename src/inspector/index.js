@@ -3,9 +3,14 @@
 import { analyze } from "../analyzer/index.js";
 import { buildData, CoreError, identityOf, versionsOf } from "./model.js";
 import { makeState } from "./states.js";
+import { filesPending, notObserved, readHeaders, wantedFiles, withFiles, withHeaders, withSignals } from "./extras.js";
+import { createPreviews, refuseSource } from "./previews.js";
+import { marker, privacy } from "../collector/privacy.js";
 
 export { INTERFACE_VERSION, SECTIONS } from "./model.js";
 export { REASONS, STATUSES } from "./states.js";
+export { formatBytes } from "./extras.js";
+export { PROFILES } from "./previews.js";
 
 const HOST = "www.o2.cz";
 export function supportedPage(address) {
@@ -22,9 +27,19 @@ export function supportedPage(address) {
 export const tabFromAddress = (hash = globalThis.location?.hash ?? "") =>
   /^#\d+$/.test(hash) ? Number(hash.slice(1)) : null;
 
+/** One address on its own, protected by the rules of the snapshot. */
+const seal = (address) => privacy().seal({ blocks: [], meta: [], links: [{ raw: address, url: address }] }).links[0].url;
+const bare = (address) => address.split("#")[0];
+const WITHOUT_COOKIES = { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" };
 // The moments at which a verdict may change although the page does not. Every source
 // of such a moment belongs into this one list.
-const momentsOf = (report) => [report.scope?.nextMoment];
+const momentsOf = (report, data) => [report.scope?.nextMoment, ...robotsMoments(data)];
+// "unavailable_after" in the page and in the headers that were checked later. A term that
+// ran out between the reading and now is still in the list, so nothing slips through.
+const robotsMoments = ({ sections: { robots } }) =>
+  [...(robots.items ?? []), ...(robots.headers?.robots ?? [])].flatMap((d) =>
+    d.rules.filter((r) => r.until && !r.expired).map((r) => r.until),
+  );
 const firstOf = (moments) => {
   const known = moments.map((m) => (m ? Date.parse(m) : NaN)).filter(Number.isFinite);
   return known.length ? Math.min(...known) : Infinity;
@@ -42,7 +57,7 @@ const within = (promise, ms) => {
 export function createInspector({
   tabId = tabFromAddress(),
   chrome = globalThis.chrome,
-  limits: { collectMs = 30000, answerMs = 2000, pollMs = 1000 } = {},
+  limits: { collectMs = 30000, answerMs = 2000, pollMs = 1000, extraMs = 8000, previews: previewLimits } = {},
 } = {}) {
   const listeners = new Set();
   let run = 0,
@@ -64,11 +79,17 @@ export function createInspector({
   }
   // Everything that belongs to the shown result. Never mixed with the next one.
   let held = null;
-  let state = makeState({ status: "idle" });
+  let last = { status: "idle" };
+  const previews = createPreviews({
+    chrome, seal, source: previewSource, allowed: supportedPage, limits: previewLimits,
+    changed: () => publish(last),
+  });
+  let state = makeState({ ...last, previews: previews.get() });
 
   function publish(next) {
     if (stopped) return;
-    state = makeState({ ...next, requestId: run, sequence: ++sequence });
+    last = next;
+    state = makeState({ ...next, previews: previews.get(), requestId: run, sequence: ++sequence });
     for (const listener of [...listeners])
       try {
         listener(state);
@@ -105,6 +126,8 @@ export function createInspector({
     if (held.status === "stale" && keep) return;
     const now = stamp();
     close();
+    // Changed words leave the pictures valid, they are of another load anyway.
+    if (!keep || reason === "ADDRESS_CHANGED") previews.discard();
     held = {
       ...held,
       status: "stale",
@@ -121,6 +144,7 @@ export function createInspector({
     if (state.status === "unavailable" && state.reason.code === reason) return;
     run++;
     close();
+    previews.discard();
     held = null;
     publish({ status: "unavailable", reason, source });
   }
@@ -154,7 +178,8 @@ export function createInspector({
           () => ask({ type: "poll" }),
           Math.min(Math.max(pollMs, (message.cost ?? 0) * 25), 10000),
         );
-      } else if (message.type === "maybe") {
+      } else if (message.type === "images") measureFiles(mine);
+      else if (message.type === "maybe") {
         // Something changed a moment ago. Nobody knows yet whether it matters.
         doubt("CHECKING");
         clearTimeout(waiting);
@@ -239,6 +264,7 @@ export function createInspector({
     const mine = ++run;
     const current = () => mine === run && !stopped;
     close();
+    previews.discard();
     const before = held?.source ?? state.source;
     held = null;
     if (!Number.isInteger(tabId))
@@ -255,7 +281,7 @@ export function createInspector({
       let frame;
       try {
         [frame] = await within(
-          chrome.scripting.executeScript({ target: { tabId }, files: ["watch.js", "collect.js"] }),
+          chrome.scripting.executeScript({ target: { tabId }, files: ["watch.js", "signals.js", "collect.js"] }),
           collectMs,
         );
       } catch (error) {
@@ -271,6 +297,7 @@ export function createInspector({
       if (!current()) return;
       const snapshot = frame?.result;
       if (!snapshot?.snapshot?.id) throw new CoreError("COLLECTION_FAILED");
+      const reading = inDocument(frame.documentId, (time) => globalThis.__axoSignals1.take(time), [snapshot.time]).catch(() => null);
       let report, data;
       try {
         report = analyze({ inputVersion: "1.0", snapshot });
@@ -282,6 +309,9 @@ export function createInspector({
           ? error
           : new CoreError("ANALYSIS_FAILED", error?.code ?? error?.name);
       }
+      const signals = await reading;
+      if (!current()) return;
+      data = filesPending(withSignals(data, signals?.error || Array.isArray(signals?.canonical) ? signals : null));
       held = {
         status: { full: "done", partial: "partial", empty: "empty" }[data.completeness],
         data,
@@ -293,7 +323,7 @@ export function createInspector({
         },
         identity: { ...identityOf(report), chromeDocumentId: frame.documentId ?? null },
         versions: versionsOf(report),
-        until: firstOf(momentsOf(report)),
+        until: firstOf(momentsOf(report, data)),
         freshness: {
           state: "unknown",
           reason: "CHECKING",
@@ -305,6 +335,7 @@ export function createInspector({
       publish(held);
       listen(mine);
       guard();
+      measureFiles(mine);
     } catch (error) {
       if (!current()) return;
       held = null;
@@ -312,6 +343,66 @@ export function createInspector({
       console.error("AXO", error?.code ?? error?.name ?? "error");
       publish({ status: "error", reason: error?.code ?? "ANALYSIS_FAILED", source: before });
     }
+  }
+
+  /** A call into the very document that was analyzed. It fails when that document is gone. */
+  async function inDocument(id, func, values) {
+    const [answer] = await within(
+      chrome.scripting.executeScript({ target: { tabId, ...(id ? { documentIds: [id] } : {}) }, func, args: values }),
+      extraMs,
+    );
+    return answer?.result ?? null;
+  }
+  // The sizes come on their own, the analysis never waits for them.
+  let measuring = 0;
+  async function measureFiles(mine) {
+    const own = ++measuring;
+    const rows = await inDocument(held.identity.chromeDocumentId, (wanted) => globalThis.__axoSignals1.measure(wanted), [wantedFiles(held.data)]).catch(() => null);
+    if (mine !== run || own !== measuring || !held?.data || stopped) return;
+    held = { ...held, data: withFiles(held.data, Array.isArray(rows) ? rows : null) };
+    publish(held);
+  }
+
+  /** Asks the server for the same public address once more, only when the user wants it. */
+  async function checkHeaders() {
+    if (!state.can.checkHeaders || !held?.data || overdue()) return;
+    const mine = run;
+    const set = (headers) => {
+      if (mine !== run || !held?.data || stopped) return;
+      const data = withHeaders(held.data, headers);
+      held = { ...held, data, until: Math.min(held.until, firstOf(robotsMoments(data))) };
+      publish(held);
+      guard();
+    };
+    set(notObserved("CHECKING"));
+    const control = new AbortController();
+    const timer = setTimeout(() => control.abort(), extraMs);
+    try {
+      const { address } = await previewSource();
+      const answer = await fetch(address, { ...WITHOUT_COOKIES, signal: control.signal });
+      const got = { status: answer.status, redirected: answer.redirected, url: answer.url, robots: answer.headers.get("x-robots-tag"), link: answer.headers.get("link"), checkedAt: stamp() };
+      control.abort(); // the body is of no interest
+      const again = await previewSource();
+      set(again.address === address ? readHeaders(got, seal) : notObserved("SOURCE_CHANGED"));
+    } catch (error) {
+      set(notObserved({ ADDRESS_HIDDEN: "ADDRESS_HIDDEN", SOURCE_CHANGED: "SOURCE_CHANGED" }[error?.code] ?? "REQUEST_FAILED"));
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  /** The public address that the analyzed document still has. Its real form never enters the state. */
+  async function previewSource() {
+    const own = held;
+    if (!own?.data) refuseSource("NO_ANALYSIS");
+    if (own.source.url.includes(marker)) refuseSource("ADDRESS_HIDDEN");
+    const same = await sameDocument();
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (!same || !tab || held?.identity?.snapshotId !== own.identity.snapshotId) refuseSource("SOURCE_CHANGED");
+    if (!supportedPage(tab.url)) refuseSource("SOURCE_CHANGED");
+    if (seal(tab.url).includes(marker)) refuseSource("ADDRESS_HIDDEN");
+    if (bare(tab.url) !== bare(own.source.url)) refuseSource("SOURCE_CHANGED");
+    return { address: bare(tab.url), snapshotId: own.identity.snapshotId };
   }
 
   function look() {
@@ -331,7 +422,12 @@ export function createInspector({
   // What Chrome says about the tab without any further permission.
   const removed = (id) => id === tabId && gone("TAB_CLOSED");
   const replaced = (_, id) => id === tabId && gone("TAB_CLOSED");
-  const updated = (id) => id === tabId && look();
+  const updated = (id, info) => {
+    if (id !== tabId) return;
+    // An outdated result is no longer watched, but its pictures may still be shown.
+    if (info?.url && held && bare(info.url) !== bare(held.source.url) && previews.discard()) publish(held);
+    look();
+  };
   const revoked = async () => {
     const mine = run;
     if (!held || (await sameDocument()) !== null || mine !== run) return;
@@ -382,8 +478,13 @@ export function createInspector({
     },
     refresh,
     checkFreshness,
+    checkHeaders,
+    /** "desktop", "tablet", "mobile", or a list. Without a name all three. */
+    capture: (names) => previews.capture(names),
+    cancelCapture: () => previews.cancel(),
     stop() {
       run++;
+      previews.discard();
       stopped = true;
       bind(false);
       close();

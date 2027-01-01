@@ -4,7 +4,7 @@
 // pair that does not belong together, or a link that leads nowhere, is refused.
 import { ANALYZER_VERSION } from "../analyzer/report.js";
 
-export const INTERFACE_VERSION = "1.0";
+export const INTERFACE_VERSION = "1.1";
 export const SECTIONS = [
   "metadata",
   "openGraph",
