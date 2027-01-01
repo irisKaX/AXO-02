@@ -10,7 +10,7 @@ UI dostává od jádra jeden objekt **stav** a jen ho vykresluje. Samo nic nemě
 
 Verze 1.1 přidává canonical, robots, viewport, velikosti souborů a snímky stránky. Kde která hodnota je, říká [mapa pro UI](#kde-ui-najde-nové-hodnoty). Co se mění proti 1.0, popisuje [Verzování](#verzování).
 
-Ukázky vytvořil skutečný Collector 1.1.7 a Analyzer 1.4.3 ze smyšlené stránky. Mají `example: true` a pevné identifikátory. Ostrá data mají vždy `example: false`. Shodu ukázek s jádrem i schématem hlídá `npm run check:interface`.
+Ukázky vytvořil skutečný Collector 1.1.7 a Analyzer 1.4.4 ze smyšlené stránky. Mají `example: true` a pevné identifikátory. Ostrá data mají vždy `example: false`. Shodu ukázek s jádrem i schématem hlídá `npm run check:interface`.
 
 ## Rychlý začátek bez Chromu
 
@@ -33,7 +33,7 @@ Stránku je potřeba otevřít z místního serveru (`python3 -m http.server`), 
 | `subscribe(fn)` | Hned předá současný stav a pak každou změnu. Vrací funkci pro odhlášení. |
 | `getState()` | Vrátí poslední stav. |
 | `start()`, `refresh()` | Nový sběr a analýza. Opakované volání zruší předchozí, platí jen poslední. |
-| `checkFreshness()` | Ověří, zda data stále odpovídají stránce. Jádro to dělá i samo. |
+| `checkFreshness()` | Ověří, zda data stále odpovídají stránce. Skončí až odpovědí stránky (nejdéle asi po 2 s) a vrátí stav, který z ní vyplynul, stejný jako `getState()`. Beze změny přijde stav s novým `freshness.checkedAt`. Jádro se ptá i samo, asi jednou za sekundu. |
 | `checkHeaders()` | Zeptá se serveru znovu na adresu stránky, bez cookies, a doplní hlavičky. Jen po akci uživatele. |
 | `capture(profily)` | Pořídí snímky: `"desktop"`, `"tablet"`, `"mobile"`, jejich seznam, bez parametru všechny tři. Jen po akci uživatele. |
 | `cancelCapture()` | Zruší probíhající snímání. Hotové profily zůstanou. |
@@ -197,4 +197,4 @@ V [done.json](examples/done.json) je to vidět na nabídce Atlas Alfa: karta uka
 
 Po výsledku přijde navíc jeden stav se stejným `requestId`, až se doplní velikosti souborů.
 
-Nové nepovinné pole zvýší verzi na 1.2 a stávající UI se nemění. Přejmenování, odebrání nebo změna významu znamená 2.0. Doplněný kód důvodu verzi nemění: UI se řídí poli `status`, `display` a `reason.message`. Verze jádra 1.2.3 takto přidala `VALIDITY_CHANGED`. Změny 1.1 jsou v [issue #20](https://github.com/irisKaX/AXO-02/issues/20), starší v [issue #17](https://github.com/irisKaX/AXO-02/issues/17) s dopadem na UI.
+Nové nepovinné pole zvýší verzi na 1.2 a stávající UI se nemění. Přejmenování, odebrání nebo změna významu znamená 2.0. Doplněný kód důvodu verzi nemění: UI se řídí poli `status`, `display` a `reason.message`. Verze jádra 1.2.3 takto přidala `VALIDITY_CHANGED`. Od verze 1.3.4 (samostatné jádro 1.2.4) čeká `checkFreshness()` na odpověď stránky a vrací stav, tvar stavu se nezměnil. Změny 1.1 jsou v [issue #20](https://github.com/irisKaX/AXO-02/issues/20), starší v [issue #17](https://github.com/irisKaX/AXO-02/issues/17) s dopadem na UI.

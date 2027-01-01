@@ -1,4 +1,4 @@
-import { parseDate, compareTime } from "./dates.js";
+import { parseDate, compareTime, readClock } from "./dates.js";
 import { assess, outside, ownTime as own } from "./applicability.js";
 import { boundaryDay, statedValidity } from "./stated-validity.js";
 import { decimal } from "./values.js";
@@ -186,7 +186,7 @@ function checkName(ctx, base, scope, offer) {
 function checkClock(ctx, base, scope) {
   const { bounds, kind, keys } = scope;
   const original = ctx.raw.time;
-  const stamp = parseDate(original);
+  const stamp = readClock(original);
   const proof = ctx.evidence("snapshot", null, {
     field: "time",
     sourceKind: "snapshot",
@@ -354,7 +354,7 @@ function compareBoundary(ctx, base, scope, edge, refs, identity) {
 // participate in the identity of a price. Even a detached declaration may
 // have an expired limit, but cannot prove a discrepancy with this page.
 export function prepareValidity(ctx, entities) {
-  ctx.proofs.clock = parseDate(ctx.raw.time);
+  ctx.proofs.clock = readClock(ctx.raw.time);
   ctx.proofs.timing = new Map();
   const byId = new Map(entities.map((e) => [e.id, e]));
   for (const e of entities)

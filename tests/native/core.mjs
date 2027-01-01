@@ -126,7 +126,7 @@ async function client(panel, options = {}) {
     const s = await last();
     throw new Product(`${what}: je ${s.status}/${s.display} ${s.reason?.code ?? ""} ${s.freshness.reason ?? ""}`);
   };
-  return { all, last, settled, refresh: () => panel.evaluate(() => api.refresh()), check: () => panel.evaluate(() => api.checkFreshness()) };
+  return { panel, all, last, settled, refresh: () => panel.evaluate(() => api.refresh()), check: () => panel.evaluate(() => api.checkFreshness()) };
 }
 const current = (s) => s.display === "current";
 function lawful(states) {
@@ -562,6 +562,8 @@ try {
       "styl": () => { document.querySelector("#one").style.opacity = 0; document.querySelector("#two").style.opacity = 1; },
       "překrytí": () => { document.querySelector("#layer").style.display = "block"; },
       "průhledné písmo": () => { document.querySelector("#one strong").style.color = "transparent"; },
+      // No change of the document at all, only the rules of a style sheet (#25).
+      "pravidlo stylu": () => { const { sheet } = document.querySelector("style"); sheet.insertRule("#one{opacity:0}", sheet.cssRules.length); sheet.insertRule("#two{opacity:1}", sheet.cssRules.length); },
       "oříznutí": () => { document.querySelector("#one").style.cssText = "height:0;overflow:hidden"; },
     })) {
       await tab.goto("https://www.o2.cz/axo-native/k22");
@@ -596,6 +598,16 @@ try {
     await panel.click("#refresh");
     await until(panel, "done", "current");
     return { afterEndMs: at - end };
+  });
+  await check("K24", "ruční kontrola skončí až odpovědí stránky, výsledek je hned po ní (#25)", async () => {
+    const tab = await page("k24", offers());
+    const c = await client(await press(tab));
+    await c.settled((x) => x.display === "current");
+    const same = await c.panel.evaluate(async () => { const before = Date.now(); const s = await api.checkFreshness(); return [s.display, api.getState() === s, Date.parse(s.freshness.checkedAt) >= before]; });
+    expect(same.join() === "current,true,true", "beze změny: " + same);
+    await tab.evaluate(() => { const s = new CSSStyleSheet(); s.insertRule("main, body > * { opacity: 0 }"); document.adoptedStyleSheets = [s]; });
+    const now = await c.panel.evaluate(async () => { const s = await api.checkFreshness(); return [s.status, s.display, s.reason?.code]; });
+    expect(now.join() === "stale,outdated,CONTENT_CHANGED", "po změně: " + now);
   });
   for (const address of addresses)
     await check("K90", address, async () => {

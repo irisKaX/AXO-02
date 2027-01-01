@@ -7,7 +7,8 @@ import { compareBasis } from "./basis.js";
 import { conflict } from "./comparison.js";
 import { mergePeriods, period, periodRelation } from "./periods.js";
 import { clean as fold, decimal, nameKey } from "./values.js";
-import { conditionIn, conditionInName, conditionsOfCard, mentioned, says } from "./restrictions.js";
+import { conditionIn, conditionInName, conditionsOfCard, mentioned } from "./restrictions.js";
+import { conditionsIn, onCard, states } from "./same-condition.js";
 import { incomparable, sameUnit, taxOf, unitOf, withoutGift, withoutUnits } from "./terms.js";
 const clean = fold;
 
@@ -609,12 +610,12 @@ function structuredRecord(ctx, offer, byId, product) {
     extra: texts.some((e) => typeof e.value === "string" && unfit(e.value)),
     lowest: starts.length > 0,
     floor: starts.length > 0 && starts.every((x) => x === values.amount.normalized),
-    restriction: [
-      ...names.map((e) => conditionInName(e.value, subjectNames.join(" "))),
-      ...descriptions.map((e) =>
-        conditionIn(e.value, [...names, ...subjectNames].map((n) => n.value ?? n).join(" ")),
+    conditions: [
+      ...names.map((e) => conditionInName(e.value, subjectNames.join(" ")) && e.value),
+      ...descriptions.flatMap((e) =>
+        conditionsIn(e.value, [...names, ...subjectNames].map((n) => n.value ?? n).join(" ")),
       ),
-    ].find(Boolean),
+    ].filter(Boolean),
     quantity: structuredQuantity(offer, specs, byId),
     addOn: texts
       .map((e) => (typeof e.value === "string" ? addOn.exec(fold(e.value))?.[1] : null))
@@ -1121,13 +1122,12 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   const structured = [];
   const { cardId } = sources[0]?.offer ?? {};
   const boxes = new Set(sources.filter((s) => s.offer.cardId === cardId).map((s) => s.offer.boxId));
-  const cardConditions = conditionsOfCard(
-    ctx,
-    cardId,
-    [product.fields.name?.[0]?.value, ...sources.map((s) => s.offer.name)]
-      .filter((n) => typeof n === "string")
-      .join(" "),
-  ).filter((c) => !c.boxId || boxes.has(c.boxId));
+  const own = [product.fields.name?.[0]?.value, ...sources.map((s) => s.offer.name)]
+    .filter((n) => typeof n === "string")
+    .join(" ");
+  const cardConditions = conditionsOfCard(ctx, cardId, own).filter(
+    (c) => !c.boxId || boxes.has(c.boxId),
+  );
   for (const [first, ...copies] of repeated(offers, byId, (o) => [
     o.ownership?.state,
     o.ownership?.subjects,
@@ -1141,23 +1141,30 @@ export function compareOffers(ctx, product, offers, sources, byId) {
           .map((t) => t.value),
         product.fields.name?.[0]?.value,
       );
-    for (const [wanted, form] of [
-      [record.addOn, (text) => included.test(text)],
-      [record.restriction, conditionIn],
-    ]) {
-      if (!wanted) continue;
-      const proof = mentioned(ctx, sources[0]?.offer.cardId, wanted, form);
+    if (record.addOn) {
+      const proof = mentioned(ctx, cardId, record.addOn, (text) => included.test(text));
       if (proof) {
         record.ids.push(proof);
         record.extra = false;
-      } else {
-        if (form === conditionIn) record.restricted = record.eligibility === "eligible";
-        if (record.eligibility === "eligible") record.eligibility = "unknown";
-      }
+      } else if (record.eligibility === "eligible") record.eligibility = "unknown";
     }
+    // Every condition needs its counterpart on the card, not only the first one.
+    record.restriction = null;
+    for (const wanted of record.conditions) {
+      const proof = onCard(ctx, cardId, wanted, own);
+      if (proof) {
+        record.ids.push(proof);
+        continue;
+      }
+      record.restriction ??= wanted;
+    }
+    if (record.restriction) {
+      record.restricted = record.eligibility === "eligible";
+      if (record.eligibility === "eligible") record.eligibility = "unknown";
+    } else if (record.conditions.length) record.extra = false;
     // The other way round: the card has a condition that the declaration does not state.
-    const stated = record.texts.map((t) => t.value);
-    const alone = cardConditions.find((c) => !says(stated, c.text));
+    const [texts, labels] = [record.texts, record.names].map((l) => l.map((t) => t.value));
+    const alone = cardConditions.find((c) => !states(texts, labels, c.text, own));
     if (alone && record.eligibility === "eligible") {
       record.cardCondition = alone.text;
       record.restricted = true;

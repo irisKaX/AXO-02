@@ -1,5 +1,5 @@
 {
- "from": "AXO-1.3.3-test.1-snimky.zip",
+ "from": "AXO-1.3.4-test.1-snimky.zip",
  "checks": [
   {
    "id": "L01",
@@ -77,8 +77,8 @@
       1440,
       9957
      ],
-     "bytes": 4992042,
-     "durationMs": 15979,
+     "bytes": 4989506,
+     "durationMs": 11850,
      "measured": {
       "innerWidth": 1440,
       "innerHeight": 810,
@@ -96,8 +96,8 @@
       768,
       14441
      ],
-     "bytes": 4093014,
-     "durationMs": 15222,
+     "bytes": 4097469,
+     "durationMs": 12250,
      "measured": {
       "innerWidth": 768,
       "innerHeight": 1024,
@@ -115,8 +115,8 @@
       390,
       15016
      ],
-     "bytes": 2750468,
-     "durationMs": 15082,
+     "bytes": 2748228,
+     "durationMs": 12051,
      "measured": {
       "innerWidth": 390,
       "innerHeight": 844,
@@ -135,7 +135,7 @@
     []
    ],
    "result": "PASS",
-   "ms": 67170
+   "ms": 52527
   },
   {
    "id": "L01",
@@ -214,8 +214,8 @@
       1440,
       7933
      ],
-     "bytes": 4311850,
-     "durationMs": 20206,
+     "bytes": 4235438,
+     "durationMs": 11933,
      "measured": {
       "innerWidth": 1440,
       "innerHeight": 810,
@@ -233,8 +233,8 @@
       768,
       11658
      ],
-     "bytes": 3141356,
-     "durationMs": 19255,
+     "bytes": 3099692,
+     "durationMs": 12277,
      "measured": {
       "innerWidth": 768,
       "innerHeight": 1024,
@@ -252,8 +252,8 @@
       390,
       11371
      ],
-     "bytes": 1851270,
-     "durationMs": 14707,
+     "bytes": 1835370,
+     "durationMs": 12042,
      "measured": {
       "innerWidth": 390,
       "innerHeight": 844,
@@ -272,7 +272,7 @@
     []
    ],
    "result": "PASS",
-   "ms": 78681
+   "ms": 53234
   },
   {
    "id": "L01",
@@ -351,8 +351,8 @@
       1440,
       9720
      ],
-     "bytes": 4530775,
-     "durationMs": 10945,
+     "bytes": 4539417,
+     "durationMs": 8393,
      "measured": {
       "innerWidth": 1440,
       "innerHeight": 810,
@@ -371,7 +371,7 @@
       15046
      ],
      "bytes": 4469135,
-     "durationMs": 11329,
+     "durationMs": 9644,
      "measured": {
       "innerWidth": 768,
       "innerHeight": 1024,
@@ -390,7 +390,7 @@
       17135
      ],
      "bytes": 3182453,
-     "durationMs": 10484,
+     "durationMs": 9131,
      "measured": {
       "innerWidth": 390,
       "innerHeight": 844,
@@ -409,19 +409,19 @@
     []
    ],
    "result": "PASS",
-   "ms": 49875
+   "ms": 38634
   }
  ],
- "zipSha256": "6bcf98ca2e6c6faab5cc3e0538e8cbbce2ed3857cbd92a59174841dc83c94707",
+ "zipSha256": "905fb93f39d014fb6816d8eaf13d7c168a4542e20ccff26baf2054463be1a5d9",
  "files": {
   "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
   "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
   "index.html": "11d8b71e8229cb16f2dc77626dfdefc3a18662006c7b86d96ca6c99026b8448a",
-  "inspector.js": "9788caf5402c27c9168040cb3797d720a789e2cbc91aacce52713d4a5ed335e4",
-  "manifest.json": "e1b927200e2cc13d7d54bb6c589b2a884c4102298c94180947a2943d0e42c052",
-  "signals.js": "afa022d51bb39f449f25503ad42dadee8eb3bf3d20268680eaa37bcbeab386ec",
+  "inspector.js": "bb50c27fea68de45f49bff09bf056ee471665f069677af4fcb22837d19935191",
+  "manifest.json": "a3280e37f3407afe9a7f956d872cb1dd549fe4f940b1c94e091482ba42675e6d",
+  "signals.js": "edf8af2f8ce45ec5b574026afa524784ce2f86562dd685b174e8c11f3d55ed0e",
   "ui.js": "02a276de473cee9a2b98ce66911a565a94ee875a770a02874b1ce33c38e10c2b",
-  "watch.js": "b023bdf6152f248c099caae661fa5945535ab85972ae47551d3a7aabf655eef2",
+  "watch.js": "5a07e26197f9d4c658515b8a1f818f7ceb69f62e9c31025db3e166acd57081ae",
   "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
  },
  "environment": {
@@ -432,5 +432,5 @@
   "node": "v22.24.0"
  },
  "code": 0,
- "note": "Každá stránka v samostatném běhu, souběžně s jinými testy, časy jsou proto delší."
+ "note": "Každá stránka v samostatném běhu."
 }

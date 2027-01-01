@@ -3,24 +3,28 @@
 // Everything else runs in a real browser, see tests/native/core.mjs.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { after, test } from "node:test";
 import Ajv from "ajv/dist/2020.js";
 import { createInspector, supportedPage, tabFromAddress } from "../../src/inspector/index.js";
 
 const read = (name) => JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8"));
 const validate = new Ajv({ strict: false }).compile(read("../../interface/state.schema.json"));
 const snapshot = read("fixture.json");
+const opened = [];
+after(() => opened.forEach((i) => i.stop())); // a running session keeps asking the page
 const event = () => {
   const set = new Set();
   return { addListener: (f) => set.add(f), removeListener: (f) => set.delete(f), fire: (...a) => [...set].forEach((f) => f(...a)), size: () => set.size };
 };
-function world() {
+function world(limits) {
   const w = {
     tab: { id: 7, url: "https://www.o2.cz/osobni/ukazka" },
     collect: async () => [{ result: structuredClone(snapshot), documentId: "D1" }],
     probe: async () => [{ result: true }],
     answer: { type: "same" },
     injections: 0,
+    asked: [],
+    delay: 0,
   };
   w.chrome = {
     runtime: { id: "axo", onMessage: event() },
@@ -38,13 +42,14 @@ function world() {
       onReplaced: event(),
       onUpdated: event(),
       connect: () => {
-        const port = { onMessage: event(), onDisconnect: event(), postMessage: () => w.answer && queueMicrotask(() => port.onMessage.fire(w.answer)), disconnect() {} };
+        const port = { onMessage: event(), onDisconnect: event(), postMessage: ({ type, id }) => (w.asked.push(type), w.answer && setTimeout(() => port.onMessage.fire({ ...w.answer, id }), w.delay)), disconnect() {} };
         return (w.port = port);
       },
     },
   };
   w.states = [];
-  w.inspector = createInspector({ tabId: 7, chrome: w.chrome, limits: { collectMs: 40, answerMs: 30 } });
+  w.inspector = createInspector({ tabId: 7, chrome: w.chrome, limits: { collectMs: 40, answerMs: 30, ...limits } });
+  opened.push(w.inspector);
   w.inspector.subscribe((s) => {
     assert.ok(validate(s), JSON.stringify(validate.errors));
     w.states.push(s);
@@ -137,6 +142,54 @@ test("the end of a declared validity ends the confirmation, also after a sleep o
   await pause();
   assert.equal(w.last().display, "current");
   w.inspector.stop();
+});
+test("a manual check ends with the answer of the page, not with the question (#25)", async () => {
+  const w = world({ answerMs: 200 });
+  await w.inspector.start();
+  await pause(20);
+  const { checkedAt } = w.last().freshness;
+  const n = w.states.length;
+  w.delay = 30;
+  const same = await w.inspector.checkFreshness();
+  assert.equal(same, w.inspector.getState());
+  assert.equal(same.display, "current");
+  assert.ok(same.freshness.checkedAt > checkedAt, "the time of this check");
+  assert.equal(w.states.length, n + 1, "the finished check is announced although nothing changed");
+  w.answer = { type: "changed", areas: ["prices"] };
+  const [a, b] = await Promise.all([w.inspector.checkFreshness(), w.inspector.checkFreshness()]);
+  assert.deepEqual([a.display, a.reason.code, b.display], ["outdated", "CONTENT_CHANGED", "outdated"]);
+  await w.inspector.checkFreshness();
+});
+test("a manual check ends when nobody answers, when a refresh or the end comes first (#25)", async () => {
+  const w = world();
+  await w.inspector.start();
+  await pause();
+  w.answer = null;
+  assert.equal((await w.inspector.checkFreshness()).freshness.reason, "SOURCE_NOT_RESPONDING");
+  const waiting = w.inspector.checkFreshness();
+  w.answer = { type: "same" };
+  w.inspector.refresh();
+  assert.equal((await waiting).status, "loading");
+  await pause();
+  w.answer = null;
+  const last = w.inspector.checkFreshness();
+  w.inspector.stop();
+  await last;
+});
+test("the page is asked regularly, a change that leaves no trace in the document is found (#25)", async () => {
+  const w = world({ pollMs: 15 });
+  await w.inspector.start();
+  await pause(80);
+  assert.ok(w.asked.filter((t) => t === "poll").length > 1);
+  const n = w.states.length;
+  await pause(40);
+  assert.equal(w.states.length, n, "an unchanged page is no news");
+  w.answer = { type: "changed", areas: ["visibility"] };
+  await pause(40);
+  assert.equal(w.last().display, "outdated");
+  const { length } = w.asked;
+  await pause(40);
+  assert.equal(w.asked.length, length, "an outdated result is not watched any more");
 });
 test("a tab that Chrome discarded, before and during the watch", async () => {
   const w = world();

@@ -342,6 +342,18 @@ try {
     }
     return { lateMs: out };
   });
+  await check("N11", "neexistující datum v robots nedá zelenou, ve stránce ani v hlavičce (#25)", async () => {
+    for (const [what, page] of [["stránka", "kratka"], ["hlavička", "neexistujici-den"]]) {
+      const tab = await open(page);
+      if (page === "kratka") await tab.evaluate(() => { const m = document.createElement("meta"); [m.name, m.content] = ["robots", "unavailable_after: 2099-02-29T08:00:00Z"]; document.head.append(m); });
+      const panel = await press(tab);
+      await panel.ready();
+      await panel.evaluate(() => api.checkHeaders());
+      const s = await panel.get();
+      equal([s.data.sections.robots.signal.code, s.data.sections.robots.signal.color, s.display], ["UNCLEAR_RULE", "orange", "current"], what);
+      await panel.lawful();
+    }
+  });
   await check("N06", "dvě karty se stejnou adresou a různým obsahem", async () => {
     const [a, b] = [await open("dvojce"), await open("dvojce")];
     const [pa, pb] = [await press(a), await press(b)];

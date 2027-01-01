@@ -4,13 +4,13 @@
   {
    "id": "N00",
    "what": "oprávnění balíčku",
-   "version": "1.3.3-test.1",
+   "version": "1.3.4-test.1",
    "permissions": [
     "activeTab",
     "scripting"
    ],
    "result": "PASS",
-   "ms": 468
+   "ms": 161
   },
   {
    "id": "N01",
@@ -38,8 +38,8 @@
     "id": "file:2",
     "bytes": 5000,
     "encodedBytes": 128,
-    "loadedAt": "2026-12-31T16:02:03.453Z",
-    "measuredAt": "2026-12-31T16:02:03.804Z",
+    "loadedAt": "2027-01-01T12:03:56.770Z",
+    "measuredAt": "2027-01-01T12:03:56.909Z",
     "method": "resource-timing",
     "transferredBytes": 428,
     "type": "image/svg+xml",
@@ -51,8 +51,8 @@
     "id": "file:1",
     "bytes": 12345,
     "encodedBytes": 12345,
-    "loadedAt": "2026-12-31T16:02:04.081Z",
-    "measuredAt": "2026-12-31T16:02:04.192Z",
+    "loadedAt": "2027-01-01T12:03:57.107Z",
+    "measuredAt": "2027-01-01T12:03:57.153Z",
     "method": "resource-timing",
     "transferredBytes": 0,
     "type": "image/png",
@@ -62,82 +62,88 @@
     ]
    },
    "result": "PASS",
-   "ms": 888
+   "ms": 526
   },
   {
    "id": "N02",
    "what": "odložený obrázek a změna varianty: přeměří se jen soubor, analýza zůstane aktuální",
    "result": "PASS",
-   "ms": 1304
+   "ms": 743
   },
   {
    "id": "N03",
    "what": "jiná hustota obrazovky vybere jiný soubor",
    "result": "PASS",
-   "ms": 988
+   "ms": 443
   },
   {
    "id": "N04",
    "what": "hlavičky: bez dotazu nezjištěné, po dotazu zákaz, dotaz je bez cookies",
    "result": "PASS",
-   "ms": 905
+   "ms": 299
   },
   {
    "id": "N05",
    "what": "změna canonical, robots a viewportu skriptem výsledek označí",
    "result": "PASS",
-   "ms": 1742
+   "ms": 1171
   },
   {
    "id": "N09",
    "what": "změna deklarace hned po obnovení: výsledek přestane být aktuální okamžitě, styl ani stylopis ho neruší",
    "times": {
-    "canonical, nový prvek": 3,
+    "canonical, nový prvek": 2,
     "canonical, adresa": 2,
-    "robots": 5,
-    "viewport": 4
+    "robots": 2,
+    "viewport": 1
    },
    "result": "PASS",
-   "ms": 4404
+   "ms": 3101
   },
   {
    "id": "N10",
    "what": "termín unavailable_after uplyne při otevřeném panelu, ve stránce i v hlavičce (#23)",
    "lateMs": {
-    "stránka": 4,
+    "stránka": 3,
     "hlavička": 0
    },
    "result": "PASS",
-   "ms": 11684
+   "ms": 11348
+  },
+  {
+   "id": "N11",
+   "what": "neexistující datum v robots nedá zelenou, ve stránce ani v hlavičce (#25)",
+   "result": "PASS",
+   "ms": 474
   },
   {
    "id": "N06",
    "what": "dvě karty se stejnou adresou a různým obsahem",
    "result": "PASS",
-   "ms": 746
+   "ms": 376
   },
   {
    "id": "N07",
    "what": "rychlé obnovy: velikosti i hlavičky patří poslední analýze",
    "result": "PASS",
-   "ms": 1747
+   "ms": 1229
   },
   {
    "id": "N08",
    "what": "standardní balíček: snímky nedostupné s důvodem, zbytek funguje",
    "result": "PASS",
-   "ms": 533
+   "ms": 196
   }
  ],
  "files": {
   "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
   "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
   "index.html": "11d8b71e8229cb16f2dc77626dfdefc3a18662006c7b86d96ca6c99026b8448a",
-  "inspector.js": "9788caf5402c27c9168040cb3797d720a789e2cbc91aacce52713d4a5ed335e4",
-  "manifest.json": "646c2435b2d01bfa8d79e9ca649d52e212b54c8bd430d1f14bc32f7f494117fd",
-  "signals.js": "afa022d51bb39f449f25503ad42dadee8eb3bf3d20268680eaa37bcbeab386ec",
+  "inspector.js": "bb50c27fea68de45f49bff09bf056ee471665f069677af4fcb22837d19935191",
+  "manifest.json": "d235e7930ef8788e0d1f765434315a4bd08fcd578d5ea95e65c875592972a320",
+  "signals.js": "edf8af2f8ce45ec5b574026afa524784ce2f86562dd685b174e8c11f3d55ed0e",
   "ui.js": "02a276de473cee9a2b98ce66911a565a94ee875a770a02874b1ce33c38e10c2b",
-  "watch.js": "b023bdf6152f248c099caae661fa5945535ab85972ae47551d3a7aabf655eef2",
+  "watch.js": "5a07e26197f9d4c658515b8a1f818f7ceb69f62e9c31025db3e166acd57081ae",
   "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
  },
  "environment": {

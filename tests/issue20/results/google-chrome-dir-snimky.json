@@ -4,14 +4,14 @@
   {
    "id": "N00",
    "what": "oprávnění balíčku",
-   "version": "1.3.3-test.1-snimky",
+   "version": "1.3.4-test.1-snimky",
    "permissions": [
     "activeTab",
     "scripting",
     "debugger"
    ],
    "result": "PASS",
-   "ms": 439
+   "ms": 198
   },
   {
    "id": "N01",
@@ -39,8 +39,8 @@
     "id": "file:2",
     "bytes": 5000,
     "encodedBytes": 128,
-    "loadedAt": "2026-12-31T16:01:02.718Z",
-    "measuredAt": "2026-12-31T16:01:03.169Z",
+    "loadedAt": "2027-01-01T12:04:00.304Z",
+    "measuredAt": "2027-01-01T12:04:00.466Z",
     "method": "resource-timing",
     "transferredBytes": 428,
     "type": "image/svg+xml",
@@ -52,8 +52,8 @@
     "id": "file:1",
     "bytes": 12345,
     "encodedBytes": 12345,
-    "loadedAt": "2026-12-31T16:01:03.450Z",
-    "measuredAt": "2026-12-31T16:01:03.558Z",
+    "loadedAt": "2027-01-01T12:04:00.647Z",
+    "measuredAt": "2027-01-01T12:04:00.686Z",
     "method": "resource-timing",
     "transferredBytes": 0,
     "type": "image/png",
@@ -63,65 +63,71 @@
     ]
    },
    "result": "PASS",
-   "ms": 1098
+   "ms": 530
   },
   {
    "id": "N02",
    "what": "odložený obrázek a změna varianty: přeměří se jen soubor, analýza zůstane aktuální",
    "result": "PASS",
-   "ms": 1228
+   "ms": 810
   },
   {
    "id": "N03",
    "what": "jiná hustota obrazovky vybere jiný soubor",
    "result": "PASS",
-   "ms": 1029
+   "ms": 453
   },
   {
    "id": "N04",
    "what": "hlavičky: bez dotazu nezjištěné, po dotazu zákaz, dotaz je bez cookies",
    "result": "PASS",
-   "ms": 984
+   "ms": 384
   },
   {
    "id": "N05",
    "what": "změna canonical, robots a viewportu skriptem výsledek označí",
    "result": "PASS",
-   "ms": 2073
-  },
-  {
-   "id": "N06",
-   "what": "dvě karty se stejnou adresou a různým obsahem",
-   "result": "PASS",
-   "ms": 979
-  },
-  {
-   "id": "N07",
-   "what": "rychlé obnovy: velikosti i hlavičky patří poslední analýze",
-   "result": "PASS",
-   "ms": 1709
+   "ms": 1061
   },
   {
    "id": "N09",
    "what": "změna deklarace hned po obnovení: výsledek přestane být aktuální okamžitě, styl ani stylopis ho neruší",
    "times": {
-    "canonical, nový prvek": 5,
-    "canonical, adresa": 5,
-    "robots": 3,
-    "viewport": 4
+    "canonical, nový prvek": 1,
+    "canonical, adresa": 1,
+    "robots": 1,
+    "viewport": 1
    },
    "result": "PASS",
-   "ms": 4526
+   "ms": 2890
   },
   {
    "id": "N10",
    "what": "termín unavailable_after uplyne při otevřeném panelu, ve stránce i v hlavičce (#23)",
    "lateMs": {
-    "stránka": 0,
-    "hlavička": 1
+    "stránka": 2,
+    "hlavička": 0
    },
    "result": "PASS",
-   "ms": 11794
+   "ms": 11411
+  },
+  {
+   "id": "N11",
+   "what": "neexistující datum v robots nedá zelenou, ve stránce ani v hlavičce (#25)",
+   "result": "PASS",
+   "ms": 370
+  },
+  {
+   "id": "N06",
+   "what": "dvě karty se stejnou adresou a různým obsahem",
+   "result": "PASS",
+   "ms": 366
+  },
+  {
+   "id": "N07",
+   "what": "rychlé obnovy: velikosti i hlavičky patří poslední analýze",
+   "result": "PASS",
+   "ms": 1221
   },
   {
    "id": "P01",
@@ -133,7 +139,7 @@
       7168
      ],
      "bytes": 229770,
-     "durationMs": 2644,
+     "durationMs": 2034,
      "measured": {
       "innerWidth": 1440,
       "innerHeight": 810,
@@ -150,7 +156,7 @@
       7168
      ],
      "bytes": 137621,
-     "durationMs": 2277,
+     "durationMs": 1843,
      "measured": {
       "innerWidth": 768,
       "innerHeight": 1024,
@@ -167,7 +173,7 @@
       7168
      ],
      "bytes": 84059,
-     "durationMs": 2192,
+     "durationMs": 1810,
      "measured": {
       "innerWidth": 390,
       "innerHeight": 844,
@@ -181,13 +187,13 @@
    },
    "stateBytes": 42612,
    "result": "PASS",
-   "ms": 8492
+   "ms": 6252
   },
   {
    "id": "P02",
    "what": "dlouhá stránka 28 000 px: žádné opakování ani posun na švech",
    "mobile": 321660,
-   "ms": 9763,
+   "ms": 7690,
    "result": "PASS"
   },
   {
@@ -195,56 +201,69 @@
    "what": "příliš dlouhá a nekonečná stránka: označený částečný výsledek",
    "obri": [
     30000,
-    3869
+    3139
    ],
    "nekonecna": [
     30000,
-    3888
+    3184
    ],
    "result": "PASS",
-   "ms": 13999
+   "ms": 10640
   },
   {
    "id": "P04",
    "what": "stránka bez viewportu, s přesahem a kratší než okno",
    "result": "PASS",
-   "ms": 7396
+   "ms": 5059
   },
   {
    "id": "P05",
    "what": "nové načtení vede jinam nebo selže: důvod, žádný snímek",
    "result": "PASS",
-   "ms": 3785
+   "ms": 2698
+  },
+  {
+   "id": "P13",
+   "what": "přihlášený obsah není na snímku: cookies, soubory ani úložiště (#23)",
+   "requests": 4,
+   "result": "PASS",
+   "ms": 5428
+  },
+  {
+   "id": "P14",
+   "what": "bez záruky oddělené relace se nic nenačte: cizí anonymní okno předem i během snímání, nepovolený režim (#23)",
+   "result": "PASS",
+   "ms": 3537
   },
   {
    "id": "P06",
    "what": "zrušení, opakování jednoho profilu, zavřená dočasná karta",
    "result": "PASS",
-   "ms": 5720
+   "ms": 8019
   },
   {
    "id": "P07",
    "what": "navigace zdroje během snímání i po něm výsledek zahodí",
    "result": "PASS",
-   "ms": 9887
+   "ms": 8814
   },
   {
    "id": "P08",
    "what": "zavření panelu během snímání zavře i dočasnou kartu",
    "result": "PASS",
-   "ms": 5925
+   "ms": 4908
   },
   {
    "id": "P09",
    "what": "uživatel přejde jinam a má zvětšený web: fokus ani zoom se nezmění, snímek má přesnou šířku",
    "result": "PASS",
-   "ms": 5886
+   "ms": 4510
   },
   {
    "id": "P10",
    "what": "adresa s citlivým údajem se znovu nenačítá a nikde není",
    "result": "PASS",
-   "ms": 645
+   "ms": 186
   },
   {
    "id": "P11",
@@ -252,45 +271,32 @@
    "fileName": "axo-mobile-390x7168.png",
    "bytes": 84059,
    "result": "PASS",
-   "ms": 3856
+   "ms": 2604
   },
   {
    "id": "P12",
    "what": "opakování: karty, paměť a posluchači nerostou",
    "afterOneTrio": {
-    "kib": 2568,
+    "kib": 2969,
     "listeners": 27
    },
    "afterFiveTrios": {
-    "kib": 2578,
+    "kib": 2972,
     "listeners": 27
    },
    "result": "PASS",
-   "ms": 43104
-  },
-  {
-   "id": "P13",
-   "what": "přihlášený obsah není na snímku: cookies, soubory ani úložiště (#23)",
-   "requests": 4,
-   "result": "PASS",
-   "ms": 8954
-  },
-  {
-   "id": "P14",
-   "what": "bez záruky oddělené relace se nic nenačte: cizí anonymní okno předem i během snímání, nepovolený režim (#23)",
-   "result": "PASS",
-   "ms": 5438
+   "ms": 30165
   }
  ],
  "files": {
   "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
   "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
   "index.html": "11d8b71e8229cb16f2dc77626dfdefc3a18662006c7b86d96ca6c99026b8448a",
-  "inspector.js": "9788caf5402c27c9168040cb3797d720a789e2cbc91aacce52713d4a5ed335e4",
-  "manifest.json": "e1b927200e2cc13d7d54bb6c589b2a884c4102298c94180947a2943d0e42c052",
-  "signals.js": "afa022d51bb39f449f25503ad42dadee8eb3bf3d20268680eaa37bcbeab386ec",
+  "inspector.js": "bb50c27fea68de45f49bff09bf056ee471665f069677af4fcb22837d19935191",
+  "manifest.json": "a3280e37f3407afe9a7f956d872cb1dd549fe4f940b1c94e091482ba42675e6d",
+  "signals.js": "edf8af2f8ce45ec5b574026afa524784ce2f86562dd685b174e8c11f3d55ed0e",
   "ui.js": "02a276de473cee9a2b98ce66911a565a94ee875a770a02874b1ce33c38e10c2b",
-  "watch.js": "b023bdf6152f248c099caae661fa5945535ab85972ae47551d3a7aabf655eef2",
+  "watch.js": "5a07e26197f9d4c658515b8a1f818f7ceb69f62e9c31025db3e166acd57081ae",
   "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
  },
  "environment": {
@@ -300,6 +306,5 @@
   "system": "linux x64",
   "node": "v22.24.0"
  },
- "code": 0,
- "note": "Souběžné běhy téhož sestavení (N00–P03, P04–P11, P12–P14) spojené do jednoho záznamu."
+ "code": 0
 }
