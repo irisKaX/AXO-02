@@ -686,6 +686,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 .ax-system .ax-record+.ax-record{border-radius:0}
 .ax-system .ax-record:hover,.ax-system .ax-record:focus-visible{border-radius:10px}
 </style>
+<style>/* PI2.6 • the archive owns the URL while a record is open */
+.work-area:has(>.screens27[data-historic])>.compact-context{display:none!important}.work-area>.screens27[data-historic]{grid-row:1/-1}</style>
   </head>
   <body>
     <div id="root"></div>
@@ -1504,6 +1506,97 @@ body>footer.axo-bar strong{white-space:nowrap;font-size:calc(1.14 * var(--r));le
 @media(prefers-reduced-motion:no-preference){
  .ab-bar:not([hidden]){animation:ab-in .2s var(--ax-ease)}
  @keyframes ab-in{from{opacity:0;transform:translateY(-6px)}}
+}
+
+/* PI2.6 – saved analysis */
+#app .archive .ar-details:not([hidden]){display:flex;flex-direction:column;overflow:visible;padding:0;gap:var(--space);min-width:0}
+#app .hv-layout{flex:1;min-height:0;padding:0;margin:0}
+#app .hv-layout>.ovmain{display:flex;flex-direction:column;overflow:visible;min-width:0;min-height:0}
+.hv-context,.hv-address,.hv-tag,.hv-switch,.hv-icon,.hv-link,.hv-total,.hv-row,.hv-cell small,.hv-counts button{display:flex;align-items:center}
+.hv-context{gap:12px;flex:none;border-bottom:1px solid var(--rule);padding:0 0 var(--space);min-width:0;color:var(--ink)}
+#app .archive .hv-context .ar-back{align-self:center;white-space:nowrap;margin:0;font:700 14px AxInter,sans-serif}
+.hv-address{min-width:0;flex:1;gap:2px;flex-direction:column;align-items:flex-start;border-left:1px solid var(--rule);padding-left:16px;margin-left:4px}
+.hv-address strong{font:700 clamp(24px,2.1vw,34px)/1.15 AxBig,sans-serif;text-transform:uppercase;max-width:100%}
+.hv-address span,.hv-address strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hv-address span{max-width:100%;font-size:13px;color:#56565e;user-select:text}
+.hv-tag{background:#0050ff;color:white;gap:7px;white-space:nowrap;padding:7px 11px;font-size:13px;font-weight:700;border-radius:9px}
+.hv-tag svg{width:17px;height:17px}
+#app .archive .hv-context button.ab-primary{background:#6d29d9;color:white;padding:0 18px}
+#app .archive .hv-context button.ab-primary:hover{background:#551dba}
+#app .archive .hv-context button.ab-secondary{background:white;color:var(--ink);border:1px solid #16161736}
+#app .archive .hv-context button.ab-secondary:enabled:hover{border-color:#6d29d9;color:#6d29d9}
+.hv-context button,.hv-switch button{white-space:nowrap}
+#app .hv-context button:disabled,#app .hv-switch button:disabled{opacity:.42;cursor:default}
+#app .archive .hv-icon{background:transparent;color:var(--ink);border:0;display:flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;padding:0;border-radius:10px;transition:background .17s,color .17s}
+#app .archive .hv-icon:enabled:hover{color:white;background:#6d29d9}
+.hv-icon svg,.hv-link svg,.hv-row svg,.hv-counts svg{width:19px;height:19px;flex:none}
+.hv-older svg{transform:rotate(180deg)}
+.hv-switch{gap:7px;flex:none}
+.hv-switch>span{font-size:13px;color:#595961;font-weight:600;white-space:nowrap}
+#app .hv-switch .axo-dd{width:230px}
+#app .hv-switch .axoSelect [role=listbox]{max-width:350px;min-width:310px}
+#app .hv-switch .axoSelect [role=combobox]{font-size:14px;font-weight:600;min-height:40px;font-variant-numeric:tabular-nums}
+.hv-say{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#app .hv-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:3px 7px 4px 3px;margin:0;font:400 clamp(14px,1.08vw,16px)/1.5 AxInter,sans-serif;color:var(--ink)}
+.hv-body:focus-visible{outline-offset:-2px}
+.hv-counts,.hv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space)}
+.hv-grid{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);margin-top:var(--space);align-items:start}
+.hv-card,.hv-counts button,.hv-missing{border-radius:var(--round);border:1px solid var(--rule);background:white;min-width:0;overflow-wrap:anywhere}
+.hv-card+.hv-card,.hv-missing{margin-top:var(--space)}
+.hv-card{padding:0 clamp(14px,1.4vw,22px)}
+.hv-card>strong{display:block;padding:15px 0}
+#app .hv-body button{font:inherit;text-align:left;color:inherit;background:white;transition:color .18s,background .18s,border-color .18s}
+#app .hv-counts button{padding:clamp(12px,1.2vw,20px);gap:4px;display:grid;grid-template-columns:1fr auto;line-height:1.2;font-weight:650}
+.hv-counts button b{grid-row:2;color:#0050ff;font-size:clamp(23px,2vw,32px);letter-spacing:-.04em}
+#app .hv-counts button:enabled:hover{border-color:#6d29d9;color:#6d29d9}
+.hv-counts svg,.hv-link svg,.hv-row svg{margin-left:auto;color:#6d29d9;transition:transform .18s}
+.hv-body button:hover svg{transform:translateX(2px)}
+#app .hv-body .hv-link,.hv-total{display:flex;width:100%;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:14px 0;font:700 clamp(16px,1.2vw,19px)/1.3 AxInter,sans-serif}
+#app .hv-body .hv-link:hover{color:#6d29d9}
+.hv-cell{padding:13px 0;line-height:1.44}
+.hv-cell+.hv-cell,.hv-cell+.hv-link{border-top:1px solid var(--rule)!important}
+.hv-cell small{gap:7px;justify-content:space-between;font-size:13px;font-weight:650;margin-bottom:5px;color:#56565e}
+.hv-cell small span{font-weight:500}
+.hv-total b{margin-left:auto;min-width:27px;padding:4px 8px;text-align:center;border-radius:8px;font-size:14px}
+.hv-total b[data-tone=bad]{background:#ef233c;color:white}
+.hv-total b[data-tone=ok]{background:#1ee308;color:#161617}
+#app .hv-body .hv-row{gap:10px;width:100%;padding:16px 0;border:none;border-bottom:1px solid var(--rule);border-radius:0}
+#app .hv-body .hv-row:hover{color:#6d29d9}
+.hv-row b{margin-left:auto}.hv-row svg{margin-left:0}
+.hv-row i{width:10px;height:10px;flex:none;border-radius:50%;background:#aaa}
+.hv-row i[data-tone=bad]{background:#ef233c}.hv-row i[data-tone=ok]{background:#1ee308}.hv-row i[data-tone=warn]{background:#faa307}
+.hv-note,.hv-missing p{font-size:14px;line-height:1.5;color:#56565e;margin:15px 0}
+.hv-missing{display:flex;flex-direction:column;align-items:center;padding:clamp(20px,5vh,50px);text-align:center}
+.hv-missing:first-child{margin-top:0}
+.hv-missing svg{width:32px;height:32px;color:#6d29d9;margin-bottom:12px}
+.hv-missing p{margin:6px auto 0;max-width:480px}
+.hv-shot{overflow:auto;max-height:52vh;border:1px solid var(--rule);margin:0 auto 15px;scrollbar-gutter:stable}
+.hv-shot img{width:100%;display:block}
+@media(max-width:1110px){
+ .hv-context{gap:7px}.hv-address{flex-direction:column;align-items:start;gap:1px;padding-left:9px}
+ .hv-address strong,.hv-address span{max-width:100%}.hv-address span{font-size:12px}
+ .hv-switch{gap:3px}.hv-switch>span{font-size:12px}#app .hv-switch .axo-dd{width:205px}
+}
+@media(max-height:630px){.hv-cell{padding:9px 0}#app .hv-body .hv-link,.hv-total{padding:10px 0}.hv-grid{margin-top:10px}#app .hv-counts button{padding:10px 14px}}
+@media(max-width:980px){
+ .hv-switch>span{display:none}
+ #app .archive .hv-context button:is(.ab-primary,.ab-secondary){padding:0 10px;font-size:13px}
+ .hv-tag{font-size:12px;padding:7px}.hv-tag svg{display:none}
+ #app .archive .hv-layout .pi-head h1{font-size:30px}
+ .hv-grid{grid-template-columns:1.13fr 1fr}
+ .hv-address strong{font-size:21px}
+}
+#app .hv-layout .hv-shot img{max-height:none}
+.hv-grid>div{min-width:0}
+#app .hv-layout .hv-grid .hv-link+.hv-cell:last-child{padding-bottom:16px}
+#app .hv-layout .hv-row:last-of-type{border-bottom:0}
+#app .hv-layout .hv-note{border-top:1px solid var(--rule);padding-top:12px;margin:0 0 12px;font-size:13px}
+#app .hv-layout .hv-body>.hv-card .hv-cell small{flex-wrap:wrap}
+@media(max-height:700px){
+ #app .hv-layout .hv-body .hv-link,.hv-total{padding-block:10px}
+ #app .hv-body button.hv-row{padding-block:12px}
+ .hv-grid .hv-cell{padding-block:10px}
+ #app .hv-layout .hv-grid .hv-link+.hv-cell:last-child{padding-bottom:10px}
 }
 
 /* PI2.4 */
@@ -18807,6 +18900,11 @@ function overview(){
  port.onkeydown=e=>{if(e.key==='Enter')port.click()}
  })
 }
+// PI2.6 – a parked archive must not replace the target of an active tool.
+function syncArchiveTarget(){
+ window.frameElement?.toggleAttribute('data-historic',!!app.querySelector('.archive .ar-details:not([hidden])'));
+}
+new MutationObserver(syncArchiveTarget).observe(app,{childList:true});
 const historyRows=[
  ['HBO Max k Oneplay','/hbo-max','Dnes, 13:12',80,195,49,'O2 | HBO Max k Oneplay – filmy a seriály online','Přidejte si HBO Max k tarifu Oneplay a sledujte oblíbené filmy, exkluzivní seriály HBO, dokumenty i hollywoodské trháky online.','HBO Max k Oneplay: ještě více filmů a seriálů',4,2],
  ['Oneplay','','Dnes, 10:45',40,47,9,metaTitle,metaDescription,'Oneplay',3,2],
@@ -19082,8 +19180,8 @@ function openArchive(origin,initial=-1,current=false){
    if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();
   }
  };
- compareBtn.onclick=()=>{
-  const pair=picked().reverse();
+ compareBtn.onclick=()=>comparePair(picked().reverse());
+ function comparePair(pair){
   if(pair.length!==2||distinct(pair)!==1)return;
   dialog.dataset.mode='pair';
   dialog.innerHTML=heading('Porovnání analýz')+\`
@@ -19260,17 +19358,152 @@ function openArchive(origin,initial=-1,current=false){
   dialog.showModal();dlg('#ab-title').tabIndex=-1;dlg('#ab-title').focus({preventScroll:true});
  }
 
+ // PI2.6 – isolated, read-only view over the selected URL's saved records.
  function openDetail(id){
- const r=records[id],top=sc.scrollTop;
- list.hidden=true;detail.hidden=false;
- detail.innerHTML=\`<button class="ar-back">\${back}Historie analýz</button>
- <div class="ovhead"><div><h1 tabindex="-1">\${r[0]}</h1><p>\${esc(url(r))}</p></div><div class="ovdate"><small>\${r.partial?"Částečná analýza":"Analyzováno"}</small>\${r[2]}</div></div>
- <div class="ar-cards">\${['Nadpisy','Odkazy a CTA','Obrázky'].map((l,i)=>\`<div>\${l}<b>\${r[3+i]}</b></div>\`).join('')}</div>
- <div class="ar-summary"><section><h2>Metadata</h2>\${['Title','Description'].map((k,i)=>\`<div><small>\${k} · \${Array.from(r[6+i]).length} znaků</small><p>\${esc(r[6+i])}</p></div>\`).join('')}</section>
- <section><h2>Obsah stránky</h2><div><small>Hlavní nadpis · H1</small><p>\${esc(r[8])}</p></div><div>Odkazy s problémem <b>\${r[9]}</b></div><div>Obrázky bez alternativního textu <b>\${r[10]}</b></div></section></div>\`;
- detail.scrollTop=0;
- detail.querySelector('.ar-back').onclick=()=>{detail.hidden=true;list.hidden=false;sc.scrollTop=top;q('[data-id="'+id+'"]')?.focus({preventScroll:true})};
- detail.querySelector('h1').focus({preventScroll:true});
+  const top=sc.scrollTop,versions=source.filter(x=>x.address===source[id].address);
+  let index=versions.indexOf(source[id]),area=-1;
+  const target='https://www.'+source[id].address;
+  const at=s=>detail.querySelector(s);
+  const hitsLabel=n=>n==null?'Nezjištěno':n+' '+(n===1?'nález':n>=2&&n<=4?'nálezy':'nálezů');
+  function stamp(v){
+   const date=new Date(v.date*86400000);
+   if(!Number.isFinite(date.getTime()))return v.r[2];
+   return date.toLocaleDateString('cs-CZ',{timeZone:'UTC'})+' · '+v.r[2].trim().split(/\\s+/).at(-1);
+  }
+  const clock=rpSvg('<path d="M3 11a9 9 0 1 1 2.8 7.5M3 4v7h7M12 7v5l3 2"/>');
+  const copy=rpSvg('<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>');
+  const chev=icon('chevron-right');
+  list.hidden=true;detail.hidden=false;syncArchiveTarget();
+  detail.innerHTML=\`
+   <div class="hv-context">
+    <button class="ar-back">\${back}Historie analýz</button>
+    <div class="hv-address"><strong>\${esc(source[id].r[0])}</strong><span data-raw title="\${esc(target)}">\${esc(target)}</span></div>
+    <button class="hv-icon hv-copy" aria-label="Kopírovat URL" data-ax-tip="Kopírovat URL">\${copy}</button>
+    <span class="hv-tag">\${clock}Historická analýza</span>
+    <button class="ab-secondary hv-compare">Porovnat</button>
+    <button class="ab-primary hv-scan">Skenovat znovu</button>
+   </div>
+   <div class="layout ov hv-layout">
+    <div class="ovmain">
+     <div class="ovhead pi-head">
+      <div class="pi-title"><h1 tabindex="-1"></h1><p></p></div>
+      <div class="hv-switch"><span></span>
+       <button class="hv-icon hv-older" aria-label="Starší analýza" data-ax-tip="Starší analýza">\${chev}</button>
+       <div class="axo-dd"></div>
+       <button class="hv-icon hv-newer" aria-label="Novější analýza" data-ax-tip="Novější analýza">\${chev}</button>
+      </div>
+     </div>
+     <div class="hv-say" role="status" aria-atomic="true"></div>
+     <div class="hv-body" role="region" tabindex="0"></div>
+    </div>
+   </div>\`;
+  const layout=at('.hv-layout'),body=at('.hv-body'),msg=at('.hv-say'),slot=at('.axo-dd');
+  const prev=at('.hv-older'),next=at('.hv-newer'),compare=at('.hv-compare');
+  const options=versions.map((v,i)=>[i,stamp(v)]);
+  axoFilter(slot,'hv-version','Datum analýzy',options,index,i=>hitsLabel(versions[i].hits),i=>switchTo(i));
+  const select=slot.querySelector('.axoSelect'),trigger=select.querySelector('button');
+  trigger.disabled=compare.disabled=versions.length<2;
+  if(compare.disabled)compare.dataset.axTip='Pro tuto URL je uložená jen jedna analýza.';
+  function switchTo(i,from){
+   if(!versions[i]||i===index)return;
+   index=i;select.set(index);render();
+   if(from?.disabled)trigger.focus({preventScroll:true});
+  }
+  prev.onclick=()=>switchTo(index+1,prev);
+  next.onclick=()=>switchTo(index-1,next);
+  at('.ar-back').onclick=()=>{
+   detail.hidden=true;detail.replaceChildren();list.hidden=false;syncArchiveTarget();
+   fitRows();sc.scrollTop=top;
+   const originRow=q('[data-id="'+id+'"]');
+   (originRow||q('.ar-back')).focus({preventScroll:true});
+  };
+  at('.hv-copy').onclick=async e=>{
+   const el=e.currentTarget;
+   try{
+    await navigator.clipboard.writeText(target);
+    el.innerHTML=rpSvg('<path d="m4 12 5 5L20 6"/>');msg.textContent='URL zkopírována';
+    setTimeout(()=>el.innerHTML=copy,1500);
+   }catch{
+    const range=document.createRange();range.selectNodeContents(at('.hv-address span'));
+    getSelection().removeAllRanges();getSelection().addRange(range);
+    msg.textContent='Adresa je označená ke zkopírování.';
+   }
+  };
+  at('.hv-scan').onclick=()=>{
+   if(axoDashboard.archiveScan({url:target,name:versions[index].r[0]})){observer.disconnect();syncArchiveTarget();return}
+   dialog.dataset.mode='pair';dialog.innerHTML=heading('Sken nelze spustit')+'<p class="ab-note">Počkej na dokončení aktivního skenu nebo vyber jinou ukázkovou stránku.</p>';
+   dialog.showModal();
+  };
+  compare.onclick=()=>{
+   const other=versions[index+1]?index+1:index-1;
+   if(versions[other])comparePair([versions[index],versions[other]].sort((a,b)=>b.i-a.i));
+  };
+  const cell=(label,value,extra='')=>\`<div class="hv-cell"><small>\${label}\${extra?'<span>'+esc(extra)+'</span>':''}</small><div>\${esc(value??'Neuloženo')}</div></div>\`;
+  function showArea(i){
+   if(i===area)return;
+   area=i;render();at('.pi-rail .active').focus({preventScroll:true});
+  }
+  const head=(text,i)=>\`<button class="hv-link" data-area="\${i}">\${text}\${chev}</button>\`;
+  const card=(s,cl='')=>\`<section class="hv-card \${cl}">\${s}</section>\`;
+  const missing=text=>\`<div class="hv-missing">\${clock}<strong>V této analýze nebylo uloženo</strong><p>\${text}</p></div>\`;
+  function render(){
+   const v=versions[index],r=v.r,snap=r.snapshot,n=v.hits;
+   const val=x=>Number.isFinite(x)?x:'—';
+   const countState=(x,label)=>[x?'bad':x===0?'ok':'none',x||0,label+' · '+val(x)];
+   const states=snap?.states||names.map((name,i)=>i===2?countState(r[9],'Odkazy s problémem'):i===4?countState(r[10],'Obrázky bez altu'):['none',0,[0,1].includes(i)?'Uložený souhrn':'V této analýze nebylo uloženo']);
+   const railTop=at('.pi-rail')?.scrollTop||0;
+   at('.pi-rail')?.remove();
+   layout.insertAdjacentHTML('afterbegin',sideNav(area<0?'Přehled':names[area],states));
+   at('.pi-rail').scrollTop=railTop;
+   at('.pi-rail').querySelectorAll('button').forEach((btn,i)=>{
+    btn.removeAttribute('onclick');btn.onclick=()=>showArea(i-1);
+   });
+   at('h1').textContent=area<0?'Přehled analýzy':names[area];
+   const status=r.partial?'Částečná analýza':snap?'Ukázková analýza':'Uložený souhrn';
+   at('.pi-title p').textContent=status+' · Pouze pro čtení';
+   at('.hv-switch>span').textContent='Verze '+(versions.length-index)+' z '+versions.length;
+   prev.disabled=index===versions.length-1;next.disabled=index===0;
+   trigger.title=stamp(v);
+   trigger.setAttribute('aria-description',hitsLabel(n));
+   compare.dataset.axTip=versions.length===1?'Pro tuto URL je uložená jen jedna analýza.':'Porovnat s kontrolou '+stamp(versions[index+1]||versions[index-1]);
+   const len=t=>t&&t!=='—'?Array.from(t).length+' znaků':'';
+   const meta=cell('Title',r[6],len(r[6]))+cell('Description',r[7],len(r[7]));
+   const h1=cell('Hlavní nadpis · H1',r[8]);
+   const stats=[['Nadpisy',r[3],1],['Odkazy a CTA',r[4],2],['Obrázky',r[5],4]];
+   const problems=states.map(([tone,k,tip],i)=>{
+    if(!k&&i!==2&&i!==4)return '';
+    const name=({0:'Délka metadat',2:'Odkazy s problémem',3:'Neshody v cenách',4:'Obrázky bez altu'})[i]||names[i];
+    return \`<button class="hv-row" data-area="\${i}"><i data-tone="\${tone}"></i>\${name}<b>\${tone==='none'?'—':k}</b>\${chev}</button>\`;
+   }).join('');
+   const label=area<0?'Přehled analýzy':names[area];
+   let html='';
+   if(area<0){
+    html=\`<div class="hv-counts">\${stats.map(([name,total,i])=>\`<button data-area="\${i}"><span>\${name}</span><b>\${val(total)}</b>\${chev}</button>\`).join('')}</div>
+    <div class="hv-grid">
+     \${card(head('Metadata',0)+meta+(snap?head('Nadpisy',1)+h1:''))}
+     <div>\${card(\`<div class="hv-total"><strong>Nálezy</strong><b data-tone="\${n==null?'none':n?'bad':'ok'}">\${val(n)}</b></div>\`+problems+
+     \`<p class="hv-note">\${snap?'Nálezy zachycené při této kontrole.':'Souhrn obsahuje pouze počty u odkazů a obrázků.'}</p>\`)}\${snap?'':card(head('Nadpisy',1)+h1)}</div>
+    </div>\`;
+   }else if(area===0)html=card(meta);
+   else if(area===1)html=snap?card(snap.headings.map(h=>cell('H'+h.level,h.text,h.hidden?'Skrytý':'')).join('')):card(h1)+missing('V historii je jen hlavní nadpis a celkový počet nadpisů ('+val(r[3])+').');
+   else if(area===2||area===4){
+    const links=area===2,total=r[links?4:5],bad=r[links?9:10];
+    html=card(cell(links?'Odkazy s problémem':'Obrázky bez altu',val(bad)+' z '+val(total)));
+    if(!snap)html+=missing(links?'U této verze nejsou uložené cílové adresy jednotlivých odkazů.':'U této verze nejsou uložené názvy ani popisy jednotlivých obrázků.');
+    else html+=card(links?snap.links.map(x=>cell(esc(x.name),x.raw??'Akce na stránce',x.local||x.type)).join(''):snap.images.map(x=>cell(esc(x[0]),x[5]??'Chybí atribut alt',x[2]+' × '+x[3])).join(''));
+   }else if(!snap)html=missing('Tato verze obsahuje jen souhrn. Nový sken vytvoří samostatný záznam.');
+   else if(area===3)html=card(snap.prices.map(p=>cell(esc(p.name),p.price+' Kč',p.note)).join(''));
+   else if(area===5)html=snap.screens.map(s=>s.src?card(\`<strong>\${esc(s.label)} · \${s.w} × \${s.h} px</strong><div class="hv-shot" tabindex="0" style="max-width:\${s.w}px;aspect-ratio:\${s.w}/\${s.h}"><img src="\${esc(s.src)}" alt="\${esc(s.label)}"></div>\`):missing(esc(s.label))).join('');
+   else html=card(cell('og:title',r[6])+cell('og:description',r[7])+cell('og:url',snap.og.ogUrl));
+   body.innerHTML=html;body.scrollTop=0;body.setAttribute('aria-label',label);
+   msg.textContent=label+' · '+stamp(v)+' · '+hitsLabel(n);
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!parent.document.querySelector('.shell.still')){
+    body.getAnimations().forEach(a=>a.cancel());
+    body.animate([{opacity:.55,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:185,easing:'ease-out'});
+   }
+  }
+  body.onclick=e=>{const btn=e.target.closest('button[data-area]');if(btn)showArea(Number(btn.dataset.area))};
+  render();at('h1').focus({preventScroll:true});
  }
  panel.onkeydown=ev=>{if(dialog.open)return;if(ev.key==='Escape'){if(ev.target===input&&input.value)return;ev.stopPropagation();if(detail.hidden)close();else detail.querySelector('.ar-back').click()}};
  filter();
@@ -19304,7 +19537,7 @@ function piMark([tone,count]){
  return \`<span aria-hidden="true" class="pi-mark" data-tone="\${tone}" data-count="\${count||''}"></span>\`;
 }
 function piUpdateMarks(){
- const rail=app.querySelector('.pi-rail');
+ const rail=app.querySelector(':scope > .layout > .pi-rail');
  if(!rail)return;
  const states=piStates(axoDashboard.currentReport());
  rail.querySelectorAll('[data-pi-area]').forEach((el,i)=>{
@@ -19360,7 +19593,7 @@ function inspectorHeader(title){
  </div>\`;
 }
 function piRefreshHeader(report){
- const rail=app.querySelector('.pi-rail');
+ const rail=app.querySelector(':scope > .layout > .pi-rail');
  if(!rail)return;
  const head=rail.parentElement.querySelector('.pi-head');
  if(!head)return;
@@ -19372,8 +19605,8 @@ function piRefreshHeader(report){
  btn.dataset.axTip=report.refreshError?'Zkusit obnovit analýzu znovu':'Obnovit analýzu';
  piUpdateMarks();
 }
-function sideNav(n){
- const report=axoDashboard.currentReport(),states=piStates(report);
+function sideNav(n,stored){
+ const report=stored?{full:true}:axoDashboard.currentReport(),states=stored||piStates(report);
  return \`<aside class="pi-rail" aria-label="Page Inspector" onkeydown="piNavigate(event)"><h3>Page Inspector</h3><button class="\${n==='Přehled'?'active':''}" aria-current="\${n==='Přehled'?'page':'false'}" onclick="piOpen(this,'Přehled')"><svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> <span>Přehled</span></button><label>OBLASTI ANALÝZY</label>\${names.map((x,i)=>\`<button data-pi-area="\${i}" class="\${n===x?'active':''}" aria-current="\${n===x?'page':'false'}" aria-disabled="\${!report?.full}" aria-description="\${axoLinks.escape(states[i][2])}" data-ax-tip="\${axoLinks.escape(states[i][2])}" onclick="piOpen(this,'\${x}')">\${['<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6M8 13h8m-8 4h8"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12M6 20V4m12 16V4"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17H3a1 1 0 0 1-1-1V5q0-1 1-1h16q1 0 1 1v2M9 17v4M5 21h7"/><rect x="15" y="10" width="7" height="12" rx="1.5"/></svg>', '<svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>'][i]} <span>\${x}</span>\${piMark(states[i])}</button>\`).join('')}</aside>\`}
 function summaryHeadings(){ const rows=[],stack=[];
  function add(level,text,hidden=false,area='Hlavní obsah'){
@@ -22152,6 +22385,13 @@ const axoDashboard=(()=>{
   const row=[report.name,'',report.time,...counts,report.title,report.description,r?.[8]||'—',...problems]
   Object.assign(row,{path:u.pathname.replace(/\\/$/,''),query:u.search,partial:!report.full})
   if(states){
+   // Only data available at scan time may appear in an archived result.
+   row.snapshot=structuredClone({
+    states,headings:summaryHeadings().map(({level,text,hidden})=>({level,text,hidden})),
+    links:report.links.map(({name,raw,area,local,type})=>({name,raw,area,local,type})),
+    prices:report.prices,images:imData,og:ogPageSnapshot,
+    screens:profiles.map(([label,w,h],i)=>({label,w,h,src:report.views.images[i]?.src}))
+   })
    row.total=states.reduce((total,s)=>total+s[1],0)
    row.tip=states.map((s,i)=>s[1]?names[i]+': '+s[1]:'').filter(Boolean).join(' · ')||'Bez zjištěných problémů'
   }
@@ -22336,9 +22576,10 @@ function backToBoard(){
  client?.home()
 }
 async function openSection(target){
- if(target==='archive'){
+ if(target==='archive'||target==='archive-oneplay'){
   intro()
-  return openArchive(app.querySelector('.pi-controls .pi-all'))
+  const index=target==='archive'?-1:historyRows.findIndex(r=>piPath(r)==='/osobni/oneplay'&&!r.query)
+  return openArchive(app.querySelector('.pi-controls .pi-all'),index)
  }
  if(!currentReport()){
   intro()
@@ -22458,6 +22699,14 @@ window.axoModules={park,restore,blank,connect,selectPage,openModule,openMini,lea
   home,
   currentAddress:currentUrl,
   currentReport,inspectPage,paintInspection,refreshReport,tryState,pickPage:()=>client.pickPage(),
+  archiveScan(target){
+   if(inspection.phase==='busy'||currentReport()?.refreshing||!sampleFor(target.url))return false
+   selectPage(target)
+   intro(true)
+   inspection={phase:'idle',url:currentUrl()}
+   inspectPage(app.querySelector('.p2-main'),{again:true})
+   return true
+  },
   showPdfSource(){
    const previous=active,source=pages.find(page=>page[1]==='https://www.o2.cz/osobni/ceniky-a-dokumenty')
    choose(source)
@@ -23047,7 +23296,7 @@ document.body.append(document.getElementById("axo-controls"));
  },true);
 })();
 <\/script></html>
-`,vo=["convert","qr","pdf","screen","edit","scan","search","desk","history","settings"],cm=["count","clean","timer","alerts","glossary"],Ob=new Map([["#historie-analyz",["scan","archive"]],["#sken",["scan"]],["#pruzkumnik",["search"]],["#screenshot",["screen"]],["#editor",["edit"]],["#pdf",["pdf"]],["#qr",["qr"]],["#konvertor",["convert"]],["#prehled",["scan","Přehled"]],["#nahledy",["scan","Responzivní náhledy"]],["#ceny",["scan","Ceny a nabídky"]],["#obrazky",["scan","Obrázky"]],["#nadpisy",["scan","Nadpisy"]],["#odkazy",["scan","Odkazy a CTA"]],["#metadata",["scan","Metadata"]],["#og-social",["scan","OG Social"]]]);var Rb=rm();/* D5.2 · Z nástrojů se vracíme do výchozího modulu i po přepnutí mezi nástroji. */
+`,vo=["convert","qr","pdf","screen","edit","scan","search","desk","history","settings"],cm=["count","clean","timer","alerts","glossary"],Ob=new Map([["#historie-oneplay",["scan","archive-oneplay"]],["#historie-analyz",["scan","archive"]],["#sken",["scan"]],["#pruzkumnik",["search"]],["#screenshot",["screen"]],["#editor",["edit"]],["#pdf",["pdf"]],["#qr",["qr"]],["#konvertor",["convert"]],["#prehled",["scan","Přehled"]],["#nahledy",["scan","Responzivní náhledy"]],["#ceny",["scan","Ceny a nabídky"]],["#obrazky",["scan","Obrázky"]],["#nadpisy",["scan","Nadpisy"]],["#odkazy",["scan","Odkazy a CTA"]],["#metadata",["scan","Metadata"]],["#og-social",["scan","OG Social"]]]);var Rb=rm();/* D5.2 · Z nástrojů se vracíme do výchozího modulu i po přepnutí mezi nástroji. */
 const axFull=new Set(["convert","qr","pdf","screen","edit","history","settings"]);
 const axSystem=id=>id==="history"||id==="settings";
 const axMini=id=>id==="count"||id==="clean"||id==="timer";
