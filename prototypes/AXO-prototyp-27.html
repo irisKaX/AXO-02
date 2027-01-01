@@ -3142,6 +3142,114 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 .m4-result .m4-source small{overflow-wrap:anywhere}
 #app .pi4 .m4-grid .m4-field .m4-value textarea{min-width:0}
 </style>
+<style id="pi54">
+:is(#app .pi5 #ht-options [role=switch]) i{
+ position:relative;display:block;width:48px;height:28px;flex:none;border-radius:20px;
+ background:#777582;transition:background-color .2s
+}
+:is(#app .pi5 #ht-options [role=switch]) i::before{
+ content:"";position:absolute;inset:3px 23px 3px 3px;width:auto;height:auto;transform:none;
+ background:white;border-radius:11px;transition:left .24s cubic-bezier(.2,.82,.32,1),right .24s cubic-bezier(.32,.5,.32,1)
+}
+:is(#app .pi5 #ht-options [role=switch]):hover i{background:#555161}
+:is(#app .pi5 #ht-options [role=switch])[aria-checked=true] i{background:var(--ax-blue)}
+:is(#app .pi5 #ht-options [role=switch])[aria-checked=true]:hover i{background:#003bd6}
+:is(#app .pi5 #ht-options [role=switch])[aria-checked=true] i::before{left:23px;right:3px;transform:none;transition-timing-function:cubic-bezier(.32,.5,.32,1),cubic-bezier(.2,.82,.32,1)}
+:is(#app .pi5 #ht-options [role=switch]):focus-visible{outline:none}
+:is(#app .pi5 #ht-options [role=switch]):focus-visible i{outline:3px solid var(--ax-brand);outline-offset:3px}
+/* PI5.4 • Hledání, podmínky, společné výskyty */
+#app .layout.pi5 #ht-list .ht-node[aria-selected=true]>.ht-row [data-branch]:hover{color:#0050ff;background:#fff}
+#app .pi5 .ht-row [data-branch]{transition:color .14s,background .14s;cursor:pointer}
+#app .layout.ov.pi5 .ht-bar{display:flex;flex-wrap:nowrap;gap:10px}
+#app .layout.ov.pi5 .ht-bar .lk-search{flex:1 1 0;min-width:0;padding:0 6px 0 12px}
+#app .layout.ov.pi5 .ht-bar .lk-search input{font-size:clamp(13px,1.52cqw,15px)}
+#app .layout.ov.pi5 .ht-bar .ht-toggle{flex:0 0 auto;min-width:0}
+#app .layout.ov.pi5 .ht-bar .ht-toggle button{padding:0 clamp(8px,2.4cqw,36px);font-size:clamp(13px,1.48cqw,15px)}
+#app .layout.ov.pi5 .ht-bar .hf-miss:not(:focus-within){border-color:#ff6200}
+#app .pi5 .ht-bar #ht-filters{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;font-weight:650;font-size:14px;min-width:116px;flex:none}
+#app .pi5 #ht-filters svg{width:18px;height:18px}
+#app .pi5 #ht-filters.hf-on{border-color:#0050ff;color:#0050ff}
+#app .pi5 #ht-filters[aria-expanded=true]{border-color:#6d29d9;color:#6d29d9;box-shadow:inset 0 0 0 1px #6d29d9,0 0 0 4px #6d29d91a}
+#app .pi5 #ht-filters b{font-size:12px;background:#0050ff;color:white;min-width:22px;border-radius:6px;line-height:22px}
+#app .pi5 #ht-issues:not([hidden]){display:flex;align-items:center;gap:5px;border:0;border-radius:10px;background:#ff6200;color:#101310;font-weight:700;min-height:44px;padding:0 12px}
+#app .pi5 #ht-issues[aria-pressed=true]{box-shadow:inset 0 0 0 2px #161617}
+#app .pi5 #ht-options{position:fixed;inset:auto;margin:0;width:min(302px,92vw);padding:10px;border:1px solid #dedee5;border-radius:16px;background:white;color:#161617;box-shadow:0 3px 8px #1616170c,0 12px 36px #16161724;overflow:auto;overscroll-behavior:contain;font:500 14px/1.35 AxInter,sans-serif}
+#app .pi5 #ht-options:popover-open{animation:ax-in .16s var(--ax-ease)}
+#app .pi5 .hf-top{display:flex;align-items:center;justify-content:space-between;font-size:16px;padding:0 2px 6px 10px}
+#app .pi5 .hf-top button{--ax-box:30px}
+#app .pi5 .hf-choices{border-block:1px solid var(--rule);padding:6px 0;margin-bottom:5px}
+#app .pi5 #ht-options :is([data-vis],[role=switch]){width:100%;display:flex;align-items:center;background:white;color:inherit;padding:6px 10px;border-radius:9px;min-height:37px;gap:12px;border:0;font:inherit;transition:background .15s,color .15s;cursor:pointer}
+#app .pi5 #ht-options :is([data-vis],[role=switch]) span{margin-right:auto}
+#app .pi5 #ht-options b{font-weight:600;font-variant-numeric:tabular-nums}
+#app .pi5 #ht-options [data-vis]:after{content:'';margin:0 5px;width:7px;height:13px;border:solid transparent;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#app .pi5 #ht-options [data-vis][aria-pressed=true]{color:#0050ff;font-weight:700}
+#app .pi5 #ht-options [data-vis][aria-pressed=true]:after{border-color:currentColor}
+#app .pi5 #ht-options [data-vis]:hover{background:#6d29d9;color:white}
+#app .pi5 #ht-options [data-vis]:focus-visible{outline:2px solid #6d29d9;outline-offset:-2px}
+#app .pi5 #ht-options [role=switch]{font-weight:600}
+#app .pi5 #ht-options [role=switch]:hover{background:#f5f5f6}
+#app .pi5 #ht-options [role=switch] b{color:#585568;font-size:13px}
+#app .pi5 #ht-chips{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+#app .pi5 .hf-chip{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 4px 0 10px;background:white;color:#585568;box-shadow:inset 0 0 0 1px #d6d6db;border-radius:9px;font-size:13px}
+#app .pi5 .hf-chip>span{white-space:nowrap;max-width:clamp(150px,21cqw,250px);overflow:hidden;text-overflow:ellipsis}
+#app .pi5 .hf-chip b{color:#0050ff;font-weight:650}
+#app .pi5 .hf-chip button{--ax-box:24px;--ax-round:7px;--ax-glyph:15px}
+#app .pi5 #ht-total{flex:none}
+#app .pi5 #ht-list mark{background:#faa307;color:#161617;border-radius:3px;padding:0 1px;font-weight:700}
+#app .pi5 #ht-list .ht-node .ht-eye{gap:4px;width:auto;white-space:nowrap}
+#app .pi5 #ht-list .ht-eye small{font-size:12px;font-weight:500;letter-spacing:0}
+#app .pi5 #ht-list .hf-context>.ht-row{min-height:32px}
+#app .pi5 #ht-list .hf-context>.ht-row .ht-title{font-size:13px;font-weight:500;color:#686875}
+#app .pi5 #ht-list .hf-context:not([aria-selected=true])>.ht-row .ht-pill{background:#f2f2f4;color:#585568;border-color:transparent}
+#app .pi5 #ht-list .hf-context>.ht-row .ht-name{padding-block:1px}
+#app .pi5 #ht-list .hf-context>.ht-row .ht-length{display:none}
+#app .pi5 #ht-list .hf-context[aria-selected=true]>.ht-row .ht-title{color:white}
+#app .pi5 #ht-list .hf-context>.ht-row:not(:hover,:focus-within) .lk-acts{opacity:0}
+#app .pi5 .hf-set{border-bottom:1px solid var(--rule)}
+#app .pi5 .hf-open{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:9px;background:white;text-align:left;min-height:48px;color:var(--ink);font:650 15px/1.4 AxInter,sans-serif}
+#app .pi5 .hf-open:hover{background:#f5f5f6}
+#app .pi5 .hf-open:focus-visible{outline:2px solid #6d29d9;outline-offset:-2px}
+#app .pi5 .hf-open svg{width:18px;flex:none;color:#585568;transition:transform .2s}
+#app .pi5 .hf-open[aria-expanded=true] svg{transform:rotate(90deg)}
+#app .pi5 .hf-open b{font-size:13px;color:#0050ff;white-space:nowrap}
+#app .pi5 .hf-counts{display:flex;align-items:center;margin-left:auto;white-space:nowrap;color:#585568;font:500 13px AxInter,sans-serif}
+#app .pi5 .hf-counts span+span{margin-left:10px;padding-left:10px;border-left:1px solid #cfcfd6}
+#app .pi5 .hf-entry{gap:10px;padding:9px 10px;border-color:#e7e7ea}
+#app .pi5 .hf-set .hf-entry{margin-left:17px;border-left:1px solid var(--rule);border-bottom:0;padding-left:14px}
+#app .pi5 .hf-item{flex:1;min-width:0;display:grid;gap:4px;color:#161617;font:600 14px/1.4 AxInter,sans-serif}
+#app .pi5 .hf-item small{font:400 13px/1.4 AxInter,sans-serif;color:#585568;overflow-wrap:anywhere}
+#app .pi5 .hf-state{display:flex;align-items:center;gap:7px;color:#585568;font-size:13px}
+#app .pi5 .hf-state svg{height:16px;width:16px}
+#app .pi5 .hf-empty{display:grid;place-items:center;align-content:center;gap:7px;min-height:100%;padding:12px;color:#585568;font:400 14px/1.35 AxInter,sans-serif;text-align:center}
+#app .pi5 .hf-empty strong{font-size:17px;color:#161617}
+#app .pi5 .hf-again{background:white;border:0;border-radius:6px;font-weight:650;color:#6d29d9;padding:5px 10px}
+#app .pi5 .hf-again:hover{text-decoration:underline;text-underline-offset:3px}
+@container(max-width:760px){
+ #app .layout.ov.pi5 .ht-bar{gap:6px}
+ #app .layout.ov.pi5 .ht-bar .ht-toggle button{padding-inline:6px}
+ #app .pi5 .ht-bar #ht-filters{min-width:95px;padding:0 9px}
+ #app .pi5 #ht-list .ht-eye small{display:none}
+ #app .pi5 .hf-open{flex-wrap:wrap}
+}
+@container(max-width:570px){
+ #app .layout.ov.pi5 .ht-bar{flex-wrap:wrap}
+ #app .layout.ov.pi5 .ht-bar .lk-search{flex-basis:100%}
+ #app .pi5 .ht-summary{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+ #app .pi5 #ht-options:popover-open{animation:none}
+ #app .pi5 #ht-options i,#app .pi5 #ht-options i:before,#app .pi5 .hf-open svg{transition:none}
+}
+#app .pi5 .hf-entry .ht-pill{font:700 12px/1.15 AxInter,sans-serif;padding:4px 7px}
+#app .pi5 .hf-state{min-width:85px}
+#app .pi5 .hf-entry .ht-index{font:500 12px/1.3 AxInter,sans-serif;text-align:center}
+@container(min-width:570px){
+ #app .pi5 .ht-summary:has(#ht-chips:not([hidden])){flex-wrap:nowrap}
+ #app .pi5 .ht-summary:has(#ht-chips:not([hidden])) #ht-total{max-width:29%;flex:0 0 auto}
+}
+#app .pi5 .ht-summary #ht-chips{min-width:0;max-width:100%;margin-left:auto}
+#app .pi5 #ht-options [role=switch]:disabled{opacity:.55}
+</style>
 <style id="pi53">
 /* PI5.3 • Strom a volba hloubky */
 #app .pi5 .ht-summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 0;color:#585568;flex:none}
@@ -21978,7 +22086,7 @@ function piHeadingSummary(app,rows,hiddenIcon,glyph,copy,details){
  };
 }
 // PI5.3 • Katalog 42. Sbalení mění viditelnost větve, nevytváří znovu řádky.
-function piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act,get}){
+function piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act,get,highlight}){
  const bar=get('depth'),total=get('total'),toggle=get('fold');
  const levels=[...bar.querySelectorAll('button[data-depth]')];
  const nodes=new Map();
@@ -22027,6 +22135,7 @@ function piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act,get}){
   toggle.dataset.axTip=label;
   toggle.dataset.collapse=String(collapse);
   toggle.querySelector('path').setAttribute('d',collapse?'M7 4l5 5 5-5M7 20l5-5 5 5':'M7 9l5-5 5 5M7 15l5 5 5-5');
+  if(filteredView)return;
   const count=visible().length;
   total.textContent=(count===amount?hvPlural(count,'nadpis','nadpisy','nadpisů'):'Zobrazeno '+count+' z '+amount+' nadpisů')+' '+subject;
  }
@@ -22057,7 +22166,10 @@ function piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act,get}){
   if(b)setDepth(+b.dataset.depth);
  };
  toggle.onclick=()=>setDepth(toggle.dataset.collapse==='true'?2:0);
- function render(items,all,scope,filtering){
+ function render(hits,all,scope,filtering,needle){
+  const found=new Set(hits);
+  const path=new Set(hits.flatMap(r=>r.parents));
+  const items=filtering?all.filter(r=>found.has(r)||path.has(r)):hits;
   filteredView=filtering;
   amount=all.length;
   subject=scope?'na celé stránce':'v hlavním obsahu';
@@ -22073,17 +22185,18 @@ function piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act,get}){
   const build=(n,i)=>{
    const {r,size,children}=n;
    n.open=!!size&&(filtering||(manual.get(r.id)??(!depth||r.level<depth)));
-   const title='H'+r.level+' '+r.text;
+   const context=!found.has(r);
+   const title=(context?'Nadřazený nadpis, ':'')+'H'+r.level+' '+r.text;
    const note=hvPlural(size,'vnořený nadpis','vnořené nadpisy','vnořených nadpisů');
    const accessible=title+(r.hidden?', skrytý':'')+(size?', '+note:'')+(r.area==='Hlavní obsah'?'':', '+r.area);
-   return \`<div class="ht-node" role="treeitem" tabindex="-1" aria-selected="false" aria-label="\${esc(accessible)}" \${size?'aria-expanded="'+n.open+'"':''} style="--depth:\${i}">
+   return \`<div class="ht-node\${context?' hf-context':''}" role="treeitem" tabindex="-1" aria-selected="false" aria-label="\${esc(accessible)}" \${size?'aria-expanded="'+n.open+'"':''} style="--depth:\${i}">
     <div class="ht-row ht-l\${r.level}\${r.hidden?' ht-hidden':''}" data-id="\${r.id}">
      <span class="ht-index">\${num(r)}</span>
      <span class="ht-name">
       <span class="ht-elbow" \${size?'data-branch data-ax-tip="'+(n.open?'Sbalit':'Rozbalit')+' větev"':''}>\${size?icon('chevron-right'):''}</span>
-      <span class="ht-pill">H\${r.level}</span><span class="ht-title">\${esc(r.text)}</span>
-      \${size?\`<span class="ht-count" data-branch data-ax-tip="\${note}">\${size}</span>\`:''}
-      \${r.hidden?'<span class="ht-eye" data-ax-tip="Skrytý nadpis">'+hiddenIcon+'</span>':''}
+      <span class="ht-pill">H\${r.level}</span><span class="ht-title">\${highlight(r.text,context?'':needle)}</span>
+      \${size&&!filtering?\`<span class="ht-count" data-branch data-ax-tip="\${note}">\${size}</span>\`:''}
+      \${r.hidden?'<span class="ht-eye" data-ax-tip="Skrytý nadpis">'+hiddenIcon+'<small>Skrytý</small></span>':''}
       \${r.area!=='Hlavní obsah'&&r.level===2?'<small class="ht-area">'+esc(r.area)+'</small>':''}
      </span>
      <span class="ht-length">\${Array.from(r.text).length} zn.</span>
@@ -22103,7 +22216,7 @@ function piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act,get}){
   const flat=filtering||!items.length;
   bar.hidden=flat;
   toggle.hidden=flat;
-  if(flat)total.textContent='Zobrazeno '+items.length+' z '+amount+' nadpisů '+subject;
+  if(flat)total.textContent='Nalezeno '+hits.length+' z '+amount+' nadpisů';
   else sync();
   list.scrollTop=0;
  }
@@ -22141,9 +22254,22 @@ function piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act,get}){
   e.preventDefault();
   pick(move);
  }
- return {render,click,keys};
+ return {render,click,keys,first(){pick([...nodes.values()].find(n=>!n.el.classList.contains('hf-context')))}};
 }
 function headingPreview(saved){
+// PI5.4 • Katalog 46, 51 a 71. Filtry ovlivní výsledek, ne stav celé stránky.
+ const visibility=['Všechny','Viditelné','Skryté'];
+ const liveFilters=()=>\`<button id="ht-filters" class="lk-btn" popovertarget="ht-options" aria-controls="ht-options" aria-haspopup="dialog" aria-expanded="false">\${icon('sliders-horizontal')}Filtry<b hidden></b></button>
+ <div id="ht-options" popover="auto" role="dialog" aria-labelledby="ht-options-title">
+   <div class="hf-top"><strong id="ht-options-title">Filtry nadpisů</strong><button data-ax="icon" aria-label="Zavřít filtry" popovertarget="ht-options" popovertargetaction="hide">\${icon('x')}</button></div>
+   <div class="hf-choices" role="group" aria-label="Viditelnost">
+    \${visibility.map((v,i)=>\`<button data-vis="\${i}" aria-pressed="false"><span>\${v}</span><b></b></button>\`).join('')}
+   </div>
+   <button id="ht-repeat" role="switch" aria-checked="false"><span>Jen opakované</span><b></b><i></i></button>
+   <button id="ht-group" role="switch" aria-checked="false"><span>Seskupit shodné</span><i></i></button>
+ </div>
+ <button id="ht-issues" hidden></button>\`;
+
  const app=saved?saved.host:piApp,section='Nadpisy';
  if(!saved)piSection(section);
  const {icon,escape:esc}=axoLinks;
@@ -22157,12 +22283,12 @@ function headingPreview(saved){
  \${inspectorHeader('Nadpisy',saved)}
  \${saved?'<div class="im-stats" id="ht-stats"></div>':'<div class="p5-summary"></div>'}
  <div class="ht-bar"><div class="lk-search">\${icon('search')}<input id="ht-q" placeholder="Hledat nadpis…" aria-label="Hledat nadpis" autocomplete="off"><button id="ht-clear" class="lk-btn" title="Vymazat hledání" hidden>\${icon('x')}</button></div>
- \${toggle('vis',['Všechny','Viditelné','Skryté'])}\${toggle('scope',['Obsah stránky','Celá stránka'])}
- <button class="lk-btn" id="ht-group">\${icon('layers')}Seskupit shodné</button>
+ \${saved?toggle('vis',['Všechny','Viditelné','Skryté']):''}\${toggle('scope',['Obsah stránky','Celá stránka'])}
+ \${saved?\`<button class="lk-btn" id="ht-group">\${icon('layers')}Seskupit shodné</button>\`:liveFilters()}
  <button class="lk-btn" id="ht-reset" aria-label="Reset filtrů" title="Reset filtrů">\${icon('rotate-ccw')}</button>
  \${saved?'<button class="lk-btn" id="ht-fold"></button>':''}</div>
  <div class="ht-summary"><span id="ht-total" aria-live="polite"></span>
- \${saved?'':\`<div id="ht-depth"><span>Hloubka</span><div class="ht-toggle" role="group" aria-label="Hloubka stromu">
+ \${saved?'':\`<div id="ht-chips" role="group" aria-label="Aktivní filtry" hidden></div><div id="ht-depth"><span>Hloubka</span><div class="ht-toggle" role="group" aria-label="Hloubka stromu">
  \${[2,3,4,0].map(d=>'<button data-depth="'+d+'" aria-pressed="false">'+(d?'Do H'+d:'Vše')+'</button>').join('')}
  </div></div><button id="ht-fold" data-ax="icon" aria-label="Rozbalit vše">\${glyph('M7 9l5-5 5 5M7 15l5 5 5-5')}</button>\`}</div>
  <div id="ht-list" role="region" aria-label="Seznam nadpisů" tabindex="0"></div>
@@ -22173,9 +22299,177 @@ function headingPreview(saved){
  const setPressed=(k,v)=>app.querySelectorAll('[data-'+k+']').forEach(b=>b.setAttribute('aria-pressed',+b.dataset[k]===v));
  const stats=saved?get('stats'):app.querySelector('.p5-summary');
  const updateSummary=saved?null:piHeadingSummary(app,rows,hiddenIcon,glyph,copy,details);
+ let repeated=false,issuesOnly=false,priorPosition=null;
+ const panel=get('options'),trigger=get('filters'),chips=get('chips');
+ const keyOf=r=>r.level+'|'+r.text.trim().normalize('NFC').replace(/\\s+/gu,' ');
+ const normalized=s=>fold(s).replace(/\\s+/gu,' ');
+ const {gaps,h1}=piHeadingCheck(rows);
+ const problems=new Set([...gaps,...h1.filter(r=>h1.length>1||r.hidden)]);
+ function highlight(text,query){
+  if(!query)return esc(text);
+  // Zachování původního textu i u kombinované diakritiky a nezlomitelných mezer.
+  const indexes=[];
+  let plain='',at=0;
+  for(const char of text){
+   const part=/\\s/u.test(char)?(plain.endsWith(' ')?'':' '):fold(char);
+   for(let i=0;i<part.length;i++)indexes.push(at);
+   plain+=part;at+=char.length;
+  }
+  indexes.push(at);
+  let html='',start=0,from=0,next;
+  while((next=plain.indexOf(query,from))!==-1){
+   from=next+query.length;
+   html+=esc(text.slice(start,indexes[next]))+'<mark>'+esc(text.slice(indexes[next],indexes[from]))+'</mark>';
+   start=indexes[from];
+  }
+  return html+esc(text.slice(start));
+ }
+ function activeFilters(){
+  const applied=[];
+  if(q.value.trim())applied.push(['Hledání',q.value.trim(),()=>q.value='']);
+  if(level)applied.push(['Úroveň','H'+level,()=>level=0]);
+  if(vis)applied.push(['Viditelnost',visibility[vis],()=>vis=0]);
+  if(repeated)applied.push(['','Jen opakované',()=>repeated=false]);
+  if(grouped)applied.push(['','Seskupit shodné',()=>grouped=false]);
+  if(issuesOnly)applied.push(['','Jen nálezy',()=>issuesOnly=false]);
+  chips.hidden=!applied.length;
+  chips.innerHTML=applied.map(([name,value],i)=>\`<span class="hf-chip"><span>\${name?name+': ':''}<b>\${esc(value)}</b></span><button data-chip="\${i}" aria-label="Odebrat filtr \${esc(name+' '+value)}">\${icon('x')}</button></span>\`).join('');
+  chips.onclick=e=>{
+   const button=e.target.closest('[data-chip]');
+   if(!button)return;
+   const i=+button.dataset.chip;
+   applied[i][2]();refresh();
+   (chips.querySelectorAll('button')[i]||chips.querySelector('button')||q).focus({preventScroll:true});
+  };
+  const n=Number(!!vis)+Number(repeated)+Number(grouped);
+  trigger.querySelector('b').hidden=!n;
+  trigger.querySelector('b').textContent=n||'';
+  trigger.setAttribute('aria-label',n?'Filtry, aktivní '+n:'Filtry');
+  trigger.classList.toggle('hf-on',n>0);
+ }
+ function runFilters(all,needle){
+  const frequency=new Map();
+  for(const row of all)frequency.set(keyOf(row),(frequency.get(keyOf(row))||0)+1);
+  const duplicate=r=>frequency.get(keyOf(r))>1;
+  const byLevel=r=>!level||level===r.level;
+  const byVis=(r,i=vis)=>!i||r.hidden===(i===2);
+  const base=all.filter(r=>normalized(r.text).includes(needle)&&(!issuesOnly||problems.has(r)));
+  const pool=base.filter(r=>!repeated||duplicate(r));
+  panel.querySelectorAll('[data-vis]').forEach(b=>{
+   b.querySelector('b').textContent=pool.filter(r=>byLevel(r)&&byVis(r,+b.dataset.vis)).length;
+  });
+  get('repeat').querySelector('b').textContent=base.filter(r=>byLevel(r)&&byVis(r)&&duplicate(r)).length;
+  get('repeat').setAttribute('aria-checked',String(repeated));
+  get('group').setAttribute('aria-checked',String(grouped));
+  const issueBtn=get('issues');
+  issueBtn.hidden=!problems.size;
+  if(problems.size){
+   issueBtn.innerHTML=icon('triangle-alert')+problems.size;
+   issueBtn.setAttribute('aria-pressed',String(issuesOnly));
+   issueBtn.dataset.axTip='Pouze nadpisy s nálezem';
+   issueBtn.setAttribute('aria-label','Pouze nadpisy s nálezem, '+problems.size);
+  }
+  activeFilters();
+  return pool.filter(r=>byVis(r));
+ }
+ function renderGroups(found,needle){
+  get('depth').hidden=get('fold').hidden=true;
+  list.tabIndex=0;
+  const buckets=new Map();
+  for(const row of found){
+   const key=keyOf(row);
+   if(!buckets.has(key))buckets.set(key,[]);
+   buckets.get(key).push(row);
+  }
+  const sets=[...buckets.values()].sort((a,b)=>b.length-a.length);
+  const occurrences=n=>hvPlural(n,'výskyt','výskyty','výskytů');
+  const multi=sets.filter(set=>set.length>1).length;
+  const groupedCount=hvPlural(multi,'skupina','skupiny','skupin');
+  get('total').textContent=!found.length?'Žádná shoda':!multi?occurrences(found.length):multi===sets.length?groupedCount+' ('+occurrences(found.length)+')':occurrences(found.length)+', '+groupedCount;
+  const single=r=>{
+   const path=[r.area,...r.parents.map(p=>'H'+p.level+' '+p.text)].map(x=>esc(x)).join(' › ');
+   return \`<div class="ht-row ht-l\${r.level} hf-entry" data-id="\${r.id}">
+    <span class="ht-index">\${num(r)}</span><span class="ht-pill">H\${r.level}</span>
+    <div class="hf-item"><span class="ht-title">\${highlight(r.text,needle)}</span><small>\${path}</small></div>
+    <span class="hf-state">\${r.hidden?hiddenIcon:glyph('M2 12Q12 -4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0')}\${r.hidden?'Skrytý':'Viditelný'}</span>
+    <div class="lk-acts">\${rowAction(r,'locate','Umístění na stránce','locate-fixed')}\${rowAction(r,'copy','Kopírovat nadpis','copy')}\${rowAction(r,'html','Zobrazit HTML','code')}</div>
+    </div><div class="ht-code" id="ht-src-\${r.id}" hidden></div>\`;
+  };
+  list.innerHTML=sets.map(set=>{
+   const r=set[0],hidden=set.filter(x=>x.hidden).length,shown=set.length-hidden;
+   if(set.length===1)return single(r);
+   const id='hf-set-'+r.id;
+   const count=(n,a,b,c)=>n?\`<span>\${hvPlural(n,a,b,c)}</span>\`:'';
+   return \`<div class="hf-set ht-l\${r.level}">
+    <button class="hf-open" aria-expanded="false" aria-controls="\${id}">
+     \${icon('chevron-right')}<span class="ht-pill">H\${r.level}</span>
+     <span class="ht-title">\${highlight(r.text,needle)}</span><b>\${occurrences(set.length)}</b>
+     <span class="hf-counts">\${count(shown,'viditelný','viditelné','viditelných')}\${count(hidden,'skrytý','skryté','skrytých')}</span>
+    </button>
+    <div class="ht-folding" inert id="\${id}"><div role="group" aria-label="Výskyty nadpisu \${esc(r.text)}">\${set.map(single).join('')}</div></div>
+   </div>\`;
+  }).join('');
+  list.scrollTop=0;
+ }
+ function noMatches(){
+  const justQuery=q.value.trim()&&!level&&!vis&&!issuesOnly&&!repeated;
+  list.innerHTML=\`<div class="hf-empty"><strong>\${justQuery?'Žádný nadpis neobsahuje hledaný text':'Žádný nadpis neodpovídá filtrům'}</strong>
+    <span>\${justQuery?'Zkus kratší výraz nebo jiné slovo.':'Odeber některou podmínku nebo zruš všechny filtry.'}</span>
+    <button class="hf-again" data-undo="\${justQuery?'clear':'reset'}">\${justQuery?'Vymazat hledání':'Zrušit všechny filtry'}</button></div>\`;
+ }
+ function setupFilters(){
+  function stopPositioning(){
+   window.removeEventListener('resize',position);
+   document.removeEventListener('scroll',position,true);
+  }
+  const position=()=>{
+   if(!trigger.isConnected){stopPositioning();return}
+   const r=trigger.getBoundingClientRect();
+   const below=innerHeight-r.bottom-14,above=r.top-14,up=below<255&&above>below;
+   panel.style.right=Math.max(8,innerWidth-r.right)+'px';
+   panel.style.top=up?'auto':r.bottom+7+'px';
+   panel.style.bottom=up?innerHeight-r.top+7+'px':'auto';
+   panel.style.maxHeight=Math.max(90,up?above:below)+'px';
+  };
+  panel.addEventListener('beforetoggle',e=>{
+   const on=e.newState==='open';
+   trigger.setAttribute('aria-expanded',String(on));
+   if(on){
+    position();
+    window.addEventListener('resize',position);
+    document.addEventListener('scroll',position,true);
+   }else stopPositioning();
+  });
+  panel.addEventListener('toggle',()=>{
+   if(panel.matches(':popover-open'))panel.querySelector('[data-vis][aria-pressed=true]').focus({preventScroll:true});
+  });
+  panel.onkeydown=e=>{
+   const b=e.target.closest('[data-vis]');
+   if(!b||!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+   e.preventDefault();
+   const i=e.key==='Home'?0:e.key==='End'?2:(+b.dataset.vis+(e.key==='ArrowDown'?1:2))%3;
+   panel.querySelector('[data-vis="'+i+'"]').focus();
+  };
+  panel.onfocusout=e=>{if(e.relatedTarget&&!panel.contains(e.relatedTarget)&&e.relatedTarget!==trigger)panel.hidePopover()};
+  get('issues').onclick=()=>{issuesOnly=!issuesOnly;refresh()};
+  get('repeat').onclick=()=>{repeated=!repeated;refresh()};
+  chips.onkeydown=e=>{
+   if(['Delete','Backspace'].includes(e.key)){e.preventDefault();e.target.click()}
+  };
+  q.placeholder='Hledat v nadpisech';
+  get('clear').setAttribute('aria-label','Vymazat hledání');
+  q.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&q.value){e.preventDefault();get('clear').click()}
+   if(!e.isComposing&&(e.key==='Enter'||e.key==='ArrowDown')){
+    const first=list.querySelector('.hf-open,.ht-node:not(.hf-context),.hf-entry button,.hf-again');
+    if(first){e.preventDefault();if(first.matches('.ht-node'))tree.first();else first.focus()}
+   }
+  });
+ }
+ if(!saved)setupFilters();
  const opened=new Set();
  const rowAction=(r,k,title,ico)=>\`<button class="lk-btn" data-do="\${k}" \${k==='html'?\`aria-expanded="\${opened.has(r.id)}" aria-controls="ht-src-\${r.id}"\`:''} title="\${title}" aria-label="\${title} · \${num(r)}">\${icon(ico)}</button>\`;
- const tree=saved?null:piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act:rowAction,get});
+ const tree=saved?null:piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act:rowAction,get,highlight});
  function block(set){
    return set.map(r=>{
      const tag='<span class="tn">h'+r.level+'</span>';
@@ -22187,22 +22481,30 @@ function headingPreview(saved){
  function render(reset=true){
    if(reset)opened.clear();
    const all=rows.filter(r=>scope||r.area==='Hlavní obsah');
-   const needle=fold(q.value);
-   const filtered=all.filter(r=>(!vis||r.hidden===(vis===2))&&fold(r.text).includes(needle));
+   const needle=saved?fold(q.value):normalized(q.value);
+   const filtered=saved?all.filter(r=>(!vis||r.hidden===(vis===2))&&fold(r.text).includes(needle)):runFilters(all,needle);
    const counts=[1,2,3,4,5,6].map(l=>(saved?all:filtered).filter(r=>r.level===l).length);
    if(updateSummary)updateSummary(counts,level);
    else stats.innerHTML=counts.map((n,i)=>\`<button class="ht-l\${i+1} \${level===i+1?'sel':''}" data-level="\${i+1}" aria-pressed="\${level===i+1}" \${n?'':'disabled'}><span>H\${i+1}</span><b>\${n}</b></button>\`).join('');
    setPressed('vis',vis);setPressed('scope',scope);
-   get('group').setAttribute('aria-pressed',grouped);
+   if(saved)get('group').setAttribute('aria-pressed',grouped);
    get('clear').hidden=!q.value;
-   get('reset').disabled=!(vis||scope!==1||level||q.value||grouped||closed.size);
+   get('reset').disabled=!(vis||scope!==1||level||q.value||grouped||repeated||issuesOnly||closed.size);
    const matches=filtered.filter(r=>!level||level===r.level);
    const groups=new Map();
-   if(tree&&!grouped){
+   if(tree){
+    const narrowed=!!(level||vis||needle||repeated||issuesOnly||grouped);
+    if(narrowed&&priorPosition===null)priorPosition={scope,top:list.scrollTop};
     for(const r of matches)groups.set(r.id,[r]);
-    tree.render(matches,all,scope,!!(level||vis||needle));
+    if(grouped)renderGroups(matches,needle);
+    else tree.render(matches,all,scope,narrowed,needle);
+    if(!narrowed&&priorPosition){
+     if(priorPosition.scope===scope)list.scrollTop=priorPosition.top;
+     priorPosition=null;
+    }
+    q.closest('.lk-search').classList.toggle('hf-miss',!!needle&&!matches.length);
+    if(!matches.length)noMatches();
    }else{
-    if(tree){get('depth').hidden=true;get('fold').hidden=true;list.tabIndex=0}
     const ids=new Set(matches.map(r=>r.id));
     const parents=r=>r.parents.filter(x=>ids.has(x.id));
     const branches=new Set(matches.flatMap(r=>parents(r).map(x=>x.id)));
@@ -22221,8 +22523,7 @@ function headingPreview(saved){
      if(!groups.has(k))groups.set(k,[]);
      groups.get(k).push(r);
     }
-    if(saved)get('total').textContent=grouped?'Skupiny: '+groups.size+' · Výskyty: '+matches.length:'Zobrazeno '+groups.size+' z '+all.length+' nadpisů';
-    else get('total').textContent=hvPlural(groups.size,'skupina','skupiny','skupin')+' ('+hvPlural(matches.length,'výskyt','výskyty','výskytů')+')';
+    get('total').textContent=grouped?'Skupiny: '+groups.size+' · Výskyty: '+matches.length:'Zobrazeno '+groups.size+' z '+all.length+' nadpisů';
     list.innerHTML=[...groups.values()].map(set=>{
      const r=set[0], multi=set.length>1,expand=!grouped&&branches.has(r.id),hide=set.every(x=>x.hidden);
      const act=(...args)=>rowAction(r,...args);
@@ -22241,12 +22542,21 @@ function headingPreview(saved){
    list.onclick=async e=>{
     if(tree&&!grouped)tree.click(e);
     const btn=e.target.closest('button');if(!btn)return;
+    if(btn.matches('.hf-again')){
+     get(btn.dataset.undo).click();q.focus();return;
+    }
+    if(btn.matches('.hf-open')){
+     const children=app.querySelector('#'+btn.getAttribute('aria-controls'));
+     btn.setAttribute('aria-expanded',String(children.inert));
+     children.inert=!children.inert;
+     return;
+    }
     if(btn.dataset.do==='copy-code'){
       const code=btn.closest('section').querySelector('code');
       return copy(code.textContent,code);
     }
     const id=+btn.closest('[data-id]').dataset.id,r=rows[id];
-    const set=groups.get(grouped?r.level+'|'+r.text.trim():id);
+    const set=groups.get(saved&&grouped?r.level+'|'+r.text.trim():id);
     switch(btn.dataset.do){
      case 'branch':
       if(closed.has(id))closed.delete(id);else closed.add(id);
@@ -22304,7 +22614,7 @@ function headingPreview(saved){
  };
  q.oninput=refresh;
  get('clear').onclick=()=>{q.value='';refresh();q.focus()};
- get('reset').onclick=()=>{vis=level=0;scope=1;grouped=false;q.value='';refresh()};
+ get('reset').onclick=()=>{vis=level=0;scope=1;grouped=repeated=issuesOnly=false;q.value='';refresh();if(!saved)q.focus()};
  get('group').onclick=()=>{grouped=!grouped;refresh()};
  app.querySelectorAll('[data-vis]').forEach(b=>b.onclick=()=>{vis=+b.dataset.vis;refresh()});
  app.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{scope=+b.dataset.scope;refresh()});
