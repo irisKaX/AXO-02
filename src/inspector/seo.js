@@ -13,10 +13,14 @@ const known = (name) => PLAIN.has(name) || VALUED.has(name);
 
 // Date.parse() takes nearly any text with a number for a date and mixes up days and
 // months. Only the forms that search engines name are a date: ISO 8601, RFC 822 and 850.
-const DATE = /^(?:\d{4}-\d\d(?:-\d\d)?(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?\s*(?:Z|UTC|GMT|[+-]\d\d:?\d\d)?)?|(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?\d{1,2}[\s-](?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s-](?:\d{4}|\d\d)(?:\s+\d\d:\d\d(?::\d\d)?\s*(?:[a-z]{1,4}|[+-]\d{4})?)?)$/i;
+const DATE = /^(?:\d{4}-\d\d(?:-\d\d)?(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?\s*(?:Z|UTC|GMT|[+-]\d\d:?\d\d)?)?|(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?\d{1,2}[\s-](?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)[\s-](?:\d{4}|\d\d)(?:\s+\d\d:\d\d(?::\d\d)?\s*(?:[a-z]{1,4}|[+-]\d{4})?)?)$/i;
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 // It also moves 29 February 2099 to 1 March. Such a day is no date.
 const exists = (text) => {
+  // Nor are minute 61 and the offset +9999, which it also counts on.
+  const [, minute = 0, second = 0] = /\d\d:(\d\d)(?::(\d\d))?/.exec(text) ?? [];
+  const [, hours = 0, minutes = 0] = /:.*[+-](\d\d):?(\d\d)$/.exec(text) ?? [];
+  if (+minute > 59 || +second > 59 || +hours > 14 || +minutes > 59) return false;
   const iso = /^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(text);
   const [, d, m, y] = iso ? [null, iso[3] ?? 1, +iso[2], iso[1]] : /(\d{1,2})[\s-]([a-z]{3})[a-z]*[\s-](\d+)/i.exec(text);
   const month = iso ? m : MONTHS.indexOf(m.toLowerCase()) + 1;

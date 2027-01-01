@@ -8262,9 +8262,12 @@ var split2 = (part2) => {
   return at < 0 ? [part2.trim().toLowerCase(), null] : [part2.slice(0, at).trim().toLowerCase(), part2.slice(at + 1).trim()];
 };
 var known3 = (name) => PLAIN.has(name) || VALUED.has(name);
-var DATE = /^(?:\d{4}-\d\d(?:-\d\d)?(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?\s*(?:Z|UTC|GMT|[+-]\d\d:?\d\d)?)?|(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?\d{1,2}[\s-](?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s-](?:\d{4}|\d\d)(?:\s+\d\d:\d\d(?::\d\d)?\s*(?:[a-z]{1,4}|[+-]\d{4})?)?)$/i;
+var DATE = /^(?:\d{4}-\d\d(?:-\d\d)?(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?\s*(?:Z|UTC|GMT|[+-]\d\d:?\d\d)?)?|(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s+)?\d{1,2}[\s-](?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)[\s-](?:\d{4}|\d\d)(?:\s+\d\d:\d\d(?::\d\d)?\s*(?:[a-z]{1,4}|[+-]\d{4})?)?)$/i;
 var MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 var exists = (text2) => {
+  const [, minute = 0, second = 0] = /\d\d:(\d\d)(?::(\d\d))?/.exec(text2) ?? [];
+  const [, hours = 0, minutes = 0] = /:.*[+-](\d\d):?(\d\d)$/.exec(text2) ?? [];
+  if (+minute > 59 || +second > 59 || +hours > 14 || +minutes > 59) return false;
   const iso2 = /^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(text2);
   const [, d, m, y] = iso2 ? [null, iso2[3] ?? 1, +iso2[2], iso2[1]] : /(\d{1,2})[\s-]([a-z]{3})[a-z]*[\s-](\d+)/i.exec(text2);
   const month = iso2 ? m : MONTHS.indexOf(m.toLowerCase()) + 1;
