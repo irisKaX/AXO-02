@@ -1,0 +1,232 @@
+[
+  {
+    "view": "desktop",
+    "id": "open-below",
+    "p": 619,
+    "q": 619,
+    "source": "structured",
+    "time": "2027-05-04T10:00:00.000Z",
+    "want": "PASS",
+    "got": "PASS",
+    "ui": "match",
+    "errors": [],
+    "reasons": [
+      "OFFER_MATCH"
+    ],
+    "pairs": [
+      [
+        "r17",
+        "e1",
+        "e18",
+        "/offers/0/price"
+      ]
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "same-age-below",
+    "p": 619,
+    "q": 619,
+    "source": "structured",
+    "time": "2027-05-04T10:00:00.000Z",
+    "want": "PASS",
+    "got": "PASS",
+    "ui": "match",
+    "errors": [],
+    "reasons": [
+      "OFFER_MATCH"
+    ],
+    "pairs": [
+      [
+        "r17",
+        "e1",
+        "e18",
+        "/offers/0/price"
+      ]
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "same-code-folded",
+    "p": 619,
+    "q": 619,
+    "source": "faq",
+    "time": "2027-05-04T10:00:00.000Z",
+    "want": "PASS",
+    "got": "PASS",
+    "ui": "match",
+    "errors": [],
+    "reasons": [
+      "STATED_PRICE"
+    ],
+    "pairs": [
+      [
+        "r18",
+        "e1",
+        "e16",
+        "priceSources:2"
+      ]
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "age-order-below",
+    "p": 619,
+    "q": 619,
+    "source": "structured",
+    "time": "2027-05-04T10:00:00.000Z",
+    "want": "NONE",
+    "got": "PASS",
+    "ui": "match",
+    "errors": [],
+    "reasons": [
+      "OFFER_MATCH"
+    ],
+    "pairs": [
+      [
+        "r17",
+        "e1",
+        "e18",
+        "/offers/0/price"
+      ]
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "other-code-folded",
+    "p": 619,
+    "q": 619,
+    "source": "faq",
+    "time": "2027-05-04T10:00:00.000Z",
+    "want": "NONE",
+    "got": "PASS",
+    "ui": "match",
+    "errors": [],
+    "reasons": [
+      "STATED_PRICE"
+    ],
+    "pairs": [
+      [
+        "r18",
+        "e1",
+        "e16",
+        "priceSources:2"
+      ]
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "open-below",
+    "p": 619,
+    "q": 641,
+    "source": "structured",
+    "time": "2027-05-04T10:00:00.000Z",
+    "want": "FAIL",
+    "got": "FAIL",
+    "ui": "mismatch",
+    "errors": [],
+    "reasons": [
+      "OFFER_MISMATCH"
+    ],
+    "pairs": [
+      [
+        "r17",
+        "e1",
+        "e18",
+        "/offers/0/price"
+      ]
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "same-age-below",
+    "p": 619,
+    "q": 641,
+    "source": "structured",
+    "time": "2027-05-04T10:00:00.000Z",
+    "want": "FAIL",
+    "got": "FAIL",
+    "ui": "mismatch",
+    "errors": [],
+    "reasons": [
+      "OFFER_MISMATCH"
+    ],
+    "pairs": [
+      [
+        "r17",
+        "e1",
+        "e18",
+        "/offers/0/price"
+      ]
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "same-code-folded",
+    "p": 619,
+    "q": 641,
+    "source": "faq",
+    "time": "2027-05-04T10:00:00.000Z",
+    "want": "FAIL",
+    "got": "FAIL",
+    "ui": "mismatch",
+    "errors": [],
+    "reasons": [
+      "STATED_PRICE"
+    ],
+    "pairs": [
+      [
+        "r18",
+        "e1",
+        "e16",
+        "priceSources:2"
+      ]
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "age-order-below",
+    "p": 619,
+    "q": 641,
+    "source": "structured",
+    "time": "2027-05-04T10:00:00.000Z",
+    "want": "NONE",
+    "got": "FAIL",
+    "ui": "mismatch",
+    "errors": [],
+    "reasons": [
+      "OFFER_MISMATCH"
+    ],
+    "pairs": [
+      [
+        "r17",
+        "e1",
+        "e18",
+        "/offers/0/price"
+      ]
+    ]
+  },
+  {
+    "view": "desktop",
+    "id": "other-code-folded",
+    "p": 619,
+    "q": 641,
+    "source": "faq",
+    "time": "2027-05-04T10:00:00.000Z",
+    "want": "NONE",
+    "got": "FAIL",
+    "ui": "mismatch",
+    "errors": [],
+    "reasons": [
+      "STATED_PRICE"
+    ],
+    "pairs": [
+      [
+        "r18",
+        "e1",
+        "e16",
+        "priceSources:2"
+      ]
+    ]
+  }
+]
