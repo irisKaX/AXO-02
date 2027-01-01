@@ -1,0 +1,42 @@
+{
+  "started": "2027-01-01T11:17:23.608Z",
+  "rows": [
+    {
+      "address": "https://www.o2.cz/osobni/oneplay",
+      "width": 1440,
+      "step": "page",
+      "failure": "check"
+    },
+    {
+      "address": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+      "width": 1440,
+      "step": "page",
+      "failure": "check"
+    },
+    {
+      "address": "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365",
+      "width": 1440,
+      "step": "page",
+      "failure": "check"
+    },
+    {
+      "address": "https://www.o2.cz/osobni/oneplay/smart-tv",
+      "width": 1440,
+      "step": "page",
+      "failure": "check"
+    },
+    {
+      "address": "https://www.o2.cz/osobni/oneplay",
+      "width": 390,
+      "step": "page",
+      "failure": "check"
+    },
+    {
+      "address": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+      "width": 390,
+      "step": "page",
+      "failure": "check"
+    }
+  ],
+  "browser": "Google Chrome 159.0.8154.112"
+}

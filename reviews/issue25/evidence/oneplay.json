@@ -1,0 +1,2302 @@
+[
+  {
+    "view": "desktop",
+    "open": false,
+    "structured": null,
+    "ms": -1,
+    "p": 199,
+    "time": "2027-01-31T22:59:59.999Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "unverified"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "ANNOUNCED_PRICE"
+        ],
+        "errors": [],
+        "proof": []
+      }
+    ],
+    "expected": "unverified",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": false,
+    "structured": null,
+    "ms": 0,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.000Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r18",
+            "e1",
+            "e15",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": false,
+    "structured": null,
+    "ms": 1,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r18",
+            "e1",
+            "e15",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": false,
+    "structured": null,
+    "ms": 1,
+    "p": 249,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "249"
+    ],
+    "verdict": [
+      "match"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r18",
+            "e1",
+            "e15",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "match",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": false,
+    "structured": 199,
+    "ms": -1,
+    "p": 199,
+    "time": "2027-01-31T22:59:59.999Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "match"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "ANNOUNCED_PRICE"
+        ],
+        "errors": [],
+        "proof": []
+      }
+    ],
+    "expected": "match",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": false,
+    "structured": 199,
+    "ms": 0,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.000Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e27",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": false,
+    "structured": 199,
+    "ms": 1,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e27",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": false,
+    "structured": 199,
+    "ms": 1,
+    "p": 249,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "249"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e27",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": false,
+    "structured": 249,
+    "ms": -1,
+    "p": 199,
+    "time": "2027-01-31T22:59:59.999Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "ANNOUNCED_PRICE"
+        ],
+        "errors": [],
+        "proof": []
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": false,
+    "structured": 249,
+    "ms": 0,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.000Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e27",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": false,
+    "structured": 249,
+    "ms": 1,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e27",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": false,
+    "structured": 249,
+    "ms": 1,
+    "p": 249,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "249"
+    ],
+    "verdict": [
+      "match"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e27",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "match",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": true,
+    "structured": null,
+    "ms": -1,
+    "p": 199,
+    "time": "2027-01-31T22:59:59.999Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "unverified"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "ANNOUNCED_PRICE"
+        ],
+        "errors": [],
+        "proof": []
+      }
+    ],
+    "expected": "unverified",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": true,
+    "structured": null,
+    "ms": 0,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.000Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r18",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": true,
+    "structured": null,
+    "ms": 1,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r18",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": true,
+    "structured": null,
+    "ms": 1,
+    "p": 249,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "249"
+    ],
+    "verdict": [
+      "match"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r18",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "match",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": true,
+    "structured": 199,
+    "ms": -1,
+    "p": 199,
+    "time": "2027-01-31T22:59:59.999Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "match"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "ANNOUNCED_PRICE"
+        ],
+        "errors": [],
+        "proof": []
+      }
+    ],
+    "expected": "match",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": true,
+    "structured": 199,
+    "ms": 0,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.000Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": true,
+    "structured": 199,
+    "ms": 1,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": true,
+    "structured": 199,
+    "ms": 1,
+    "p": 249,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "249"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": true,
+    "structured": 249,
+    "ms": -1,
+    "p": 199,
+    "time": "2027-01-31T22:59:59.999Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "ANNOUNCED_PRICE"
+        ],
+        "errors": [],
+        "proof": []
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": true,
+    "structured": 249,
+    "ms": 0,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.000Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": true,
+    "structured": 249,
+    "ms": 1,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "desktop",
+    "open": true,
+    "structured": 249,
+    "ms": 1,
+    "p": 249,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "249"
+    ],
+    "verdict": [
+      "match"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "match",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": false,
+    "structured": null,
+    "ms": -1,
+    "p": 199,
+    "time": "2027-01-31T22:59:59.999Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "unverified"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "ANNOUNCED_PRICE"
+        ],
+        "errors": [],
+        "proof": []
+      }
+    ],
+    "expected": "unverified",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": false,
+    "structured": null,
+    "ms": 0,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.000Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r18",
+            "e1",
+            "e15",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": false,
+    "structured": null,
+    "ms": 1,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r18",
+            "e1",
+            "e15",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": false,
+    "structured": null,
+    "ms": 1,
+    "p": 249,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "249"
+    ],
+    "verdict": [
+      "match"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r18",
+            "e1",
+            "e15",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "match",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": false,
+    "structured": 199,
+    "ms": -1,
+    "p": 199,
+    "time": "2027-01-31T22:59:59.999Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "match"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "ANNOUNCED_PRICE"
+        ],
+        "errors": [],
+        "proof": []
+      }
+    ],
+    "expected": "match",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": false,
+    "structured": 199,
+    "ms": 0,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.000Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e27",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": false,
+    "structured": 199,
+    "ms": 1,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e27",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": false,
+    "structured": 199,
+    "ms": 1,
+    "p": 249,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "249"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e27",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": false,
+    "structured": 249,
+    "ms": -1,
+    "p": 199,
+    "time": "2027-01-31T22:59:59.999Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "ANNOUNCED_PRICE"
+        ],
+        "errors": [],
+        "proof": []
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": false,
+    "structured": 249,
+    "ms": 0,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.000Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e27",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": false,
+    "structured": 249,
+    "ms": 1,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e27",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": false,
+    "structured": 249,
+    "ms": 1,
+    "p": 249,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "249"
+    ],
+    "verdict": [
+      "match"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e18",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e27",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "match",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": true,
+    "structured": null,
+    "ms": -1,
+    "p": 199,
+    "time": "2027-01-31T22:59:59.999Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "unverified"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "ANNOUNCED_PRICE"
+        ],
+        "errors": [],
+        "proof": []
+      }
+    ],
+    "expected": "unverified",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": true,
+    "structured": null,
+    "ms": 0,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.000Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r18",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": true,
+    "structured": null,
+    "ms": 1,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r18",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": true,
+    "structured": null,
+    "ms": 1,
+    "p": 249,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "249"
+    ],
+    "verdict": [
+      "match"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "NO_DECLARED_OFFER"
+        ],
+        "errors": [],
+        "proof": []
+      },
+      {
+        "source": "faq",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r18",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "match",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": true,
+    "structured": 199,
+    "ms": -1,
+    "p": 199,
+    "time": "2027-01-31T22:59:59.999Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "match"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "ANNOUNCED_PRICE"
+        ],
+        "errors": [],
+        "proof": []
+      }
+    ],
+    "expected": "match",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": true,
+    "structured": 199,
+    "ms": 0,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.000Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": true,
+    "structured": 199,
+    "ms": 1,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": true,
+    "structured": 199,
+    "ms": 1,
+    "p": 249,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "249"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": true,
+    "structured": 249,
+    "ms": -1,
+    "p": 199,
+    "time": "2027-01-31T22:59:59.999Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "NONE",
+        "got": "NONE",
+        "reasons": [
+          "ANNOUNCED_PRICE"
+        ],
+        "errors": [],
+        "proof": []
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": true,
+    "structured": 249,
+    "ms": 0,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.000Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": true,
+    "structured": 249,
+    "ms": 1,
+    "p": 199,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "199"
+    ],
+    "verdict": [
+      "mismatch"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "OFFER_MISMATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "FAIL",
+        "got": "FAIL",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "mismatch",
+    "ok": true
+  },
+  {
+    "view": "mobile",
+    "open": true,
+    "structured": 249,
+    "ms": 1,
+    "p": 249,
+    "time": "2027-01-31T23:00:00.001Z",
+    "visible": [
+      "249"
+    ],
+    "verdict": [
+      "match"
+    ],
+    "checks": [
+      {
+        "source": "structured",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "OFFER_MATCH"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r17",
+            "e1",
+            "e23",
+            "/offers/0/price"
+          ]
+        ]
+      },
+      {
+        "source": "faq",
+        "want": "PASS",
+        "got": "PASS",
+        "reasons": [
+          "STATED_PRICE"
+        ],
+        "errors": [],
+        "proof": [
+          [
+            "r23",
+            "e1",
+            "e8",
+            "priceSources:2"
+          ]
+        ]
+      }
+    ],
+    "expected": "match",
+    "ok": true
+  }
+]

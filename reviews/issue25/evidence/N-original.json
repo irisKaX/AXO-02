@@ -1,0 +1,152 @@
+{
+  "from": "AXO-1.3.3-test.1.zip",
+  "checks": [
+    {
+      "id": "N00",
+      "what": "oprávnění balíčku",
+      "version": "1.3.3-test.1",
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ],
+      "result": "PASS",
+      "ms": 860
+    },
+    {
+      "id": "N01",
+      "what": "velikosti souborů proti známým bajtům, sdílení, důvody",
+      "summary": {
+        "state": "ready",
+        "measured": 11,
+        "unavailable": 7,
+        "notApplicable": 4,
+        "shown": 15,
+        "shownMeasured": 10,
+        "files": 10,
+        "totalBytes": 67119,
+        "reasons": {
+          "NOT_SELECTED": 3,
+          "NOT_EXPOSED": 2,
+          "LOAD_FAILED": 1,
+          "NOT_A_FILE": 1,
+          "SEVERAL_VERSIONS": 2,
+          "ADDRESS_HIDDEN": 1,
+          "NOT_LOADED": 1
+        }
+      },
+      "compressed": {
+        "id": "file:2",
+        "bytes": 5000,
+        "encodedBytes": 128,
+        "loadedAt": "2027-01-01T11:16:34.288Z",
+        "measuredAt": "2027-01-01T11:16:34.764Z",
+        "method": "resource-timing",
+        "transferredBytes": 428,
+        "type": "image/svg+xml",
+        "usedBy": [
+          "images:3"
+        ]
+      },
+      "cached": {
+        "id": "file:1",
+        "bytes": 12345,
+        "encodedBytes": 12345,
+        "loadedAt": "2027-01-01T11:16:35.104Z",
+        "measuredAt": "2027-01-01T11:16:35.267Z",
+        "method": "resource-timing",
+        "transferredBytes": 0,
+        "type": "image/png",
+        "usedBy": [
+          "images:1",
+          "images:2"
+        ]
+      },
+      "result": "PASS",
+      "ms": 1121
+    },
+    {
+      "id": "N02",
+      "what": "odložený obrázek a změna varianty: přeměří se jen soubor, analýza zůstane aktuální",
+      "result": "PASS",
+      "ms": 1502
+    },
+    {
+      "id": "N03",
+      "what": "jiná hustota obrazovky vybere jiný soubor",
+      "result": "PASS",
+      "ms": 1000
+    },
+    {
+      "id": "N04",
+      "what": "hlavičky: bez dotazu nezjištěné, po dotazu zákaz, dotaz je bez cookies",
+      "result": "PASS",
+      "ms": 1112
+    },
+    {
+      "id": "N05",
+      "what": "změna canonical, robots a viewportu skriptem výsledek označí",
+      "result": "PASS",
+      "ms": 2417
+    },
+    {
+      "id": "N09",
+      "what": "změna deklarace hned po obnovení: výsledek přestane být aktuální okamžitě, styl ani stylopis ho neruší",
+      "times": {
+        "canonical, nový prvek": 3,
+        "canonical, adresa": 8,
+        "robots": 3,
+        "viewport": 7
+      },
+      "result": "PASS",
+      "ms": 5433
+    },
+    {
+      "id": "N10",
+      "what": "termín unavailable_after uplyne při otevřeném panelu, ve stránce i v hlavičce (#23)",
+      "lateMs": {
+        "stránka": 1,
+        "hlavička": 0
+      },
+      "result": "PASS",
+      "ms": 12167
+    },
+    {
+      "id": "N06",
+      "what": "dvě karty se stejnou adresou a různým obsahem",
+      "result": "PASS",
+      "ms": 1164
+    },
+    {
+      "id": "N07",
+      "what": "rychlé obnovy: velikosti i hlavičky patří poslední analýze",
+      "result": "PASS",
+      "ms": 1952
+    },
+    {
+      "id": "N08",
+      "what": "standardní balíček: snímky nedostupné s důvodem, zbytek funguje",
+      "result": "PASS",
+      "ms": 719
+    }
+  ],
+  "zipSha256": "8ada5b23624e2bbd62a2057c3f922facfdeee9bfa2a6e88db9e581d574342c80",
+  "files": {
+    "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
+    "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+    "index.html": "11d8b71e8229cb16f2dc77626dfdefc3a18662006c7b86d96ca6c99026b8448a",
+    "inspector.js": "9788caf5402c27c9168040cb3797d720a789e2cbc91aacce52713d4a5ed335e4",
+    "manifest.json": "646c2435b2d01bfa8d79e9ca649d52e212b54c8bd430d1f14bc32f7f494117fd",
+    "signals.js": "afa022d51bb39f449f25503ad42dadee8eb3bf3d20268680eaa37bcbeab386ec",
+    "ui.js": "02a276de473cee9a2b98ce66911a565a94ee875a770a02874b1ce33c38e10c2b",
+    "watch.js": "b023bdf6152f248c099caae661fa5945535ab85972ae47551d3a7aabf655eef2",
+    "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
+  },
+  "environment": {
+    "distribution": "Google Chrome 159.0.8154.112",
+    "version": "159.0.8154.112",
+    "headless": false,
+    "system": "linux x64",
+    "node": "v24.22.3"
+  },
+  "code": 0
+}

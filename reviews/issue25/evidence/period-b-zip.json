@@ -1,0 +1,204 @@
+{
+  "before": {
+    "display": "current",
+    "status": "done",
+    "request": 2,
+    "scanDelta": -14984,
+    "nowDelta": -14876,
+    "prices": [
+      [
+        true,
+        "827",
+        "match",
+        [
+          "OFFER_MATCH",
+          "OFFER_MATCH",
+          "UNAVAILABLE_HTML",
+          "OFFER_MATCH",
+          "UNAVAILABLE_DECLARATION"
+        ]
+      ]
+    ]
+  },
+  "automatic": {
+    "display": "outdated",
+    "status": "stale",
+    "request": 2,
+    "scanDelta": -14984,
+    "nowDelta": 2030,
+    "prices": [
+      [
+        true,
+        "827",
+        "match",
+        [
+          "OFFER_MATCH",
+          "OFFER_MATCH",
+          "UNAVAILABLE_HTML",
+          "OFFER_MATCH",
+          "UNAVAILABLE_DECLARATION"
+        ]
+      ]
+    ]
+  },
+  "checked": {
+    "display": "outdated",
+    "status": "stale",
+    "request": 2,
+    "scanDelta": -14984,
+    "nowDelta": 3080,
+    "prices": [
+      [
+        true,
+        "827",
+        "match",
+        [
+          "OFFER_MATCH",
+          "OFFER_MATCH",
+          "UNAVAILABLE_HTML",
+          "OFFER_MATCH",
+          "UNAVAILABLE_DECLARATION"
+        ]
+      ]
+    ]
+  },
+  "after": {
+    "display": "current",
+    "status": "done",
+    "request": 3,
+    "scanDelta": 3090,
+    "nowDelta": 3120,
+    "prices": [
+      [
+        true,
+        "827",
+        "unverified",
+        [
+          "PAST_PRICE",
+          "PAST_PRICE",
+          "UNAVAILABLE_HTML",
+          "OFFER_MATCH",
+          "UNAVAILABLE_DECLARATION"
+        ]
+      ]
+    ]
+  },
+  "events": {
+    "n": 15,
+    "versions": {
+      "collector": "1.1.7",
+      "analyzer": "1.4.3",
+      "output": "1.0",
+      "ruleset": "1.0",
+      "policy": "1.0"
+    },
+    "iface": "1.1",
+    "flow": [
+      [
+        0,
+        "idle",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        2,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "stale",
+        "outdated",
+        "VALIDITY_CHANGED",
+        "unavailable"
+      ],
+      [
+        3,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ]
+    ]
+  }
+}

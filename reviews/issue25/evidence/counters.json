@@ -1,0 +1,89 @@
+[
+  {
+    "server": 108,
+    "slow": 1,
+    "pause": false,
+    "initial": {
+      "before": 108,
+      "after": 108,
+      "status": "FAIL",
+      "code": "VALUE_MISMATCH"
+    },
+    "clock": {
+      "at58": 413.09999999962747,
+      "resume": 419.2000000011176,
+      "end": 724.0999999996275,
+      "at1600": 108
+    },
+    "sampled": {
+      "before": 108,
+      "after": 108,
+      "status": "FAIL",
+      "code": "VALUE_MISMATCH"
+    },
+    "completed": {
+      "before": 108,
+      "after": 108,
+      "status": "FAIL",
+      "code": "VALUE_MISMATCH"
+    }
+  },
+  {
+    "server": 108,
+    "slow": 3,
+    "pause": false,
+    "initial": {
+      "before": 108,
+      "after": 108,
+      "status": "FAIL",
+      "code": "VALUE_MISMATCH"
+    },
+    "clock": {
+      "at58": 1178.9000000003725,
+      "resume": 1199.0999999996275,
+      "at1600": 79,
+      "end": 2186.5999999996275
+    },
+    "sampled": {
+      "before": 78,
+      "after": 80,
+      "status": "UNKNOWN",
+      "code": "UNSETTLED_COUNTER"
+    },
+    "completed": {
+      "before": 108,
+      "after": 108,
+      "status": "FAIL",
+      "code": "VALUE_MISMATCH"
+    }
+  },
+  {
+    "server": 110,
+    "slow": 1,
+    "pause": true,
+    "initial": {
+      "before": 110,
+      "after": 110,
+      "status": "PASS",
+      "code": "VALUE_MATCH"
+    },
+    "clock": {
+      "at58": 371.59999999962747,
+      "at1600": 58,
+      "resume": 1871.800000000745,
+      "end": 2185.5999999996275
+    },
+    "sampled": {
+      "before": 58,
+      "after": 58,
+      "status": "UNKNOWN",
+      "code": "UNSETTLED_COUNTER"
+    },
+    "completed": {
+      "before": 110,
+      "after": 110,
+      "status": "PASS",
+      "code": "VALUE_MATCH"
+    }
+  }
+]

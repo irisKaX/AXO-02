@@ -1,0 +1,321 @@
+{
+  "kind": "zip",
+  "files": {
+    "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
+    "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+    "index.html": "11d8b71e8229cb16f2dc77626dfdefc3a18662006c7b86d96ca6c99026b8448a",
+    "inspector.js": "9788caf5402c27c9168040cb3797d720a789e2cbc91aacce52713d4a5ed335e4",
+    "manifest.json": "646c2435b2d01bfa8d79e9ca649d52e212b54c8bd430d1f14bc32f7f494117fd",
+    "signals.js": "afa022d51bb39f449f25503ad42dadee8eb3bf3d20268680eaa37bcbeab386ec",
+    "ui.js": "02a276de473cee9a2b98ce66911a565a94ee875a770a02874b1ce33c38e10c2b",
+    "watch.js": "b023bdf6152f248c099caae661fa5945535ab85972ae47551d3a7aabf655eef2",
+    "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
+  },
+  "chrome": "Google Chrome 159.0.8154.112",
+  "real": true,
+  "permissions": {
+    "origins": [],
+    "permissions": [
+      "activeTab",
+      "scripting"
+    ]
+  },
+  "loaded": {
+    "watch.js": "b023bdf6152f248c099caae661fa5945535ab85972ae47551d3a7aabf655eef2",
+    "signals.js": "afa022d51bb39f449f25503ad42dadee8eb3bf3d20268680eaa37bcbeab386ec",
+    "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+    "ui.js": "02a276de473cee9a2b98ce66911a565a94ee875a770a02874b1ce33c38e10c2b",
+    "inspector.js": "9788caf5402c27c9168040cb3797d720a789e2cbc91aacce52713d4a5ed335e4",
+    "workerResource": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e",
+    "manifest": "1.3.3-test.1",
+    "lines": {
+      "call": 9747,
+      "model": 9748,
+      "view": 20
+    }
+  },
+  "path": {
+    "first": {
+      "status": "done",
+      "display": "current",
+      "title": "Ceník 683",
+      "request": 1,
+      "text": [
+        "Severka: na stránce 683 → mismatch (data 691: FAIL). Částka ve strukturovaných datech se liší od HTML. Ověřte aktuálnost údaje."
+      ]
+    },
+    "after": {
+      "status": "done",
+      "display": "current",
+      "title": "Ceník 683",
+      "request": 2,
+      "text": [
+        "Severka: na stránce 683 → mismatch (data 691: FAIL). Částka ve strukturovaných datech se liší od HTML. Ověřte aktuálnost údaje."
+      ]
+    },
+    "versions": {
+      "collector": "1.1.7",
+      "analyzer": "1.4.3",
+      "output": "1.0",
+      "ruleset": "1.0",
+      "policy": "1.0"
+    },
+    "transitions": [
+      [
+        2,
+        "loading",
+        "none",
+        null
+      ],
+      [
+        2,
+        "done",
+        "unconfirmed",
+        "CHECKING"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null
+      ]
+    ],
+    "groups": {
+      "metadata": 2,
+      "openGraph": 2,
+      "robots": 1,
+      "headings": 2,
+      "links": 2,
+      "actions": 2,
+      "images": 1,
+      "structuredData": 3,
+      "prices": 1
+    },
+    "proofs": {
+      "rule": "OFFER.AMOUNT",
+      "result": "r21",
+      "status": "FAIL",
+      "priceProof": "e1",
+      "claimProof": "e23",
+      "claimPath": "/offers/0/price",
+      "duplicates": 0
+    },
+    "filterAndTabsAnalysisCalls": 1,
+    "price": "683",
+    "declared": "691",
+    "verdict": "mismatch",
+    "og": "https://www.o2.cz/obraz.png",
+    "evidenceCount": 31,
+    "findings": 27
+  },
+  "sameURL": [
+    {
+      "status": "done",
+      "display": "current",
+      "title": "Ceník 683",
+      "request": 3,
+      "text": [
+        "Severka: na stránce 683 → mismatch (data 691: FAIL). Částka ve strukturovaných datech se liší od HTML. Ověřte aktuálnost údaje."
+      ]
+    },
+    {
+      "status": "done",
+      "display": "current",
+      "title": "Ceník 748",
+      "request": 1,
+      "text": [
+        "Severka: na stránce 748 → match (data 748: PASS). Částka odpovídá HTML."
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "test": "time",
+      "immediate": [
+        "done",
+        "unconfirmed"
+      ],
+      "automatic": [
+        "stale",
+        "outdated"
+      ],
+      "forced": [
+        "stale",
+        "outdated"
+      ],
+      "old": "09:17",
+      "fresh": "13:43"
+    },
+    {
+      "test": "label",
+      "immediate": [
+        "done",
+        "unconfirmed"
+      ],
+      "automatic": [
+        "stale",
+        "outdated"
+      ],
+      "forced": [
+        "stale",
+        "outdated"
+      ],
+      "old": "Původní",
+      "fresh": "Revidovaný"
+    },
+    {
+      "test": "role",
+      "immediate": [
+        "done",
+        "unconfirmed"
+      ],
+      "automatic": [
+        "stale",
+        "outdated"
+      ],
+      "forced": [
+        "stale",
+        "outdated"
+      ],
+      "old": 2,
+      "fresh": 1
+    },
+    {
+      "test": "price",
+      "immediate": [
+        "done",
+        "unconfirmed"
+      ],
+      "automatic": [
+        "stale",
+        "outdated"
+      ],
+      "forced": [
+        "stale",
+        "outdated"
+      ],
+      "old": "683",
+      "fresh": "751"
+    },
+    {
+      "test": "href",
+      "immediate": [
+        "done",
+        "unconfirmed"
+      ],
+      "automatic": [
+        "stale",
+        "outdated"
+      ],
+      "forced": [
+        "stale",
+        "outdated"
+      ],
+      "old": "https://www.o2.cz/osobni/test-cen",
+      "fresh": "https://www.o2.cz/osobni/nove"
+    },
+    {
+      "test": "offer",
+      "immediate": [
+        "done",
+        "unconfirmed"
+      ],
+      "automatic": [
+        "stale",
+        "outdated"
+      ],
+      "forced": [
+        "stale",
+        "outdated"
+      ],
+      "old": "691",
+      "fresh": "735"
+    },
+    {
+      "test": "ld-charset",
+      "immediate": [
+        "done",
+        "unconfirmed"
+      ],
+      "automatic": [
+        "stale",
+        "outdated"
+      ],
+      "forced": [
+        "stale",
+        "outdated"
+      ],
+      "old": "691",
+      "fresh": "735"
+    },
+    {
+      "test": "alt",
+      "immediate": [
+        "done",
+        "unconfirmed"
+      ],
+      "automatic": [
+        "stale",
+        "outdated"
+      ],
+      "forced": [
+        "stale",
+        "outdated"
+      ],
+      "old": "Připojení",
+      "fresh": "Nové připojení"
+    },
+    {
+      "test": "heading",
+      "immediate": [
+        "done",
+        "unconfirmed"
+      ],
+      "automatic": [
+        "stale",
+        "outdated"
+      ],
+      "forced": [
+        "stale",
+        "outdated"
+      ],
+      "old": "Ceník 683",
+      "fresh": "Upravené programy"
+    }
+  ],
+  "mixed": {
+    "line": "Severka: na stránce 683 → mismatch (data 683: PASS, FAQ 691: FAIL). Cena uvedená v odpovědi na stránce se liší od ceny viditelné v nabídce. Platí cena z nabídky.",
+    "claims": [
+      [
+        "structured",
+        "PASS",
+        "683",
+        "r21"
+      ],
+      [
+        "faq",
+        "FAIL",
+        "691",
+        "r28"
+      ]
+    ],
+    "verdict": "mismatch"
+  },
+  "privacy": {
+    "console": 0,
+    "requests": 0,
+    "storage": 0,
+    "snapshot": 0,
+    "report": 0,
+    "state": 0,
+    "body": 0,
+    "externalRequests": 0
+  },
+  "status": "PASS"
+}

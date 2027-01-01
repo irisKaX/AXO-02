@@ -1,0 +1,551 @@
+{
+  "perms": {
+    "origins": [],
+    "permissions": [
+      "activeTab",
+      "scripting"
+    ]
+  },
+  "manifest": "1.3.3-test.1",
+  "version": "159.0.8154.112",
+  "files": [
+    "THIRD-PARTY.txt",
+    "collect.js",
+    "index.html",
+    "inspector.js",
+    "manifest.json",
+    "signals.js",
+    "ui.js",
+    "watch.js",
+    "worker.js"
+  ],
+  "first": {
+    "status": [
+      "done",
+      "current",
+      null
+    ],
+    "response": {
+      "contentType": "text/html",
+      "own": true,
+      "redirectCount": 1,
+      "status": 200,
+      "source": "navigation-timing"
+    },
+    "canonical": "https://www.o2.cz/puvodni/cil",
+    "browser": "https://www.o2.cz/puvodni/cil",
+    "headers": [
+      "not-observed",
+      null
+    ],
+    "decision": [
+      "HEADERS_NOT_CHECKED",
+      "orange"
+    ],
+    "offset": null
+  },
+  "anonymous": {
+    "status": [
+      "done",
+      "current",
+      null
+    ],
+    "response": {
+      "contentType": "text/html",
+      "own": true,
+      "redirectCount": 1,
+      "status": 200,
+      "source": "navigation-timing"
+    },
+    "canonical": "https://www.o2.cz/puvodni/cil",
+    "browser": "https://www.o2.cz/puvodni/cil",
+    "headers": [
+      "checked",
+      200
+    ],
+    "decision": [
+      "ALLOWED",
+      "green"
+    ],
+    "offset": null
+  },
+  "base": {
+    "status": [
+      "stale",
+      "outdated",
+      "CONTENT_CHANGED"
+    ],
+    "response": {
+      "contentType": "text/html",
+      "own": true,
+      "redirectCount": 1,
+      "status": 200,
+      "source": "navigation-timing"
+    },
+    "canonical": "https://www.o2.cz/puvodni/cil",
+    "browser": "https://www.o2.cz/zmena/cil",
+    "headers": [
+      "checked",
+      200
+    ],
+    "decision": [
+      "ALLOWED",
+      "green"
+    ],
+    "offset": null
+  },
+  "baseChecked": {
+    "status": [
+      "stale",
+      "outdated",
+      "CONTENT_CHANGED"
+    ],
+    "response": {
+      "contentType": "text/html",
+      "own": true,
+      "redirectCount": 1,
+      "status": 200,
+      "source": "navigation-timing"
+    },
+    "canonical": "https://www.o2.cz/puvodni/cil",
+    "browser": "https://www.o2.cz/zmena/cil",
+    "headers": [
+      "checked",
+      200
+    ],
+    "decision": [
+      "ALLOWED",
+      "green"
+    ],
+    "offset": null
+  },
+  "early": {
+    "status": [
+      "done",
+      "current",
+      null
+    ],
+    "response": {
+      "contentType": "text/html",
+      "own": true,
+      "redirectCount": 1,
+      "status": 200,
+      "source": "navigation-timing"
+    },
+    "canonical": "https://www.o2.cz/zmena/cil",
+    "browser": "https://www.o2.cz/zmena/cil",
+    "headers": [
+      "checked",
+      200
+    ],
+    "decision": [
+      "ALLOWED",
+      "green"
+    ],
+    "offset": -14948
+  },
+  "late": {
+    "status": [
+      "stale",
+      "outdated",
+      "VALIDITY_CHANGED"
+    ],
+    "response": {
+      "contentType": "text/html",
+      "own": true,
+      "redirectCount": 1,
+      "status": 200,
+      "source": "navigation-timing"
+    },
+    "canonical": "https://www.o2.cz/zmena/cil",
+    "browser": "https://www.o2.cz/zmena/cil",
+    "headers": [
+      "checked",
+      200
+    ],
+    "decision": [
+      "ALLOWED",
+      "green"
+    ],
+    "offset": 1431
+  },
+  "lateChecked": {
+    "status": [
+      "stale",
+      "outdated",
+      "VALIDITY_CHANGED"
+    ],
+    "response": {
+      "contentType": "text/html",
+      "own": true,
+      "redirectCount": 1,
+      "status": 200,
+      "source": "navigation-timing"
+    },
+    "canonical": "https://www.o2.cz/zmena/cil",
+    "browser": "https://www.o2.cz/zmena/cil",
+    "headers": [
+      "checked",
+      200
+    ],
+    "decision": [
+      "ALLOWED",
+      "green"
+    ],
+    "offset": 2333
+  },
+  "lateHeaders": {
+    "status": [
+      "stale",
+      "outdated",
+      "VALIDITY_CHANGED"
+    ],
+    "response": {
+      "contentType": "text/html",
+      "own": true,
+      "redirectCount": 1,
+      "status": 200,
+      "source": "navigation-timing"
+    },
+    "canonical": "https://www.o2.cz/zmena/cil",
+    "browser": "https://www.o2.cz/zmena/cil",
+    "headers": [
+      "checked",
+      200
+    ],
+    "decision": [
+      "ALLOWED",
+      "green"
+    ],
+    "offset": 2358
+  },
+  "refreshed": {
+    "status": [
+      "done",
+      "current",
+      null
+    ],
+    "response": {
+      "contentType": "text/html",
+      "own": true,
+      "redirectCount": 1,
+      "status": 200,
+      "source": "navigation-timing"
+    },
+    "canonical": "https://www.o2.cz/zmena/cil",
+    "browser": "https://www.o2.cz/zmena/cil",
+    "headers": [
+      "not-observed",
+      null
+    ],
+    "decision": [
+      "EXPIRED",
+      "red"
+    ],
+    "offset": 2457
+  },
+  "events": {
+    "n": 20,
+    "versions": {
+      "collector": "1.1.7",
+      "analyzer": "1.4.3",
+      "output": "1.0",
+      "ruleset": "1.0",
+      "policy": "1.0"
+    },
+    "iface": "1.1",
+    "flow": [
+      [
+        0,
+        "idle",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        1,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        2,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "stale",
+        "outdated",
+        "VALIDITY_CHANGED",
+        "unavailable"
+      ],
+      [
+        3,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ]
+    ]
+  },
+  "error": {
+    "status": [
+      "done",
+      "current",
+      null
+    ],
+    "response": {
+      "contentType": "text/html",
+      "own": true,
+      "redirectCount": 0,
+      "status": 404,
+      "source": "navigation-timing"
+    },
+    "canonical": "https://www.o2.cz/puvodni/cil",
+    "browser": "https://www.o2.cz/puvodni/cil",
+    "headers": [
+      "not-observed",
+      null
+    ],
+    "decision": [
+      "PAGE_ERROR",
+      "orange"
+    ],
+    "offset": null
+  },
+  "changed": {
+    "status": [
+      "done",
+      "current",
+      null
+    ],
+    "response": {
+      "contentType": "text/html",
+      "own": true,
+      "redirectCount": 0,
+      "status": 404,
+      "source": "navigation-timing"
+    },
+    "canonical": "https://www.o2.cz/puvodni/cil",
+    "browser": "https://www.o2.cz/puvodni/cil",
+    "headers": [
+      "checked",
+      200
+    ],
+    "decision": [
+      "PAGE_ERROR",
+      "orange"
+    ],
+    "offset": null
+  },
+  "denied": {
+    "status": [
+      "done",
+      "current",
+      null
+    ],
+    "response": {
+      "contentType": "text/html",
+      "own": true,
+      "redirectCount": 0,
+      "status": 404,
+      "source": "navigation-timing"
+    },
+    "canonical": "https://www.o2.cz/puvodni/cil",
+    "browser": "https://www.o2.cz/puvodni/cil",
+    "headers": [
+      "checked",
+      200
+    ],
+    "decision": [
+      "NOINDEX_IN_HEADER",
+      "red"
+    ],
+    "offset": null
+  },
+  "errorEvents": {
+    "n": 9,
+    "versions": {
+      "collector": "1.1.7",
+      "analyzer": "1.4.3",
+      "output": "1.0",
+      "ruleset": "1.0",
+      "policy": "1.0"
+    },
+    "iface": "1.1",
+    "flow": [
+      [
+        0,
+        "idle",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ]
+    ]
+  }
+}
