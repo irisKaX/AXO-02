@@ -2935,14 +2935,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .p3 .pi-head .pi-title p{border-left:1px solid var(--rule);padding:3px 0 3px 15px;font-weight:550;letter-spacing:-.02em}
 #app .p3-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:14px;background:#f5f5f6;padding:5px;margin:0 0 var(--pg);flex:none}
 #app .p3 [data-tone=ok]{--accent:#066444;--signal:#098446}
-#app .p3 [data-tone=warn],#app .p3 [data-tone=manual]{--accent:#954000;--signal:#bc6100}
+#app .p3 [data-tone=warn],#app .p3 [data-tone=manual]{--accent:#ff6200;--signal:#ff7900}
 #app .p3 [data-tone=none]{--accent:#585568;--signal:#747182}
 #app .p3 [data-tone=bad]{--accent:#c61836;--signal:#ef233c}
 #app .p3 [data-tone=all]{--accent:#0050ff;--signal:#0050ff}
 #app .p3-strip button{display:flex;position:relative;align-items:center;gap:clamp(9px,1.2cqw,20px);padding:clamp(5px,.9vh,12px) clamp(10px,1.7cqw,32px);border:0;background:transparent;color:var(--ink);border-radius:10px;text-align:left;transition:background .18s,box-shadow .18s}
 #app .p3-strip button:enabled:hover{background:#fff}
 #app .p3-strip button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #22143f20}
-#app .p3-strip button[aria-pressed=true]:not(:first-child){box-shadow:inset 0 0 0 1.5px #6d29d9}
+#app .p3-strip button[aria-pressed=true]:not(:first-child){box-shadow:inset 0 0 0 2px var(--signal)}
 #app .p3-strip button:disabled{opacity:.65;cursor:default}
 #app .p3-strip button+button:before{content:'';position:absolute;top:15%;bottom:15%;left:0;width:1px;background:#dad9df}
 #app .p3-strip button:is(:hover,[aria-pressed=true]):before,#app .p3-strip button:is(:hover,[aria-pressed=true])+button:before{opacity:0}
@@ -2958,7 +2958,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .p3-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.84fr);grid-template-rows:repeat(3,minmax(min-content,1fr));gap:var(--pg);flex:1 1 0;min-height:0;padding:2px}
 #app .p3 .p3-card{position:relative;min-width:0;display:flex;flex-direction:column;border-radius:clamp(13px,1.55cqw,19px);background:#fff;box-shadow:0 0 0 1px var(--rule);transition:box-shadow .18s,transform .18s;--in:clamp(12px,1.5cqw,22px);--block:clamp(8px,calc(2.5vh - 6px),20px)}
 #app .p3 .p3-card:not(.sumShot):is(:hover,:focus-within){transform:translateY(-2px);box-shadow:0 0 0 1px #ccccd2,0 5px 12px #16161713}
-#app .p3 .p3-card.p3-match,#app .p3 .p3-card.p3-match:hover{box-shadow:0 0 0 2px #6d29d9}
+#app .p3 .p3-card.p3-match,#app .p3 .p3-card.p3-match:hover{box-shadow:0 0 0 2px var(--signal)}
 #app .p3 .p3-card button{border:none;background:none;text-align:left;color:inherit;margin:0;padding:0;cursor:pointer}
 #app .p3 .p3-card button.p3-body{display:flex;flex:1;flex-direction:column;justify-content:space-between;align-items:stretch;width:100%;border-radius:inherit;padding:var(--block) var(--in);gap:clamp(4px,calc(1.7vh - 6px),13px);font:400 clamp(13px,1.45cqw,16px)/1.33 AxInter,sans-serif}
 #app .p3 :is(.p3-top,.p3-name,.p3-state,.p3-direct,.p3-info,.p3-info>span,.p3-mobile){display:flex;align-items:center}
@@ -2978,8 +2978,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .p3 .p3-info>span{gap:5px;white-space:nowrap}
 #app .p3 .p3-info>span+span:not(.p3-pics){padding-left:clamp(11px,1.65cqw,22px);border-left:1px solid var(--p3-line)}
 #app .p3 .p3-info b{font-weight:700;color:var(--ink);font-size:1.21em;letter-spacing:-.035em}
-#app .p3 .p3-info .p3-h1 b{color:#0050ff}
-#app .p3 .p3-info .p3-h1{flex:2;min-width:0;gap:8px}
+#app .p3 .p3-info .p3-h1 b{color:#098446;overflow:clip}
+#app .p3 .p3-info .p3-h1{flex:1;min-width:0}
 .p3-info strong{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
 #app .p3 .p3-info .p3-pics{margin-left:auto;gap:4px}
 #app .p3 .p3-info img{height:clamp(28px,6vh,52px);width:auto;border-radius:4px;max-width:72px;object-fit:contain}
@@ -3019,8 +3019,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .p3 .p3-info .p3-stat{flex:1;align-items:flex-start;justify-content:center;flex-direction:column;gap:2px;line-height:1.15}
 #app .p3 .p3-info .p3-stat b{font-size:clamp(17px,2cqw,25px);line-height:1.05}
 #app .p3 .p3-info b small{font-size:.77em;font-weight:450;color:var(--p3-sub);letter-spacing:-.02em}
-#app .p3 .p3-info .p3-h1 b{font:700 clamp(24px,3cqw,36px)/1 AxBig,sans-serif}
-#app .p3 .p3-info .p3-h1 strong{font-size:1.22em}
+#app .p3 .p3-info .p3-h1 b{font:700 clamp(30px,min(4.5cqw,6.6vh),48px)/1 AxBig,sans-serif}
+#app .p3 [data-area="1"][data-tone=bad] .p3-h1 b{color:var(--signal)}
 #app .p3 .p3-info .p3-pics{padding-left:6px;max-width:34%}
 #app .p3 .p3-info .p3-pics img{width:clamp(30px,4cqw,52px);height:clamp(24px,4.2vh,40px);object-fit:cover}
 #app .p3 .p3-info .p3-og img{height:clamp(24px,5.5vh,43px);display:block}
@@ -3041,7 +3041,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 }
 
 #app .p3 .p3-info .p3-stat b small{margin-left:2px}
-#app .p3 [data-area="0"][data-tone="warn"] .p3-over b{color:#954000}
+#app .p3 [data-area="0"][data-tone="warn"] .p3-over b{color:var(--accent)}
 #app .p3 [data-area="3"][data-tone="bad"] .p3-stat:nth-child(2) b{color:#c61836}
 @media(min-height:585px) and (max-height:650px){
  #app .p3 .p3-card button.p3-body{font-size:clamp(13px,1.42cqw,14.5px);gap:7px}
@@ -3058,6 +3058,25 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 }
 @container(max-width:775px){
  #app .p3-grid{flex:none}
+}
+
+#app .p3 .p3-strip button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@layer axoIcons {
+#app .pi-head .analysis-tools button.p2-home{
+ background:#6d29d9!important;color:#fff!important;
+ transition:background-color .18s,scale 90ms,box-shadow .18s!important
+}
+#app .pi-head .analysis-tools button.p2-home svg{color:inherit;transition:transform .18s var(--ax-ease)}
+#app .pi-head .analysis-tools button.p2-home:enabled:hover{background:#4b13bf!important;box-shadow:0 3px 8px #4b13bf33!important}
+#app .pi-head .analysis-tools button.p2-home:enabled:active{background:#3c1196!important;scale:.96!important;box-shadow:none!important}
+#app .pi-head .analysis-tools button.p2-home:focus-visible{outline:2px solid #6d29d9;outline-offset:3px}
+#app .pi-head .analysis-tools button.p2-home:disabled{background:#ebebee!important;color:#696970!important;cursor:default;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){
+ #app .pi-head .analysis-tools button.p2-home:enabled:hover svg{transform:translateX(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #app .pi-head .analysis-tools button.p2-home,#app .pi-head .analysis-tools button.p2-home svg{transition:none!important;scale:1!important}
+}
 }
 </style>
 <style id="pi281">
@@ -19995,7 +20014,7 @@ function piOverviewData(report){
  const ok=hint=>['ok',0,hint];
  const states=[
   outside.length?[outside.some(([v])=>!v)?'bad':'warn',outside.length,metaNote]:ok('Titulek i popis mají doporučenou délku.'),
-  gaps||h1.length!==1?['warn',gaps+Number(h1.length!==1),!h1.length?'Hlavní nadpis chybí.':h1.length>1?'Stránka má více hlavních nadpisů.':'V hierarchii chybí úroveň nadpisu.']:ok('Nadpisy na sebe správně navazují.'),
+  gaps||h1.length!==1?[h1.length!==1?'bad':'warn',gaps+Number(h1.length!==1),!h1.length?'Hlavní nadpis chybí.':h1.length>1?'Stránka má více hlavních nadpisů.':'V hierarchii chybí úroveň nadpisu.']:ok('Nadpisy na sebe správně navazují.'),
   issues.length?['bad',issues.length,linkNote]:ok(linkNote),
   diff.length?['bad',diff.length,priceNote]:unknown.length?['warn',0,priceNote]:ok(priceNote),
   report.missing?['warn',report.missing,report.missing===1?'U jednoho obrázku chybí atribut alt.':report.missing===2?'Dvěma obrázkům chybí atribut alt.':'U '+report.missing+' obrázků chybí atribut alt.']:ok('Všechny obrázky mají atribut alt.'),
@@ -20056,7 +20075,7 @@ function overview(){
   const matched=report.prices.length-diff.length-unknown.length;
   const extras=[
    stat(Array.from(report.title||'').length,'Titulek',60,'Doporučená délka je 30 až 60 znaků.')+stat(Array.from(report.description||'').length,'Popis',160,'Doporučená délka je 120 až 160 znaků.'),
-   \`<span class="p3-h1"><b>H1</b><strong>\${esc(h1[0]?.text||'Chybí')}</strong></span>\`+stat(headings.length,'Nadpisů'),
+   \`<span class="p3-h1" data-ax-tip="\${esc(h1.length===1?h1[0].text:states[1][2])}"><b>H1</b></span>\`+stat(headings.length,'Nadpisů'),
    stat(links.length,scope==='Celá stránka'?'Celá stránka':'V obsahu')+stat(links.filter(l=>l.type==='Interní').length,'Interní')+stat(links.filter(l=>l.cta).length,'CTA'),
    stat(matched,'Shoda')+stat(diff.length,'Neshoda')+stat(unknown.length,'Nelze porovnat',null,unknown.map(x=>x.name+' – '+x.note).join(', ')),
    stat(report.images,'Celkem')+stat(report.empty,'Prázdný alt',null,'U dekorativních obrázků může být prázdný alt záměrný.')+\`<span class="p3-pics">\${missing.slice(0,2).map(thumb).join('')}</span>\`,
@@ -21205,7 +21224,9 @@ function summaryHeadings(){ const rows=[],stack=[];
    const row={level,text,hidden,area,id:rows.length,parents:[...stack]};
    rows.push(row);stack.push(row);
  }
- add(1,axoDashboard.currentReport()?.record?.[8]||'Oneplay');
+ const current=axoDashboard.currentReport();
+ const heading=current?current.record?.[8]?.trim():'Oneplay';
+ if(hvKnown(heading))add(1,heading);
  add(2,'Objednejte si Oneplay s HBO Max');
  ['Komfort','Extra Zábava','Extra Sport','Maximum'].forEach(x=>add(3,x+' + HBO Max'));
  add(2,'Streamovací služba HBO Max',true);
@@ -26237,7 +26258,7 @@ document.body.append(document.getElementById("axo-controls"));
  /* Česká sazba pouze ve vykresleném rozhraní. Nesahat na vstupy, kód, URL a přebíraná data. */
  function axTypography(root){
   const skip='script,style,noscript,template,textarea,input,select,pre,code,kbd,samp,svg,canvas,[contenteditable],[data-raw],.actual-url,.note-address,.tab-summary small,.md-value p,.ht-title,.ex-hits mark,.filename,.cvitem strong,.lk-source,.og-source,.ht-code,.ed-canvas,[lang="en"]';
-  const single=/(^|[\\s„“«"('‘\\[–—])([aAiIkKoOsSuUvVzZ]) +(?=\\S|$)/gu;
+  const single=/(^|[\\s„“«"('‘\\[–—])((?:[vV][eE]|[aAiIkKoOsSuUvVzZ])) +(?=\\S|$)/gu;
   const unit=/(\\d) +(?=(?:Kč|EUR|USD|€|%|‰|°C|kB|KB|MB|GB|TB|px|mm|cm|m|km|min|hod|s|ks|Mb\\/s|Gb\\/s|kWh)(?![\\p{L}\\d]))/gu;
   const short=/(^|\\s)(č\\.|např\\.|tj\\.|cca|str\\.|obr\\.|odst\\.|Ing\\.|Mgr\\.|Bc\\.|MUDr\\.) +(?=\\S)/gu;
   const date=/(\\b\\d{1,2}\\.) +(?=\\d{1,2}\\.|\\d{4}\\b|(?:ledna|února|března|dubna|května|června|července|srpna|září|října|listopadu|prosince)\\b)/gu;
@@ -26245,7 +26266,7 @@ document.body.append(document.getElementById("axo-controls"));
    const el=n.parentElement,src=n.data;
    if(!el||!src.includes(' ')||el.closest(skip))return;
    let out=src.replace(single,'$1$2\\u00a0').replace(unit,'$1\\u00a0').replace(short,'$1$2\\u00a0').replace(date,'$1\\u00a0');
-   if(out.startsWith(' ')&&n.previousSibling?.matches?.('span,strong,b,i,em,a,mark')&&/^(?:[aAiIkKoOsSuUvVzZ])$/u.test(n.previousSibling.textContent))out='\\u00a0'+out.trimStart();
+   if(out.startsWith(' ')&&n.previousSibling?.matches?.('span,strong,b,i,em,a,mark')&&/^(?:(?:[vV][eE]|[aAiIkKoOsSuUvVzZ]))$/u.test(n.previousSibling.textContent))out='\\u00a0'+out.trimStart();
    if(out!==src)n.data=out;
   }
   function apply(node){
@@ -27430,7 +27451,7 @@ SOFTWARE.
  /* Česká sazba pouze ve vykresleném rozhraní. Nesahat na vstupy, kód, URL a přebíraná data. */
  function axTypography(root){
   const skip='script,style,noscript,template,textarea,input,select,pre,code,kbd,samp,svg,canvas,[contenteditable],[data-raw],.actual-url,.note-address,.tab-summary small,.md-value p,.ht-title,.ex-hits mark,.filename,.cvitem strong,.lk-source,.og-source,.ht-code,.ed-canvas,[lang="en"]';
-  const single=/(^|[\s„“«"('‘\[–—])([aAiIkKoOsSuUvVzZ]) +(?=\S|$)/gu;
+  const single=/(^|[\s„“«"('‘\[–—])((?:[vV][eE]|[aAiIkKoOsSuUvVzZ])) +(?=\S|$)/gu;
   const unit=/(\d) +(?=(?:Kč|EUR|USD|€|%|‰|°C|kB|KB|MB|GB|TB|px|mm|cm|m|km|min|hod|s|ks|Mb\/s|Gb\/s|kWh)(?![\p{L}\d]))/gu;
   const short=/(^|\s)(č\.|např\.|tj\.|cca|str\.|obr\.|odst\.|Ing\.|Mgr\.|Bc\.|MUDr\.) +(?=\S)/gu;
   const date=/(\b\d{1,2}\.) +(?=\d{1,2}\.|\d{4}\b|(?:ledna|února|března|dubna|května|června|července|srpna|září|října|listopadu|prosince)\b)/gu;
@@ -27438,7 +27459,7 @@ SOFTWARE.
    const el=n.parentElement,src=n.data;
    if(!el||!src.includes(' ')||el.closest(skip))return;
    let out=src.replace(single,'$1$2\u00a0').replace(unit,'$1\u00a0').replace(short,'$1$2\u00a0').replace(date,'$1\u00a0');
-   if(out.startsWith(' ')&&n.previousSibling?.matches?.('span,strong,b,i,em,a,mark')&&/^(?:[aAiIkKoOsSuUvVzZ])$/u.test(n.previousSibling.textContent))out='\u00a0'+out.trimStart();
+   if(out.startsWith(' ')&&n.previousSibling?.matches?.('span,strong,b,i,em,a,mark')&&/^(?:(?:[vV][eE]|[aAiIkKoOsSuUvVzZ]))$/u.test(n.previousSibling.textContent))out='\u00a0'+out.trimStart();
    if(out!==src)n.data=out;
   }
   function apply(node){
