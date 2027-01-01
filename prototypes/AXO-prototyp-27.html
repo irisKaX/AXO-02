@@ -3094,18 +3094,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  :root:not([data-static]) #app .pi4 .m5-stage.m5-switch{animation:m5-enter .21s ease-out}
 }
 @keyframes m5-enter{from{opacity:.55;transform:translateY(2px)}}
-#app .layout.ov.pi4 .pi-head .analysis-tools .m4-examples{display:inline-flex!important;align-items:center;width:auto;height:auto;gap:4px;padding:3px 4px;margin:-3px -4px;border-radius:6px;color:#6d29d9;background:white;font:650 13px/1.3 AxInter,sans-serif;transition:background .15s,color .15s}
-#app .layout.ov.pi4 .pi-head .analysis-tools .m4-examples:hover{color:white;background:#6d29d9}
-#app .pi4 .m4-examples svg{width:15px;height:15px}
-#app .pi4 .m4-modal{width:min(580px,95vw);padding:21px;overflow:auto;scrollbar-gutter:auto}
-#app .pi4 .m4-modal .p2-options{gap:7px}
-#app .pi4 .m4-modal .p2-options button{display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;border-radius:11px;padding:9px 10px;text-align:left;color:var(--ink);border:1px solid var(--rule);font:650 14px/1.25 AxInter,sans-serif;transition:background .16s,color .16s}
-#app .pi4 .m4-modal small{display:block;color:var(--sub4);font-size:12px;font-weight:450;margin-top:3px}
-#app .pi4 .m4-modal .p2-options button[aria-pressed=true]{color:#0050ff;box-shadow:inset 0 0 0 1px #0050ff;border-color:#0050ff}
-#app .pi4 .m4-modal .p2-options button:hover{color:#fff;background:#6d29d9;border-color:#6d29d9;box-shadow:none}
-#app .pi4 .m4-modal .p2-options button:hover :is(svg,small){color:inherit}
-#app .pi4 .m4-modal button:focus-visible,#app .pi4 .m4-examples:focus-visible{outline:2px solid #6d29d9;outline-offset:2px}
-#app .pi4 .m4-modal .p2-dialog-title button{border:0;cursor:pointer}
+#app .layout.ov:is(.pi4,.pi5) .pi-head .analysis-tools .m4-examples{display:inline-flex!important;align-items:center;width:auto;height:auto;gap:4px;padding:3px 4px;margin:-3px -4px;border-radius:6px;color:#6d29d9;background:white;font:650 13px/1.3 AxInter,sans-serif;transition:background .15s,color .15s}
+#app .layout.ov:is(.pi4,.pi5) .pi-head .analysis-tools .m4-examples:hover{color:white;background:#6d29d9}
+#app :is(.pi4,.pi5) .m4-examples svg{width:15px;height:15px}
+#app :is(.pi4,.pi5) .m4-modal{width:min(580px,95vw);padding:21px;overflow:auto;scrollbar-gutter:auto}
+#app :is(.pi4,.pi5) .m4-modal .p2-options{gap:7px}
+#app :is(.pi4,.pi5) .m4-modal .p2-options button{display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;border-radius:11px;padding:9px 10px;text-align:left;color:var(--ink);border:1px solid var(--rule);font:650 14px/1.25 AxInter,sans-serif;transition:background .16s,color .16s}
+#app :is(.pi4,.pi5) .m4-modal small{display:block;color:var(--sub4);font-size:12px;font-weight:450;margin-top:3px}
+#app :is(.pi4,.pi5) .m4-modal .p2-options button[aria-pressed=true]{color:#0050ff;box-shadow:inset 0 0 0 1px #0050ff;border-color:#0050ff}
+#app :is(.pi4,.pi5) .m4-modal .p2-options button:hover{color:#fff;background:#6d29d9;border-color:#6d29d9;box-shadow:none}
+#app :is(.pi4,.pi5) .m4-modal .p2-options button:hover :is(svg,small){color:inherit}
+#app :is(.pi4,.pi5) .m4-modal button:focus-visible,#app :is(.pi4,.pi5) .m4-examples:focus-visible{outline:2px solid #6d29d9;outline-offset:2px}
+#app :is(.pi4,.pi5) .m4-modal .p2-dialog-title button{border:0;cursor:pointer}
 #app .pi4 .m4-robots dl{align-content:space-evenly}
 #app .pi4 .m4-field:has(textarea:not([hidden])) .m4-head{margin-bottom:5px}
 #app .pi4 .m4-field .m4-value:has(textarea:not([hidden])){margin-bottom:4px}
@@ -3117,9 +3117,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 .m4-robots[data-tone=bad] dd[data-alert],#app .pi4 .m4-robots[data-tone=warn] dd[data-alert]{color:var(--accent)}
 #app .pi4 .m4-field .m4-state svg{flex:none}
 @media(max-height:550px){
- #app .pi4 .m4-modal{padding:14px 18px;max-height:96vh}
- #app .pi4 .m4-modal p{margin:6px 0 10px}
- #app .pi4 .m4-modal .p2-options button{padding:6px 9px}
+ #app :is(.pi4,.pi5) .m4-modal{padding:14px 18px;max-height:96vh}
+ #app :is(.pi4,.pi5) .m4-modal p{margin:6px 0 10px}
+ #app :is(.pi4,.pi5) .m4-modal .p2-options button{padding:6px 9px}
 }
 @container(max-width:745px){
  #app .pi4 .m4-stack+.m4-stack{grid-template-rows:auto auto}
@@ -3134,11 +3134,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  #app .pi4 .m4-field .m4-value p{font-size:.96em}
  #app .pi4 .m4-grid{font-size:13px}
 }
-#app .pi4 .m4-modal .p2-options button[data-case=clean]:not(:hover) svg{color:#098446}
-#app .pi4 .m4-modal .p2-options button[data-tone=bad]:not(:hover) svg{color:#ef233c}
-#app .pi4 .m4-modal .p2-options button[data-tone=warn]:not(:hover) svg{color:#ff7900}
-#app .pi4 .m4-modal .p2-options button[data-tone=none]:not(:hover) svg{color:#62626c}
-#app .pi4 .m4-modal .p2-options button[aria-pressed=true]:not(:hover) small{color:#0050ff}
+#app :is(.pi4,.pi5) .m4-modal .p2-options button[data-case=clean]:not(:hover) svg{color:#098446}
+#app :is(.pi4,.pi5) .m4-modal .p2-options button[data-tone=bad]:not(:hover) svg{color:#ef233c}
+#app :is(.pi4,.pi5) .m4-modal .p2-options button[data-tone=warn]:not(:hover) svg{color:#ff7900}
+#app :is(.pi4,.pi5) .m4-modal .p2-options button[data-tone=none]:not(:hover) svg{color:#62626c}
+#app :is(.pi4,.pi5) .m4-modal .p2-options button[aria-pressed=true]:not(:hover) small{color:#0050ff}
 #app .pi4 .m4-result .m4-source small{overflow-wrap:anywhere}
 #app .pi4 .m4-grid .m4-field .m4-value textarea{min-width:0}
 </style>
@@ -3305,6 +3305,52 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 @media(prefers-reduced-motion:reduce){
  #app .pi5 :is(.ht-folding,.ht-elbow svg){transition:none!important}
 }
+</style>
+<style id="pi55">
+/* PI5.5 • Katalog 43, 44 a 67 */
+#app .pi5 .h55-nav:not([hidden]){display:flex;align-items:center;gap:2px;flex:none;padding:2px;border-radius:10px;background:#f5f5f6}
+#app .pi5 .h55-nav [data-ax]{--ax-box:30px;--ax-round:8px;--ax-glyph:17px}
+#app .pi5 .h55-current{display:flex;align-items:center;gap:6px;min-height:30px;padding:0 7px;font:650 13px AxInter,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:#161617;background:transparent;border:none;border-radius:8px}
+#app .pi5 .h55-current svg{width:16px;height:16px;color:#6d29d9}
+#app .pi5 .h55-current:hover{color:white;background:#6d29d9}
+#app .pi5 .h55-current:hover svg{color:white}
+#app .pi5 .h55-nav:not([hidden])+#ht-total{margin-left:4px}
+#app .layout.pi5 #ht-issues:not([hidden]){border:1px solid #d6d6db;gap:7px;min-height:44px;padding:0 14px;background:white;color:#161617;font:650 14px AxInter,sans-serif;white-space:nowrap;box-shadow:none}
+#app .pi5 #ht-issues svg{width:18px;height:18px;color:#ff6200}
+#app .pi5 #ht-issues[data-tone=bad] svg{color:#ef233c}
+#app .layout.pi5 #ht-issues:not([hidden]):hover{color:#6d29d9;border-color:#6d29d9}
+#app .layout.pi5 #ht-issues:not([hidden])[aria-pressed=true]{color:white;background:#0050ff;border-color:#0050ff}
+#app .layout.pi5 #ht-issues[aria-pressed=true] svg{color:inherit}
+#app .pi5 .h55-flag{border:0;display:inline-flex;align-items:center;flex:none;gap:5px;border-radius:7px;padding:5px 9px;background:#ff6200;color:#101310;font:650 12px/1.3 AxInter,sans-serif;white-space:nowrap}
+#app .pi5 .h55-flag[data-tone=bad]{background:#c61836;color:#fff}
+#app .pi5 .h55-flag svg{width:16px;height:16px;stroke-width:2.2}
+#app .pi5 .h55-flag:hover{box-shadow:0 0 0 2px white,0 0 0 3px #161617}
+#app .pi5 :is(.h55-flag,.h55-current,.h55-refs button,#ht-issues):focus-visible{outline:2px solid #6d29d9;outline-offset:2px}
+#app .pi5 .ht-row.h55-active:not(:hover){background:#f5f5f6}
+#app .pi5 .h55-blank{font-style:italic;color:#585568}
+#app .pi5 .h55-note{position:relative;z-index:1;background:#fff;--line:#ff6200;border-left:3px solid var(--line);margin:7px 8px 13px calc(51px + var(--depth,0)*var(--step));padding:0 0 1px 14px;overflow-wrap:anywhere;letter-spacing:-.012em;font:400 clamp(13px,1.42cqw,15px)/1.44 AxInter,sans-serif;color:#161617;animation:ax-in .16s ease-out}
+#app .pi5 .h55-note[data-tone=bad]{--line:#ef233c}
+#app .pi5 .h55-head{display:flex;align-items:center;gap:10px;margin-bottom:1px}
+#app .pi5 .h55-note strong{font:700 clamp(16px,1.8cqw,18px)/1.2 AxInter,sans-serif;letter-spacing:-.024em}
+#app .pi5 .h55-head [data-ax]{margin-left:auto;--ax-box:28px;--ax-round:7px}
+#app .pi5 .h55-note p{font:inherit;margin:0;color:#585568;text-wrap:pretty}
+#app .pi5 .h55-note p+p{color:#161617;margin-top:5px}
+#app .pi5 .h55-note b{font-weight:700;margin-right:5px}
+#app .pi5 .h55-refs{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+#app .pi5 .h55-refs button{padding:5px 8px;border:1px solid var(--rule);border-radius:8px;background:white;font:600 12px AxInter,sans-serif;color:#161617;white-space:nowrap}
+#app .pi5 .h55-refs [aria-pressed=true]{background:#0050ff;border-color:#0050ff;color:white}
+#app .pi5 .h55-refs button:hover{border-color:#6d29d9;background:#6d29d9;color:white}
+@container(max-width:850px){
+ #app .pi5 .h55-nav:not([hidden])~#ht-depth>span{display:none}
+ #app .pi5 .h55-nav:not([hidden])~#ht-depth button{padding-inline:7px}
+ #app .layout.pi5 #ht-issues:not([hidden]){padding-inline:9px;font-size:13px}
+}
+@container(max-width:760px){
+ #app .pi5 .ht-summary:has(.h55-nav:not([hidden])){flex-wrap:wrap}
+ #app .pi5 .ht-summary:has(.h55-nav:not([hidden])) #ht-total{font-size:12px}
+ #app .pi5 #ht-issues span{display:none}
+}
+@media(prefers-reduced-motion:reduce){#app .pi5 .h55-note{animation:none}}
 </style>
 <style id="pi51">
 /* PI5.1–2 • Aktuální analýza. Katalog 44 a 45. */
@@ -21917,6 +21963,7 @@ function piUpdateMarks(){
   }
  });
  rail.parentElement.syncMetaMark?.();
+ rail.parentElement.syncHeadingMark?.();
 }
 function piNavigate(e){
  const buttons=Array.from(e.currentTarget.querySelectorAll('button')),i=buttons.indexOf(e.target);
@@ -22020,28 +22067,264 @@ function summaryHeadings(){ const rows=[],stack=[];
  add(2,'Kontakty',false,'Patička');add(2,'Podpora',false,'Patička');
 return rows}
 // PI5.1 – stav je vždy za celou stránku, nezávisle na filtrech seznamu.
+// PI5.5 • Jeden nález může souviset s více nadpisy, případně s žádným (chybějící H1).
 function piHeadingCheck(rows){
  const h1=rows.filter(r=>r.level===1);
- const gaps=rows.filter((r,i)=>i>0&&r.level>rows[i-1].level+1);
- const missing=!h1.length, several=h1.length>1, hidden=h1.length===1&&h1[0].hidden;
- const count=gaps.length+Number(missing||several||hidden);
- const tone=missing?'bad':count?'warn':'ok';
- const note=missing?'Hlavní nadpis chybí.':several?'Stránka má více hlavních nadpisů.':hidden?'Hlavní nadpis je skrytý.':gaps.length?'V hierarchii chybí úroveň nadpisu.':'Nadpisy na sebe správně navazují.';
- return {h1,gaps,state:[tone,count,note]};
+ const findings=[],siblings=new Map();
+ const add=(tone,short,title,why,advice,targets)=>findings.push({tone,short,title,why,advice,targets});
+ const describe=r=>'H'+r.level+(r.text.trim()?' „'+r.text.trim()+'“':' bez textu');
+ const where=r=>r.parents.at(-1)?'pod nadpisem '+describe(r.parents.at(-1)):'v části „'+r.area+'“';
+ if(!h1.length)add('bad','Chybí H1','Chybí hlavní nadpis H1',
+  rows.length?'První nadpis stránky je '+describe(rows[0])+'.':'Na stránce není žádný nadpis.',
+  'Doplň na začátek hlavního obsahu jeden viditelný H1, který pojmenuje téma stránky.',[]);
+ if(h1.length>1)add('warn','Více H1','Stránka má více hlavních nadpisů',
+  'Jako H1 jsou označené '+h1.map(r=>'„'+(r.text.trim()||'Bez textu')+'“').join(', ')+'.',
+  'Ověř, který nadpis pojmenovává celou stránku. Pokud ostatní otevírají jen její části, použij pro ně odpovídající nižší úroveň.',h1);
+ rows.forEach((r,i)=>{
+  const text=r.text.trim(),prev=rows[i-1];
+  if(!text)add('bad','Prázdný H'+r.level,'Nadpis H'+r.level+' nemá text',
+   'Prázdný nadpis '+where(r)+' neříká, co v této části následuje.',
+   'Doplň stručný název sekce. Pokud nadpis slouží jen jako mezera, odstraň ho a uprav odsazení.',[r]);
+  if(r.level===1&&r.hidden)add('warn','Skrytý H1','Hlavní nadpis je skrytý',
+   describe(r)+' při analýze nebyl vidět.',
+   'Ověř zobrazení stránky na počítači i mobilu. Pokud má návštěvník tento nadpis vidět, uprav jeho viditelnost.',[r]);
+  if(prev&&prev.area===r.area&&r.level>prev.level+1){
+   const next=prev.level+1;
+   add('warn','Chybí H'+next,'Po H'+prev.level+' následuje H'+r.level,
+    'Mezi '+describe(prev)+' a '+describe(r)+' chybí úroveň H'+next+'.',
+    'Pokud jde o přímou podsekci, změň H'+r.level+' na H'+next+'. Jinak doplň chybějící nadřazený nadpis.',[r]);
+  }
+  if(!text||r.hidden||r.level===1)return;
+  const key=[r.area,r.parents.at(-1)?.id,r.level,text.normalize('NFC').replace(/\\s+/gu,' ').toLocaleLowerCase('cs')].join('|');
+  if(!siblings.has(key))siblings.set(key,[]);
+  siblings.get(key).push(r);
+ });
+ for(const group of siblings.values()){
+  if(group.length<2)continue;
+  const first=group[0];
+  add('warn','Stejný text','Nadpis se ve stejné sekci opakuje',
+   describe(first)+' se '+where(first)+' zobrazuje '+group.length+'×.',
+   'Porovnej obsah těchto částí. Pokud se liší, upřesni názvy. Záměrné opakování můžeš ponechat.',group);
+ }
+ findings.sort((a,b)=>Number(b.tone==='bad')-Number(a.tone==='bad')||(a.targets[0]?.id??-1)-(b.targets[0]?.id??-1));
+ const count=findings.length,errors=findings.filter(f=>f.tone==='bad').length,warnings=count-errors;
+ const tone=errors?'bad':count?'warn':'ok';
+ const label=[errors&&hvPlural(errors,'chyba','chyby','chyb'),warnings&&warnings+' doporučení'].filter(Boolean).join(' a ');
+ const note=count===0?'Nadpisy na sebe správně navazují.':count===1?findings[0].title+'.':label+'.';
+ return {h1,findings,label,state:[tone,count,note]};
 }
-function piHeadingSummary(app,rows,hiddenIcon,glyph,copy,details){
+
+const pi55Cases=[
+ ['oneplay','Oneplay','Původní výsledek analýzy','layers'],
+ ['mixed','Více nálezů','Chyba a dvě doporučení','circle-x'],
+ ['missing','Chybí H1','Stránka začíná úrovní H2','circle-x'],
+ ['several','Více H1','Dva hlavní nadpisy','triangle-alert'],
+ ['hidden','Skrytý H1','Kontrola viditelnosti','triangle-alert'],
+ ['empty','Prázdný nadpis','H3 bez textu','circle-x'],
+ ['gap','Skok v hierarchii','Po H2 následuje H4','triangle-alert'],
+ ['duplicate','Shodné nadpisy','Dvě viditelné H4 v jedné sekci','triangle-alert']
+];
+function pi55Sample(mode){
+ const rows=summaryHeadings();
+ if(mode==='oneplay')return rows;
+ // Oddělená ukázka. Po změně úrovně přestavíme cesty i pořadí ve stromu.
+ const has=k=>mode===k||mode==='mixed';
+ const first=rows.find(r=>r.level===1);
+ if(mode==='missing'&&first)rows.splice(rows.indexOf(first),1);
+ if(mode==='hidden'&&first)first.hidden=true;
+ if(mode==='several')rows.splice(8,0,{...first,text:'Nabídka Oneplay'});
+ if(has('empty'))rows.find(r=>r.text==='Extra Sport + HBO Max').text='';
+ if(has('gap'))rows.find(r=>r.text==='Oblíbené seriály').level=4;
+ if(has('duplicate'))rows.find(r=>r.text==='Herní konzole'&&!r.hidden).text='Počítač';
+ const stack=[];
+ rows.forEach((r,i)=>{
+  if(rows[i-1]?.area!==r.area)stack.length=0;
+  while(stack.length&&stack.at(-1).level>=r.level)stack.pop();
+  r.id=i;r.parents=stack.slice();stack.push(r);
+ });
+ return rows;
+}
+function pi55ExamplePicker(root,mode,report){
  const {escape:esc,icon}=axoLinks;
- const {h1,gaps,state:[tone,count]}=piHeadingCheck(rows);
+ const name=pi55Cases.find(x=>x[0]===mode)[1];
+ const date=root.querySelector('.ovdate small');
+ date.innerHTML=\`<button class="m4-examples" aria-haspopup="dialog" aria-label="Ukázky stavů nadpisů">\${mode==='oneplay'?'Ukázky stavů':esc(name)} \${icon('chevron-down')}</button>\`;
+ const trigger=date.firstElementChild,dialog=document.createElement('dialog');
+ dialog.className='p2-chooser m4-modal';
+ dialog.setAttribute('aria-labelledby','h55-choose');
+ dialog.innerHTML=\`<div class="p2-dialog-title"><h2 id="h55-choose">Ukázky stavů</h2><button aria-label="Zavřít">\${icon('x')}</button></div>
+  <p>Ukázky platí jen pro Nadpisy. Po návratu do Přehledu uvidíš původní výsledek analýzy.</p>
+  <div class="p2-options">\${pi55Cases.map(([id,label,hint,ic])=>\`<button data-case="\${id}" data-tone="\${ic==='circle-x'?'bad':ic==='layers'?'ok':'warn'}" aria-pressed="\${id===mode}">\${icon(ic)}<span>\${label}<small>\${hint}</small></span></button>\`).join('')}</div>\`;
+ root.append(dialog);
+ trigger.onclick=()=>{dialog.showModal();dialog.querySelector('[aria-pressed=true]').focus()};
+ dialog.onclick=e=>{
+  const button=e.target.closest('button');
+  if(!button){
+   const box=dialog.getBoundingClientRect();
+   if(e.target!==dialog||e.clientX>=box.left&&e.clientX<=box.right&&e.clientY>=box.top&&e.clientY<=box.bottom)return;
+  }
+  dialog.close();
+  if(button?.dataset.case&&button.dataset.case!==mode){
+   headingPreview(null,button.dataset.case);
+   piApp.querySelector('.pi5 .m4-examples').focus({preventScroll:true});
+  }
+ };
+ root.syncHeadingMark=()=>{
+  const item=root.querySelector('[data-pi-area="1"]'),mark=item.querySelector('.pi-mark');
+  const [tone,n,note]=report.state;
+  mark.dataset.tone=tone;mark.dataset.count=n||'';
+  item.dataset.axTip=note;item.setAttribute('aria-description',note);
+ };
+ root.syncHeadingMark();
+}
+// PI5.5 • Navigace v aktuální množině nálezů, včetně skupin a sbalených větví.
+function pi55Navigator(root,report,tree){
+ const {escape:esc,icon}=axoLinks;
+ const list=root.querySelector('#ht-list'),nav=document.createElement('div');
+ nav.className='h55-nav';
+ nav.setAttribute('role','group');nav.setAttribute('aria-label','Procházet nálezy');
+ nav.innerHTML=\`<button data-ax="icon" aria-label="Předchozí nález" data-ax-tip="Předchozí nález"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+ <button class="h55-current" data-ax-tip="Ukázat nález">\${icon('locate-fixed')}<span aria-live="polite"></span></button>
+ <button data-ax="icon" aria-label="Další nález" data-ax-tip="Další nález">\${icon('chevron-right')}</button>\`;
+ root.querySelector('.ht-summary').prepend(nav);
+ const [prev,jump,next]=nav.children;
+ let entries=[],active=0,expanded=null,initial=true;
+ function sync(){
+  const n=entries.length,focused=document.activeElement;
+  nav.hidden=!n;
+  if(!n)return;
+  prev.hidden=next.hidden=n===1;
+  prev.disabled=active===0;
+  next.disabled=active===n-1;
+  const label=n===1?'Ukázat nález':'Nález '+(active+1)+(n===3?' ze ':' z ')+n;
+  jump.querySelector('span').textContent=label;
+  jump.setAttribute('aria-label',label+', '+entries[active].finding.title);
+  jump.dataset.axTip=entries[active].finding.title;
+  if(focused===prev&&prev.disabled||focused===next&&next.disabled)jump.focus({preventScroll:true});
+ }
+ function close(focus=false){
+  if(!expanded)return;
+  const {row,button,note}=expanded;
+  if(button){
+   button.setAttribute('aria-expanded','false');
+   button.removeAttribute('aria-controls');
+   row.classList.remove('h55-active');
+  }
+  note.remove();
+  expanded=null;
+  if(focus)(button||jump).focus({preventScroll:true});
+ }
+ function show(index,ref=0,scroll=true){
+  if(!entries[index])return;
+  active=index;
+  const {finding,places}=entries[index];
+  const {row,button,target}=places[ref]||{};
+  close();
+  const note=document.createElement('section');
+  note.className='h55-note';note.dataset.tone=finding.tone;note.id='h55-detail';
+  note.setAttribute('aria-labelledby','h55-heading');
+  const related=places.length>1?\`<div class="h55-refs" role="group" aria-label="Související nadpisy">\${places.map(({target:t},i)=>\`<button data-ref="\${i}" aria-pressed="\${i===ref}" data-ax-tip="\${esc(t.text)}">Řádek \${t.id+1}</button>\`).join('')}</div>\`:'';
+  note.innerHTML=\`<div class="h55-head"><strong id="h55-heading">\${esc(finding.title)}</strong>\${related}
+    <button data-ax="icon" data-ax-tip="Skrýt doporučení" aria-label="Skrýt doporučení">\${icon('x')}</button></div>
+    <p>\${esc(finding.why)}</p><p><b>Doporučení</b> \${esc(finding.advice)}</p>\`;
+  note.querySelector('[data-ax]').onclick=()=>close(true);
+  note.querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>{
+   show(index,+b.dataset.ref);
+   expanded.note.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  });
+  const point=button&&row;
+  list.classList.add('ht-instant');
+  if(point){
+   const fold=row.closest('.ht-folding');
+   if(row.matches('.hf-entry')){
+    if(fold?.inert){
+     fold.inert=false;
+     fold.previousElementSibling.setAttribute('aria-expanded','true');
+    }
+   }else tree.reveal(target);
+   row.classList.add('h55-active');
+   button.setAttribute('aria-controls',note.id);
+   button.setAttribute('aria-expanded','true');
+   row.nextElementSibling.after(note);
+  }else list.prepend(note);
+  expanded={row,button,note};
+  sync();
+  const box=list.getBoundingClientRect(),at=(point||note).getBoundingClientRect().top;
+  const space=box.height-(note.getBoundingClientRect().bottom-at);
+  if(scroll){
+   const margin=point&&space>46?Math.min(46,space-4):4;
+   list.scrollTop+=at-box.top-margin;
+  }
+  list.classList.remove('ht-instant');
+ }
+ prev.onclick=()=>show(active-1);
+ next.onclick=()=>show(active+1);
+ jump.onclick=()=>show(active);
+ list.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&expanded&&!e.target.closest('.ht-code')&&!e.target.matches('[data-do=html][aria-expanded=true]')){
+   e.preventDefault();close(true);
+  }
+ });
+ return function mount(matches,filtered,issuesOnly){
+  const before=entries[active]?.finding;
+  expanded=null;
+  const allowed=new Set(matches);
+  entries=[];
+  for(const finding of report.findings){
+   const targets=finding.targets.filter(r=>allowed.has(r));
+   if(!targets.length&&(finding.targets.length||filtered))continue;
+   const places=[];
+   const index=entries.length;
+   entries.push({finding,places});
+   for(const target of targets){
+    const row=list.querySelector('.ht-row[data-id="'+target.id+'"]');
+    if(!row)continue;
+    const button=document.createElement('button'),ref=places.length;
+    button.className='h55-flag';
+    button.dataset.tone=finding.tone;
+    button.setAttribute('aria-expanded','false');
+    button.setAttribute('aria-label',finding.title+', řádek '+(target.id+1));
+    button.dataset.axTip=finding.title;
+    const node=row.closest('[role=treeitem]');
+    if(node){
+     button.tabIndex=node.tabIndex;
+     node.setAttribute('aria-label',node.getAttribute('aria-label')+', '+finding.title);
+    }
+    button.innerHTML=icon(finding.tone==='bad'?'circle-x':'triangle-alert')+'<span>'+esc(finding.short)+'</span>';
+    button.onclick=e=>{
+     e.stopPropagation();
+     if(expanded?.button===button)close();else show(index,ref);
+    };
+    row.querySelector('.ht-length')?.remove();
+    row.querySelector('.lk-acts').before(button);
+    places.push({row,button,target});
+    if(!target.text.trim()){
+     const title=row.querySelector('.ht-title');
+     title.textContent='Bez textu';title.classList.add('h55-blank');
+     row.querySelector('[data-do=copy]').disabled=true;
+    }
+   }
+  }
+  active=Math.max(0,entries.findIndex(x=>x.finding===before));
+  sync();
+  const inspect=issuesOnly&&!root.querySelector('#ht-q').value.trim();
+  if(entries.length&&(initial||!filtered||inspect))show(active,0,initial||inspect);
+  initial=false;
+ };
+}
+function piHeadingSummary(app,report,hiddenIcon,glyph,copy,details){
+ const {escape:esc,icon}=axoLinks;
+ const {h1,state:[tone,count]}=report;
  const single=h1.length===1,first=h1[0];
- const label=!count?'Struktura je v pořádku':!first?'Chybí hlavní nadpis H1':count>1?count+' doporučení':!single?'Více nadpisů H1':first.hidden?'Hlavní nadpis je skrytý':'Vynechaná úroveň nadpisu';
+ const label=!count?'Struktura je v pořádku':count>1?report.label:!first?'Chybí hlavní nadpis H1':report.findings[0].short;
  const badge=document.createElement('span');
  badge.className='m6-badge';
  badge.dataset.tone=tone;
  badge.setAttribute('role','status');
  badge.innerHTML=icon({ok:'circle-check',warn:'triangle-alert',bad:'circle-x'}[tone])+'<span>'+esc(label)+'</span>';
  app.querySelector('.pi-title h1').after(badge);
- const primary=!first?'bad':!single||first.hidden?'warn':'ok';
- const heading=!first?'Hlavní nadpis chybí':single?first.text:hvPlural(h1.length,'hlavní nadpis','hlavní nadpisy','hlavních nadpisů');
+ const primary=!first||!first.text.trim()?'bad':!single||first.hidden?'warn':'ok';
+ const heading=!first?'Hlavní nadpis chybí':single?(first.text.trim()||'Bez textu'):hvPlural(h1.length,'hlavní nadpis','hlavní nadpisy','hlavních nadpisů');
  const subtitle=!first?'Doplň H1, který vystihuje obsah stránky.':!single?'Ověř, který nadpis má být hlavní.':first.hidden?hiddenIcon+'Skrytý. Ověř jeho viditelnost.':glyph('M2 12Q12 -4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0')+'Viditelný';
  const action=(id,name,ic)=>\`<button data-ax="icon" data-p5="\${id}" data-ax-tip="\${name}" aria-label="\${name}">\${icon(ic)}</button>\`;
  const block=app.querySelector('.p5-summary');
@@ -22056,14 +22339,8 @@ function piHeadingSummary(app,rows,hiddenIcon,glyph,copy,details){
  if(first)block.querySelector('[data-p5=locate]').onclick=()=>details(h1);
  if(single){
   const button=block.querySelector('[data-p5=copy]');
+  button.disabled=!first.text.trim();
   button.onclick=()=>copy(first.text,block.querySelector('strong'),button);
- }
- if(gaps.length){
-  const hint=document.createElement('div');
-  hint.className='p5-gap';
-  const gap=gaps[0];
-  hint.textContent='Po H'+rows[rows.indexOf(gap)-1].level+' následuje H'+gap.level+'. Zkontroluj úroveň nadpisu „'+gap.text+'“.';
-  block.after(hint);
  }
  return (counts,level)=>{
   block.querySelectorAll('[data-level]').forEach(button=>{
@@ -22254,9 +22531,15 @@ function piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act,get,highlight}){
   e.preventDefault();
   pick(move);
  }
- return {render,click,keys,first(){pick([...nodes.values()].find(n=>!n.el.classList.contains('hf-context')))}};
+ function reveal(r){
+  const n=nodes.get(r.id);
+  if(!n)return;
+  for(let p=n.parent;p;p=p.parent)open(p,true);
+  sync();
+ }
+ return {render,click,keys,reveal,first(){pick([...nodes.values()].find(n=>!n.el.classList.contains('hf-context')))}};
 }
-function headingPreview(saved){
+function headingPreview(saved,mode='oneplay'){
 // PI5.4 • Katalog 46, 51 a 71. Filtry ovlivní výsledek, ne stav celé stránky.
  const visibility=['Všechny','Viditelné','Skryté'];
  const liveFilters=()=>\`<button id="ht-filters" class="lk-btn" popovertarget="ht-options" aria-controls="ht-options" aria-haspopup="dialog" aria-expanded="false">\${icon('sliders-horizontal')}Filtry<b hidden></b></button>
@@ -22273,7 +22556,7 @@ function headingPreview(saved){
  const app=saved?saved.host:piApp,section='Nadpisy';
  if(!saved)piSection(section);
  const {icon,escape:esc}=axoLinks;
- const rows=saved?saved.headings:summaryHeadings();
+ const rows=saved?saved.headings:pi55Sample(mode);
  const fold=t=>t.trim().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
  const num=r=>String(r.id+1).padStart(2,'0');
  const glyph=d=>\`<svg class="lk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="\${d}"/></svg>\`;
@@ -22298,13 +22581,14 @@ function headingPreview(saved){
  const q=get('q'),list=get('list'),dialog=get('dialog');
  const setPressed=(k,v)=>app.querySelectorAll('[data-'+k+']').forEach(b=>b.setAttribute('aria-pressed',+b.dataset[k]===v));
  const stats=saved?get('stats'):app.querySelector('.p5-summary');
- const updateSummary=saved?null:piHeadingSummary(app,rows,hiddenIcon,glyph,copy,details);
+ const audit=saved?null:piHeadingCheck(rows);
+ const updateSummary=saved?null:piHeadingSummary(app,audit,hiddenIcon,glyph,copy,details);
+ if(!saved)pi55ExamplePicker(app.querySelector('.pi5'),mode,audit);
  let repeated=false,issuesOnly=false,priorPosition=null;
  const panel=get('options'),trigger=get('filters'),chips=get('chips');
  const keyOf=r=>r.level+'|'+r.text.trim().normalize('NFC').replace(/\\s+/gu,' ');
  const normalized=s=>fold(s).replace(/\\s+/gu,' ');
- const {gaps,h1}=piHeadingCheck(rows);
- const problems=new Set([...gaps,...h1.filter(r=>h1.length>1||r.hidden)]);
+ const problems=new Set(audit?.findings.flatMap(f=>f.targets));
  function highlight(text,query){
   if(!query)return esc(text);
   // Zachování původního textu i u kombinované diakritiky a nezlomitelných mezer.
@@ -22364,10 +22648,12 @@ function headingPreview(saved){
   const issueBtn=get('issues');
   issueBtn.hidden=!problems.size;
   if(problems.size){
-   issueBtn.innerHTML=icon('triangle-alert')+problems.size;
+   const n=audit.findings.filter(f=>f.targets.length).length;
+   issueBtn.dataset.tone=audit.state[0];
+   issueBtn.innerHTML=icon(audit.state[0]==='bad'?'circle-x':'triangle-alert')+'<span>Jen nálezy</span>';
    issueBtn.setAttribute('aria-pressed',String(issuesOnly));
-   issueBtn.dataset.axTip='Pouze nadpisy s nálezem';
-   issueBtn.setAttribute('aria-label','Pouze nadpisy s nálezem, '+problems.size);
+   issueBtn.dataset.axTip=issuesOnly?'Zrušit filtr nálezů':'Pouze nadpisy s nálezem';
+   issueBtn.setAttribute('aria-label','Jen nálezy, '+n);
   }
   activeFilters();
   return pool.filter(r=>byVis(r));
@@ -22470,6 +22756,7 @@ function headingPreview(saved){
  const opened=new Set();
  const rowAction=(r,k,title,ico)=>\`<button class="lk-btn" data-do="\${k}" \${k==='html'?\`aria-expanded="\${opened.has(r.id)}" aria-controls="ht-src-\${r.id}"\`:''} title="\${title}" aria-label="\${title} · \${num(r)}">\${icon(ico)}</button>\`;
  const tree=saved?null:piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act:rowAction,get,highlight});
+ const mountFindings=audit?.findings.length?pi55Navigator(app.querySelector('.pi5'),audit,tree):null;
  function block(set){
    return set.map(r=>{
      const tag='<span class="tn">h'+r.level+'</span>';
@@ -22504,6 +22791,7 @@ function headingPreview(saved){
     }
     q.closest('.lk-search').classList.toggle('hf-miss',!!needle&&!matches.length);
     if(!matches.length)noMatches();
+    mountFindings?.(matches,narrowed,issuesOnly);
    }else{
     const ids=new Set(matches.map(r=>r.id));
     const parents=r=>r.parents.filter(x=>ids.has(x.id));
@@ -22540,6 +22828,7 @@ function headingPreview(saved){
     if(reset)list.scrollTop=0;
    }
    list.onclick=async e=>{
+    if(e.target.closest('.h55-note'))return;
     if(tree&&!grouped)tree.click(e);
     const btn=e.target.closest('button');if(!btn)return;
     if(btn.matches('.hf-again')){
