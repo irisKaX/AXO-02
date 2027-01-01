@@ -1430,6 +1430,173 @@ body>footer.axo-bar strong{white-space:nowrap;font-size:calc(1.14 * var(--r));le
 #app .archive .ar-toggle:active{transform:scale(.97)}
 #app .archive .ar-picker .ar-choices [hidden]{display:none}
 
+/* PI2.3 */
+#app .archive :is(.ab-bar,.ab-export,.ab-modal [hidden])[hidden]{display:none!important}
+.ab-head,.ab-entry{display:flex;align-items:center;min-width:0}
+.ab-head{background:#f5f5f6;border-radius:10px}
+.ab-entry{scroll-snap-align:start;height:var(--row-height,62px)}
+#app .archive .ab-entry .ar-row,#app .archive .ab-head .ar-row{flex:1;min-width:0;padding-left:9px;scroll-snap-align:none}
+#app .archive .ab-pick{display:grid;place-items:center;cursor:pointer;align-self:stretch;width:42px;flex:none}
+#app .archive .ab-picked .ar-name b{color:#0050ff}
+#app .archive .ab-picked .ar-row:is(:hover,:focus-visible) .ar-name b{color:white}
+#app .archive .ab-entry:not(:last-child) .ar-row:not(:hover,:focus-visible):after{opacity:1}
+#app .archive .ab-entry:has(+.ab-entry .ar-row:is(:hover,:focus-visible)) .ar-row:after{opacity:0}
+#app .archive .ab-entry:last-child .ar-row:after{opacity:0}
+#app .archive .ab-bar{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;background:#161617;color:white;border-radius:13px;margin:0 0 9px}
+.ab-tally{padding-right:16px;border-right:1px solid #ffffff50;line-height:1.28}
+.ab-tally b{font-size:15px;font-variant-numeric:tabular-nums}
+.ab-tally small{display:block;color:#ffbd42;font-size:12px}
+.ab-help{margin-left:auto}
+#app .archive :is(.ab-primary,.ab-secondary,.ab-bar button,.ab-modal button:not([role=combobox])){display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;border:0;border-radius:10px;padding:0 14px;font:650 14px AxInter,sans-serif;cursor:pointer;background:none;color:inherit;transition:background .16s,color .16s,transform .15s,box-shadow .16s}
+#app .archive .ab-bar button:hover:enabled{background:#333337}
+#app .archive .ab-bar button:not(.ab-primary){padding-inline:10px}
+#app .archive .ab-bar button:disabled{color:#aaaab1;cursor:default;pointer-events:none}
+#app .archive .ab-bar button:focus-visible{outline:2px solid white;outline-offset:2px}
+#app .archive :is(.ab-modal,.ab-bar,.ar-tools) button.ab-primary{background:#6d29d9;color:white;padding:0 21px}
+#app .archive :is(.ab-modal,.ab-bar,.ar-tools) button.ab-primary:enabled:hover{background:#551dba;color:white}
+#app .archive .ab-bar button.ab-primary:enabled:hover{background:#8040e9}
+#app .archive .ar-tools button.ab-export{min-height:44px}
+#app .archive :is(.ab-bar,.ab-modal,.ar-tools) button:enabled:active{transform:scale(.97)}
+#app .archive .ab-modal button.ab-secondary{border:1px solid #16161736;color:var(--ink)}
+#app .archive .ab-modal button.ab-secondary:hover{border-color:var(--violet);color:var(--violet)}
+#app .archive .ab-modal button:disabled{background:#f0f0f2;color:#71717a;cursor:default}
+#app .archive .ab-modal{margin:auto;padding:0;color:#161617;background:white;width:min(1040px,96vw);max-width:96vw;max-height:calc(100vh - 20px);border:0;border-radius:19px;font:14px/1.4 AxInter,sans-serif}
+#app .archive .ab-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 24px;border-bottom:1px solid var(--rule)}
+#app .archive .ab-heading h2{color:#161617;font:700 38px/1 AxBig,sans-serif;margin:0}
+#app .archive .ab-heading button.ab-close{width:36px;min-height:36px;padding:0}
+#app .archive .ab-heading button.ab-close:hover{background:#6d29d9;color:white}
+#app .archive .ab-heading svg{width:19px;height:19px}
+#app .archive .ab-modal[data-mode=pair]{width:min(660px,92vw);padding-bottom:22px}
+.ab-modal table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+#app .ab-modal[data-mode=pair] table{margin:0 24px;width:calc(100% - 48px)}
+.ab-modal[data-mode=pair] :is(th,td){padding:10px 8px;border-bottom:1px solid #16161720;text-align:right}
+.ab-modal[data-mode=pair] th:first-child{text-align:left}
+.ab-modal[data-mode=pair] thead th{background:#f5f5f6;font-size:13px}
+.ab-address,.ab-note{margin:16px 24px 0;overflow-wrap:anywhere}
+.ab-address{color:#0050ff;font-weight:650;margin-bottom:16px}
+.ab-note{font-size:13px;color:#56565e}
+@media(max-width:1110px){
+ #app .archive .ab-pick{width:35px}
+ #app .archive .ab-bar{gap:7px}
+ #app .archive .ar-tools{gap:8px}
+ #app .archive .ar-tools button.ab-primary{padding-inline:14px}
+}
+@media(max-height:590px){
+ #app .archive .ab-bar{padding-block:6px;margin-bottom:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ab-bar:not([hidden]){animation:ab-in .2s var(--ax-ease)}
+ @keyframes ab-in{from{opacity:0;transform:translateY(-6px)}}
+}
+
+/* PI2.4 */
+#app .archive .ab-modal[data-mode=export][open]{height:min(674px,calc(100vh - 26px));display:flex;flex-direction:column;overflow:hidden}
+.ab-work{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr}
+.ab-fields,.ab-preview{min-width:0;min-height:0;padding:20px 24px}
+.ab-fields{display:flex;flex-direction:column;gap:17px;overflow:auto;overscroll-behavior:contain}
+.ab-fields>div{flex:none}
+.ab-label{font-size:14px;font-weight:700;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between}
+.ab-label span{font-size:13px;font-weight:600;color:#6d29d9}
+#app .archive .ab-fields .axoSelect [role=combobox]{height:43px;min-height:0}
+#app .archive .ab-fields .axoSelect [role=listbox]{width:100%;max-width:100%}
+.ab-formats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#app .archive .ab-modal .ab-formats button{border:1px solid #16161736;padding:0 6px;min-height:42px}
+#app .archive .ab-modal .ab-formats button:hover{border-color:var(--violet);color:var(--violet)}
+#app .archive .ab-modal .ab-formats button[aria-pressed=true]{color:white;background:#6d29d9;border-color:#6d29d9}
+#app .archive .ab-modal .ab-presets{height:auto;flex:none}
+#app .archive .ab-modal .ab-presets button{padding:0 5px;flex:auto;font-size:13px;min-height:34px}
+#app .archive .ab-modal .ab-presets button[aria-pressed=true]{color:white}
+#app .archive .ab-modal .ab-presets button[aria-pressed=false]:hover{color:var(--violet)}
+.ab-sections{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:14px 0 0}
+.ab-sections label{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;line-height:1.15}
+.ab-sections label:hover{color:#6d29d9}
+.ab-only{margin:12px 0;color:#505058;line-height:1.5}
+.ab-preview{display:flex;flex-direction:column;gap:11px;background-color:#f5f5f6;background-image:radial-gradient(#1616171c .8px,transparent 1px);background-size:15px 15px;border-left:1px solid #1616171a}
+.ab-pvhead,.ab-footer,.ab-paging,.ab-cover,.ab-stats{display:flex;align-items:center}
+.ab-pvhead,.ab-cover{justify-content:space-between}
+.ab-pvhead{min-height:30px}
+.ab-pvhead b{font-size:15px}
+.ab-paging{gap:10px;font-size:13px;font-weight:550;font-variant-numeric:tabular-nums}
+#app .archive .ab-modal .ab-paging button{padding:0;width:30px;min-height:30px;background:white;border:1px solid var(--rule);border-radius:8px}
+#app .archive .ab-modal .ab-paging button:enabled:hover{background:#6d29d9;color:white}
+#app .archive .ab-paging button svg{width:16px;height:16px}
+.ab-paging button:first-child svg{transform:rotate(180deg)}
+.ab-paper{min-height:0;flex:1;background:white;border-radius:11px;box-shadow:0 4px 16px #16161713,0 0 0 1px #16161713;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.ab-cover{padding:10px 17px;color:#fff;gap:10px;background:#0050ff}
+.ab-cover b{font:700 29px/1 AxBig,sans-serif}
+.ab-cover span{font-size:11px;font-weight:650;letter-spacing:.08em}
+.ab-cover strong{font:700 11px AxInter,sans-serif;margin-left:auto;letter-spacing:.06em}
+[data-format=xlsx] .ab-cover{background:#00744f}
+[data-format=csv] .ab-cover{background:#6d29d9}
+[data-format=json] .ab-cover{background:#161617}
+.ab-doc{padding:16px 18px;font-size:12px}
+#app .archive .ab-doc h3{margin:0 0 9px;font:700 31px/1.1 AxBig,sans-serif;color:var(--ink)}
+.ab-stats{gap:14px;color:#0050ff}
+.ab-stats strong+strong{border-left:1px solid var(--rule);padding-left:14px}
+.ab-doc article{border-top:1px solid var(--rule);margin-top:14px;padding-top:12px}
+.ab-doc b{font-size:14px}
+.ab-doc time{float:right;color:#55555c}
+.ab-doc small{display:block;color:#57575e;font-size:12px;margin:1px 0 8px;overflow-wrap:anywhere}
+.ab-doc article>div{display:grid;grid-template-columns:35% minmax(0,1fr);gap:10px;padding-block:5px;border-bottom:1px solid #ededee}
+.ab-doc article>div:last-child{border-bottom:0}
+.ab-doc article>div strong{font-weight:550;text-align:right;overflow-wrap:anywhere}
+.ab-doc article>div span{color:#56565e}
+.ab-paper pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 ui-monospace,monospace;margin:0;padding:15px}
+.ab-sheet{overflow:auto}
+.ab-sheet table{min-width:100%;font-size:12px}
+.ab-sheet :is(td,th){border:1px solid #16161721;text-align:left;white-space:nowrap;padding:9px}
+.ab-sheet th{background:#f4f4f5}
+.ab-blank{margin:16% auto;padding:24px;text-align:center;max-width:32ch;font-weight:600}
+.ab-disclosure,.ab-summary small{color:#55555d;font-size:12px;line-height:1.43}
+.ab-disclosure:empty{display:none}
+.ab-footer{border-top:1px solid var(--rule);padding:14px 24px;gap:10px}
+.ab-footer .ab-summary{margin-right:auto;display:grid;gap:2px}
+#app .archive .ab-modal .ab-footer button{min-height:42px}
+.ab-result{margin:auto;padding:20px;text-align:center}
+.ab-result svg{width:48px;height:48px;color:#00854c}
+.ab-result .p2-dots{justify-content:center;height:48px;gap:7px}
+.ab-result .p2-dots i{width:9px;height:9px;background:var(--violet)}
+#app .archive .ab-result h3{font:700 38px/1.1 AxBig,sans-serif;margin:12px 0 18px}
+.ab-result p{color:#52525b;margin:10px 0 24px}
+.ab-result button+button{margin-left:10px}
+@media(max-height:690px),(max-width:1060px){
+ #app .archive .ab-heading{padding:10px 18px}
+ #app .archive .ab-heading h2{font-size:33px}
+ .ab-fields,.ab-preview{padding:12px 18px;gap:11px}
+ .ab-footer{padding:10px 18px}
+ .ab-label{margin-bottom:5px;font-size:13px}
+ .ab-sections{gap:6px;margin-top:10px}
+ .ab-sections label{font-size:13px;gap:7px}
+ #app .archive .ab-fields .axoSelect [role=combobox],#app .archive .ab-modal .ab-formats button{height:38px;min-height:38px;font-size:14px}
+ #app .archive .ab-modal .ab-presets button{font-size:12px;padding:0 4px;min-height:31px}
+ #app .archive .ab-modal .ab-presets{min-height:37px}
+}
+@media(max-height:528px){
+ .ab-fields{gap:8px;padding-block:9px}
+ .ab-label{margin-bottom:3px}
+ .ab-sections{gap:4px;margin-top:7px}
+ #app .archive .ab-modal .ab-footer button{min-height:38px}
+ #app .archive .ab-heading,.ab-footer{padding-block:7px}
+}
+#app .archive .ab-modal[data-mode=export]:has(.ab-result:not([hidden])){width:min(540px,94vw);height:auto}
+.ab-result:not([hidden]){padding:32px 22px}
+#app .archive .ab-paper pre{border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.ab-paper:is([data-format=json],[data-format=csv]){background:#242429}
+.ab-sheet td{white-space:normal;overflow-wrap:anywhere;min-width:102px;max-width:245px}
+.ab-sheet td:first-child{min-width:175px}
+.ab-sheet td:nth-child(2){min-width:132px}
+@media(max-height:528px){
+ #app .archive .ab-modal[data-mode=export][open]{max-height:calc(100vh - 16px)}
+ #app .archive .ab-modal[data-mode=export][open]:has(.ab-result[hidden]){height:calc(100vh - 16px)}
+ #app .archive .ab-fields{gap:7px;padding-block:7px}
+ #app .archive .ab-modal .ab-fields .ab-presets{min-height:36px;padding:2px}
+ #app .archive .ab-modal .ab-fields .ab-presets button{height:30px;min-height:30px}
+ #app .archive .ab-modal .ab-fields .ab-label{font-size:13px;line-height:16px;margin-bottom:3px}
+ #app .archive .ab-modal .ab-fields .ab-sections{gap:3px 6px;margin-top:6px}
+ #app .archive .ab-modal .ab-fields .ab-sections input[type=checkbox]{width:21px;height:21px}
+}
+#app .archive .ab-heading #ab-title:focus{outline:none}
+
 /* PI2.1 – vstup a poslední kontroly */
 #app>.intro.pi-start{display:flex;flex-direction:column;height:100%;min-height:402px;gap:clamp(16px,3.2vh,28px)}
 #app .pi-start .pi-glow{flex:none}
@@ -4216,7 +4383,7 @@ function select(label,options,change,start=0,counts){
  }
  function open(){
   if(counts){options=counts();paint()}
-  const r=button.getBoundingClientRect(),area=box.closest('.ovmain,.ar-list').getBoundingClientRect();
+  const r=button.getBoundingClientRect(),area=box.closest('.ovmain,.ar-list,.ab-fields').getBoundingClientRect();
   const below=area.bottom-r.bottom-12,above=r.top-area.top-12,up=below<list.scrollHeight+2&&above>below;
   list.classList.toggle('atEnd',r.left+list.offsetWidth>area.right);
   list.style.setProperty('--shift',Math.max(0,area.left-(r.right-list.offsetWidth))+'px');
@@ -18631,7 +18798,7 @@ function openArchive(origin,initial=-1,current=false){
  <div class="ar-tools"><label class="lk-search">\${axoLinks.icon('search')}<input type="search" aria-label="Hledat stránku" placeholder="Hledat podle názvu nebo URL"></label>
  <div class="ht-toggle" role="group" aria-label="Rozsah historie"><button>Všechny stránky</button><button>Aktuální stránka</button></div>
  <button type="button" class="ar-toggle" aria-expanded="true" aria-controls="ar-advanced">\${axoLinks.icon('sliders-horizontal')}<span>Filtry</span></button>
- <button class="ar-reset" title="Zrušit všechny filtry" aria-label="Zrušit všechny filtry"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11a9 9 0 1 1 2.8 7.5M3 4v7h7"/></svg></button></div>
+ <button class="ab-export ab-primary" aria-haspopup="dialog">Exportovat</button><button class="ar-reset" title="Zrušit všechny filtry" aria-label="Zrušit všechny filtry"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11a9 9 0 1 1 2.8 7.5M3 4v7h7"/></svg></button></div>
  <div id="ar-advanced">
   <div class="axo-dd" data-criterion="page"><span class="axo-dd-label">Výběr stránek</span><button class="ar-urls" aria-haspopup="dialog"><span>Všechny URL</span>\${axoLinks.icon('chevron-down')}</button></div>
   <div class="axo-dd" data-criterion="period"><span class="axo-dd-label">Období</span></div>
@@ -18642,8 +18809,15 @@ function openArchive(origin,initial=-1,current=false){
   <div class="ar-caption"><h2 id="ar-picker-title"></h2><button aria-label="Zavřít">\${axoLinks.icon('x')}</button></div>
   <div class="ar-form"></div><div class="ar-actions"><button class="ar-clear">Zrušit výběr</button><button class="ar-apply">Použít</button></div>
  </dialog>
+ <div class="ab-bar" hidden>
+  <div class="ab-tally" role="status" aria-atomic="true"><b></b><small></small></div>
+  <button class="ab-all">Vybrat vše</button><button class="ab-clear">Zrušit výběr</button>
+  <span class="ab-help"><button class="ab-compare" aria-haspopup="dialog">Porovnat</button></span>
+  <button class="ab-export ab-primary" aria-haspopup="dialog">Exportovat</button>
+ </div>
+ <div class="ab-head"><label class="ab-pick"><input type="checkbox" class="ab-master" aria-label="Vybrat všechny analýzy odpovídající filtrům"></label>
  <div class="ar-row ar-header">\${['Stránka a adresa','Analyzováno','Nadpisy','Odkazy a CTA','Obrázky','Nálezy'].map((name,k)=>\`<button data-sort="\${k}">\${name}\${axoLinks.icon('chevron-down')}</button>\`).join('')}<span></span></div>
-<div class="ar-space"><div class="ar-items ar-scroll"></div></div></div><div class="ar-details" hidden></div></div>\`;
+</div><div class="ar-space"><div class="ar-items ar-scroll"></div></div></div><div class="ar-details" hidden></div></div>\`;
  const q=s=>panel.querySelector(s),list=q('.ar-list'),detail=q('.ar-details'),input=q('input'),sc=q('.ar-scroll'),filters=[...panel.querySelectorAll('.ht-toggle button')];
  function fitRows(){
   const height=sc.parentElement.clientHeight;
@@ -18720,8 +18894,10 @@ function openArchive(origin,initial=-1,current=false){
   q('.ar-pages').textContent=String(new Set(items.map(item=>item.address)).size);
   q('.ar-recent').textContent=items[0]?.r[2]||'—';
   setSort();
-  sc.innerHTML=items.sort(compare).map(({r,i,address,hits})=>\`<button class="ar-row" data-id="\${i}"><span class="ar-name"><span class="pi-globe">\${icon('globe')}</span><span><b>\${esc(r[0])}</b><small data-raw>\${esc(address)}</small></span></span><span>\${r[2]}</span><span>\${r[3]}</span><span>\${r[4]}</span><span>\${r[5]}</span>\${finding(r,hits)}<span class="ar-go">\${icon('chevron-right')}</span></button>\`).join('')||'<div class="ar-empty">Žádná analýza neodpovídá filtrům. <button class="ar-again">Zrušit filtry</button></div>';
-  sc.scrollTop=0;
+  ordered=items.sort(compare);
+  anchor=null;
+  sc.innerHTML=ordered.map(({r,i,address,hits})=>\`<div class="ab-entry" data-index="\${i}"><label class="ab-pick"><input type="checkbox" aria-label="Vybrat analýzu · \${esc(r[0])} · \${esc(r[2])}"></label><button class="ar-row" data-id="\${i}"><span class="ar-name"><span class="pi-globe">\${icon('globe')}</span><span><b>\${esc(r[0])}</b><small data-raw>\${esc(address)}</small></span></span><span>\${r[2]}</span><span>\${r[3]}</span><span>\${r[4]}</span><span>\${r[5]}</span>\${finding(r,hits)}<span class="ar-go">\${icon('chevron-right')}</span></button></div>\`).join('')||'<div class="ar-empty">Žádná analýza neodpovídá filtrům. <button class="ar-again">Zrušit filtry</button></div>';
+  paintSelection();sc.scrollTop=0;
  }
  function mount(key){
   const field=q('[data-criterion="'+key+'"]'),id='ar-'+key;
@@ -18799,7 +18975,245 @@ function openArchive(origin,initial=-1,current=false){
  }
  input.oninput=filter;q('.ar-reset').onclick=reset;
  Object.keys(criteria).forEach(mount);
- sc.onclick=ev=>{const b=ev.target.closest('button');if(b?.matches('.ar-again'))reset();else if(b)openDetail(+b.dataset.id)};
+ // PI2.3 – indexy odkazují na neměnnou kopii historie, nikoli na pořadí po filtraci.
+ const selected=new Set(),master=q('.ab-master'),bar=q('.ab-bar'),compareBtn=q('.ab-compare');
+ let ordered=[],anchor=null;
+ const picked=()=>source.filter(row=>selected.has(row.i));
+ const distinct=items=>new Set(items.map(item=>item.address)).size;
+ function paintSelection(){
+  const n=selected.size,visible=ordered.reduce((total,row)=>total+Number(selected.has(row.i)),0);
+  sc.querySelectorAll('.ab-entry').forEach(row=>{
+   const checked=selected.has(Number(row.dataset.index));
+   row.querySelector('input').checked=checked;
+   row.classList.toggle('ab-picked',checked);
+  });
+  master.disabled=!ordered.length;
+  master.checked=!!ordered.length&&visible===ordered.length;
+  master.indeterminate=visible>0&&visible<ordered.length;
+  master.setAttribute('aria-label',(master.checked?'Zrušit výběr zobrazených analýz':'Vybrat všechny analýzy odpovídající filtrům')+' ('+ordered.length+')');
+  bar.hidden=!n;
+  q('.ar-tools .ab-export').hidden=!!n;
+  q('.ab-tally b').textContent='Vybráno '+n+' z '+source.length;
+  q('.ab-tally small').textContent=n>visible?(n-visible)+' mimo filtr':'';
+  q('.ab-all').disabled=!ordered.length||master.checked;
+  q('.ab-all').setAttribute('aria-label','Vybrat všech '+ordered.length+' zobrazených analýz');
+  compareBtn.disabled=n!==2||distinct(picked())!==1;
+  q('.ab-help').dataset.axTip=compareBtn.disabled?'Vyber dvě analýzy stejné URL.':'Porovnat vybrané analýzy';
+  fitRows();
+ }
+ function checkRow(item,checked){
+  if(checked)selected.add(item.i);else selected.delete(item.i);
+ }
+ function checkAll(checked){
+  ordered.forEach(item=>checkRow(item,checked));anchor=null;paintSelection();
+ }
+ master.onchange=()=>checkAll(master.checked);
+ q('.ab-all').onclick=()=>checkAll(true);
+ q('.ab-clear').onclick=()=>{selected.clear();anchor=null;paintSelection();if(!master.disabled)master.focus({preventScroll:true});else input.focus()};
+ sc.onmousedown=ev=>{if(ev.shiftKey&&ev.target.closest('.ab-entry'))ev.preventDefault()};
+ sc.onclick=ev=>{
+  if(ev.target.closest('.ar-again'))return reset();
+  const entry=ev.target.closest('.ab-entry');
+  if(!entry)return;
+  const id=Number(entry.dataset.index),box=entry.querySelector('input');
+  if(ev.target.closest('.ab-pick')&&ev.target!==box)return;
+  if(ev.target!==box&&!ev.shiftKey)return openDetail(id);
+  const start=ordered.findIndex(item=>item.i===anchor),end=ordered.findIndex(item=>item.i===id);
+  const checked=ev.target===box?box.checked:!selected.has(id);
+  if(ev.shiftKey&&start>=0){
+   ordered.slice(Math.min(start,end),Math.max(start,end)+1).forEach(item=>checkRow(item,checked));
+  }else{checkRow(source[id],checked);anchor=id}
+  paintSelection();
+  if(entry.isConnected)entry.scrollIntoView({block:'nearest'});
+ };
+ const dialog=document.createElement('dialog');
+ dialog.className='ab-modal';dialog.setAttribute('aria-labelledby','ab-title');panel.append(dialog);
+ let timer=null;
+ const dlg=s=>dialog.querySelector(s);
+ const heading=title=>\`<div class="ab-heading"><h2 id="ab-title">\${title}</h2><button class="ab-close" aria-label="Zavřít">\${icon('x')}</button></div>\`;
+ function endRun(){clearTimeout(timer);timer=null}
+ dialog.addEventListener('close',endRun);
+ dialog.onkeydown=e=>{if(e.key==='Escape')e.stopPropagation()};
+ dialog.onclick=e=>{
+  if(e.target.closest('.ab-close'))return dialog.close();
+  if(e.target===dialog){
+   const b=dialog.getBoundingClientRect();
+   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();
+  }
+ };
+ compareBtn.onclick=()=>{
+  const pair=picked().reverse();
+  if(pair.length!==2||distinct(pair)!==1)return;
+  dialog.dataset.mode='pair';
+  dialog.innerHTML=heading('Porovnání analýz')+\`
+   <p class="ab-address" data-raw>\${esc(pair[0].address)}</p>
+   <table><thead><tr><th>Kontrola</th>\${pair.map(item=>\`<th>\${esc(item.r[2])}</th>\`).join('')}</tr></thead>
+   <tbody>\${[['Nadpisy',3],['Odkazy a CTA',4],['Obrázky',5],['Problémové odkazy',9],['Obrázky bez altu',10]].map(([label,key])=>\`<tr><th>\${label}</th>\${pair.map(({r})=>\`<td>\${r[key]}</td>\`).join('')}</tr>\`).join('')}</tbody></table>
+   <p class="ab-note">Ukázka souhrnu ze dvou uložených kontrol. Pomlčka označuje nedostupný údaj.</p>\`;
+  dialog.showModal();
+ };
+ panel.querySelectorAll('.ab-export').forEach(button=>button.onclick=()=>openExport());
+
+ // PI2.4 – skutečné hodnoty z uložených souhrnů, simulace vytvoření souborů.
+ function openExport(){
+  const seenUrls=new Set();
+  const latest=source.filter(({address})=>{if(seenUrls.has(address))return false;seenUrls.add(address);return true});
+  const scopes=[['Vybrané analýzy',picked()],['Výsledky aktuálního filtru',ordered.slice()],['Celá historie',source],['Poslední pro každou URL',latest]];
+  const sections=['Souhrn analýzy','Metadata','Nadpisy','Odkazy a CTA','Ceny a nabídky','Obrázky','Responzivní náhledy','OG Social'];
+  const formats=['PDF','Excel','CSV','JSON'],ext=['pdf','xlsx','csv','json'];
+  const labels=['Jeden společný soubor','Soubor pro každou analýzu','Soubor pro každou URL'];
+  const presets=['Kompletní report','Pouze problémy','Vlastní výběr'];
+  const count=(n,a,b,c)=>n+' '+(n===1?a:n>=2&&n<=4?b:c);
+  const files=n=>count(n,'soubor','soubory','souborů');
+  const scans=n=>count(n,'analýza','analýzy','analýz');
+  let scope=selected.size?0:ordered.length?1:2,format=0,preset=0,layout=0,index=0;
+  let custom=sections.map(()=>true);
+  const rows=()=>scopes[scope][1];
+  function groups(){
+   if(!rows().length)return [];
+   if(!layout)return [rows()];
+   if(layout===1)return rows().map(row=>[row]);
+   const byUrl=new Map();
+   for(const row of rows()){
+    if(!byUrl.has(row.address))byUrl.set(row.address,[]);
+    byUrl.get(row.address).push(row);
+   }
+   return [...byUrl.values()];
+  }
+  const options=(values,key)=>values.map((name,i)=>\`<button data-\${key}="\${i}">\${name}</button>\`).join('');
+  dialog.dataset.mode='export';
+  dialog.innerHTML=heading('Export analýz')+\`
+   <div class="ab-work">
+    <div class="ab-fields">
+     <div class="ab-scope axo-dd"><div class="ab-label">Rozsah <span></span></div></div>
+     <div><div class="ab-label">Formát</div>
+      <div class="ab-formats" role="group" aria-label="Formát souboru">\${options(formats,'fmt')}</div></div>
+     <div><div class="ab-label">Obsah reportu</div>
+      <div class="ht-toggle ab-presets" role="group" aria-label="Předvolba obsahu">\${options(presets,'preset')}</div>
+      <div class="ab-sections">\${sections.map((s,i)=>\`<label><input type="checkbox" value="\${i}" checked>\${s}</label>\`).join('')}</div>
+      <p class="ab-only" hidden>Do reportu zahrneme pouze zaznamenané nálezy a jejich zdrojové stránky.</p></div>
+     <div class="ab-layout axo-dd"><div class="ab-label">Uspořádání souborů</div></div>
+    </div>
+    <section class="ab-preview" aria-label="Živý náhled">
+     <div class="ab-pvhead"><b>Náhled</b><div class="ab-paging"><button aria-label="Předchozí soubor">\${icon('chevron-right')}</button><span></span><button aria-label="Další soubor">\${icon('chevron-right')}</button></div></div>
+     <div class="ab-paper" tabindex="0" aria-label="Obsah náhledu"></div>
+     <div class="ab-disclosure"></div>
+    </section>
+   </div>
+   <div class="ab-footer"><div class="ab-summary" role="status" aria-atomic="true"></div>
+    <button class="ab-secondary ab-close">Zrušit</button><button class="ab-run ab-primary">Vyzkoušet export</button>
+   </div>
+   <div class="ab-result" hidden></div>\`;
+  const paper=dlg('.ab-paper'),summary=dlg('.ab-summary'),run=dlg('.ab-run'),paging=dlg('.ab-paging');
+  const boxes=[...dialog.querySelectorAll('.ab-sections input')];
+  const parts=()=>sections.map((name,i)=>i).filter(i=>preset===0||preset===2&&custom[i]);
+  const noData='Neuloženo';
+  function metrics(row){
+   const {r,hits}=row;
+   const val=v=>v==null||v==='—'?noData:v;
+   if(preset===1)return [['Nálezy',val(hits)],['Problémové odkazy',val(r[9])],['Obrázky bez altu',val(r[10])]].filter(([,n])=>n!==0);
+   const fields=[
+    [['Nálezy',val(hits)]],
+    [['Title',val(r[6])],['Description',val(r[7])]],
+    [['Nadpisy',val(r[3])],['H1',val(r[8])]],
+    [['Odkazy a CTA',val(r[4])],['Problémové odkazy',val(r[9])]],
+    [['Ceny a nabídky',noData]],
+    [['Obrázky',val(r[5])],['Obrázky bez altu',val(r[10])]],
+    [['Responzivní náhledy',noData]], [['OG Social',noData]]
+   ];
+   return parts().flatMap(i=>fields[i]);
+  }
+  function preview(bundle){
+   const data=bundle.filter(item=>preset!==1||item.hits>0).map(item=>({item,values:metrics(item)}));
+   if(!data.length)return '<p class="ab-blank">V tomto souboru nejsou zaznamenané žádné nálezy.</p>';
+   const title=preset===1?'Nálezy na stránkách':'Přehled analýz';
+   const head=\`<div class="ab-cover"><b>AXO</b><span>PAGE INSPECTOR</span><strong>\${ext[format].toUpperCase()}</strong></div>\`;
+   if(format===0){
+    return head+\`<div class="ab-doc"><h3>\${title}</h3>
+     <div class="ab-stats"><strong>\${scans(data.length)}</strong><strong>\${distinct(data.map(d=>d.item))} URL</strong></div>
+     \${data.map(({item:{r,address},values})=>\`<article><b>\${esc(r[0])}</b><time>\${esc(r[2])}</time><small data-raw>\${esc(address)}</small>
+      \${r.partial?'<small>Částečná analýza</small>':''}
+      \${values.map(([k,v])=>\`<div><span>\${k}</span><strong>\${esc(v)}</strong></div>\`).join('')}</article>\`).join('')}</div>\`;
+   }
+   const objects=data.map(({item:{r,address},values})=>({URL:address,Analyzováno:r[2],...Object.fromEntries(values.map(([key,v])=>[key,v===noData?null:v]))}));
+   if(format===3)return head+'<pre data-raw>'+esc(JSON.stringify(objects,null,2))+'</pre>';
+   const columns=[...new Set(objects.flatMap(o=>Object.keys(o)))];
+   if(format===2){
+    const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+    return head+'<pre data-raw>'+esc([columns,...objects.map(o=>columns.map(c=>o[c]))].map(line=>line.map(quote).join(';')).join('\\n'))+'</pre>';
+   }
+   return head+\`<div class="ab-sheet"><table><thead><tr>\${columns.map(c=>\`<th>\${c}</th>\`).join('')}</tr></thead><tbody>\${objects.map(o=>\`<tr>\${columns.map(c=>\`<td data-raw>\${esc(o[c]??'—')}</td>\`).join('')}</tr>\`).join('')}</tbody></table></div>\`;
+  }
+  function message(){
+   if(!rows().length)return 'Vyber rozsah s alespoň jednou analýzou.';
+   if(preset===2&&!parts().length)return 'Vyber alespoň jednu část reportu.';
+   if(preset===1&&!rows().some(r=>r.hits>0))return 'Ve zvoleném rozsahu nejsou uložené nálezy.';
+   return '';
+  }
+  function packLabel(){
+   const n=groups().length;
+   return (n>1?'ZIP · '+files(n)+' ':'')+ext[format].toUpperCase()+' · '+scans(rows().length)+' · '+distinct(rows())+' URL';
+  }
+  function render(){
+   const invalid=message(),batches=groups(),amount=batches.length;
+   index=Math.min(index,Math.max(0,amount-1));
+   const bundle=batches[index]||[],visible=new Set(ordered),hidden=rows().filter(r=>!visible.has(r)).length;
+   dialog.querySelectorAll('[data-fmt]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===format)));
+   dialog.querySelectorAll('[data-preset]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===preset)));
+   boxes.forEach((box,i)=>box.checked=preset===0||custom[i]);
+   dlg('.ab-sections').hidden=preset===1;dlg('.ab-only').hidden=preset!==1;
+   dlg('.ab-scope .ab-label span').textContent=scans(rows().length)+(hidden?' · '+hidden+' mimo filtr':'');
+   dlg('.ab-layout').hidden=rows().length<2;
+   paging.hidden=!!invalid||amount<=1;
+   paging.querySelector('span').textContent='Soubor '+(index+1)+' z '+amount;
+   paging.firstElementChild.disabled=index===0;paging.lastElementChild.disabled=index>=amount-1;
+   paper.dataset.format=ext[format];
+   paper.innerHTML=invalid?\`<p class="ab-blank">\${invalid}</p>\`:preview(bundle);
+   paper.scrollTop=paper.scrollLeft=0;
+   const partial=rows().filter(x=>x.r.partial).length;
+   const missing=rows().some(r=>metrics(r).some(([,v])=>v===noData));
+   dlg('.ab-disclosure').textContent=invalid?'':(partial?'Částečné analýzy · '+partial+'. ':'')+(missing?'Některé údaje nejsou v historii uložené. V náhledu jsou označené nebo prázdné.':'Náhled vychází z uložených souhrnů analýz.');
+   run.disabled=!!invalid;
+   summary.innerHTML=\`<b>\${invalid||packLabel()}</b><small>Ukázka bez stažení souborů.</small>\`;
+  }
+  function mountSelect(scopeField){
+   const slot=dlg(scopeField?'.ab-scope':'.ab-layout');
+   const id=scopeField?'ab-scope':'ab-layout';
+   slot.querySelector('.axoSelect')?.remove();
+   const opts=scopeField?scopes.map(([k],i)=>[i,k]):labels.map((k,i)=>[i,k]);
+   axoFilter(slot,id,scopeField?'Rozsah exportu':'Uspořádání souborů',opts,scopeField?scope:layout,
+    i=>scopeField?scopes[i][1].length:[1,rows().length,distinct(rows())][i],
+    value=>{
+     if(scopeField){scope=value;if(rows().length<2)layout=0;mountSelect(false)}
+     else layout=value;
+     index=0;render();
+    });
+  }
+  dialog.querySelectorAll('[data-fmt]').forEach((btn,i)=>btn.onclick=()=>{format=i;render()});
+  dialog.querySelectorAll('[data-preset]').forEach((btn,i)=>btn.onclick=()=>{preset=i;render()});
+  boxes.forEach(box=>box.onchange=()=>{preset=2;custom=boxes.map(el=>el.checked);render()});
+  paging.firstElementChild.onclick=()=>{index--;render()};
+  paging.lastElementChild.onclick=()=>{index++;render()};
+  mountSelect(true);mountSelect(false);render();
+  const result=dlg('.ab-result');
+  function configure(){
+   endRun();result.hidden=true;dlg('.ab-work').hidden=false;dlg('.ab-footer').hidden=false;
+   dlg('#ab-title').textContent='Export analýz';run.focus({preventScroll:true});
+  }
+  function step(done){
+   dlg('.ab-work').hidden=true;dlg('.ab-footer').hidden=true;result.hidden=false;
+   result.innerHTML=\`<div role="status">\${done?icon('circle-check'):'<span class="p2-dots"><i></i><i></i><i></i></span>'}
+    <h3>\${done?'Zkušební export dokončen':'Připravuji export…'}</h3><b>\${packLabel()}</b>
+    <p>\${done?'Jde o simulaci v prototypu. Žádné soubory se nestáhly.':'Zpracovávám vybrané části reportu.'}</p></div>
+    <button class="ab-secondary">\${done?'Upravit nastavení':'Zastavit'}</button>
+    \${done?'<button class="ab-primary ab-close">Hotovo</button>':''}\`;
+   result.querySelector('.ab-secondary').onclick=configure;
+   result.lastElementChild.focus({preventScroll:true});
+  }
+  run.onclick=()=>{if(message())return;step(false);timer=setTimeout(()=>{if(dialog.open)step(true)},1500)};
+  dialog.showModal();dlg('#ab-title').tabIndex=-1;dlg('#ab-title').focus({preventScroll:true});
+ }
+
  function openDetail(id){
  const r=records[id],top=sc.scrollTop;
  list.hidden=true;detail.hidden=false;
@@ -18812,7 +19226,7 @@ function openArchive(origin,initial=-1,current=false){
  detail.querySelector('.ar-back').onclick=()=>{detail.hidden=true;list.hidden=false;sc.scrollTop=top;q('[data-id="'+id+'"]')?.focus({preventScroll:true})};
  detail.querySelector('h1').focus({preventScroll:true});
  }
- panel.onkeydown=ev=>{if(ev.key==='Escape'){if(ev.target===input&&input.value)return;ev.stopPropagation();if(detail.hidden)close();else detail.querySelector('.ar-back').click()}};
+ panel.onkeydown=ev=>{if(dialog.open)return;if(ev.key==='Escape'){if(ev.target===input&&input.value)return;ev.stopPropagation();if(detail.hidden)close();else detail.querySelector('.ar-back').click()}};
  filter();
  if(initial>=0)openDetail(initial);else q('h1').focus({preventScroll:true})
 }
