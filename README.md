@@ -1,10 +1,10 @@
 # AXO · Rozšíření pro editory webu O2
 
-**Aktuálně probíhá fáze 2.** Spojujeme jádro, kontroly Page Inspectoru a nové rozhraní do jednoho ověřeného balíčku pro Chrome.
+**Aktuálně probíhá fáze 2.** Společný balíček [1.5.0-test.1](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8281525575) z [PR #31](https://github.com/irisKaX/AXO-02/pull/31) [neprošel nezávislou kontrolou](https://github.com/irisKaX/AXO-02/issues/30#issuecomment-8282790960). Čekáme na opravy čtyř chyb a nové předání.
 
 **[Plán vývoje a stav projektu](ROADMAP.md)** · [Claude · společný ZIP #29](https://github.com/irisKaX/AXO-02/issues/29) · [Codex · nezávislé ověření #30](https://github.com/irisKaX/AXO-02/issues/30)
 
-Testovací balíček pro tuto fázi vybírej pouze podle posledního předání v #29. Před praktickým převzetím ověř stejnou verzi a otisk v #30. Do té doby slouží 1.4.0-test.1 ke zkoušení rozhraní. Ověření cen, aktuálnosti a indexace zůstává otevřené.
+Pro praktické převzetí na Macu použij až nový ZIP z #29 s výsledkem **PASS** v #30 pro stejnou verzi a SHA-256. Starší 1.4.0-test.1 slouží pouze k ukázce rozhraní. Převzetí na Macu je samostatný krok před uzavřením fáze 2.
 
 [Prototyp 27](https://iriskax.github.io/AXO-02/prototypes/AXO-prototyp-27.html) · [Schválený katalog komponent](https://iriskax.github.io/AXO-02/katalog/)
 
