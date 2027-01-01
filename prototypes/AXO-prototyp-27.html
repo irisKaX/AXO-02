@@ -3623,6 +3623,73 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 @keyframes cv-retry{to{rotate:360deg}}
 @media(prefers-reduced-motion:reduce){#app #cv.multi .cvitem.processing .cvbadge svg{animation:none}}
 </style>
+<style id="qt344a">
+/* QT1.3.4.4a · dokončení převodu */
+#app #cv #cvdownloadLive{position:absolute;overflow:hidden;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px}
+#app #cv.multi #cvreport>div:nth-child(2)>div{position:relative}
+#app #cv.multi #cvreport .cvtrack{margin:10px 0 6px}
+#app #cv.multi #cvreport #cvelapsed{display:none;position:absolute;left:0;bottom:-1px;margin:0;font:500 13px/18px AxInter,sans-serif;white-space:nowrap;color:#585568}
+#app #cv.multi #cvreport.cv-finish #cvelapsed{display:block;animation:cv-time-in .22s .9s var(--ax-ease) both}
+#app #cv.multi #cvreport.cv-finish .cvtrack{animation:cv-track-out .2s .75s var(--ax-ease) both}
+#app #cv.multi #cvreport.cv-finish #cvmeter{animation:cv-pass .2s .25s linear backwards}
+#app #cv.multi #cvreport.cv-finish>div:nth-child(2):before{display:none}
+#app #cv.multi #cvreport>div:nth-child(2) .cv-endmark{display:none}
+#app #cv.multi #cvreport.cv-finish>div:nth-child(2) .cv-endmark{display:block;color:#08793c;stroke-width:2.5}
+#app #cv.multi #cvreport.cv-finish .cv-endmark path{stroke-dasharray:30;animation:cv-mark .26s .35s var(--ax-ease) backwards}
+#app #cv.multi #cvreport.cv-finish #cvportion{animation:cv-time-in .22s .32s var(--ax-ease) backwards}
+#app #cv.multi #cvreport :is(b,strong,span),#cv #cvtray{font-variant-numeric:tabular-nums}
+@keyframes cv-time-in{from{opacity:0;translate:0 4px}to{opacity:1;translate:0}}
+@keyframes cv-track-out{to{opacity:0;scale:1 0}}
+@keyframes cv-pass{from{background:#0050ff}to{background:#1ee308}}
+@keyframes cv-mark{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+#app #cv.multi #cvtools #cvfilters [data-filter="4"]{align-items:center;color:#161617}
+#app #cv.multi #cvtools #cvfilters [data-filter="4"]:before{content:'';width:8px;height:8px;background:#faa307;border-radius:50%}
+#app #cv.multi #cvtools #cvfilters [data-filter="4"][aria-pressed=true]{background:#faa307;color:#161617}
+#app #cv.multi #cvtools #cvfilters [data-filter="4"][aria-pressed=true]:before{background:#161617}
+#app #cv.multi #cvtools:has([data-filter="4"]:not([hidden])) #cvfilters button{padding-inline:8px;gap:5px}
+#app #cv.multi #cvtools:has([data-filter="4"]:not([hidden])) #cvfilters [data-filter="4"]{animation:cv-time-in .2s var(--ax-ease)}
+#app #cv.multi #cvtrayReceipt{display:none}
+#app #cv.multi #cvtray.just-done #cvtrayReceipt{display:flex;align-items:center;gap:10px;font-size:14px;padding:0 9px;animation:cv-time-in .2s var(--ax-ease)}
+#app #cv.multi #cvtray.just-done>:not(#cvtrayReceipt,#cvbatchGet){display:none!important}
+#cv #cvtrayReceipt svg{color:#1ee308;width:22px;height:22px;stroke-width:2.4}
+#cv #cvtrayReceipt strong{color:#1ee308}
+#cv #cvtrayReceipt .larger{color:#faa307}
+#cv .cv-download.cv-celebrate:enabled:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 23%,#ffffff54 50%,transparent 77%);animation:cv-dl-light .38s .85s ease-out both}
+@keyframes cv-dl-light{from{translate:-100% 0}to{translate:100% 0}}
+#app #cv .cv-download[data-dl] .cv-dl-frame{visibility:hidden}
+#app #cv .cv-download .cv-dl-state{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5px;line-height:1.04;font-size:12px;font-weight:650;animation:cv-time-in .16s var(--ax-ease)}
+#app #cv .cv-download .cv-dl-state span{white-space:normal;text-align:center}
+#app #cv .cv-download .cv-dl-state svg{height:16px;width:16px;flex:none;stroke-width:2.6}
+#app #cv .cv-download[data-dl="packing"]{cursor:progress}
+#app #cv .cv-download[data-dl="packing"] i{display:block;width:5px;height:5px;border-radius:50%;background:currentColor;animation:cv-pulse .84s ease-in-out infinite}
+#app #cv .cv-download[data-dl="packing"] i:nth-child(2){animation-delay:.11s}
+#app #cv .cv-download[data-dl="packing"] i:nth-child(3){animation-delay:.22s}
+#app #cv button.cv-download[data-dl="sent"]:enabled{background:#1ee308!important;color:#101310!important;box-shadow:none!important}
+@media(max-width:1390px){
+ #app #cv.multi #cvtools:has([data-filter="4"]:not([hidden])):has(#cvfinder.open) #cvchecktext{display:none}
+ #app #cv.multi #cvtools:has(#cvfinder.open):has([data-filter="3"]:not([hidden])) #cvadvanced span{display:none}
+}
+@media(max-width:1230px){
+ #app #cv.multi #cvtools:has([data-filter="4"]:not([hidden])):has(#cvfinder.open) #cvviews button{width:37px;font-size:0;gap:0}
+ #app #cv.multi #cvtools:has([data-filter="4"]:not([hidden])) #cvfilters button{padding-inline:5px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #app #cv.multi #cvreport.cv-finish .cvtrack{opacity:0}
+ #app #cv.multi #cvreport.cv-finish :is(#cvelapsed,#cvmeter,.cvtrack),#app #cv.multi #cvreport.cv-finish>div:nth-child(2):before,
+ #app #cv.multi #cvtray.just-done #cvtrayReceipt,#app #cv .cv-download .cv-dl-state,#app #cv .cv-download[data-dl="packing"] i,
+ #app #cv.multi #cvtools:has([data-filter="4"]:not([hidden])) #cvfilters [data-filter="4"]{animation:none}
+ #app #cv .cv-download.cv-celebrate:after{display:none}
+}
+#app #cv.multi .cvitem .cv-pct.grows,#app #cv.multi #cvreport .grows #cvratio{background:#faa307;color:#161617}
+#app #cv.multi .cvitem .cv-pct.unchanged,#app #cv.multi #cvreport .unchanged #cvratio{background:#ededf0;color:#161617}
+@layer axoIcons{
+ #app #cv.multi #cvtray.just-done>[data-ax=icon]:not([hidden]){display:none!important}
+}
+@media(max-width:1080px){#app #cv.multi #cvreport.cv-finish>div:nth-child(2) .cv-endmark{display:none}}
+@media(prefers-reduced-motion:reduce){
+ #app #cv.multi #cvreport.cv-finish .cv-endmark path,#app #cv.multi #cvreport.cv-finish #cvportion{animation:none}
+}
+</style>
 <style id="quick-layout">:is(#cv:not(.filled),#qrapp,main.quick-intro){
  --edge:clamp(15px,3vh,36px);--under:18px;--between:20px;
  display:flex;flex-direction:column;box-sizing:border-box;width:90%;max-width:1400px;height:100%;margin:0 auto;padding:var(--edge) 0;gap:var(--between);color:#24242b;font:15px/1.4 Arial,sans-serif;
@@ -20755,7 +20822,7 @@ const multiBar=\`<div id="cvbar" hidden>
 <button id="cvall"></button><button id="cvzip" hidden></button></div>
 <div id="cvreport" hidden>
  <div>\${svg('<rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12M7 14l4-4 3 3 3-4 4 5"/><circle cx="11" cy="7" r=".7"/>')}<div><b id="cvsourceInfo"></b><span id="cvtotalInfo"></span></div></div>
- <div>\${glyph('M4 8l4-4m-4 4 4 4M4 8h12a4 4 0 0 1 4 4M20 16l-4 4m4-4-4-4m4 4H8a4 4 0 0 1-4-4')}<div><div class="cvrow"><b id="cvprogressInfo" role="status"></b><strong id="cvportion"></strong><button id="cvissues" hidden></button></div><div class="cvtrack" role="progressbar" aria-label="Dokončené převody" aria-valuemin="0"><i id="cvmeter"></i><i id="cvred"></i></div></div></div>
+ <div>\${glyph('M4 8l4-4m-4 4 4 4M4 8h12a4 4 0 0 1 4 4M20 16l-4 4m4-4-4-4m4 4H8a4 4 0 0 1-4-4')}<svg class="cv-endmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><div><div class="cvrow"><b id="cvprogressInfo" role="status"></b><strong id="cvportion"></strong><button id="cvissues" hidden></button></div><div class="cvtrack" role="progressbar" aria-label="Dokončené převody" aria-valuemin="0"><i id="cvmeter"></i><i id="cvred"></i></div><span id="cvelapsed" aria-hidden="true"></span></div></div>
  <div>\${glyph('M3 5l7 7 4-4 7 9m-7 0h7v-7')}<div><div class="cvrow"><b id="cvsavingInfo"></b><strong id="cvratio" hidden></strong></div><span id="cvoutputInfo"></span></div></div>
 </div>\`;
 const closeMark=glyph('M6 6l12 12M18 6L6 18'),searchMark=svg('<circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/>');
@@ -20770,6 +20837,7 @@ const filterTools=\`<div id="cvextras">
 </div>\`;
 const selectionUI=\`<div id="cvnothing" hidden>\${searchMark}<b>Žádný obrázek neodpovídá filtrům</b><button class="cvlink" id="cvshowAll">Zobrazit všechny</button></div>
 <div id="cvtray" aria-label="Akce pro vybrané obrázky" role="group" hidden>
+ <div id="cvtrayReceipt" role="status">\${glyph('M4 12l5 5L20 6')}<b id="cvtrayDone"></b><strong id="cvtrayDelta"></strong></div>
  <div id="cvjob"><span aria-hidden="true">\${glyph('M4 8l4-4m-4 4 4 4M4 8h12a4 4 0 0 1 4 4M20 16l-4 4m4-4-4-4m4 4H8a4 4 0 0 1-4-4')}</span>
  <div><b id="cvjobLabel"></b><div><i id="cvjobFill"></i></div></div>
  <button id="cvjobPause">Pozastavit</button><button id="cvjobStop">Zastavit</button>
@@ -20785,7 +20853,7 @@ const multiTools=\`<div id="cvtools" hidden>
 <label><input type="checkbox" id="cvcheck"><span id="cvchecktext">Vybrat vše</span></label>
 <span class="cv-div"></span>
 <div id="cvfilters" role="group" aria-label="Stav převodu">
-\${['Vše','Čekající','Hotové','Chyby'].map((name,i)=>\`<button data-filter="\${i}" aria-pressed="\${!i}">\${name} <span></span></button>\`).join('')}
+\${['Vše','Čekající','Hotové','Chyby','Větší'].map((name,i)=>\`<button data-filter="\${i}" aria-pressed="\${!i}">\${name} <span></span></button>\`).join('')}
 </div>
 \${filterTools}
 <div id="cvviews" role="group" aria-label="Zobrazení obrázků">
@@ -20830,14 +20898,16 @@ app.innerHTML=\`<div id="cv">
 <div class="slRange"><input type="range" min="1" max="100" value="85" id="cvquality"><span aria-hidden="true" class="slTrack"><span class="slFill"></span><span class="slThumb"></span></span></div><div class="cvrow cvends"><span>Menší soubor</span><span>Vyšší kvalita</span></div></div></div>
 <p id="cvgifnote" hidden>U animovaného GIFu se uloží jen první snímek.</p></div>
 <div class="cvpart"><button role="switch" aria-checked="false" id="cvresize" aria-controls="cvsize"><b>Zmenšit obrázky</b><i></i></button><div id="cvsize" inert><div><div class="cvrow"><label for="cvlimit">Delší strana</label><input id="cvlimit" type="number" step="1" min="1" max="16384" value="1920" required aria-label="Delší strana v pixelech"></div></div></div><p id="cvsizedesc">Původní rozměry zůstanou zachované.</p></div>
-\${soloResult}</section></div>\${noticeUI}<button id="cvrejected" hidden></button><div id="cvfeedback" class="ax-msg" hidden><span role="status"></span><button>Zobrazit</button></div></div>\`;
+\${soloResult}</section></div>\${noticeUI}<span id="cvdownloadLive" role="status"></span><button id="cvrejected" hidden></button><div id="cvfeedback" class="ax-msg" hidden><span role="status"></span><button>Zobrazit</button></div></div>\`;
 app.scrollTop=0;
 const root=app.querySelector('#cv'),q=k=>root.querySelector('#cv'+k),input=q('input'),left=q('left'),files=[];
 let fmt='webp',resize=false,busy=false,done=false,stop=false;
 /* From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/afraid-yak-30
    MIT License, Copyright (c) satyamchaudharydev (satyam) */
 function downloadButton(button,label,bytes){
- const amount=size(bytes);
+ const amount=size(bytes),signature=label+' · '+amount;
+ if(button.classList.contains('cv-download')&&button.dataset.fileLabel===signature&&button.querySelector('.cv-dl-frame'))return;
+ clearDownload(button);button.dataset.fileLabel=signature;
  button.classList.add('cv-download');
  button.dataset.axTip='Velikost souboru · '+amount;
  button.setAttribute('aria-label',label+' · '+amount);
@@ -20957,11 +21027,11 @@ function focusIssues(group){
  if(first)motion(first,[{scale:1},{scale:1.09},{scale:1}],330)
 }
 q('issues').onclick=()=>focusIssues(run?.scope==='picked');
-function offerZipAgain(items){
+function offerZipAgain(items,button){
  const d=panel('Archiv se nepodařilo vytvořit','<p>Hotové obrázky zůstávají v konvertoru. Zkus vytvořit ZIP znovu nebo si obrázky stáhni jednotlivě.</p>',
  '<button class="cvlink">Zavřít</button><button type="submit">Opakovat stažení</button>');
  d.querySelector('.cvlink').onclick=()=>d.close();
- d.querySelector('[type=submit]').onclick=()=>{d.close();downloadFiles(items)}
+ d.querySelector('[type=submit]').onclick=()=>{d.close();downloadFiles(items,button)}
 }
 
 let recovery=null,undoClock=null,undoEvents;
@@ -21111,6 +21181,77 @@ let filter=0,lastSavings=0,savingsFrame,run=null;
 const num=v=>v.toLocaleString('cs-CZ',{maximumFractionDigits:1});
 const percent=v=>(v>0&&v<.05?'< 0,1':num(v))+' %';
 const formatName=s=>s.toLowerCase()==='webp'?'WebP':s.toUpperCase();
+// QT1.3.4.4a · souhrn, dokončení výběru a pohyb v seznamu
+const countImages=n=>n+(n===1?' obrázek':n<5?' obrázky':' obrázků');
+const elapsed=ms=>{
+ const tenths=Math.round(ms/100);
+ if(!tenths)return 'pod 0,1 s';
+ return tenths<600?num(tenths/10)+' s':Math.floor(tenths/600)+' min '+num(tenths%600/10)+' s'
+};
+const signedSize=(bytes)=>bytes===0?'Beze změny':(bytes>0?'↓ ':'↑ ')+size(Math.abs(bytes));
+let selectedTimer,finishedSelection=null;
+function trayResult(items){
+ const same=finishedSelection&&items.length===finishedSelection.length&&items.every((f,i)=>f===finishedSelection[i]&&f.out);
+ if(!same){
+  clearTimeout(selectedTimer);finishedSelection=null;q('tray').classList.remove('just-done')
+ }
+}
+function confirmSelection(items){
+ clearTimeout(selectedTimer);
+ const change=items.reduce((sum,f)=>sum+f.bytes-f.out.size,0);
+ finishedSelection=items.slice();
+ const tray=q('tray');
+ q('trayDone').textContent='Převedeno · '+countImages(items.length);
+ q('trayDelta').textContent=signedSize(change);
+ q('trayDelta').classList.toggle('larger',change<0);
+ tray.classList.add('just-done');
+ selectedTimer=setTimeout(()=>{
+  finishedSelection=null;tray.classList.remove('just-done');
+  if(tray.isConnected&&!tray.hidden)motion(q('selected'),[{opacity:0,translate:'0 3px'},{opacity:1,translate:'0 0'}],170)
+ },1500)
+}
+function finishMotion(job){
+ if(!job.items.every(f=>f.out))return;
+ if(job.scope==='picked'&&selected().every(f=>f.out))confirmSelection(selected());
+ const button=job.scope==='picked'&&picked.size?q('batchGet'):q('zip');
+ if(reduce()||button.hidden)return;
+ button.classList.remove('cv-celebrate');
+ void button.offsetWidth;
+ button.classList.add('cv-celebrate');
+ motion(button,[{scale:1},{scale:.975,offset:.36},{scale:1}],300,520)
+}
+function updateEnd(report,scope,status){
+ const complete=status==='complete';
+ const stamp=q('elapsed');
+ stamp.textContent=complete?countImages(scope.length)+' · '+elapsed(scope.reduce((t,f)=>t+(f.elapsed||0),0)):'';
+ stamp.setAttribute('aria-hidden',String(!complete));
+ q('meter').parentNode.setAttribute('aria-hidden',String(complete));
+ if(!complete)report.classList.remove('cv-finish');
+ else if(!report.classList.contains('cv-finish'))report.classList.add('cv-finish')
+}
+function rememberCards(){
+ if(reduce()||!['save','grow'].includes(sortBy))return;
+ const list=q('list'),viewport=q('queue').getBoundingClientRect(),old=new Map();
+ for(const card of list.children){
+  if(card.hidden)continue;
+  const r=card.getBoundingClientRect();
+  if(r.bottom>=viewport.top&&r.top<=viewport.bottom)old.set(card,r)
+ }
+ return ()=>{
+  for(const [card,r] of old){
+   if(card.hidden||!card.isConnected)continue;
+   const now=card.getBoundingClientRect(),x=r.left-now.left,y=r.top-now.top;
+   if((x||y)&&now.bottom>=viewport.top&&now.top<=viewport.bottom){
+    card.getAnimations().filter(a=>a.id==='cv-sort').forEach(a=>a.cancel());
+    card.animate([{translate:x+'px '+y+'px'},{translate:'0 0'}],{id:'cv-sort',duration:245,easing:'cubic-bezier(.22,.75,.23,1)'})
+   }
+  }
+ }
+}
+const larger=f=>!!f.out&&f.out.size>f.bytes;
+const qualifies=f=>!filter||(filter===4?larger(f):phase(f)===filter);
+
+
 function summary(){
  const report=q('report'),scope=run?.items||files,n=scope.length;
  const ready=scope.filter(f=>f.out),k=ready.length,failed=scope.filter(f=>f.failed).length;
@@ -21137,13 +21278,14 @@ function summary(){
  q('totalInfo').textContent=size(total)+' celkem · '+formatName(fmt)+(fmt==='png'?'':' · '+range.value+' %')+(resize&&q('limit').validity.valid?' · max. '+q('limit').value+' px':'');
  const portion=processed+' z '+n;
  q('progressInfo').textContent=labels[status];
- q('portion').textContent=(running?pct+' %  ·  ':'')+portion;
+ q('portion').textContent=status==='complete'?'100 %':(running?pct+' %  ·  ':'')+portion;
  q('portion').hidden=!running&&failed>0;
  const issues=q('issues');issues.hidden=!problemsVisible;
  if(problemsVisible){
   issues.textContent=failed+(failed===1?' chyba':failed<5?' chyby':' chyb');
   issues.setAttribute('aria-label','Zobrazit chyby · '+failed)
  }
+ updateEnd(report,scope,status);
  const meter=q('meter');
  meter.parentNode.setAttribute('aria-valuemax',n);
  meter.parentNode.setAttribute('aria-valuenow',processed);
@@ -21155,20 +21297,26 @@ function summary(){
   q('jobLabel').textContent=labels[status]+' · '+portion;
   q('jobFill').style.width=100*processed/n+'%'
  }
- if(was!==status&&status==='complete')motion(q('progressInfo'),[{opacity:0,translate:'0 4px'},{opacity:1,translate:'0 0'}],200);
- q('savingInfo').textContent=(diff<0?'Nárůst':'Úspora')+(k?' · '+size(Math.abs(diff)):'');
- q('outputInfo').textContent=k?size(before)+'  →  '+size(after):'—';
+ const finishing=was!==status&&status==='complete';
+ if(finishing)motion(q('progressInfo'),[{opacity:0,translate:'0 4px'},{opacity:1,translate:'0 0'}],200,350);
  const ratio=q('ratio');ratio.hidden=!k;
  ratio.closest('#cvreport>div').classList.toggle('grows',diff<0);
+ ratio.closest('#cvreport>div').classList.toggle('unchanged',diff===0);
  cancelAnimationFrame(savingsFrame);
- const from=lastSavings,start=performance.now();
+ const from=lastSavings,start=performance.now()+(finishing?400:0);
+ const oldBefore=+report.dataset.fromBytes||0,oldAfter=+report.dataset.toBytes||0;
  function frame(t){
-  const u=reduce()||!k?1:Math.min(1,Math.max(0,(t-start)/270));
-  lastSavings=v+(from-v)*(1-u)**3;
+  const u=reduce()||!k?1:Math.min(1,Math.max(0,(t-start)/(finishing?350:240)));
+  const ease=(1-u)**3;
+  const src=Math.round(before+(oldBefore-before)*ease),res=Math.round(after+(oldAfter-after)*ease);
+  report.dataset.fromBytes=src;report.dataset.toBytes=res;
+  lastSavings=v+(from-v)*ease;
+  q('savingInfo').textContent=k&&!diff?'Beze změny':(diff<0?'Nárůst':'Úspora')+(k?' · '+size(Math.abs(src-res)):'');
+  q('outputInfo').textContent=k?size(src)+'  →  '+size(res):'—';
   ratio.textContent=(diff<0?'↑ ':diff>0?'↓ ':'')+percent(lastSavings);
   if(u<1)savingsFrame=requestAnimationFrame(frame)
  }
- frame(start)
+ frame(performance.now())
 }
 let criteria={},only=false,lastPick=null,sortBy='added',priorOnly=null;
 const cardFor=f=>[...q('list').children].find(c=>c.file===f);
@@ -21183,7 +21331,7 @@ function matchFile(f,c=criteria){
  return (!c.picked||picked.has(f))&&(!c.kinds||c.kinds.includes(kind(f)))&&(!c.shape||c.shape===orientation(f))&&
  (!c.outcome||c.outcome===resultType(f))&&inRange('width',f.w)&&inRange('height',f.h)&&inRange('size',f.bytes)
 }
-const shown=f=>only?picked.has(f):(!filter||phase(f)===filter||filter===3&&healing.has(f))&&matchFile(f)&&plain(displayName(f)).includes(plain(q('query').value.trim()));
+const shown=f=>only?picked.has(f):(qualifies(f)||filter===3&&healing.has(f))&&matchFile(f)&&plain(displayName(f)).includes(plain(q('query').value.trim()));
 const sortOptions=[['added','Pořadí nahrání'],['asc','Název A–Z'],['desc','Název Z–A'],['large','Největší soubor'],['small','Nejmenší soubor'],['area','Nejvíc pixelů'],['areaMin','Nejméně pixelů'],['save','Největší úspora'],['grow','Nejmenší úspora']];
 const collator=new Intl.Collator('cs',{numeric:true,sensitivity:'base'});
 function ordered(){
@@ -21248,7 +21396,7 @@ function dismissPicks(){
  if(q('tray').contains(document.activeElement))q('queue').focus({preventScroll:true})
 }
 function syncTray(visible){
- const tray=q('tray'),items=selected(),n=items.length;
+ const tray=q('tray'),items=selected(),n=items.length;trayResult(items);
  if(!n){
   if(!tray.hidden&&!tray.inert){
    closeNaming();tray.inert=true;
@@ -21278,9 +21426,13 @@ function visibleCards(){
  if(run?.state==='finished'&&(run.items.length!==picked.size||run.items.some(f=>!picked.has(f)))){run=null;summary()}
  if(only&&!picked.size)viewSelected(false);
  if(!picked.size&&criteria.picked){criteria={...criteria};delete criteria.picked}
+ if(filter===4&&!files.some(larger))filter=0;
+ const queue=q('queue'),scroll=queue.scrollTop;
  const sorted=ordered(),visible=sorted.filter(shown),visibleSet=new Set(visible);
- const counts=[0,0,0,0];
- const list=q('list'),index=new Map([...list.children].map(c=>[c.file,c]));
+ const counts=[0,0,0,0,0];
+ const list=q('list');
+ const shuffle=sorted.some((f,i)=>list.children[i]?.file!==f)?rememberCards():null;
+ const index=new Map([...list.children].map(c=>[c.file,c]));
  const term=plain(q('query').value.trim());
  for(const [i,f] of sorted.entries()){
   const el=index.get(f);
@@ -21288,12 +21440,12 @@ function visibleCards(){
   el.hidden=!visibleSet.has(f);el.classList.toggle('is-picked',picked.has(f));
   el.querySelector('input[type=checkbox]').checked=picked.has(f);
   if(only?picked.has(f):matchFile(f)&&plain(displayName(f)).includes(term)){
-   counts[0]++;counts[phase(f)]++
+   counts[0]++;counts[phase(f)]++;if(larger(f))counts[4]++
   }
  }
  for(const [i,b] of [...q('filters').children].entries()){
   b.querySelector('span').textContent=counts[i];b.setAttribute('aria-pressed',!only&&i===filter);
-  b.hidden=i===3&&!counts[i]&&filter!==i;b.disabled=(busy&&!inProgress())||!counts[i]&&filter!==i&&i!==0
+  b.hidden=i>=3&&!counts[i]&&filter!==i;b.disabled=(busy&&!inProgress())||!counts[i]&&filter!==i&&i!==0
  }
  const k=visible.filter(f=>picked.has(f)).length,master=q('check');
  master.indeterminate=k>0&&k<visible.length;master.checked=k>0&&k===visible.length;
@@ -21306,7 +21458,9 @@ function visibleCards(){
  q('resetFilters').hidden=!(groups||filter||term);
  q('nothing').hidden=!!visible.length;q('queue').classList.toggle('no-match',!visible.length);
  q('views').querySelectorAll('button').forEach(b=>b.disabled=busy&&!inProgress());
- syncTray(visible);updateActions()
+ syncTray(visible);updateActions();
+ if(queue.scrollTop!==scroll)queue.scrollTop=scroll;
+ shuffle?.()
 }
 function choose(f,range,checked){
  closeNaming();
@@ -21340,7 +21494,7 @@ q('batchGo').onclick=()=>{
  const blocked=items.filter(f=>f.failed);
  if(blocked.length===1)detail(blocked[0]);else focusIssues(true)
 };
-q('batchGet').onclick=()=>downloadFiles(selected().filter(f=>f.out));
+q('batchGet').onclick=()=>downloadFiles(selected().filter(f=>f.out),q('batchGet'));
 q('filters').onclick=e=>{
  const b=e.target.closest('button');if(!b||busy&&!inProgress())return;
  if(only)resetMode();filter=+b.dataset.filter;refreshView()
@@ -21406,7 +21560,7 @@ function openFilters(){
     }
    }
   }
-  const total=files.filter(f=>(!form.elements.only.checked||picked.has(f))&&(!filter||phase(f)===filter)&&matchFile(f,draft)&&plain(displayName(f)).includes(plain(q('query').value.trim()))).length;
+  const total=files.filter(f=>(!form.elements.only.checked||picked.has(f))&&qualifies(f)&&matchFile(f,draft)&&plain(displayName(f)).includes(plain(q('query').value.trim()))).length;
   apply.disabled=!!err.textContent;apply.textContent='Zobrazit výsledky · '+total
  }
  form.onclick=e=>{
@@ -21456,7 +21610,7 @@ function paintCard(card,f){
  <i>\${ready?'Porovnat':'Zvětšit'}</i></button>
  <div class="cv-spec"><b>\${ext===dest?ext:ext+' → '+dest}</b><span>\${w} × \${h} px</span></div>
  <div class="cv-bytes"><span>\${size(f.bytes)}\${ready?' →':''}</span>\${ready?\`<b>\${size(f.out.size)}</b>\`:''}</div>
- <span class="cv-pct\${delta<0?' grows':''}" \${ready?'':'hidden'}>\${delta<0?'↑ ':delta>0?'↓ ':''}\${pct}</span>
+ <span class="cv-pct\${delta<0?' grows':!delta?' unchanged':''}" \${ready?'':'hidden'}>\${delta<0?'↑ ':delta>0?'↓ ':''}\${pct}</span>
  <div class="cvactions"><button data-act="convert">\${ready?'Stáhnout':failed?'Zkusit znovu':'Převést'}</button>
  <button data-act="compare" aria-label="Porovnat před a po" \${ready?'':'hidden'}>\${compareIcon}</button>
  <button data-act="edit" aria-label="Otevřít originál v editoru">\${pen}</button>
@@ -21583,21 +21737,20 @@ function compare(f){
  el('#cmpin').onclick=()=>{zoom=Math.min(8,zoom+.5);paint()};el('#cmpout').onclick=()=>{zoom=Math.max(1,zoom-.5);paint()};el('#cmpfit').onclick=fit;
  el('#cmpclose').onclick=()=>dlg.close();
  el('.cvcontrols button').onclick=()=>display(-1);el('.cvcontrols button:last-child').onclick=()=>display(1);
- el('#cmpsave').onclick=()=>saveOne(f);
+ el('#cmpsave').onclick=()=>saveOne(f,el('#cmpsave'));
  el('#cmpedit').onclick=()=>{dlg.close();edit(f,true)};
  const observer=new ResizeObserver(paint);observer.observe(stage);dlg.onclose=()=>{observer.disconnect();dlg.remove()};
  dlg.onclick=e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}};
  dlg.showModal();display(0);range.focus({preventScroll:true})
 }
 let editing=false;
-function reset(f){if(f.href)URL.revokeObjectURL(f.href);delete f.href;delete f.out}
+function reset(f){delete f.elapsed;if(f.href)URL.revokeObjectURL(f.href);delete f.href;delete f.out}
 function discard(f){reset(f);URL.revokeObjectURL(f.src)}
 function invalidate(){
  stop=false;
  if(files.length===1&&!files[0].failed)return requestPreview();
  run=null;files.forEach(f=>{reset(f);delete f.localLimit;if(retryable(f)||f.failed==='dimensions')f.failed=false});render()
 }
-function saveOne(f){const a=document.createElement('a');a.href=f.href;a.download=f.filename;a.click()}
 function render(){
  updateRejected();
  const n=files.length,ready=files.filter(f=>f.out);
@@ -21649,7 +21802,7 @@ function render(){
 q('list').onclick=e=>{
  const b=e.target.closest('button');if(!b||b.disabled||busy&&!inProgress())return;
  const i=+b.closest('article').dataset.i,f=files[i];error('');
- if(b.dataset.act==='convert')return f.out?saveOne(f):actOn(f);
+ if(b.dataset.act==='convert')return f.out?saveOne(f,b):actOn(f);
  if(b.dataset.act==='issue')return detail(f);
  if(b.dataset.act==='replace')return pickInstead(f);
  if(b.dataset.act==='rename')return rename(f,b);
@@ -21792,8 +21945,23 @@ async function loadSamples(){
    ['oneplay-maximum.jpg','Maximum',1440,810,'#110534','#4b13bf','#c676ff'],
    ['oneplay-na-cestach.jpg','Na cestách',1080,1080,'#00008c','#1044ee','#5fd1ff']
   ];
+  if(demo==='davka'){
+   const base=items.slice();
+   for(let group=2;group<=5;group++)for(const [name,title,w,h,...colors] of base)
+    items.push([group+'-'+name,title,Math.round(w*.6),Math.round(h*.6),...colors])
+  }
   const examples=[];
   for(const [name,title,w,h,a,b,c] of items){
+   // Skutečné vektorové předlohy jsou menší než jejich rastrové výstupy.
+   if(['smisene','davka'].includes(demo)&&['Komfort','Extra Zábava'].includes(title)){
+    const markup=\`<svg xmlns="http://www.w3.org/2000/svg" width="\${w}" height="\${h}" viewBox="0 0 960 540">
+    <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="\${a}"/><stop offset="1" stop-color="\${b}"/></linearGradient></defs>
+    <rect width="960" height="540" fill="url(#g)"/>
+    <g fill="none" stroke="\${c}" stroke-width="26">\${Array.from({length:7},(_,i)=>\`<circle cx="\${835+i*16}" cy="260" r="\${136+i*30}" opacity="\${1-i*.1}"/>\`).join('')}</g>
+    <g fill="white" font-family="Arial,sans-serif" font-weight="bold"><text x="60" y="215" font-size="32">Oneplay</text><text x="58" y="311" font-size="74">\${title}</text></g>
+    <rect fill="#ffde00" x="60" y="350" width="88" height="7"/></svg>\`;
+    examples.push(new File([markup],stem(name)+'.svg',{type:'image/svg+xml'}));continue
+   }
    const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
    const ctx=canvas.getContext('2d');
    if(!title)ctx.drawImage(photo,0,0,w,h);
@@ -21818,18 +21986,23 @@ async function loadSamples(){
     ctx.font='700 76px AxInter, sans-serif';ctx.fillText(title,60,329);
     ctx.fillStyle='#ffde00';ctx.fillRect(65,362,88,7)
    }
-   const blob=await new Promise(r=>canvas.toBlob(r,name.endsWith('.png')?'image/png':'image/jpeg',.97));
-   examples.push(new File([blob],name,{type:blob.type}))
+   const sourceName=demo==='narust'?stem(name)+'.jpg':name;
+   const blob=await new Promise(r=>canvas.toBlob(r,sourceName.endsWith('.png')?'image/png':'image/jpeg',.97));
+   examples.push(new File([blob],sourceName,{type:blob.type}));canvas.width=0
   }
   lock(false);if(!root.isConnected)return;
   if(demo==='nahrani')examples.push(new File([''],'banner.psd'),new File(['?'],'chyba.png'));
   await add(examples,false,true);
-  if(!root.isConnected||files.length!==6||!files.every(f=>f.sample))return;
+  if(!root.isConnected||files.length!==items.length||!files.every(f=>f.sample))return;
   if(demo==='nahrani'){
    rejected[0].bytes=2205000;rejected.push({name:'oneplay-original.jpg',bytes:42100000,code:'size'});updateRejected();
    feedback('Přidáno · 6   Nenačteno · 3',showRejected);return
   }
-  if(demo==='sada')return;
+  if(demo==='vyber'){
+   [0,1,2].forEach(i=>picked.add(files[i]));visibleCards();return
+  }
+  if(demo==='narust'){setFormat('png');render();return}
+  if(['sada','smisene','davka'].includes(demo))return;
   if(demo==='castecne'){simulations.set(files[0],'memory');simulations.set(files[1],'dimensions')}
   if(demo==='oprava'){simulations.set(files[0],'conversion');simulations.set(files[1],'format')}
   if(demo==='trvala')simulations.set(files[0],'broken');
@@ -21841,7 +22014,7 @@ async function loadSamples(){
 }
 const paste=e=>{if(!editing&&!naming&&!root.querySelector('dialog[open]')&&root.isConnected&&e.clipboardData.files.length){e.preventDefault();add([...e.clipboardData.files])}};
 document.addEventListener('paste',paste);
-const cleanup=new MutationObserver(()=>{if(!root.isConnected){if(inProgress())stopBatch();stop=true;clearTimeout(feedbackTimer);resetTab();window.removeEventListener('pagehide',resetTab);releaseUndo();document.removeEventListener('keydown',shortcuts,true);cancelPreview();preview.dispose();cleanup.disconnect();document.removeEventListener('paste',paste);for(const f of files){URL.revokeObjectURL(f.src);if(f.href)URL.revokeObjectURL(f.href)}}});
+const cleanup=new MutationObserver(()=>{if(!root.isConnected){if(inProgress())stopBatch();stop=true;clearTimeout(feedbackTimer);clearTimeout(selectedTimer);cancelAnimationFrame(savingsFrame);resetTab();window.removeEventListener('pagehide',resetTab);releaseUndo();document.removeEventListener('keydown',shortcuts,true);cancelPreview();preview.dispose();cleanup.disconnect();document.removeEventListener('paste',paste);for(const f of files){URL.revokeObjectURL(f.src);if(f.href)URL.revokeObjectURL(f.href)}}});
 cleanup.observe(app,{childList:true});
 function setFormat(value){
  fmt=value;
@@ -21910,17 +22083,59 @@ showQuality();
 function setResize(on){resize=on;q('resize').setAttribute('aria-checked',resize);q('size').inert=!resize;q('sizedesc').textContent=resize?'Poměr stran zůstane zachovaný. Menší obrázky se nezvětší.':'Původní rozměry zůstanou zachované.'}
 q('resize').onclick=()=>{if(!busy){setResize(!resize);invalidate()}};
 q('limit').oninput=()=>invalidate();
-q('zip').onclick=()=>downloadFiles(files.filter(f=>f.out));
-async function downloadFiles(items){
- if(busy&&!inProgress()||!items.length||!items.every(f=>f.out))return;
+// Zpráva potvrzuje předání prohlížeči. Ukládání dál řídí prohlížeč.
+const downloadTimers=new WeakMap();
+function clearDownload(button){
+ if(!button)return;
+ clearTimeout(downloadTimers.get(button));
+ delete button.dataset.dl;
+ button.removeAttribute('aria-busy');
+ button.querySelector('.cv-dl-state')?.remove();
+ if(button.dataset.fileLabel)button.setAttribute('aria-label',button.dataset.fileLabel);
+}
+function downloadStatus(button,preparing){
+ if(!button?.isConnected)return;
+ clearDownload(button);
+ button.classList.remove('cv-celebrate');
+ const label=preparing?'Připravuji ZIP':'Stahování zahájeno';
+ const state=document.createElement('span');
+ state.className='cv-dl-state';
+ state.innerHTML=preparing?'<i></i><i></i><i></i>':glyph('M4 12l5 5L20 6')+'<span>Stahování zahájeno</span>';
+ button.dataset.dl=preparing?'packing':'sent';
+ button.setAttribute('aria-label',label);
+ button.setAttribute('aria-busy',String(preparing));
+ button.append(state);
+ q('downloadLive').textContent=label;
+ if(!preparing)downloadTimers.set(button,setTimeout(()=>clearDownload(button),2000))
+}
+function saveOne(f,button){
+ const a=document.createElement('a');a.href=f.href;a.download=f.filename;a.click();
+ downloadStatus(button,false)
+}
+q('zip').onclick=()=>downloadFiles(files.filter(f=>f.out),q('zip'));
+async function downloadFiles(items,button){
+ if(busy&&!inProgress()||button?.dataset.dl==='packing'||!items.length||!items.every(f=>f.out))return;
  error('');
- if(items.length===1)return saveOne(items[0]);
- const independent=inProgress();if(!independent)lock(true);
+ if(items.length===1)return saveOne(items[0],button);
+ const parts=items.map(f=>[f.filename,f.out]),origin=button?.dataset.fileLabel;
+ downloadStatus(button,true);
  try{
- if(zipExample&&items.every(f=>f.sample)){zipExample=false;throw Error('zip')}
- const archive=picZip(await Promise.all(items.map(async f=>[f.filename,new Uint8Array(await f.out.arrayBuffer())])));const a=document.createElement('a');a.href=URL.createObjectURL(archive);a.download='AXO-obrazky.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
- catch{offerZipAgain(items)}finally{if(!independent){lock(false);render()}}
-};
+  if(zipExample&&items.every(f=>f.sample)){zipExample=false;throw Error('zip')}
+  // Umožnit překreslení tlačítka před sestavením archivu.
+  if(!document.hidden)await new Promise(r=>{const t=setTimeout(r,80);requestAnimationFrame(()=>requestAnimationFrame(()=>{clearTimeout(t);r()}))});
+  const archive=picZip(await Promise.all(parts.map(async ([name,out])=>[name,new Uint8Array(await out.arrayBuffer())])));
+  if(!root.isConnected)return;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(archive);a.download='AXO-obrazky.zip';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  if(button?.dataset.fileLabel===origin)downloadStatus(button,false);
+  else feedback('Stahování zahájeno')
+ }catch{
+  clearDownload(button);
+  if(root.isConnected)offerZipAgain(items,button)
+ }
+}
+
 async function encodeOutput(source,options,obsolete){
  const {fmt,limit,quality}=options,mime='image/'+(fmt==='jpg'?'jpeg':fmt);
  const f={...source};
@@ -22035,7 +22250,8 @@ async function convert(todo,scope='single'){
  const options=settings();
  const job=run={items:todo.slice(),scope,release:new Map(),transitions:[],processed:0,state:'converting'};
  q('jobFill').style.width='0%';
- stop=false;busy=true;hideUndo();
+ stop=false;busy=true;hideUndo();trayResult([]);
+ for(const key of ['zip','batchGet']){clearDownload(q(key));q(key).classList.remove('cv-celebrate')}
  for(const card of q('list').children)allowCard(card,true);
  const fromTray=scope==='picked'&&document.activeElement===q('batchGo');
  const obsolete=()=>stop||!root.isConnected;
@@ -22052,8 +22268,10 @@ async function convert(todo,scope='single'){
    summary();visibleCards();
    // Jen ukázková sada má pomalejší tempo pro vyzkoušení ovládání.
    if(!i&&fromTray)q('jobPause').focus({preventScroll:true});
+   // Měří se aktivní práce nad souborem, mimo pauzy a potvrzení oprav.
+   const began=performance.now();
    const delay=f.sample&&!preparing?new Promise(resolve=>{
-    const timer=setTimeout(resolve,1350);
+    const timer=setTimeout(resolve,demo==='davka'?240:demo==='sada'?1350:780);
     job.skipDelay=()=>{clearTimeout(timer);resolve()}
    }):null;
    try{
@@ -22076,6 +22294,7 @@ async function convert(todo,scope='single'){
     if(obsolete())break;
     f.failed=e.example||reason(e);f.simulated=!!e.example
    }
+   f.elapsed=(f.elapsed||0)+performance.now()-began;
    job.processed=i+1;job.skipDelay=null;finishCard(card,f);
    if(healing.has(f)){
     summary();visibleCards();
@@ -22107,7 +22326,10 @@ async function convert(todo,scope='single'){
    else {job.items=selected();job.processed=job.items.length}
    const resolved=restoring&&priorErrors&&!files.some(f=>f.failed);
    if(filter===3&&(resolved||!files.some(shown)))resetMode();
+   const top=q('queue').scrollTop;
    render();
+   q('queue').scrollTop=top;
+   if(!cancelled&&!preparing&&files.length>1)finishMotion(job);
    if(resolved)feedback(files.every(f=>f.out)?'Všechny obrázky byly úspěšně převedeny.':'Chyby byly opraveny.');
    if(focused){
     const target=scope==='picked'?(q('batchGo').hidden?q('batchGet'):q('batchGo')):(q('all').hidden?q('zip'):q('all'));
@@ -22327,14 +22549,14 @@ function singleView(f){
 }
 q('name').onclick=e=>{if(!busy)rename(files[0],e.currentTarget,true)};
 q('editor').onclick=()=>{if(!busy&&files[0]?.out)edit(files[0],true)};
-q('save').onclick=()=>{if(!busy&&files[0]?.out)saveOne(files[0])};
+q('save').onclick=()=>{if(!busy&&files[0]?.out)saveOne(files[0],q('save'))};
 q('more').onclick=()=>input.click();
 q('remove').onclick=()=>removeFiles(0);
 const replacement=input.cloneNode();
 replacement.id='cvreplacement';replacement.multiple=false;left.append(replacement);
 q('replace').onclick=()=>replacement.click();
 replacement.onchange=()=>{add([...replacement.files],true);replacement.value=''};
-setFormat('webp');render();if(batch.length)add(batch);else if(['sada','castecne','oprava','trvala','nahrani','archiv','vsechny'].includes(demo))loadSamples();
+setFormat('webp');render();if(batch.length)add(batch);else if(['sada','castecne','oprava','trvala','nahrani','archiv','vsechny','smisene','narust','vyber','davka'].includes(demo))loadSamples();
 }
 function picTool(tool,ids,btn){
  if(tool==='edit')return openAXOEditor(btn?ids.map(i=>imData[i]):[]);
