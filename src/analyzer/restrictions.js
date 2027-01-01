@@ -126,18 +126,6 @@ const essence = (wanted) => {
   const found = stems(words.join(" "));
   return found.length ? found : stems(t);
 };
-/** Do these texts state the condition too? */
-export const says = (texts, wanted) =>
-  texts.some((t) => {
-    if (typeof t !== "string") return false;
-    return linesOf(t).some(({ text }) => {
-      const words = new Set(stems(clean(text)));
-      return (
-        conditionIn(text) && sameSense(text, wanted) && essence(wanted).every((w) => words.has(w))
-      );
-    });
-  });
-
 // A card states its conditions like a declaration does: "Pouze pro držitele průkazu
 // ISIC" below the amount makes it another price than the general one. Every text of
 // the card counts, folded ones too. A text inside the box of another price is about

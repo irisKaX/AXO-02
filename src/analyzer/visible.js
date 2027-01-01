@@ -7,14 +7,8 @@ import { parseDate } from "./dates.js";
 import { calendarIn, statedValidity, undated } from "./stated-validity.js";
 import { timingText } from "./validity.js";
 import { clean, decimal, nameKey } from "./values.js";
-import {
-  conditionIn,
-  conditionsOfCard,
-  mentioned,
-  restrictionIn,
-  says,
-  unreadIn,
-} from "./restrictions.js";
+import { conditionIn, conditionsOfCard, restrictionIn, unreadIn } from "./restrictions.js";
+import { conditionsIn, onCard as repeated, states } from "./same-condition.js";
 import { incomparable, taxOf, unitOf, withoutGift } from "./terms.js";
 
 // What a customer sees. The price of a card is an observation of its own: it is
@@ -1457,10 +1451,16 @@ function compareAll(ctx, cards) {
     );
     const unmet = (s) => {
       const beside = s.beside.filter((t) => !changeIn(t) && conditionIn(undated(t), own));
-      const stated = [s.restriction, ...beside].filter(Boolean);
-      const wanted = stated.find((t) => !mentioned(ctx, cardId, t, conditionIn));
+      // The whole sentence of the amount, not only the part where its condition begins.
+      const line = conditionsIn(undated(s.line).replace(" # ", " "), own);
+      const rest = s.restriction && !line.some((t) => clean(t).includes(clean(s.restriction)));
+      const wanted = [...line, ...(rest ? [s.restriction] : []), ...beside].find(
+        (t) => !repeated(ctx, cardId, t, own),
+      );
       if (wanted) return { wanted, by: "answer" };
-      const card = onCard.find((c) => !says([s.line, ...s.beside], c.text));
+      const card = onCard.find(
+        (c) => !states([s.line.replace(" # ", " "), ...s.beside], [], c.text, own),
+      );
       return card ? { wanted: card.text, by: "card" } : null;
     };
     // A price whose stated day has come outweighs a line without any date.
