@@ -1,0 +1,55 @@
+{
+  "from": "AXO-1.4.0-test.1.zip",
+  "when": "2027-01-01T11:31:40.507Z",
+  "note": "Skutečný web www.o2.cz. Část cizích serverů je v tomhle prostředí blokovaná.",
+  "results": [
+    {
+      "url": "https://www.o2.cz/osobni/oneplay",
+      "phase": "ready",
+      "ms": 1002,
+      "titleMatches": true,
+      "request": "1",
+      "cards": [
+        "Nadpisy | Hlavní nadpis stránky v době skenu. | H1 | Vyberte si Oneplay tarif, který vám sedne",
+        "Metadata | Délka titulku a popisu ve znacích. | 65 | znaků | Title | 159 | znaků | Description",
+        "Odkazy a CTA | Odkazy a tlačítka v obsahu stránky. | 203 | Odkazy | 140 | Interní | 12 | CTA a tlačítka",
+        "Ceny a nabídky | Platné ceny a co u nich ověřit. | 13 | Platné ceny | 0 | Možné rozpory | 13 | Bez závěru",
+        "Obrázky | Obrázky v textu a jejich alternativní texty. | 185 | Obrázky | 0 | Bez altu | 0 | Prázdný alt"
+      ],
+      "log": [],
+      "browser": "Google Chrome for Testing 159.0.8154.112"
+    },
+    {
+      "url": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+      "phase": "ready",
+      "ms": 1065,
+      "titleMatches": true,
+      "request": "1",
+      "cards": [
+        "Nadpisy | Hlavní nadpis stránky v době skenu. | H1 | Pořiďte si mobilní tarif s neomezenými daty",
+        "Metadata | Délka titulku a popisu ve znacích. | 55 | znaků | Title | 165 | znaků | Description",
+        "Odkazy a CTA | Odkazy a tlačítka v obsahu stránky. | 192 | Odkazy | 127 | Interní | 13 | CTA a tlačítka",
+        "Ceny a nabídky | Platné ceny a co u nich ověřit. | 7 | Platné ceny | 0 | Možné rozpory | 7 | Bez závěru",
+        "Obrázky | Obrázky v textu a jejich alternativní texty. | 38 | Obrázky | 0 | Bez altu | 0 | Prázdný alt"
+      ],
+      "log": [],
+      "browser": "Google Chrome for Testing 159.0.8154.112"
+    },
+    {
+      "url": "https://www.o2.cz/osobni/internet",
+      "phase": "ready",
+      "ms": 1031,
+      "titleMatches": true,
+      "request": "1",
+      "cards": [
+        "Nadpisy | Hlavní nadpis stránky v době skenu. | H1 | Ověřte si, že internet se silnou Wi‑Fi můžete mít i vy",
+        "Metadata | Délka titulku a popisu ve znacích. | 40 | znaků | Title | 128 | znaků | Description",
+        "Odkazy a CTA | Odkazy a tlačítka v obsahu stránky. | 227 | Odkazy | 152 | Interní | 12 | CTA a tlačítka",
+        "Ceny a nabídky | Platné ceny a co u nich ověřit. | 2 | Platné ceny | 0 | Možné rozpory | 2 | Bez závěru",
+        "Obrázky | Obrázky v textu a jejich alternativní texty. | 35 | Obrázky | 0 | Bez altu | 1 | Prázdný alt"
+      ],
+      "log": [],
+      "browser": "Google Chrome for Testing 159.0.8154.112"
+    }
+  ]
+}
