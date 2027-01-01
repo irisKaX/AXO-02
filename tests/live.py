@@ -127,6 +127,13 @@ def compare(page):
               else masks++;
               return;
             }
+            if(a!==v && key==="json") {
+              // Everything outside the public information line must survive.
+              const line=/tel:[+0-9 .-]+|(?<!\d)(?:\+420\s*)?800(?:(?:\s|&nbsp;)*\d){6}(?!\d)/g;
+              const hide=x=>JSON.stringify(JSON.parse(x),(_,t)=>typeof t==="string"?
+                t.replace(line,p=>(p.startsWith("tel:")?"tel:":"")+data.redaction.marker):t);
+              if(JSON.stringify(JSON.parse(a))===hide(v)) {masks++; return;}
+            }
             if(a!==v && typeof v==="string" && key!=="json") {
               const masked=v.replace(/(?<!\d)(?:\+420\s*)?800(?:\s*\d){6}(?!\d)/g,data.redaction.marker);
               if(masked!==v && a===masked) {masks++; return;}

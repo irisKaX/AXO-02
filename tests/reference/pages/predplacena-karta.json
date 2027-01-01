@@ -1,0 +1,69 @@
+{
+  "page": "predplacena-karta",
+  "url": "https://www.o2.cz/osobni/volani/predplacena-karta",
+  "kind": "předplacené služby, dvě různé ceny v jedné kartě",
+  "holdout": false,
+  "observed": {
+    "date": "2026-12-29",
+    "time": "10:25–10:27",
+    "timezone": "Europe/Prague",
+    "viewports": [
+      "desktop 1048/2",
+      "mobile 390/1"
+    ],
+    "states": [
+      "initial",
+      "settled",
+      "faq-open"
+    ],
+    "method": "Přepsáno ručně z vykresleného textu karet a z JSON-LD čisté nepřihlášené stránky. Verdikty AXO nebyly použity.",
+    "limits": [
+      "Načteny jen zdroje z www.o2.cz. Ostatní domény, měření a chat byly blokované."
+    ]
+  },
+  "products": [
+    {
+      "id": "den",
+      "html": "GO na den",
+      "sd": "GO karta na den",
+      "cardText": "GO na den",
+      "identity": "Jméno karty bez slova „karta“ odpovídá deklaraci."
+    },
+    {
+      "id": "junior",
+      "html": "GO Junior",
+      "sd": "GO karta Junior",
+      "cardText": "GO Junior",
+      "identity": "Jméno karty bez slova „karta“ odpovídá deklaraci."
+    },
+    {
+      "id": "10gb",
+      "html": "GO 10 GB",
+      "sd": "GO karta 10 GB",
+      "cardText": "GO 10 GB",
+      "identity": "Jméno karty bez slova „karta“ odpovídá deklaraci."
+    }
+  ],
+  "claims": [
+    {"id": "predplacena-karta.den.karta.amount", "product": "den", "kind": "amount", "html": {"text": "99 Kč 29 Kč na den při použití karty", "value": "99", "unit": "CZK"}, "sd": {"offer": "GO karta na den – běžná cena za kartu", "field": "price", "value": "99"}, "expected": "match", "difficulty": "inference", "reason": "První cena na kartě je cena za kartu, druhá platba za den použití."},
+    {"id": "predplacena-karta.den.karta.currency", "product": "den", "kind": "currency", "html": {"text": "99 Kč 29 Kč na den při použití karty", "value": "CZK"}, "sd": {"offer": "GO karta na den – běžná cena za kartu", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "inference", "reason": "První cena na kartě je cena za kartu, druhá platba za den použití."},
+    {"id": "predplacena-karta.den.denni-cena", "product": "den", "kind": "property", "key": "price.daily", "html": {"text": "29 Kč na den při použití karty", "value": "29", "unit": "CZK"}, "sd": {"field": "additionalProperty", "text": "29 Kč", "value": "29"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "predplacena-karta.den.data", "product": "den", "kind": "property", "key": "data.domestic", "html": {"text": "1 GB dat na den", "value": "1", "unit": "gb"}, "sd": {"field": "additionalProperty", "text": "1 GB dat na den", "value": "1"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "predplacena-karta.den.kredit", "product": "den", "kind": "property", "key": "credit", "html": {"text": "100 Kč přednabitý kredit", "value": "100", "unit": "CZK"}, "sd": {"field": "additionalProperty", "text": "100 Kč přednabitý kredit", "value": "100"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "predplacena-karta.junior.karta.amount", "product": "junior", "kind": "amount", "html": {"text": "199 Kč Na 30 dní", "value": "199", "unit": "CZK"}, "sd": {"offer": "GO karta Junior – běžná cena za kartu na 30 dní", "field": "price", "value": "199"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "predplacena-karta.junior.karta.currency", "product": "junior", "kind": "currency", "html": {"text": "199 Kč Na 30 dní", "value": "CZK"}, "sd": {"offer": "GO karta Junior – běžná cena za kartu na 30 dní", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "predplacena-karta.junior.karta.period", "product": "junior", "kind": "period", "html": {"text": "Na 30 dní"}, "sd": {"offer": "GO karta Junior – běžná cena za kartu na 30 dní", "field": "name", "text": "na 30 dní"}, "expected": "match", "difficulty": "direct", "reason": "Stejná doba na obou stranách."},
+    {"id": "predplacena-karta.junior.data", "product": "junior", "kind": "property", "key": "data.domestic", "html": {"text": "2 GB dat na 30 dní", "value": "2", "unit": "gb"}, "sd": {"field": "additionalProperty", "text": "2 GB dat na 30 dní", "value": "2"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "predplacena-karta.junior.minuty", "product": "junior", "kind": "property", "key": "minutes", "html": {"text": "200 minut v ČR do všech sítí", "value": "200"}, "sd": {"field": "additionalProperty", "text": "200 minut v ČR do všech sítí", "value": "200"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "predplacena-karta.junior.sms", "product": "junior", "kind": "property", "key": "sms.price", "html": {"text": "1,90 Kč za SMS", "value": "1.9"}, "sd": {"field": "additionalProperty", "text": "1,90 Kč", "value": "1.9"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "predplacena-karta.10gb.karta.amount", "product": "10gb", "kind": "amount", "html": {"text": "299 Kč Na 30 dní", "value": "299", "unit": "CZK"}, "sd": {"offer": "GO karta 10 GB – běžná cena za kartu na 30 dní", "field": "price", "value": "299"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "predplacena-karta.10gb.karta.currency", "product": "10gb", "kind": "currency", "html": {"text": "299 Kč Na 30 dní", "value": "CZK"}, "sd": {"offer": "GO karta 10 GB – běžná cena za kartu na 30 dní", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "predplacena-karta.10gb.karta.period", "product": "10gb", "kind": "period", "html": {"text": "Na 30 dní"}, "sd": {"offer": "GO karta 10 GB – běžná cena za kartu na 30 dní", "field": "name", "text": "na 30 dní"}, "expected": "match", "difficulty": "direct", "reason": "Stejná doba na obou stranách."},
+    {"id": "predplacena-karta.10gb.data", "product": "10gb", "kind": "property", "key": "data.domestic", "html": {"text": "10 GB dat na 30 dní", "value": "10", "unit": "gb"}, "sd": {"field": "additionalProperty", "text": "10 GB dat na 30 dní", "value": "10"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "predplacena-karta.10gb.minuty", "product": "10gb", "kind": "property", "key": "minutes", "html": {"text": "100 minut v ČR do všech sítí", "value": "100"}, "sd": {"field": "additionalProperty", "text": "100 minut v ČR do všech sítí", "value": "100"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "predplacena-karta.10gb.sms", "product": "10gb", "kind": "property", "key": "sms.price", "html": {"text": "1,90 Kč za SMS", "value": "1.9"}, "sd": {"field": "additionalProperty", "text": "1,90 Kč", "value": "1.9"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "predplacena-karta.meta.title", "kind": "text", "meta": "title", "sd": {"field": "title", "text": "O2 | Předplacené GO karty"}, "expected": "match", "difficulty": "direct", "reason": "Přesný text title v hlavičce."},
+    {"id": "predplacena-karta.meta.description", "kind": "text", "meta": "description", "sd": {"field": "description", "text": "Užijte si dostatek dat i neomezené volání s předplacenými kartami od O2. Bez závazků a s výdaji vždy pod kontrolou."}, "expected": "match", "difficulty": "direct", "reason": "Přesný text description v hlavičce."},
+    {"id": "predplacena-karta.h1", "kind": "h1", "html": {"text": "Předplacené GO karty s voláním i daty", "value": "1"}, "expected": "match", "difficulty": "direct", "reason": "Viditelný hlavní nadpis. AXO má vydat stejný text a stejný počet."}
+  ]
+}

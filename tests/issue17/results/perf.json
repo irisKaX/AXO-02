@@ -1,0 +1,702 @@
+{
+ "system": "linux x64, 4 CPU, Node v22.24.0",
+ "inputs": {
+  "Alfa": {
+   "url": "https://www.o2.cz/osobni/axo-check-a",
+   "old": {
+    "clickToResult": {
+     "n": 3,
+     "median": 133.4,
+     "min": 120.7,
+     "max": 172.1
+    },
+    "collectAndReturn": {
+     "n": 10,
+     "median": 13.2,
+     "min": 11,
+     "max": 16.2
+    },
+    "refreshToData": {
+     "n": 10,
+     "median": 13.8,
+     "min": 11.5,
+     "max": 17.2
+    },
+    "refreshToConfirmed": {
+     "n": 10,
+     "median": 13.8,
+     "min": 11.5,
+     "max": 17.2
+    },
+    "memory": {
+     "opened": {
+      "kib": 1276,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "after10": {
+      "kib": 1391,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "after20": {
+      "kib": 1396,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "source": {
+      "kib": 1226,
+      "nodes": 56,
+      "documents": 1,
+      "listeners": 0
+     }
+    }
+   },
+   "new": {
+    "clickToResult": {
+     "n": 3,
+     "median": 249.1,
+     "min": 235.8,
+     "max": 266.6
+    },
+    "collectAndReturn": {
+     "n": 10,
+     "median": 13.4,
+     "min": 11.8,
+     "max": 19.3
+    },
+    "refreshToData": {
+     "n": 10,
+     "median": 17.9,
+     "min": 14.5,
+     "max": 53.9
+    },
+    "refreshToConfirmed": {
+     "n": 10,
+     "median": 20.8,
+     "min": 16.9,
+     "max": 56.8
+    },
+    "memory": {
+     "opened": {
+      "kib": 5019,
+      "nodes": 222,
+      "documents": 1,
+      "listeners": 24
+     },
+     "after10": {
+      "kib": 6387,
+      "nodes": 222,
+      "documents": 1,
+      "listeners": 24
+     },
+     "after20": {
+      "kib": 6406,
+      "nodes": 222,
+      "documents": 1,
+      "listeners": 24
+     },
+     "source": {
+      "kib": 1490,
+      "nodes": 71,
+      "documents": 1,
+      "listeners": 8
+     }
+    },
+    "watch": {
+     "baselineMs": {
+      "n": 10,
+      "median": 1.2,
+      "min": 0.7,
+      "max": 6.9
+     },
+     "changeToStaleMs": 3
+    }
+   }
+  },
+  "Sigma": {
+   "url": "https://www.o2.cz/osobni/axo-check-heavy",
+   "old": {
+    "clickToResult": {
+     "n": 3,
+     "median": 500.4,
+     "min": 496.6,
+     "max": 519.7
+    },
+    "collectAndReturn": {
+     "n": 10,
+     "median": 290.5,
+     "min": 266.6,
+     "max": 460
+    },
+    "refreshToData": {
+     "n": 10,
+     "median": 295.3,
+     "min": 271.3,
+     "max": 462.1
+    },
+    "refreshToConfirmed": {
+     "n": 10,
+     "median": 295.3,
+     "min": 271.3,
+     "max": 462.1
+    },
+    "memory": {
+     "opened": {
+      "kib": 2886,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "after10": {
+      "kib": 3028,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "after20": {
+      "kib": 3029,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "source": {
+      "kib": 1534,
+      "nodes": 2216,
+      "documents": 1,
+      "listeners": 0
+     }
+    }
+   },
+   "new": {
+    "clickToResult": {
+     "n": 3,
+     "median": 891.8,
+     "min": 871.5,
+     "max": 909
+    },
+    "collectAndReturn": {
+     "n": 10,
+     "median": 359.9,
+     "min": 327.7,
+     "max": 523.4
+    },
+    "refreshToData": {
+     "n": 10,
+     "median": 535.3,
+     "min": 438.7,
+     "max": 669.2
+    },
+    "refreshToConfirmed": {
+     "n": 10,
+     "median": 580.2,
+     "min": 495.8,
+     "max": 735.6
+    },
+    "memory": {
+     "opened": {
+      "kib": 7857,
+      "nodes": 6522,
+      "documents": 1,
+      "listeners": 564
+     },
+     "after10": {
+      "kib": 8281,
+      "nodes": 6522,
+      "documents": 1,
+      "listeners": 564
+     },
+     "after20": {
+      "kib": 8301,
+      "nodes": 6522,
+      "documents": 1,
+      "listeners": 564
+     },
+     "source": {
+      "kib": 1848,
+      "nodes": 2771,
+      "documents": 1,
+      "listeners": 8
+     }
+    },
+    "watch": {
+     "baselineMs": {
+      "n": 10,
+      "median": 29.9,
+      "min": 25.2,
+      "max": 35.7
+     },
+     "changeToStaleMs": 40
+    }
+   }
+  },
+  "Oneplay": {
+   "url": "https://www.o2.cz/osobni/oneplay",
+   "old": {
+    "clickToResult": {
+     "n": 3,
+     "median": 1019.7,
+     "min": 1011.3,
+     "max": 1059.5
+    },
+    "collectAndReturn": {
+     "n": 10,
+     "median": 835.5,
+     "min": 706.9,
+     "max": 1085.8
+    },
+    "refreshToData": {
+     "n": 10,
+     "median": 842.4,
+     "min": 710.9,
+     "max": 1092.3
+    },
+    "refreshToConfirmed": {
+     "n": 10,
+     "median": 842.4,
+     "min": 710.9,
+     "max": 1092.3
+    },
+    "memory": {
+     "opened": {
+      "kib": 4114,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "after10": {
+      "kib": 4249,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "after20": {
+      "kib": 4249,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "source": {
+      "kib": 8377,
+      "nodes": 7785,
+      "documents": 8,
+      "listeners": 426
+     }
+    }
+   },
+   "new": {
+    "clickToResult": {
+     "n": 3,
+     "median": 1279,
+     "min": 1229.4,
+     "max": 1755.8
+    },
+    "collectAndReturn": {
+     "n": 10,
+     "median": 823.6,
+     "min": 743.8,
+     "max": 1053.3
+    },
+    "refreshToData": {
+     "n": 10,
+     "median": 919.2,
+     "min": 829.8,
+     "max": 1138.2
+    },
+    "refreshToConfirmed": {
+     "n": 10,
+     "median": 968.8,
+     "min": 872.6,
+     "max": 1191
+    },
+    "memory": {
+     "opened": {
+      "kib": 8540,
+      "nodes": 1137,
+      "documents": 1,
+      "listeners": 105
+     },
+     "after10": {
+      "kib": 9319,
+      "nodes": 1137,
+      "documents": 1,
+      "listeners": 105
+     },
+     "after20": {
+      "kib": 9391,
+      "nodes": 1137,
+      "documents": 1,
+      "listeners": 105
+     },
+     "source": {
+      "kib": 8860,
+      "nodes": 11683,
+      "documents": 8,
+      "listeners": 434
+     }
+    },
+    "watch": {
+     "baselineMs": {
+      "n": 10,
+      "median": 39.2,
+      "min": 28.6,
+      "max": 55.4
+     },
+     "changeToStaleMs": 40
+    }
+   }
+  },
+  "Mobilní tarify": {
+   "url": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+   "old": {
+    "clickToResult": {
+     "n": 3,
+     "median": 849.9,
+     "min": 801.6,
+     "max": 850.3
+    },
+    "collectAndReturn": {
+     "n": 10,
+     "median": 587.7,
+     "min": 547.3,
+     "max": 1040.4
+    },
+    "refreshToData": {
+     "n": 10,
+     "median": 594.1,
+     "min": 550.7,
+     "max": 1044.2
+    },
+    "refreshToConfirmed": {
+     "n": 10,
+     "median": 594.1,
+     "min": 550.7,
+     "max": 1044.2
+    },
+    "memory": {
+     "opened": {
+      "kib": 3751,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "after10": {
+      "kib": 3884,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "after20": {
+      "kib": 3884,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "source": {
+      "kib": 3804,
+      "nodes": 6331,
+      "documents": 7,
+      "listeners": 416
+     }
+    }
+   },
+   "new": {
+    "clickToResult": {
+     "n": 3,
+     "median": 1104,
+     "min": 978.6,
+     "max": 1155.5
+    },
+    "collectAndReturn": {
+     "n": 10,
+     "median": 631.6,
+     "min": 598.3,
+     "max": 978
+    },
+    "refreshToData": {
+     "n": 10,
+     "median": 693.1,
+     "min": 671.8,
+     "max": 1032
+    },
+    "refreshToConfirmed": {
+     "n": 10,
+     "median": 735.6,
+     "min": 711.7,
+     "max": 1077.3
+    },
+    "memory": {
+     "opened": {
+      "kib": 7604,
+      "nodes": 1015,
+      "documents": 1,
+      "listeners": 95
+     },
+     "after10": {
+      "kib": 8327,
+      "nodes": 1015,
+      "documents": 1,
+      "listeners": 95
+     },
+     "after20": {
+      "kib": 8392,
+      "nodes": 1015,
+      "documents": 1,
+      "listeners": 95
+     },
+     "source": {
+      "kib": 4312,
+      "nodes": 9987,
+      "documents": 7,
+      "listeners": 424
+     }
+    },
+    "watch": {
+     "baselineMs": {
+      "n": 10,
+      "median": 27.7,
+      "min": 24.7,
+      "max": 43
+     },
+     "changeToStaleMs": 31
+    }
+   }
+  },
+  "Office 365": {
+   "url": "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365",
+   "old": {
+    "clickToResult": {
+     "n": 3,
+     "median": 1018,
+     "min": 884.3,
+     "max": 1039.5
+    },
+    "collectAndReturn": {
+     "n": 10,
+     "median": 688.6,
+     "min": 612.6,
+     "max": 1244.6
+    },
+    "refreshToData": {
+     "n": 10,
+     "median": 694.7,
+     "min": 616.7,
+     "max": 1250.2
+    },
+    "refreshToConfirmed": {
+     "n": 10,
+     "median": 694.7,
+     "min": 616.7,
+     "max": 1250.2
+    },
+    "memory": {
+     "opened": {
+      "kib": 4013,
+      "nodes": 94,
+      "documents": 1,
+      "listeners": 22
+     },
+     "after10": {
+      "kib": 4150,
+      "nodes": 94,
+      "documents": 1,
+      "listeners": 22
+     },
+     "after20": {
+      "kib": 4150,
+      "nodes": 94,
+      "documents": 1,
+      "listeners": 22
+     },
+     "source": {
+      "kib": 3890,
+      "nodes": 6651,
+      "documents": 8,
+      "listeners": 401
+     }
+    }
+   },
+   "new": {
+    "clickToResult": {
+     "n": 3,
+     "median": 1097.7,
+     "min": 1002.3,
+     "max": 1275.3
+    },
+    "collectAndReturn": {
+     "n": 10,
+     "median": 705.5,
+     "min": 651.7,
+     "max": 1032
+    },
+    "refreshToData": {
+     "n": 10,
+     "median": 759.6,
+     "min": 710.9,
+     "max": 1083.8
+    },
+    "refreshToConfirmed": {
+     "n": 10,
+     "median": 802.5,
+     "min": 754.7,
+     "max": 1133.9
+    },
+    "memory": {
+     "opened": {
+      "kib": 6443,
+      "nodes": 369,
+      "documents": 1,
+      "listeners": 37
+     },
+     "after10": {
+      "kib": 7324,
+      "nodes": 369,
+      "documents": 1,
+      "listeners": 37
+     },
+     "after20": {
+      "kib": 7366,
+      "nodes": 369,
+      "documents": 1,
+      "listeners": 37
+     },
+     "source": {
+      "kib": 4395,
+      "nodes": 10248,
+      "documents": 8,
+      "listeners": 409
+     }
+    },
+    "watch": {
+     "baselineMs": {
+      "n": 10,
+      "median": 25.6,
+      "min": 20.8,
+      "max": 35.9
+     },
+     "changeToStaleMs": 27
+    }
+   }
+  },
+  "Smart TV": {
+   "url": "https://www.o2.cz/osobni/oneplay/smart-tv",
+   "old": {
+    "clickToResult": {
+     "n": 3,
+     "median": 929.7,
+     "min": 845.4,
+     "max": 955.7
+    },
+    "collectAndReturn": {
+     "n": 10,
+     "median": 695.7,
+     "min": 658.9,
+     "max": 768.2
+    },
+    "refreshToData": {
+     "n": 10,
+     "median": 702.9,
+     "min": 663.4,
+     "max": 776.6
+    },
+    "refreshToConfirmed": {
+     "n": 10,
+     "median": 702.9,
+     "min": 663.4,
+     "max": 776.6
+    },
+    "memory": {
+     "opened": {
+      "kib": 4217,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "after10": {
+      "kib": 4353,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "after20": {
+      "kib": 4353,
+      "nodes": 92,
+      "documents": 1,
+      "listeners": 22
+     },
+     "source": {
+      "kib": 8612,
+      "nodes": 8150,
+      "documents": 7,
+      "listeners": 443
+     }
+    }
+   },
+   "new": {
+    "clickToResult": {
+     "n": 3,
+     "median": 1074.8,
+     "min": 1038.7,
+     "max": 1094.7
+    },
+    "collectAndReturn": {
+     "n": 10,
+     "median": 690.1,
+     "min": 668,
+     "max": 732.3
+    },
+    "refreshToData": {
+     "n": 10,
+     "median": 745.4,
+     "min": 712.9,
+     "max": 781.8
+    },
+    "refreshToConfirmed": {
+     "n": 10,
+     "median": 783.8,
+     "min": 748.2,
+     "max": 817.8
+    },
+    "memory": {
+     "opened": {
+      "kib": 6583,
+      "nodes": 641,
+      "documents": 1,
+      "listeners": 61
+     },
+     "after10": {
+      "kib": 7221,
+      "nodes": 641,
+      "documents": 1,
+      "listeners": 61
+     },
+     "after20": {
+      "kib": 7263,
+      "nodes": 641,
+      "documents": 1,
+      "listeners": 61
+     },
+     "source": {
+      "kib": 9099,
+      "nodes": 12113,
+      "documents": 7,
+      "listeners": 451
+     }
+    },
+    "watch": {
+     "baselineMs": {
+      "n": 10,
+      "median": 31.2,
+      "min": 27.6,
+      "max": 36.2
+     },
+     "changeToStaleMs": 36
+    }
+   }
+  }
+ },
+ "chrome": "159.0.8154.112"
+}

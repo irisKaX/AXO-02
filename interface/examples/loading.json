@@ -1,0 +1,80 @@
+{
+ "interfaceVersion": "1.1",
+ "example": true,
+ "sequence": 0,
+ "requestId": 1,
+ "status": "loading",
+ "display": "none",
+ "reason": null,
+ "can": {
+  "refresh": false,
+  "reopenFromIcon": false,
+  "capture": false,
+  "checkHeaders": false
+ },
+ "freshness": {
+  "state": "not-applicable",
+  "reason": null,
+  "areas": [],
+  "checkedAt": null,
+  "since": null
+ },
+ "source": null,
+ "identity": null,
+ "versions": null,
+ "data": null,
+ "previews": {
+  "available": false,
+  "state": "unavailable",
+  "reason": {
+   "code": "NEEDS_PREVIEW_PACKAGE",
+   "message": "Snímky umí jen testovací balíček AXO se snímky, který má oprávnění debugger."
+  },
+  "runId": 0,
+  "snapshotId": null,
+  "profiles": {
+   "desktop": {
+    "profile": "desktop",
+    "viewport": {
+     "width": 1440,
+     "height": 810
+    },
+    "state": "idle",
+    "step": null,
+    "progress": null,
+    "reason": null,
+    "run": null,
+    "image": null,
+    "limits": []
+   },
+   "tablet": {
+    "profile": "tablet",
+    "viewport": {
+     "width": 768,
+     "height": 1024
+    },
+    "state": "idle",
+    "step": null,
+    "progress": null,
+    "reason": null,
+    "run": null,
+    "image": null,
+    "limits": []
+   },
+   "mobile": {
+    "profile": "mobile",
+    "viewport": {
+     "width": 390,
+     "height": 844
+    },
+    "state": "idle",
+    "step": null,
+    "progress": null,
+    "reason": null,
+    "run": null,
+    "image": null,
+    "limits": []
+   }
+  }
+ }
+}

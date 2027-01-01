@@ -1,0 +1,110 @@
+{
+  "page": "hbo-max",
+  "url": "https://www.o2.cz/osobni/oneplay/hbo-a-max",
+  "kind": "kombinovaný balíček, skončená akce, dvě počítadla na kartu",
+  "holdout": false,
+  "observed": {
+    "date": "2026-12-29",
+    "time": "10:25–10:27",
+    "timezone": "Europe/Prague",
+    "viewports": [
+      "desktop 1048/2",
+      "mobile 390/1"
+    ],
+    "states": [
+      "initial",
+      "settled",
+      "faq-open"
+    ],
+    "method": "Přepsáno ručně z vykresleného textu karet a z JSON-LD čisté nepřihlášené stránky. Verdikty AXO nebyly použity.",
+    "limits": [
+      "Načteny jen zdroje z www.o2.cz. Ostatní domény, měření a chat byly blokované."
+    ]
+  },
+  "reviewAfter": "2027-01-31",
+  "notes": [
+    "Stránka oznamuje změnu cen tarifů a balíčků Oneplay od 1. 2. 2027.",
+    "Akce „HBO Max za 0 Kč na první měsíc“ se v textu stránky nevyskytuje. Karty i text uvádějí 200 Kč měsíčně za HBO Max."
+  ],
+  "products": [
+    {
+      "id": "komfort",
+      "html": "Komfort + HBO Max",
+      "sd": "Oneplay tarif Komfort s HBO Max",
+      "cardText": "Komfort + HBO Max 399 Kč",
+      "identity": "Nadpis karty spojuje jméno varianty s HBO Max. Deklarace uvádí tutéž kombinaci."
+    },
+    {
+      "id": "extra-zabava",
+      "html": "Extra Zábava + HBO Max",
+      "sd": "Oneplay tarif Extra Zábava s HBO Max",
+      "cardText": "Extra Zábava + HBO Max 599 Kč",
+      "identity": "Nadpis karty spojuje jméno varianty s HBO Max. Deklarace uvádí tutéž kombinaci."
+    },
+    {
+      "id": "extra-sport",
+      "html": "Extra Sport + HBO Max",
+      "sd": "Oneplay tarif Extra Sport s HBO Max",
+      "cardText": "Extra Sport + HBO Max 799 Kč",
+      "identity": "Nadpis karty spojuje jméno varianty s HBO Max. Deklarace uvádí tutéž kombinaci."
+    },
+    {
+      "id": "maximum",
+      "html": "Maximum + HBO Max",
+      "sd": "Oneplay tarif Maximum s HBO Max",
+      "cardText": "Maximum + HBO Max 999 Kč",
+      "identity": "Nadpis karty spojuje jméno varianty s HBO Max. Deklarace uvádí tutéž kombinaci."
+    }
+  ],
+  "claims": [
+    {"id": "hbo-max.komfort.samostatne.amount", "product": "komfort", "kind": "amount", "html": {"text": "399 Kč samostatně", "value": "399", "unit": "CZK"}, "sd": {"offer": "Oneplay Komfort s HBO Max – běžná cena", "field": "price", "value": "399"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "hbo-max.komfort.samostatne.currency", "product": "komfort", "kind": "currency", "html": {"text": "399 Kč samostatně", "value": "CZK"}, "sd": {"offer": "Oneplay Komfort s HBO Max – běžná cena", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "hbo-max.komfort.samostatne.conditions", "product": "komfort", "kind": "conditions", "html": {"text": "samostatně"}, "sd": {"offer": "Oneplay Komfort s HBO Max – běžná cena", "field": "name", "text": "běžná cena"}, "expected": "uncertain", "difficulty": "direct", "reason": "HTML říká „samostatně“, deklarace režim neuvádí. Shodu podmínek nelze potvrdit."},
+    {"id": "hbo-max.komfort.promo-samostatne.amount", "product": "komfort", "kind": "amount", "html": null, "sd": {"offer": "Oneplay Komfort s HBO Max – akční cena HBO Max za 0 Kč na první měsíc (sleva z běžné ceny 399 Kč)", "field": "price", "value": "199"}, "expected": "uncertain", "difficulty": "direct", "reason": "Akční cenu stránka nezobrazuje. Není s čím ji porovnat."},
+    {"id": "hbo-max.komfort.promo-samostatne.validity", "product": "komfort", "kind": "validity", "html": null, "sd": {"offer": "Oneplay Komfort s HBO Max – akční cena HBO Max za 0 Kč na první měsíc (sleva z běžné ceny 399 Kč)", "field": "validThrough", "value": "2026-04-30"}, "expected": "mismatch", "difficulty": "direct", "reason": "Deklarovaná platnost skončila 30. 4. 2026, tedy před datem kontroly."},
+    {"id": "hbo-max.komfort.kanaly", "product": "komfort", "kind": "property", "key": "channels.total", "html": {"text": "69 Televizních kanálů", "value": "69", "unit": "count"}, "sd": {"field": "additionalProperty", "text": "Tarif zahrnuje 69 televizních kanálů", "value": "69"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu.", "states": {"initial": {"expected": "uncertain", "text": "0 Televizních kanálů", "reason": "Animované počítadlo ještě ukazuje 0. Skutečný počet v tu chvíli stránka nezobrazuje."}}},
+    {"id": "hbo-max.komfort.sportovni-kanaly", "product": "komfort", "kind": "property", "key": "channels.sports", "html": {"text": "4 Sportovní kanály", "value": "4", "unit": "count"}, "sd": null, "expected": "not-applicable", "difficulty": "direct", "reason": "Deklarace počet sportovních kanálů neuvádí. Vlastnost není povinná.", "states": {"initial": {"expected": "uncertain", "text": "0 Sportovní kanály", "reason": "Počítadlo ještě ukazuje 0."}}},
+    {"id": "hbo-max.extra-zabava.samostatne.amount", "product": "extra-zabava", "kind": "amount", "html": {"text": "599 Kč samostatně", "value": "599", "unit": "CZK"}, "sd": {"offer": "Oneplay Extra Zábava s HBO Max – běžná cena", "field": "price", "value": "599"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "hbo-max.extra-zabava.samostatne.currency", "product": "extra-zabava", "kind": "currency", "html": {"text": "599 Kč samostatně", "value": "CZK"}, "sd": {"offer": "Oneplay Extra Zábava s HBO Max – běžná cena", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "hbo-max.extra-zabava.samostatne.conditions", "product": "extra-zabava", "kind": "conditions", "html": {"text": "samostatně"}, "sd": {"offer": "Oneplay Extra Zábava s HBO Max – běžná cena", "field": "name", "text": "běžná cena"}, "expected": "uncertain", "difficulty": "direct", "reason": "HTML říká „samostatně“, deklarace režim neuvádí. Shodu podmínek nelze potvrdit."},
+    {"id": "hbo-max.extra-zabava.spolu.amount", "product": "extra-zabava", "kind": "amount", "html": {"text": "549 Kč v O₂ Spolu", "value": "549", "unit": "CZK"}, "sd": {"offer": "Oneplay Extra Zábava s HBO Max – cena v rámci balíčku O2 Spolu", "field": "price", "value": "549"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "hbo-max.extra-zabava.spolu.currency", "product": "extra-zabava", "kind": "currency", "html": {"text": "549 Kč v O₂ Spolu", "value": "CZK"}, "sd": {"offer": "Oneplay Extra Zábava s HBO Max – cena v rámci balíčku O2 Spolu", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "hbo-max.extra-zabava.spolu.conditions", "product": "extra-zabava", "kind": "conditions", "html": {"text": "v O₂ Spolu"}, "sd": {"offer": "Oneplay Extra Zábava s HBO Max – cena v rámci balíčku O2 Spolu", "field": "name", "text": "O2 Spolu"}, "expected": "match", "difficulty": "direct", "reason": "Podmínka O₂ Spolu je výslovně na obou stranách."},
+    {"id": "hbo-max.extra-zabava.promo-samostatne.amount", "product": "extra-zabava", "kind": "amount", "html": null, "sd": {"offer": "Oneplay Extra Zábava s HBO Max – akční cena HBO Max za 0 Kč na první měsíc (sleva z běžné ceny 599 Kč)", "field": "price", "value": "399"}, "expected": "uncertain", "difficulty": "direct", "reason": "Akční cenu stránka nezobrazuje. Není s čím ji porovnat."},
+    {"id": "hbo-max.extra-zabava.promo-samostatne.validity", "product": "extra-zabava", "kind": "validity", "html": null, "sd": {"offer": "Oneplay Extra Zábava s HBO Max – akční cena HBO Max za 0 Kč na první měsíc (sleva z běžné ceny 599 Kč)", "field": "validThrough", "value": "2026-04-30"}, "expected": "mismatch", "difficulty": "direct", "reason": "Deklarovaná platnost skončila 30. 4. 2026, tedy před datem kontroly."},
+    {"id": "hbo-max.extra-zabava.promo-spolu.amount", "product": "extra-zabava", "kind": "amount", "html": null, "sd": {"offer": "Oneplay Extra Zábava s HBO Max – akční cena HBO Max za 0 Kč na první měsíc (sleva z běžné ceny O2 Spolu 549 Kč)", "field": "price", "value": "349"}, "expected": "uncertain", "difficulty": "direct", "reason": "Akční cenu stránka nezobrazuje. Není s čím ji porovnat."},
+    {"id": "hbo-max.extra-zabava.promo-spolu.validity", "product": "extra-zabava", "kind": "validity", "html": null, "sd": {"offer": "Oneplay Extra Zábava s HBO Max – akční cena HBO Max za 0 Kč na první měsíc (sleva z běžné ceny O2 Spolu 549 Kč)", "field": "validThrough", "value": "2026-04-30"}, "expected": "mismatch", "difficulty": "direct", "reason": "Deklarovaná platnost skončila 30. 4. 2026, tedy před datem kontroly."},
+    {"id": "hbo-max.extra-zabava.kanaly", "product": "extra-zabava", "kind": "property", "key": "channels.total", "html": {"text": "110 Televizních kanálů", "value": "110", "unit": "count"}, "sd": {"field": "additionalProperty", "text": "Tarif zahrnuje 110 televizních kanálů", "value": "110"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu.", "states": {"initial": {"expected": "uncertain", "text": "0 Televizních kanálů", "reason": "Animované počítadlo ještě ukazuje 0. Skutečný počet v tu chvíli stránka nezobrazuje."}}},
+    {"id": "hbo-max.extra-zabava.sportovni-kanaly", "product": "extra-zabava", "kind": "property", "key": "channels.sports", "html": {"text": "8 Sportovní kanály", "value": "8", "unit": "count"}, "sd": null, "expected": "not-applicable", "difficulty": "direct", "reason": "Deklarace počet sportovních kanálů neuvádí. Vlastnost není povinná.", "states": {"initial": {"expected": "uncertain", "text": "0 Sportovní kanály", "reason": "Počítadlo ještě ukazuje 0."}}},
+    {"id": "hbo-max.extra-sport.samostatne.amount", "product": "extra-sport", "kind": "amount", "html": {"text": "799 Kč samostatně", "value": "799", "unit": "CZK"}, "sd": {"offer": "Oneplay Extra Sport s HBO Max – běžná cena", "field": "price", "value": "799"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "hbo-max.extra-sport.samostatne.currency", "product": "extra-sport", "kind": "currency", "html": {"text": "799 Kč samostatně", "value": "CZK"}, "sd": {"offer": "Oneplay Extra Sport s HBO Max – běžná cena", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "hbo-max.extra-sport.samostatne.conditions", "product": "extra-sport", "kind": "conditions", "html": {"text": "samostatně"}, "sd": {"offer": "Oneplay Extra Sport s HBO Max – běžná cena", "field": "name", "text": "běžná cena"}, "expected": "uncertain", "difficulty": "direct", "reason": "HTML říká „samostatně“, deklarace režim neuvádí. Shodu podmínek nelze potvrdit."},
+    {"id": "hbo-max.extra-sport.spolu.amount", "product": "extra-sport", "kind": "amount", "html": {"text": "699 Kč v O₂ Spolu", "value": "699", "unit": "CZK"}, "sd": {"offer": "Oneplay Extra Sport s HBO Max – cena v rámci balíčku O2 Spolu", "field": "price", "value": "699"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "hbo-max.extra-sport.spolu.currency", "product": "extra-sport", "kind": "currency", "html": {"text": "699 Kč v O₂ Spolu", "value": "CZK"}, "sd": {"offer": "Oneplay Extra Sport s HBO Max – cena v rámci balíčku O2 Spolu", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "hbo-max.extra-sport.spolu.conditions", "product": "extra-sport", "kind": "conditions", "html": {"text": "v O₂ Spolu"}, "sd": {"offer": "Oneplay Extra Sport s HBO Max – cena v rámci balíčku O2 Spolu", "field": "name", "text": "O2 Spolu"}, "expected": "match", "difficulty": "direct", "reason": "Podmínka O₂ Spolu je výslovně na obou stranách."},
+    {"id": "hbo-max.extra-sport.promo-samostatne.amount", "product": "extra-sport", "kind": "amount", "html": null, "sd": {"offer": "Oneplay Extra Sport s HBO Max –  akční cena HBO Max za 0 Kč na první měsíc (sleva z běžné ceny 799 Kč)", "field": "price", "value": "599"}, "expected": "uncertain", "difficulty": "direct", "reason": "Akční cenu stránka nezobrazuje. Není s čím ji porovnat."},
+    {"id": "hbo-max.extra-sport.promo-samostatne.validity", "product": "extra-sport", "kind": "validity", "html": null, "sd": {"offer": "Oneplay Extra Sport s HBO Max –  akční cena HBO Max za 0 Kč na první měsíc (sleva z běžné ceny 799 Kč)", "field": "validThrough", "value": "2026-04-30"}, "expected": "mismatch", "difficulty": "direct", "reason": "Deklarovaná platnost skončila 30. 4. 2026, tedy před datem kontroly."},
+    {"id": "hbo-max.extra-sport.promo-spolu.amount", "product": "extra-sport", "kind": "amount", "html": null, "sd": {"offer": "Oneplay Extra Sport s HBO Max – akční cena HBO Max za 0 Kč na první měsíc (sleva z běžné ceny O2 Spolu 699 Kč)", "field": "price", "value": "499"}, "expected": "uncertain", "difficulty": "direct", "reason": "Akční cenu stránka nezobrazuje. Není s čím ji porovnat."},
+    {"id": "hbo-max.extra-sport.promo-spolu.validity", "product": "extra-sport", "kind": "validity", "html": null, "sd": {"offer": "Oneplay Extra Sport s HBO Max – akční cena HBO Max za 0 Kč na první měsíc (sleva z běžné ceny O2 Spolu 699 Kč)", "field": "validThrough", "value": "2026-04-30"}, "expected": "mismatch", "difficulty": "direct", "reason": "Deklarovaná platnost skončila 30. 4. 2026, tedy před datem kontroly."},
+    {"id": "hbo-max.extra-sport.kanaly", "product": "extra-sport", "kind": "property", "key": "channels.total", "html": {"text": "106 Televizních kanálů", "value": "106", "unit": "count"}, "sd": {"field": "additionalProperty", "text": "Tarif zahrnuje 106 televizních kanálů", "value": "106"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu.", "states": {"initial": {"expected": "uncertain", "text": "0 Televizních kanálů", "reason": "Animované počítadlo ještě ukazuje 0. Skutečný počet v tu chvíli stránka nezobrazuje."}}},
+    {"id": "hbo-max.extra-sport.sportovni-kanaly", "product": "extra-sport", "kind": "property", "key": "channels.sports", "html": {"text": "34 Sportovní kanály", "value": "34", "unit": "count"}, "sd": null, "expected": "not-applicable", "difficulty": "direct", "reason": "Deklarace počet sportovních kanálů neuvádí. Vlastnost není povinná.", "states": {"initial": {"expected": "uncertain", "text": "0 Sportovní kanály", "reason": "Počítadlo ještě ukazuje 0."}}},
+    {"id": "hbo-max.extra-sport.zarizeni", "product": "extra-sport", "kind": "property", "key": "devices", "html": {"text": "Sledování na 1 zařízení", "value": "1"}, "sd": {"field": "additionalProperty", "text": "pouze na 1 zařízení současně", "value": "1"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "hbo-max.maximum.samostatne.amount", "product": "maximum", "kind": "amount", "html": {"text": "999 Kč samostatně", "value": "999", "unit": "CZK"}, "sd": {"offer": "Oneplay Maximum s HBO Max – běžná cena", "field": "price", "value": "999"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "hbo-max.maximum.samostatne.currency", "product": "maximum", "kind": "currency", "html": {"text": "999 Kč samostatně", "value": "CZK"}, "sd": {"offer": "Oneplay Maximum s HBO Max – běžná cena", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "hbo-max.maximum.samostatne.conditions", "product": "maximum", "kind": "conditions", "html": {"text": "samostatně"}, "sd": {"offer": "Oneplay Maximum s HBO Max – běžná cena", "field": "name", "text": "běžná cena"}, "expected": "uncertain", "difficulty": "direct", "reason": "HTML říká „samostatně“, deklarace režim neuvádí. Shodu podmínek nelze potvrdit."},
+    {"id": "hbo-max.maximum.spolu.amount", "product": "maximum", "kind": "amount", "html": {"text": "899 Kč v O₂ Spolu", "value": "899", "unit": "CZK"}, "sd": {"offer": "Oneplay Maximum s HBO Max – cena v rámci balíčku O2 Spolu", "field": "price", "value": "899"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "hbo-max.maximum.spolu.currency", "product": "maximum", "kind": "currency", "html": {"text": "899 Kč v O₂ Spolu", "value": "CZK"}, "sd": {"offer": "Oneplay Maximum s HBO Max – cena v rámci balíčku O2 Spolu", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "hbo-max.maximum.spolu.conditions", "product": "maximum", "kind": "conditions", "html": {"text": "v O₂ Spolu"}, "sd": {"offer": "Oneplay Maximum s HBO Max – cena v rámci balíčku O2 Spolu", "field": "name", "text": "O2 Spolu"}, "expected": "match", "difficulty": "direct", "reason": "Podmínka O₂ Spolu je výslovně na obou stranách."},
+    {"id": "hbo-max.maximum.promo-samostatne.amount", "product": "maximum", "kind": "amount", "html": null, "sd": {"offer": "Oneplay Maximum s HBO Max – akční cena HBO Max za 0 Kč na první měsíc (sleva z běžné ceny 999 Kč)", "field": "price", "value": "799"}, "expected": "uncertain", "difficulty": "direct", "reason": "Akční cenu stránka nezobrazuje. Není s čím ji porovnat."},
+    {"id": "hbo-max.maximum.promo-samostatne.validity", "product": "maximum", "kind": "validity", "html": null, "sd": {"offer": "Oneplay Maximum s HBO Max – akční cena HBO Max za 0 Kč na první měsíc (sleva z běžné ceny 999 Kč)", "field": "validThrough", "value": "2026-04-30"}, "expected": "mismatch", "difficulty": "direct", "reason": "Deklarovaná platnost skončila 30. 4. 2026, tedy před datem kontroly."},
+    {"id": "hbo-max.maximum.promo-spolu.amount", "product": "maximum", "kind": "amount", "html": null, "sd": {"offer": "Oneplay Maximum s HBO Max – akční cena HBO Max za 0 Kč na první měsíc (sleva z běžné ceny O2 Spolu 899 Kč)", "field": "price", "value": "699"}, "expected": "uncertain", "difficulty": "direct", "reason": "Akční cenu stránka nezobrazuje. Není s čím ji porovnat."},
+    {"id": "hbo-max.maximum.promo-spolu.validity", "product": "maximum", "kind": "validity", "html": null, "sd": {"offer": "Oneplay Maximum s HBO Max – akční cena HBO Max za 0 Kč na první měsíc (sleva z běžné ceny O2 Spolu 899 Kč)", "field": "validThrough", "value": "2026-04-30"}, "expected": "mismatch", "difficulty": "direct", "reason": "Deklarovaná platnost skončila 30. 4. 2026, tedy před datem kontroly."},
+    {"id": "hbo-max.maximum.kanaly", "product": "maximum", "kind": "property", "key": "channels.total", "html": {"text": "156 Televizních kanálů", "value": "156", "unit": "count"}, "sd": {"field": "additionalProperty", "text": "Tarif zahrnuje 156 televizních kanálů", "value": "156"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu.", "states": {"initial": {"expected": "uncertain", "text": "0 Televizních kanálů", "reason": "Animované počítadlo ještě ukazuje 0. Skutečný počet v tu chvíli stránka nezobrazuje."}}},
+    {"id": "hbo-max.maximum.sportovni-kanaly", "product": "maximum", "kind": "property", "key": "channels.sports", "html": {"text": "39 Sportovní kanály", "value": "39", "unit": "count"}, "sd": null, "expected": "not-applicable", "difficulty": "direct", "reason": "Deklarace počet sportovních kanálů neuvádí. Vlastnost není povinná.", "states": {"initial": {"expected": "uncertain", "text": "0 Sportovní kanály", "reason": "Počítadlo ještě ukazuje 0."}}},
+    {"id": "hbo-max.maximum.zarizeni", "product": "maximum", "kind": "property", "key": "devices", "html": {"text": "Sledování na 3 zařízení", "value": "3"}, "sd": {"field": "additionalProperty", "text": "až na 3 zařízeních současně", "value": "3"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "hbo-max.meta.title", "kind": "text", "meta": "title", "sd": {"field": "title", "text": "O2 | HBO Max k Oneplay - filmy a seriály online"}, "expected": "match", "difficulty": "direct", "reason": "Přesný text title v hlavičce."},
+    {"id": "hbo-max.meta.description", "kind": "text", "meta": "description", "sd": {"field": "description", "text": "Přidejte si HBO Max k tarifu Oneplay a sledujte oblíbené filmy, exkluzivní seriály HBO, dokumenty i hollywoodské trháky online."}, "expected": "match", "difficulty": "direct", "reason": "Přesný text description v hlavičce."},
+    {"id": "hbo-max.h1", "kind": "h1", "html": {"text": "HBO Max k Oneplay: ještě více filmů a seriálů", "value": "1"}, "expected": "match", "difficulty": "direct", "reason": "Viditelný hlavní nadpis. AXO má vydat stejný text a stejný počet."},
+    {"id": "hbo-max.alt.harry-potter", "kind": "alt", "html": {"text": "Harry Potter HBO Max"}, "expected": "match", "difficulty": "direct", "reason": "Obrázek má výstižný neprázdný alt."}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+ "set": "kontrolni-4",
+ "frozen": "2026-12-29",
+ "rule": "Poslední dosud nepoužité stránky s „Kč“ v HTML mimo stovky roamingových zemí a měst se stejnou šablonou. Pravidla se zmrazila tímto commitem. Očekávání se přepíše ze snímků obrazovky před spuštěním AXO.",
+ "urls": [
+  "https://www.o2.cz/osobni/oneplay/komfort",
+  "https://www.o2.cz/osobni/oneplay/extra-sport",
+  "https://www.o2.cz/osobni/oneplay/maximum",
+  "https://www.o2.cz/osobni/oneplay/tipsport-extraliga",
+  "https://www.o2.cz/osobni/oneplay/liga-mistru",
+  "https://www.o2.cz/osobni/oneplay/motorsport",
+  "https://www.o2.cz/osobni/oneplay/premier-league",
+  "https://www.o2.cz/osobni/volani/mobilni-tarify/tarif-40-mbs",
+  "https://www.o2.cz/osobni/volani/pruvodce/jak-vybrat-datovy-tarif-gigabyty-vs-rychlost",
+  "https://www.o2.cz/osobni/internet/brno",
+  "https://www.o2.cz/osobni/internet/zrychlujeme",
+  "https://www.o2.cz/osobni/moje-o2",
+  "https://www.o2.cz/osobni/ai-eva",
+  "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365/microsoft-copilot",
+  "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365/microsoft-defender",
+  "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365/microsoft-teams",
+  "https://www.o2.cz/podnikatele-a-firmy/cloud/datove-centrum"
+ ]
+}

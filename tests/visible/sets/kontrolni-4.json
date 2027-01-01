@@ -1,0 +1,1313 @@
+{
+ "set": "kontrolni-4",
+ "frozen": "2026-12-29",
+ "base": "f683423",
+ "method": "Ruční přepis ze snímků obrazovky (počítač 1048 px, mobil 390 px, ustálený stav, zavřené FAQ), až po zmrazení pravidel v f683423 a před prvním spuštěním AXO na těchto stránkách. Pole overlap označuje opakované částky nebo šablony.",
+ "pages": [
+  {
+   "page": "komfort",
+   "url": "https://www.o2.cz/osobni/oneplay/komfort",
+   "area": "televize",
+   "template": "detail tarifu, jméno jen v H1",
+   "overlap": "částky Oneplay se shodují s původní sadou, šablona jako extra-zabava v kontrolni-3",
+   "note": "Vedle ceny je jen slovo „Výhodněji“, druhá cena není uvedená.",
+   "prices": [
+    {
+     "id": "komfort.1",
+     "product": "Komfort",
+     "variant": "Když nemáte tarif od O₂",
+     "amount": 199,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "names": [
+      "Oneplay Komfort"
+     ],
+     "declared": null
+    },
+    {
+     "id": "komfort.2",
+     "product": "Extra Zábava",
+     "variant": "Když nemáte tarif od O₂",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "komfort.3",
+     "product": "Extra Zábava",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 349,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "komfort.4",
+     "product": "HBO Max",
+     "variant": null,
+     "amount": 200,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "card",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "komfort.5",
+     "product": "Rodinné sledování",
+     "variant": null,
+     "amount": 99,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "card",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "komfort.6",
+     "product": "Extra Zábava",
+     "variant": "Samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "komfort.7",
+     "product": "Extra Zábava",
+     "variant": "S O₂ Spolu",
+     "amount": 349,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "komfort.8",
+     "product": "Extra Zábava",
+     "variant": "Úspora",
+     "amount": 50,
+     "currency": "CZK",
+     "role": "savings",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "komfort.9",
+     "product": "Extra Sport",
+     "variant": "Samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "komfort.10",
+     "product": "Extra Sport",
+     "variant": "S O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "komfort.11",
+     "product": "Extra Sport",
+     "variant": "Úspora",
+     "amount": 100,
+     "currency": "CZK",
+     "role": "savings",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "komfort.12",
+     "product": "Maximum",
+     "variant": "Samostatně",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "komfort.13",
+     "product": "Maximum",
+     "variant": "S O₂ Spolu",
+     "amount": 699,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "komfort.14",
+     "product": "Maximum",
+     "variant": "Úspora",
+     "amount": 100,
+     "currency": "CZK",
+     "role": "savings",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    }
+   ]
+  },
+  {
+   "page": "extra-sport",
+   "url": "https://www.o2.cz/osobni/oneplay/extra-sport",
+   "area": "televize",
+   "template": "detail tarifu, jméno jen v H1",
+   "overlap": "částky Oneplay se shodují s původní sadou, šablona jako extra-zabava v kontrolni-3",
+   "note": "",
+   "prices": [
+    {
+     "id": "extra-sport.1",
+     "product": "Extra Sport",
+     "variant": "Když nemáte tarif od O₂",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "names": [
+      "Oneplay Extra Sport"
+     ],
+     "declared": null
+    },
+    {
+     "id": "extra-sport.2",
+     "product": "Extra Sport",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "names": [
+      "Oneplay Extra Sport"
+     ],
+     "declared": null
+    },
+    {
+     "id": "extra-sport.3",
+     "product": "Maximum",
+     "variant": "Když nemáte tarif od O₂",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "extra-sport.4",
+     "product": "Maximum",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 699,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "extra-sport.5",
+     "product": "HBO Max",
+     "variant": null,
+     "amount": 200,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "card",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "extra-sport.6",
+     "product": "Rodinné sledování",
+     "variant": null,
+     "amount": 99,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "card",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "extra-sport.7",
+     "product": "Extra Zábava",
+     "variant": "Samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "extra-sport.8",
+     "product": "Extra Zábava",
+     "variant": "S O₂ Spolu",
+     "amount": 349,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "extra-sport.9",
+     "product": "Extra Zábava",
+     "variant": "Úspora",
+     "amount": 50,
+     "currency": "CZK",
+     "role": "savings",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "extra-sport.10",
+     "product": "Extra Sport",
+     "variant": "Samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "extra-sport.11",
+     "product": "Extra Sport",
+     "variant": "S O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "extra-sport.12",
+     "product": "Extra Sport",
+     "variant": "Úspora",
+     "amount": 100,
+     "currency": "CZK",
+     "role": "savings",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "extra-sport.13",
+     "product": "Maximum",
+     "variant": "Samostatně",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "extra-sport.14",
+     "product": "Maximum",
+     "variant": "S O₂ Spolu",
+     "amount": 699,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "extra-sport.15",
+     "product": "Maximum",
+     "variant": "Úspora",
+     "amount": 100,
+     "currency": "CZK",
+     "role": "savings",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    }
+   ]
+  },
+  {
+   "page": "maximum",
+   "url": "https://www.o2.cz/osobni/oneplay/maximum",
+   "area": "televize",
+   "template": "detail tarifu, jméno jen v H1",
+   "overlap": "částky Oneplay se shodují s původní sadou, šablona jako extra-zabava v kontrolni-3",
+   "note": "",
+   "prices": [
+    {
+     "id": "maximum.1",
+     "product": "Maximum",
+     "variant": "Když nemáte tarif od O₂",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "names": [
+      "Oneplay Maximum"
+     ],
+     "declared": null
+    },
+    {
+     "id": "maximum.2",
+     "product": "Maximum",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 699,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "names": [
+      "Oneplay Maximum"
+     ],
+     "declared": null
+    },
+    {
+     "id": "maximum.3",
+     "product": "HBO Max",
+     "variant": null,
+     "amount": 200,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "card",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "maximum.4",
+     "product": "Rodinné sledování",
+     "variant": null,
+     "amount": 99,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "card",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "maximum.5",
+     "product": "Extra Zábava",
+     "variant": "Samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "maximum.6",
+     "product": "Extra Zábava",
+     "variant": "S O₂ Spolu",
+     "amount": 349,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "maximum.7",
+     "product": "Extra Zábava",
+     "variant": "Úspora",
+     "amount": 50,
+     "currency": "CZK",
+     "role": "savings",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "maximum.8",
+     "product": "Extra Sport",
+     "variant": "Samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "maximum.9",
+     "product": "Extra Sport",
+     "variant": "S O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "maximum.10",
+     "product": "Extra Sport",
+     "variant": "Úspora",
+     "amount": 100,
+     "currency": "CZK",
+     "role": "savings",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "maximum.11",
+     "product": "Maximum",
+     "variant": "Samostatně",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "maximum.12",
+     "product": "Maximum",
+     "variant": "S O₂ Spolu",
+     "amount": 699,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    },
+    {
+     "id": "maximum.13",
+     "product": "Maximum",
+     "variant": "Úspora",
+     "amount": 100,
+     "currency": "CZK",
+     "role": "savings",
+     "kind": "table",
+     "views": [
+      "desktop"
+     ],
+     "declared": null
+    }
+   ]
+  },
+  {
+   "page": "tipsport-extraliga",
+   "url": "https://www.o2.cz/osobni/oneplay/tipsport-extraliga",
+   "area": "televize",
+   "template": "karty tarifů pod otázkou",
+   "overlap": "stejné karty jako původní oneplay-sport",
+   "note": "",
+   "prices": [
+    {
+     "id": "tipsport-extraliga.1",
+     "product": "Extra Sport",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": 499
+    },
+    {
+     "id": "tipsport-extraliga.2",
+     "product": "Extra Sport",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": 599
+    },
+    {
+     "id": "tipsport-extraliga.3",
+     "product": "Maximum",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 699,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": 699
+    },
+    {
+     "id": "tipsport-extraliga.4",
+     "product": "Maximum",
+     "variant": "samostatně",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": 799
+    }
+   ]
+  },
+  {
+   "page": "liga-mistru",
+   "url": "https://www.o2.cz/osobni/oneplay/liga-mistru",
+   "area": "televize",
+   "template": "karty tarifů pod otázkou",
+   "overlap": "stejné karty jako původní oneplay-sport",
+   "note": "",
+   "prices": [
+    {
+     "id": "liga-mistru.1",
+     "product": "Extra Sport",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": 499
+    },
+    {
+     "id": "liga-mistru.2",
+     "product": "Extra Sport",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": 599
+    },
+    {
+     "id": "liga-mistru.3",
+     "product": "Maximum",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 699,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": 699
+    },
+    {
+     "id": "liga-mistru.4",
+     "product": "Maximum",
+     "variant": "samostatně",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": 799
+    }
+   ]
+  },
+  {
+   "page": "motorsport",
+   "url": "https://www.o2.cz/osobni/oneplay/motorsport",
+   "area": "televize",
+   "template": "karty tarifů pod otázkou",
+   "overlap": "stejné karty jako původní oneplay-sport",
+   "note": "",
+   "prices": [
+    {
+     "id": "motorsport.1",
+     "product": "Extra Sport",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": 499
+    },
+    {
+     "id": "motorsport.2",
+     "product": "Extra Sport",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": 599
+    },
+    {
+     "id": "motorsport.3",
+     "product": "Maximum",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 699,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": 699
+    },
+    {
+     "id": "motorsport.4",
+     "product": "Maximum",
+     "variant": "samostatně",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": 799
+    }
+   ]
+  },
+  {
+   "page": "premier-league",
+   "url": "https://www.o2.cz/osobni/oneplay/premier-league",
+   "area": "televize",
+   "template": "karty tarifů pod otázkou",
+   "overlap": "stejné karty jako původní oneplay-sport",
+   "note": "",
+   "prices": [
+    {
+     "id": "premier-league.1",
+     "product": "Extra Sport",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "premier-league.2",
+     "product": "Extra Sport",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "premier-league.3",
+     "product": "Maximum",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 699,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "premier-league.4",
+     "product": "Maximum",
+     "variant": "samostatně",
+     "amount": 799,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    }
+   ]
+  },
+  {
+   "page": "tarif-40",
+   "url": "https://www.o2.cz/osobni/volani/mobilni-tarify/tarif-40-mbs",
+   "area": "mobilní služby",
+   "template": "detail tarifu s přepínačem, jméno jen v H1 a textu",
+   "overlap": "stejná šablona jako tarif-15 v kontrolni-3",
+   "note": "Kupóny nejsou ceny.",
+   "prices": [
+    {
+     "id": "tarif-40.1",
+     "product": "NEO+ Zlatý",
+     "variant": "Mám službu od O2",
+     "amount": 999,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "names": [
+      "Tarif 40 Mb/s NEO+ Zlatý"
+     ],
+     "declared": null
+    },
+    {
+     "id": "tarif-40.2",
+     "product": "Neomezená data",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 1199,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "names": [
+      "Neomezená data v ČR"
+     ],
+     "declared": null
+    },
+    {
+     "id": "tarif-40.3",
+     "product": "Neomezená data",
+     "variant": "samostatně",
+     "amount": 1399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "names": [
+      "Neomezená data v ČR"
+     ],
+     "declared": null
+    },
+    {
+     "id": "tarif-40.4",
+     "product": "MMS",
+     "variant": null,
+     "amount": 5.6,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "text",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "tarif-40.5",
+     "product": "MMS ze zóny EU",
+     "variant": null,
+     "amount": 6.5,
+     "currency": "CZK",
+     "role": "usage",
+     "kind": "text",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    }
+   ]
+  },
+  {
+   "page": "jak-vybrat-tarif",
+   "url": "https://www.o2.cz/osobni/volani/pruvodce/jak-vybrat-datovy-tarif-gigabyty-vs-rychlost",
+   "area": "mobilní služby",
+   "template": "článek bez viditelné ceny",
+   "overlap": null,
+   "note": "",
+   "prices": []
+  },
+  {
+   "page": "brno",
+   "url": "https://www.o2.cz/osobni/internet/brno",
+   "area": "internet",
+   "template": "stránka města s jednou kartou",
+   "overlap": "stejná karta jako původní internet",
+   "note": "",
+   "prices": [
+    {
+     "id": "brno.1",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 299,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "brno.2",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "v balíčku O₂ Spolu",
+     "amount": 499,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "brno.3",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 399,
+     "currency": "CZK",
+     "role": "promotional",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    },
+    {
+     "id": "brno.4",
+     "product": "Rychlost až 2000 Mb/s",
+     "variant": "samostatně",
+     "amount": 599,
+     "currency": "CZK",
+     "role": "previous",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": null
+    }
+   ]
+  },
+  {
+   "page": "zrychlujeme",
+   "url": "https://www.o2.cz/osobni/internet/zrychlujeme",
+   "area": "internet",
+   "template": "stránka bez viditelné ceny",
+   "overlap": null,
+   "note": "",
+   "prices": []
+  },
+  {
+   "page": "moje-o2",
+   "url": "https://www.o2.cz/osobni/moje-o2",
+   "area": "aplikace",
+   "template": "stránka bez viditelné ceny",
+   "overlap": null,
+   "note": "",
+   "prices": []
+  },
+  {
+   "page": "ai-eva",
+   "url": "https://www.o2.cz/osobni/ai-eva",
+   "area": "aplikace",
+   "template": "stránka bez viditelné ceny",
+   "overlap": null,
+   "note": "",
+   "prices": []
+  },
+  {
+   "page": "copilot",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365/microsoft-copilot",
+   "area": "cloud",
+   "template": "karty licencí, jedna za nula korun",
+   "overlap": null,
+   "note": "",
+   "prices": [
+    {
+     "id": "copilot.1",
+     "product": "Microsoft Copilot Základní",
+     "variant": null,
+     "amount": 0,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "declared": 0
+    },
+    {
+     "id": "copilot.2",
+     "product": "Microsoft 365 Copilot Business",
+     "variant": null,
+     "amount": 399,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "from": true,
+     "tax": "without",
+     "declared": 395
+    },
+    {
+     "id": "copilot.3",
+     "product": "Microsoft 365 Copilot Enterprise",
+     "variant": null,
+     "amount": 635,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "from": true,
+     "tax": "without",
+     "declared": 635
+    }
+   ]
+  },
+  {
+   "page": "defender",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365/microsoft-defender",
+   "area": "cloud",
+   "template": "karty licencí s cenou „od“ bez DPH",
+   "overlap": null,
+   "note": "",
+   "prices": [
+    {
+     "id": "defender.1",
+     "product": "Microsoft Defender pro Office 365",
+     "variant": null,
+     "amount": 38,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "from": true,
+     "tax": "without",
+     "declared": 38
+    },
+    {
+     "id": "defender.2",
+     "product": "Microsoft Defender for Business",
+     "variant": null,
+     "amount": 56,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "from": true,
+     "tax": "without",
+     "declared": 56
+    },
+    {
+     "id": "defender.3",
+     "product": "Microsoft 365 Business Premium",
+     "variant": null,
+     "amount": 411,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "from": true,
+     "tax": "without",
+     "declared": 411
+    }
+   ]
+  },
+  {
+   "page": "teams",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365/microsoft-teams",
+   "area": "cloud",
+   "template": "karty licencí s cenou „od“ bez DPH",
+   "overlap": null,
+   "note": "",
+   "prices": [
+    {
+     "id": "teams.1",
+     "product": "Teams Essentials",
+     "variant": null,
+     "amount": 76,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "from": true,
+     "tax": "without",
+     "declared": 76
+    },
+    {
+     "id": "teams.2",
+     "product": "Teams Phone Standard",
+     "variant": null,
+     "amount": 189,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "from": true,
+     "tax": "without",
+     "declared": 189
+    },
+    {
+     "id": "teams.3",
+     "product": "Teams Premium",
+     "variant": null,
+     "amount": 189,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "from": true,
+     "tax": "without",
+     "declared": 189
+    }
+   ]
+  },
+  {
+   "page": "datove-centrum",
+   "url": "https://www.o2.cz/podnikatele-a-firmy/cloud/datove-centrum",
+   "area": "cloud",
+   "template": "karty pod sebou, „cena od“ na vlastním řádku",
+   "overlap": null,
+   "note": "",
+   "prices": [
+    {
+     "id": "datove-centrum.1",
+     "product": "Sdílený Server rack",
+     "variant": null,
+     "amount": 1200,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "from": true,
+     "tax": "without",
+     "declared": null
+    },
+    {
+     "id": "datove-centrum.2",
+     "product": "Dělený Server rack",
+     "variant": null,
+     "amount": 3700,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "from": true,
+     "tax": "without",
+     "declared": null
+    },
+    {
+     "id": "datove-centrum.3",
+     "product": "Celý Server rack",
+     "variant": null,
+     "amount": 13800,
+     "currency": "CZK",
+     "role": "current",
+     "kind": "tariff",
+     "views": [
+      "desktop",
+      "mobile"
+     ],
+     "from": true,
+     "tax": "without",
+     "declared": null
+    }
+   ]
+  }
+ ],
+ "amended": {
+  "at": "2026-12-29",
+  "why": "Přísnější hodnocení (#13, 08) porovnává i DPH a celý název. Doplněny byly jen údaje, které přepis vynechal: `tax` podle textu stránky, `names` jako úplný nadpis téže nabídky, `added` jako dříve vynechaná viditelná cena. Žádná částka, role ani varianta se nezměnila."
+ },
+ "declaredNote": "`declared` doplněno 29. 12. 2026 samostatným výpisem surového JSON-LD (bez Collectoru i Analyzeru) a ručním spárováním podle názvu nabídky. null: stránka tutéž nabídku ve stejném daňovém základu a s platným, nerozporným datem neuvádí."
+}

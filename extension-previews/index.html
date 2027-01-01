@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <title>AXO – technický výstup jádra</title>
+    <style>
+      body { font: 15px/1.45 system-ui, sans-serif; margin: 16px; max-width: 1100px; }
+      section { border-top: 1px solid #bbb; margin-top: 16px; }
+      h2 { font-size: 18px; }
+      pre { overflow: auto; }
+      dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; }
+      dd { margin: 0; overflow-wrap: anywhere; }
+      #signal::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; background: var(--c, #999); }
+      #signal[data-color="red"] { --c: #c62828; }
+      #signal[data-color="orange"] { --c: #ef8f00; }
+      #signal[data-color="green"] { --c: #2e7d32; }
+      .file { display: grid; grid-template-columns: 90px 1fr; border-bottom: 1px solid #ddd; padding: 4px 0; }
+      .file span { overflow-wrap: anywhere; }
+      #view { height: 60vh; overflow: auto; border: 1px solid #999; background: #eee; }
+      #view img { display: block; }
+      #view.fit img { width: 100%; height: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>AXO – technický výstup jádra</h1>
+    <p>Není to nové uživatelské rozhraní. Slouží jen k ověření, že jádro v Chromu funguje.</p>
+    <p role="status" id="status"></p>
+    <p id="freshness"></p>
+    <button id="refresh" type="button">Obnovit</button>
+    <button id="check" type="button">Ověřit aktuálnost</button>
+    <pre id="about"></pre>
+    <section>
+      <h2>Vyhledávače</h2>
+      <p id="signal"></p>
+      <button id="headers" type="button">Ověřit hlavičky novým dotazem</button>
+      <dl id="seo"></dl>
+    </section>
+    <section>
+      <h2>Snímky stránky</h2>
+      <p id="previews" role="status"></p>
+      <div id="profiles"></div>
+      <button id="all" type="button">Pořídit všechny tři</button>
+      <button id="cancel" type="button">Zrušit</button>
+      <label><input type="checkbox" id="fit" checked /> Přizpůsobit šířce</label>
+      <p id="facts"></p>
+      <div id="view" class="fit" tabindex="0" aria-label="Náhled snímku" hidden></div>
+      <img id="small" alt="Malá mobilní ukázka" hidden />
+    </section>
+    <section>
+      <h2>Soubory obrázků</h2>
+      <p id="filesummary"></p>
+      <details id="files"><summary>Seznam</summary></details>
+    </section>
+    <section>
+      <h2>Nálezy</h2>
+      <label>Oblast <select id="section"></select></label>
+      <label>Stav nálezu <select id="filter"></select></label>
+      <div id="result"></div>
+    </section>
+    <script type="module" src="ui.js"></script>
+  </body>
+</html>

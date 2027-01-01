@@ -1,0 +1,88 @@
+{
+  "page": "mobilni-tarify",
+  "url": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+  "kind": "jméno varianty mimo hlavní nadpis karty, tisíce s mezerou",
+  "holdout": false,
+  "observed": {
+    "date": "2026-12-29",
+    "time": "10:25–10:27",
+    "timezone": "Europe/Prague",
+    "viewports": [
+      "desktop 1048/2",
+      "mobile 390/1"
+    ],
+    "states": [
+      "initial",
+      "settled",
+      "faq-open"
+    ],
+    "method": "Přepsáno ručně z vykresleného textu karet a z JSON-LD čisté nepřihlášené stránky. Verdikty AXO nebyly použity.",
+    "limits": [
+      "Načteny jen zdroje z www.o2.cz. Ostatní domény, měření a chat byly blokované."
+    ]
+  },
+  "products": [
+    {
+      "id": "neo-10gb",
+      "html": "Tarif NEO+ 10 GB",
+      "sd": "NEO+ 10 GB",
+      "cardText": "Tarif NEO+ 10 GB",
+      "identity": "Podnadpis karty „Tarif …“ uvádí celé jméno varianty. Velký nadpis karty je objem dat nebo rychlost."
+    },
+    {
+      "id": "modry",
+      "html": "Tarif NEO+ Modrý",
+      "sd": "NEO+ Modrý",
+      "cardText": "Tarif NEO+ Modrý",
+      "identity": "Podnadpis karty „Tarif …“ uvádí celé jméno varianty. Velký nadpis karty je objem dat nebo rychlost."
+    },
+    {
+      "id": "stribrny",
+      "html": "Tarif NEO+ Stříbrný",
+      "sd": "NEO+ Stříbrný",
+      "cardText": "Tarif NEO+ Stříbrný",
+      "identity": "Podnadpis karty „Tarif …“ uvádí celé jméno varianty. Velký nadpis karty je objem dat nebo rychlost."
+    },
+    {
+      "id": "platinovy",
+      "html": "Tarif NEO+ Platinový",
+      "sd": "NEO+ Platinový",
+      "cardText": "Tarif NEO+ Platinový",
+      "identity": "Podnadpis karty „Tarif …“ uvádí celé jméno varianty. Velký nadpis karty je objem dat nebo rychlost."
+    }
+  ],
+  "claims": [
+    {"id": "mobilni-tarify.neo-10gb.bezna.amount", "product": "neo-10gb", "kind": "amount", "html": {"text": "499 Kč 349 Kč na 12 měsíců", "value": "499", "unit": "CZK"}, "sd": {"offer": "NEO+ 10 GB – běžná cena", "field": "price", "value": "499"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "mobilni-tarify.neo-10gb.bezna.currency", "product": "neo-10gb", "kind": "currency", "html": {"text": "499 Kč 349 Kč na 12 měsíců", "value": "CZK"}, "sd": {"offer": "NEO+ 10 GB – běžná cena", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "mobilni-tarify.neo-10gb.bezna.role", "product": "neo-10gb", "kind": "role", "html": {"text": "499 Kč 349 Kč na 12 měsíců"}, "sd": {"offer": "NEO+ 10 GB – běžná cena", "field": "name", "text": "běžná cena"}, "expected": "match", "difficulty": "direct", "reason": "Přeškrtnutá cena je běžná cena před slevou."},
+    {"id": "mobilni-tarify.neo-10gb.akcni.amount", "product": "neo-10gb", "kind": "amount", "html": {"text": "349 Kč na 12 měsíců", "value": "349", "unit": "CZK"}, "sd": {"offer": "NEO+ 10 GB – akční cena (sleva z ceny 499 Kč)", "field": "price", "value": "349"}, "expected": "uncertain", "difficulty": "direct", "reason": "HTML omezuje cenu 349 Kč na 12 měsíců, deklarace toto omezení neuvádí. Částka je stejná, rozsah platnosti ne."},
+    {"id": "mobilni-tarify.neo-10gb.akcni.period", "product": "neo-10gb", "kind": "period", "html": {"text": "na 12 měsíců"}, "sd": {"offer": "NEO+ 10 GB – akční cena (sleva z ceny 499 Kč)", "field": "name", "text": "akční cena"}, "expected": "uncertain", "difficulty": "direct", "reason": "Deklarace dobu výhody neuvádí."},
+    {"id": "mobilni-tarify.neo-10gb.akcni.role", "product": "neo-10gb", "kind": "role", "html": {"text": "499 Kč 349 Kč na 12 měsíců"}, "sd": {"offer": "NEO+ 10 GB – akční cena (sleva z ceny 499 Kč)", "field": "name", "text": "akční cena"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany označují zvýhodněnou cenu."},
+    {"id": "mobilni-tarify.neo-10gb.data", "product": "neo-10gb", "kind": "property", "key": "data.domestic", "html": {"text": "10 GB dat", "value": "10", "unit": "gb"}, "sd": {"field": "description", "text": "10 GB mobilních dat na měsíc", "value": "10"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "mobilni-tarify.neo-10gb.minuty", "product": "neo-10gb", "kind": "property", "key": "minutes", "html": {"text": "150 minut volání", "value": "150"}, "sd": {"field": "description", "text": "150 minut volání", "value": "150"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "mobilni-tarify.neo-10gb.sms", "product": "neo-10gb", "kind": "property", "key": "sms", "html": {"text": "150 SMS", "value": "150"}, "sd": {"field": "description", "text": "150 SMS", "value": "150"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "mobilni-tarify.modry.samostatne.amount", "product": "modry", "kind": "amount", "html": {"text": "629 Kč samostatně", "value": "629", "unit": "CZK"}, "sd": {"offer": "NEO+ Modrý – běžná cena", "field": "price", "value": "629"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "mobilni-tarify.modry.samostatne.currency", "product": "modry", "kind": "currency", "html": {"text": "629 Kč samostatně", "value": "CZK"}, "sd": {"offer": "NEO+ Modrý – běžná cena", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "mobilni-tarify.modry.samostatne.conditions", "product": "modry", "kind": "conditions", "html": {"text": "samostatně"}, "sd": {"offer": "NEO+ Modrý – běžná cena", "field": "name", "text": "běžná cena"}, "expected": "uncertain", "difficulty": "direct", "reason": "HTML říká „samostatně“, deklarace režim neuvádí. Shodu podmínek nelze potvrdit."},
+    {"id": "mobilni-tarify.modry.spolu.amount", "product": "modry", "kind": "amount", "html": {"text": "529 Kč v balíčku O₂ Spolu", "value": "529", "unit": "CZK"}, "sd": {"offer": "NEO+ Modrý – cena v balíčku O2 Spolu (sleva z ceny 629 Kč)", "field": "price", "value": "529"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "mobilni-tarify.modry.spolu.currency", "product": "modry", "kind": "currency", "html": {"text": "529 Kč v balíčku O₂ Spolu", "value": "CZK"}, "sd": {"offer": "NEO+ Modrý – cena v balíčku O2 Spolu (sleva z ceny 629 Kč)", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "mobilni-tarify.modry.spolu.conditions", "product": "modry", "kind": "conditions", "html": {"text": "v balíčku O₂ Spolu"}, "sd": {"offer": "NEO+ Modrý – cena v balíčku O2 Spolu (sleva z ceny 629 Kč)", "field": "name", "text": "O2 Spolu"}, "expected": "match", "difficulty": "direct", "reason": "Podmínka O₂ Spolu je výslovně na obou stranách."},
+    {"id": "mobilni-tarify.modry.data", "product": "modry", "kind": "property", "key": "data.domestic", "html": {"text": "6 GB dat", "value": "6", "unit": "gb"}, "sd": {"field": "description", "text": "6 GB mobilních dat na měsíc", "value": "6"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "mobilni-tarify.stribrny.samostatne.amount", "product": "stribrny", "kind": "amount", "html": {"text": "999 Kč samostatně", "value": "999", "unit": "CZK"}, "sd": {"offer": "NEO+ Stříbrný – běžná cena", "field": "price", "value": "999"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "mobilni-tarify.stribrny.samostatne.currency", "product": "stribrny", "kind": "currency", "html": {"text": "999 Kč samostatně", "value": "CZK"}, "sd": {"offer": "NEO+ Stříbrný – běžná cena", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "mobilni-tarify.stribrny.samostatne.conditions", "product": "stribrny", "kind": "conditions", "html": {"text": "samostatně"}, "sd": {"offer": "NEO+ Stříbrný – běžná cena", "field": "name", "text": "běžná cena"}, "expected": "uncertain", "difficulty": "direct", "reason": "HTML říká „samostatně“, deklarace režim neuvádí. Shodu podmínek nelze potvrdit."},
+    {"id": "mobilni-tarify.stribrny.spolu.amount", "product": "stribrny", "kind": "amount", "html": {"text": "799 Kč v balíčku O₂ Spolu", "value": "799", "unit": "CZK"}, "sd": {"offer": "NEO+ Stříbrný – cena v balíčku O2 Spolu (sleva z ceny 999 Kč)", "field": "price", "value": "799"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "mobilni-tarify.stribrny.spolu.currency", "product": "stribrny", "kind": "currency", "html": {"text": "799 Kč v balíčku O₂ Spolu", "value": "CZK"}, "sd": {"offer": "NEO+ Stříbrný – cena v balíčku O2 Spolu (sleva z ceny 999 Kč)", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "mobilni-tarify.stribrny.spolu.conditions", "product": "stribrny", "kind": "conditions", "html": {"text": "v balíčku O₂ Spolu"}, "sd": {"offer": "NEO+ Stříbrný – cena v balíčku O2 Spolu (sleva z ceny 999 Kč)", "field": "name", "text": "O2 Spolu"}, "expected": "match", "difficulty": "direct", "reason": "Podmínka O₂ Spolu je výslovně na obou stranách."},
+    {"id": "mobilni-tarify.stribrny.rychlost", "product": "stribrny", "kind": "property", "key": "speed.unknown", "html": {"text": "Neomezeně s 15 Mb/s", "value": "15", "unit": "mb/s"}, "sd": {"field": "description", "text": "rychlost 15 Mb/s", "value": "15"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "mobilni-tarify.platinovy.samostatne.amount", "product": "platinovy", "kind": "amount", "html": {"text": "1 399 Kč samostatně", "value": "1399", "unit": "CZK"}, "sd": {"offer": "NEO+ Platinový – běžná cena", "field": "price", "value": "1399"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "mobilni-tarify.platinovy.samostatne.currency", "product": "platinovy", "kind": "currency", "html": {"text": "1 399 Kč samostatně", "value": "CZK"}, "sd": {"offer": "NEO+ Platinový – běžná cena", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "mobilni-tarify.platinovy.samostatne.conditions", "product": "platinovy", "kind": "conditions", "html": {"text": "samostatně"}, "sd": {"offer": "NEO+ Platinový – běžná cena", "field": "name", "text": "běžná cena"}, "expected": "uncertain", "difficulty": "direct", "reason": "HTML říká „samostatně“, deklarace režim neuvádí. Shodu podmínek nelze potvrdit."},
+    {"id": "mobilni-tarify.platinovy.spolu.amount", "product": "platinovy", "kind": "amount", "html": {"text": "1 199 Kč v balíčku O₂ Spolu", "value": "1199", "unit": "CZK"}, "sd": {"offer": "NEO+ Platinový – cena v balíčku O2 Spolu (sleva z ceny 1399 Kč)", "field": "price", "value": "1199"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "mobilni-tarify.platinovy.spolu.currency", "product": "platinovy", "kind": "currency", "html": {"text": "1 199 Kč v balíčku O₂ Spolu", "value": "CZK"}, "sd": {"offer": "NEO+ Platinový – cena v balíčku O2 Spolu (sleva z ceny 1399 Kč)", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "mobilni-tarify.platinovy.spolu.conditions", "product": "platinovy", "kind": "conditions", "html": {"text": "v balíčku O₂ Spolu"}, "sd": {"offer": "NEO+ Platinový – cena v balíčku O2 Spolu (sleva z ceny 1399 Kč)", "field": "name", "text": "O2 Spolu"}, "expected": "match", "difficulty": "direct", "reason": "Podmínka O₂ Spolu je výslovně na obou stranách."},
+    {"id": "mobilni-tarify.meta.title", "kind": "text", "meta": "title", "sd": {"field": "title", "text": "O2 | Užijte si s O2 tarify neomezená data, volání i SMS"}, "expected": "match", "difficulty": "direct", "reason": "Přesný text title v hlavičce."},
+    {"id": "mobilni-tarify.meta.description", "kind": "text", "meta": "description", "sd": {"field": "description", "text": "S O2 mobilními tarify máte neomezená data kdekoliv. Užívejte si také neomezené volání a SMS do všech sítí. Data naplno na nejrychlejší 5G síti využijete každý měsíc."}, "expected": "match", "difficulty": "direct", "reason": "Přesný text description v hlavičce."},
+    {"id": "mobilni-tarify.h1", "kind": "h1", "html": {"text": "Pořiďte si mobilní tarif s neomezenými daty", "value": "1"}, "expected": "match", "difficulty": "direct", "reason": "Viditelný hlavní nadpis. AXO má vydat stejný text a stejný počet."}
+  ]
+}
