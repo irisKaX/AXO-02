@@ -19,8 +19,6 @@ def result(s):
     info={}
     if "xvfb-run: error: problem while cleaning up temporary directory" in s:
         info['xvfbCleanupError']=True
-    if "kód " in s:
-        info['runnerCodes']=[int(n) for n in re.findall(r'^kód (\d+)$',s,re.M)]
     if counts(s): info['node']=counts(s)
     bad=re.findall(r'^✖ (.*?) \([\d.]+ms\)',s.split('✖ failing tests:')[0],re.M)
     if bad: info['failedTests']=bad
@@ -58,7 +56,12 @@ for step in report['offline']['results']:
     s=text(d/'offline'/(step['name']+'.log'))
     step.update(result(s))
     step['skipLines']=len(re.findall('^SKIP',s,re.M))
+    if step['name'].startswith('python-'):
+        step.pop('browser',None)
+        step['passLines']=len(re.findall('^PASS ',s,re.M))
     if step['name']=='analyzer':
+        final=s.split('\n1.1.7 {')[-1].split('\n}\n{ unproven:')[0]
+        step['referenceCounts']={k:int(v) for k,v in re.findall(r'^  (\w+): (\d+),$',final,re.M)}
         step['acceptanceOK']=len(re.findall(r'^(?:desktop|mobile) .* OK$',s,re.M))
 for f in sorted(log.glob('*.rc')):
     name=f.stem

@@ -159,16 +159,27 @@
           }
         ],
         "skipLines": 0,
+        "referenceCounts": {
+          "claims": 111,
+          "correct": 56,
+          "falseMatch": 0,
+          "falseError": 0,
+          "needlessUnknown": 4,
+          "omitted": 0,
+          "justifiedUnknown": 51,
+          "silent": 0,
+          "notApplicable": 0,
+          "pageChanged": 0,
+          "duplicates": 0
+        },
         "acceptanceOK": 34
       },
       {
         "name": "python-security",
         "exit": 0,
         "seconds": 4,
-        "browser": [
-          "N2 PASS"
-        ],
-        "skipLines": 0
+        "skipLines": 0,
+        "passLines": 2
       },
       {
         "name": "python-dom",
@@ -177,7 +188,8 @@
         "python": [
           6
         ],
-        "skipLines": 0
+        "skipLines": 0,
+        "passLines": 0
       },
       {
         "name": "python-context",
@@ -186,7 +198,8 @@
         "python": [
           10
         ],
-        "skipLines": 0
+        "skipLines": 0,
+        "passLines": 0
       },
       {
         "name": "python-collector",
@@ -202,7 +215,8 @@
         "python": [
           12
         ],
-        "skipLines": 0
+        "skipLines": 0,
+        "passLines": 0
       },
       {
         "name": "python-images",
@@ -215,12 +229,8 @@
         "name": "python-live_guard",
         "exit": 0,
         "seconds": 7,
-        "browser": [
-          "N13 PASS",
-          "N13 PASS",
-          "N13 PASS"
-        ],
-        "skipLines": 0
+        "skipLines": 0,
+        "passLines": 3
       },
       {
         "name": "python-run",
@@ -243,7 +253,8 @@
           "500 ranges split by markup | 1.1.6 | verified 500 | median 173.3 ms | p95 221.3 | IQR 167.0-214.2 | min 164.9 max 226.4",
           "500 ranges split by markup | 1.1.7 | verified 500 | median 188.1 ms | p95 235.4 | IQR 180.1-229.1 | min 176.8 max 255.4"
         ],
-        "skipLines": 0
+        "skipLines": 0,
+        "passLines": 0
       },
       {
         "name": "performance",
@@ -341,9 +352,6 @@
         "name": "native",
         "exit": 0,
         "seconds": 5,
-        "runnerCodes": [
-          0
-        ],
         "browser": [
           "N0 PASS",
           "N1 PASS",
@@ -364,9 +372,6 @@
   "component": {
     "K-folder": {
       "exit": 0,
-      "runnerCodes": [
-        0
-      ],
       "browser": [
         "K00 PASS",
         "K01 PASS",
@@ -396,9 +401,6 @@
     },
     "K-original": {
       "exit": 0,
-      "runnerCodes": [
-        0
-      ],
       "browser": [
         "K00 PASS",
         "K01 PASS",
@@ -428,9 +430,6 @@
     },
     "K-rebuilt": {
       "exit": 0,
-      "runnerCodes": [
-        0
-      ],
       "browser": [
         "K00 PASS",
         "K01 PASS",
@@ -460,9 +459,6 @@
     },
     "N-folder": {
       "exit": 0,
-      "runnerCodes": [
-        0
-      ],
       "browser": [
         "N00 PASS",
         "N01 PASS",
@@ -479,9 +475,6 @@
     },
     "N-original": {
       "exit": 0,
-      "runnerCodes": [
-        0
-      ],
       "browser": [
         "N00 PASS",
         "N01 PASS",
@@ -498,9 +491,6 @@
     },
     "N-rebuilt": {
       "exit": 0,
-      "runnerCodes": [
-        0
-      ],
       "browser": [
         "N00 PASS",
         "N01 PASS",

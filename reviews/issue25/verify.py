@@ -7,7 +7,10 @@ import sys
 
 folder=Path(__file__).resolve().parent/'evidence'
 def get(name):
-    return json.loads((folder/(name+'.json')).read_text())
+    try:
+        return json.loads((folder/(name+'.json')).read_text())
+    except (OSError,ValueError):
+        require(False,name)
 def require(value,lab):
     if not value:
         print('Incomplete or inconsistent evidence:',lab)
@@ -56,6 +59,14 @@ def score():
     require(len(changes['changes'])==6 and len(changes['conditions'])==16,'visibility')
     for x in changes['changes']:
         if x['shown']!=x['visible'] and x['automatic']['display']=='current': errors['P1 old price after swap']+=1
+    flow=get('freshness-b-zip')
+    require(flow['sameDoc'] and flow['distinctSnapshot'] and flow['refreshed'][-1]==['641'],'client')
+    require(flow['later'][3]=='outdated' and flow['manual']['returned'][3]=='current','freshness trace')
+    require(all(x['events']['iface']=='1.1' for x in [get('sessions-b-zip'),get('headers-b-zip'),get('navigation-b-zip')]),'live interface')
+    demo=get('contract')
+    require(len(demo['examples'])==17 and len(demo['checks'])==14 and not any(x['accepted'] for x in demo['checks'].values()),'model')
+    capture=get('capture-b-zip')['guest']
+    require(capture['ok'] and not capture['requests'] and capture['status']=='unavailable','capture')
     h=get('headers-b-zip')
     require(len(h['rows'])==14 and h['overlap']['newer']==h['overlap']['final'],'late answer')
     for x in h['rows']:
@@ -73,6 +84,9 @@ def score():
         d=r['dom']
         require(r['valid'] and r['step']=='done' and r['http']==200 and r['state']==['1.1','1.1.7','1.4.3','done','current',True],r['address'])
         require(d['nodes']==d['resolved']==d['visible']==d['amount']==r['prices'] and d['sameBytes']==d['bytesKnown'] and d['sameSrc']==d['images'],'DOM')
+        require(all(d[part][2] for part in ('canonical','viewport','robots')) and r['after'][:2]==['checked',200],'public declarations')
+        if r['address'].endswith('/osobni/oneplay'):
+            require(d['faqOpen']==0 and d['komfortCards']==[[199]] and r['komfort'][0][0]==199 and ['INFO','ANNOUNCED_PRICE',249] in r['komfort'][0][2],'public Komfort')
     for name in ['k90-b','l01-b']:
         for path in ['public/first/','public/']:
             data=get(path+name)
