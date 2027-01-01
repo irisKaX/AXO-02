@@ -1,0 +1,129 @@
+{
+  "zipSha256": "8ada5b23624e2bbd62a2057c3f922facfdeee9bfa2a6e88db9e581d574342c80",
+  "code": 0,
+  "version": "159.0.8154.112",
+  "checks": [
+    {
+      "id": "L01",
+      "result": "PASS",
+      "status": "stale",
+      "display": "outdated",
+      "prices": 13,
+      "signal": "HEADERS_NOT_CHECKED",
+      "files": {
+        "state": "ready",
+        "measured": 109,
+        "unavailable": 214,
+        "notApplicable": 217,
+        "shown": 123,
+        "shownMeasured": 80,
+        "files": 55,
+        "totalBytes": 5431739,
+        "reasons": {
+          "NOT_A_FILE": 135,
+          "NOT_SELECTED": 82,
+          "NOT_LOADED": 199,
+          "NOT_EXPOSED": 14,
+          "NO_RECORD": 1
+        }
+      },
+      "headers": [
+        "checked",
+        200,
+        0,
+        "ALLOWED",
+        "green"
+      ],
+      "previews": null,
+      "after": null,
+      "canonical": [
+        [
+          "single",
+          "same"
+        ]
+      ],
+      "error": []
+    },
+    {
+      "id": "L01",
+      "result": "PASS",
+      "status": "done",
+      "display": "current",
+      "prices": 7,
+      "signal": "HEADERS_NOT_CHECKED",
+      "files": {
+        "state": "ready",
+        "measured": 92,
+        "unavailable": 102,
+        "notApplicable": 214,
+        "shown": 80,
+        "shownMeasured": 79,
+        "files": 52,
+        "totalBytes": 8968958,
+        "reasons": {
+          "NOT_A_FILE": 159,
+          "NOT_SELECTED": 55,
+          "NOT_LOADED": 100,
+          "NO_RECORD": 2
+        }
+      },
+      "headers": [
+        "checked",
+        200,
+        0,
+        "ALLOWED",
+        "green"
+      ],
+      "previews": null,
+      "after": null,
+      "canonical": [
+        [
+          "single",
+          "same"
+        ]
+      ],
+      "error": []
+    },
+    {
+      "id": "L01",
+      "result": "PASS",
+      "status": "stale",
+      "display": "outdated",
+      "prices": 7,
+      "signal": "HEADERS_NOT_CHECKED",
+      "files": {
+        "state": "ready",
+        "measured": 65,
+        "unavailable": 30,
+        "notApplicable": 264,
+        "shown": 35,
+        "shownMeasured": 33,
+        "files": 36,
+        "totalBytes": 679345,
+        "reasons": {
+          "NOT_A_FILE": 109,
+          "NOT_EXPOSED": 1,
+          "NOT_SELECTED": 155,
+          "NOT_LOADED": 27,
+          "NO_RECORD": 2
+        }
+      },
+      "headers": [
+        "checked",
+        200,
+        0,
+        "ALLOWED",
+        "green"
+      ],
+      "previews": null,
+      "after": null,
+      "canonical": [
+        [
+          "single",
+          "same"
+        ]
+      ],
+      "error": []
+    }
+  ]
+}
