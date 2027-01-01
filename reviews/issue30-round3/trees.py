@@ -14,6 +14,9 @@ first='d27a503b32347613652f7a5ed79de1dcad558893'
 p={**pin['ancestors'],'first':first,'second':'cbabbc254876b3d01b5e75a7d554fdd0c80723c8'}
 for ancestor in p.values():
     git('merge-base','--is-ancestor',ancestor,b)
+prior={'32':'ff45f64e15bf51d51a1283372ec0d5c2b7fa0cd9','33':'bd7795f145cd046811becb8a546a3cf9a7925557'}
+for h in prior.values():
+    git('merge-base','--is-ancestor',h,main)
 mergebase=git('merge-base',main,b)
 tree=git('merge-tree','--write-tree',main,b)
 assert re.fullmatch('[a-f0-9]{40}',tree)
@@ -28,9 +31,11 @@ assert not diff(b,tree,'extension-ui','src','package.json',pin['archive'])
 summary=Counter(line.split('\t')[0] for line in git('diff','--name-status',main,tree).splitlines())
 assert 'D' not in summary
 assert not diff(b,'HEAD','.',':(exclude)reviews/issue30-round3')
-evidence={'candidate':b,'parents':p,'main':main,'base':mergebase,'prospectiveTree':tree,'uniqueMain':preserved,
+evidence={'candidate':b,'retainedPRs':prior,'parents':p,'main':main,'base':mergebase,'prospectiveTree':tree,'uniqueMain':preserved,
          'protected':{file:git('rev-parse',main+':'+file) for file in preserved},'changes':summary,
          'differencesVsFirst':diff(first,b),'changedVsMain':git('diff','--diff-filter=M','--name-only',main,tree).splitlines()}
+evidence['prototype27']={ref:git('rev-parse',commit+':prototypes/AXO-prototyp-27.html') for ref,commit in [('start',p['main']),('current',main),('prospective',tree)]}
+assert evidence['prototype27']['current']==evidence['prototype27']['prospective']
 patterns={
     'requests':r'\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|WebTransport)\s*(?:\(|\.)',
     'capture':r'\b(captureVisibleTab|tabCapture|desktopCapture|getDisplayMedia|captureScreenshot|chrome\.debugger)\b',

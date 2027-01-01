@@ -1,0 +1,1068 @@
+{
+  "info": {
+    "sha": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+    "chrome": "159.0.8154.112",
+    "width": 1366,
+    "height": 768,
+    "headless": false,
+    "fixture": true,
+    "manifest": "1.5.2-test.1",
+    "granted": {
+      "origins": [],
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ]
+    },
+    "clicks": [
+      [
+        1,
+        1754
+      ],
+      [
+        1,
+        1707
+      ],
+      [
+        1,
+        1850
+      ],
+      [
+        1,
+        2272
+      ],
+      [
+        1,
+        1093
+      ],
+      [
+        1,
+        1795
+      ],
+      [
+        1,
+        2038
+      ],
+      [
+        1,
+        1747
+      ],
+      [
+        1,
+        2774
+      ],
+      [
+        1,
+        3203
+      ],
+      [
+        1,
+        1782
+      ],
+      [
+        1,
+        4180
+      ]
+    ],
+    "requestsFromPanel": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "id": "account",
+      "label": "Přihlašovací kód pro účet č. 42 je @",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "copy": true
+      },
+      "ok": false
+    },
+    {
+      "id": "account",
+      "label": "Přihlašovací kód pro účet č. 42 je @",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "copy": true
+      },
+      "ok": false
+    },
+    {
+      "id": "account",
+      "label": "Přihlašovací kód pro účet č. 42 je @",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "copy": true
+      },
+      "ok": false
+    },
+    {
+      "id": "account",
+      "label": "Přihlašovací kód pro účet č. 42 je @",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "copy": true
+      },
+      "ok": false
+    },
+    {
+      "id": "account",
+      "label": "Přihlašovací kód pro účet č. 42 je @",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "copy": true
+      },
+      "ok": false
+    },
+    {
+      "id": "account",
+      "label": "Přihlašovací kód pro účet č. 42 je @",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "copy": true
+      },
+      "ok": false
+    },
+    {
+      "id": "second",
+      "label": "Přihlašovací kód pro 2. zařízení: @",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "copy": true
+      },
+      "ok": false
+    },
+    {
+      "id": "second",
+      "label": "Přihlašovací kód pro 2. zařízení: @",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "copy": true
+      },
+      "ok": false
+    },
+    {
+      "id": "second",
+      "label": "Přihlašovací kód pro 2. zařízení: @",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "copy": true
+      },
+      "ok": false
+    },
+    {
+      "id": "second",
+      "label": "Přihlašovací kód pro 2. zařízení: @",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "copy": true
+      },
+      "ok": false
+    },
+    {
+      "id": "second",
+      "label": "Přihlašovací kód pro 2. zařízení: @",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "copy": true
+      },
+      "ok": false
+    },
+    {
+      "id": "second",
+      "label": "Přihlašovací kód pro 2. zařízení: @",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "copy": true
+      },
+      "ok": false
+    }
+  ]
+}

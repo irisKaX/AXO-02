@@ -120,13 +120,13 @@ try {
       )
       .map((a) => a[0]);
     console.log(mode, row.hidden, row.sourceBusy, row.paintedOld, row.after.phase);
-    save('return', report);
+    save(process.argv[3] === 'quiet' ? 'return-quiet' : 'return', report);
     await client.detach();
     await p.close();
     await tab.close();
   }
 } finally {
-  save('return', report);
+  save(process.argv[3] === 'quiet' ? 'return-quiet' : 'return', report);
   await env.close();
 }
 if (report.rows.some((x) => x.paintedOld.length && x.mode !== 'return-same')) process.exitCode = 1;
