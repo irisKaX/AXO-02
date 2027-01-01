@@ -1,0 +1,1464 @@
+{
+  "perms": {
+    "origins": [],
+    "permissions": [
+      "activeTab",
+      "scripting"
+    ]
+  },
+  "manifest": "1.5.1-test.1",
+  "version": "159.0.8154.112",
+  "files": [
+    "LICENSES-UI.txt",
+    "THIRD-PARTY.txt",
+    "app.js",
+    "collect.js",
+    "dom.js",
+    "fonts/big-shoulders-700.woff",
+    "fonts/inter-400.woff",
+    "fonts/inter-600-900.woff",
+    "icons.svg",
+    "img/explorer.webp",
+    "img/logo.png",
+    "img/note.webp",
+    "img/office.webp",
+    "img/scan-dark.webp",
+    "img/scan.webp",
+    "img/weather.webp",
+    "img/workspace-dark.webp",
+    "img/workspace.webp",
+    "index.html",
+    "inspector.css",
+    "inspector.js",
+    "manifest.json",
+    "overview.js",
+    "shell.css",
+    "signals.js",
+    "source.js",
+    "state.js",
+    "watch.js",
+    "worker.js"
+  ],
+  "rows": [
+    {
+      "id": "open",
+      "meta": "index, follow",
+      "tag": null,
+      "want": "ALLOWED",
+      "before": "HEADERS_NOT_CHECKED",
+      "hits": [
+        [
+          "GET",
+          false,
+          false
+        ]
+      ],
+      "request": 2,
+      "sequence": 11,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "ALLOWED",
+      "color": "green",
+      "by": [
+        "robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "index",
+          "valid",
+          null
+        ],
+        [
+          "robots",
+          "follow",
+          "valid",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "past",
+      "meta": "index",
+      "tag": "unavailable_after: 2020-02-29T08:00:00Z",
+      "want": "NOINDEX_IN_HEADER",
+      "before": "HEADERS_NOT_CHECKED",
+      "hits": [
+        [
+          "GET",
+          false,
+          false
+        ]
+      ],
+      "request": 3,
+      "sequence": 18,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "NOINDEX_IN_HEADER",
+      "color": "red",
+      "by": [
+        "header-robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "index",
+          "valid",
+          null
+        ],
+        [
+          "robots",
+          "unavailable_after",
+          "valid",
+          "2020-02-29T08:00:00.000Z"
+        ]
+      ]
+    },
+    {
+      "id": "later",
+      "meta": "unavailable_after: 2096-02-29T08:00:00Z",
+      "tag": null,
+      "want": "ALLOWED",
+      "before": "HEADERS_NOT_CHECKED",
+      "hits": [
+        [
+          "GET",
+          false,
+          false
+        ]
+      ],
+      "request": 4,
+      "sequence": 25,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "ALLOWED",
+      "color": "green",
+      "by": [],
+      "rules": [
+        [
+          "robots",
+          "unavailable_after",
+          "valid",
+          "2096-02-29T08:00:00.000Z"
+        ]
+      ]
+    },
+    {
+      "id": "meta-nonleap",
+      "meta": "unavailable_after: 2099-02-29T08:00:00Z",
+      "tag": null,
+      "want": "UNCLEAR_RULE",
+      "before": "UNCLEAR_RULE",
+      "hits": [
+        [
+          "GET",
+          false,
+          false
+        ]
+      ],
+      "request": 5,
+      "sequence": 32,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "UNCLEAR_RULE",
+      "color": "orange",
+      "by": [
+        "robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "unavailable_after",
+          "invalid",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "meta-april",
+      "meta": "unavailable_after: 2099-04-31T08:00:00Z",
+      "tag": null,
+      "want": "UNCLEAR_RULE",
+      "before": "UNCLEAR_RULE",
+      "hits": [
+        [
+          "GET",
+          false,
+          false
+        ]
+      ],
+      "request": 6,
+      "sequence": 39,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "UNCLEAR_RULE",
+      "color": "orange",
+      "by": [
+        "robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "unavailable_after",
+          "invalid",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "header-nonleap",
+      "meta": "index",
+      "tag": "unavailable_after: 2099-02-29T08:00:00Z",
+      "want": "UNCLEAR_RULE",
+      "before": "HEADERS_NOT_CHECKED",
+      "hits": [
+        [
+          "GET",
+          false,
+          false
+        ]
+      ],
+      "request": 7,
+      "sequence": 46,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "UNCLEAR_RULE",
+      "color": "orange",
+      "by": [
+        "header-robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "index",
+          "valid",
+          null
+        ],
+        [
+          "robots",
+          "unavailable_after",
+          "invalid",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "header-april",
+      "meta": "index",
+      "tag": "unavailable_after: 2099-04-31T08:00:00Z",
+      "want": "UNCLEAR_RULE",
+      "before": "HEADERS_NOT_CHECKED",
+      "hits": [
+        [
+          "GET",
+          false,
+          false
+        ]
+      ],
+      "request": 8,
+      "sequence": 52,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "UNCLEAR_RULE",
+      "color": "orange",
+      "by": [
+        "header-robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "index",
+          "valid",
+          null
+        ],
+        [
+          "robots",
+          "unavailable_after",
+          "invalid",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "meta-garbled",
+      "meta": "unavailable_after: neznámo",
+      "tag": null,
+      "want": "UNCLEAR_RULE",
+      "before": "UNCLEAR_RULE",
+      "hits": [
+        [
+          "GET",
+          false,
+          false
+        ]
+      ],
+      "request": 9,
+      "sequence": 59,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "UNCLEAR_RULE",
+      "color": "orange",
+      "by": [
+        "robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "unavailable_after",
+          "invalid",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "header-garbled",
+      "meta": "index",
+      "tag": "unavailable_after: unknown",
+      "want": "UNCLEAR_RULE",
+      "before": "HEADERS_NOT_CHECKED",
+      "hits": [
+        [
+          "GET",
+          false,
+          false
+        ]
+      ],
+      "request": 10,
+      "sequence": 66,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "UNCLEAR_RULE",
+      "color": "orange",
+      "by": [
+        "header-robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "index",
+          "valid",
+          null
+        ],
+        [
+          "robots",
+          "unavailable_after",
+          "invalid",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "conflict",
+      "meta": "index",
+      "tag": [
+        "googlebot: noindex",
+        "index"
+      ],
+      "want": "NOINDEX_IN_HEADER",
+      "before": "HEADERS_NOT_CHECKED",
+      "hits": [
+        [
+          "GET",
+          false,
+          false
+        ]
+      ],
+      "request": 11,
+      "sequence": 72,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "NOINDEX_IN_HEADER",
+      "color": "red",
+      "by": [
+        "header-robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "index",
+          "valid",
+          null
+        ],
+        [
+          "googlebot",
+          "noindex",
+          "valid",
+          null
+        ],
+        [
+          "googlebot",
+          "index",
+          "valid",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "elsewhere",
+      "meta": "index",
+      "tag": "bingbot: noindex",
+      "want": "ALLOWED",
+      "before": "HEADERS_NOT_CHECKED",
+      "hits": [
+        [
+          "GET",
+          false,
+          false
+        ]
+      ],
+      "request": 12,
+      "sequence": 78,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "ALLOWED",
+      "color": "green",
+      "by": [
+        "robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "index",
+          "valid",
+          null
+        ],
+        [
+          "bingbot",
+          "noindex",
+          "valid",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "two-lines",
+      "meta": "index",
+      "tag": [
+        "bingbot: noindex",
+        "noindex"
+      ],
+      "want": "UNCLEAR_RULE",
+      "before": "HEADERS_NOT_CHECKED",
+      "hits": [
+        [
+          "GET",
+          false,
+          false
+        ]
+      ],
+      "request": 13,
+      "sequence": 84,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "UNCLEAR_RULE",
+      "color": "orange",
+      "by": [
+        "header-robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "index",
+          "valid",
+          null
+        ],
+        [
+          "bingbot",
+          "noindex",
+          "valid",
+          null
+        ],
+        [
+          "bingbot",
+          "noindex",
+          "valid",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "none",
+      "meta": "none",
+      "tag": null,
+      "want": "NOINDEX_IN_PAGE",
+      "before": "NOINDEX_IN_PAGE",
+      "hits": [
+        [
+          "GET",
+          false,
+          false
+        ]
+      ],
+      "request": 14,
+      "sequence": 91,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "NOINDEX_IN_PAGE",
+      "color": "red",
+      "by": [
+        "robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "none",
+          "valid",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "past-and-unknown",
+      "meta": "unavailable_after: 2020-02-29T08:00:00Z",
+      "tag": "unavailable_after: 2099-04-31T08:00:00Z",
+      "want": "EXPIRED",
+      "before": "EXPIRED",
+      "hits": [
+        [
+          "GET",
+          false,
+          false
+        ]
+      ],
+      "request": 15,
+      "sequence": 98,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "EXPIRED",
+      "color": "red",
+      "by": [
+        "robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "unavailable_after",
+          "valid",
+          "2020-02-29T08:00:00.000Z"
+        ],
+        [
+          "robots",
+          "unavailable_after",
+          "invalid",
+          null
+        ]
+      ]
+    }
+  ],
+  "overlap": {
+    "start": {
+      "request": 16,
+      "sequence": 103,
+      "status": "done",
+      "display": "current",
+      "header": "not-observed",
+      "checked": null,
+      "result": "HEADERS_NOT_CHECKED",
+      "color": "orange",
+      "by": [
+        "robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "index",
+          "valid",
+          null
+        ]
+      ]
+    },
+    "waiting": {
+      "request": 16,
+      "sequence": 104,
+      "status": "done",
+      "display": "current",
+      "header": "checking",
+      "checked": null,
+      "result": "HEADERS_NOT_CHECKED",
+      "color": "orange",
+      "by": [
+        "robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "index",
+          "valid",
+          null
+        ]
+      ]
+    },
+    "newer": {
+      "request": 17,
+      "sequence": 110,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "ALLOWED",
+      "color": "green",
+      "by": [
+        "robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "index",
+          "valid",
+          null
+        ],
+        [
+          "robots",
+          "index",
+          "valid",
+          null
+        ]
+      ]
+    },
+    "final": {
+      "request": 17,
+      "sequence": 110,
+      "status": "done",
+      "display": "current",
+      "header": "checked",
+      "checked": 200,
+      "result": "ALLOWED",
+      "color": "green",
+      "by": [
+        "robots:1"
+      ],
+      "rules": [
+        [
+          "robots",
+          "index",
+          "valid",
+          null
+        ],
+        [
+          "robots",
+          "index",
+          "valid",
+          null
+        ]
+      ]
+    }
+  },
+  "events": {
+    "n": 111,
+    "versions": {
+      "collector": "1.1.7",
+      "analyzer": "1.4.6",
+      "output": "1.0",
+      "ruleset": "1.0",
+      "policy": "1.0"
+    },
+    "iface": "1.1",
+    "flow": [
+      [
+        0,
+        "idle",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        1,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        2,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        2,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        3,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        3,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        3,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        4,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        4,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        4,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        4,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        4,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        4,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        4,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        5,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        5,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        5,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        5,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        5,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        5,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        5,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        6,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        6,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        6,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        6,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        6,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        6,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        6,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        7,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        7,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        7,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        7,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        7,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        7,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        8,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        8,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        8,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        8,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        8,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        8,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        8,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        9,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        9,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        9,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        9,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        9,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        9,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        9,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        10,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        10,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        10,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        10,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        10,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        10,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        11,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        11,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        11,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        11,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        11,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        11,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        12,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        12,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        12,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        12,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        12,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        12,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        13,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        13,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        13,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        13,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        13,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        13,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        13,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        14,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        14,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        14,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        14,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        14,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        14,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        14,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        15,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        15,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        15,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        15,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        15,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        15,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        15,
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED",
+        "unavailable"
+      ],
+      [
+        16,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        16,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        16,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        16,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        16,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        17,
+        "loading",
+        "none",
+        null,
+        "unavailable"
+      ],
+      [
+        17,
+        "done",
+        "unconfirmed",
+        "CHECKING",
+        "unavailable"
+      ],
+      [
+        17,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        17,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        17,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ],
+      [
+        17,
+        "done",
+        "current",
+        null,
+        "unavailable"
+      ]
+    ]
+  }
+}

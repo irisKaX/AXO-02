@@ -1,0 +1,589 @@
+[
+  {
+    "id": "pair",
+    "format": "label",
+    "condition": "Cena platí jen s kupóny VELA-44 a RAK-23.",
+    "claim": "Cena platí jen s kupóny VELA-44 a RAK-23.",
+    "sha": "9aeab20454c45ad7874eedebadc144a43e57a9596b8b7acb891670ffa615b164",
+    "visible": "61e11c5aa3ae6bc82d1a631cbc69b468f33a6d2f396f83f0151497a9885787cd",
+    "measures": false,
+    "calendar": {
+      "rest": "Cena platí jen s kupóny VELA-44 a RAK-23.",
+      "limits": []
+    },
+    "before": {
+      "current": [],
+      "got": "MISSING",
+      "reasons": []
+    },
+    "after": {
+      "current": [],
+      "got": "MISSING",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pair",
+    "format": "label",
+    "condition": "Cena platí jen s kódy VELA-44 a RAK-23.",
+    "claim": "Cena platí jen s kódy VELA-44 a RAK-23.",
+    "sha": "58aea6dbb7a71f4fe128509dc71d1f5309341344e7b6abd4f69d6cfbc741af51",
+    "visible": "10b8720b51a32bcf3905c798f22d24cddeca8173c5539b7312c07238cb6dabb5",
+    "measures": false,
+    "calendar": {
+      "rest": "Cena platí jen s kódy VELA-44 a RAK-23.",
+      "limits": []
+    },
+    "before": {
+      "current": [
+        [
+          "647",
+          "match"
+        ]
+      ],
+      "got": "PASS",
+      "reasons": [
+        "OFFER_MATCH"
+      ]
+    },
+    "after": {
+      "current": [
+        [
+          "647",
+          "match"
+        ]
+      ],
+      "got": "PASS",
+      "reasons": [
+        "OFFER_MATCH"
+      ]
+    }
+  },
+  {
+    "id": "pair",
+    "format": "plain",
+    "condition": "Cena platí jen s kupóny VELA-44 a RAK-23.",
+    "claim": "Cena platí jen s kupóny VELA-44 a RAK-23.",
+    "sha": "7fcef318be3e482be7b449cb25097cee63c1b0a7e19d6f08be7d52e89109542a",
+    "visible": "c62602b10f2411144c4d79c3ed3cac471b777e8cf99936cc3b74d63b73b4436c",
+    "measures": false,
+    "calendar": {
+      "rest": "Cena platí jen s kupóny VELA-44 a RAK-23.",
+      "limits": []
+    },
+    "before": {
+      "current": [
+        [
+          "647",
+          "match"
+        ]
+      ],
+      "got": "PASS",
+      "reasons": [
+        "OFFER_MATCH"
+      ]
+    },
+    "after": {
+      "current": [
+        [
+          "647",
+          "match"
+        ]
+      ],
+      "got": "PASS",
+      "reasons": [
+        "OFFER_MATCH"
+      ]
+    }
+  },
+  {
+    "id": "pair",
+    "format": "first",
+    "condition": "Cena platí jen s kupóny VELA-44 a RAK-23.",
+    "claim": "Cena platí jen s kupóny VELA-44 a RAK-23.",
+    "sha": "3a4d1eb53b90e5d58dff4d4edd90bb321b1399f84a4d69a6c6b7775ffd1e4087",
+    "visible": "e8a0730f56c68ee2ef168d6c046638c71ec637178c604e7aa73bff49717d9386",
+    "measures": false,
+    "calendar": {
+      "rest": "Cena platí jen s kupóny VELA-44 a RAK-23.",
+      "limits": []
+    },
+    "before": {
+      "current": [],
+      "got": "MISSING",
+      "reasons": []
+    },
+    "after": {
+      "current": [],
+      "got": "MISSING",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pair",
+    "format": "label",
+    "condition": "Cena platí jen s kupony VELA-44 a RAK-23.",
+    "claim": "Cena platí jen s kupony VELA-44 a RAK-23.",
+    "sha": "505e6aedc14acff14efde2f19a42281ef43e46787b7804e31283039296e1d55b",
+    "visible": "223a0803d86943d115a0265636db83664f73a876ca6dafb2b84a1b8fae7965f3",
+    "measures": false,
+    "calendar": {
+      "rest": "Cena platí jen s kupony VELA-44 a RAK-23.",
+      "limits": []
+    },
+    "before": {
+      "current": [],
+      "got": "MISSING",
+      "reasons": []
+    },
+    "after": {
+      "current": [],
+      "got": "MISSING",
+      "reasons": []
+    }
+  },
+  {
+    "id": "joined",
+    "format": "label",
+    "condition": "Cena platí jen se slevovým kódem ALBA8. Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+    "claim": "Cena platí jen se slevovým kódem ALBA8. Cena platí jen při odběru služeb za 460 Kč a 972 Kč.",
+    "sha": "37ae8b37817e5c3578f136601ace53e41a4ef1e4f4f331ca0ed20674dea2dfcf",
+    "visible": "bbb7611fd80f90351b0acb03b0955bda5ac6354a9b54b9536c45f4b6434bc4fa",
+    "measures": false,
+    "calendar": {
+      "rest": "Cena platí jen se slevovým kódem ALBA8. Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+      "limits": []
+    },
+    "before": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ],
+        [
+          "945",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": []
+    },
+    "after": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ],
+        [
+          "945",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": []
+    }
+  },
+  {
+    "id": "joined",
+    "format": "label",
+    "condition": "Cena platí jen se slevovým kódem ALBAX. Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+    "claim": "Cena platí jen se slevovým kódem ALBAX. Cena platí jen při odběru služeb za 460 Kč a 972 Kč.",
+    "sha": "025b59661e68b088a25e8069235a23bb88adc3d76970512c8c1259e5a0274255",
+    "visible": "25b5a702884d7206bb9284f7ac3e41356e7cbe401b9fac425faa46b271c592f0",
+    "measures": true,
+    "calendar": {
+      "rest": "Cena platí jen se slevovým kódem ALBAX. Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+      "limits": []
+    },
+    "before": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ],
+        [
+          "945",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": []
+    },
+    "after": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": [
+        "UNCERTAIN_OFFER"
+      ]
+    }
+  },
+  {
+    "id": "joined",
+    "format": "label",
+    "condition": "Cena platí jen se slevovým kódem ALBA8! Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+    "claim": "Cena platí jen se slevovým kódem ALBA8! Cena platí jen při odběru služeb za 460 Kč a 972 Kč.",
+    "sha": "1e031be43c275c3194b022b29efc6d82868ce93f71d7ffed8ced63320785ecb3",
+    "visible": "6e6ccff47945f3837db54ceadf54dfecf0c3dd5242ac1ec4b5f8bba9ba8532c6",
+    "measures": true,
+    "calendar": {
+      "rest": "Cena platí jen se slevovým kódem ALBA8! Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+      "limits": []
+    },
+    "before": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ],
+        [
+          "945",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": []
+    },
+    "after": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": [
+        "UNCERTAIN_OFFER"
+      ]
+    }
+  },
+  {
+    "id": "joined",
+    "format": "plain",
+    "condition": "Cena platí jen se slevovým kódem ALBA8. Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+    "claim": "Cena platí jen se slevovým kódem ALBA8. Cena platí jen při odběru služeb za 460 Kč a 972 Kč.",
+    "sha": "de4c080ce546d1b75aadb50d8b7579013f76ba4afc7d4e09ebbef9ca7a59f438",
+    "visible": "d237e319a65c6de05de616b34a1d50338c37936cc8794c2d342d489433a7dc87",
+    "measures": false,
+    "calendar": {
+      "rest": "Cena platí jen se slevovým kódem ALBA8. Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+      "limits": []
+    },
+    "before": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ],
+        [
+          "945",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": []
+    },
+    "after": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ],
+        [
+          "945",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": []
+    }
+  },
+  {
+    "id": "joined",
+    "format": "plain",
+    "condition": "Cena platí jen se slevovým kódem ALBA8! Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+    "claim": "Cena platí jen se slevovým kódem ALBA8! Cena platí jen při odběru služeb za 460 Kč a 972 Kč.",
+    "sha": "07bf8629940155762f7ad5e79c65f0cec2dec02ab506412d86735032bd5a48f0",
+    "visible": "5e0124170cff36cc0c883480e1a0ec972b372daa3351619971b2d47088d1a770",
+    "measures": true,
+    "calendar": {
+      "rest": "Cena platí jen se slevovým kódem ALBA8! Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+      "limits": []
+    },
+    "before": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": [
+        "UNCERTAIN_OFFER"
+      ]
+    },
+    "after": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": [
+        "UNCERTAIN_OFFER"
+      ]
+    }
+  },
+  {
+    "id": "joined",
+    "format": "plain",
+    "condition": "Cena platí jen se slevovým kódem ALBAX. Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+    "claim": "Cena platí jen se slevovým kódem ALBAX. Cena platí jen při odběru služeb za 460 Kč a 972 Kč.",
+    "sha": "824b33b764908b7f66992fba75aabaea23d8d724b87b7a0a21630da2e9b6b8f0",
+    "visible": "818e8ca4fc8d94e436de775f88f0ae00a55078a33b2d776e82b9df9e91db0b8d",
+    "measures": true,
+    "calendar": {
+      "rest": "Cena platí jen se slevovým kódem ALBAX. Cena platí jen při odběru služeb za 460 Kč a 945 Kč.",
+      "limits": []
+    },
+    "before": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": [
+        "UNCERTAIN_OFFER"
+      ]
+    },
+    "after": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": [
+        "UNCERTAIN_OFFER"
+      ]
+    }
+  },
+  {
+    "id": "range",
+    "format": "plain",
+    "condition": "Cena platí jen při měsíční útratě od 800 Kč do 1 800 Kč.",
+    "claim": "Cena platí jen při měsíční útratě od 800 Kč do 1 800 Kč.",
+    "sha": "19dc1f28a3744ee30988a3c134f15ed03768b007b12d8c1e3c1d4e51ebf91ac6",
+    "visible": "38f17dd517a2aeb2aca620c8722e9f916889b1e716cac130a408f53f93d7989e",
+    "measures": true,
+    "calendar": {
+      "rest": "Cena platí jen při měsíční útratě od 800 Kč do 1 800 Kč.",
+      "limits": []
+    },
+    "before": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": []
+    },
+    "after": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": []
+    }
+  },
+  {
+    "id": "range",
+    "format": "plain",
+    "condition": "Cena platí jen při měsíční útratě od 800 Kč do 1800 Kč.",
+    "claim": "Cena platí jen při měsíční útratě od 800 Kč do 1800 Kč.",
+    "sha": "9add8305a0ede17d52678c34191042eda9dd04ab10202ff741f7408e564bf4af",
+    "visible": "1e7d1498f7da0b81237ce2741b3ea14446dc805586bf169477f6c6e8857bf43a",
+    "measures": true,
+    "calendar": {
+      "rest": "Cena platí jen při měsíční útratě od 800 Kč do 1800 Kč.",
+      "limits": []
+    },
+    "before": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": []
+    },
+    "after": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": []
+    }
+  },
+  {
+    "id": "range",
+    "format": "plain",
+    "condition": "Cena platí jen při měsíční útratě nad 800 Kč.",
+    "claim": "Cena platí jen při měsíční útratě nad 800 Kč.",
+    "sha": "e375ce9633227c49afcb86b8af4a5c858b6de45c3010ae391d954b87e2396756",
+    "visible": "1dcf6bc6f2ccfa217a80466ceba7a1214b336b6ddacb0aa3e2b13ab8a76799f5",
+    "measures": true,
+    "calendar": {
+      "rest": "Cena platí jen při měsíční útratě nad 800 Kč.",
+      "limits": []
+    },
+    "before": {
+      "current": [
+        [
+          "647",
+          "match"
+        ]
+      ],
+      "got": "PASS",
+      "reasons": [
+        "OFFER_MATCH"
+      ]
+    },
+    "after": {
+      "current": [
+        [
+          "647",
+          "match"
+        ]
+      ],
+      "got": "PASS",
+      "reasons": [
+        "OFFER_MATCH"
+      ]
+    }
+  },
+  {
+    "id": "range",
+    "format": "label",
+    "condition": "Cena platí jen při měsíční útratě od 800 Kč do 1 800 Kč.",
+    "claim": "Cena platí jen při měsíční útratě od 800 Kč do 1 800 Kč.",
+    "sha": "c9ffac20fbca9a7eeccea1c4428f2fdfdfb3b1155bd1c0ca6c6b2bda2e0c20a3",
+    "visible": "34a9c5a26ade525cac9902b6f1a03f66272bd60ae5c7c99ff36c336c9fad14db",
+    "measures": true,
+    "calendar": {
+      "rest": "Cena platí jen při měsíční útratě od 800 Kč do 1 800 Kč.",
+      "limits": []
+    },
+    "before": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": []
+    },
+    "after": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": []
+    }
+  },
+  {
+    "id": "range",
+    "format": "plain",
+    "condition": "Cena platí jen při měsíční útratě od 800 Kč.",
+    "claim": "Cena platí jen při měsíční útratě od 800 Kč.",
+    "sha": "0d74616d9edf0edba0d313e64fdf21480279174ba09fba8b997b2a8884459111",
+    "visible": "006854f1e1cb391e877ffc534509c7bb070da47f928a8c70da28cc1643c8bfe8",
+    "measures": true,
+    "calendar": {
+      "rest": "Cena platí jen při měsíční útratě od 800 Kč.",
+      "limits": []
+    },
+    "before": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": [
+        "DIFFERENT_QUALIFICATION"
+      ]
+    },
+    "after": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": [
+        "DIFFERENT_QUALIFICATION"
+      ]
+    }
+  },
+  {
+    "id": "range",
+    "format": "plain",
+    "condition": "Cena platí jen při měsíční útratě do 1 800 Kč.",
+    "claim": "Cena platí jen při měsíční útratě do 1 800 Kč.",
+    "sha": "0aec1708293f734a52d4db332af19f624f41ffa167c18c2196bfc763780d861f",
+    "visible": "3043e8624a5fce08ad854bb6a4c721666c2506d56c755a33aa87d51bcdaf2417",
+    "measures": true,
+    "calendar": {
+      "rest": "Cena platí jen při měsíční útratě do 1 800 Kč.",
+      "limits": []
+    },
+    "before": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": [
+        "UNCERTAIN_OFFER"
+      ]
+    },
+    "after": {
+      "current": [
+        [
+          "647",
+          "unverified"
+        ]
+      ],
+      "got": "NONE",
+      "reasons": [
+        "UNCERTAIN_OFFER"
+      ]
+    }
+  }
+]

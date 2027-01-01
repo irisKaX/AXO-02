@@ -1,0 +1,121 @@
+{
+  "candidate": "cbabbc254876b3d01b5e75a7d554fdd0c80723c8",
+  "parents": {
+    "main": "9f9f74876c13726fd4254e84717cf1eb64e365be",
+    "18": "773b813902713cf3c9a00719b83aa6e195c7847b",
+    "21": "0f69126f0b3a2fc988433be94b644a589a8ac7ab",
+    "27": "5fbcd7409fa11ba40d63845cdbcf271a07e8c2b4",
+    "first": "d27a503b32347613652f7a5ed79de1dcad558893"
+  },
+  "main": "c219ea7e515a7be075138f139916f5b9ee581009",
+  "base": "9f9f74876c13726fd4254e84717cf1eb64e365be",
+  "prospectiveTree": "39f1ca58cc6318efa4fc0662ea637d7cdb072c12",
+  "uniqueMain": [
+    "prototypes/AXO-prototyp-27.html"
+  ],
+  "protected": {
+    "prototypes/AXO-prototyp-27.html": "ba2bf439fc5d8f05b0b2aefbf63788884c9f6341"
+  },
+  "changes": {
+    "M": 15,
+    "A": 419
+  },
+  "differencesVsFirst": [
+    ".gitignore",
+    "ANALYZER-1.4.6.md",
+    "AXO-1.5.1-test.1.zip",
+    "AXO-1.5.1-test.1.zip.sha256",
+    "README.md",
+    "ROADMAP.md",
+    "UI-1.5.1-test.md",
+    "evidence/ui-1.5.1-test.1/hbo-max-2-prehled.png",
+    "evidence/ui-1.5.1-test.1/hbo-max-3-ceny.png",
+    "evidence/ui-1.5.1-test.1/oneplay-2-prehled.png",
+    "evidence/ui-1.5.1-test.1/oneplay-3-ceny.png",
+    "extension-core/inspector.js",
+    "extension-core/manifest.json",
+    "extension-previews/inspector.js",
+    "extension-previews/manifest.json",
+    "extension-ui/app.js",
+    "extension-ui/inspector.js",
+    "extension-ui/manifest.json",
+    "extension-ui/source.js",
+    "interface/README.md",
+    "interface/examples/done.json",
+    "interface/examples/empty.json",
+    "interface/examples/partial.json",
+    "interface/examples/previews-problems.json",
+    "interface/examples/previews-ready.json",
+    "interface/examples/previews-running.json",
+    "interface/examples/search-allowed.json",
+    "interface/examples/search-unverified.json",
+    "interface/examples/stale-content.json",
+    "interface/examples/unconfirmed.json",
+    "package.json",
+    "prototypes/AXO-prototyp-27.html",
+    "src/analyzer/answers.js",
+    "src/analyzer/offers.js",
+    "src/analyzer/report.js",
+    "src/analyzer/same-condition.js",
+    "src/analyzer/stated-validity.js",
+    "src/analyzer/thresholds.js",
+    "src/inspector/index.js",
+    "tests/issue17/review25.mjs",
+    "tests/phase2/replay30.mjs",
+    "tests/phase2/results/1.5.1-test.1/chrome.json",
+    "tests/phase2/results/1.5.1-test.1/cost.json",
+    "tests/phase2/results/1.5.1-test.1/live.json",
+    "tests/phase2/results/1.5.1-test.1/repeat.json",
+    "tests/phase2/results/1.5.1-test.1/replay25.json",
+    "tests/phase2/results/1.5.1-test.1/replay30.json",
+    "tests/phase2/results/1.5.1-test.1/visible.json",
+    "tests/phase2/review30.mjs",
+    "tests/ui/chrome.mjs",
+    "tests/ui/cost.mjs",
+    "tests/ui/live.mjs",
+    "tests/ui/native.mjs"
+  ],
+  "changedVsMain": [
+    ".gitignore",
+    "README.md",
+    "build.mjs",
+    "extension/collect.js",
+    "extension/manifest.json",
+    "package-lock.json",
+    "package.json",
+    "src/collector/dom.js",
+    "src/collector/index.js",
+    "src/collector/prices.js",
+    "src/collector/privacy.js",
+    "src/collector/visibility.js",
+    "tests/live.py",
+    "tests/run.py",
+    "tests/security.py"
+  ],
+  "matches": {
+    "requests": [
+      "inspector.js:8260:fetch(",
+      "inspector.js:10116:fetch(",
+      "signals.js:1095:fetch("
+    ],
+    "capture": [
+      "inspector.js:8091:chrome.debugger",
+      "inspector.js:8100:chrome.debugger",
+      "inspector.js:8102:chrome.debugger",
+      "inspector.js:8140:chrome.debugger",
+      "inspector.js:8141:chrome.debugger",
+      "inspector.js:8142:chrome.debugger",
+      "inspector.js:8190:captureScreenshot",
+      "inspector.js:8259:captureScreenshot",
+      "inspector.js:8295:chrome.debugger",
+      "inspector.js:8296:chrome.debugger",
+      "inspector.js:8297:chrome.debugger"
+    ],
+    "storage": [
+      "app.js:283:localStorage",
+      "app.js:286:localStorage"
+    ],
+    "externalResources": [],
+    "specificFixtures": []
+  }
+}
