@@ -4135,6 +4135,19 @@ const axoLinks = (() => {
     return ['Funkční','200 · OK'];
   }
   const problem=r=>!!r.local||status(r)[0]==='Chyba';
+  let previousList=null;
+  function issueNote(set){
+    const labels=new Map();
+    for(const r of set){
+      if(r.local)labels.set(({'Prázdný href':'Chybí URL','Bez názvu':'Chybí název'})[r.local]||r.local,status(r)[0]==='Chyba');
+      if(r.eligible&&status(r)[0]==='Chyba'){
+        const code=outcome.get(r.raw);
+        const reason=({404:'Nenalezeno',410:'Odstraněno',500:'Chyba serveru',503:'Nedostupné'})[code]||'Chyba';
+        labels.set(code+' · '+reason,true);
+      }
+    }
+    return Array.from(labels,([text,error])=>\`<span class="lk-fault \${error?'is-error':'is-warning'}">\${icon(error?'circle-x':'triangle-alert')}\${escape(text)}</span>\`).join('');
+  }
   function badge(r){
     const [kind,label]=status(r);
     const [tone,i]={'Funkční':['green','circle-check'],'Chyba':['red','circle-x'],'Přesměrování':['orange','corner-up-right'],'Neověřeno':['grey','circle-dashed'],'Upozornění':['orange','triangle-alert']}[kind];
@@ -4209,10 +4222,12 @@ const axoLinks = (() => {
     filters.slice(0,state.more?filters.length:4).forEach(attachFilter);
   }
   function renderTable(){
+    if(!state.issue)previousList=null;
     const available=rows.filter(r=>matches(r));
     const ctas=available.filter(r=>r.cta);
     const matched=state.cta?ctas:available, grouped=state.group;
-    find('results').classList.toggle('checked',state.busy||completed.size>0||!!state.filters.status||state.issue);
+    const showStatus=state.busy||completed.size>0||!!state.filters.status||state.issue;
+    find('results').classList.toggle('checked',showStatus);
     const sets=new Map();
     for(const r of matched){
       const key=grouped?r.href:r.id;
@@ -4225,21 +4240,25 @@ const axoLinks = (() => {
     const total=grouped?new Set(scope().map(r=>r.href).filter(Boolean)).size:scope().length;
     find('count').textContent='Zobrazeno '+items.length+' z '+total+(grouped?' unikátních URL':' výskytů');
     const issues=scope().filter(problem).length;piUpdateMarks();
-    find('issues').textContent='S problémem · '+issues;
-    find('issues').setAttribute('aria-pressed',state.issue);
+    const toggle=find('issues');
+    toggle.disabled=!issues&&!state.issue;
+    toggle.dataset.active=String(state.issue);
+    toggle.innerHTML=state.issue?icon('arrow-left')+'Zpět na seznam':issues?'Zobrazit problémy <b>'+issues+'</b>':icon('circle-check')+'Bez zjištěných problémů';
+    if(state.issue)find('count').textContent='Problémy · '+items.length+' z '+issues;
     document.querySelector('#lk-screen [data-action=clear]').hidden=!state.q;
     const invalid=matched.filter(r=>!r.href&&!r.button).length;
     const buttons=matched.filter(r=>r.button).length;
     const skipped=[buttons?'CTA bez URL: '+buttons:'',invalid?'Neplatná nebo prázdná URL: '+invalid:''].filter(Boolean).join(' · ');
     find('omitted').innerHTML=grouped&&skipped?\`\${skipped}. <button data-action="single">Zobrazit jednotlivé výskyty</button>\`:'';
     find('results').innerHTML=!items.length?\`<div class="lk-empty">\${icon('search')}<h3>Žádné odpovídající výsledky</h3>\${btn('reset','Zrušit filtry','','Zrušit filtry')}</div>\`:
-      \`<table><thead><tr><th>\${grouped?'Cílová URL':'Text odkazu a cílová URL'}</th><th>Typ</th><th>\${grouped?'Výskyty':'Umístění'}</th><th>Stav</th><th>Akce</th></tr></thead><tbody>\${items.map(set=>{
+      \`<table><thead><tr><th>\${grouped?'Cílová URL':'Text odkazu a cílová URL'}</th><th>Typ</th><th>\${grouped?'Výskyty':'Umístění'}</th><th>\${state.issue?'Problém':'Stav'}</th><th>Akce</th></tr></thead><tbody>\${items.map(set=>{
+        const note=issueNote(set);
         const r=set[0],locations=[...new Set(set.map(x=>x.area))];
         const title=grouped?r.href:r.text||'Bez textu',sub=grouped?locations.join(' · '):r.href||r.raw||r.cta||'Bez cílové adresy';
         const kind=!grouped&&r.cta?'CTA':r.type;
-        return \`<tr data-row="\${r.id}"><td><button class="lk-line" data-action="detail"><span class="lk-text"><strong title="\${escape(title)}">\${escape(title)}</strong><small title="\${escape(sub)}">\${escape(sub)}</small><small class="lk-mobile-meta">\${kind} · \${grouped?set.length+'×':r.area}</small></span></button></td>
+        return \`<tr data-row="\${r.id}"><td><button class="lk-line" data-action="detail"><span class="lk-text"><strong title="\${escape(title)}">\${escape(title)}</strong><small title="\${escape(sub)}">\${escape(sub)}</small>\${showStatus?'':note}<small class="lk-mobile-meta">\${kind} · \${grouped?set.length+'×':r.area}</small></span></button></td>
         <td><span class="lk-kind" data-kind="\${kind}" title="\${r.type}">\${kind}</span></td><td>\${grouped?\`<b>\${set.length}×</b>\`:r.area}</td>
-        <td>\${badge(r)}\${set.some(x=>x.local==='Bez názvu')?'<small class="lk-warn">Bez názvu</small>':''}</td>
+        <td>\${showStatus?(note||badge(r)):''}</td>
         <td><div class="lk-acts">\${grouped?btn('detail','Zobrazit výskyty','layers'):btn('locate','Ukázat na stránce','locate-fixed')}\${actions(r)}\${grouped?'':sourceToggle(r)+btn('detail',r.cta?'Zobrazit detail CTA':'Zobrazit detail odkazu','panel')}</div></td></tr>\${!grouped&&expanded.has(r.id)?snippet(r):''}\`;
       }).join('')}</tbody></table>\`;
   }
@@ -4413,19 +4432,37 @@ const axoLinks = (() => {
     const {stat}=button.dataset;
     let focus;
     if(action==='whole'||action==='content'){
+      if(state.issue)find('scroll').scrollTop=0;
       state.whole=action==='whole';
       if(!state.whole&&![main,faq].includes(state.filters.area))delete state.filters.area;
       renderCheck();renderStats();renderFilters();renderTable();return;
     }
-    if(action==='issues'){state.issue=!state.issue;renderTable();return}
+    if(action==='issues'){
+      const list=find('scroll');
+      let top=0;
+      if(state.issue){
+        top=previousList.top;
+        Object.assign(state,previousList.options,{issue:false});
+        previousList=null;
+      }else{
+        const {q,filters,cta,group,more,whole}=state;
+        previousList={top:list.scrollTop,options:{q,filters,cta,group,more,whole}};
+        Object.assign(state,{q:'',filters:{},cta:false,group:false,more:false,issue:true});
+      }
+      find('q').value=state.q;
+      renderCheck();renderStats();renderFilters();renderTable();
+      list.scrollTop=top;
+      find('issues').focus({preventScroll:true});
+      return;
+    }
     if(stat){
-      state.cta=stat==='cta';state.issue=false;state.group=stat==='unique';
+      state.cta=stat==='cta';state.issue=false;state.group=stat==='unique';find('scroll').scrollTop=0;
       delete state.filters.type;
       state.filters.type=icons[stat]?stat:'';
     }else if(action==='single'||action==='group'){
       state.group=action==='group';
     }else if(action==='clear'||action==='reset'){
-      if(action==='reset'){state.filters={};state.cta=false;state.issue=false;state.more=false;state.group=false}
+      if(action==='reset'){state.filters={};state.cta=false;state.issue=false;state.more=false;state.group=false;find('scroll').scrollTop=0}
       state.q=find('q').value='';focus='lk-q';
     }else if(action==='more')state.more=!state.more;
     else return;
@@ -4455,7 +4492,7 @@ const axoLinks = (() => {
           <div id="lk-track" hidden><div></div></div>
         </div>
         <div id="lk-filters" class="im-filters"></div><div id="lk-more" class="im-filters" hidden></div>
-        <div class="lk-tools"><span id="lk-count" aria-live="polite"></span><span id="lk-info" role="status"></span><button data-action="issues" id="lk-issues"></button></div>
+        <div class="lk-tools"><button type="button" data-action="issues" id="lk-issues" aria-controls="lk-results"></button><span id="lk-count" aria-live="polite"></span><span id="lk-info" role="status"></span></div>
         <div id="lk-omitted"></div><div id="lk-scroll" tabindex="0" role="region" aria-label="Seznam odkazů"><div id="lk-results"></div>
         <p class="lk-footnote">Ukázková data. Kontrola simuluje odpovědi pro interní adresy ve zvoleném rozsahu bez připojení k webu. Kotvy se vyhodnocují zvlášť.</p></div>
       </div>
@@ -19754,8 +19791,42 @@ Error generating stack: \`+o.message+\`
   }
   #app #lk-screen :is(.lk-search,#lk-scope){grid-column:auto}
 }
-#app .ov #lk-issues:hover{color:var(--blue);background:#f5f5f5}
-#app .ov #lk-issues[aria-pressed=true]{color:white;background:var(--blue)}
+/* Odkazy – přímý přístup k nálezům v aktuálním rozsahu */
+#app #lk-screen .lk-tools{justify-content:flex-start;gap:14px;margin:8px 0;flex-shrink:0}
+#app #lk-screen #lk-info{border:0;padding:0}
+#app #lk-screen #lk-issues{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:34px;
+ background:white;color:#161617;border:1px solid #cccbd1;border-radius:10px;padding:4px 10px;
+ font:650 13px/1.2 AxInter,sans-serif;white-space:nowrap;cursor:pointer;
+ transition:background .16s,border-color .16s,color .16s,scale .12s
+}
+#app #lk-screen #lk-issues b{background:#cb1535;color:white;display:grid;place-items:center;min-width:21px;height:21px;padding-inline:5px;border-radius:7px;font:700 12px/1 AxInter,sans-serif;font-variant-numeric:tabular-nums}
+#app #lk-screen #lk-issues:is(:hover:enabled,[data-active=true]){background:#6D29D9;border-color:#6D29D9;color:white}
+#app #lk-screen #lk-issues:hover b{background:white;color:#b41431}
+#app #lk-screen #lk-issues[data-active=true]:hover{background:#541ab0}
+#app #lk-screen #lk-issues:active:enabled{scale:.98}
+#app #lk-screen #lk-issues:disabled{border-color:transparent;cursor:default;padding-inline:0;color:#404048}
+#app #lk-screen #lk-issues svg{height:16px;width:16px}
+#app #lk-screen .lk-fault{display:flex;align-items:center;gap:5px;font:650 12.5px/1.35 AxInter,sans-serif;text-align:left;color:#b81431}
+#app #lk-screen .lk-fault.is-warning{color:#934400}
+#app #lk-screen .lk-fault svg{width:15px;height:15px;flex-shrink:0}
+#app #lk-screen .lk-text .lk-fault{margin-top:4px}
+#app #lk-screen .lk-fault+.lk-fault{margin-top:4px}
+#app #lk-screen #lk-results.checked th:nth-child(4){width:clamp(131px,13vw,164px)}
+@media(max-height:570px),(max-width:970px){
+ #app #lk-screen .lk-tools{margin:4px 0 6px;gap:10px}
+ #app #lk-screen #lk-issues{min-height:31px;padding:3px 8px}
+}
+@media(max-height:570px){
+ #app #lk-screen:has(#lk-issues[data-active=true]) #lk-results tr[data-row]{height:50px}
+ #app #lk-screen:has(#lk-issues[data-active=true]) #lk-results .lk-line{padding:4px 0}
+}
+@media(min-width:761px) and (max-width:970px){
+ #app #lk-screen:has(#lk-issues[data-active=true]) #lk-results tr>:nth-child(2){display:none}
+ #app #lk-screen:has(#lk-issues[data-active=true]) #lk-results .lk-line{padding-left:0}
+ #app #lk-screen:has(#lk-issues[data-active=true]) #lk-results th:nth-child(3){width:15%}
+}
+
 #app .ov :is(.og-action,.lk-acts .lk-btn,.lk-search .lk-btn,.picactions button,.bulk button:enabled,.rph button,.rpf a):hover{
   color:var(--violet);background:#f3f3f3
 }
