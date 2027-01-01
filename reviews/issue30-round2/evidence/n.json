@@ -1,0 +1,157 @@
+{
+  "from": "extension-core",
+  "checks": [
+    {
+      "id": "N00",
+      "what": "oprávnění balíčku",
+      "version": "1.3.6-test.1",
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ],
+      "result": "PASS",
+      "ms": 1653
+    },
+    {
+      "id": "N01",
+      "what": "velikosti souborů proti známým bajtům, sdílení, důvody",
+      "summary": {
+        "state": "ready",
+        "measured": 11,
+        "unavailable": 7,
+        "notApplicable": 4,
+        "shown": 15,
+        "shownMeasured": 10,
+        "files": 10,
+        "totalBytes": 67119,
+        "reasons": {
+          "NOT_SELECTED": 3,
+          "NOT_EXPOSED": 2,
+          "LOAD_FAILED": 1,
+          "NOT_A_FILE": 1,
+          "SEVERAL_VERSIONS": 2,
+          "ADDRESS_HIDDEN": 1,
+          "NOT_LOADED": 1
+        }
+      },
+      "compressed": {
+        "id": "file:2",
+        "bytes": 5000,
+        "encodedBytes": 128,
+        "loadedAt": "2027-01-01T16:57:33.491Z",
+        "measuredAt": "2027-01-01T16:57:34.036Z",
+        "method": "resource-timing",
+        "transferredBytes": 428,
+        "type": "image/svg+xml",
+        "usedBy": [
+          "images:3"
+        ]
+      },
+      "cached": {
+        "id": "file:1",
+        "bytes": 12345,
+        "encodedBytes": 12345,
+        "loadedAt": "2027-01-01T16:57:34.809Z",
+        "measuredAt": "2027-01-01T16:57:35.067Z",
+        "method": "resource-timing",
+        "transferredBytes": 0,
+        "type": "image/png",
+        "usedBy": [
+          "images:1",
+          "images:2"
+        ]
+      },
+      "result": "PASS",
+      "ms": 1919
+    },
+    {
+      "id": "N02",
+      "what": "odložený obrázek a změna varianty: přeměří se jen soubor, analýza zůstane aktuální",
+      "result": "PASS",
+      "ms": 1993
+    },
+    {
+      "id": "N03",
+      "what": "jiná hustota obrazovky vybere jiný soubor",
+      "result": "PASS",
+      "ms": 1218
+    },
+    {
+      "id": "N04",
+      "what": "hlavičky: bez dotazu nezjištěné, po dotazu zákaz, dotaz je bez cookies",
+      "result": "PASS",
+      "ms": 1500
+    },
+    {
+      "id": "N05",
+      "what": "změna canonical, robots a viewportu skriptem výsledek označí",
+      "result": "PASS",
+      "ms": 1892
+    },
+    {
+      "id": "N09",
+      "what": "změna deklarace hned po obnovení: výsledek přestane být aktuální okamžitě, styl ani stylopis ho neruší",
+      "times": {
+        "canonical, nový prvek": 16,
+        "canonical, adresa": 2,
+        "robots": 2,
+        "viewport": 2
+      },
+      "result": "PASS",
+      "ms": 4928
+    },
+    {
+      "id": "N10",
+      "what": "termín unavailable_after uplyne při otevřeném panelu, ve stránce i v hlavičce (#23)",
+      "lateMs": {
+        "stránka": 0,
+        "hlavička": 0
+      },
+      "result": "PASS",
+      "ms": 11885
+    },
+    {
+      "id": "N11",
+      "what": "neexistující datum v robots nedá zelenou, ve stránce ani v hlavičce (#25)",
+      "result": "PASS",
+      "ms": 1193
+    },
+    {
+      "id": "N06",
+      "what": "dvě karty se stejnou adresou a různým obsahem",
+      "result": "PASS",
+      "ms": 872
+    },
+    {
+      "id": "N07",
+      "what": "rychlé obnovy: velikosti i hlavičky patří poslední analýze",
+      "result": "PASS",
+      "ms": 2007
+    },
+    {
+      "id": "N08",
+      "what": "standardní balíček: snímky nedostupné s důvodem, zbytek funguje",
+      "result": "PASS",
+      "ms": 1049
+    }
+  ],
+  "files": {
+    "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
+    "collect.js": "7151393c488941e579c9d63a2869442fb7f7c4253223a81600d74be44288cefc",
+    "index.html": "11d8b71e8229cb16f2dc77626dfdefc3a18662006c7b86d96ca6c99026b8448a",
+    "inspector.js": "cb121d04022a08dc03a8b2dbe52c9e5bc4d93e64b62ecf1eea74bf87e3678bdd",
+    "manifest.json": "a7ace67c5dd61ce9bb8d36b1733989f30b65d1a2c24a6c46e094b2946bd01105",
+    "signals.js": "edf8af2f8ce45ec5b574026afa524784ce2f86562dd685b174e8c11f3d55ed0e",
+    "ui.js": "02a276de473cee9a2b98ce66911a565a94ee875a770a02874b1ce33c38e10c2b",
+    "watch.js": "5a07e26197f9d4c658515b8a1f818f7ceb69f62e9c31025db3e166acd57081ae",
+    "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
+  },
+  "environment": {
+    "distribution": "Google Chrome 159.0.8154.112",
+    "version": "159.0.8154.112",
+    "headless": false,
+    "system": "linux x64",
+    "node": "v24.22.3"
+  },
+  "code": 0
+}

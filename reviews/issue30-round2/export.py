@@ -39,3 +39,32 @@ for case in ['split','early','dates','viewport','counters','contract','more-priv
 for case in ['novel','explain','prices25','oneplay','history/prices-new','history/prices-matrix','history/prices-extra']:
     f=case+'.json'
     save(Path(f).name,read(f),True)
+phase=json.loads((d/'log/phase.log').read_text().splitlines()[-1])
+assert phase['sha256']==pkg['sha256']
+save('phase.json',phase)
+def trials(names,filename):
+    runs=[]
+    for name in names:
+        event=read('repeat/'+name+'.json')
+        assert event.pop('from').endswith('/'+pkg['archive']) and event.pop('files')==pkg['files']
+        assert event.pop('sha256')==pkg['sha256']
+        event['name']=name
+        event['exit']=int((d/'log'/(name+'.rc')).read_text())
+        runs.append(event)
+    save(filename,dict(sha256=pkg['sha256'],runs=runs))
+trials(['trial-'+str(i) for i in range(1,11)],'repeat.json')
+for suite in ['k','n']:
+    f=suite+'.json'
+    row=read(f)
+    row['from']=Path(row['from']).name
+    row.get('environment',{}).pop('path',None)
+    save(f,row)
+log=(d/'log/ui.log').read_text()
+ui=[x.replace(str(d),'…') for x in log.splitlines() if re.search(r'^(ok\s+U|FAIL U|\s+U\d+ první klik|[0-9]+/30)',x)]
+assert len([x for x in ui if x.startswith(('ok','FAIL'))])==30
+save('rebuilt-ui.json',ui)
+if '--part' in sys.argv:
+    sys.exit(0)
+trials(['alone-'+str(i) for i in range(1,6)],'isolated.json')
+save('quiet.json',read('quiet.json'))
+print('Export verified')

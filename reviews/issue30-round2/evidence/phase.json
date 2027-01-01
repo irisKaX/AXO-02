@@ -1,0 +1,403 @@
+{
+  "from": "AXO-1.5.1-test.1.zip",
+  "sha256": "7962d6875dd087e7b29fd143e463e43f02552396a286678e61509343c24eb981",
+  "version": "1.5.1-test.1",
+  "review": "016a732823bb37d891da1cc08bb782844b8137c8",
+  "exits": {
+    "dates": 0,
+    "privacy": 0,
+    "split": 0,
+    "matrix": 0,
+    "more-privacy": 0,
+    "u11": 0,
+    "editor": 0,
+    "background": 0,
+    "return": 1
+  },
+  "matrix": {
+    "all": 152,
+    "right": 152,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "lost": 0,
+    "extraPrices": 0,
+    "limits": {
+      "all": 24,
+      "right": 24,
+      "open": 20
+    },
+    "bad": 0
+  },
+  "split": {
+    "all": 32,
+    "right": 32,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "lost": 0,
+    "extraPrices": 0,
+    "bad": 0
+  },
+  "privacy": {
+    "leaks": [
+      [
+        "idle",
+        []
+      ],
+      [
+        "scanned",
+        []
+      ],
+      [
+        "choices",
+        []
+      ],
+      [
+        "overview",
+        []
+      ],
+      [
+        "manual",
+        []
+      ],
+      [
+        "closed",
+        []
+      ]
+    ],
+    "console": 0
+  },
+  "return": [
+    {
+      "mode": "click",
+      "sourceBusy": [
+        15,
+        1277
+      ],
+      "staleSamples": [],
+      "after": "old"
+    },
+    {
+      "mode": "click-repeat",
+      "sourceBusy": [
+        1,
+        1272
+      ],
+      "staleSamples": [],
+      "after": "old"
+    },
+    {
+      "mode": "return",
+      "sourceBusy": [
+        1,
+        1258
+      ],
+      "staleSamples": [
+        95,
+        494,
+        604,
+        626,
+        647,
+        696,
+        709,
+        725,
+        747,
+        820,
+        891,
+        933,
+        940,
+        950,
+        995,
+        1005,
+        1019,
+        1030,
+        1053,
+        1091,
+        1108,
+        1125,
+        1139,
+        1175,
+        1203,
+        1218,
+        1232,
+        1251
+      ],
+      "after": "old"
+    },
+    {
+      "mode": "return-same",
+      "sourceBusy": [
+        3,
+        1254
+      ],
+      "staleSamples": [
+        393,
+        395,
+        414,
+        463,
+        495,
+        505,
+        535,
+        592,
+        600,
+        626,
+        638,
+        657,
+        664,
+        704,
+        704,
+        719,
+        732,
+        748,
+        762,
+        792,
+        801,
+        814,
+        830,
+        847,
+        892,
+        900,
+        924,
+        929,
+        950,
+        962,
+        997,
+        1015,
+        1039,
+        1047,
+        1065,
+        1102,
+        1106,
+        1124,
+        1136,
+        1148,
+        1164,
+        1206,
+        1214,
+        1233,
+        1248
+      ],
+      "after": "ready"
+    },
+    {
+      "mode": "timeout",
+      "sourceBusy": [
+        5,
+        3605
+      ],
+      "staleSamples": [],
+      "after": "old"
+    }
+  ],
+  "background": [
+    {
+      "mode": "return-short",
+      "staleSamples": [],
+      "samples": 104,
+      "after": [
+        "visible",
+        "old"
+      ]
+    },
+    {
+      "mode": "return-long",
+      "staleSamples": [],
+      "samples": 106,
+      "after": [
+        "visible",
+        "old"
+      ]
+    },
+    {
+      "mode": "return-control",
+      "staleSamples": [
+        1571,
+        1581,
+        1585,
+        1591,
+        1606,
+        1634,
+        1648,
+        1690,
+        1694,
+        1709,
+        1745,
+        1756,
+        1773,
+        1789,
+        1809,
+        1834,
+        1841,
+        1857,
+        1875,
+        1894,
+        1906,
+        1932,
+        1944,
+        1956,
+        1973,
+        1994,
+        2006,
+        2037,
+        2039,
+        2056,
+        2077,
+        2089,
+        2107,
+        2134,
+        2147,
+        2156,
+        2173,
+        2190,
+        2207,
+        2239,
+        2240,
+        2258,
+        2275,
+        2292,
+        2307,
+        2335,
+        2341,
+        2358,
+        2373,
+        2395,
+        2406,
+        2441,
+        2457,
+        2476,
+        2494,
+        2506,
+        2534,
+        2540,
+        2557,
+        2574,
+        2592,
+        2610,
+        2632,
+        2643,
+        2657,
+        2673,
+        2689
+      ],
+      "samples": 140,
+      "after": [
+        "visible",
+        "ready"
+      ]
+    },
+    {
+      "mode": "api-same",
+      "elapsed": 784,
+      "reply": [
+        "done",
+        "current",
+        null
+      ]
+    },
+    {
+      "mode": "api-change",
+      "elapsed": 967,
+      "reply": [
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED"
+      ]
+    },
+    {
+      "mode": "api-timeout",
+      "elapsed": 2961,
+      "reply": [
+        "done",
+        "unconfirmed",
+        "SOURCE_NOT_RESPONDING"
+      ]
+    }
+  ],
+  "editor": [
+    {
+      "id": "seven",
+      "tabToScan": 19,
+      "tabToShow": 0,
+      "folds": [
+        "533 Kč / měsíc · Bez závěru",
+        "544 Kč / měsíc · Bez závěru",
+        "555 Kč / měsíc · Bez závěru",
+        "566 Kč / měsíc · Bez závěru",
+        "577 Kč / měsíc · Bez závěru",
+        "588 Kč / měsíc · Bez závěru",
+        "599 Kč / měsíc · Bez závěru"
+      ]
+    },
+    {
+      "id": "coupon-swapnum",
+      "q": 583,
+      "source": "structured",
+      "folds": [
+        "583 Kč / měsíc · Bez závěru"
+      ]
+    },
+    {
+      "id": "coupon-swapnum",
+      "q": 617,
+      "source": "faq",
+      "folds": [
+        "583 Kč / měsíc · Bez závěru"
+      ]
+    },
+    {
+      "id": "coupon-punct",
+      "q": 583,
+      "source": "faq",
+      "folds": [
+        "583 Kč / měsíc · Bez závěru"
+      ]
+    },
+    {
+      "id": "coupon-punct",
+      "q": 617,
+      "source": "structured",
+      "folds": [
+        "583 Kč / měsíc · Bez závěru"
+      ]
+    },
+    {
+      "id": "label-two",
+      "q": 583,
+      "source": "faq",
+      "folds": [
+        "583 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ]
+    },
+    {
+      "id": "label-two",
+      "q": 617,
+      "source": "structured",
+      "folds": [
+        "583 Kč / měsíc · Možný rozpor"
+      ]
+    },
+    {
+      "id": "two",
+      "q": 583,
+      "source": "faq",
+      "folds": [
+        "583 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ]
+    },
+    {
+      "id": "two",
+      "q": 617,
+      "source": "structured",
+      "folds": [
+        "583 Kč / měsíc · Možný rozpor"
+      ]
+    },
+    {
+      "id": "threshold",
+      "q": 583,
+      "source": "structured",
+      "folds": [
+        "583 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ]
+    }
+  ]
+}
