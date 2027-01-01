@@ -22,7 +22,7 @@ k=b
 cd "$D/b"
 urls=(https://www.o2.cz/osobni/oneplay https://www.o2.cz/osobni/oneplay/smart-tv https://www.o2.cz/osobni/volani/mobilni-tarify)
 # The manual measurement compares a second state subscription with the actual DOM.
-node "$R/field.mjs" "$D" "$k" "$OUT/field-$k.json" >"$D/field.log" 2>&1 || echo "field interrupted"
+node "$D/prior/field.mjs" "$D" "$k" "$OUT/field-$k.json" >"$D/field.log" 2>&1 || echo "field interrupted"
 rc=0
 node tests/native/core.mjs --from "$zip" --only K90 --out "$D/k.json" "${urls[@]}" >"$D/k.log" 2>&1 || rc=$?
 echo "K90 exit $rc"
