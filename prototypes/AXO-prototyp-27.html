@@ -3352,27 +3352,27 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi5 .h56-map div[aria-current]{background:#0050ff;color:white;font-weight:650}
 #app .pi5 .h56-map div[aria-current] b{background:white;color:#0050ff}
 #app .pi5 .h56-map small{font-size:12px;font-variant-numeric:tabular-nums}
-#app .pi5 .h56-show{display:flex;align-items:center;gap:7px;color:#6d29d9;font:700 14px AxInter,sans-serif;background:transparent;border:0;padding:9px 0;margin-top:12px}
-#app .pi5 .h56-show:hover{color:#4b13bf;text-decoration:underline}
-#app .pi5 .h56-show svg{width:18px;height:18px}
+#app :is(.pi5,.pi6) .h56-show{display:flex;align-items:center;gap:7px;color:#6d29d9;font:700 14px AxInter,sans-serif;background:transparent;border:0;padding:9px 0;margin-top:12px}
+#app :is(.pi5,.pi6) .h56-show:hover{color:#4b13bf;text-decoration:underline}
+#app :is(.pi5,.pi6) .h56-show svg{width:18px;height:18px}
 #app .pi5 .h56-foot{padding:14px var(--pad);border-top:1px solid var(--edge)}
 #app .pi5 .h56-foot button{display:block;width:100%;min-height:44px;background:#6d29d9;color:white;border:0;border-radius:12px;font:700 15px AxInter,sans-serif;transition:background .15s,scale .1s}
 #app .pi5 .h56-foot button:enabled:hover{background:var(--ax-hover)}
 #app .pi5 .h56-foot button:enabled:active{scale:.98}
 #app .pi5 .h56-foot button:disabled{background:#eeeef0;color:#62626c}
-#app .pi5 :is(.h56-foot button,.h56-show):focus-visible{outline:2px solid #6d29d9;outline-offset:3px}
+#app :is(.pi5,.pi6) :is(.h56-foot button,.h56-show):focus-visible{outline:2px solid #6d29d9;outline-offset:3px}
 #app .pi5 .ht-code{position:relative;z-index:1;margin:4px 8px 10px 47px;animation:ax-in .16s ease-out}
 #app .pi5 #ht-dialog .ht-code{margin:4px 0 0}
-#app .pi5 .ht-code .ht-code-top{background:#28282f;font:500 13px AxInter,sans-serif;color:#c9c9d2;gap:7px;padding:6px 9px 6px 16px}
-#app .pi5 .ht-code .ht-code-top b{color:#fff;margin-right:8px}
-#app .pi5 .ht-code .ht-code-top [data-ax]{--ax-box:32px;--ax-glyph:17px;--ax-round:8px;--ax-idle:white;margin-left:0}
-#app .pi5 .ht-code .ht-code-top [data-do=copy-code]{margin-left:auto}
-#app .pi5 .ht-code pre{background:#1b1b20!important;color:#aaaab5}
-#app .pi5 .ht-code .tn{color:#79c5ff}
-#app .pi5 .ht-code .attr{color:#ffc18c}
+#app :is(.pi5,.pi6) .ht-code .ht-code-top{background:#28282f;font:500 13px AxInter,sans-serif;color:#c9c9d2;gap:7px;padding:6px 9px 6px 16px}
+#app :is(.pi5,.pi6) .ht-code .ht-code-top b{color:#fff;margin-right:8px}
+#app :is(.pi5,.pi6) .ht-code .ht-code-top [data-ax]{--ax-box:32px;--ax-glyph:17px;--ax-round:8px;--ax-idle:white;margin-left:0}
+#app :is(.pi5,.pi6) .ht-code .ht-code-top :is([data-do=copy-code],[data-action=code]){margin-left:auto}
+#app :is(.pi5,.pi6) .ht-code pre{background:#1b1b20!important;color:#aaaab5}
+#app :is(.pi5,.pi6) .ht-code .tn{color:#79c5ff}
+#app :is(.pi5,.pi6) .ht-code .attr{color:#ffc18c}
 #app .pi5 .ht-node[aria-selected=true]>.ht-row .lk-acts button{--ax-hot:#00008c}
 #app .pi5 .hf-entry:focus-within{box-shadow:inset 3px 0 #0050ff}
-@media(prefers-reduced-motion:reduce){#app .pi5 :is(#ht-dialog[open],.h56-inner,.ht-code){animation:none!important}}
+@media(prefers-reduced-motion:reduce){#app .pi5 :is(#ht-dialog[open],.h56-inner,.ht-code),#app #lk-screen.pi6 :is(#lk-grid,.six-detail) .ht-code{animation:none!important}}
 </style>
 <style id="pi55">
 /* PI5.5 • Katalog 43, 44 a 67 */
@@ -3589,8 +3589,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi6 .six-map small{margin-left:auto}
 #app .pi6 .six-map div[aria-current=true]{background:#0050ff;color:white;font-weight:650}
 #app .pi6 .six-map svg{flex:none;width:18px;height:18px}
-#app .pi6 .ht-code .ht-code-top [data-ax]{margin-left:0;--ax-idle:white;--ax-box:32px}
-#app .pi6 .ht-code .ht-code-top b{margin-right:auto}
+#app .pi6 .ht-code .br{color:inherit}
+#app .pi6 .six-detail .ht-code{margin:4px 0 0;animation:ax-in .16s ease-out}
 #app .pi6 #lk-grid tr.six-arrive{box-shadow:inset 4px 0 #0050ff;background:#f5f5f6}
 @layer axoIcons{#app #lk-screen.pi6 #lk-check-menu[data-ax]{background:#6d29d9!important;color:white!important;height:44px!important;width:33px!important;border-left:1px solid #ffffff60!important;border-radius:0 12px 12px 0!important}
 #app #lk-screen.pi6 #lk-check-menu[data-ax]:enabled:hover{background:#4b13bf!important}}
@@ -7235,7 +7235,7 @@ const makeLinks = saved => {
   let deck6=[],from6=null,returnId6=null;
   const visits6=[];
   function sourceBox6(r){
-   return \`<div class="ht-code"><div class="ht-code-top"><b>HTML</b>\${tool6('code','Kopírovat HTML','copy')}\${tool6('hide-source','Skrýt HTML','x')}</div><pre><code>\${colorHTML(r)}</code></pre></div>\`;
+   return \`<div class="ht-code"><div class="ht-code-top"><b>HTML</b><span>Řádek \${r.id+1}</span>\${tool6('code','Kopírovat HTML','copy')}\${tool6('hide-source','Skrýt HTML','x')}</div><pre><code>\${colorHTML(r)}</code></pre></div>\`;
   }
   function open6(view,id,deck=view6){
    visits6.length=0;from6=document.activeElement;returnId6=null;
@@ -7278,7 +7278,8 @@ const makeLinks = saved => {
     \${descriptions([['Typ cíle',r.type],['Umístění',r.area],['Viditelnost',r.visible],['Otevření',openMode(r)]])}
     \${r.href&&combo.length>1?\`<details><summary>Výskyty adresy (\${combo.length})</summary>\${combo.map(x=>\`<button class="six-same" data-action="same" data-pick="\${x.id}" \${r===x?'disabled':''}><b>\${escape(x.name)}</b><small>\${x.area}, \${x.visible.toLowerCase()}</small></button>\`).join('')}</details>\`:''}
     \${technical.length?\`<details><summary>SEO a přístupnost</summary>\${descriptions(technical)}</details>\`:''}
-    <details class="six-html"><summary>HTML</summary>\${sourceBox6(r)}</details>\`;
+    <button type="button" class="h56-show" data-action="detail-html" aria-controls="lk-detail-html" aria-expanded="false">\${icon('code')}<span>Zobrazit HTML</span></button>
+    <div id="lk-detail-html" hidden>\${sourceBox6(r)}</div>\`;
   }
   function paint6(){
    const d=find('drawer'),r=rows[selection],i=deck6.indexOf(r);
@@ -7309,13 +7310,20 @@ const makeLinks = saved => {
    from6=null;returnId6=null;deck6=[];find('drawer').innerHTML='';
   }
   function detailAction6(b,cmd){
-   if(cmd==='hide-source'){
-    const details=b.closest('details');
-    if(details){details.open=false;details.querySelector('summary').focus()}
-    else b.closest('tr').previousElementSibling.querySelector('[data-action=source]').click();
+   if(!b.closest('#lk-drawer')){
+    if(cmd!=='hide-source')return false;
+    b.closest('tr').previousElementSibling.querySelector('[data-action=source]').click();
     return true;
    }
-   if(!b.closest('#lk-drawer'))return false;
+   if(cmd==='detail-html'||cmd==='hide-source'){
+    const body=b.closest('.six-detail'),toggle=body.querySelector('[data-action=detail-html]');
+    const pane=body.querySelector('#lk-detail-html'),show=cmd==='detail-html'&&pane.hidden;
+    pane.hidden=!show;
+    toggle.setAttribute('aria-expanded',String(show));
+    toggle.querySelector('span').textContent=show?'Skrýt HTML':'Zobrazit HTML';
+    if(show)body.scrollTop=body.scrollHeight;else toggle.focus();
+    return true;
+   }
    if(cmd==='reveal'){returnId6=selection;find('drawer').close();return true}
    if(cmd==='test-one'){verify6([rows[selection]]);paint6();return true}
    if(cmd==='earlier'||cmd==='later')selection=deck6[deck6.indexOf(rows[selection])+(cmd==='earlier'?-1:1)].id;
