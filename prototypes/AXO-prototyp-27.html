@@ -3142,6 +3142,62 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 .m4-result .m4-source small{overflow-wrap:anywhere}
 #app .pi4 .m4-grid .m4-field .m4-value textarea{min-width:0}
 </style>
+<style id="pi53">
+/* PI5.3 • Strom a volba hloubky */
+#app .pi5 .ht-summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 0;color:#585568;flex:none}
+#app .pi5 #ht-total{margin-right:auto;line-height:1.35;font-variant-numeric:tabular-nums}
+#app .pi5 #ht-depth{display:flex;align-items:center;gap:10px;font-weight:550;flex:none}
+#app .pi5 #ht-depth .ht-toggle{min-height:35px;padding:3px;gap:2px;flex:none;border-radius:10px}
+#app .pi5 #ht-depth button{min-height:28px;padding:0 12px;font-size:13px;border-radius:7px;flex:none}
+#app .pi5 #ht-fold{--ax-box:34px;width:34px;flex-basis:34px;min-height:34px}
+
+#app .pi5 .ht-summary [hidden]{display:none!important}
+#app .pi5 #ht-list{--step:clamp(21px,2.7cqw,30px);--axis:50px;--wire:#d3d2db;overflow-anchor:none;padding-block:4px;scroll-padding-block:3px}
+#app .pi5 .ht-node{position:relative;outline:none}
+#app .pi5 .ht-node>.ht-row{position:relative;gap:7px;min-height:clamp(40px,7.3vh,50px);padding:2px 6px;border:0;border-radius:9px;cursor:pointer;color:var(--ink)}
+#app .pi5 .ht-node .ht-index{width:24px;text-align:center;font:500 12px/1.3 AxInter,sans-serif;font-variant-numeric:tabular-nums}
+#app .pi5 .ht-node .ht-name{padding:5px 0 5px calc(var(--depth)*var(--step));gap:8px;color:inherit;font:450 clamp(14px,1.52cqw,16px)/1.35 AxInter,sans-serif;letter-spacing:-.014em}
+#app .pi5 .ht-node .ht-title{min-width:0}
+#app .pi5 .ht-node :is(.ht-l1,.ht-l2) .ht-title{font-weight:700;letter-spacing:-.022em}
+#app .pi5 .ht-node .ht-l1 .ht-title{font-size:1.08em}
+#app .pi5 .ht-node .ht-pill{padding:4px 7px;font:700 12px/1.15 AxInter,sans-serif;border-radius:7px}
+#app .pi5 .ht-node .ht-elbow{width:26px;height:26px;border-radius:7px;color:#585568}
+#app .pi5 .ht-node .ht-elbow svg{width:17px;height:17px;stroke-width:2.2;transition:transform .2s var(--ax-ease)}
+#app .pi5 .ht-node[aria-expanded=true]>.ht-row .ht-elbow svg{transform:rotate(90deg)}
+#app .pi5 .ht-node .ht-count{background:#f0f0f3;border-radius:7px;min-width:24px;padding:3px 6px;font:650 12px/1.25 AxInter,sans-serif;color:#585568;flex:none;text-align:center;font-variant-numeric:tabular-nums}
+#app .pi5 .ht-node .ht-row [data-branch]:hover{color:white;background:#6d29d9}
+#app .pi5 .ht-node .ht-length{font:450 12px/1.3 AxInter,sans-serif;font-variant-numeric:tabular-nums;margin-right:8px}
+#app .pi5 .ht-area{font:500 12px AxInter,sans-serif;color:#585568}
+#app .pi5 .ht-node .ht-eye svg{width:16px;height:16px}
+#app .pi5 .ht-node .lk-acts{--ax-box:32px;gap:2px}
+#app .pi5 .ht-node .lk-acts button{--ax-box:32px;--ax-round:8px}
+#app .pi5 .ht-node[aria-selected=true]>.ht-row{background:#0050ff;color:white}
+#app .pi5 .ht-node[aria-selected=true]>.ht-row :is(.ht-title,.ht-index,.ht-length,.ht-area,.ht-elbow,.ht-eye){color:white}
+#app .pi5 .ht-node[aria-selected=true]>.ht-row :is(.ht-pill,.ht-count:not(:hover)){color:#0050ff;background:white;border-color:white}
+#app .pi5 .ht-node[aria-selected=true]>.ht-row .lk-acts button{--ax-idle:white}
+#app .pi5 .ht-node:focus-visible>.ht-row{box-shadow:inset 0 0 0 2px #6d29d9,inset 0 0 0 4px white}
+#app .pi5 .ht-folding{display:grid;grid-template-rows:1fr;transition:grid-template-rows .21s var(--ax-ease),opacity .16s,visibility 0s}
+#app .pi5 .ht-folding[inert]{grid-template-rows:0fr;opacity:0;visibility:hidden;transition-delay:0s,0s,.21s}
+#app .pi5 .ht-folding>[role=group]{min-height:0;overflow:clip}
+#app .pi5 [role=group]>.ht-node{--stem:calc(var(--axis) + (var(--depth) - 1)*var(--step))}
+#app .pi5 [role=group]>.ht-node>.ht-row:before,#app .pi5 [role=group]>.ht-node:not(:last-child):after{content:'';position:absolute;pointer-events:none;left:var(--stem);border-left:1px solid var(--wire)}
+#app .pi5 [role=group]>.ht-node>.ht-row:before{top:0;height:50%;width:calc(var(--step) - 12px);border-bottom:1px solid var(--wire);border-bottom-left-radius:7px}
+#app .pi5 [role=group]>.ht-node:not(:last-child):after{top:0;bottom:0}
+#app .pi5 .ht-node[aria-expanded=true]>.ht-row:after{content:'';position:absolute;pointer-events:none;left:calc(var(--axis) + var(--depth)*var(--step));top:calc(50% + 13px);bottom:0;border-left:1px solid var(--wire)}
+#app .pi5 .ht-node[aria-selected=true]>.ht-row{--wire:white}
+#app .pi5 .ht-instant .ht-folding,html[data-static] #app .pi5 :is(.ht-folding,.ht-elbow svg){transition:none}
+@container(max-width:760px){
+ #app .pi5 #ht-depth button{padding-inline:7px}
+ #app .pi5 .ht-node .ht-length{display:none}
+}
+@container(max-width:630px){
+ #app .pi5 #ht-depth>span{display:none}
+ #app .pi5 .ht-summary{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+ #app .pi5 :is(.ht-folding,.ht-elbow svg){transition:none!important}
+}
+</style>
 <style id="pi51">
 /* PI5.1–2 • Aktuální analýza. Katalog 44 a 45. */
 #app .layout.ov.pi5>.ovmain{container-type:inline-size;--sub4:#585568;--p5-space:clamp(10px,1.9vh,18px)}
@@ -21921,6 +21977,172 @@ function piHeadingSummary(app,rows,hiddenIcon,glyph,copy,details){
   });
  };
 }
+// PI5.3 • Katalog 42. Sbalení mění viditelnost větve, nevytváří znovu řádky.
+function piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act,get}){
+ const bar=get('depth'),total=get('total'),toggle=get('fold');
+ const levels=[...bar.querySelectorAll('button[data-depth]')];
+ const nodes=new Map();
+ let selected=null,depth=2,manual=new Map(),subject='',amount=0,typed='',last=0;
+ const visible=()=>[...nodes.values()].filter(n=>!n.el.closest('[inert]'));
+ let filteredView=false;
+ const controls=(n,on)=>{
+  n.el.tabIndex=on?0:-1;
+  n.row.querySelectorAll('button').forEach(b=>b.tabIndex=on?0:-1);
+  n.row.nextElementSibling.querySelectorAll('button').forEach(b=>b.tabIndex=on?0:-1);
+ };
+ function pick(n,focus=true){
+  if(!n)return;
+  if(selected&&n!==selected){
+   selected.el.setAttribute('aria-selected','false');
+   controls(selected,false);
+  }
+  selected=n;
+  n.el.setAttribute('aria-selected','true');
+  controls(n,true);
+  if(focus){
+   n.el.focus({preventScroll:true});
+   const box=list.getBoundingClientRect(),row=n.row.getBoundingClientRect();
+   if(row.top<box.top)list.scrollTop+=row.top-box.top;
+   else if(row.bottom>box.bottom)list.scrollTop+=row.bottom-box.bottom;
+  }
+ }
+ function open(n,value){
+  if(!n.kids||n.open===value)return;
+  n.open=value;
+  n.el.setAttribute('aria-expanded',String(value));
+  n.kids.inert=!value;
+  n.row.querySelector('.ht-elbow').dataset.axTip=value?'Sbalit větev':'Rozbalit větev';
+  if(!value&&selected&&n.kids.contains(selected.el))pick(n,false);
+ }
+ function sync(){
+  const branches=[...nodes.values()].filter(n=>n.kids);
+
+  const preset=d=>branches.every(n=>n.open===(d===0||n.r.level<d));
+  const active=preset(depth)?depth:[2,3,4,0].find(preset);
+  levels.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.depth===active)));
+  toggle.disabled=!branches.some(n=>n.r.level>=2);
+  const collapse=branches.some(n=>n.r.level>=2&&n.open&&!n.el.closest('[inert]'));
+  const label=collapse?'Sbalit na H2':'Rozbalit vše';
+  toggle.setAttribute('aria-label',label);
+  toggle.dataset.axTip=label;
+  toggle.dataset.collapse=String(collapse);
+  toggle.querySelector('path').setAttribute('d',collapse?'M7 4l5 5 5-5M7 20l5-5 5 5':'M7 9l5-5 5 5M7 15l5 5 5-5');
+  const count=visible().length;
+  total.textContent=(count===amount?hvPlural(count,'nadpis','nadpisy','nadpisů'):'Zobrazeno '+count+' z '+amount+' nadpisů')+' '+subject;
+ }
+ function change(n,value){
+  if(!n?.kids)return;
+  if(!filteredView)manual.set(n.r.id,value);
+  open(n,value);
+  sync();
+ }
+ function setDepth(d){
+  depth=d;
+  manual.clear();
+  // Zachovat první viditelný nadpis nebo jeho nejbližšího viditelného rodiče.
+  const top=list.getBoundingClientRect().top,scrolled=list.scrollTop>1;
+  let anchor=scrolled&&visible().find(n=>n.row.getBoundingClientRect().bottom>top+1);
+  const before=anchor?anchor.row.getBoundingClientRect().top-top:0;
+  if(scrolled)list.classList.add('ht-instant');
+  nodes.forEach(n=>open(n,!d||n.r.level<d));
+  sync();
+  if(scrolled){
+   while(anchor?.el.closest('[inert]'))anchor=anchor.parent;
+   if(anchor)list.scrollTop+=anchor.row.getBoundingClientRect().top-top-before;
+   list.classList.remove('ht-instant');
+  }
+ }
+ bar.onclick=e=>{
+  const b=e.target.closest('button[data-depth]');
+  if(b)setDepth(+b.dataset.depth);
+ };
+ toggle.onclick=()=>setDepth(toggle.dataset.collapse==='true'?2:0);
+ function render(items,all,scope,filtering){
+  filteredView=filtering;
+  amount=all.length;
+  subject=scope?'na celé stránce':'v hlavním obsahu';
+  nodes.clear();selected=null;
+  const roots=[];
+  for(const r of items){
+   const parent=r.parents.map(p=>nodes.get(p.id)).filter(Boolean).at(-1);
+   const n={r,parent,children:[],size:0};
+   nodes.set(r.id,n);
+   (parent?parent.children:roots).push(n);
+   for(let p=parent;p;p=p.parent)p.size++;
+  }
+  const build=(n,i)=>{
+   const {r,size,children}=n;
+   n.open=!!size&&(filtering||(manual.get(r.id)??(!depth||r.level<depth)));
+   const title='H'+r.level+' '+r.text;
+   const note=hvPlural(size,'vnořený nadpis','vnořené nadpisy','vnořených nadpisů');
+   const accessible=title+(r.hidden?', skrytý':'')+(size?', '+note:'')+(r.area==='Hlavní obsah'?'':', '+r.area);
+   return \`<div class="ht-node" role="treeitem" tabindex="-1" aria-selected="false" aria-label="\${esc(accessible)}" \${size?'aria-expanded="'+n.open+'"':''} style="--depth:\${i}">
+    <div class="ht-row ht-l\${r.level}\${r.hidden?' ht-hidden':''}" data-id="\${r.id}">
+     <span class="ht-index">\${num(r)}</span>
+     <span class="ht-name">
+      <span class="ht-elbow" \${size?'data-branch data-ax-tip="'+(n.open?'Sbalit':'Rozbalit')+' větev"':''}>\${size?icon('chevron-right'):''}</span>
+      <span class="ht-pill">H\${r.level}</span><span class="ht-title">\${esc(r.text)}</span>
+      \${size?\`<span class="ht-count" data-branch data-ax-tip="\${note}">\${size}</span>\`:''}
+      \${r.hidden?'<span class="ht-eye" data-ax-tip="Skrytý nadpis">'+hiddenIcon+'</span>':''}
+      \${r.area!=='Hlavní obsah'&&r.level===2?'<small class="ht-area">'+esc(r.area)+'</small>':''}
+     </span>
+     <span class="ht-length">\${Array.from(r.text).length} zn.</span>
+     <div class="lk-acts">\${act(r,'locate','Umístění na stránce','locate-fixed')}\${act(r,'copy','Kopírovat nadpis','copy')}\${act(r,'html','Zobrazit HTML','code')}</div>
+    </div>
+    <div class="ht-code" id="ht-src-\${r.id}" hidden></div>
+    \${size?\`<div class="ht-folding" \${n.open?'':'inert'}><div role="group">\${children.map(child=>build(child,i+1)).join('')}</div></div>\`:''}
+   </div>\`;
+  };
+  list.innerHTML=items.length?'<div role="tree" aria-label="Struktura nadpisů">'+roots.map(n=>build(n,0)).join('')+'</div>':'<div class="lk-empty">Žádný nadpis neodpovídá filtrům.</div>';
+  list.removeAttribute('tabindex');
+  list.querySelectorAll('.ht-row').forEach(row=>{
+   const n=nodes.get(+row.dataset.id);
+   n.row=row;n.el=row.parentElement;n.kids=n.el.querySelector(':scope > .ht-folding');
+   controls(n,n===roots[0]);
+  });
+  const flat=filtering||!items.length;
+  bar.hidden=flat;
+  toggle.hidden=flat;
+  if(flat)total.textContent='Zobrazeno '+items.length+' z '+amount+' nadpisů '+subject;
+  else sync();
+  list.scrollTop=0;
+ }
+ function click(e){
+  const row=e.target.closest('.ht-row');
+  if(!row)return;
+  const n=nodes.get(+row.dataset.id);
+  if(e.target.closest('button')){pick(n,false);return}
+  pick(n);
+  if(e.target.closest('[data-branch]')?e.detail<=1:e.detail===2)change(n,!n.open);
+ }
+ function keys(e){
+  if(!e.target.matches('[role=treeitem]')||e.ctrlKey||e.altKey||e.metaKey)return;
+  const n=nodes.get(+e.target.firstElementChild.dataset.id),k=e.key;
+  const seq=visible(),i=seq.indexOf(n);
+  let move;
+  if(k==='ArrowDown')move=seq[i+1];
+  else if(k==='ArrowUp')move=seq[i-1];
+  else if(k==='Home')move=seq[0];
+  else if(k==='End')move=seq.at(-1);
+  else if(k==='ArrowRight'){
+   if(n.open)move=n.children[0];else change(n,true);
+  }else if(k==='ArrowLeft'){
+   if(n.open)change(n,false);else move=n.parent;
+  }else if(k==='Enter'||k===' '){
+   if(n.kids)change(n,!n.open);else pick(n);
+  }else if(k==='*'){
+   seq.filter(x=>x.parent===n.parent&&x.kids).forEach(x=>{if(!filteredView)manual.set(x.r.id,true);open(x,true)});
+   sync();move=n;
+  }else if(k.length===1){
+   const now=performance.now();
+   typed=now-last>650?fold(k):typed+fold(k);last=now;
+   move=[...seq.slice(i+(typed.length===1?1:0)),...seq.slice(0,i+1)].find(x=>fold(x.r.text).startsWith(typed));
+  }else return;
+  e.preventDefault();
+  pick(move);
+ }
+ return {render,click,keys};
+}
 function headingPreview(saved){
  const app=saved?saved.host:piApp,section='Nadpisy';
  if(!saved)piSection(section);
@@ -21938,8 +22160,11 @@ function headingPreview(saved){
  \${toggle('vis',['Všechny','Viditelné','Skryté'])}\${toggle('scope',['Obsah stránky','Celá stránka'])}
  <button class="lk-btn" id="ht-group">\${icon('layers')}Seskupit shodné</button>
  <button class="lk-btn" id="ht-reset" aria-label="Reset filtrů" title="Reset filtrů">\${icon('rotate-ccw')}</button>
- <button class="lk-btn" id="ht-fold"></button></div>
- <div class="ht-summary"><span id="ht-total" aria-live="polite"></span></div>
+ \${saved?'<button class="lk-btn" id="ht-fold"></button>':''}</div>
+ <div class="ht-summary"><span id="ht-total" aria-live="polite"></span>
+ \${saved?'':\`<div id="ht-depth"><span>Hloubka</span><div class="ht-toggle" role="group" aria-label="Hloubka stromu">
+ \${[2,3,4,0].map(d=>'<button data-depth="'+d+'" aria-pressed="false">'+(d?'Do H'+d:'Vše')+'</button>').join('')}
+ </div></div><button id="ht-fold" data-ax="icon" aria-label="Rozbalit vše">\${glyph('M7 9l5-5 5 5M7 15l5 5 5-5')}</button>\`}</div>
  <div id="ht-list" role="region" aria-label="Seznam nadpisů" tabindex="0"></div>
  </div><dialog id="ht-dialog"></dialog><div class="lk-toast" id="ht-toast" role="status"></div></div>\`;
  const get=k=>app.querySelector('#ht-'+k);
@@ -21949,6 +22174,8 @@ function headingPreview(saved){
  const stats=saved?get('stats'):app.querySelector('.p5-summary');
  const updateSummary=saved?null:piHeadingSummary(app,rows,hiddenIcon,glyph,copy,details);
  const opened=new Set();
+ const rowAction=(r,k,title,ico)=>\`<button class="lk-btn" data-do="\${k}" \${k==='html'?\`aria-expanded="\${opened.has(r.id)}" aria-controls="ht-src-\${r.id}"\`:''} title="\${title}" aria-label="\${title} · \${num(r)}">\${icon(ico)}</button>\`;
+ const tree=saved?null:piHeadingTree(list,{esc,icon,hiddenIcon,num,fold,act:rowAction,get});
  function block(set){
    return set.map(r=>{
      const tag='<span class="tn">h'+r.level+'</span>';
@@ -21970,47 +22197,49 @@ function headingPreview(saved){
    get('clear').hidden=!q.value;
    get('reset').disabled=!(vis||scope!==1||level||q.value||grouped||closed.size);
    const matches=filtered.filter(r=>!level||level===r.level);
-   const ids=new Set(matches.map(r=>r.id));
-   const parents=r=>r.parents.filter(x=>ids.has(x.id));
-   const branches=new Set(matches.flatMap(r=>parents(r).map(x=>x.id)));
-   const collapsed=branches.size&&[...branches].every(i=>closed.has(i));
-   const f=get('fold');
-   f.disabled=grouped||!branches.size;
-   f.innerHTML=collapsed&&!grouped?glyph('M7 8l5-5 5 5M7 16l5 5 5-5'):glyph('M7 5l5 5 5-5M7 19l5-5 5 5'); 
-   f.title=collapsed&&!grouped?'Rozbalit vše':'Sbalit vše';
-   f.setAttribute('aria-label',f.title);
-   f.onclick=()=>{closed=collapsed?new Set():new Set(branches);render()};
    const groups=new Map();
-   for(const r of matches){
-    if(!grouped&&parents(r).some(x=>closed.has(x.id)))continue;
-    const k=grouped?r.level+'|'+r.text.trim():r.id;
-    if(!groups.has(k))groups.set(k,[]);
-    groups.get(k).push(r);
+   if(tree&&!grouped){
+    for(const r of matches)groups.set(r.id,[r]);
+    tree.render(matches,all,scope,!!(level||vis||needle));
+   }else{
+    if(tree){get('depth').hidden=true;get('fold').hidden=true;list.tabIndex=0}
+    const ids=new Set(matches.map(r=>r.id));
+    const parents=r=>r.parents.filter(x=>ids.has(x.id));
+    const branches=new Set(matches.flatMap(r=>parents(r).map(x=>x.id)));
+    if(saved){
+     const collapsed=branches.size&&[...branches].every(i=>closed.has(i));
+     const f=get('fold');
+     f.disabled=grouped||!branches.size;
+     f.innerHTML=collapsed&&!grouped?glyph('M7 8l5-5 5 5M7 16l5 5 5-5'):glyph('M7 5l5 5 5-5M7 19l5-5 5 5');
+     f.title=collapsed&&!grouped?'Rozbalit vše':'Sbalit vše';
+     f.setAttribute('aria-label',f.title);
+     f.onclick=()=>{closed=collapsed?new Set():new Set(branches);render()};
+    }
+    for(const r of matches){
+     if(!grouped&&parents(r).some(x=>closed.has(x.id)))continue;
+     const k=grouped?r.level+'|'+r.text.trim():r.id;
+     if(!groups.has(k))groups.set(k,[]);
+     groups.get(k).push(r);
+    }
+    if(saved)get('total').textContent=grouped?'Skupiny: '+groups.size+' · Výskyty: '+matches.length:'Zobrazeno '+groups.size+' z '+all.length+' nadpisů';
+    else get('total').textContent=hvPlural(groups.size,'skupina','skupiny','skupin')+' ('+hvPlural(matches.length,'výskyt','výskyty','výskytů')+')';
+    list.innerHTML=[...groups.values()].map(set=>{
+     const r=set[0], multi=set.length>1,expand=!grouped&&branches.has(r.id),hide=set.every(x=>x.hidden);
+     const act=(...args)=>rowAction(r,...args);
+     return \`<div class="ht-row ht-l\${r.level} \${hide?'ht-hidden':''}" data-id="\${r.id}" style="--depth:\${grouped?0:parents(r).length}">
+     <span class="ht-index">\${num(r)}</span>
+     <button class="ht-name" data-do="\${expand?'branch':'locate'}" \${expand?'aria-expanded="'+!closed.has(r.id)+'"':''}>
+     <span class="ht-elbow">\${expand?icon(closed.has(r.id)?'chevron-right':'chevron-down'):parents(r).length&&!grouped?'<i></i>':''}</span>
+     <span class="ht-pill">H\${r.level}</span><span class="ht-title">\${esc(r.text)}</span>\${multi?'<b>'+set.length+'×</b>':''}</button>
+     <span class="ht-length">\${Array.from(r.text).length} zn.</span>
+     <span class="ht-eye" title="\${hide?'Skrytý nadpis':''}">\${hide?hiddenIcon:''}</span>
+     <div class="lk-acts">\${act('locate',multi?'Ukázat výskyty':'Ukázat na stránce','locate-fixed')}\${act('copy','Kopírovat nadpis','copy')}\${act('html',opened.has(r.id)?'Skrýt HTML':'Zobrazit HTML','code')}</div></div>
+     <div class="ht-code" id="ht-src-\${r.id}" \${opened.has(r.id)?'':'hidden'}>\${opened.has(r.id)?block(set):''}</div>\`;
+    }).join('')||'<div class="lk-empty">Žádný nadpis neodpovídá filtrům.</div>';
+    if(reset)list.scrollTop=0;
    }
-   if(saved)get('total').textContent=grouped?'Skupiny: '+groups.size+' · Výskyty: '+matches.length:'Zobrazeno '+groups.size+' z '+all.length+' nadpisů';
-   else{
-    const total=get('total');
-    const shown=hvPlural(groups.size,'nadpis','nadpisy','nadpisů');
-    const subject=scope?'na celé stránce':'v hlavním obsahu';
-    total.textContent=grouped?hvPlural(groups.size,'skupina','skupiny','skupin')+' ('+hvPlural(matches.length,'výskyt','výskyty','výskytů')+')':
-     matches.length===all.length&&groups.size===matches.length?shown+' '+subject:
-     'Zobrazeno '+groups.size+' z '+all.length+' nadpisů '+subject;
-   }
-   list.innerHTML=[...groups.values()].map(set=>{
-    const r=set[0], multi=set.length>1,expand=!grouped&&branches.has(r.id),hide=set.every(x=>x.hidden);
-    const act=(k,title,ico)=>\`<button class="lk-btn" data-do="\${k}" \${k==='html'?\`aria-expanded="\${opened.has(r.id)}" aria-controls="ht-src-\${r.id}"\`:''} title="\${title}" aria-label="\${title} · \${num(r)}">\${icon(ico)}</button>\`;
-    return \`<div class="ht-row ht-l\${r.level} \${hide?'ht-hidden':''}" data-id="\${r.id}" style="--depth:\${grouped?0:parents(r).length}">
-    <span class="ht-index">\${num(r)}</span>
-    <button class="ht-name" data-do="\${expand?'branch':'locate'}" \${expand?'aria-expanded="'+!closed.has(r.id)+'"':''}>
-    <span class="ht-elbow">\${expand?icon(closed.has(r.id)?'chevron-right':'chevron-down'):parents(r).length&&!grouped?'<i></i>':''}</span>
-    <span class="ht-pill">H\${r.level}</span><span class="ht-title">\${esc(r.text)}</span>\${multi?'<b>'+set.length+'×</b>':''}</button>
-    <span class="ht-length">\${Array.from(r.text).length} zn.</span>
-    <span class="ht-eye" title="\${hide?'Skrytý nadpis':''}">\${hide?hiddenIcon:''}</span>
-    <div class="lk-acts">\${act('locate',multi?'Ukázat výskyty':'Ukázat na stránce','locate-fixed')}\${act('copy','Kopírovat nadpis','copy')}\${act('html',opened.has(r.id)?'Skrýt HTML':'Zobrazit HTML','code')}</div></div>
-    <div class="ht-code" id="ht-src-\${r.id}" \${opened.has(r.id)?'':'hidden'}>\${opened.has(r.id)?block(set):''}</div>\`;
-   }).join('')||'<div class="lk-empty">Žádný nadpis neodpovídá filtrům.</div>';
-   if(reset)list.scrollTop=0;
    list.onclick=async e=>{
+    if(tree&&!grouped)tree.click(e);
     const btn=e.target.closest('button');if(!btn)return;
     if(btn.dataset.do==='copy-code'){
       const code=btn.closest('section').querySelector('code');
@@ -22056,6 +22285,7 @@ function headingPreview(saved){
    dialog.querySelector('button').onclick=()=>dialog.close();dialog.showModal();dialog.scrollTop=0;
  }
  list.addEventListener('keydown',e=>{
+   if(tree&&!grouped)tree.keys(e);
    if(e.key!=='Escape')return;
    const panel=e.target.closest('.ht-code')||e.target.closest('.ht-row')?.nextElementSibling;
    if(panel?.classList.contains('ht-code')&&!panel.hidden){
