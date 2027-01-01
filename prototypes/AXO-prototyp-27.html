@@ -2920,36 +2920,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 <style id="qt11">
 /* From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/afraid-yak-30
    MIT License, Copyright (c) satyamchaudharydev (satyam) */
+/* AXO 13 a 55 • vlastní animace obsahu, společný tooltip AXO */
 #app #cv button.cv-download:enabled{
- --cv-gap:18px;position:relative;text-align:center;border-radius:.45em;overflow:visible;
- background:#1163ff;color:white;border:0;transition:background .3s;isolation:isolate
+ position:relative;overflow:hidden;text-align:center;border-radius:11px;
+ background:#6d29d9;color:#fff;border:0;box-shadow:none;
+ font-weight:650;font-family:AxInter,Inter,Arial,sans-serif;
+ transition:background-color .15s,box-shadow .15s,scale 90ms
 }
-#cv .cv-download::before,#cv .cv-download::after{
- position:absolute;left:50%;transform:translateX(-50%);z-index:3;pointer-events:none;
- opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s,bottom .5s,top .5s
-}
-#cv .cv-download::before{
- content:attr(data-tooltip);height:35px;padding:0 12px;width:max-content;background:#fff;
- font:500 14px/35px AxInter,Arial,sans-serif;color:#111;white-space:nowrap;border-radius:.25em;
- margin-left:var(--cv-offset,0px);bottom:calc(100% + var(--cv-gap) + 10px);box-shadow:0 3px 15px #16161727
-}
-#cv .cv-download::after{
- content:'';border:10px solid transparent;border-top-color:white;bottom:calc(100% + var(--cv-gap) - 10px)
-}
-#cv .cv-dl-frame{position:relative;display:grid;align-items:center;width:100%;height:100%;overflow:hidden;color:white}
-#cv .cv-dl-label,#cv .cv-dl-icon{display:flex;align-items:center;justify-content:center;top:0;width:100%;height:100%;position:relative;transition:top .5s;white-space:nowrap}
-#cv .cv-dl-icon{top:100%;position:absolute;left:0}
-#cv .cv-dl-icon svg{width:24px;height:24px}
-#app #cv button.cv-download:enabled:is(:hover,:focus-visible){background:#6c18ff;z-index:2}
-#cv .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-label{top:-100%}
-#cv .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-icon{top:0}
-#cv .cv-download:enabled:is(:hover,:focus-visible)::before,#cv .cv-download:enabled:is(:hover,:focus-visible)::after{opacity:1;visibility:visible}
-#cv .cv-download:is(:hover,:focus-visible)::before{bottom:calc(100% + var(--cv-gap))}
-#cv .cv-download:is(:hover,:focus-visible)::after{bottom:calc(100% + var(--cv-gap) - 20px)}
-#cv :is(#cvzip,.cv-below).cv-download::before{top:calc(100% + 28px);bottom:auto}
-#cv :is(#cvzip,.cv-below).cv-download::after{top:calc(100% + 8px);bottom:auto;border-color:transparent transparent white}
-#cv :is(#cvzip,.cv-below).cv-download:is(:hover,:focus-visible)::before{top:calc(100% + 18px)}
-#cv :is(#cvzip,.cv-below).cv-download:is(:hover,:focus-visible)::after{top:calc(100% - 2px)}
+#app #cv button.cv-download:enabled:hover{background:#4b13bf}
+#app #cv button.cv-download:enabled:active{scale:.98}
+#app #cv button.cv-download:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:0 0 0 2px #6d29d9}
+#cv .cv-dl-frame{position:relative;display:grid;align-items:center;width:100%;height:100%;overflow:hidden;color:inherit}
+#cv .cv-dl-label,#cv .cv-dl-icon{display:flex;align-items:center;justify-content:center;top:0;width:100%;height:100%;position:relative;transition:transform .26s var(--ax-ease);white-space:nowrap}
+#cv .cv-dl-icon{transform:translateY(100%);position:absolute;left:0}
+#cv .cv-dl-icon svg{width:20px;height:20px;stroke-width:1.8}
+#cv .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-label{transform:translateY(-100%)}
+#cv .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-icon{transform:translateY(0)}
 #cv #cmpsave.cv-download{height:40px;padding-inline:16px}
 /* QT1.1 • příjem obrázků a výchozí nastavení */
 #app #cv #cvleft{border:none;background:none;box-shadow:none;padding:0}
@@ -3039,6 +3025,143 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 @media(prefers-reduced-motion:reduce){
  #app #cv *,#app #cv *::before,#app #cv *::after{transition:none!important;animation:none!important}
 }
+</style>
+<style id="qt12">
+/* QT1.2 – jeden obrázek */
+#cv .cv-examples,#cv .cv-one-tools,#cv .cv-zoom-inner{display:flex;align-items:center;gap:6px}
+#cv .cv-div{width:1px;height:20px;flex:none;margin:0 6px;background:var(--ax-line)}
+#cv .cv-examples{gap:4px}
+#cv .cv-examples .cv-div{height:15px}
+#app #cv.single{
+ display:flex;flex-direction:column;gap:clamp(10px,2vh,18px);
+ height:100%;margin:auto;padding-block:var(--frame-pad);min-height:435px
+}
+#app #cv.single>.cvtitle{display:flex;gap:20px;align-items:center;flex:none;border:0;margin:0;padding:0}
+#cv.single .cvtitle p,#cv.single .cvset>p{display:none}
+#cv.single .cvtitle>div:first-child{flex:none}
+#cv .cv-one-head{display:flex;min-width:0;flex:1;align-items:center;gap:18px}
+#cv .cv-one-head::before{content:'';height:26px;width:1px;background:var(--ax-line)}
+#cv .cv-one-tools{margin-left:auto;flex:none}
+#cv .cv-one-tools button{--ax-box:38px;--ax-glyph:20px;--ax-idle:#161617}
+#cv .cv-one-head #cvname{background:none;border:none;min-width:0;height:36px;padding:0 3px;border-radius:6px;font-size:16px;font-weight:600;max-width:100%;white-space:nowrap;justify-content:flex-start}
+#cv .cv-one-head #cvname:hover{color:#6d29d9}
+#cv .cv-one-head .cvnamebox{max-width:440px}
+#cv .cv-one-head #cvname svg{width:16px;height:16px}
+#app #cv.single>.cvgrid{
+ display:grid;flex:1;grid-template-columns:minmax(0,1fr) clamp(344px,35%,570px);
+ grid-template-rows:minmax(0,1fr);align-items:stretch;min-height:0;gap:var(--ax-gap,16px)
+}
+#app #cv.single #cvleft{min-height:0;align-self:stretch}
+#app #cv.single.cv-focus>.cvgrid{grid-template-columns:minmax(0,1fr)}
+#app #cv.single.cv-focus>.cvgrid>.cvset{display:none}
+#app #cv.single #cvwork{display:flex;flex-direction:column;min-height:0;flex:1;border:1px solid var(--ax-line);border-radius:var(--r);overflow:hidden;background:white}
+#cv.single #cvstage{
+ --pos:50%;isolation:isolate;position:relative;flex:1;min-height:0;touch-action:none;user-select:none;overflow:hidden;
+ background:radial-gradient(#1616171b 1px,transparent 1.15px) center/16px 16px,#f8f8fa
+}
+#cv.single #cvleft.drag #cvwork{border-color:#0050ff;box-shadow:0 0 0 3px #0050ff32}
+#cv.single #cvstage.preview-ready{cursor:ew-resize}
+#cv.single #cvstage.can-pan{cursor:grab}
+#cv.single #cvstage.panning{cursor:grabbing}
+#cvstage .cv-layer{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;pointer-events:none}
+#cvstage .cv-layer img{flex:none;display:block;max-height:none;max-width:none;object-fit:fill;background:repeating-conic-gradient(#dbdbe1 0 25%,#fff 0 50%) 0 0/24px 24px}
+#cvstage #cvlayer{clip-path:inset(0 0 0 var(--pos))}
+#cvstage .cv-label{position:absolute;pointer-events:none;top:14px;left:14px;border-radius:8px;font-size:13px;font-weight:650;line-height:1.2;padding:7px 11px;color:white;background:#161617e6;box-shadow:0 1px 5px #0001}
+#cvstage #cvnew{left:auto;right:14px}
+#cv #cvdivider{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:white;box-shadow:0 0 5px #0004;cursor:ew-resize}
+#cv #cvdivider i{
+ position:absolute;display:grid;place-items:center;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;
+ width:42px;height:42px;background:white;color:#6d29d9;box-shadow:0 2px 12px #0003;transition:background .15s,color .15s,transform .15s
+}
+#cv #cvdivider svg{width:22px;height:22px}
+#cv #cvdivider:hover i,#cvstage:has(#cvsplit:focus-visible) #cvdivider i{background:#6d29d9;color:white;transform:translate(-50%,-50%) scale(1.06)}
+#cvstage:has(#cvsplit:focus-visible) #cvdivider i{outline:2px solid white;outline-offset:2px}
+#cv #cvsplit{position:absolute;inset:0;padding:0;margin:0;height:100%;width:100%;opacity:0;pointer-events:none}
+#cvstage:is(.show-original,:not(.preview-ready)) :is(#cvdivider,#cvlayer,#cvnew){visibility:hidden}
+#cv .cv-zoom{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:9px 13px;border-top:1px solid var(--ax-line)}
+#cv .cv-zoom button{--ax-idle:#161617;--ax-glyph:19px}
+#cv .cv-zoom button:not([data-ax]){color:#161617;background:white;border-radius:10px;font-size:14px;font-weight:600;height:36px;padding:0 10px;border:0;transition:background .15s,color .15s}
+#cv .cv-zoom button:not([data-ax]):is(:hover,[aria-pressed=true]){color:white;background:#6d29d9}
+#cv #cvorig{justify-self:start}
+#cv #cvfactor{font-size:14px;text-align:center;min-width:58px;font-weight:600;font-variant-numeric:tabular-nums}
+#cv #cvfocus{justify-self:end}
+#app #cv.single>.cvgrid>.cvset{
+ display:flex;flex-direction:column;position:static;overflow:auto;min-height:0;width:100%;height:100%;max-height:none;
+ padding:clamp(14px,2.7vh,24px) clamp(16px,1.4vw,25px);gap:0;--space:clamp(12px,2.15vh,20px);overscroll-behavior:contain
+}
+#app #cv.single .cvset>*{flex:none}
+#app #cv.single .cvset h2{font-size:clamp(17px,1.26vw,21px)}
+#app #cv.single .cvpart{margin:var(--space) 0 0;padding:var(--space) 0 0}
+#app #cv.single #cvformat{margin-top:9px}
+#app #cv.single #cvformat button{padding-block:0}
+#app #cv.single .cvqual{margin-top:var(--space)}
+#app #cv.single .cvfold[inert] .cvqual{margin-top:0}
+#app #cv.single .cvpart p{margin:6px 0 0;color:#585568;font-size:13px}
+#app #cv.single #cvsize{margin:0}
+#app #cv.single #cvsize .cvrow{padding-block:5px}
+#app #cv.single #cvsizedesc{display:block}
+#app #cv #cvresult{margin-top:auto;padding-top:var(--space)}
+#app #cv #cvresult>.cvrow{border-top:1px solid var(--ax-line);padding-top:var(--space)}
+#cv #cvchange{display:flex;align-items:center;border-radius:7px;font:650 13px/1.3 AxInter,sans-serif;font-variant-numeric:tabular-nums;gap:8px;min-height:26px}
+#cv #cvchange:is(.cv-shrink,.cv-grow){padding:4px 9px;color:#121213;background:#1ee308}
+#cv #cvchange.cv-grow{background:#faa307}
+#cv #cvchange.cv-failed{color:#c61836;max-width:70%;text-align:right}
+#cv #cvchange.cv-pending{color:#6d29d9}
+#cv #cvchange.cv-pending span{display:flex;gap:3px}
+#cv #cvchange.cv-pending i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:cv-pulse .75s ease-in-out infinite alternate}
+#cv #cvchange.cv-pending i:nth-child(2){animation-delay:.12s}
+#cv #cvchange.cv-pending i:last-child{animation-delay:.24s}
+@keyframes cv-pulse{0%,30%{opacity:.4;transform:translateY(0)}70%,100%{opacity:1;transform:translateY(-3px)}}
+#cv .cv-metrics{display:grid;gap:12px;margin:14px 0 18px;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums}
+#cv .cv-stat>div{display:flex;align-items:center;gap:8px}
+#cv .cv-stat span{font-size:13px;color:#585568}
+#cv .cv-stat span:first-child{min-width:49px;color:#161617}
+#cv .cv-stat strong{margin-left:auto;white-space:nowrap}
+#cv .cv-stat i{display:block;width:0;height:5px;margin-top:6px;background:#c4c4ce;border-radius:10px;transition:width .28s var(--ax-ease)}
+#cv #cvoutBar{background:#0050ff}
+#app #cv #cvsave{display:flex;align-items:center;width:100%;height:44px;min-height:44px;padding:0 16px;border:0;border-radius:11px;font-size:15px;font-weight:650}
+#app #cv #cvsave:disabled{background:#ececef;color:#64646d;cursor:not-allowed}
+@media(max-height:740px){
+ #app #cv.single{padding-block:16px}
+ #app #cv.single>.cvgrid>.cvset{--space:11px;padding:14px 17px}
+ #cv .cv-metrics{margin:11px 0 14px;gap:10px}
+ #app #cv.single #cvhint,#app #cv.single #cvsizedesc{display:none}
+ #app #cv.single #cvresize{min-height:30px}
+ #app #cv.single #cvformat{margin-top:7px}
+}
+@media(max-height:640px){
+ #app #cv.single{padding-block:12px;gap:10px}
+ #app #cv.single>.cvgrid>.cvset{--space:9px;padding:11px 15px}
+ #cv .cv-metrics{margin:8px 0 11px;gap:8px}
+ #cv .cv-stat i{height:4px;margin-top:4px}
+ #cv .cv-zoom{padding:6px 9px}
+ #app #cv.single #cvsize .cvrow{padding-block:2px}
+}
+@media(max-height:600px){
+ #app #cv.single>.cvgrid>.cvset{--space:7px;padding:9px 13px}
+ #app #cv.single .cvends{display:none}
+ #app #cv.single #cvformat button{min-height:31px}
+ #app #cv.single #cvformat{min-height:38px}
+ #app #cv.single #cvsave{min-height:40px;height:40px}
+}
+@media(max-width:1020px){
+ #cv #cvorig span{display:none}
+ #app #cv.single .cvtitle{gap:10px}
+ #cv .cv-one-head{gap:9px}
+}
+@media(min-height:675px) and (max-height:740px){
+ #app #cv.single #cvhint,#app #cv.single #cvsizedesc{display:block}
+ #app #cv.single:has(#cvresize[aria-checked=true]) #cvsizedesc{display:none}
+}
+@media(min-height:741px) and (max-height:817px){
+ #app #cv.single>.cvgrid>.cvset{--space:13px;padding-block:15px}
+}
+@media(max-height:674px){
+ #app #cv.single:has(.cvfold[inert]) #cvhint,#app #cv.single:has(.cvfold[inert]) #cvsizedesc{display:block}
+}
+#app #cv.single #cvhint{overflow-wrap:anywhere}
+#cv .cv-zoom button#cvactual[aria-pressed=true]:hover{background:#4b13bf}
+#app #cv.single.cv-focus #cvstage{animation:ax-in .2s var(--ax-ease)}
 </style>
 <style id="quick-layout">:is(#cv:not(.filled),#qrapp,main.quick-intro){
  --edge:clamp(15px,3vh,36px);--under:18px;--between:20px;
@@ -20124,9 +20247,48 @@ function picZip(files){
 }
 async function converter(batch=[],fromPics=false){
 const svg=rpSvg,plus=svg('<path d="M12 5v14M5 12h14"/>'),down=svg('<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>'),esc=axoLinks.escape;
+const glyph=path=>svg('<path d="'+path+'"/>');
+const tool=(id,name,icon)=>\`<button type="button" id="cv\${id}" aria-label="\${name}">\${icon}</button>\`;
+const focusIcon=glyph('M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5M3 15v5a1 1 0 0 0 1 1h5m6 0h5a1 1 0 0 0 1-1v-5');
+const shrinkIcon=glyph('M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6');
+const singleActions=\`<div class="cv-one-head" hidden id="cvhead">
+ <button class="cvfilename" id="cvname" data-raw><span></span>\${glyph('M15 5l4 4M4 20l5-1L21 7a2.8 2.8 0 0 0-4-4L5 15zM13 20h8')}</button>
+ <div class="cv-one-tools" role="group" aria-label="Akce obrázku">
+ \${tool('editor','Otevřít výsledek v editoru',glyph('M4 4h8m-8 0v16h16v-8M11 13l1-4 7-7 3 3-7 7-4 1z'))}
+ \${tool('replace','Nahradit obrázek',glyph('M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4'))}
+ \${tool('more','Přidat další obrázky',plus)}
+ <span class="cv-div"></span>
+ \${tool('remove','Odebrat obrázek',glyph('M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7'))}
+ </div></div>\`;
+const soloView=\`<div id="cvwork" hidden>
+ <div id="cvstage">
+  <div class="cv-layer"><img id="cvbefore" alt="Originál" draggable="false"></div>
+  <div class="cv-layer" id="cvlayer"><img id="cvafter" alt="Po převodu" draggable="false"></div>
+  <span class="cv-label">Originál</span><span class="cv-label" id="cvnew"></span>
+  <div id="cvdivider" aria-hidden="true"><i>\${glyph('M9 8l-4 4 4 4m6-8 4 4-4 4')}</i></div>
+  <input id="cvsplit" type="range" min="0" max="100" value="50" aria-label="Podíl originálu v náhledu">
+ </div>
+ <div class="cv-zoom" role="group" aria-label="Ovládání náhledu">
+  <button id="cvorig" aria-label="Podržet originál" aria-pressed="false">\${svg('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>')}<span>Originál</span></button>
+  <div class="cv-zoom-inner">
+   \${tool('minus','Oddálit',glyph('M5 12h14'))}<output id="cvfactor" aria-label="Přiblížení"></output>\${tool('plus','Přiblížit',plus)}
+   <span class="cv-div"></span>
+   <button id="cvactual" aria-label="Skutečná velikost výstupu" aria-pressed="false" data-ax-tip="Skutečná velikost výstupu">1:1</button>
+   \${tool('fit','Přizpůsobit ploše',glyph('M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M7 9h10v6H7z'))}
+  </div>
+  \${tool('focus','Skrýt nastavení',focusIcon)}
+ </div></div>\`;
+const soloResult=\`<div id="cvresult" hidden>
+ <div class="cvrow"><h2>Výsledek</h2><div id="cvchange" role="status"></div></div>
+ <div class="cv-metrics">
+  <div class="cv-stat"><div><span>Originál</span><b id="cvsrcType"></b><span id="cvsrcPx"></span><strong id="cvsrcBytes"></strong></div><i id="cvsrcBar"></i></div>
+  <div class="cv-stat"><div><span>Výstup</span><b id="cvoutType"></b><span id="cvoutPx"></span><strong id="cvoutBytes"></strong></div><i id="cvoutBar"></i></div>
+ </div>
+ <button id="cvsave" disabled>Stáhnout WebP</button>
+</div>\`;
 app.innerHTML=\`<div id="cv">
 \${fromPics?'<button class="cvback" onclick="backPics()">← Zpět na obrázky</button>':''}
-<div class="cvtitle"><div><h1>Konvertor obrázků</h1><p><span class="cvfull">Převod jednoho i více obrázků do formátů WebP, JPG a PNG.</span><span class="cvshort">Převod do WebP, JPG a PNG.</span></p></div>
+<div class="cvtitle"><div><h1>Konvertor obrázků</h1><p><span class="cvfull">Převod jednoho i více obrázků do formátů WebP, JPG a PNG.</span><span class="cvshort">Převod do WebP, JPG a PNG.</span></p></div>\${singleActions}
 </div>
 <div id="cvbar" hidden><button id="cvsettingsToggle" aria-expanded="false">Nastavení</button>
 <button id="cvall"></button><button id="cvzip">\${down} Stáhnout ZIP</button><button id="cvclear"></button><button id="cvadd">\${plus} Přidat obrázky</button></div>
@@ -20153,7 +20315,8 @@ app.innerHTML=\`<div id="cv">
 <span class="blue" id="cvpick">Vybrat obrázky</span>
 <span class="cvpaste">nebo vlož přes <kbd>\${/Mac/.test(navigator.platform)?'⌘':'Ctrl'}</kbd><kbd>V</kbd></span>
 </button>
-<div class="cvtools"><small id="cvprivacy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>Obrázky zůstávají v prohlížeči.</small><button class="cvlink" id="cvdemo">Vyzkoušet ukázkové obrázky</button></div>
+<div class="cvtools"><small id="cvprivacy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>Obrázky zůstávají v prohlížeči.</small><div class="cv-examples"><button class="cvlink" id="cvdemoOne">Vyzkoušet jeden obrázek</button><span class="cv-div"></span><button class="cvlink" id="cvdemo">Více obrázků</button></div></div>
+\${soloView}
 <div id="cvqueue" tabindex="0" role="region" aria-label="Galerie obrázků" hidden><div id="cvlist"></div></div>
 <div class="cverr" id="cverror" role="alert"></div></section>
 <section class="cvcard cvset"><div class="cvrow"><h2>Nastavení převodu</h2><button class="cvlink" id="cvdefaults">Resetovat</button></div><p>Nastavení platí pro všechny obrázky.</p>
@@ -20164,7 +20327,7 @@ app.innerHTML=\`<div id="cv">
 <div class="slRange"><input type="range" min="1" max="100" value="85" id="cvquality"><span aria-hidden="true" class="slTrack"><span class="slFill"></span><span class="slThumb"></span></span></div><div class="cvrow cvends"><span>Menší soubor</span><span>Vyšší kvalita</span></div></div></div>
 <p id="cvgifnote" hidden>U animovaného GIFu se uloží jen první snímek.</p></div>
 <div class="cvpart"><button role="switch" aria-checked="false" id="cvresize" aria-controls="cvsize"><b>Zmenšit obrázky</b><i></i></button><div id="cvsize" inert><div><div class="cvrow"><label for="cvlimit">Delší strana</label><input id="cvlimit" type="number" step="1" min="1" max="16384" value="1920" required aria-label="Delší strana v pixelech"></div></div></div><p id="cvsizedesc">Původní rozměry zůstanou zachované.</p></div>
-</section></div></div>\`;
+\${soloResult}</section></div></div>\`;
 app.scrollTop=0;
 const root=app.querySelector('#cv'),q=k=>root.querySelector('#cv'+k),input=q('input'),left=q('left'),files=[];
 let fmt='webp',resize=false,busy=false,done=false,stop=false;
@@ -20173,7 +20336,7 @@ let fmt='webp',resize=false,busy=false,done=false,stop=false;
 function downloadButton(button,label,bytes){
  const amount=size(bytes);
  button.classList.add('cv-download');
- button.dataset.tooltip='Velikost: '+amount;
+ button.dataset.axTip='Velikost souboru · '+amount;
  button.setAttribute('aria-label',label+' · '+amount);
  button.innerHTML=\`<span class="cv-dl-frame"><span class="cv-dl-label">\${label}</span><span class="cv-dl-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg></span></span>\`;
 }
@@ -20182,7 +20345,7 @@ function updateDownload(){
  button.disabled=!files.length||!files.every(f=>f.out);
  if(button.disabled){
   button.classList.remove('cv-download');
-  button.removeAttribute('aria-label');delete button.dataset.tooltip;
+  button.removeAttribute('aria-label');
   button.textContent=label;
   button.dataset.axTip='Nejdřív převeď všechny obrázky';
   return
@@ -20209,25 +20372,16 @@ async function removeFiles(index){
  const card=q('list').children[index];
  const keyboard=document.activeElement?.matches(':focus-visible');
  busy=true;
- if(last)await leaveGrid();
+ if(last||files.length===2)await leaveGrid();
  else await motion(card,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.94)'}],155);
  const removed=all?files.splice(0):files.splice(index,1);
  busy=false;stop=false;error('');render();removed.forEach(discard);
  if(last){
   app.scrollTop=0;toggle.setAttribute('aria-expanded','false');enterGrid();
  }
- if(keyboard)(last?q('drop'):q('list').children[Math.min(index,files.length-1)].querySelector('[data-act=delete]')).focus({preventScroll:true})
+ if(files.length===1)enterGrid();
+ if(keyboard)(last?q('drop'):files.length===1?q('name'):q('list').children[Math.min(index,files.length-1)].querySelector('[data-act=delete]')).focus({preventScroll:true})
 }
-function placeSizeHint(e){
- const b=e.target.closest('.cvactions .cv-download');
- if(!b)return;
- const box=b.getBoundingClientRect(),list=q('queue').getBoundingClientRect();
- b.classList.toggle('cv-below',box.top-list.top<62);
- b.style.setProperty('--cv-offset',Math.max(0,84-(box.left-list.left+box.width/2))+'px')
-}
-root.addEventListener('pointerover',placeSizeHint);
-root.addEventListener('focusin',placeSizeHint);
-
 const toggle=q('settingsToggle');
 toggle.onclick=()=>toggle.setAttribute('aria-expanded',toggle.getAttribute('aria-expanded')!=='true');
 root.addEventListener('keydown',e=>{if(e.key==='Escape')toggle.setAttribute('aria-expanded','false')});
@@ -20253,9 +20407,9 @@ function summary(running=false){
 }
 const stem=name=>name.replace(/\\.[^.]+$/,'')||'obrazek';
 const displayName=f=>f.out?f.filename:f.base?f.base+f.name.slice(stem(f.name).length):f.name;
-function rename(f,button){
+function rename(f,button,solo=false){
  const input=document.createElement('input');
- const ext=f.out?'.'+fmt:f.name.slice(stem(f.name).length);
+ const ext=solo||f.out?'.'+fmt:f.name.slice(stem(f.name).length);
  input.className='cvrename';input.setAttribute('aria-label','Nový název bez přípony');
  input.autocomplete='off';input.spellcheck=false;input.value=stem(displayName(f));
  const wrap=document.createElement('span'),suffix=document.createElement('span');
@@ -20276,11 +20430,11 @@ function rename(f,button){
     f.base=name;if(f.out)f.filename=name+ext;
     button.querySelector('span').textContent=displayName(f);
     button.setAttribute('aria-label','Přejmenovat · '+displayName(f));
-    wrap.closest('article').querySelector('img').alt=displayName(f);
-    if(f.out)updateDownload()
+    if(!solo)wrap.closest('article').querySelector('img').alt=displayName(f);
+    if(f.out&&!solo)updateDownload()
    }
   }
-  input.onblur=null;editing=false;wrap.replaceWith(button);
+  input.onblur=null;editing=false;wrap.replaceWith(button);if(solo)syncName(f);
  }
  input.oninput=()=>{input.removeAttribute('aria-invalid');error('')};
  input.onblur=()=>finish(true);
@@ -20347,14 +20501,27 @@ function compare(f){
 let editing=false;
 function reset(f){if(f.href)URL.revokeObjectURL(f.href);delete f.href;delete f.out}
 function discard(f){reset(f);URL.revokeObjectURL(f.src)}
-function invalidate(){stop=false;files.forEach(reset);render()}
+function invalidate(){
+ stop=false;
+ if(files.length===1)return requestPreview();
+ files.forEach(reset);render()
+}
 function saveOne(f){const a=document.createElement('a');a.href=f.href;a.download=f.filename;a.click()}
 function render(){
  const n=files.length,ready=files.filter(f=>f.out);
  done=ready.length>0;
  q('gifnote').hidden=!files.some(f=>f.gif)||(fmt==='webp'&&!!window.ImageDecoder);
  root.classList.toggle('filled',!!n);
- q('drop').hidden=!!n;q('queue').hidden=q('bar').hidden=!n;
+ root.classList.toggle('single',n===1);
+ q("resize").querySelector("b").textContent=n===1?"Zmenšit obrázek":"Zmenšit obrázky";
+ q('drop').hidden=!!n;q('queue').hidden=q('bar').hidden=q('report').hidden=n<2;
+ q('head').hidden=q('work').hidden=q('result').hidden=n!==1;
+ left.setAttribute('aria-label',n===1?'Náhled obrázku':'Nahrání obrázků');
+ if(n===1){
+  toggle.setAttribute('aria-expanded','false');
+  q('list').replaceChildren();singleView(files[0]);return
+ }
+ cancelPreview();preview.close();
  summary();
  q('clear').innerHTML=trash+' Smazat vše';
  q('all').innerHTML=picIcon('convert')+' Převést vše';q('all').disabled=ready.length===n;
@@ -20433,7 +20600,7 @@ function riff(tag,body){
  return new Blob([h,body,...(body.size%2?[new Uint8Array(1)]:[])])
 }
 function le24(n){return [n&255,n>>8&255,n>>16&255]}
-async function gifWebp(f,encode){
+async function gifWebp(f,encode,obsolete){
  const decoder=new ImageDecoder({type:'image/gif',data:await f.gif.arrayBuffer(),preferAnimation:true});
  try{
  await decoder.tracks.ready;await decoder.completed;
@@ -20443,7 +20610,7 @@ async function gifWebp(f,encode){
  const wh=[...le24(f.ow-1),...le24(f.oh-1)];
  const parts=['WEBP',riff('VP8X',new Blob([new Uint8Array([18,0,0,0,...wh])])),riff('ANIM',new Blob([new Uint8Array([0,0,0,0,loops&255,loops>>8])]))];
  for(let i=0;i<track.frameCount;i++){
- if(stop||!root.isConnected)return null;
+ if(obsolete())return null;
  const {image}=await decoder.decode({frameIndex:i});
  const ms=Math.round((image.duration||100000)/1000);
  let frame;try{frame=await encode(image)}finally{image.close()}
@@ -20460,8 +20627,13 @@ async function gifWebp(f,encode){
  }finally{decoder.close()}
 }
 function decode(src){const img=new Image();img.src=src;return img.decode().then(()=>img)}
-async function add(arr){
+async function add(arr,replace=false){
  if(busy||!arr.length)return;stop=false;
+ if(files.length===1){
+  cancelPreview();
+  const old=files[0];
+  if(old.out&&(!validSettings()||old.config!==JSON.stringify(settings())))reset(old)
+ }
  lock(true);error('');const messages=[],initialCount=files.length;
  for(const a of arr){
  if(!root.isConnected)break;
@@ -20477,10 +20649,13 @@ async function add(arr){
  files.push({gif:type==="image/gif"?source:null,angle:0,light:100,name,src,bytes:local?a.size:a[4]*1000,w:img.naturalWidth,h:img.naturalHeight})}
  catch{URL.revokeObjectURL(src);messages.push(name+' se nepodařilo načíst.')}
  }
- if(files.length>initialCount&&!initialCount)await leaveGrid();
+ const changed=files.length>initialCount;
+ const transition=changed&&initialCount<2;
+ if(transition)await leaveGrid();
+ if(replace&&changed)discard(files.shift());
  lock(false);render();error(messages.join(' '));
- if(files.length>initialCount){
-  if(!initialCount)enterGrid();
+ if(transition){app.scrollTop=0;enterGrid()}
+ if(changed&&files.length>1){
   const added=q('list').children[initialCount];
   const queue=q('queue'),r=added.getBoundingClientRect(),box=queue.getBoundingClientRect();
   if(r.bottom>box.bottom||r.top<box.top)queue.scrollTo({top:queue.scrollTop+r.top-box.top-10,behavior:reduce()?'instant':'smooth'});
@@ -20495,6 +20670,17 @@ function dragging(on){
 left.ondragover=e=>{e.preventDefault();if(!busy&&!left.classList.contains('drag'))dragging(true)};
 left.ondragleave=e=>{if(!left.contains(e.relatedTarget))dragging(false)};
 left.ondrop=e=>{e.preventDefault();dragging(false);add([...e.dataTransfer.files])};
+q('demoOne').onclick=async()=>{
+ if(busy)return;
+ lock(true);
+ try{
+  const image=await decode(socialArt),canvas=document.createElement('canvas');
+  canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+  canvas.getContext('2d').drawImage(image,0,0);
+  const jpg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.97));
+  lock(false);if(root.isConnected)await add([new File([jpg],'oneplay.jpg',{type:jpg.type})])
+ }catch{lock(false);error('Ukázkový obrázek se nepodařilo načíst.')}
+};
 q('demo').onclick=async()=>{
  if(busy)return;
  lock(true);
@@ -20512,7 +20698,7 @@ q('demo').onclick=async()=>{
 };
 const paste=e=>{if(!editing&&!root.querySelector('dialog[open]')&&root.isConnected&&e.clipboardData.files.length){e.preventDefault();add([...e.clipboardData.files])}};
 document.addEventListener('paste',paste);
-const cleanup=new MutationObserver(()=>{if(!root.isConnected){stop=true;cleanup.disconnect();document.removeEventListener('paste',paste);for(const f of files){URL.revokeObjectURL(f.src);if(f.href)URL.revokeObjectURL(f.href)}}});
+const cleanup=new MutationObserver(()=>{if(!root.isConnected){stop=true;cancelPreview();preview.dispose();cleanup.disconnect();document.removeEventListener('paste',paste);for(const f of files){URL.revokeObjectURL(f.src);if(f.href)URL.revokeObjectURL(f.href)}}});
 cleanup.observe(app,{childList:true});
 function setFormat(value){
  fmt=value;
@@ -20567,10 +20753,10 @@ function showQuality(){
  range.parentElement.style.setProperty('--progress',(range.value-1)/.99+'%');
  range.style.setProperty('--fill',(range.value-1)/.99+'%');
  range.setAttribute('aria-valuetext',range.value+' %');
- if(done)invalidate();else defaultsState();
+ if(done||files.length===1)invalidate();else defaultsState();
 }
 range.oninput=()=>{pct.value=range.value;refreshQuality();showQuality()};
-pct.oninput=()=>{if(pct.validity.valid){range.value=pct.value;showQuality()}};
+pct.oninput=()=>{if(pct.validity.valid){range.value=pct.value;showQuality()}else if(files.length===1)requestPreview()};
 pct.onchange=()=>{
  pct.value=pct.value?Math.max(1,Math.min(100,Math.round(+pct.value))):range.value;
  range.value=pct.value;refreshQuality();showQuality()
@@ -20589,17 +20775,10 @@ q('zip').onclick=async()=>{
  try{const archive=picZip(await Promise.all(files.map(async f=>[f.filename,new Uint8Array(await f.out.arrayBuffer())])));const a=document.createElement('a');a.href=URL.createObjectURL(archive);a.download='AXO-obrazky.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
  catch{error('ZIP se nepodařilo vytvořit. Obrázky můžeš stáhnout jednotlivě.')}finally{lock(false);render()}
 };
-async function convert(todo){
- if(busy||!todo.length)return;
- error('');
- if(resize&&(!q('limit').value||!q('limit').checkValidity()))return error('Zadej délku od 1 do 16 384 px v celých číslech.');
- const names=new Set(files.filter(f=>f.out).map(f=>f.filename.toLowerCase())),mime='image/'+(fmt==='jpg'?'jpeg':fmt);
- stop=false;lock(true);q('all').disabled=false;q('all').textContent='Zastavit převod';
- try{
- for(const [i,f] of todo.entries()){
- const card=q('list').children[files.indexOf(f)];card.classList.add('processing');card.querySelector('.cvbadge').textContent='Převádím';summary(true);
- const tick=new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.min(600,1800/todo.length)));
- const scale=resize?Math.min(1,Number(q('limit').value)/Math.max(f.w,f.h)):1;
+async function encodeOutput(source,options,obsolete){
+ const {fmt,limit,quality}=options,mime='image/'+(fmt==='jpg'?'jpeg':fmt);
+ const f={...source};
+ const scale=limit?Math.min(1,limit/Math.max(f.w,f.h)):1;
  const swap=f.angle%180;
  const c=document.createElement('canvas');c.width=f.ow=Math.max(1,Math.round((swap?f.h:f.w)*scale));c.height=f.oh=Math.max(1,Math.round((swap?f.w:f.h)*scale));
  const ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';
@@ -20608,10 +20787,25 @@ async function convert(todo){
  if(fmt==='jpg'){ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height)}
  ctx.translate(c.width/2,c.height/2);ctx.rotate(f.angle*Math.PI/180);ctx.filter='brightness('+f.light+'%)';
  const w=swap?c.height:c.width,h=swap?c.width:c.height;ctx.drawImage(img,-w/2,-h/2,w,h);
- return new Promise(r=>c.toBlob(r,mime,+q('quality').value/100))};
- const blob=f.gif&&fmt==='webp'&&window.ImageDecoder?await gifWebp(f,encode):await encode(await decode(f.src));c.width=0;
- await tick;if(stop||!root.isConnected)break;
+ return new Promise(r=>c.toBlob(r,mime,quality/100))};
+ const blob=f.gif&&fmt==='webp'&&window.ImageDecoder?await gifWebp(f,encode,obsolete):await encode(await decode(f.src));c.width=0;
+ if(obsolete())return null;
  if(blob?.type!==mime)throw Error('format');
+ return {out:blob,ow:f.ow,oh:f.oh,config:JSON.stringify(options)}
+}
+async function convert(todo){
+ if(busy||!todo.length)return;
+ error('');
+ if(resize&&(!q('limit').value||!q('limit').checkValidity()))return error('Zadej délku od 1 do 16 384 px v celých číslech.');
+ const names=new Set(files.filter(f=>f.out).map(f=>f.filename.toLowerCase()));
+ stop=false;lock(true);q('all').disabled=false;q('all').textContent='Zastavit převod';
+ try{
+ for(const [i,f] of todo.entries()){
+ const card=q('list').children[files.indexOf(f)];card.classList.add('processing');card.querySelector('.cvbadge').textContent='Převádím';summary(true);
+ const tick=new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.min(600,1800/todo.length)));
+ const result=await encodeOutput(f,settings(),()=>stop||!root.isConnected);
+ await tick;if(stop||!root.isConnected)break;
+ Object.assign(f,result);const blob=result.out;
  const base=f.base||f.name.replace(/\\.[^.]+$/,'').replace(/[\\\\/]/g,'-')||'obrazek';let n=1;
  f.filename=base+'.'+fmt;while(names.has(f.filename.toLowerCase()))f.filename=base+'-'+(++n)+'.'+fmt;
  names.add(f.filename.toLowerCase());f.out=blob;f.href=URL.createObjectURL(blob);
@@ -20621,6 +20815,223 @@ async function convert(todo){
  }catch{error('Převod se nezdařil. Zkus menší rozměry nebo jiný formát.')}
  finally{lock(false);render()}
 }
+// Při změně rozměrů zůstávají obě vrstvy zarovnané. Měřítko se vztahuje k výstupu.
+function previewSurface(){
+ const stage=q('stage'),range=q('split'),divider=q('divider');
+ let file,scale=1,fit=1,x=0,y=0,mode='fit',drag,entrance=0;
+ const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+ const width=()=>file.out?file.ow:file.w,height=()=>file.out?file.oh:file.h;
+ function split(n){
+  range.value=n;
+  range.setAttribute('aria-valuetext',range.value+' % originálu');
+  stage.style.setProperty('--pos',range.value+'%');
+  divider.querySelector('i').style.left=(1.5+clamp(0,22-stage.clientWidth*range.value/100,stage.clientWidth*(1-range.value/100)-22))+'px';
+ }
+ function draw(){
+  if(!file||!stage.clientWidth||!stage.clientHeight)return;
+  const w=stage.clientWidth,h=stage.clientHeight;
+  fit=Math.min(w/width(),h/height());
+  scale=mode==='fit'?fit:mode==='actual'?1:clamp(scale,Math.min(fit,1),Math.max(fit*8,8));
+  const W=width()*scale,H=height()*scale;
+  const dx=Math.max(0,(W-w)/2),dy=Math.max(0,(H-h)/2);
+  x=clamp(x,-dx,dx);y=clamp(y,-dy,dy);
+  for(const img of [q('before'),q('after')]){
+   img.style.width=W+'px';img.style.height=H+'px';
+   img.style.transform='translate('+x+'px,'+y+'px)';
+  }
+  split(range.value);stage.classList.toggle('can-pan',dx>.5||dy>.5);
+  q('factor').textContent=(scale<.1?+(scale*100).toFixed(1):Math.round(scale*100)).toLocaleString('cs-CZ')+' %';
+  q('minus').disabled=scale<=Math.min(fit,1)+.0001;
+  q('plus').disabled=scale>=Math.max(fit*8,8)-.0001;
+  q('actual').setAttribute('aria-pressed',mode==='actual');
+  q('fit').setAttribute('aria-pressed',mode==='fit');
+ }
+ function zoom(next,px=0,py=0){
+  const k=clamp(next,Math.min(fit,1),Math.max(8,fit*8))/scale;
+  x=px+(x-px)*k;y=py+(y-py)*k;scale*=k;mode='custom';draw()
+ }
+ function center(type){mode=type;x=y=0;draw()}
+ function moveSplit(n){cancelAnimationFrame(entrance);split(n)}
+ function reveal(){
+  if(reduce()){split(50);return}
+  const start=performance.now();
+  function frame(t){
+   const ratio=clamp((t-start)/430,0,1);
+   split(50+46*(1-ratio)**3);
+   if(ratio<1)entrance=requestAnimationFrame(frame)
+  }
+  entrance=requestAnimationFrame(frame)
+ }
+ range.oninput=()=>moveSplit(range.value);
+ stage.onpointerdown=e=>{
+  if(e.button!==0||!file)return;
+  const rect=stage.getBoundingClientRect(),at=e.clientX-rect.left;
+  const pan=stage.classList.contains('can-pan')&&(!divider.contains(e.target)&&Math.abs(at-rect.width*range.value/100)>20||!file.out);
+  if(!pan&&!file.out)return;
+  e.preventDefault();stage.setPointerCapture(e.pointerId);
+  drag={pan,id:e.pointerId,x:e.clientX-x,y:e.clientY-y,rect};
+  stage.classList.toggle('panning',pan);
+  if(!pan)moveSplit(at*100/rect.width);
+ };
+ stage.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  if(drag.pan){x=e.clientX-drag.x;y=e.clientY-drag.y;draw()}
+  else moveSplit((e.clientX-drag.rect.left)*100/drag.rect.width)
+ };
+ stage.onlostpointercapture=stage.onpointercancel=stage.onpointerup=()=>{drag=null;stage.classList.remove('panning')};
+ stage.addEventListener('wheel',e=>{
+  if(!file)return;
+  e.preventDefault();
+  const r=stage.getBoundingClientRect();
+  const d=e.deltaY*(e.deltaMode===1?16:1);
+  zoom(scale*Math.exp(clamp(-d*(e.ctrlKey ? .012 : .0025),-.7,.7)),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)
+ },{passive:false});
+ stage.ondblclick=()=>center(mode==='fit'?'actual':'fit');
+ q('minus').onclick=()=>zoom(scale/1.25);
+ q('plus').onclick=()=>zoom(scale*1.25);
+ q('actual').onclick=()=>center('actual');q('fit').onclick=()=>{center('fit');moveSplit(50)};
+ const orig=q('orig');
+ function original(on){stage.classList.toggle('show-original',on);orig.setAttribute('aria-pressed',on)}
+ orig.onpointerdown=e=>{if(e.button===0){orig.setPointerCapture(e.pointerId);original(true)}};
+ orig.onlostpointercapture=orig.onpointercancel=orig.onpointerup=orig.onblur=()=>original(false);
+ orig.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();original(true)}};
+ orig.onkeyup=e=>{if([' ','Enter'].includes(e.key))original(false)};
+ orig.dataset.axTip='Podržením zobrazíš originál';
+ function focus(on){
+  root.classList.toggle('cv-focus',on);
+  const label=on?'Zobrazit nastavení':'Skrýt nastavení';
+  q('focus').setAttribute('aria-label',label);
+  q('focus').innerHTML=on?shrinkIcon:focusIcon;
+  draw()
+ }
+ q('focus').onclick=()=>focus(!root.classList.contains('cv-focus'));
+ root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!editing&&root.classList.contains('cv-focus'))focus(false)});
+ const observer=new ResizeObserver(draw);observer.observe(stage);
+ function open(f){
+  if(file===f){draw();return}
+  cancelAnimationFrame(entrance);file=f;original(false);
+  q('before').src=f.src;q('after').removeAttribute('src');
+  stage.classList.remove('preview-ready');range.disabled=true;
+  center('fit');split(50);
+ }
+ function ready(){
+  const initial=!stage.classList.contains('preview-ready');
+  q('after').src=file.href;range.disabled=false;
+  stage.classList.add('preview-ready');draw();
+  if(initial)reveal();
+ }
+ function close(){
+  if(!file)return;
+  cancelAnimationFrame(entrance);file=null;drag=null;focus(false);
+  q('before').removeAttribute('src');q('after').removeAttribute('src')
+ }
+ return {open,ready,close,dispose(){close();observer.disconnect()}}
+}
+const preview=previewSurface();
+let revision=0,debounce,previousPercent=0,numberFrame=0;
+const formatLabel=()=>fmt==='webp'?'WebP':fmt.toUpperCase();
+const outputName=f=>(f.base||stem(f.name).replace(/[\\\\/]/g,'-'))+'.'+fmt;
+function syncName(f){
+ const name=q('name');if(!name)return;
+ name.querySelector('span').textContent=f.out?f.filename:outputName(f);
+ name.setAttribute('aria-label','Přejmenovat · '+name.textContent);
+ name.dataset.axTip='Přejmenovat · '+name.textContent;
+}
+function settings(){
+ return {fmt,quality:fmt==='png'?100:+range.value,limit:resize?+q('limit').value:0}
+}
+function validSettings(){
+ return (!resize||q('limit').validity.valid)&&(fmt==='png'||pct.validity.valid)
+}
+function cancelPreview(){
+ ++revision;clearTimeout(debounce);cancelAnimationFrame(numberFrame)
+}
+function pending(message,failed=false){
+ const state=q('change'),save=q('save');
+ state.className=failed?'cv-failed':'cv-pending';
+ state.textContent=message;
+ if(!failed)state.insertAdjacentHTML('beforeend','<span aria-hidden="true"><i></i><i></i><i></i></span>');
+ save.disabled=true;save.classList.remove('cv-download');delete save.dataset.axTip;
+ save.removeAttribute('aria-label');save.textContent='Stáhnout '+formatLabel();
+ q('editor').disabled=true;
+}
+function percentage(percent){
+ const label=q('change'),increase=percent<0;
+ cancelAnimationFrame(numberFrame);
+ const from=previousPercent,started=performance.now();
+ label.className=increase?'cv-grow':'cv-shrink';
+ const show=n=>{
+  const amount=Math.abs(n).toLocaleString('cs-CZ',{maximumFractionDigits:1});
+  label.textContent=percent===0?'Stejná velikost':(increase?'↑ ':'↓ ')+(amount==='0'?' < 0,1':amount)+' % '+(increase?'větší':'menší');
+ };
+ function tick(t){
+  const k=reduce()?1:Math.min(1,Math.max(0,t-started)/250);
+  previousPercent=from+(percent-from)*(1-(1-k)**3);
+  show(previousPercent);
+  if(k<1)numberFrame=requestAnimationFrame(tick)
+ }
+ tick(started)
+}
+function showResult(f){
+ const ratio=f.out.size/f.bytes;
+ syncName(f);preview.ready();
+ q('new').textContent=q('outType').textContent=formatLabel();
+ q('outBytes').textContent=size(f.out.size);
+ q('outPx').textContent=f.ow+' × '+f.oh+' px';
+ q('srcBar').style.width=Math.min(100,100/ratio)+'%';
+ q('outBar').style.width=Math.min(100,100*ratio)+'%';
+ percentage(100*(1-ratio));
+ q('editor').disabled=false;
+ q('save').disabled=false;downloadButton(q('save'),'Stáhnout '+formatLabel(),f.out.size);
+}
+function requestPreview(delay=150){
+ cancelPreview();
+ const f=files[0],ticket=revision,options=settings(),key=JSON.stringify(options);
+ defaultsState();syncName(f);
+ if(!validSettings()){
+  pending(resize&&!q('limit').validity.valid?'Zadej 1 až 16 384 px':'Zadej 1 až 100 %',true);return
+ }
+ if(f.out&&f.config===key){showResult(f);return}
+ pending('Převádím');
+ const obsolete=()=>ticket!==revision||!root.isConnected||files.length!==1||files[0]!==f;
+ debounce=setTimeout(async()=>{
+  let url;
+  try{
+   if(obsolete())return;
+   const result=await encodeOutput(f,options,obsolete);
+   if(obsolete())return;
+   url=URL.createObjectURL(result.out);
+   await decode(url);
+   if(obsolete())return;
+   const old=f.href;
+   Object.assign(f,result,{href:url,config:key,filename:outputName(f)});
+   url=null;showResult(f);
+   if(old)URL.revokeObjectURL(old)
+  }catch{
+   if(!obsolete())pending('Převod se nezdařil. Zkus jiný formát.',true)
+  }finally{if(url)URL.revokeObjectURL(url)}
+ },delay)
+}
+function singleView(f){
+ preview.open(f);
+ q('srcType').textContent=f.name.split('.').pop().toUpperCase();
+ q('srcPx').textContent=f.w+' × '+f.h+' px';q('srcBytes').textContent=size(f.bytes);
+ if(!f.out){
+  previousPercent=0;
+  q('outType').textContent=formatLabel();q('outPx').textContent=q('outBytes').textContent='—';
+  q('srcBar').style.width='100%';q('outBar').style.width='0%'
+ }
+ requestPreview(0)
+}
+q('name').onclick=e=>{if(!busy)rename(files[0],e.currentTarget,true)};
+q('editor').onclick=()=>{if(!busy&&files[0]?.out)edit(files[0],true)};
+q('save').onclick=()=>{if(!busy&&files[0]?.out)saveOne(files[0])};
+q('more').onclick=()=>input.click();
+q('remove').onclick=()=>removeFiles(0);
+const replacement=input.cloneNode();
+replacement.id='cvreplacement';replacement.multiple=false;left.append(replacement);
+q('replace').onclick=()=>replacement.click();
+replacement.onchange=()=>{add([...replacement.files],true);replacement.value=''};
 setFormat('webp');render();if(batch.length)add(batch);
 }
 function picTool(tool,ids,btn){
