@@ -1,0 +1,446 @@
+{
+  "started": "2027-01-01T11:24:41.240Z",
+  "rows": [
+    {
+      "address": "https://www.o2.cz/osobni/oneplay",
+      "width": 1440,
+      "step": "done",
+      "http": 200,
+      "first": [
+        1252,
+        "done",
+        "current",
+        true
+      ],
+      "state": [
+        "1.1",
+        "1.1.7",
+        "1.4.3",
+        "done",
+        "current",
+        true
+      ],
+      "prices": 13,
+      "komfort": [
+        [
+          199,
+          "match",
+          [
+            [
+              "PASS",
+              "STATED_PRICE",
+              199
+            ],
+            [
+              "PASS",
+              "STATED_PRICE",
+              199
+            ],
+            [
+              "INFO",
+              "ANNOUNCED_PRICE",
+              249
+            ]
+          ]
+        ]
+      ],
+      "dom": {
+        "nodes": 13,
+        "resolved": 13,
+        "visible": 13,
+        "amount": 13,
+        "images": 135,
+        "sameSrc": 135,
+        "bytesKnown": 78,
+        "sameBytes": 78,
+        "komfortCards": [
+          [
+            199
+          ]
+        ],
+        "faqOpen": 0,
+        "canonical": [
+          1,
+          1,
+          true
+        ],
+        "robots": [
+          0,
+          0,
+          true
+        ],
+        "viewport": [
+          2,
+          2,
+          true
+        ]
+      },
+      "files": {
+        "shown": 135,
+        "shownMeasured": 80,
+        "files": 55,
+        "totalBytes": 5431722
+      },
+      "before": "HEADERS_NOT_CHECKED",
+      "after": [
+        "checked",
+        200,
+        "ALLOWED"
+      ],
+      "events": 7,
+      "valid": true
+    },
+    {
+      "address": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+      "width": 1440,
+      "step": "done",
+      "http": 200,
+      "first": [
+        773,
+        "done",
+        "current",
+        true
+      ],
+      "state": [
+        "1.1",
+        "1.1.7",
+        "1.4.3",
+        "done",
+        "current",
+        true
+      ],
+      "prices": 7,
+      "komfort": [],
+      "dom": {
+        "nodes": 7,
+        "resolved": 7,
+        "visible": 7,
+        "amount": 7,
+        "images": 34,
+        "sameSrc": 34,
+        "bytesKnown": 31,
+        "sameBytes": 31,
+        "komfortCards": [],
+        "faqOpen": 0,
+        "canonical": [
+          1,
+          1,
+          true
+        ],
+        "robots": [
+          0,
+          0,
+          true
+        ],
+        "viewport": [
+          2,
+          2,
+          true
+        ]
+      },
+      "files": {
+        "shown": 34,
+        "shownMeasured": 33,
+        "files": 36,
+        "totalBytes": 679345
+      },
+      "before": "HEADERS_NOT_CHECKED",
+      "after": [
+        "checked",
+        200,
+        "ALLOWED"
+      ],
+      "events": 7,
+      "valid": true
+    },
+    {
+      "address": "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365",
+      "width": 1440,
+      "step": "done",
+      "http": 200,
+      "first": [
+        811,
+        "done",
+        "current",
+        true
+      ],
+      "state": [
+        "1.1",
+        "1.1.7",
+        "1.4.3",
+        "done",
+        "current",
+        true
+      ],
+      "prices": 3,
+      "komfort": [],
+      "dom": {
+        "nodes": 3,
+        "resolved": 3,
+        "visible": 3,
+        "amount": 3,
+        "images": 32,
+        "sameSrc": 32,
+        "bytesKnown": 30,
+        "sameBytes": 30,
+        "komfortCards": [],
+        "faqOpen": 0,
+        "canonical": [
+          1,
+          1,
+          true
+        ],
+        "robots": [
+          0,
+          0,
+          true
+        ],
+        "viewport": [
+          2,
+          2,
+          true
+        ]
+      },
+      "files": {
+        "shown": 32,
+        "shownMeasured": 32,
+        "files": 32,
+        "totalBytes": 932162
+      },
+      "before": "HEADERS_NOT_CHECKED",
+      "after": [
+        "checked",
+        200,
+        "ALLOWED"
+      ],
+      "events": 7,
+      "valid": true
+    },
+    {
+      "address": "https://www.o2.cz/osobni/oneplay/smart-tv",
+      "width": 1440,
+      "step": "done",
+      "http": 200,
+      "first": [
+        903,
+        "done",
+        "current",
+        true
+      ],
+      "state": [
+        "1.1",
+        "1.1.7",
+        "1.4.3",
+        "done",
+        "current",
+        true
+      ],
+      "prices": 7,
+      "komfort": [
+        [
+          199,
+          "unverified",
+          []
+        ]
+      ],
+      "dom": {
+        "nodes": 7,
+        "resolved": 7,
+        "visible": 7,
+        "amount": 7,
+        "images": 80,
+        "sameSrc": 80,
+        "bytesKnown": 77,
+        "sameBytes": 77,
+        "komfortCards": [
+          [
+            199
+          ]
+        ],
+        "faqOpen": 0,
+        "canonical": [
+          1,
+          1,
+          true
+        ],
+        "robots": [
+          0,
+          0,
+          true
+        ],
+        "viewport": [
+          2,
+          2,
+          true
+        ]
+      },
+      "files": {
+        "shown": 80,
+        "shownMeasured": 79,
+        "files": 52,
+        "totalBytes": 8968941
+      },
+      "before": "HEADERS_NOT_CHECKED",
+      "after": [
+        "checked",
+        200,
+        "ALLOWED"
+      ],
+      "events": 7,
+      "valid": true
+    },
+    {
+      "address": "https://www.o2.cz/osobni/oneplay",
+      "width": 390,
+      "step": "done",
+      "http": 200,
+      "first": [
+        1116,
+        "done",
+        "current",
+        true
+      ],
+      "state": [
+        "1.1",
+        "1.1.7",
+        "1.4.3",
+        "done",
+        "current",
+        true
+      ],
+      "prices": 10,
+      "komfort": [
+        [
+          199,
+          "match",
+          [
+            [
+              "PASS",
+              "STATED_PRICE",
+              199
+            ],
+            [
+              "PASS",
+              "STATED_PRICE",
+              199
+            ],
+            [
+              "INFO",
+              "ANNOUNCED_PRICE",
+              249
+            ]
+          ]
+        ]
+      ],
+      "dom": {
+        "nodes": 10,
+        "resolved": 10,
+        "visible": 10,
+        "amount": 10,
+        "images": 111,
+        "sameSrc": 111,
+        "bytesKnown": 79,
+        "sameBytes": 79,
+        "komfortCards": [
+          [
+            199
+          ]
+        ],
+        "faqOpen": 0,
+        "canonical": [
+          1,
+          1,
+          true
+        ],
+        "robots": [
+          0,
+          0,
+          true
+        ],
+        "viewport": [
+          2,
+          2,
+          true
+        ]
+      },
+      "files": {
+        "shown": 111,
+        "shownMeasured": 81,
+        "files": 55,
+        "totalBytes": 4881195
+      },
+      "before": "HEADERS_NOT_CHECKED",
+      "after": [
+        "checked",
+        200,
+        "ALLOWED"
+      ],
+      "events": 7,
+      "valid": true
+    },
+    {
+      "address": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+      "width": 390,
+      "step": "done",
+      "http": 200,
+      "first": [
+        799,
+        "done",
+        "current",
+        true
+      ],
+      "state": [
+        "1.1",
+        "1.1.7",
+        "1.4.3",
+        "done",
+        "current",
+        true
+      ],
+      "prices": 7,
+      "komfort": [],
+      "dom": {
+        "nodes": 7,
+        "resolved": 7,
+        "visible": 7,
+        "amount": 7,
+        "images": 34,
+        "sameSrc": 34,
+        "bytesKnown": 32,
+        "sameBytes": 32,
+        "komfortCards": [],
+        "faqOpen": 0,
+        "canonical": [
+          1,
+          1,
+          true
+        ],
+        "robots": [
+          0,
+          0,
+          true
+        ],
+        "viewport": [
+          2,
+          2,
+          true
+        ]
+      },
+      "files": {
+        "shown": 34,
+        "shownMeasured": 34,
+        "files": 35,
+        "totalBytes": 519961
+      },
+      "before": "HEADERS_NOT_CHECKED",
+      "after": [
+        "checked",
+        200,
+        "ALLOWED"
+      ],
+      "events": 7,
+      "valid": true
+    }
+  ],
+  "browser": "Google Chrome 159.0.8154.112"
+}

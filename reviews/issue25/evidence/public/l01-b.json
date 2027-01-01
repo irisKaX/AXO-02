@@ -47,8 +47,8 @@
     {
       "id": "L01",
       "result": "PASS",
-      "status": "done",
-      "display": "current",
+      "status": "stale",
+      "display": "outdated",
       "prices": 7,
       "signal": "HEADERS_NOT_CHECKED",
       "files": {
