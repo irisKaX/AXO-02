@@ -123,4 +123,4 @@ async function run() {
   save('novel', rows);
   if (rows.some((r) => !r.ok)) process.exitCode = 1;
 }
-if (process.argv[3] === 'run') await run();
+if (process.argv[3] === 'novel') await run();
