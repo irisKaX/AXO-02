@@ -3546,6 +3546,83 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 @keyframes cv-turn{from{rotate:0deg}70%,to{rotate:180deg}}
 @media(prefers-reduced-motion:reduce){#cv #cvjob>span svg{animation:none}}
 </style>
+<style id="qt343">
+/* QT1.3.4.3 – částečný výsledek, neúspěšné převody a nahrávání */
+#app #cv :is(#cvfeedback,#cvrejected,#cvissues,.cv-diagnostic)[hidden]{display:none!important}
+#app #cv.multi #cvreport .cvtrack{display:flex}
+#app #cv.multi #cvreport .cvtrack i{display:block;flex:none;border-radius:0;height:100%}
+#app #cv.multi #cvreport #cvred{background:#ef233c;transition:width .26s var(--ax-ease)}
+#app #cv.multi #cvreport[data-state=warning] #cvmeter{background:#1ee308}
+#app #cv.multi #cvreport[data-state=warning]>div:nth-child(2)>svg{color:#c61836}
+#app #cv.multi #cvreport #cvissues,#app #cv #cvrejected{
+ padding:0;border:0;background:none;color:#c61836;display:inline-flex;align-items:center;gap:4px;
+ box-shadow:none;font-size:14px;line-height:21px;font-weight:700;white-space:nowrap;min-height:0;height:auto;border-radius:4px}
+#app #cv.multi #cvreport #cvissues:hover,#app #cv #cvrejected:hover{text-decoration:underline;text-underline-offset:3px}
+#app #cv #cvrejected{font-size:13px;margin-left:10px}
+#app #cv #cvrejected svg{width:15px;height:15px;color:inherit;stroke-width:2}
+#app #cv #cvfeedback{display:flex;align-items:center;gap:14px;z-index:25}
+#cv.has-picks #cvfeedback{bottom:92px}
+#app #cv #cvfeedback button{background:none;color:white;text-decoration:underline;text-underline-offset:3px;padding:4px;font-size:14px;font-weight:650}
+#app #cv.multi #cvbar.partial #cvall{color:#161617;background:white;border:1px solid #d5d4db}
+#app #cv.multi #cvbar.partial #cvall:hover{color:#6d29d9;border-color:#6d29d9}
+#app #cv.multi #cvbar.partial #cvzip{width:169px}
+#app #cv.multi .cvitem .cvbadge.failed{gap:4px;box-shadow:none;border:0;font-size:12px;line-height:1;cursor:pointer;background:#c61836;color:white}
+#app #cv.multi .cvitem .cvbadge.failed:enabled:hover{background:#a4102b}
+#app #cv.multi .cvitem .cvbadge.failed svg{width:14px;height:14px;stroke-width:2.4}
+#app #cv.multi .cvitem.processing .cvbadge svg{animation:cv-turn 1s linear infinite;width:13px;height:13px}
+#cv.multi .cv-bytes strong{font-size:13px;color:#c61836;white-space:nowrap;font-weight:650}
+#app #cv.multi .cvitem .cvphoto.cv-broken{background:#f5f5f6;align-content:center;justify-items:center;gap:9px;color:#545260;cursor:pointer}
+#app #cv .cv-broken svg{width:38px;height:38px;stroke-width:1.55}
+#app #cv .cv-broken b{font-size:14px;font-weight:600}
+#app #cv.as-list .cv-broken b{display:none}
+#app #cv.as-list .cv-broken svg{width:23px;height:23px}
+#app #cv.multi .cvitem:has(.cv-broken) .cvactions{grid-template-columns:1fr var(--size)}
+#app #cv .cv-problem{flex-direction:column;font-size:14px;width:min(470px,90vw);text-align:left}
+#app #cv .cv-problem:has(.cv-rejected-row){width:min(585px,90vw)}
+#cv .cv-problem section{grid-template-columns:minmax(0,1fr);gap:12px;scrollbar-gutter:auto}
+#cv .cv-problem :is(p,small){color:#565562;margin:0;font-size:14px;line-height:1.5}
+#cv .cv-problem b{font-size:15px;overflow-wrap:anywhere}
+#cv .cv-problem .cvlink{justify-self:start;white-space:nowrap;font-size:14px}
+#cv .cv-fault-title{display:flex;gap:7px;align-items:center;color:#c61836}
+#cv .cv-fault-title svg{width:18px;height:18px}
+#cv .cv-diagnostic{padding:10px 12px;border-radius:10px;background:#f5f5f6;font-size:13px;line-height:1.65}
+#cv .cv-rejected-row{display:flex;gap:14px;align-items:center}
+#cv .cv-rejected-row+.cv-rejected-row{border-top:1px solid #dedde4;padding-top:12px}
+#cv .cv-rejected-row div{flex:1;min-width:0;display:grid;gap:4px}
+#cv .cv-rejected-row i{width:44px;height:44px;border-radius:10px;background:#f5f5f6;display:grid;place-items:center}
+#cv .cv-rejected-row i svg{width:24px;height:24px;color:#c61836}
+#cv .cv-problem .ax-step{width:180px;display:flex;align-items:center;border:1px solid #bcb9c9;border-radius:10px;overflow:hidden;padding:4px;gap:6px}
+#cv .cv-problem .ax-step:focus-within{border-color:#6d29d9;box-shadow:0 0 0 4px #6d29d919}
+#cv .cv-problem .ax-step input{width:64px;text-align:right;border:none;padding:0;outline:none}
+#cv .cv-problem .ax-step button{width:30px;height:30px;background:#161617;color:white;border-radius:7px}
+#cv .cv-problem .ax-step button:hover{background:#6d29d9}
+@media(max-width:1300px){
+ #app #cv.multi #cvbar.partial{gap:6px}
+ #app #cv.multi #cvbar.partial button{font-size:13px;padding-inline:10px}
+ #app #cv.multi #cvbar.partial #cvzip{min-width:149px;width:149px;padding:0}
+ #app #cv.multi:has(#cvbar.partial) .cvtitle h1{font-size:30px}
+}
+@media(max-width:1120px){
+ #app #cv.multi #cvbar.partial :is(#cvclear,#cvadd,#cvsettingsToggle) svg{display:none}
+ #app #cv.multi #cvbar.partial button{padding-inline:8px}
+ #app #cv.multi #cvreport:has(#cvrejected:not([hidden]))>div:first-child>svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #app #cv.multi #cvreport #cvred{transition:none}
+ #app #cv.multi .cvitem.processing .cvbadge svg{animation:none}
+}
+#cv.multi #cvreport>div:first-child>div:has(#cvrejected:not([hidden])){display:grid;grid-template-columns:1fr auto;align-items:center}
+#cv.multi #cvreport #cvtotalInfo{grid-area:2/1/3/-1}
+#app #cv #cvfeedback button{border:0;outline-offset:3px}
+#app #cv #cvfeedback button:focus-visible{outline:2px solid white}
+#app #cv #cvfeedback button:hover{color:#1ee308}
+#app #cv:not(.multi) #cvrejected{margin:4px 0 0}
+#cv.multi #cvreport #cvsourceInfo{min-width:0;text-overflow:ellipsis;overflow:hidden}
+#app #cv.multi #cvreport[data-state=warning]>div:nth-child(2)>svg{color:#c61836!important}
+#app #cv.multi .cvitem.processing .cvbadge svg{animation:cv-retry 1s linear infinite}
+@keyframes cv-retry{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){#app #cv.multi .cvitem.processing .cvbadge svg{animation:none}}
+</style>
 <style id="quick-layout">:is(#cv:not(.filled),#qrapp,main.quick-intro){
  --edge:clamp(15px,3vh,36px);--under:18px;--between:20px;
  display:flex;flex-direction:column;box-sizing:border-box;width:90%;max-width:1400px;height:100%;margin:0 auto;padding:var(--edge) 0;gap:var(--between);color:#24242b;font:15px/1.4 Arial,sans-serif;
@@ -20678,7 +20755,7 @@ const multiBar=\`<div id="cvbar" hidden>
 <button id="cvall"></button><button id="cvzip" hidden></button></div>
 <div id="cvreport" hidden>
  <div>\${svg('<rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12M7 14l4-4 3 3 3-4 4 5"/><circle cx="11" cy="7" r=".7"/>')}<div><b id="cvsourceInfo"></b><span id="cvtotalInfo"></span></div></div>
- <div>\${glyph('M4 8l4-4m-4 4 4 4M4 8h12a4 4 0 0 1 4 4M20 16l-4 4m4-4-4-4m4 4H8a4 4 0 0 1-4-4')}<div><div class="cvrow"><b id="cvprogressInfo" role="status"></b><strong id="cvportion"></strong></div><div class="cvtrack" role="progressbar" aria-label="Dokončené převody" aria-valuemin="0"><i id="cvmeter"></i></div></div></div>
+ <div>\${glyph('M4 8l4-4m-4 4 4 4M4 8h12a4 4 0 0 1 4 4M20 16l-4 4m4-4-4-4m4 4H8a4 4 0 0 1-4-4')}<div><div class="cvrow"><b id="cvprogressInfo" role="status"></b><strong id="cvportion"></strong><button id="cvissues" hidden></button></div><div class="cvtrack" role="progressbar" aria-label="Dokončené převody" aria-valuemin="0"><i id="cvmeter"></i><i id="cvred"></i></div></div></div>
  <div>\${glyph('M3 5l7 7 4-4 7 9m-7 0h7v-7')}<div><div class="cvrow"><b id="cvsavingInfo"></b><strong id="cvratio" hidden></strong></div><span id="cvoutputInfo"></span></div></div>
 </div>\`;
 const closeMark=glyph('M6 6l12 12M18 6L6 18'),searchMark=svg('<circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/>');
@@ -20753,7 +20830,7 @@ app.innerHTML=\`<div id="cv">
 <div class="slRange"><input type="range" min="1" max="100" value="85" id="cvquality"><span aria-hidden="true" class="slTrack"><span class="slFill"></span><span class="slThumb"></span></span></div><div class="cvrow cvends"><span>Menší soubor</span><span>Vyšší kvalita</span></div></div></div>
 <p id="cvgifnote" hidden>U animovaného GIFu se uloží jen první snímek.</p></div>
 <div class="cvpart"><button role="switch" aria-checked="false" id="cvresize" aria-controls="cvsize"><b>Zmenšit obrázky</b><i></i></button><div id="cvsize" inert><div><div class="cvrow"><label for="cvlimit">Delší strana</label><input id="cvlimit" type="number" step="1" min="1" max="16384" value="1920" required aria-label="Delší strana v pixelech"></div></div></div><p id="cvsizedesc">Původní rozměry zůstanou zachované.</p></div>
-\${soloResult}</section></div>\${noticeUI}</div>\`;
+\${soloResult}</section></div>\${noticeUI}<button id="cvrejected" hidden></button><div id="cvfeedback" class="ax-msg" hidden><span role="status"></span><button>Zobrazit</button></div></div>\`;
 app.scrollTop=0;
 const root=app.querySelector('#cv'),q=k=>root.querySelector('#cv'+k),input=q('input'),left=q('left'),files=[];
 let fmt='webp',resize=false,busy=false,done=false,stop=false;
@@ -20778,6 +20855,115 @@ function enterGrid(){
  motion(root.querySelector('.cvgrid'),[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],210);
 }
 // Hláška má vlastní časovač. Poslední odebrání lze vrátit i po jejím skrytí.
+// QT1.3.4.3 – důvod chyby a akce patří ke konkrétnímu souboru.
+const demo=new URLSearchParams(parent.location.search).get('ukazka');
+const rejected=[],healing=new Set(),simulations=new WeakMap();
+let zipExample=demo==='archiv',preparing=false,feedbackTimer;
+const problems={
+ unreadable:['Nelze načíst','Obrázek se nepodařilo načíst. Vyber jinou kopii souboru.','Nahradit soubor'],
+ broken:['Poškozený soubor','Obrázek je poškozený. Vyber funkční kopii souboru.','Nahradit soubor'],
+ unsupported:['Nepodporovaný formát','Tento formát AXO nepodporuje. Vyber obrázek v některém z podporovaných formátů.','Nahradit soubor'],
+ size:['Nad 40 MB','Soubor překračuje limit 40 MB. Vyber menší soubor.','Nahradit soubor'],
+ dimensions:['Velké rozměry','Rozlišení je pro převod příliš vysoké. Zmenši delší stranu jen u tohoto obrázku.','Upravit rozměry'],
+ memory:['Málo paměti','Pro převod není dostatek paměti. Zavři nepotřebné karty a zkus převod znovu.','Zkusit znovu'],
+ format:['Chyba formátu','Výstup se nepodařilo uložit v požadovaném formátu. Zkus převod znovu nebo změň výstupní formát.','Zkusit znovu'],
+ conversion:['Převod selhal','Výstup se nepodařilo vytvořit. Zkus převod znovu nebo vyber jinou kopii obrázku.','Zkusit znovu']
+};
+const warnIcon=svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/>');
+const brokenArt=svg('<path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4M3 17l5-5 2 2m4 0 2-2 5 5M14 2l-4 8 4 3-4 9"/><circle cx="7" cy="7" r="1"/>');
+const retryable=f=>f.failed&&['conversion','format','memory'].includes(f.failed);
+const retryableOrNew=f=>!f.out&&(!f.failed||retryable(f));
+function reason(e){
+ if(e?.message==='dimensions')return 'dimensions';
+ if(e?.message==='format')return 'format';
+ if(e?.message==='unreadable')return 'unreadable';
+ if(e?.name==='OutOfMemoryError'||/out of memory/i.test(e?.message||''))return 'memory';
+ return 'conversion'
+}
+function feedback(text,action){
+ hideUndo();const el=q('feedback'),b=el.querySelector('button');
+ clearTimeout(feedbackTimer);el.hidden=false;el.querySelector('span').textContent=text;
+ b.hidden=!action;b.onclick=action?()=>{el.hidden=true;action()}:null;
+ const dismiss=()=>{if(el.matches(':hover,:focus-within'))feedbackTimer=setTimeout(dismiss,400);else el.hidden=true};
+ feedbackTimer=setTimeout(dismiss,action?4000:2600)
+}
+function updateRejected(){
+ const b=q('rejected');
+ b.hidden=!rejected.length;
+ b.innerHTML=warnIcon+' Nenačteno · '+rejected.length;
+ b.setAttribute('aria-label','Zobrazit nenačtené soubory · '+rejected.length);
+ const target=files.length>1?q('sourceInfo').parentElement:root.querySelector('.cvtitle>div');
+ if(b.parentElement!==target)target.append(b)
+}
+function panel(title,content,foot=''){
+ const d=document.createElement('dialog');
+ d.className='cv-refine cv-problem';d.setAttribute('aria-label',title);
+ d.innerHTML=\`<header><h2>\${title}</h2><button aria-label="Zavřít">\${closeMark}</button></header>
+ <section>\${content}</section>\${foot?'<div class="cv-refine-foot">'+foot+'</div>':''}\`;
+ root.append(d);d.querySelector('header button').onclick=()=>d.close();
+ d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}};
+ d.onclose=()=>d.remove();d.showModal();return d
+}
+function showRejected(){
+ if(!rejected.length)return;
+ const d=panel('Nenačtené soubory · '+rejected.length,rejected.map((r,i)=>\`<div class="cv-rejected-row">
+ <i>\${brokenArt}</i><div><b data-raw>\${esc(r.name)}</b><small>\${size(r.bytes)} · \${problems[r.code][0]}</small></div>
+ <button class="cvlink" data-index="\${i}" \${busy?'disabled':''}>Nahradit soubor</button></div>\`).join(''),
+ '<button class="cvlink">Vymazat přehled</button><button type="submit">Zavřít</button>');
+ d.querySelector('.cv-refine-foot .cvlink').onclick=()=>{rejected.length=0;updateRejected();d.close()};
+ d.querySelector('[type=submit]').onclick=()=>d.close();
+ d.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>{d.close();pickInstead(null,rejected[+b.dataset.index])})
+}
+q('rejected').onclick=showRejected;
+function pickInstead(f,entry){
+ if(busy)return;
+ const picker=input.cloneNode();picker.removeAttribute('id');picker.multiple=false;
+ picker.onchange=()=>{const file=picker.files[0];if(file&&root.isConnected&&!busy)add([file],false,false,f,entry)};
+ picker.click()
+}
+function adjustFile(f){
+ const max=Math.min(16383,Math.max(f.w,f.h)-1);
+ const d=panel('Upravit rozměry',\`<b data-raw>\${esc(f.name)}</b><p>Původní rozměry \${f.w} × \${f.h} px. Poměr stran zůstane zachovaný.</p>
+ <label for="cvshorter">Delší strana</label><input id="cvshorter" type="number" min="1" max="\${max}" required value="\${Math.min(1920,Math.ceil(max*.75))}"><small>Změna platí pouze pro tento obrázek.</small>\`,
+ '<button class="cvlink">Zrušit</button><button type="submit">Zmenšit a převést</button>');
+ const field=d.querySelector('input'),submit=d.querySelector('[type=submit]');
+ stepper(field,'px','delší stranu');field.oninput=()=>submit.disabled=!field.validity.valid;
+ d.querySelector('.cvlink').onclick=()=>d.close();
+ submit.onclick=()=>{if(!field.validity.valid)return;d.close();f.localLimit=+field.value;convert([f])}
+}
+function actOn(f){
+ if(busy)return;
+ if(f.failed==='dimensions')return adjustFile(f);
+ if(f.failed&&!retryable(f))return pickInstead(f);
+ convert([f])
+}
+function detail(f){
+ const [label,body,action]=problems[f.failed];
+ const d=panel('Chyba převodu',\`<div class="cv-fault-title">\${warnIcon}<strong>\${label}</strong></div>
+ <b data-raw>\${esc(displayName(f))}</b><p>\${body}</p>
+ <button class="cvlink" aria-expanded="false">Technické podrobnosti</button>
+ <div class="cv-diagnostic" hidden>\${formatName(esc(f.name.split('.').pop()))} · \${f.w} × \${f.h} px · \${size(f.bytes)} → \${formatName(fmt)}<br>\${f.simulated?'Ukázková chyba · ':''}\${f.failed.toUpperCase()}</div>\`,
+ \`<button class="cvlink">\${retryable(f)||f.failed==='dimensions'?'Nahradit soubor':'Zavřít'}</button><button type="submit">\${action}</button>\`);
+ const more=d.querySelector('[aria-expanded]'),box=d.querySelector('.cv-diagnostic');
+ more.onclick=()=>{box.hidden=!box.hidden;more.setAttribute('aria-expanded',!box.hidden)};
+ d.querySelector('.cv-refine-foot .cvlink').onclick=()=>{d.close();if(retryable(f)||f.failed==='dimensions')pickInstead(f)};
+ d.querySelector('[type=submit]').onclick=()=>{d.close();actOn(f)}
+}
+function focusIssues(group){
+ resetMode();filter=3;
+ if(group)criteria={picked:true};
+ refreshView();const first=q('list').querySelector('article:not([hidden]) .failed');
+ first?.focus({preventScroll:true});
+ if(first)motion(first,[{scale:1},{scale:1.09},{scale:1}],330)
+}
+q('issues').onclick=()=>focusIssues(run?.scope==='picked');
+function offerZipAgain(items){
+ const d=panel('Archiv se nepodařilo vytvořit','<p>Hotové obrázky zůstávají v konvertoru. Zkus vytvořit ZIP znovu nebo si obrázky stáhni jednotlivě.</p>',
+ '<button class="cvlink">Zavřít</button><button type="submit">Opakovat stažení</button>');
+ d.querySelector('.cvlink').onclick=()=>d.close();
+ d.querySelector('[type=submit]').onclick=()=>{d.close();downloadFiles(items)}
+}
+
 let recovery=null,undoClock=null,undoEvents;
 function hideUndo(){
  const toast=q('undo');
@@ -20821,13 +21007,14 @@ async function removeFiles(index){
  }
  releaseUndo();closeNaming();
  const focus=document.activeElement?.matches(':focus-visible');
+ q('feedback').hidden=true;
  const snapshot={removed,order:files.slice(),chosen:selected(),criteria,filter,only,priorOnly,sortBy,query:q('query').value,scroll:q('queue').scrollTop};
  busy=true;
  if(many||files.length<=2)await leaveGrid();else await motion(cardFor(removed[0]),[{opacity:1},{opacity:0,scale:'.95'}],145);
  if(!root.isConnected)return;
  const drop=new Set(removed);
  for(let i=files.length-1;i>=0;i--)if(drop.has(files[i])){picked.delete(files[i]);files.splice(i,1)}
- lastPick=null;run=null;busy=false;stop=false;error('');render();
+ lastPick=null;run=null;busy=false;stop=false;error('');if(filter===3&&!files.some(shown))resetMode();render();
  if(!files.length){app.scrollTop=0;toggle.setAttribute('aria-expanded','false')}
  if(many||files.length<2)enterGrid();
  if(focus)(!files.length?q('drop'):files.length===1?q('name'):q('queue')).focus({preventScroll:true});
@@ -20849,7 +21036,7 @@ function restore(){
   while(taken.has(name.toLowerCase()))name=base+'-'+(++i);
   if(name!==base){f.base=name;if(f.out)f.filename=name+'.'+fmt}
   taken.add(name.toLowerCase());
-  if(f.out&&f.config!==JSON.stringify(settings()))reset(f)
+  if(f.out&&f.config!==JSON.stringify(f.localLimit?{...settings(),limit:f.localLimit}:settings()))reset(f)
  }
  picked.clear();saved.chosen.filter(f=>files.includes(f)).forEach(f=>picked.add(f));
  criteria=saved.criteria;filter=saved.filter;only=saved.only;priorOnly=saved.priorOnly;sortBy=saved.sortBy;
@@ -20931,14 +21118,17 @@ function summary(){
  const total=sum(scope,f=>f.bytes),before=sum(ready,f=>f.bytes),after=sum(ready,f=>f.out.size);
  const diff=before-after,v=before?100*Math.abs(diff)/before:0;
  const selection=run?.scope==='picked',running=run&&run.state!=='finished';
- const processed=run?run.processed:k;
+ const processed=running?run.processed:k+failed;
+ const issueCount=running?run.items.slice(0,processed).filter(f=>f.failed).length:failed;
+ const pending=n-processed;
+ const problemsVisible=!running&&failed>0;
  const pct=Math.floor(100*processed/n);
  const status=running?run.state:failed?'warning':k===n?'complete':'idle';
  const labels={
   converting:selection?'Převádím výběr':'Převádím',
   pausing:'Dokončuji obrázek',paused:'Pozastaveno',stopping:'Zastavuji…',
   complete:selection?'Výběr převeden':'Převod dokončen',
-  warning:'Chyby při převodu · '+failed,idle:k?'Převedeno':'Připraveno k převodu'
+  warning:!k&&!pending?'Převod se nezdařil':pending?k+' hotovo · '+pending+' čeká':'Hotovo · '+k,idle:k?'Převedeno':'Připraveno k převodu'
  };
  const was=report.dataset.state;
  report.dataset.state=status;
@@ -20948,15 +21138,22 @@ function summary(){
  const portion=processed+' z '+n;
  q('progressInfo').textContent=labels[status];
  q('portion').textContent=(running?pct+' %  ·  ':'')+portion;
+ q('portion').hidden=!running&&failed>0;
+ const issues=q('issues');issues.hidden=!problemsVisible;
+ if(problemsVisible){
+  issues.textContent=failed+(failed===1?' chyba':failed<5?' chyby':' chyb');
+  issues.setAttribute('aria-label','Zobrazit chyby · '+failed)
+ }
  const meter=q('meter');
  meter.parentNode.setAttribute('aria-valuemax',n);
  meter.parentNode.setAttribute('aria-valuenow',processed);
- meter.parentNode.setAttribute('aria-valuetext',labels[status]+' · '+portion);
- meter.style.width=100*processed/n+'%';
+ meter.parentNode.setAttribute('aria-valuetext',labels[status]+' · '+portion+' · chyb '+issueCount);
+ meter.style.width=100*(processed-issueCount)/n+'%';
+ q('red').style.width=100*issueCount/n+'%';
  if(running){
   setTab(status==='paused'?'Pozastaveno':pct+' %');
   q('jobLabel').textContent=labels[status]+' · '+portion;
-  q('jobFill').style.width=meter.style.width
+  q('jobFill').style.width=100*processed/n+'%'
  }
  if(was!==status&&status==='complete')motion(q('progressInfo'),[{opacity:0,translate:'0 4px'},{opacity:1,translate:'0 0'}],200);
  q('savingInfo').textContent=(diff<0?'Nárůst':'Úspora')+(k?' · '+size(Math.abs(diff)):'');
@@ -20986,7 +21183,7 @@ function matchFile(f,c=criteria){
  return (!c.picked||picked.has(f))&&(!c.kinds||c.kinds.includes(kind(f)))&&(!c.shape||c.shape===orientation(f))&&
  (!c.outcome||c.outcome===resultType(f))&&inRange('width',f.w)&&inRange('height',f.h)&&inRange('size',f.bytes)
 }
-const shown=f=>only?picked.has(f):(!filter||phase(f)===filter)&&matchFile(f)&&plain(displayName(f)).includes(plain(q('query').value.trim()));
+const shown=f=>only?picked.has(f):(!filter||phase(f)===filter||filter===3&&healing.has(f))&&matchFile(f)&&plain(displayName(f)).includes(plain(q('query').value.trim()));
 const sortOptions=[['added','Pořadí nahrání'],['asc','Název A–Z'],['desc','Název Z–A'],['large','Největší soubor'],['small','Nejmenší soubor'],['area','Nejvíc pixelů'],['areaMin','Nejméně pixelů'],['save','Největší úspora'],['grow','Nejmenší úspora']];
 const collator=new Intl.Collator('cs',{numeric:true,sensitivity:'base'});
 function ordered(){
@@ -21006,11 +21203,15 @@ function downloadLabel(btn,items,word){
 }
 function updateActions(){
  syncControls();if(inProgress())return;
- const remaining=files.some(f=>!f.out),all=q('all'),zip=q('zip');
- all.hidden=!remaining;zip.hidden=!all.hidden;all.disabled=false;
- all.textContent=files.some(f=>f.out)?'Převést zbývající':'Převést vše';
+ const ready=files.filter(f=>f.out),failed=files.filter(f=>f.failed),waiting=files.filter(f=>phase(f)===1);
+ const repeat=failed.filter(retryable),all=q('all'),zip=q('zip');
+ all.hidden=ready.length===files.length;zip.hidden=!ready.length||!!waiting.length&&!failed.length;
+ all.disabled=false;
+ all.textContent=waiting.length?(waiting.length===files.length?'Převést vše':'Převést zbývající · '+waiting.length):
+  repeat.length?'Opakovat neúspěšné · '+repeat.length:failed.length===1?'Vyřešit chybu':'Vyřešit chyby · '+failed.length;
+ q('bar').classList.toggle('partial',!zip.hidden&&!all.hidden);
  if(!q('clear').firstChild)q('clear').innerHTML=trash+' Smazat vše';
- if(!zip.hidden){zip.disabled=false;downloadLabel(zip,files,'Stáhnout ZIP')}
+ if(!zip.hidden){zip.disabled=false;downloadLabel(zip,ready,ready.length===1?'Stáhnout · 1':'Stáhnout ZIP · '+ready.length)}
 }
 function resetMode(){
  only=false;priorOnly=null;filter=0;criteria={};q('query').value='';setFinder(false)
@@ -21059,14 +21260,16 @@ function syncTray(visible){
  const wasHidden=tray.hidden||tray.inert;
  root.classList.add('has-picks');tray.hidden=false;tray.inert=false;
  if(wasHidden)motion(tray,[{opacity:0,transform:'translateY(15px) scale(.96)'},{opacity:1,transform:'none'}],230);
- const ready=items.filter(f=>f.out),todo=items.filter(f=>!f.out);
+ const ready=items.filter(f=>f.out),todo=items.filter(retryableOrNew);
  const missing=n-visible.filter(f=>picked.has(f)).length;
  const count=q('selected');count.querySelector('b').textContent='Vybráno '+n;
  count.querySelector('small').textContent=size(items.reduce((a,f)=>a+f.bytes,0))+(missing?' · '+missing+' mimo filtr':'');
  count.setAttribute('aria-pressed',only);
  count.dataset.axTip=only?'Zpět k předchozím filtrům':'Zobrazit pouze vybrané';
  const go=q('batchGo'),get=q('batchGet');
- go.hidden=!todo.length;get.hidden=!ready.length;
+ const blocked=items.filter(f=>f.failed&&!retryable(f));
+ go.hidden=!todo.length&&!blocked.length;get.hidden=!ready.length;
+ if(!todo.length&&blocked.length)go.textContent=blocked.length===1?'Vyřešit chybu':'Vyřešit chyby · '+blocked.length;
  if(todo.length)go.textContent=(todo.every(f=>f.failed)?'Zkusit znovu':'Převést')+' · '+todo.length;
  if(ready.length)downloadLabel(get,ready,ready.length===1?(n===1?'Stáhnout':'Stáhnout · 1'):'Stáhnout ZIP · '+ready.length);
  if(!busy)tray.querySelectorAll('button').forEach(b=>b.disabled=false)
@@ -21131,7 +21334,12 @@ function markShown(on){
 q('check').onchange=e=>markShown(e.target.checked);
 q('selected').onclick=showSelected;
 q('unpick').onclick=dismissPicks;
-q('batchGo').onclick=()=>convert(selected().filter(f=>!f.out),'picked');
+q('batchGo').onclick=()=>{
+ const items=selected(),todo=items.filter(retryableOrNew);
+ if(todo.length)return convert(todo,'picked');
+ const blocked=items.filter(f=>f.failed);
+ if(blocked.length===1)detail(blocked[0]);else focusIssues(true)
+};
 q('batchGet').onclick=()=>downloadFiles(selected().filter(f=>f.out));
 q('filters').onclick=e=>{
  const b=e.target.closest('button');if(!b||busy&&!inProgress())return;
@@ -21253,6 +21461,24 @@ function paintCard(card,f){
  <button data-act="compare" aria-label="Porovnat před a po" \${ready?'':'hidden'}>\${compareIcon}</button>
  <button data-act="edit" aria-label="Otevřít originál v editoru">\${pen}</button>
  <button data-act="delete" aria-label="Smazat obrázek">\${trash}</button></div>\`;
+ if(failed){
+  const problem=problems[failed];
+  const badge=document.createElement('button');
+  badge.className='cvbadge failed';badge.dataset.act='issue';badge.setAttribute('aria-haspopup','dialog');
+  badge.setAttribute('aria-label','Podrobnosti chyby · '+name);
+  badge.innerHTML=warnIcon+' Chyba';card.querySelector('.cvbadge').replaceWith(badge);
+  const bytes=card.querySelector('.cv-bytes');
+  bytes.innerHTML='<span>'+size(f.bytes)+'</span><strong>'+problem[0]+'</strong>';
+  card.querySelector('[data-act=convert]').textContent=problem[2];
+  const edit=card.querySelector('[data-act=edit]');
+  edit.dataset.act='replace';edit.setAttribute('aria-label','Nahradit soubor');edit.innerHTML=glyph('M4 8l4-4m-4 4 4 4M4 8h12a4 4 0 0 1 4 4M20 16l-4 4m4-4-4-4m4 4H8a4 4 0 0 1-4-4');
+  if(['broken','unreadable'].includes(failed)){
+   const art=card.querySelector('.cvphoto');
+   art.innerHTML=brokenArt+'<b>Náhled není k dispozici</b>';art.classList.add('cv-broken');
+   art.dataset.act='issue';art.setAttribute('aria-label','Podrobnosti chyby · '+name);
+   edit.hidden=true
+  }
+ }
  if(ready)downloadButton(card.querySelector('[data-act=convert]'),'Stáhnout',f.out.size);
  card.querySelector('input[type=checkbox]').checked=picked.has(f);
  if(busy)allowCard(card,true)
@@ -21368,24 +21594,26 @@ function reset(f){if(f.href)URL.revokeObjectURL(f.href);delete f.href;delete f.o
 function discard(f){reset(f);URL.revokeObjectURL(f.src)}
 function invalidate(){
  stop=false;
- if(files.length===1)return requestPreview();
- run=null;files.forEach(f=>{reset(f);f.failed=false});render()
+ if(files.length===1&&!files[0].failed)return requestPreview();
+ run=null;files.forEach(f=>{reset(f);delete f.localLimit;if(retryable(f)||f.failed==='dimensions')f.failed=false});render()
 }
 function saveOne(f){const a=document.createElement('a');a.href=f.href;a.download=f.filename;a.click()}
 function render(){
+ updateRejected();
  const n=files.length,ready=files.filter(f=>f.out);
  done=ready.length>0;
  q('gifnote').hidden=!files.some(f=>f.gif)||(fmt==='webp'&&!!window.ImageDecoder);
- root.classList.toggle('multi',n>1);
- q('count').hidden=q('tools').hidden=n<2;q('count').textContent=n;
- if(n<2){resetMode();picked.clear();lastPick=null;syncTray([]);q('nothing').hidden=true;run=null;lastSavings=0;cancelAnimationFrame(savingsFrame)}
+ const multi=n>1||!!files[0]?.failed;
+ root.classList.toggle('multi',multi);
+ q('count').hidden=q('tools').hidden=!multi;q('count').textContent=n;
+ if(!multi){resetMode();picked.clear();lastPick=null;syncTray([]);q('nothing').hidden=true;run=null;lastSavings=0;cancelAnimationFrame(savingsFrame)}
  root.classList.toggle('filled',!!n);
- root.classList.toggle('single',n===1);
+ root.classList.toggle('single',n===1&&!multi);
  q("resize").querySelector("b").textContent=n===1?"Zmenšit obrázek":"Zmenšit obrázky";
- q('drop').hidden=!!n;q('queue').hidden=q('bar').hidden=q('report').hidden=n<2;
- q('head').hidden=q('work').hidden=q('result').hidden=n!==1;
+ q('drop').hidden=!!n;q('queue').hidden=q('bar').hidden=q('report').hidden=!multi;
+ q('head').hidden=q('work').hidden=q('result').hidden=n!==1||multi;
  left.setAttribute('aria-label',n===1?'Náhled obrázku':n?'Obrázky k převodu':'Nahrání obrázků');
- if(n===1){
+ if(n===1&&!multi){
   toggle.setAttribute('aria-expanded','false');
   q('list').replaceChildren();singleView(files[0]);return
  }
@@ -21421,7 +21649,9 @@ function render(){
 q('list').onclick=e=>{
  const b=e.target.closest('button');if(!b||b.disabled||busy&&!inProgress())return;
  const i=+b.closest('article').dataset.i,f=files[i];error('');
- if(b.dataset.act==='convert')return f.out?saveOne(f):convert([f]);
+ if(b.dataset.act==='convert')return f.out?saveOne(f):actOn(f);
+ if(b.dataset.act==='issue')return detail(f);
+ if(b.dataset.act==='replace')return pickInstead(f);
  if(b.dataset.act==='rename')return rename(f,b);
  if(b.dataset.act==='preview')return previewSource(f);
  if(b.dataset.act==='compare')return compare(f);
@@ -21430,7 +21660,13 @@ q('list').onclick=e=>{
 };
 q('all').onclick=()=>{
  if(inProgress())return pauseOrResume();
- const rest=files.filter(f=>!f.out);
+ const waiting=files.filter(f=>phase(f)===1);
+ const rest=waiting.length?waiting:files.filter(retryable);
+ if(!rest.length){
+  const failed=files.filter(f=>f.failed);
+  if(failed.length===1)return detail(failed[0]);
+  return focusIssues(false)
+ }
  convert(rest,rest.length===files.length?'all':'remaining')
 };
 q('clear').onclick=()=>removeFiles();
@@ -21490,37 +21726,46 @@ async function gifWebp(f,encode,obsolete){
  }finally{decoder.close()}
 }
 function decode(src){const img=new Image();img.src=src;return img.decode().then(()=>img)}
-async function add(arr,replace=false,sample=false){
+async function add(arr,replace=false,sample=false,target=null,entry=null){
  if(busy||!arr.length)return;stop=false;
- if(files.length===1){
+ if(files.length===1&&!files[0].failed){
   cancelPreview();
   const old=files[0];
   if(old.out&&(!validSettings()||old.config!==JSON.stringify(settings())))reset(old)
  }
  lock(true);error('');const messages=[],initialCount=files.length;
+ if(entry)rejected.splice(rejected.indexOf(entry),1);
  for(const a of arr){
  if(!root.isConnected)break;
  const local=a instanceof File,name=local?a.name:picBase(a)+'.'+a[1].toLowerCase();
- if(local&&a.size>40000000){messages.push(name+' překračuje 40 MB.');continue}
+ if(local&&a.size>40000000){messages.push({name,bytes:a.size,code:'size'});continue}
  const type=local?inputType(a):null;
- if(local&&!type){messages.push(name+' má nepodporovaný formát.');continue}
+ if(local&&!type){messages.push({name,bytes:a.size,code:'unsupported'});continue}
  let src;
  try{const source=local?await sourceFile(a,type):null;
  src=local?URL.createObjectURL(source):imSrc(a);
  const img=await decode(src);if(!img.naturalWidth||!img.naturalHeight)throw Error('dimensions');
  if(!root.isConnected){URL.revokeObjectURL(src);break}
  files.push({sample,gif:type==="image/gif"?source:null,angle:0,light:100,name,src,bytes:local?a.size:a[4]*1000,w:img.naturalWidth,h:img.naturalHeight})}
- catch{URL.revokeObjectURL(src);messages.push(name+' se nepodařilo načíst.')}
+ catch{URL.revokeObjectURL(src);messages.push({name,bytes:local?a.size:a[4]*1000,code:'unreadable'})}
  }
- const changed=files.length>initialCount;
+ const changed=files.length>initialCount,addedCount=files.length-initialCount;
+ rejected.push(...messages);
+ if(target&&changed&&files.includes(target)){
+  const fresh=files.pop();files[files.indexOf(target)]=fresh;
+  if(picked.delete(target))picked.add(fresh);
+  discard(target)
+ }
  if(changed){resetMode();run=null;lastPick=null}
  const transition=changed&&initialCount<2;
  if(transition)await leaveGrid();
  if(replace&&changed)discard(files.shift());
- lock(false);render();error(messages.join(' '));
+ lock(false);render();
+ if(messages.length)feedback('Přidáno · '+addedCount+'   Nenačteno · '+messages.length,showRejected);
+ if(target&&changed){feedback('Soubor nahrazen');return}
  if(transition){app.scrollTop=0;enterGrid()}
  if(changed&&files.length>1){
-  const added=cardFor(files[initialCount]);
+  const added=cardFor(files[initialCount]);if(!added)return;
   const queue=q('queue'),r=added.getBoundingClientRect(),box=queue.getBoundingClientRect();
   if(r.bottom>box.bottom||r.top<box.top)queue.scrollTo({top:queue.scrollTop+r.top-box.top-10,behavior:reduce()?'instant':'smooth'});
  }
@@ -21576,12 +21821,27 @@ async function loadSamples(){
    const blob=await new Promise(r=>canvas.toBlob(r,name.endsWith('.png')?'image/png':'image/jpeg',.97));
    examples.push(new File([blob],name,{type:blob.type}))
   }
-  lock(false);if(root.isConnected)await add(examples,false,true)
+  lock(false);if(!root.isConnected)return;
+  if(demo==='nahrani')examples.push(new File([''],'banner.psd'),new File(['?'],'chyba.png'));
+  await add(examples,false,true);
+  if(!root.isConnected||files.length!==6||!files.every(f=>f.sample))return;
+  if(demo==='nahrani'){
+   rejected[0].bytes=2205000;rejected.push({name:'oneplay-original.jpg',bytes:42100000,code:'size'});updateRejected();
+   feedback('Přidáno · 6   Nenačteno · 3',showRejected);return
+  }
+  if(demo==='sada')return;
+  if(demo==='castecne'){simulations.set(files[0],'memory');simulations.set(files[1],'dimensions')}
+  if(demo==='oprava'){simulations.set(files[0],'conversion');simulations.set(files[1],'format')}
+  if(demo==='trvala')simulations.set(files[0],'broken');
+  if(demo==='vsechny')files.forEach(f=>simulations.set(f,'conversion'));
+  preparing=true;
+  try{await convert(files,'all')}finally{preparing=false}
+  if(demo==='oprava'&&root.isConnected)focusIssues(false)
  }catch{lock(false);error('Ukázkové obrázky se nepodařilo načíst.')}
 }
 const paste=e=>{if(!editing&&!naming&&!root.querySelector('dialog[open]')&&root.isConnected&&e.clipboardData.files.length){e.preventDefault();add([...e.clipboardData.files])}};
 document.addEventListener('paste',paste);
-const cleanup=new MutationObserver(()=>{if(!root.isConnected){if(inProgress())stopBatch();stop=true;resetTab();window.removeEventListener('pagehide',resetTab);releaseUndo();document.removeEventListener('keydown',shortcuts,true);cancelPreview();preview.dispose();cleanup.disconnect();document.removeEventListener('paste',paste);for(const f of files){URL.revokeObjectURL(f.src);if(f.href)URL.revokeObjectURL(f.href)}}});
+const cleanup=new MutationObserver(()=>{if(!root.isConnected){if(inProgress())stopBatch();stop=true;clearTimeout(feedbackTimer);resetTab();window.removeEventListener('pagehide',resetTab);releaseUndo();document.removeEventListener('keydown',shortcuts,true);cancelPreview();preview.dispose();cleanup.disconnect();document.removeEventListener('paste',paste);for(const f of files){URL.revokeObjectURL(f.src);if(f.href)URL.revokeObjectURL(f.href)}}});
 cleanup.observe(app,{childList:true});
 function setFormat(value){
  fmt=value;
@@ -21650,31 +21910,36 @@ showQuality();
 function setResize(on){resize=on;q('resize').setAttribute('aria-checked',resize);q('size').inert=!resize;q('sizedesc').textContent=resize?'Poměr stran zůstane zachovaný. Menší obrázky se nezvětší.':'Původní rozměry zůstanou zachované.'}
 q('resize').onclick=()=>{if(!busy){setResize(!resize);invalidate()}};
 q('limit').oninput=()=>invalidate();
-q('zip').onclick=()=>downloadFiles(files);
+q('zip').onclick=()=>downloadFiles(files.filter(f=>f.out));
 async function downloadFiles(items){
  if(busy&&!inProgress()||!items.length||!items.every(f=>f.out))return;
  error('');
  if(items.length===1)return saveOne(items[0]);
  const independent=inProgress();if(!independent)lock(true);
- try{const archive=picZip(await Promise.all(items.map(async f=>[f.filename,new Uint8Array(await f.out.arrayBuffer())])));const a=document.createElement('a');a.href=URL.createObjectURL(archive);a.download='AXO-obrazky.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
- catch{error('ZIP se nepodařilo vytvořit. Obrázky můžeš stáhnout jednotlivě.')}finally{if(!independent){lock(false);render()}}
+ try{
+ if(zipExample&&items.every(f=>f.sample)){zipExample=false;throw Error('zip')}
+ const archive=picZip(await Promise.all(items.map(async f=>[f.filename,new Uint8Array(await f.out.arrayBuffer())])));const a=document.createElement('a');a.href=URL.createObjectURL(archive);a.download='AXO-obrazky.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+ catch{offerZipAgain(items)}finally{if(!independent){lock(false);render()}}
 };
 async function encodeOutput(source,options,obsolete){
  const {fmt,limit,quality}=options,mime='image/'+(fmt==='jpg'?'jpeg':fmt);
  const f={...source};
  const scale=limit?Math.min(1,limit/Math.max(f.w,f.h)):1;
  const swap=f.angle%180;
+ const maxSide=fmt==='webp'?16383:16384;
+ if(Math.round(Math.max(f.w,f.h)*scale)>maxSide)throw Error('dimensions');
  const c=document.createElement('canvas');c.width=f.ow=Math.max(1,Math.round((swap?f.h:f.w)*scale));c.height=f.oh=Math.max(1,Math.round((swap?f.w:f.h)*scale));
- const ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';
+ const ctx=c.getContext('2d');if(!ctx)throw Error('canvas');ctx.imageSmoothingQuality='high';
  const encode=img=>{
  ctx.resetTransform();ctx.filter='none';ctx.clearRect(0,0,c.width,c.height);
  if(fmt==='jpg'){ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height)}
  ctx.translate(c.width/2,c.height/2);ctx.rotate(f.angle*Math.PI/180);ctx.filter='brightness('+f.light+'%)';
  const w=swap?c.height:c.width,h=swap?c.width:c.height;ctx.drawImage(img,-w/2,-h/2,w,h);
  return new Promise(r=>c.toBlob(r,mime,quality/100))};
- const blob=f.gif&&fmt==='webp'&&window.ImageDecoder?await gifWebp(f,encode,obsolete):await encode(await decode(f.src));c.width=0;
+ const blob=f.gif&&fmt==='webp'&&window.ImageDecoder?await gifWebp(f,encode,obsolete):await encode(await decode(f.src).catch(()=>{throw Error('unreadable')}));c.width=0;
  if(obsolete())return null;
- if(blob?.type!==mime)throw Error('format');
+ if(!blob)throw Error('conversion');
+ if(blob.type!==mime)throw Error('format');
  return {out:blob,ow:f.ow,oh:f.oh,config:JSON.stringify(options)}
 }
 // QT1.3.4 – fronta se po spuštění nemění při filtrování ani řazení.
@@ -21700,7 +21965,7 @@ function syncControls(){
  q('tray').classList.toggle('job-paused',paused);
  for(const key of ['batchName','batchDrop','unpick'])q(key).hidden=live&&run.scope==='picked';
  if(!live)return;
- q('zip').hidden=true;q('all').hidden=false;
+ q('bar').classList.remove('partial');q('zip').hidden=true;q('all').hidden=false;
  for(const btn of [q('all'),q('jobPause')]){
   btn.textContent=label;
   btn.disabled=state==='pausing'||state==='stopping'
@@ -21719,9 +21984,13 @@ function allowCard(card,live){
 function markCard(card,state){
  card.classList.toggle('processing',state==='converting');
  card.classList.toggle('on-hold',state==='paused');
- const badge=card.querySelector('.cvbadge');
+ let badge=card.querySelector('.cvbadge');
+ if(badge.tagName==='BUTTON'){
+  const status=document.createElement('span');status.className='cvbadge';badge.replaceWith(status);badge=status;
+  card.querySelector('.cv-bytes strong')?.remove()
+ }
  badge.classList.remove('failed');
- badge.innerHTML=state==='paused'?'<i aria-hidden="true"></i>Pauza':'Převod<span aria-hidden="true"><i></i><i></i><i></i></span>';
+ badge.innerHTML=state==='paused'?'<i aria-hidden="true"></i>Pauza':card.file.failed?glyph('M20 11a8 8 0 1 0-2 6M20 4v7h-7')+' Znovu':'Převod<span aria-hidden="true"><i></i><i></i><i></i></span>';
 }
 function finishCard(card,f){
  paintCard(card,f);
@@ -21751,18 +22020,20 @@ function pauseOrResume(){
 function stopBatch(){
  if(!inProgress())return;
  stop=true;run.state='stopping';syncControls();summary();
- run.resume?.();run.skipDelay?.()
+ run.resume?.();run.skipDelay?.();run.release.forEach(release=>release())
 }
 q('jobPause').onclick=pauseOrResume;
 q('stop').onclick=q('jobStop').onclick=stopBatch;
 async function convert(todo,scope='single'){
+ todo=todo.filter(f=>!f.out);
  if(busy||!todo.length)return;
+ const restoring=todo.some(f=>f.failed),priorErrors=files.filter(f=>f.failed).length;
  closeNaming();
  if(!validSettings()){toggle.setAttribute('aria-expanded','true');return error('Zkontroluj kvalitu a rozměry výstupu.')}
  error('');toggle.setAttribute('aria-expanded','false');
  const names=new Set(files.filter(f=>f.out).map(f=>f.filename.toLowerCase()));
  const options=settings();
- const job=run={items:todo.slice(),scope,processed:0,state:'converting'};
+ const job=run={items:todo.slice(),scope,release:new Map(),transitions:[],processed:0,state:'converting'};
  q('jobFill').style.width='0%';
  stop=false;busy=true;hideUndo();
  for(const card of q('list').children)allowCard(card,true);
@@ -21777,30 +22048,52 @@ async function convert(todo,scope='single'){
     await new Promise(resolve=>job.resume=resolve);job.resume=null;
     if(obsolete())break
    }
-   f.failed=false;markCard(card,'converting');
+   markCard(card,'converting');
    summary();visibleCards();
    // Jen ukázková sada má pomalejší tempo pro vyzkoušení ovládání.
    if(!i&&fromTray)q('jobPause').focus({preventScroll:true});
-   const delay=f.sample?new Promise(resolve=>{
+   const delay=f.sample&&!preparing?new Promise(resolve=>{
     const timer=setTimeout(resolve,1350);
     job.skipDelay=()=>{clearTimeout(timer);resolve()}
    }):null;
    try{
-    const result=await encodeOutput(f,options,obsolete);
+    const test=simulations.get(f);
+    if(test&&!(test==='dimensions'&&f.localLimit)){
+     if(delay)await delay;
+     if(!['broken','dimensions'].includes(test))simulations.delete(f);
+     throw Object.assign(Error('example'),{example:test})
+    }
+    const result=await encodeOutput(f,f.localLimit?{...options,limit:f.localLimit}:options,obsolete);
     if(delay)await delay;
     if(obsolete())break;
     const base=outputName(f).slice(0,-fmt.length-1);
     let name=base+'.'+fmt,n=1;
     while(names.has(name.toLowerCase()))name=base+'-'+(++n)+'.'+fmt;
     names.add(name.toLowerCase());
-    Object.assign(f,result,{filename:name,href:URL.createObjectURL(result.out),failed:false})
-   }catch{
+    if(f.failed&&filter===3)healing.add(f);
+    Object.assign(f,result,{filename:name,href:URL.createObjectURL(result.out),failed:false,simulated:false})
+   }catch(e){
     if(obsolete())break;
-    f.failed=true
+    f.failed=e.example||reason(e);f.simulated=!!e.example
    }
    job.processed=i+1;job.skipDelay=null;finishCard(card,f);
+   if(healing.has(f)){
+    summary();visibleCards();
+    // Převod dalších souborů může pokračovat i během potvrzení opravy.
+    const transition=(async()=>{
+     await new Promise(resolve=>{
+      const timer=setTimeout(()=>{job.release.delete(f);resolve()},950);
+      job.release.set(f,()=>{clearTimeout(timer);resolve()})
+     });
+     if(root.isConnected&&filter===3&&!card.hidden&&!stop)await motion(card,[{opacity:1},{opacity:0,translate:'0 -5px'}],145);
+     healing.delete(f);
+     if(root.isConnected&&job===run&&job.processed<job.items.length)visibleCards()
+    })();
+    job.transitions.push(transition)
+   }
   }
  }finally{
+  if(job.transitions.length)await Promise.all(job.transitions);
   const cancelled=stop;
   resetTab();busy=false;stop=false;
   if(root.isConnected){
@@ -21810,14 +22103,17 @@ async function convert(todo,scope='single'){
     allowCard(card,false)
    }
    job.state='finished';
-   if(cancelled||scope!=='picked')run=null;
+   if(cancelled||scope!=='picked'||restoring)run=null;
    else {job.items=selected();job.processed=job.items.length}
+   const resolved=restoring&&priorErrors&&!files.some(f=>f.failed);
+   if(filter===3&&(resolved||!files.some(shown)))resetMode();
    render();
+   if(resolved)feedback(files.every(f=>f.out)?'Všechny obrázky byly úspěšně převedeny.':'Chyby byly opraveny.');
    if(focused){
     const target=scope==='picked'?(q('batchGo').hidden?q('batchGet'):q('batchGo')):(q('all').hidden?q('zip'):q('all'));
     target.focus({preventScroll:true})
    }
-   if(files.some(f=>f.failed))error('Některé soubory se nepodařilo převést. Ve filtru Chyby můžeš převod opakovat.')
+
   }
  }
 }
@@ -22038,7 +22334,7 @@ const replacement=input.cloneNode();
 replacement.id='cvreplacement';replacement.multiple=false;left.append(replacement);
 q('replace').onclick=()=>replacement.click();
 replacement.onchange=()=>{add([...replacement.files],true);replacement.value=''};
-setFormat('webp');render();if(batch.length)add(batch);else if(new URLSearchParams(parent.location.search).get('ukazka')==='sada')loadSamples();
+setFormat('webp');render();if(batch.length)add(batch);else if(['sada','castecne','oprava','trvala','nahrani','archiv','vsechny'].includes(demo))loadSamples();
 }
 function picTool(tool,ids,btn){
  if(tool==='edit')return openAXOEditor(btn?ids.map(i=>imData[i]):[]);
