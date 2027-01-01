@@ -192,13 +192,15 @@ const unmatched = {
   NO_DECLARED_OFFER: "Strukturovaná data stránky neobsahují žádnou nabídku s cenou.",
   NO_CONFIRMED_COUNTERPART: "Žádná deklarovaná nabídka nemá s kartou doloženou vazbu.",
 };
-function amountVerdict(item, results) {
+function amountVerdict(item, results, declared) {
   const about = item.comparisons.filter((c) => c.field === "price" || !c.field);
   const has = (status) => about.find((c) => c.status === status);
   if (!item.current)
     return { state: "not-compared", reasonCode: "NOT_CURRENT", explanation: unmatched.NOT_CURRENT };
-  const c = has("FAIL") ?? has("PASS") ?? has("UNKNOWN") ?? has("INFO");
-  const reasonCode = c?.reasonCode ?? "NO_DECLARED_OFFER";
+  // A source that was read explains more than one that is not there.
+  const open = about.find((x) => x.status === "UNKNOWN" && x.reasonCode !== "NO_DECLARED_OFFER" && (x.explanation || results.get(x.resultId)?.explanation));
+  const c = has("FAIL") ?? has("PASS") ?? open ?? has("UNKNOWN") ?? has("INFO");
+  const reasonCode = c?.reasonCode ?? (declared ? "NO_CONFIRMED_COUNTERPART" : "NO_DECLARED_OFFER");
   return {
     state: { FAIL: "mismatch", PASS: "match" }[c?.status] ?? "unverified",
     reasonCode,
@@ -404,6 +406,7 @@ export function buildData(snapshot, report) {
   });
 
   const compared = new Map();
+  const anyOffer = report.entities.some((e) => e.kind === "Offer" || e.kind === "AggregateOffer");
   const visible = report.visiblePrices.map((v) => {
     const row = occurrences.get(v.sourceId);
     for (const c of v.comparisons)
@@ -427,7 +430,7 @@ export function buildData(snapshot, report) {
       unit: v.unit ?? null,
       label: v.label ?? null,
       previousId: v.previousId,
-      verdict: amountVerdict(v, results),
+      verdict: amountVerdict(v, results, anyOffer),
       comparisons: v.comparisons,
       evidenceIds: [...new Set(v.evidenceIds)],
       findingIds: [...new Set(v.comparisons.map((c) => c.resultId).filter(Boolean))],

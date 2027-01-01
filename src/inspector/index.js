@@ -5,7 +5,6 @@ import { buildData, CoreError, identityOf, versionsOf } from "./model.js";
 import { makeState } from "./states.js";
 import { filesPending, notObserved, readHeaders, wantedFiles, withFiles, withHeaders, withSignals } from "./extras.js";
 import { createPreviews, refuseSource } from "./previews.js";
-import { secretValue } from "../collector/labels.js";
 import { marker, privacy } from "../collector/privacy.js";
 
 export { INTERFACE_VERSION, SECTIONS } from "./model.js";
@@ -38,12 +37,6 @@ const withoutQuery = (address) => {
     return "";
   }
 };
-// A word that no page would put into its name for people. Once the page is read, the rules of
-// the snapshot also know which of them a field or a label calls a secret. Before that nobody does.
-const opaqueWord = (word) =>
-  word.includes("_") || /\p{L}[^\s]*[,;]\S/u.test(word) || (secretValue(word) && !/^\d+\p{L}{1,4}(?:\/\p{L}{1,4})?$/u.test(word));
-// "Váš kód: 4821", "heslo je slunce": short or ordinary, yet said to be one.
-const told = /(?<!\p{L})(?:hesl\p{L}*|passw\p{L}*|passcode|pin\p{L}{0,2}|puk|token\p{L}*|k[oó]d\p{L}{0,3}|code)(?!\p{L})(?:\s*[:=–-]|\s+(?:je|zní|is)(?!\p{L})|\D{0,20}\d)/iu;
 /**
  * What may be shown about a tab that was not read: its address without the query, and its
  * title, or null when the title may hold something private. The only way from the raw data of
@@ -56,9 +49,8 @@ export function publicTab({ url = "", title = "" } = {}) {
   const address = url.replace(/^https?:\/\//i, "");
   const host = address.split(/[/?#]/)[0];
   if (!text || /^[a-z][a-z\d+.-]*:\/\//i.test(text) || (host && text.toLowerCase().startsWith(host.toLowerCase()) && /^[/?#:]|^$/.test(text.slice(host.length)))) return shown;
-  const safe = privacy().seal({ blocks: [], meta: [{ key: "title", value: text }], links: [] }).meta[0].value;
-  const words = text.split(" ").map((w) => w.replace(/^[^\p{L}\p{N}_]+|[^\p{L}\p{N}_]+$/gu, ""));
-  if (safe === text && !told.test(text) && !words.some(opaqueWord)) shown.title = text;
+  // The same rule as for the title in a snapshot, so the head, the list and the detail agree.
+  if (privacy().title(text) === text) shown.title = text;
   return shown;
 }
 const bare = (address) => address.split("#")[0];

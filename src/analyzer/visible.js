@@ -6,7 +6,8 @@ import { assess, outside, ownTime } from "./applicability.js";
 import { parseDate, readClock } from "./dates.js";
 import { calendarIn, statedValidity, undated } from "./stated-validity.js";
 import { timingText } from "./validity.js";
-import { measuresCondition, onlyMeasures } from "./thresholds.js";
+import { endsOf } from "./sentences.js";
+import { labelOf as labelSays, measuresCondition, offerText, onlyMeasures } from "./thresholds.js";
 import { clean, decimal, nameKey } from "./values.js";
 import { conditionIn, conditionsOfCard, restrictionIn, unreadIn } from "./restrictions.js";
 import { conditionsIn, onCard as repeated, states } from "./same-condition.js";
@@ -24,15 +25,15 @@ const compact = (text) => clean(text).replace(/\s+/gu, "");
 // The amounts of a line split it into parts. A word belongs to the amount it
 // stands next to, never to the amount behind another one.
 const money = /[+−-]?\d[\d\s.,]*(?:[-–]\s*\d[\d\s.,]*)?\s*(?:kč|czk|€|eur|korun\p{L}*)(?!\p{L})/giu;
-// "1. ÚNORA 2027" is a date, not the end of a sentence.
-const sentence = /(?<!(?:^|\D)\d{1,2})[.!?]\s+(?=\p{Lu})/u;
-function part(line, from, length, others = []) {
+// `free` is the line without its conditions of use: an amount there divides nothing.
+function part(line, from, length, others = [], free = line) {
   let start = 0,
     end = line.length;
   // Occurrences known to the Collector come first: "530 317 Kč" may be two.
-  const free = (m) =>
+  others = others.filter((o) => free.slice(o.index, o.index + o[0].length).trim());
+  const apart = (m) =>
     others.every((o) => m.index + m[0].length <= o.index || m.index >= o.index + o[0].length);
-  const spans = [...others, ...[...line.matchAll(money)].filter(free)].sort(
+  const spans = [...others, ...[...free.matchAll(money)].filter(apart)].sort(
     (a, b) => a.index - b.index,
   );
   for (const m of spans) {
@@ -45,11 +46,13 @@ function part(line, from, length, others = []) {
     : line.slice(0, from);
   let after = line.slice(from + length, end);
   if (end < line.length) after = after.slice(0, divide(after) || undefined);
-  // Another sentence speaks about something else.
-  const first = after.search(sentence);
+  // Another sentence speaks about something else, and so does a condition of use.
+  const ends = endsOf(line).filter(([a]) => /[.!?;]/u.test(line[a - 1] ?? "") && line[a - 1] !== ";");
+  const last = ends.filter(([a]) => a <= from).at(-1);
+  const first = ends.find(([a]) => a > from + length);
   return {
-    before: before.split(sentence).at(-1),
-    after: first < 0 ? after : after.slice(0, first),
+    before: last && last[1] > from - before.length ? line.slice(last[1], from) : before,
+    after: first && first[0] < from + length + after.length ? line.slice(from + length, first[0] - 1) : after,
   };
 }
 // Where the words between two amounts stop belonging to the first one:
@@ -64,11 +67,14 @@ function divide(text) {
   return stops.length ? stops.at(-1).index + 1 : 0;
 }
 const lettered = (text) => /\p{L}/u.test(text);
-const priced = (text) => new RegExp(money.source, "iu").test(text);
+// "Cena platí jen při útratě nad 800 Kč." holds no price of its own.
+const priced = (text) => new RegExp(money.source, "iu").test(text) && !onlyMeasures(text);
 
 // The words around one amount: its own line and, when the line holds nothing
 // but amounts, the nearest lines above and below within the same offer.
-function wording(ctx, row, limit, nearest = false) {
+// Conditions of use say nothing about the amount and are left out, unless `whole` is set.
+function wording(ctx, row, limit, nearest = false, whole = false) {
+  const measured = measuresCondition(ctx, row);
   const found = { before: "", after: "", above: "", below: "", near: [], rows: [] };
   let node = row.nodeId;
   for (let depth = 0; node && depth < 7; depth++) {
@@ -76,9 +82,11 @@ function wording(ctx, row, limit, nearest = false) {
       if (typeof text.value !== "string" || text.value.length > 400) continue;
       const ref = text.priceRefs?.find((r) => r?.sourceId === row.occurrenceId);
       if (!ref || !Number.isInteger(ref.offset)) continue;
+      const free = measured ? text.value : offerText(text.value, true);
+      const value = whole ? text.value : free;
       const start = text.value.lastIndexOf("\n", ref.offset - 1) + 1;
       const stop = text.value.indexOf("\n", ref.offset);
-      const line = text.value.slice(start, stop < 0 ? undefined : stop);
+      const line = value.slice(start, stop < 0 ? undefined : stop);
       // "SMS za <b>1,5 Kč</b>": the widest line shows what the amount pays for.
       const { before, after } = part(
         line,
@@ -88,6 +96,7 @@ function wording(ctx, row, limit, nearest = false) {
           .filter((r) => Number.isInteger(r?.offset) && typeof r.raw === "string")
           .map((r) => ({ index: r.offset - start, 0: r.raw }))
           .filter((m) => m.index >= 0 && m.index < line.length),
+        free.slice(start, stop < 0 ? undefined : stop),
       );
       if (
         (lettered(before) || lettered(after)) &&
@@ -97,8 +106,8 @@ function wording(ctx, row, limit, nearest = false) {
         Object.assign(found, { before: before.trim(), after: after.trim() });
         found.rows.push(text);
       }
-      const above = text.value.slice(0, start).trimEnd().split("\n").at(-1) ?? "";
-      const below = stop < 0 ? "" : (text.value.slice(stop).trimStart().split("\n")[0] ?? "");
+      const above = value.slice(0, start).trimEnd().split("\n").at(-1) ?? "";
+      const below = stop < 0 ? "" : (value.slice(stop).trimStart().split("\n")[0] ?? "");
       // "Monthly 97 Kč, today you pay" above "1 Kč": only the last part.
       const tail = above.split(money).at(-1) ?? "";
       if (!found.above && lettered(tail)) {
@@ -233,7 +242,8 @@ function describe(ctx, row, words, table) {
   const line = clean(`${words.before} # ${words.after}`);
   const before = clean(words.before) || (words.after ? "" : clean(words.above));
   const lead = clean(words.before) || clean(words.above);
-  const label = clean(table?.variant ?? offer.label);
+  const says = labelSays(ctx, row);
+  const label = clean(table?.variant ?? says);
   // "Samostatně, bonus do 31. 12.": a gift beside the terms of the price does not
   // turn the price into a saving.
   const near = [line, label].map(withoutGift).join(" | ");
@@ -243,7 +253,13 @@ function describe(ctx, row, words, table) {
     : [near, clean(words.above)].join(" | ");
   const others = foreign(undated(line));
   let role = "current";
-  if (offer.role === "savings" || saving.test(near.replace(/před o2 spolu slevou/gu, "")))
+  if (measuresCondition(ctx, row)) role = "mention";
+  // "300 Kč" and nothing but "Sleva platí jen s kupónem" beside it.
+  else if (
+    offer.role === "savings" ||
+    saving.test(near.replace(/před o2 spolu slevou/gu, "")) ||
+    (offer.label && !says && !lettered(line) && /(?<!\p{L})(?:slev[auy]|úspor|ušetř|bonus)/u.test(clean(offer.label)))
+  )
     role = "savings";
   else if (offer.role === "regular" && offer.basis === "struck/old-price") role = "previous";
   else if (
@@ -252,7 +268,6 @@ function describe(ctx, row, words, table) {
     unitRow.test(clean(table?.product))
   )
     role = "usage";
-  else if (measuresCondition(ctx, row)) role = "mention";
   else if (/(?:^|\s)(?:teď|nyní|dnes|pak|potom|poté)$/u.test(before) && inInstalments(ctx, row))
     role = /(?:teď|nyní|dnes)$/u.test(before) ? "one-time" : "instalment";
   else if (later.test(line) || later.test(label)) role = "following";
@@ -273,7 +288,7 @@ function periodOf(ctx, row, words) {
     [row.offer.period, "offer.period"],
     [words.after, "line"],
     [words.before, "line"],
-    [row.offer.label, "offer.label"],
+    [labelSays(ctx, row), "offer.label"],
     // "100 GB dat měsíčně" below an amount says how often the data come.
     [foreign(words.below).length ? null : words.below, "below"],
   ];
@@ -285,22 +300,23 @@ function periodOf(ctx, row, words) {
 }
 
 function variantOf(ctx, row, words, table) {
-  const tax = taxOf(words.after, words.before, row.offer.label, table?.variant, words.below);
+  const label = labelSays(ctx, row);
+  const tax = taxOf(words.after, words.before, label, table?.variant, words.below);
   const options = [
     table?.variant,
-    row.offer.label,
+    label,
     words.after,
     words.before,
     // A label of its own box leaves nothing to the neighbours. The line that
     // shares the smaller box comes first.
-    ...(row.offer.label ? [] : words.near),
+    ...(label ? [] : words.near),
   ];
   for (const text of options) {
     if (!text || ctx.masked(text) || text.length > 60) continue;
     const mode = modeOf(text);
     if (mode) return { state: "present", text, mode, tax };
   }
-  const text = table?.variant || row.offer.label;
+  const text = table?.variant || label;
   return text && !ctx.masked(text) && !reading(text)
     ? { state: "present", text, mode: null, tax }
     : tax
@@ -392,7 +408,8 @@ function limitsOf(ctx, row, words, table) {
     for (const text of ctx.byNode.get(node) ?? []) {
       if (typeof text.value !== "string" || text.value.length > 160) continue;
       if (!text.priceRefs?.some((x) => x?.sourceId === row.occurrenceId)) continue;
-      if (text.priceRefs.length > 1) return null;
+      const free = offerText(text.value, true);
+      if (text.priceRefs.filter((x) => !Number.isInteger(x?.offset) || free[x.offset]?.trim()).length > 1) return null;
       for (const line of text.value.split("\n")) {
         const dates = priced(line) ? null : datesIn(line);
         if (dates && !foreign(undated(line).replace(validityWords, " ")).length) return dates;
@@ -613,10 +630,11 @@ export function observePrices(ctx) {
     const table = tableOf(row);
     const block = offer.block;
     const carded = !!offer.cardId && offer.nameStatus === "known" && !!offer.headingId;
-    const words = wording(ctx, row, table ? row.table.cellId : (offer.cardId ?? block?.id));
+    const limit = table ? row.table.cellId : (offer.cardId ?? block?.id);
+    const words = wording(ctx, row, limit);
     const { role: told, from, others } = describe(ctx, row, words, table);
     // "Nová cena od 1. 2. 2027" is an announcement until that day comes.
-    const limits = limitsOf(ctx, row, words, table);
+    const limits = limitsOf(ctx, row, wording(ctx, row, limit, false, true), table);
     const selling = ["current", "promotional", "mention"].includes(told);
     const time = phase(ctx, limits);
     const spoken =
@@ -643,7 +661,7 @@ export function observePrices(ctx) {
     const pays = unitOf(
       `${words.before} # ${words.after}`.replace(" # ", " "),
       told === "usage" ? table?.product : null,
-      ...(told === "usage" ? [] : licensed(row.offer.label, table?.variant, offer.name)),
+      ...(told === "usage" ? [] : licensed(labelSays(ctx, row), table?.variant, offer.name)),
     );
     const kind = table ? "table" : carded ? "card" : block || byPage ? "block" : "text";
     const title = headline(ctx, row, carded ? offer.headingId : block?.headingId);
@@ -813,7 +831,7 @@ function around(ctx, row) {
   const { lines, at } = place;
   const inTable = (l) => row.table && within(ctx, l.nodeId, row.table.tableId);
   // "Platí jen při útratě nad 500 Kč" has an amount and is a condition all the same.
-  const selling = (l) => priced(l.text) && !onlyMeasures(l.text);
+  const selling = (l) => priced(l.text);
   const same = (l) => l.nodeId === lines[at].nodeId;
   const apart = new Set(lines.filter(selling).map((l) => l.nodeId));
   const found = [];
@@ -1042,7 +1060,8 @@ function nameIn(before) {
 }
 
 // The same terms as a visible price has, read from a statement.
-function statedTerms(ctx, row, place, words = wording(ctx, row, row.table?.cellId ?? null, true)) {
+function statedTerms(ctx, row, place, words = wording(ctx, row, row.table?.cellId ?? null, true), whole = wording(ctx, row, row.table?.cellId ?? null, true, true)) {
+  const said = `${whole.before} # ${whole.after}`;
   const line = `${words.before} # ${words.after}`;
   const own = periodOf(ctx, row, { ...words, below: "" });
   const column = row.table && !lettered(line) ? reading(undated(row.table.column)) : null;
@@ -1054,17 +1073,17 @@ function statedTerms(ctx, row, place, words = wording(ctx, row, row.table?.cellI
     period: column ? { state: "present", normalized: column } : own,
     from: lowest.test(clean(words.before)),
     restriction:
-      restrictionIn(line) ??
+      restrictionIn(said) ??
       // The words behind the amount belong to it, whatever they are about.
-      unreadIn(undated(words.after), "", true) ??
+      unreadIn(undated(whole.after), "", true) ??
       restrictionAbove(ctx, row),
     beside: around(ctx, row),
-    line,
+    line: said,
   };
 }
 
 // The line of an answer ends where the next one begins, also in a folded answer.
-function ownLine(ctx, row, words) {
+function ownLine(ctx, row, words, whole = false) {
   const place = answerOf(ctx, row);
   const line = place?.lines[place.at];
   if (!line) return words;
@@ -1072,13 +1091,15 @@ function ownLine(ctx, row, words) {
   const refs = priceRefs.filter((r) => Number.isInteger(r?.offset) && typeof r.raw === "string");
   const own = refs.find((r) => r.sourceId === row.occurrenceId);
   if (!own) return words;
+  const free = offerText(value.slice(line.from, line.to), true);
   const { before, after } = part(
-    value.slice(line.from, line.to),
+    whole ? value.slice(line.from, line.to) : free,
     own.offset - line.from,
     own.raw.length,
     refs
       .filter((r) => r.offset >= line.from && r.offset < line.to)
       .map((r) => ({ index: r.offset - line.from, 0: r.raw })),
+    free,
   );
   return { ...words, before: before.trim(), after: after.trim() };
 }
@@ -1136,10 +1157,10 @@ function statements(ctx) {
   const tables = new Map();
   let last = null;
   for (const row of ctx.raw.priceSources) {
-    if (!row.areas.faq || row.amountStatus === "ambiguous" || row.kind === "range") continue;
-    const add = (name, mode, limits, place, words) =>
+    if (!row.areas.faq || measuresCondition(ctx, row) || row.amountStatus === "ambiguous" || row.kind === "range") continue;
+    const add = (name, mode, limits, place, words, whole) =>
       found.push({
-        ...statedTerms(ctx, row, place, words),
+        ...statedTerms(ctx, row, place, words, whole),
         name,
         mode,
         row,
@@ -1156,11 +1177,12 @@ function statements(ctx) {
     }
     // A hidden answer is one string without line breaks. Its own paragraph is not.
     const words = ownLine(ctx, row, wording(ctx, row, null, true));
+    const whole = ownLine(ctx, row, wording(ctx, row, null, true, true), true);
     const prior = last && phaseBefore(ctx, last, row);
     const name = nameIn(words.before) ?? prior?.name;
     if (!name || saving.test(clean(words.after)) || later.test(clean(undated(words.after))))
       continue;
-    const line = `${words.before} # ${words.after}`;
+    const line = `${whole.before} # ${whole.after}`;
     const own = claimsIn(line);
     const next = nextPhaseIn(ctx, row);
     if (next && !own.some((c) => ownTime.has(c.about))) own.push(...until(next).claims);
@@ -1171,7 +1193,7 @@ function statements(ctx) {
         ? { state: "past", claims: [] }
         : joinLimits(own, present.test(line) ? null : surrounding(ctx, row));
     const mode = modeOf(words.after) ?? introduced(ctx, row);
-    add(name, mode ?? prior?.mode ?? null, limits, line.replace("#", row.raw), words);
+    add(name, mode ?? prior?.mode ?? null, limits, line.replace("#", row.raw), words, whole);
     last = { row, name, mode, limits };
   }
   return found;
@@ -1369,6 +1391,11 @@ export function comparePrices(ctx, cards) {
     if (report.visiblePrices) summarize(ctx);
   }
 }
+function linkedOnly(report, rows) {
+  const ids = new Set(rows.map((r) => r.offerId));
+  const amount = report.results.find((r) => r.ruleId === "OFFER.AMOUNT" && ids.has(r.offerId) && r.explanation);
+  return { explanation: amount?.explanation ?? "Nabídka v datech stránky je, ale nelze doložit, že její cena patří k ceně na kartě." };
+}
 const explainUnmet = (found) =>
   found
     ? {
@@ -1410,6 +1437,7 @@ function compareAll(ctx, cards) {
   const anyDeclaration = report.entities.some((e) => ["Offer", "AggregateOffer"].includes(e.kind));
   for (const item of report.visiblePrices) {
     const rows = declared.get(item.sourceId) ?? [];
+    const held = rows.some((r) => r.propertyKey === "price");
     if (rows.length)
       for (const r of rows)
         item.comparisons.push({
@@ -1428,18 +1456,22 @@ function compareAll(ctx, cards) {
             ? gap(item, r.actual?.normalized ?? null)
             : {}),
         });
-    else if (item.current)
+    // An offer that was read and whose amount could not be held against the card is there all
+    // the same. Nobody may say that the page declares none.
+    if (!held && item.current)
       item.comparisons.push({
         source: "structured",
         status: "UNKNOWN",
-        reasonCode: anyDeclaration ? "NO_CONFIRMED_COUNTERPART" : "NO_DECLARED_OFFER",
-        ...(open.length
+        reasonCode: anyDeclaration ? "NO_CONFIRMED_COUNTERPART" : ctx.complete("blocks") ? "NO_DECLARED_OFFER" : "INCOMPLETE_SCOPE",
+        ...(rows.length ? linkedOnly(report, rows) : open.length
           ? {
               explanation:
                 "Žádná deklarovaná nabídka nemá s kartou společný doložený název nebo vazbu.",
               candidates: open,
             }
-          : {}),
+          : !anyDeclaration && !ctx.complete("blocks")
+            ? { explanation: "Část strukturovaných dat nejde přečíst, proto nelze říct, jestli nabídku s cenou obsahují." }
+            : {}),
       });
     if (!item.current || item.status !== "READ") continue;
     const keys = keysOf(item);

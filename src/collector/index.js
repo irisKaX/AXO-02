@@ -9,7 +9,7 @@ import { textEvidence } from "./prices.js";
 
 function collect() {
   const data = {
-    version: "1.1.7",
+    version: "1.1.8",
     url: location.href,
     time: new Date().toISOString(),
     source: "Živý DOM",

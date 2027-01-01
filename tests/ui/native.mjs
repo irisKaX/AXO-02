@@ -3,6 +3,7 @@
 // Pages are made up and served on the address of www.o2.cz, nothing is read from the real web.
 import { readFileSync, writeFileSync } from "node:fs";
 import { allowed, broken, empty, offers } from "../inspector/pages.mjs";
+import { launchPlain } from "./background.mjs";
 import { launch, phase, sha } from "./chrome.mjs";
 
 const arg = (name, other) => (process.argv.includes("--" + name) ? process.argv[process.argv.indexOf("--" + name) + 1] : other);
@@ -524,40 +525,64 @@ const TESTS = {
     }
     return { usual, out };
   }],
-  U29: ["Zobrazit a návrat z pozadí: ani jeden vzorek staré shody před odpovědí stránky", async (c) => {
-    const out = {};
-    for (const [mode, change] of [["zobrazit", true], ["zobrazit-beze-zmeny", false], ["navrat", true], ["navrat-beze-zmeny", false], ["navrat-nedostupna", true]]) {
-      const tab = await c.page(mode, swap);
-      const p = await c.icon(tab);
-      await scan(p);
-      const back = mode.startsWith("navrat"), ms = mode.endsWith("nedostupna") ? 3500 : 1300;
-      if (back) { await overview(p); await phase(p, "ready"); await p.click("[data-card=prices]"); expect(/Stejná částka/.test(await text(p, "#detail")), "výchozí shoda"); }
-      const visibility = (v) => p.evaluate((v) => { Object.defineProperty(document, "visibilityState", { configurable: true, get: () => v }); document.dispatchEvent(new Event("visibilitychange")); }, v);
-      await p.evaluate(() => {
-        window.samples = [];
-        const take = () => { const shown = !document.querySelector("#work").hidden && document.visibilityState === "visible"; window.samples.push([Date.now(), shown && /jiném zdroji: 1|619 Kč[^]*Stejná částka/.test(document.querySelector("#work").innerText)]); requestAnimationFrame(take); };
-        take();
-      });
-      if (back) { await visibility("hidden"); await p.waitForTimeout(350); }
-      const began = await tab.evaluate(({ change, ms }) => {
-        if (change) { const s = document.querySelector("#rule").sheet; s.insertRule("#one{opacity:0}", 0); s.insertRule("#two{opacity:1}", 1); }
-        const began = Date.now();
-        setTimeout(() => { const end = Date.now() + ms; while (Date.now() < end); window.freeAt = Date.now(); });
-        return began;
-      }, { change, ms });
-      await p.waitForTimeout(40);
-      if (back) await visibility("visible"); else await p.click("#scan-action");
-      if (ms > 3000) { await phase(p, "unsure"); expect(!/Stejná částka/.test(await text(p, "#detail")), "nedostupná stránka má závěr"); }
-      await phase(p, change ? "old" : "ready");
-      const freeAt = await tab.evaluate(() => window.freeAt);
-      const samples = await p.evaluate(() => window.samples);
-      const waited = samples.filter(([t]) => t >= began && t < freeAt), stale = waited.filter(([, old]) => old).length;
-      out[mode] = { samples: waited.length, stale };
-      expect(waited.length > 20 && stale === 0, mode + " " + JSON.stringify(out[mode]));
-      if (!change) expect(/Stejná částka i v jiném zdroji: 1/.test(await cards(p)), "shoda se po potvrzení vrátí");
-      expect((await board(p)).request === "1", "návrat spustil sken");
-      await p.close(); await tab.close();
-    }
+  U29: ["Zobrazit a skutečný návrat ze skryté karty: ani jeden vzorek staré shody před odpovědí stránky", async () => {
+    // Chrome itself hides the tab here. Nothing in the application or in the document is replaced.
+    const out = {}, few = [];
+    const c = await launchPlain({ from, browser: arg("browser") });
+    try {
+      for (const [mode, change] of [["zobrazit", true], ["zobrazit-beze-zmeny", false], ["navrat", true], ["navrat-beze-zmeny", false], ["navrat-po-case", true], ["navrat-nedostupna", true]]) {
+        const back = mode.startsWith("navrat"), ms = mode.endsWith("nedostupna") ? 3500 : 1300;
+        const tab = await c.page(mode, swap), p = await c.icon(tab);
+        const at = (...names) => c.until(() => p.evaluate((n) => n.includes(document.querySelector("#board").dataset.phase), names), `${mode}: ${names}`, 45000);
+        const click = (q) => p.evaluate((q) => document.querySelector(q).click(), q);
+        const read = (q) => p.evaluate((q) => document.querySelector(q)?.innerText ?? "", q);
+        await click("#scan-action"); await at("ready");
+        if (back) {
+          await click("#scan-action"); await at("ready");
+          await c.until(() => p.evaluate(() => !!document.querySelector("[data-card=prices]")), "přehled");
+          await click("[data-card=prices]");
+          expect(/Stejná částka/.test(await read("#detail")), "výchozí shoda");
+        }
+        await p.evaluate(() => {
+          window.samples = []; window.turns = [];
+          const take = () => { const seen = document.visibilityState === "visible", shown = !document.querySelector("#work").hidden && seen; window.samples.push([Date.now(), seen, shown && /jiném zdroji: 1|619 Kč[^]*Stejná částka/.test(document.querySelector("#work").innerText)]); };
+          document.addEventListener("visibilitychange", () => { window.turns.push([Date.now(), document.visibilityState]); take(); });
+          // A frame for every picture that a person can see, a message between the frames under load.
+          const frame = () => { take(); requestAnimationFrame(frame); };
+          frame();
+          new MutationObserver(take).observe(document.querySelector("#work"), { subtree: true, childList: true, characterData: true, attributes: true });
+        });
+        if (back) {
+          await tab.show();
+          await c.until(() => p.evaluate(() => document.visibilityState === "hidden"), "Chrome kartu opravdu skryl");
+          await new Promise((r) => setTimeout(r, mode.endsWith("case") ? 4200 : 350));
+        }
+        const began = await tab.evaluate(({ change, ms }) => {
+          if (change) { const s = document.querySelector("#rule").sheet; s.insertRule("#one{opacity:0}", 0); s.insertRule("#two{opacity:1}", 1); }
+          const began = Date.now();
+          setTimeout(() => { const end = Date.now() + ms; while (Date.now() < end); window.freeAt = Date.now(); });
+          return began;
+        }, { change, ms });
+        await new Promise((r) => setTimeout(r, 40));
+        if (back) { await p.show(); await c.until(() => p.evaluate(() => document.visibilityState === "visible"), "Chrome kartu ukázal"); }
+        else await click("#scan-action");
+        if (ms > 3000) { await at("unsure"); expect(!/Stejná částka/.test(await read("#detail")), "nedostupná stránka má závěr"); }
+        await at(change ? "old" : "ready");
+        const freeAt = await tab.evaluate(() => window.freeAt);
+        const { samples, turns } = await p.evaluate(() => ({ samples: window.samples, turns: window.turns }));
+        const waited = samples.filter(([t, seen]) => seen && t >= began && t < freeAt), stale = waited.filter(([, , old]) => old).length;
+        out[mode] = { samples: waited.length, stale, turns: turns.map(([t, v]) => [t - began, v]) };
+        // The verdict of the application. It is never excused by a slow computer.
+        expect(stale === 0, `STARÁ SHODA ${mode} ${JSON.stringify(out[mode])}`);
+        if (back) expect(turns.map(([, v]) => v).join() === "hidden,visible", `${mode}: přechod karty ${JSON.stringify(turns)}`);
+        // What the measurement itself is worth is a different question and has a different sentence.
+        if (waited.length <= 20) few.push(`${mode} ${waited.length}`);
+        if (!change) expect(/Stejná částka i v jiném zdroji: 1/.test(await read(".grid")), "shoda se po potvrzení vrátí");
+        expect((await p.evaluate(() => document.querySelector("#board").dataset.request)) === "1", "návrat spustil sken");
+        await p.close(); await tab.close();
+      }
+    } finally { await c.close(); }
+    expect(!few.length, `MÁLO VZORKŮ, měření nerozhodlo (stará shoda se neobjevila): ${few.join(", ")} ${JSON.stringify(out)}`);
     return out;
   }],
   U30: ["po skenu klávesnicí je Zobrazit hned pod prstem, zaměření jinde zůstane", async (c) => {
@@ -578,6 +603,57 @@ const TESTS = {
     await r.evaluate(() => document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })));
     await phase(r, "ready");
     expect((await r.evaluate(() => document.activeElement === document.body)), "fokus se vrátil proti vůli");
+  }],
+  U31: ["přihlašovací kód v titulku je skrytý na celé cestě až k Metadata → Title", async (c) => {
+    const digits = (n) => String(Math.floor(10 ** (n - 1) + Math.random() * 9 * 10 ** (n - 1)));
+    const plainTab = await c.page("bezny", offers({ letter: "Omega" }).replace(/<title>.*?<\/title>/, "<title>Ověřovací kód nedorazil – O2 podpora</title>"));
+    const usual = await plainTab.title();
+    // The list names only the tabs that the person opened with the icon.
+    await (await c.icon(plainTab)).close();
+    const count = {};
+    for (const [i, make] of [
+      (k) => `Přihlašovací kód je ${k}`, (k) => `${k} je váš přihlašovací kód`, (k) => `Váš jednorázový kód: ${k} | O2`, (k) => `Kód pro přihlášení ${k}`,
+      (k) => `Ověřovací kód (platí 5 minut): ${k}`, (k) => `Přihlašovacím kódem ${k} se přihlásíte`, (k) => `${k} is your verification code`,
+    ].entries()) {
+      const key = digits(6), other = digits(6), title = make(key);
+      const html = offers({ letter: "Alfa" }).replace(/<title>.*?<\/title>/, `<title>${title}</title><meta property="og:title" content="${title}"><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: title })}</script>`).replace(/<h1>.*?<\/h1>/, `<h1>${title}</h1><p>${title}</p><button aria-label="${title}">x</button>`);
+      const tab = await c.page("kod-" + i, html), p = await c.icon(tab);
+      await p.evaluate((keys) => {
+        window.leaks = []; window.copied = [];
+        navigator.clipboard.writeText = async (t) => { window.copied.push(t); };
+        const look = () => { const all = document.title + document.documentElement.outerHTML + [...document.querySelectorAll("input")].map((e) => e.value) + JSON.stringify([localStorage, sessionStorage, window.copied]); if (keys.some((k) => all.includes(k))) window.leaks.push(document.querySelector("#board").dataset.phase); };
+        new MutationObserver(look).observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+        window.look = look; look();
+      }, [key, other]);
+      const clean = async (step) => expect(!(await p.evaluate(() => (window.look(), window.leaks.length))), `podoba ${i + 1}: kód je vidět, ${step}`);
+      await clean("před skenem");
+      await scan(p); await clean("po skenu");
+      await overview(p); await clean("přehled");
+      await p.click("[data-card=metadata]");
+      await p.evaluate(() => document.querySelectorAll("#detail .fold:not(.open) button, #detail .fold:not(.open) summary").forEach((b) => b.click()));
+      expect(/Title/.test(await text(p, "#detail")), "detail Title");
+      await clean("Metadata → Title");
+      // What a person marks in the detail and copies with the keyboard, and the one button that copies.
+      await p.evaluate(() => { const range = document.createRange(); range.selectNodeContents(document.querySelector("#detail")); getSelection().removeAllRanges(); getSelection().addRange(range); window.copied.push(getSelection().toString()); getSelection().removeAllRanges(); });
+      await clean("kopírování");
+      await p.keyboard.press("Escape"); await home(p);
+      await p.click("#copy"); await p.waitForTimeout(50);
+      expect((await p.evaluate(() => window.copied.length)) === 2, "kopírování adresy");
+      await clean("kopírování adresy");
+      await p.click("#source"); await p.waitForSelector("#address-list [role=option]");
+      expect((await text(p, "#address-list")).includes(usual), "běžný titulek v seznamu");
+      await clean("seznam karet");
+      await p.click(`#address-list [role=option]:has-text("${usual}")`);
+      await until(async () => (await p.evaluate(() => document.title)).includes(usual), "běžný titulek po přepnutí");
+      await clean("po přepnutí");
+      await p.click("#source"); await p.click(`#address-list [role=option]:has-text("kod-${i}")`);
+      await until(async () => /kod-/.test(await p.evaluate(() => document.title)), "návrat ke kartě");
+      await tab.evaluate((t) => { document.title = t; }, make(other));
+      await p.waitForTimeout(300); await clean("změna titulku");
+      await p.close(); await tab.close();
+      count.forms = i + 1;
+    }
+    return count;
   }],
 };
 

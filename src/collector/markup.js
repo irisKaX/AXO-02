@@ -89,7 +89,7 @@ export function markup({ el, add, index, privacy }) {
     read(el, "localName") === "title" &&
     el.namespaceURI === "http://www.w3.org/1999/xhtml"
   )
-    add("meta", { key: "title", value: content(el) });
+    add("meta", { key: "title", value: privacy.title(content(el)) });
   if (matches(el, 'meta[name="description" i]'))
     add("meta", { key: "description", value: attr(el, "content") });
   if (
@@ -123,6 +123,13 @@ export function markup({ el, add, index, privacy }) {
         if (root) roots.push(root);
       }
     }
+    // "og:title" and "twitter:title" are the title once more.
+    let hidden = false;
+    const named = (key, value) => {
+      const safe = key === "title" && typeof value === "string" ? privacy.title(value) : value;
+      hidden ||= safe !== value;
+      return safe;
+    };
     const seen = new Set();
     function visit(node) {
       if (seen.has(node) || !index.id(node) || matches(node, skip)) return;
@@ -148,8 +155,8 @@ export function markup({ el, add, index, privacy }) {
           const sensitiveField = sensitive(key);
           const value = sensitiveField
             ? privacy.remember(detail.value)
-            : detail.value;
-          const text = content(node).trim();
+            : named(key, detail.value);
+          const text = named(key, content(node).trim());
           evidence.push({
             ...base,
             via: detail.via,
@@ -172,7 +179,7 @@ export function markup({ el, add, index, privacy }) {
       type: attr(el, type),
       raw: attributes(
         el,
-        evidence.some((e) => sensitive(e.property.split(/[/:#]/).pop())),
+        hidden || evidence.some((e) => sensitive(e.property.split(/[/:#]/).pop())),
       ),
       parentScopeId: index.id(
         closest(read(el, "parentElement"), "[" + scope + "]"),

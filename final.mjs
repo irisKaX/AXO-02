@@ -3,7 +3,7 @@
 // Exit: 0 all passed, 1 a failure, 2 not a clean commit, 3 something could not be measured.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, openSync, closeSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, openSync, closeSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -30,6 +30,9 @@ if (dirty()) {
   console.error("Pracovní strom není čistý. Nejdřív commit, potom měření.");
   process.exit(2);
 }
+// The technical ZIP is not kept in the repository. A clean clone builds it first, "same-zip" then
+// proves that a second build gives the same bytes.
+if (!existsSync(resolve(root, zip))) spawnSync("bash", ["-c", "python -B tests/package.py"], { cwd: root, stdio: "ignore" });
 const commit = git("rev-parse", "HEAD");
 const before = fingerprint();
 const sets = ["puvodni-15", "kontrolni-1", "kontrolni-2", "kontrolni-3", "kontrolni-4", "kontrolni-5", "kontrolni-6"];

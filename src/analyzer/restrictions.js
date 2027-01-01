@@ -1,6 +1,8 @@
 import { linesOf } from "./answers.js";
 import { number } from "./periods.js";
+import { sentencesOf } from "./sentences.js";
 import { undated } from "./stated-validity.js";
+import { useIn } from "./thresholds.js";
 import { clean } from "./values.js";
 
 // "Platí pouze pro studenty", "o víkendech", "za podmínky převodu čísla": a price
@@ -46,6 +48,8 @@ const harmless = [
   /^.*(?<!\p{L})v ceně(?: při objednávce online)?$/gu,
   /^tarif (?:jen|pouze) online$/gu,
   /(?<!\p{L})zón\p{L}* platnosti(?!\p{L})/gu,
+  // "Cena platí jen do 31. 12. 2027." without its day: the reader of validity has it.
+  /(?<!\p{L})(?:jen|jenom|pouze|výhradně)(?= *$)/gu,
   // Another tariff that is only mentioned: whose offer it is gets decided elsewhere.
   /(?<!\p{L})při přechodu (?:z|ze|na) tarifu .*$/gu,
   /(?<!\p{L})(?:je )?zahrnut\p{L}* v ceně.*$/gu,
@@ -58,14 +62,12 @@ const harmless = [
   /(?<!\p{L})(?:za cenu|v ceně|cena (?:již |už )?(?:zahrnuje|obsahuje)|(?:zahrnuje|obsahuje)) .*$/gu,
   /(?<!\p{L})(?:při|v okamžiku|v den|ode? dne|datum) (?:objedn|aktiv|sjedn|nákup|koup|registr)\p{L}*(?= *$)/gu,
 ];
-const sentences = (text) =>
-  text.split(/(?<!(?:^|[^\p{L}\d])(?:\d{1,3}|vč|min|hod|např|tzv|tj|č|resp|měs))\.(?=\s|$)|[;!?]/u);
 /** The first sentence about the price with a word that nobody has read, or null.
  * `own`: words that name the offer. */
 export function unreadIn(value, own = "", always = false) {
   if (typeof value !== "string") return null;
   const names = new Set(clean(own).split(/[^\p{L}\p{N}]+/u));
-  for (const sentence of sentences(clean(value))) {
+  for (const sentence of sentencesOf(value).map((s) => clean(s.text).replace(/[.;!?]+$/u, ""))) {
     let rest = sentence.replace(/(?:platíte,? )?jen když používáte.*$/u, " ");
     for (const pattern of harmless) rest = rest.replace(pattern, " ");
     // "Náramek pro seniory" in the card of the "Tarif pro seniory" says nothing new.
@@ -86,7 +88,7 @@ export const restrictionIn = (text) => {
   return known(t) ?? (narrow.exec(t)?.[0] || null);
 };
 const narrow =
-  /(?<!\p{L})(?:jen|jenom|pouze|výhradně|výlučně|toliko) (?!(?:za )?\d|když používáte|nov|stávající|prvn|(?:pro|v|ve|na|s|se) (?:nov|stávající|prvn|\d|(?:rámci |balíčku |balíčkem )*o2 spolu|dph)|(?:rámci |balíčku |balíčkem )*o2 spolu|online(?:\s|$)|samostatně|měsíčně)[^.;!?]*/u;
+  /(?<!\p{L})(?:jen|jenom|pouze|výhradně|výlučně|toliko) (?!(?:za )?\d|když používáte|nov|stávající|prvn|(?:pro|v|ve|na|s|se) (?:nov|stávající|prvn|\d|(?:rámci |balíčku |balíčkem )*o2 spolu|dph)|(?:rámci |balíčku |balíčkem )*o2 spolu|online(?:\s|$)|samostatně|měsíčně)(?=[^.;!?]*[\p{L}\d])[^.;!?]*/u;
 
 /** The same for the name of an offer. Behind the dash it says what the amount is:
  * "Severka – cena s kódem LETO". Nothing there may stay unread. */
@@ -104,7 +106,7 @@ export function conditionInName(name, own) {
 export const conditionIn = (text, own) =>
   typeof text === "string" && step.test(clean(text))
     ? null
-    : (restrictionIn(text) ?? unreadIn(text, own));
+    : (restrictionIn(text) ?? unreadIn(text, own) ?? useIn(text));
 // "Zadejte svůj e-mail, kam dostanete podmínky." is a step of every order, "Zadejte
 // slevový kód" is a condition. One sentence only.
 const step =

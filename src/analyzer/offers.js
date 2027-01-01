@@ -6,7 +6,7 @@ import { slotPairs } from "./slots.js";
 import { compareBasis } from "./basis.js";
 import { conflict } from "./comparison.js";
 import { mergePeriods, period, periodRelation } from "./periods.js";
-import { measuresCondition } from "./thresholds.js";
+import { labelOf, measuresCondition, offerText } from "./thresholds.js";
 import { clean as fold, decimal, nameKey } from "./values.js";
 import { conditionIn, conditionInName, conditionsOfCard, mentioned } from "./restrictions.js";
 import { conditionsIn, onCard, states } from "./same-condition.js";
@@ -222,8 +222,10 @@ const notSellingPrice =
 // a lowest and a fixed one cannot.
 const lowerBound =
   /(?:^|\s)od (?!\d{1,2} let(?!\p{L})|[1-9]\d{0,2}\. měsíce|\d{1,2}\. ?\d{1,2}\. ?\d{4}(?!\d))(?=[€+−\d-])(\d{1,3}(?: \d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)?/gu;
-const startingAt = (text) => [...fold(text).matchAll(lowerBound)].map((m) => money(m[1] ?? "?"));
-const unfit = (text) => notSellingPrice.test(fold(text)) || startingAt(text).length > 0;
+// A condition of use is no price: "při útratě od 800 Kč do 1 800 Kč" starts at nothing.
+const startingAt = (text) => [...fold(offerText(text)).matchAll(lowerBound)].map((m) => money(m[1] ?? "?"));
+const notSelling = (text) => notSellingPrice.test(withoutGift(fold(offerText(text))));
+const unfit = (text) => notSellingPrice.test(fold(offerText(text))) || startingAt(text).length > 0;
 // The metadata route only supports an unconditional, single price. Test
 // the same temporal grammar on both sides, including wrapper text.
 export function plainPriceContext(ctx, row, metadata) {
@@ -231,7 +233,7 @@ export function plainPriceContext(ctx, row, metadata) {
   return (
     !unsafePriceContext(ctx, row, texts) &&
     !texts.some((t) => startingAt(t.value).length) &&
-    !startingAt(row.offer.label).length &&
+    !startingAt(labelOf(ctx, row)).length &&
     !period(metadata) &&
     !texts.some((t) => period(fold(t.value)))
   );
@@ -241,13 +243,13 @@ function unsafePriceContext(ctx, row, texts) {
   if (
     ctx.masked(row.raw) ||
     ctx.masked(row.offer.label) ||
-    notSellingPrice.test(withoutGift(fold(row.offer.label)))
+    notSelling(labelOf(ctx, row))
   )
     return true;
   const rows = ctx.byNode.get(row.nodeId) ?? [];
   if (row.via !== "textNode" && rows.some((t) => t.containsHidden || t.containsCollapsed))
     return true;
-  return texts.some((t) => ctx.masked(t.value) || notSellingPrice.test(withoutGift(fold(t.value))));
+  return texts.some((t) => ctx.masked(t.value) || notSelling(t.value));
 }
 const besideOld = new Set(["emphasis-with-old-price", "beside-old-price"]);
 // "/ 30 dní" follows both amounts of a box. Without the slash the note limits
@@ -367,8 +369,11 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
   }
   // "Bez DPH", "za 3 licence": the tax and the unit are compared on their own. They
   // are no unknown condition, as long as the declaration states the same.
-  const plain =
-    !!offer.label && values.conditions.state === "ambiguous" && !withoutUnits(offer.label);
+  // Neither is a condition of use, which is compared whole with every source,
+  // and a date, which the reader of validity has.
+  const says = labelOf(ctx, row);
+  const rest = withoutUnits(statedValidity(says ?? "").rest);
+  const plain = !!offer.label && values.conditions.state === "ambiguous" && /^(?:(?:cena|nabídka|akce|sleva)(?: platí)?|platí)?(?: ?(?:jen|pouze|výhradně))?$/u.test(rest);
   if (plain) values.conditions = value("absent", values.conditions.evidenceIds);
   const nearby = nearbyText(ctx, row);
   const auxiliary =
@@ -379,7 +384,7 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
         ctx.visibility(t) === "eligible" &&
         !ctx.masked(t.value) &&
         /(?:za (?:sms|minutu)|při použití|přednabitý kredit|kredit (?:ve výši|v hodnotě)|(?:poukaz|voucher) za|měsíčně zpět)/u.test(
-          fold(t.value),
+          fold(offerText(t.value)),
         ),
     ) &&
       !/(?:poukaz|voucher|kredit)/u.test(fold(offer.name)));
@@ -401,7 +406,7 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
     const label = values.conditions;
     values.period = timeClaim(
       ctx,
-      [{ value: offer.label, evidenceId: label.evidenceIds.at(-1) }],
+      [{ value: says ?? "", evidenceId: label.evidenceIds.at(-1) }],
       values.period,
     );
   }
@@ -419,7 +424,7 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
     values.period,
   );
   let eligibility = ctx.visibility(row);
-  const starts = [offer.label, ...nearby.map((t) => t.value)].flatMap(startingAt);
+  const starts = [says, ...nearby.map((t) => t.value)].flatMap(startingAt);
   if (
     eligibility === "eligible" &&
     (unsafePriceContext(ctx, row, nearby) ||
@@ -440,7 +445,7 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
     lowest: starts.length > 0,
     // The lowest price itself, not another amount mentioned beside it.
     floor: starts.length > 0 && starts.every((x) => x === amount.normalized),
-    taxOnly: plain ? taxOf(offer.label) : null,
+    taxOnly: plain ? taxOf(says ?? "") : null,
     ids: entries.map((e) => e.evidenceId),
     context: {
       sourceId: row.occurrenceId,
@@ -535,6 +540,7 @@ function structuredRecord(ctx, offer, byId, product) {
     }),
     ...descriptions,
   ];
+  const saying = (e) => (typeof e.value === "string" ? { ...e, value: offerText(e.value) } : e);
   const aggregate = offer.kind === "AggregateOffer";
   const values = {
     amount: aggregate
@@ -543,7 +549,7 @@ function structuredRecord(ctx, offer, byId, product) {
     currency: read("priceCurrency", currency),
     role: labels(ctx, [...get("priceType"), ...texts], role, ids),
     conditions: labels(ctx, texts, conditions, ids),
-    period: timeClaim(ctx, texts, value("absent", [])),
+    period: timeClaim(ctx, texts.map(saying), value("absent", [])),
   };
   if (!values.period.evidenceIds.length) values.period.evidenceIds = ids;
   // "Běžná cena na měsíc" is charged monthly. It is no one-month discount and
@@ -593,7 +599,7 @@ function structuredRecord(ctx, offer, byId, product) {
     get("priceSpecification").length > 0 ||
     specs.some((s) => !s.kind.endsWith("PriceSpecification")) ||
     texts.some(
-      (e) => ctx.masked(e.value) || notSellingPrice.test(fold(e.value).replace(addOn, "")),
+      (e) => ctx.masked(e.value) || notSellingPrice.test(fold(offerText(e.value)).replace(addOn, "")),
     );
   return {
     id: offer.id,
@@ -1143,7 +1149,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
       unitOf(
         ...[...record.names, ...record.texts]
           .filter((t) => typeof t.value === "string" && !ctx.masked(t.value))
-          .map((t) => t.value),
+          .map((t) => offerText(t.value)),
         product.fields.name?.[0]?.value,
       );
     if (record.addOn) {

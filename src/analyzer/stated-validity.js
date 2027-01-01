@@ -1,4 +1,6 @@
 import { pragueDay, parseCzechDate, parseDate } from "./dates.js";
+import { sentencesOf } from "./sentences.js";
+import { offerText } from "./thresholds.js";
 import { clean, decimal } from "./values.js";
 
 // The one reader of calendar limits in a sentence. The name of an offer, its
@@ -208,7 +210,7 @@ const plain = (text) =>
     : text;
 
 const glue =
-  /(?:[,:]? ?(?<!\p{L})(?:a |která |který |je |s )?(?:plat(?:í|nost|nosti|ná|né|ný|it)|účinn\p{L}*)(?: (?:pouze|jen))?(?: (?:v|na))?:?) ?$/u;
+  /(?:[,:]? ?(?<!\p{L})(?:a |která |který |je |s )?(?:plat(?:í|nost|nosti|ná|né|ný|it)|účinn\p{L}*)(?: (?:pouze|jen))?(?: (?:v|na))?:?) ?$/iu;
 
 /**
  * Read one text. `rest` is the text without its calendar limits, for readers of
@@ -217,8 +219,12 @@ const glue =
 export function statedValidity(source) {
   if (typeof source !== "string") return { rest: source, limits: [] };
   const value = plain(source);
-  const { text, found } = calendarIn(value.replace(weekday, "$1"));
+  const spoken = value.replace(weekday, "$1");
+  const { text, found } = calendarIn(spoken);
   if (!found.length) return { rest: value, limits: [] };
+  // Two codes may differ in their case only, so what stays keeps its letters.
+  const same = spoken.normalize("NFC").replace(/\s+/gu, " ").trim();
+  const kept = same.length === text.length ? same : text;
   // Dates hold dots and dashes of their own. Cut the sentence without them.
   let masked = text;
   for (const f of found)
@@ -260,7 +266,8 @@ export function statedValidity(source) {
         negated.test(before) || (f.start && ended.test(after))
           ? "UNSUPPORTED_CONDITION"
           : (f.problem ?? f.start?.problem ?? f.end?.problem),
-      amounts: [...whole.matchAll(amounts)].map((m) =>
+      // What one has to spend is no price that a date could belong to.
+      amounts: [...offerText(whole).matchAll(amounts)].map((m) =>
         decimal(m[1].replaceAll(" ", "") + (/^\d+$/u.test(m[2] ?? "") ? "." + m[2] : "")),
       ),
       text: f.text,
@@ -272,10 +279,10 @@ export function statedValidity(source) {
   let rest = "",
     position = 0;
   for (const f of found) {
-    rest += text.slice(position, f.index).replace(/\s+$/u, " ").replace(glue, " ");
+    rest += kept.slice(position, f.index).replace(/\s+$/u, " ").replace(glue, " ");
     position = f.index + f.length;
   }
-  rest = (rest + text.slice(position))
+  rest = (rest + kept.slice(position))
     .replace(/\(\s*(?:cena|nabídka|akce)?\s*\)/gu, " ")
     .replace(/\s+/gu, " ")
     .replace(/(?: [–—-]| ?[,;:])+ ?$/u, "")
@@ -290,8 +297,9 @@ export function statedValidity(source) {
 export function withoutGifts(value, price) {
   if (typeof value !== "string") return value;
   const about = (text) => [...clean(text).matchAll(subjects)].map((m) => m.groups);
+  // "Nabídka platí jen s dárkovým poukazem LIPA5": a voucher that one brings is no gift.
   const remark = (text) => {
-    const words = about(text);
+    const words = about(offerText(text));
     if (!words.some((g) => g.gift)) return false;
     if (words.some((g) => g.price) && !receiving.test(clean(text))) return false;
     return ![...clean(text).matchAll(amounts)].some(
@@ -301,9 +309,8 @@ export function withoutGifts(value, price) {
   const kept = [];
   // "Cena a bonus platí do 4. 1.": the gift stands beside the price, not in it.
   const beside = /((?:^|\s)cena) (?:a|i) (?:bonus|dárek)(?=\s|[.,;]|$)/giu;
-  for (const sentence of value
-    .replace(beside, "$1")
-    .split(/(?<!(?:^|\D)\d{1,2}\.)(?<=[.!?;])\s+/u)) {
+  for (const { text } of sentencesOf(value.replace(beside, "$1"))) {
+    const sentence = text.trim();
     const clause = lastClause(clean(sentence));
     const whole = clause === clean(sentence);
     if (!remark(whole ? sentence : clause)) kept.push(sentence);

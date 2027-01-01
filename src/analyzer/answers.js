@@ -1,3 +1,4 @@
+import { endsOf } from "./sentences.js";
 import { clean } from "./values.js";
 
 // The paragraphs of an answer. The snapshot keeps every paragraph as a node of
@@ -15,7 +16,8 @@ const lettered = (text) => /\p{L}/u.test(text);
 // no character behind. Behind the words that close a price or a date the next
 // capital starts a new line. Names such as "OnePlus" stay whole.
 const seam = /(?<=(?:Kč|CZK|€|DPH|měsíčně|ročně|měsíc|rok|\b20\d\d|[.:;?!)]))(?=\p{Lu})/gu;
-const ends = /\n|(?<=[:?!])\s+(?=\p{Lu})|(?<!(?:^|\D)\d{1,2}\.)(?<=\.)\s+(?=\p{Lu})/gu;
+// "Ceny pro studenty: Komfort – 199 Kč" is an introduction and a line.
+const introduction = /(?<=:)\s+(?=\p{Lu})/gu;
 
 // "kódem 3.1.X", "kódem LETO!B": the sign belongs to the code. A new sentence that is
 // glued to it begins like one, with a capital and a small letter.
@@ -28,8 +30,9 @@ function inCode(text) {
 /** Parts of a text with their offsets: lines, sentences and glued lines. */
 export function linesOf(text) {
   const coded = inCode(text);
-  const cuts = [...text.matchAll(ends), ...[...text.matchAll(seam)].filter((m) => !coded(m.index))]
+  const cuts = [...text.matchAll(introduction), ...[...text.matchAll(seam)].filter((m) => !coded(m.index))]
     .map((m) => [m.index, m.index + m[0].length])
+    .concat(endsOf(text))
     .sort((a, b) => a[0] - b[0]);
   const found = [];
   let from = 0;

@@ -9,10 +9,11 @@
 // "strong" names always hide their value. "weak" ones are ordinary words too
 // (code, key, session): in prose the value itself must look like a credential.
 // "contact" values in prose are recognized by their own format.
+import { namesCode } from "./codes.js";
 import { bareValue, disclosures, fold, known, leading, publicStatement as statement } from "./statements.js";
 
 const strongName =
-  /token|passw(?:or)?d|heslo|passphrase|passcode|secret(?!ar)|jwt|credential|apikey|accesskey|privatekey|subscriptionkey|signingkey|encryptionkey|sess(?:ion)?(?:id|key)|authcode|authorization|csrf|xsrf|saml(?:response|request)|clientassertion|codeverifier|oauthverifier|verificationcode|securitycode|accesscode|onetimecode|pristupovykod|overovacikod|jednorazovykod|bezpecnostnikod|rodnecislo|birthnumber|cardnumber|cislokarty|^pwd$/;
+  /token|passw(?:or)?d|heslo|passphrase|passcode|secret(?!ar)|jwt|credential|apikey|accesskey|privatekey|subscriptionkey|signingkey|encryptionkey|sess(?:ion)?(?:id|key)|authcode|authorization|csrf|xsrf|saml(?:response|request)|clientassertion|codeverifier|oauthverifier|verificationcode|securitycode|accesscode|onetimecode|pristupovykod|overovacikod|jednorazovykod|bezpecnostnikod|(?:prihlasovac|autorizacn|autentizacn|autentifikacn|potvrzovac|obnovovac)[a-z]{1,3}(?:pin)?kod|(?:login|signin|authentication|confirmation|recovery|backup|otp|2fa|mfa)code|rodnecislo|birthnumber|cardnumber|cislokarty|^pwd$/;
 const weakWords = new Set(
   "sid sig signature auth oauth otp totp cvv cvc iban session sessid pwd pass bearer".split(
     " ",
@@ -67,6 +68,7 @@ const ownerWord =
 // Classify a human label by its last words, or by the noun it complements.
 export function classifyLabel(text) {
   const name = text.trim().replace(/[\s?]+$/, "");
+  if (namesCode(name)) return "strong";
   const all = name.split(/\s+/);
   const words = all.slice(-2);
   // "Vaše heslo je: …"

@@ -19,6 +19,8 @@ import {
   unfinished,
 } from "./labels.js";
 
+import { codeSpans, titleSpans } from "./codes.js";
+
 export const marker = "⟦AXO-skryto⟧";
 export const classify = (key) => classifyName(key, decode);
 export const sensitive = (key) => classify(key) !== "";
@@ -328,6 +330,8 @@ function labelSpans(text, remember, mode = "string") {
       const length = statedLength(rest);
       const value = rest.slice(0, length);
       if (!value.trim() || value.includes(marker)) continue;
+      // "Ověřovací kód – co dělat, když nepřijde": a heading that asks.
+      if (dash && asking.test(value)) continue;
       if (publicStatement(value)) {
         // "Heslo je vždy<br>slunce". Lines put together by the browser may be
         // neighbours by accident: there the first one has to be unfinished.
@@ -345,8 +349,10 @@ function labelSpans(text, remember, mode = "string") {
     }
   for (const [a, b] of disclosures(text))
     if (!text.slice(a, b).includes(marker)) hide(a, b, "heslo");
+  for (const [a, b] of codeSpans(text)) if (!text.slice(a, b).includes(marker)) hide(a, b, "code");
   return spans;
 }
+const asking = /^(?:jak|kde|proč|kdy|co|k čemu|how|where|why|what|when)(?:[ ,]+\p{Ll}+)+[ ?]*(?:[|–—-][ \u00a0]*(?:(?:moje )?o2|\p{Ll}+)(?: \p{Ll}+)*)?[ ]*$/u;
 const passwordWord = /hesl|passw|passphrase|passcode|k[oó]d|code|token|pin|puk/i;
 // A verb, or a dash. A hyphen without any space joins a compound word instead.
 const joined =
@@ -689,6 +695,22 @@ export function privacy() {
     return value;
   }
 
+  // The one rule for the name of a document: before anybody reads the page and in everything that
+  // comes out of it. Copies of a title that gives something away are found again by seal().
+  const titles = new Map();
+  function title(text) {
+    if (!text) return text;
+    let safe = clean(text);
+    const spans = titleSpans(safe, publicStatement).filter(([a, b]) => safe.slice(a, b).replaceAll(marker, "").trim());
+    for (const [a, b] of merge(spans.map(([a, b]) => [a, b, marker, true])).toReversed())
+      safe = safe.slice(0, a) + marker + safe.slice(b);
+    if (safe !== text) {
+      applied = true;
+      if (text.trim().length >= 6) titles.set(text.trim(), safe.trim());
+    }
+    return safe;
+  }
+
   // {"Cena za token": "5 Kč"}. Machine names keep the unconditional rule.
   const isUnit = (key, value) =>
     /\s/.test(key) &&
@@ -802,6 +824,7 @@ export function privacy() {
     function copies(text) {
       for (const secret of secrets)
         if (text.includes(secret)) text = text.replaceAll(secret, marker);
+      for (const [whole, safe] of titles) if (text.includes(whole)) text = text.replaceAll(whole, safe);
       return text;
     }
     for (const [block, { obj, redacted, duplicate }] of json) {
@@ -818,7 +841,7 @@ export function privacy() {
         applied ||= sanitized.includes(marker);
       }
     }
-    if (secrets.size)
+    if (secrets.size || titles.size)
       for (const [obj, key] of pending) obj[key] = copies(obj[key]);
     for (const row of data.links)
       row.private = row.raw.includes(marker) || row.url.includes(marker);
@@ -850,7 +873,7 @@ export function privacy() {
   // Does sealing this string on its own already hide the range?
   const hides = (text, start, end) =>
     redacted(text).spans.some(([from, to]) => from <= start && to >= end);
-  return { seal, addressId, remember, visibleText, runSpans, hides };
+  return { seal, title, addressId, remember, visibleText, runSpans, hides };
 }
 function properties(value) {
   if (!value || typeof value !== "object") return 0;

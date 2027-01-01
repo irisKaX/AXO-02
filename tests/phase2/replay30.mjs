@@ -1,10 +1,12 @@
 // The independent findings of Issue #30 once more, over the package that is handed over.
-//   node tests/phase2/replay30.mjs --from <zip> [--only matrix,split] [--times 1] [--out <json>]
+//   node tests/phase2/replay30.mjs --from <zip> [--round 2] [--only matrix,split] [--out <json>]
+// --round 1 (default) runs the first review, --round 2 the second one with its 768 new inputs.
 // The scripts of the reviewer are read from git at their own commit and run as they are. Adapted is only what
 // names the version: the name, the hash and the version of the package. Expectations and pages are untouched.
 // U11 runs in the mode "net": the test now has its own local HTTPS origin, a second one would shadow it.
 // In return.mjs the document stays visible (the reviewer did not use it as evidence of a return), a real return
 // is measured by background.mjs. So "return" ends with 1 because of its two rows without a hidden tab.
+// Round 2 does not run its return.mjs at all: the reviewer proved with focus.mjs that it cannot hide the tab.
 // Needs the history with the review branches, Xvfb and a Chrome with a window.
 import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -18,9 +20,12 @@ const arg = (name, other) => (process.argv.includes("--" + name) ? process.argv[
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const from = resolve(arg("from"));
 const only = arg("only")?.split(",");
-const REVIEW = { 19: "382215cce5f5d4135c5e36e7158f53ffd65fad0e", 30: "016a732823bb37d891da1cc08bb782844b8137c8" };
-const FORMER = { sha: "58ed3484c10d306e0add9a33baffabc7bda888d4f0ac099987f206f16c36012a", name: "AXO-1.5.0-test.1.zip", version: "1.5.0-test.1" };
-const show = (issue, name) => execFileSync("git", ["show", `${REVIEW[issue]}:reviews/issue${issue}/${name}`], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 });
+const second = arg("round", "1") === "2";
+const REVIEW = { 19: "382215cce5f5d4135c5e36e7158f53ffd65fad0e", 30: second ? "dd4ca879bd6e095e6087101f86bd61d8f72163f2" : "016a732823bb37d891da1cc08bb782844b8137c8" };
+const FORMER = second
+  ? { sha: "7962d6875dd087e7b29fd143e463e43f02552396a286678e61509343c24eb981", name: "AXO-1.5.1-test.1.zip", version: "1.5.1-test.1" }
+  : { sha: "58ed3484c10d306e0add9a33baffabc7bda888d4f0ac099987f206f16c36012a", name: "AXO-1.5.0-test.1.zip", version: "1.5.0-test.1" };
+const show = (issue, name) => execFileSync("git", ["show", `${REVIEW[issue]}:reviews/issue${issue}${issue === 30 && second ? "-round2" : ""}/${name}`], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 });
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 // The sources that build the package: this tree, or another checkout for the state before the repair.
 const sources = resolve(arg("sources", root));
@@ -54,17 +59,22 @@ writeFileSync(join(seed, "assess.mjs"), "import {amount,final,trace,verdict} fro
 const inside = JSON.parse(execFileSync("python3", ["-I", "-c", "import sys,zipfile,json,hashlib;z=zipfile.ZipFile(sys.argv[1]);print(json.dumps({n:hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist()}))", from], { encoding: "utf8" }));
 writeFileSync(join(D, "integrity.json"), JSON.stringify({ sha256: hash, files: inside }));
 const named = (text) => text.replaceAll(FORMER.sha, hash).replaceAll(FORMER.name, basename(from)).replaceAll(FORMER.version, version);
-for (const name of ["adapter", "chrome", "matrix", "split", "privacy", "more-privacy", "editor", "return", "background", "u11", "dates"]) writeFileSync(join(lib, name + ".mjs"), named(show(30, name + ".mjs")));
+for (const name of ["adapter", "chrome", "matrix", "split", "privacy", "more-privacy", "editor", "return", "background", "u11", "dates", ...(second ? ["novel", "explain", "otp", "titles", "check-ui", "visibility", "focus"] : [])]) writeFileSync(join(lib, name + ".mjs"), named(show(30, name + ".mjs")));
 
 const chrome = process.env.AXO_CHROMIUM ?? "/usr/bin/google-chrome";
 const env = { ...process.env, AXO_CHROMIUM: chrome, CHROME: chrome };
 const shown = (name, ...rest) => ["xvfb-run", "-a", "node", join(lib, name + ".mjs"), D, ...rest];
 const plain = (name, ...rest) => ["node", join(lib, name + ".mjs"), D, ...rest];
 const all = { matrix: plain("matrix", "run"), split: plain("split"), dates: plain("dates"), background: shown("background"), return: shown("return"), privacy: shown("privacy"), "more-privacy": shown("more-privacy"), editor: shown("editor"), u11: plain("u11", "net") };
+if (second) {
+  // explain.mjs reads the output of novel.mjs.
+  Object.assign(all, { novel: ["sh", "-c", `node ${join(lib, "novel.mjs")} ${D} novel; a=$?; node ${join(lib, "explain.mjs")} ${D}; b=$?; echo "novel $a, explain $b"; exit $((a | b))`], otp: shown("otp"), titles: shown("titles"), "check-ui": shown("check-ui"), visibility: shown("background", "extra"), focus: shown("focus") });
+  delete all.return;
+}
 const tasks = Object.entries(all).filter(([name]) => !only || only.includes(name));
 const runs = {};
 // Those that measure time never run beside another one.
-const quiet = new Set(["background", "return"]);
+const quiet = new Set(["background", "return", "visibility"]);
 const run = async ([name, [command, ...args]]) => {
   const began = Date.now();
   runs[name] = await new Promise((done) => {
@@ -94,7 +104,25 @@ const count = (rows) => {
   };
 };
 const matrix = read("new-prices.json"), split = read("split.json"), priv = read("privacy30.json"), more = read("more-privacy.json"), ret = read("return.json"), back = read("background.json"), editor = read("editor.json"), dates = read("dates.json");
+const novel = read("novel.json"), explain = read("explain.json"), otp = read("otp.json"), titles = read("titles.json"), vis = read("visibility.json"), shownUi = read("extra-ui.json"), focus = read("focus.json");
+// One input is right only with the one price of the card, its role and the expected verdict.
+const inputs = (rows) => {
+  const main = (r) => r.current.some(([a]) => a === "647");
+  return {
+    all: rows.length, right: rows.filter((r) => r.ok).length, want: Object.fromEntries(["PASS", "FAIL", "NONE"].map((w) => [w, rows.filter((r) => r.want === w).length])),
+    falseMatch: rows.filter((r) => r.got === "PASS" && r.want !== "PASS").length, falseMismatch: rows.filter((r) => r.got === "FAIL" && r.want !== "FAIL").length,
+    withoutMainPrice: rows.filter((r) => !main(r)).length, extraPrice: rows.filter((r) => r.current.length > 1).length, lostWithPrice: rows.filter((r) => main(r) && r.want !== "NONE" && r.got === "NONE").length,
+    bad: rows.filter((r) => !r.ok).map((r) => [r.view, r.id, r.format, r.source, r.q, r.want, r.got, r.current]),
+  };
+};
 const report = {
+  ...(novel && { novel: inputs(novel) }),
+  ...(explain && { explain: { all: explain.length, wrongAbsence: explain.filter((r) => r.incorrect).length } }),
+  ...(otp && { otp: otp.rows.map((r) => [r.label, Object.entries(r).filter(([, v]) => v && typeof v === "object" && Object.values(v).some(Boolean)).map(([k]) => k)]), otpConsole: otp.consoleHits }),
+  ...(titles && { titles: { rows: titles.rows.map((r) => [r.id, r.ok]), switching: titles.switching?.ok, console: titles.consoleHits } }),
+  ...(vis && { visibility: vis.rows.map((r) => ({ mode: r.mode, frames: r.frames, stale: r.wrong?.length, events: r.events, ok: r.ok })) }),
+  ...(shownUi && { ui: shownUi.rows.map((r) => [r.id, r.format, r.source, r.q, r.want, r.model.items.filter((x) => x[2])]) }),
+  ...(focus && { focus: focus.rows.map((r) => [r.name, r.seen]) }),
   from: basename(from), sha256: hash, version, review: REVIEW[30],
   exits: Object.fromEntries(Object.entries(runs).map(([k, v]) => [k, v.exit])),
   ...(matrix && { matrix: count(matrix) }), ...(split && { split: count(split) }),

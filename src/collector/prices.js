@@ -556,7 +556,7 @@ const savingBefore = new RegExp(
     String.raw`\s*(?:až|celkem|navíc|o|up to)?\s*:?\s*$`,
   "iu",
 );
-const savingAfter = new RegExp("^\\s*(?:" + savingWord + ")(?!\\p{L})", "iu");
+const savingAfter = new RegExp("^\\s*(?:" + savingWord + ")(?!\\p{L})(?!\\s+(?:\\p{L}+\\s+)?(?:platí|neplatí|platná|lze|nelze|se|je|není|jen|pouze|získáte)(?!\\p{L}))", "iu");
 // Read a neighbouring label inside the same small price block. Stop at another
 // amount: it may own that label.
 function isSaving(el, node, text, match) {
