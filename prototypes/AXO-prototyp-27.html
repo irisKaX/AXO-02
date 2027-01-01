@@ -3481,6 +3481,71 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #cv.multi #cvadvanced,#cv.multi #cvresetFilters{flex:none}
 #cv.multi #cvfinder.open{min-width:145px}
 </style>
+<style id="qt134">
+/* QT1.3.4 · průběh převodu */
+#app #cv #cvundo{overflow:hidden}
+#cv #cvcountdown{position:absolute;inset:auto 0 0;height:3px;background:#1ee308;transform-origin:left;pointer-events:none}
+#app #cv.multi #cvbar #cvstop,#app #cv.multi #cvtray #cvjobStop{background:#c61836;color:white;border:0}
+#app #cv.multi #cvbar #cvstop:enabled:hover,#app #cv.multi #cvtray #cvjobStop:enabled:hover{background:#a4102b}
+#app #cv.multi #cvbar #cvstop{min-width:126px}
+#app #cv.multi #cvreport{--progress:#0050ff;grid-template-columns:1fr 1.24fr 1fr}
+#app #cv.multi #cvreport[data-state=complete]{--progress:#1ee308}
+#app #cv.multi #cvreport:is([data-state=paused],[data-state=pausing],[data-state=warning],[data-state=stopping]){--progress:#faa307}
+#app #cv.multi #cvreport #cvmeter{background:var(--progress);transition:width .26s var(--ax-ease),background .18s}
+#app #cv.multi #cvreport[data-state=complete] :is(#cvportion,div:nth-child(2)>svg){color:#08793c}
+#app #cv.multi #cvreport:is([data-state=paused],[data-state=pausing],[data-state=warning],[data-state=stopping]) :is(#cvportion,div:nth-child(2)>svg){color:#965000}
+#app #cv.multi #cvreport #cvportion{white-space:pre;font-variant-numeric:tabular-nums}
+#app #cv.multi #cvreport .cvrow{gap:6px;align-items:center}
+#app #cv.multi #cvreport[data-state=complete]>div:nth-child(2)>svg{display:none}
+#app #cv.multi #cvreport[data-state=complete]>div:nth-child(2):before{content:'';flex:none;width:22px;height:22px;background:#08793c;clip-path:polygon(5% 48%,16% 37%,41% 61%,83% 14%,95% 24%,42% 84%);animation:cv-stamp .25s var(--ax-ease)}
+#app #cv #cvjob{display:none}
+#app #cv #cvtray.job-on>:not(#cvjob){display:none!important}
+#app #cv #cvtray.job-on #cvjob{display:flex;align-items:center;gap:8px;animation:ax-in .2s var(--ax-ease)}
+#cv #cvjob>div{min-width:200px;margin:0 12px 0 6px;font-variant-numeric:tabular-nums}
+#cv #cvjob>div>div{height:5px;border-radius:4px;margin-top:8px;overflow:hidden;background:#4c4a50}
+#cv #cvjobFill{display:block;height:100%;border-radius:4px;background:#497bff;transition:width .26s var(--ax-ease)}
+#cv .job-paused #cvjobFill{background:#faa307}
+#app #cv #cvtray #cvjobPause{background:#6d29d9;min-width:122px}
+#app #cv #cvtray #cvjobPause:enabled:hover{background:#4b13bf}
+#app #cv.multi .cvitem{position:relative}
+#app #cv.multi .cvitem .cvbadge{gap:5px;font-size:12px;white-space:nowrap;line-height:1}
+#app #cv.multi .cvbadge.ok svg{width:14px;height:14px;stroke-width:3;animation:cv-stamp .24s var(--ax-ease)}
+@keyframes cv-stamp{from{opacity:0;scale:.5;rotate:-15deg}}
+#app #cv.multi .cvitem.on-hold .cvbadge{background:#faa307;color:#161617}
+#cv .cvitem.on-hold .cvbadge i{height:10px;width:7px;box-sizing:border-box;border-inline:2px solid currentColor}
+#cv .cvitem.processing .cvbadge span{display:inline-flex;gap:2px}
+#cv .cvitem.processing .cvbadge i{width:3px;height:3px;background:white;border-radius:50%;animation:cv-pulse .84s ease-in-out infinite}
+#cv .cvitem.processing .cvbadge i:nth-child(2){animation-delay:.11s}
+#cv .cvitem.processing .cvbadge i:nth-child(3){animation-delay:.22s}
+@keyframes cv-pulse{0%,55%,100%{opacity:.55;translate:0 1px}27%{opacity:1;translate:0 -2px}}
+@property --cv-orbit{syntax:'<angle>';initial-value:0deg;inherits:false}
+#app #cv.multi .cvitem.processing:after{content:'';pointer-events:none;position:absolute;inset:-1px;padding:2px;border-radius:inherit;background:conic-gradient(from var(--cv-orbit),#0050ff,#6d29d9 35%,#9b69ff 44%,#4b13bf 58%,#0050ff 80%);mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);mask-composite:exclude;animation:cv-orbit 1.6s linear infinite}
+#app #cv.multi.as-list .cvitem.processing:after{inset:0 auto 0 0;width:4px;padding:0;mask:none}
+@keyframes cv-orbit{to{--cv-orbit:360deg}}
+#app #cv.multi .cvitem.processing .cvphoto:after{background:linear-gradient(110deg,transparent 28%,#ffffff66,transparent 72%);animation:cv-sheen .85s ease-out both}
+@keyframes cv-sheen{from{translate:-100% 0}to{translate:100% 0}}
+#app #cv.multi.as-list .cvitem .cvbadge{padding-inline:6px;gap:4px}
+@media(max-width:1210px){
+ #app #cv.multi #cvreport>div{padding-inline:13px;gap:8px}
+ #app #cv.multi #cvreport :is(b,#cvportion){font-size:13px}
+}
+@media(max-width:1080px){
+ #app #cv.multi #cvreport>div:nth-child(2):before,#app #cv.multi #cvreport>div>svg{display:none}
+ #app #cv.multi #cvbar #cvstop{min-width:101px}
+}
+@media(prefers-reduced-motion:reduce){
+ #app #cv.multi :is(#cvmeter,#cvjobFill,#cvjob,.cvbadge svg,.cvbadge i){transition:none!important;animation:none!important}
+ #app #cv.multi .cvitem.processing:after,#app #cv.multi .cvitem.processing .cvphoto:after,#app #cv.multi #cvreport>div:before{animation:none!important}
+ #app #cv.multi .cvitem.processing .cvphoto:after,#cv #cvcountdown{visibility:hidden}
+}
+#app #cv.multi #cvbar :is(#cvadd,#cvsettingsToggle):disabled{color:#7a7883!important;background:#f5f5f6!important;border-color:transparent!important;cursor:not-allowed}
+#cv #cvjob>span{display:grid;place-items:center;background:#0050ff;width:32px;height:32px;border-radius:10px}
+#cv #cvjob>span svg{width:19px;height:19px;animation:cv-turn 1.65s var(--ax-ease) infinite}
+#cv .job-paused #cvjob>span{background:#faa307;color:#161617}
+#cv .job-paused #cvjob>span svg{animation-play-state:paused}
+@keyframes cv-turn{from{rotate:0deg}70%,to{rotate:180deg}}
+@media(prefers-reduced-motion:reduce){#cv #cvjob>span svg{animation:none}}
+</style>
 <style id="quick-layout">:is(#cv:not(.filled),#qrapp,main.quick-intro){
  --edge:clamp(15px,3vh,36px);--under:18px;--between:20px;
  display:flex;flex-direction:column;box-sizing:border-box;width:90%;max-width:1400px;height:100%;margin:0 auto;padding:var(--edge) 0;gap:var(--between);color:#24242b;font:15px/1.4 Arial,sans-serif;
@@ -20609,7 +20674,7 @@ const listGlyph=glyph('M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3');
 const multiBar=\`<div id="cvbar" hidden>
 <button id="cvadd">\${plus} Přidat obrázky</button>
 <button id="cvsettingsToggle" aria-expanded="false" aria-controls="cvoptions">\${glyph('M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9M6 4v4h4V4zM14 10v4h4v-4zM8 16v4h4v-4z')} Nastavení</button>
-<button id="cvclear"></button><span class="cv-div"></span>
+<button id="cvclear"></button><button id="cvstop" hidden>\${glyph('M6 6h12v12H6z')} Zastavit</button><span class="cv-div"></span>
 <button id="cvall"></button><button id="cvzip" hidden></button></div>
 <div id="cvreport" hidden>
  <div>\${svg('<rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12M7 14l4-4 3 3 3-4 4 5"/><circle cx="11" cy="7" r=".7"/>')}<div><b id="cvsourceInfo"></b><span id="cvtotalInfo"></span></div></div>
@@ -20628,13 +20693,17 @@ const filterTools=\`<div id="cvextras">
 </div>\`;
 const selectionUI=\`<div id="cvnothing" hidden>\${searchMark}<b>Žádný obrázek neodpovídá filtrům</b><button class="cvlink" id="cvshowAll">Zobrazit všechny</button></div>
 <div id="cvtray" aria-label="Akce pro vybrané obrázky" role="group" hidden>
+ <div id="cvjob"><span aria-hidden="true">\${glyph('M4 8l4-4m-4 4 4 4M4 8h12a4 4 0 0 1 4 4M20 16l-4 4m4-4-4-4m4 4H8a4 4 0 0 1-4-4')}</span>
+ <div><b id="cvjobLabel"></b><div><i id="cvjobFill"></i></div></div>
+ <button id="cvjobPause">Pozastavit</button><button id="cvjobStop">Zastavit</button>
+</div>
  <button id="cvselected" aria-pressed="false"><i>\${glyph('M4 12l5 5L20 6')}</i><span><b></b><small></small></span></button>
  <em></em><button id="cvbatchName" aria-label="Přejmenovat výběr">\${glyph('M15 5l4 4M4 20l5-1L21 7a2.8 2.8 0 0 0-4-4L5 15zM13 20h8')}</button>
  <button id="cvbatchGet"></button><button id="cvbatchGo"></button>
  <button id="cvbatchDrop" aria-label="Smazat výběr">\${glyph('M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7')}</button>
  <em></em><button id="cvunpick" aria-label="Zrušit výběr (Esc)">\${closeMark}</button>
 </div>\`;
-const noticeUI=\`<div id="cvundo" class="ax-msg" hidden><span role="status"></span><button>Vrátit zpět</button></div>\`;
+const noticeUI=\`<div id="cvundo" class="ax-msg" hidden><span role="status"></span><button>Vrátit zpět</button><i id="cvcountdown" aria-hidden="true"></i></div>\`;
 const multiTools=\`<div id="cvtools" hidden>
 <label><input type="checkbox" id="cvcheck"><span id="cvchecktext">Vybrat vše</span></label>
 <span class="cv-div"></span>
@@ -20708,14 +20777,36 @@ function leaveGrid(){
 function enterGrid(){
  motion(root.querySelector('.cvgrid'),[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],210);
 }
-let recovery=null,undoTimer;
+// Hláška má vlastní časovač. Poslední odebrání lze vrátit i po jejím skrytí.
+let recovery=null,undoClock=null,undoEvents;
+function hideUndo(){
+ const toast=q('undo');
+ undoEvents?.abort();
+ if(undoClock){undoClock.onfinish=null;undoClock.cancel();undoClock=null}
+ toast.getAnimations().forEach(a=>a.cancel());
+ toast.hidden=true
+}
 function releaseUndo(){
- clearTimeout(undoTimer);q('undo').hidden=true;
+ hideUndo();
  if(recovery)for(const f of recovery.removed)discard(f);
  recovery=null
 }
 function scheduleUndo(){
- clearTimeout(undoTimer);undoTimer=setTimeout(()=>{if(busy||q('undo').matches(':hover,:focus-within')||root.querySelector('dialog[open]'))scheduleUndo();else releaseUndo()},8500)
+ const toast=q('undo');
+ const clock=undoClock=q('countdown').animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:4000,fill:'forwards'});
+ clock.onfinish=async()=>{
+  if(undoClock!==clock)return;
+  await motion(toast,[{opacity:1,translate:'0 0'},{opacity:0,translate:'0 8px'}],140);
+  if(undoClock===clock&&clock.playState==='finished')hideUndo()
+ };
+ const pause=()=>{if(undoClock===clock)clock.pause()};
+ const resume=()=>{if(undoClock===clock&&!toast.matches(':hover,:focus-within'))clock.play()};
+ undoEvents=new AbortController();
+ const signal=undoEvents.signal;
+ for(const event of ['mouseenter','focusin'])toast.addEventListener(event,pause,{signal});
+ for(const event of ['mouseleave','focusout'])toast.addEventListener(event,()=>queueMicrotask(resume),{signal});
+ if(toast.matches(':hover,:focus-within'))pause();
+ motion(toast,[{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],200)
 }
 async function removeFiles(index){
  if(busy)return;
@@ -20828,32 +20919,46 @@ const trash=svg('<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>'),
 const compareIcon=svg('<path d="M12 2v20M8 5H3v14h5M16 5h5v14h-5"/>');
 const picked=new Set();
 const phase=f=>f.out?2:f.failed?3:1;
-let filter=0,active=null,lastSavings=0,savingsFrame,run=null;
+let filter=0,lastSavings=0,savingsFrame,run=null;
 
 const num=v=>v.toLocaleString('cs-CZ',{maximumFractionDigits:1});
 const percent=v=>(v>0&&v<.05?'< 0,1':num(v))+' %';
 const formatName=s=>s.toLowerCase()==='webp'?'WebP':s.toUpperCase();
 function summary(){
- const n=files.length,ready=files.filter(f=>f.out),k=ready.length,failed=files.filter(f=>f.failed).length;
+ const report=q('report'),scope=run?.items||files,n=scope.length;
+ const ready=scope.filter(f=>f.out),k=ready.length,failed=scope.filter(f=>f.failed).length;
  const sum=(arr,key)=>arr.reduce((v,f)=>v+key(f),0);
- const total=sum(files,f=>f.bytes),before=sum(ready,f=>f.bytes),after=sum(ready,f=>f.out.size);
+ const total=sum(scope,f=>f.bytes),before=sum(ready,f=>f.bytes),after=sum(ready,f=>f.out.size);
  const diff=before-after,v=before?100*Math.abs(diff)/before:0;
- if(active&&!filter&&!only&&!q('query').value&&!Object.keys(criteria).length){
-  const counts=[n,n-k-failed,k,failed];
-  for(const [i,b] of [...q('filters').children].entries()){
-   b.querySelector('span').textContent=counts[i];b.hidden=i===3&&!failed
-  }
- }
- const label=active?'Převádím':run?'Pozastaveno':k===n?'Převod dokončen':failed?'Chyby při převodu · '+failed:k?'Převedeno':'Připraveno k převodu';
- q('report').classList.toggle('running',!!active);
- q('sourceInfo').textContent='Vstupní soubory · '+n;
+ const selection=run?.scope==='picked',running=run&&run.state!=='finished';
+ const processed=run?run.processed:k;
+ const pct=Math.floor(100*processed/n);
+ const status=running?run.state:failed?'warning':k===n?'complete':'idle';
+ const labels={
+  converting:selection?'Převádím výběr':'Převádím',
+  pausing:'Dokončuji obrázek',paused:'Pozastaveno',stopping:'Zastavuji…',
+  complete:selection?'Výběr převeden':'Převod dokončen',
+  warning:'Chyby při převodu · '+failed,idle:k?'Převedeno':'Připraveno k převodu'
+ };
+ const was=report.dataset.state;
+ report.dataset.state=status;
+ report.classList.toggle('running',status==='converting'||status==='pausing');
+ q('sourceInfo').textContent=selection?(running&&n<picked.size?'K převodu · ':'Výběr · ')+n+' z '+files.length:running&&n<files.length?'K převodu · '+n+' z '+files.length:'Vstupní soubory · '+n;
  q('totalInfo').textContent=size(total)+' celkem · '+formatName(fmt)+(fmt==='png'?'':' · '+range.value+' %')+(resize&&q('limit').validity.valid?' · max. '+q('limit').value+' px':'');
- q('progressInfo').textContent=label;
- q('portion').textContent=k+' z '+n;
+ const portion=processed+' z '+n;
+ q('progressInfo').textContent=labels[status];
+ q('portion').textContent=(running?pct+' %  ·  ':'')+portion;
  const meter=q('meter');
  meter.parentNode.setAttribute('aria-valuemax',n);
- meter.parentNode.setAttribute('aria-valuenow',k);
- meter.style.width=100*k/n+'%';
+ meter.parentNode.setAttribute('aria-valuenow',processed);
+ meter.parentNode.setAttribute('aria-valuetext',labels[status]+' · '+portion);
+ meter.style.width=100*processed/n+'%';
+ if(running){
+  setTab(status==='paused'?'Pozastaveno':pct+' %');
+  q('jobLabel').textContent=labels[status]+' · '+portion;
+  q('jobFill').style.width=meter.style.width
+ }
+ if(was!==status&&status==='complete')motion(q('progressInfo'),[{opacity:0,translate:'0 4px'},{opacity:1,translate:'0 0'}],200);
  q('savingInfo').textContent=(diff<0?'Nárůst':'Úspora')+(k?' · '+size(Math.abs(diff)):'');
  q('outputInfo').textContent=k?size(before)+'  →  '+size(after):'—';
  const ratio=q('ratio');ratio.hidden=!k;
@@ -20900,9 +21005,10 @@ function downloadLabel(btn,items,word){
  downloadButton(btn,word,bytes)
 }
 function updateActions(){
+ syncControls();if(inProgress())return;
  const remaining=files.some(f=>!f.out),all=q('all'),zip=q('zip');
- all.hidden=!remaining&&!active;zip.hidden=!all.hidden;all.disabled=false;
- all.textContent=active?'Pozastavit':run?'Pokračovat':files.some(f=>f.out)?'Převést zbývající':'Převést vše';
+ all.hidden=!remaining;zip.hidden=!all.hidden;all.disabled=false;
+ all.textContent=files.some(f=>f.out)?'Převést zbývající':'Převést vše';
  if(!q('clear').firstChild)q('clear').innerHTML=trash+' Smazat vše';
  if(!zip.hidden){zip.disabled=false;downloadLabel(zip,files,'Stáhnout ZIP')}
 }
@@ -20966,6 +21072,7 @@ function syncTray(visible){
  if(!busy)tray.querySelectorAll('button').forEach(b=>b.disabled=false)
 }
 function visibleCards(){
+ if(run?.state==='finished'&&(run.items.length!==picked.size||run.items.some(f=>!picked.has(f)))){run=null;summary()}
  if(only&&!picked.size)viewSelected(false);
  if(!picked.size&&criteria.picked){criteria={...criteria};delete criteria.picked}
  const sorted=ordered(),visible=sorted.filter(shown),visibleSet=new Set(visible);
@@ -20983,7 +21090,7 @@ function visibleCards(){
  }
  for(const [i,b] of [...q('filters').children].entries()){
   b.querySelector('span').textContent=counts[i];b.setAttribute('aria-pressed',!only&&i===filter);
-  b.hidden=i===3&&!counts[i]&&filter!==i;b.disabled=busy||!counts[i]&&filter!==i&&i!==0
+  b.hidden=i===3&&!counts[i]&&filter!==i;b.disabled=(busy&&!inProgress())||!counts[i]&&filter!==i&&i!==0
  }
  const k=visible.filter(f=>picked.has(f)).length,master=q('check');
  master.indeterminate=k>0&&k<visible.length;master.checked=k>0&&k===visible.length;
@@ -20995,7 +21102,7 @@ function visibleCards(){
  q('advanced').classList.toggle('is-filtered',groups>0);
  q('resetFilters').hidden=!(groups||filter||term);
  q('nothing').hidden=!!visible.length;q('queue').classList.toggle('no-match',!visible.length);
- q('views').querySelectorAll('button').forEach(b=>b.disabled=busy);
+ q('views').querySelectorAll('button').forEach(b=>b.disabled=busy&&!inProgress());
  syncTray(visible);updateActions()
 }
 function choose(f,range,checked){
@@ -21024,10 +21131,10 @@ function markShown(on){
 q('check').onchange=e=>markShown(e.target.checked);
 q('selected').onclick=showSelected;
 q('unpick').onclick=dismissPicks;
-q('batchGo').onclick=()=>convert(selected().filter(f=>!f.out));
+q('batchGo').onclick=()=>convert(selected().filter(f=>!f.out),'picked');
 q('batchGet').onclick=()=>downloadFiles(selected().filter(f=>f.out));
 q('filters').onclick=e=>{
- const b=e.target.closest('button');if(!b||busy)return;
+ const b=e.target.closest('button');if(!b||busy&&!inProgress())return;
  if(only)resetMode();filter=+b.dataset.filter;refreshView()
 };
 q('showAll').onclick=q('resetFilters').onclick=()=>{resetMode();refreshView()};
@@ -21131,11 +21238,11 @@ function paintCard(card,f){
  const ext=esc(formatName(f.name.split('.').pop())),dest=formatName(fmt),name=esc(displayName(f));
  const w=ready?f.ow:swap?f.h:f.w,h=ready?f.oh:swap?f.w:f.h;
  const delta=ready?f.bytes-f.out.size:0,pct=ready?percent(Math.abs(delta)*100/f.bytes):'';
- card.output=f.out;card.failed=failed;card.classList.remove('processing');
+ card.output=f.out;card.failed=failed;card.classList.remove('processing','on-hold');
  card.innerHTML=\`
  <input type="checkbox" aria-label="Vybrat · \${name}">
  <button class="cvfilename" data-act="rename" aria-label="Přejmenovat · \${name}" data-raw><span>\${name}</span>\${pen}</button>
- <span class="cvbadge \${ready?'ok':failed?'failed':''}">\${ready?'Hotovo':failed?'Chyba':'Čeká'}</span>
+ <span class="cvbadge \${ready?'ok':failed?'failed':''}">\${ready?glyph('M4 12l5 5L20 6')+'Hotovo':failed?'! Chyba':'Čeká'}</span>
  <button class="cvphoto" data-act="preview" aria-label="\${ready?'Porovnat':'Zvětšit'} · \${name}" data-ax="preview">
  <img alt="\${name}" src="\${f.href||f.src}" draggable="false" style="\${ready?'':\`transform:rotate(\${f.angle}deg);filter:brightness(\${f.light}%)\`}" class="\${!ready&&swap?'turned':''}">
  <i>\${ready?'Porovnat':'Zvětšit'}</i></button>
@@ -21148,7 +21255,7 @@ function paintCard(card,f){
  <button data-act="delete" aria-label="Smazat obrázek">\${trash}</button></div>\`;
  if(ready)downloadButton(card.querySelector('[data-act=convert]'),'Stáhnout',f.out.size);
  card.querySelector('input[type=checkbox]').checked=picked.has(f);
- if(busy)card.querySelectorAll('button,input').forEach(el=>el.disabled=true)
+ if(busy)allowCard(card,true)
 }
 function previewSource(f){
  if(f.out)return compare(f);
@@ -21312,7 +21419,7 @@ function render(){
  visibleCards();defaultsState();
 }
 q('list').onclick=e=>{
- const b=e.target.closest('button');if(!b||busy)return;
+ const b=e.target.closest('button');if(!b||b.disabled||busy&&!inProgress())return;
  const i=+b.closest('article').dataset.i,f=files[i];error('');
  if(b.dataset.act==='convert')return f.out?saveOne(f):convert([f]);
  if(b.dataset.act==='rename')return rename(f,b);
@@ -21321,7 +21428,11 @@ q('list').onclick=e=>{
  if(b.dataset.act==='edit')return edit(f);
  removeFiles(i);
 };
-q('all').onclick=()=>{if(busy){stop=true;q('all').textContent='Pozastavuji…';return}convert(run||files.filter(f=>!f.out))};
+q('all').onclick=()=>{
+ if(inProgress())return pauseOrResume();
+ const rest=files.filter(f=>!f.out);
+ convert(rest,rest.length===files.length?'all':'remaining')
+};
 q('clear').onclick=()=>removeFiles();
 function edit(f,converted=false){
  return openAXOEditor([converted?new File([f.out],f.filename,{type:f.out.type}):{src:f.src,name:f.name}]);
@@ -21379,7 +21490,7 @@ async function gifWebp(f,encode,obsolete){
  }finally{decoder.close()}
 }
 function decode(src){const img=new Image();img.src=src;return img.decode().then(()=>img)}
-async function add(arr,replace=false){
+async function add(arr,replace=false,sample=false){
  if(busy||!arr.length)return;stop=false;
  if(files.length===1){
   cancelPreview();
@@ -21398,7 +21509,7 @@ async function add(arr,replace=false){
  src=local?URL.createObjectURL(source):imSrc(a);
  const img=await decode(src);if(!img.naturalWidth||!img.naturalHeight)throw Error('dimensions');
  if(!root.isConnected){URL.revokeObjectURL(src);break}
- files.push({gif:type==="image/gif"?source:null,angle:0,light:100,name,src,bytes:local?a.size:a[4]*1000,w:img.naturalWidth,h:img.naturalHeight})}
+ files.push({sample,gif:type==="image/gif"?source:null,angle:0,light:100,name,src,bytes:local?a.size:a[4]*1000,w:img.naturalWidth,h:img.naturalHeight})}
  catch{URL.revokeObjectURL(src);messages.push(name+' se nepodařilo načíst.')}
  }
  const changed=files.length>initialCount;
@@ -21465,12 +21576,12 @@ async function loadSamples(){
    const blob=await new Promise(r=>canvas.toBlob(r,name.endsWith('.png')?'image/png':'image/jpeg',.97));
    examples.push(new File([blob],name,{type:blob.type}))
   }
-  lock(false);if(root.isConnected)await add(examples)
+  lock(false);if(root.isConnected)await add(examples,false,true)
  }catch{lock(false);error('Ukázkové obrázky se nepodařilo načíst.')}
 }
 const paste=e=>{if(!editing&&!naming&&!root.querySelector('dialog[open]')&&root.isConnected&&e.clipboardData.files.length){e.preventDefault();add([...e.clipboardData.files])}};
 document.addEventListener('paste',paste);
-const cleanup=new MutationObserver(()=>{if(!root.isConnected){stop=true;releaseUndo();document.removeEventListener('keydown',shortcuts,true);cancelPreview();preview.dispose();cleanup.disconnect();document.removeEventListener('paste',paste);for(const f of files){URL.revokeObjectURL(f.src);if(f.href)URL.revokeObjectURL(f.href)}}});
+const cleanup=new MutationObserver(()=>{if(!root.isConnected){if(inProgress())stopBatch();stop=true;resetTab();window.removeEventListener('pagehide',resetTab);releaseUndo();document.removeEventListener('keydown',shortcuts,true);cancelPreview();preview.dispose();cleanup.disconnect();document.removeEventListener('paste',paste);for(const f of files){URL.revokeObjectURL(f.src);if(f.href)URL.revokeObjectURL(f.href)}}});
 cleanup.observe(app,{childList:true});
 function setFormat(value){
  fmt=value;
@@ -21541,12 +21652,12 @@ q('resize').onclick=()=>{if(!busy){setResize(!resize);invalidate()}};
 q('limit').oninput=()=>invalidate();
 q('zip').onclick=()=>downloadFiles(files);
 async function downloadFiles(items){
- if(busy||!items.length||!items.every(f=>f.out))return;
+ if(busy&&!inProgress()||!items.length||!items.every(f=>f.out))return;
  error('');
  if(items.length===1)return saveOne(items[0]);
- lock(true);
+ const independent=inProgress();if(!independent)lock(true);
  try{const archive=picZip(await Promise.all(items.map(async f=>[f.filename,new Uint8Array(await f.out.arrayBuffer())])));const a=document.createElement('a');a.href=URL.createObjectURL(archive);a.download='AXO-obrazky.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
- catch{error('ZIP se nepodařilo vytvořit. Obrázky můžeš stáhnout jednotlivě.')}finally{lock(false);render()}
+ catch{error('ZIP se nepodařilo vytvořit. Obrázky můžeš stáhnout jednotlivě.')}finally{if(!independent){lock(false);render()}}
 };
 async function encodeOutput(source,options,obsolete){
  const {fmt,limit,quality}=options,mime='image/'+(fmt==='jpg'?'jpeg':fmt);
@@ -21566,43 +21677,146 @@ async function encodeOutput(source,options,obsolete){
  if(blob?.type!==mime)throw Error('format');
  return {out:blob,ow:f.ow,oh:f.oh,config:JSON.stringify(options)}
 }
-async function convert(todo){
+// QT1.3.4 – fronta se po spuštění nemění při filtrování ani řazení.
+let savedTitle=null,lastTitle;
+function setTab(label){
+ const doc=parent.document;
+ if(savedTitle===null)savedTitle=doc.title;
+ lastTitle=label+' · Konvertor | AXO';
+ if(doc.title!==lastTitle)doc.title=lastTitle
+}
+function resetTab(){
+ if(savedTitle!==null&&parent.document.title.replaceAll(' ',' ')===lastTitle.replaceAll(' ',' '))parent.document.title=savedTitle;
+ savedTitle=null
+}
+window.addEventListener('pagehide',resetTab);
+const inProgress=()=>!!run&&run.state!=='finished';
+function syncControls(){
+ const live=inProgress(),state=run?.state,paused=state==='paused';
+ const label=paused?'Pokračovat':state==='pausing'?'Pozastavuji…':state==='stopping'?'Zastavuji…':'Pozastavit';
+ for(const key of ['add','settingsToggle'])q(key).disabled=live;
+ q('clear').hidden=live;q('stop').hidden=!live;
+ q('tray').classList.toggle('job-on',live&&run.scope==='picked');
+ q('tray').classList.toggle('job-paused',paused);
+ for(const key of ['batchName','batchDrop','unpick'])q(key).hidden=live&&run.scope==='picked';
+ if(!live)return;
+ q('zip').hidden=true;q('all').hidden=false;
+ for(const btn of [q('all'),q('jobPause')]){
+  btn.textContent=label;
+  btn.disabled=state==='pausing'||state==='stopping'
+ }
+ q('stop').disabled=q('jobStop').disabled=state==='stopping';
+ for(const key of ['batchGo','batchName','batchDrop','unpick'])q(key).disabled=true;
+ q('batchGet').disabled=false
+}
+function allowCard(card,live){
+ const ready=!!card.file.out;
+ card.querySelector('input').disabled=live;
+ for(const b of card.querySelectorAll('button[data-act]')){
+  b.disabled=live&&b.dataset.act!=='preview'&&!(ready&&['convert','compare'].includes(b.dataset.act))
+ }
+}
+function markCard(card,state){
+ card.classList.toggle('processing',state==='converting');
+ card.classList.toggle('on-hold',state==='paused');
+ const badge=card.querySelector('.cvbadge');
+ badge.classList.remove('failed');
+ badge.innerHTML=state==='paused'?'<i aria-hidden="true"></i>Pauza':'Převod<span aria-hidden="true"><i></i><i></i><i></i></span>';
+}
+function finishCard(card,f){
+ paintCard(card,f);
+ motion(card.querySelector('.cvbadge'),[{opacity:.4,scale:'.86'},{opacity:1,scale:'1'}],195);
+ if(!f.out)return;
+ if(!reduce()){
+  const chip=card.querySelector('.cv-pct'),diff=f.bytes-f.out.size,start=performance.now();
+  function show(t){
+   const u=Math.min(1,Math.max(0,(t-start)/240));
+   chip.textContent=(diff<0?'↑ ':diff>0?'↓ ':'')+percent((1-(1-u)**3)*Math.abs(diff)*100/f.bytes);
+   if(u<1&&chip.isConnected)requestAnimationFrame(show)
+  }
+  show(start)
+ }
+ for(const el of card.querySelectorAll('.cv-bytes b,.cv-pct,[data-act=convert]')){
+  motion(el,[{opacity:.3,translate:'0 4px'},{opacity:1,translate:'0 0'}],210)
+ }
+}
+function pauseOrResume(){
+ if(!inProgress())return;
+ if(run.state==='paused'){
+  run.state='converting';run.resume();return
+ }
+ if(run.state!=='converting')return;
+ run.state='pausing';syncControls();summary()
+}
+function stopBatch(){
+ if(!inProgress())return;
+ stop=true;run.state='stopping';syncControls();summary();
+ run.resume?.();run.skipDelay?.()
+}
+q('jobPause').onclick=pauseOrResume;
+q('stop').onclick=q('jobStop').onclick=stopBatch;
+async function convert(todo,scope='single'){
  if(busy||!todo.length)return;
  closeNaming();
- if(!validSettings()) {toggle.setAttribute('aria-expanded','true');return error('Zkontroluj kvalitu a rozměry výstupu.')}
+ if(!validSettings()){toggle.setAttribute('aria-expanded','true');return error('Zkontroluj kvalitu a rozměry výstupu.')}
  error('');toggle.setAttribute('aria-expanded','false');
  const names=new Set(files.filter(f=>f.out).map(f=>f.filename.toLowerCase()));
- stop=false;run=null;lock(true);
- const main=q('all');
- main.hidden=false;q('zip').hidden=true;main.disabled=false;main.textContent='Pozastavit';
+ const options=settings();
+ const job=run={items:todo.slice(),scope,processed:0,state:'converting'};
+ q('jobFill').style.width='0%';
+ stop=false;busy=true;hideUndo();
+ for(const card of q('list').children)allowCard(card,true);
+ const fromTray=scope==='picked'&&document.activeElement===q('batchGo');
+ const obsolete=()=>stop||!root.isConnected;
  try{
-  for(const [i,f] of todo.entries()){
-   if(stop||!root.isConnected){run=todo.slice(i);break}
-   active=f;
+  for(const [i,f] of job.items.entries()){
+   if(obsolete())break;
    const card=cardFor(f);
-   card.classList.add('processing');card.querySelector('.cvbadge').textContent='Převádím';summary();
-   const tick=new Promise(resolve=>setTimeout(resolve,reduce()?0:Math.min(550,2500/todo.length)));
+   if(job.state==='pausing'){
+    job.state='paused';markCard(card,'paused');summary();visibleCards();
+    await new Promise(resolve=>job.resume=resolve);job.resume=null;
+    if(obsolete())break
+   }
+   f.failed=false;markCard(card,'converting');
+   summary();visibleCards();
+   // Jen ukázková sada má pomalejší tempo pro vyzkoušení ovládání.
+   if(!i&&fromTray)q('jobPause').focus({preventScroll:true});
+   const delay=f.sample?new Promise(resolve=>{
+    const timer=setTimeout(resolve,1350);
+    job.skipDelay=()=>{clearTimeout(timer);resolve()}
+   }):null;
    try{
-    const result=await encodeOutput(f,settings(),()=>stop||!root.isConnected);
-    await tick;
-    if(stop||!root.isConnected){run=todo.slice(i);break}
+    const result=await encodeOutput(f,options,obsolete);
+    if(delay)await delay;
+    if(obsolete())break;
     const base=outputName(f).slice(0,-fmt.length-1);
     let name=base+'.'+fmt,n=1;
     while(names.has(name.toLowerCase()))name=base+'-'+(++n)+'.'+fmt;
     names.add(name.toLowerCase());
     Object.assign(f,result,{filename:name,href:URL.createObjectURL(result.out),failed:false})
    }catch{
-    if(stop){run=todo.slice(i);break}
+    if(obsolete())break;
     f.failed=true
    }
-   paintCard(card,f);motion(card.querySelector('.cvbadge'),[{scale:'.88'},{scale:'1'}],195);
+   job.processed=i+1;job.skipDelay=null;finishCard(card,f);
   }
  }finally{
-  active=null;stop=false;lock(false);
+  const cancelled=stop;
+  resetTab();busy=false;stop=false;
   if(root.isConnected){
-   const focused=main===document.activeElement;
+   const focused=[q('all'),q('stop'),q('jobPause'),q('jobStop')].includes(document.activeElement);
+   for(const card of q('list').children){
+    if(card.matches('.processing,.on-hold'))paintCard(card,card.file);
+    allowCard(card,false)
+   }
+   job.state='finished';
+   if(cancelled||scope!=='picked')run=null;
+   else {job.items=selected();job.processed=job.items.length}
    render();
-   if(focused&&main.hidden)q('zip').focus({preventScroll:true});
+   if(focused){
+    const target=scope==='picked'?(q('batchGo').hidden?q('batchGet'):q('batchGo')):(q('all').hidden?q('zip'):q('all'));
+    target.focus({preventScroll:true})
+   }
    if(files.some(f=>f.failed))error('Některé soubory se nepodařilo převést. Ve filtru Chyby můžeš převod opakovat.')
   }
  }
