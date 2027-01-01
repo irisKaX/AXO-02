@@ -2,6 +2,9 @@
 //   node tests/phase2/replay30.mjs --from <zip> [--only matrix,split] [--times 1] [--out <json>]
 // The scripts of the reviewer are read from git at their own commit and run as they are. Adapted is only what
 // names the version: the name, the hash and the version of the package. Expectations and pages are untouched.
+// U11 runs in the mode "net": the test now has its own local HTTPS origin, a second one would shadow it.
+// In return.mjs the document stays visible (the reviewer did not use it as evidence of a return), a real return
+// is measured by background.mjs. So "return" ends with 1 because of its two rows without a hidden tab.
 // Needs the history with the review branches, Xvfb and a Chrome with a window.
 import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -57,7 +60,7 @@ const chrome = process.env.AXO_CHROMIUM ?? "/usr/bin/google-chrome";
 const env = { ...process.env, AXO_CHROMIUM: chrome, CHROME: chrome };
 const shown = (name, ...rest) => ["xvfb-run", "-a", "node", join(lib, name + ".mjs"), D, ...rest];
 const plain = (name, ...rest) => ["node", join(lib, name + ".mjs"), D, ...rest];
-const all = { matrix: plain("matrix", "run"), split: plain("split"), dates: plain("dates"), background: shown("background"), return: shown("return"), privacy: shown("privacy"), "more-privacy": shown("more-privacy"), editor: shown("editor"), u11: plain("u11", "local") };
+const all = { matrix: plain("matrix", "run"), split: plain("split"), dates: plain("dates"), background: shown("background"), return: shown("return"), privacy: shown("privacy"), "more-privacy": shown("more-privacy"), editor: shown("editor"), u11: plain("u11", "net") };
 const tasks = Object.entries(all).filter(([name]) => !only || only.includes(name));
 const runs = {};
 // Those that measure time never run beside another one.
