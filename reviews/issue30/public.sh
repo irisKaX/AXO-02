@@ -14,6 +14,12 @@ git show "d27a503b32347613652f7a5ed79de1dcad558893:$Z" >"$D/pkg/$Z"
 echo "58ed3484c10d306e0add9a33baffabc7bda888d4f0ac099987f206f16c36012a  $D/pkg/$Z"|sha256sum -c -
 unzip -q "$D/pkg/$Z" -d "$D/pkg/app"
 diff -qr extension-ui "$D/pkg/app"
+if test "$#" -gt 1 && test "$2" = context;then
+ code=0
+ node "$R/context.mjs" "$D" > "$D/context.log" 2>&1 || code=$?
+ cp "$D/context.json" "$OUT"
+ exit "$code"
+fi
 bad=0
 for tag in field narrow;do
  node "$R/field.mjs" "$D" "$tag" > "$D/$tag.log" 2>&1 || bad=1
