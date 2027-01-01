@@ -1308,7 +1308,114 @@ body>footer.axo-bar strong{white-space:nowrap;font-size:calc(1.14 * var(--r));le
  body>footer.axo-bar strong{font-size:calc(.94 * var(--r));white-space:normal;line-height:1.1;max-width:calc(7 * var(--r))}
 }
 </style>
-<header class="axo-top"></header><style id="pi1-shared">
+<header class="axo-top"></header><style id="p2-style">
+/* PI2.1 – vstup a poslední kontroly */
+#app>.intro.pi-start{display:flex;flex-direction:column;height:100%;min-height:402px;gap:clamp(16px,3.2vh,28px)}
+#app .pi-start .pi-glow{flex:none}
+#app .pi-start .hero{display:flex;position:relative;overflow:hidden;height:clamp(212px,38vh,358px);min-height:0;padding:0 clamp(26px,3.5vw,64px);isolation:isolate}
+#app .pi-start .p2-copy{width:58%;min-width:0;position:relative;z-index:1}
+#app .p2-copy h1{font:700 clamp(46px,4.9vw,84px)/1 AxBig,sans-serif;letter-spacing:-.02em;text-transform:uppercase;margin:0;color:white;outline:none}
+#app .p2-live{display:flex;flex-direction:column;justify-content:center;min-height:5.25em;gap:.22em;font-size:clamp(14px,1.14vw,18px)}
+#app .p2-live p{font-size:inherit;color:#e3e3e7;max-width:48ch;line-height:1.42;margin:0;text-wrap:pretty}
+.p2-state{font-weight:700;display:flex;align-items:center;gap:8px;line-height:1.3}
+.p2-state:empty{display:none}
+#app .p2-state svg{color:#faa307;width:19px;height:19px}
+#app [data-phase=done] .p2-state svg{color:#1ee308}
+#app :is([data-phase=failed],[data-phase=unavailable]) .p2-state svg{color:#ff4662}
+.p2-actions{display:flex;gap:clamp(10px,1.25vw,24px);align-items:center}
+#app .pi-start :is(.p2-main,.p2-other,.p2-demo,.pi-all,.p2-chooser :where(button)){display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;font-family:inherit;font-weight:650;transition:background .18s,color .18s,transform .15s}
+#app .pi-start .p2-main{flex:none;background:#6d29d9;color:#fff;height:clamp(42px,3.45vw,52px);font-size:clamp(14px,1.11vw,17px);padding:0 1.35em;border-radius:12px;gap:12px}
+#app .pi-start .p2-main:hover{background:#8040e9}
+#app .pi-start .p2-main svg{width:18px;height:18px;transition:transform .2s}
+#app .pi-start:not([data-phase=busy]) .p2-main:hover svg{transform:translateX(3px)}
+#app .pi-start .p2-other{color:#fff;font-size:clamp(13px,1vw,16px);text-align:left;padding:9px 5px}
+#app .pi-start .p2-other[hidden]{display:none}
+#app .p2-other svg,#app .pi-all svg,#app .p2-demo svg{width:16px;height:16px;flex:none}
+#app .p2-other:hover span{text-decoration:underline;text-underline-offset:4px}
+#app .pi-start .p2-demo{position:absolute;top:14px;right:16px;font-size:12px;color:#dedee1;border-radius:9px;padding:8px 10px;font-weight:550;z-index:2;background:#242427}
+#app .pi-start .p2-demo:hover:enabled{background:#39393d;color:#fff}
+#app .p2-demo:disabled{opacity:.5;cursor:default}
+#app .pi-start button:active:enabled{transform:scale(.976)}
+#app .pi-start button:focus-visible{outline:2px solid #6d29d9;outline-offset:3px}
+#app .pi-start .hero button:focus-visible{outline-color:white}
+#app .pi-start .pi-history{margin:0;display:flex;flex-direction:column;flex:1;min-height:0}
+#app .pi-start .pi-history-head{margin-bottom:clamp(10px,2vh,19px)}
+.p2-list-title{display:flex;align-items:center;gap:14px}
+#app .p2-list-title h2{margin:0;font-size:clamp(30px,2.7vw,46px)}
+.p2-count{font-size:14px;color:#616165;font-weight:550;white-space:nowrap}
+#app .pi-start .pi-all{color:var(--blue)}
+.p2-space{flex:1;min-height:0}
+#app .pi-start .pi-row{display:grid;grid-template-columns:32px minmax(0,1fr) clamp(145px,14vw,210px) clamp(168px,15vw,215px) 28px;gap:clamp(8px,1.2vw,20px);min-height:52px;height:var(--p2-height);padding:0}
+#app .pi-start .pi-row:active{transform:none}
+#app .pi-start .pi-row:focus-visible{outline-offset:-2px;border-radius:8px}
+#app .pi-start .pi-row .pi-chevron{height:28px;width:28px;margin:0;transition:color .18s,background .18s}
+#app .pi-row .pi-chevron svg{width:16px;height:16px}
+#app .pi-start .pi-globe{width:32px;height:32px}
+#app .pi-start .pi-time{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.p2-url,.p2-url :is(b,small){min-width:0;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.p2-finding{display:flex;align-items:center;gap:7px;font-size:clamp(13px,.97vw,16px);font-weight:650}
+#app .p2-finding svg{width:17px;height:17px;flex:none;stroke-width:2.2}
+.p2-finding[data-tone=bad]{color:#bf1230}
+.p2-finding[data-tone=bad] svg{color:#ef233c}
+.p2-finding[data-tone=partial]{color:#914300}
+.p2-finding[data-tone=partial] svg{color:#e28200}
+.p2-finding[data-tone=good]{color:#006641}
+.p2-finding[data-tone=good] svg{color:#009941}
+.p2-empty{display:flex;align-items:center;justify-content:center;gap:12px;min-height:96px;font-size:14px}
+#app .p2-empty svg{width:20px;height:20px;color:var(--violet)}
+/* PI2.2 – průběh */
+#app .pi-start .hero .scan{right:max(115px,6%);width:43%;--pass:1.62s}
+#app .pi-start:not([data-phase=busy]) .pi-scan-travel{animation:none;transform:translateY(208px)}
+#app .pi-start:not([data-phase=busy]) .pi-scan-tint{animation:none;opacity:1}
+#app .pi-start:not([data-phase=busy]) .pi-scan-beam{opacity:0}
+#app .pi-start .scan #pi-ray stop{stop-color:#b099ff}
+.p2-progress{position:absolute;bottom:0;left:0;right:0;height:5px;opacity:0}
+.p2-progress i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:#8550ff}
+:is([data-phase=busy],[data-phase=done],[data-phase=partial]) .p2-progress{opacity:1}
+[data-phase=busy] .p2-progress i{transition:transform .95s linear}
+:is([data-phase=done],[data-phase=partial]) .p2-progress i{transition:transform .22s ease-out}
+[data-phase=done] .p2-progress i{background:#1ee308}
+[data-phase=partial] .p2-progress i{background:#faa307}
+.p2-dots{display:flex;align-items:center;gap:4px;margin-right:2px}
+.p2-dots i{width:5px;height:5px;border-radius:50%;background:#fff}
+@keyframes pi2-float{50%{transform:translateY(-4px)}}
+@keyframes pi2-enter{from{transform:translateY(5px);opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ .pi-start:not([data-phase=busy]) .scan svg{animation:pi2-float 5s ease-in-out infinite}
+ .p2-dots i{animation:pi-pulse .84s ease-in-out infinite}
+ .p2-dots i:nth-child(2){animation-delay:.11s}
+ .p2-dots i:nth-child(3){animation-delay:.22s}
+ .p2-chooser[open]{animation:pi2-enter .17s ease-out}
+}
+#app .p2-chooser{width:min(510px,92vw);max-height:92vh;padding:25px;border:0;border-radius:20px;color:var(--ink);background:white;box-shadow:0 18px 70px #0003;margin:auto}
+.p2-chooser::backdrop{background:#0d0d145c}
+.p2-dialog-title{display:flex;justify-content:space-between;align-items:center}
+#app .p2-dialog-title h2{margin:0;font:700 36px/1 AxBig,sans-serif}
+#app .p2-chooser p{font-size:14px;line-height:1.45;margin:10px 0 18px;color:#56565e}
+.p2-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#app .pi-start .p2-chooser button{padding:10px;border-radius:10px;color:var(--ink)}
+#app .pi-start .p2-options button{height:44px;border:1px solid var(--rule);justify-content:flex-start;font-size:14px;font-weight:560}
+#app .p2-chooser button svg{width:18px;height:18px;color:var(--violet)}
+#app .pi-start .p2-chooser button:hover{background:var(--violet);color:white}
+#app .p2-chooser button:hover svg{color:white}
+@media(max-width:1030px){
+ #app .pi-start .pi-controls{gap:14px}
+ #app .pi-start .pi-tabs button{font-size:13px;padding-inline:9px}
+ #app .pi-start .hero .scan{right:128px;width:36%}
+ #app .pi-start .p2-copy{width:56%}
+ #app .pi-start .p2-other{line-height:1.35}
+}
+@media(max-height:580px),(max-width:960px){
+ #app .pi-start .hero{height:204px;padding:0 24px}
+ #app .p2-copy h1{font-size:46px}
+ #app .p2-live{font-size:14px}
+ #app .pi-start .p2-copy{width:57%}
+ #app .pi-start .p2-demo{top:8px;right:8px}
+ #app .pi-start .hero .scan{right:128px;width:36%}
+ #app .pi-start .p2-main{height:40px;padding-inline:16px}
+ #app .pi-start .p2-other{font-size:13px}
+}
+</style><style id="pi1-shared">
 /* PI1 · sdílený rám Page Inspectoru */
 #app .layout.ov:not(.archive):has(>.pi-rail){
  --pi-gap:clamp(12px,1.22vw,20px);--pi-row:clamp(37px,5.9vh,48px);
@@ -2045,27 +2152,27 @@ body>main{height:calc(100dvh - 65 * var(--u) - max(56px,51 * var(--u)))}
  .axoSelect [role=listbox]{border-color:CanvasText}
 }
 /* Segmentovaný přepínač na světlém podkladu */
-:is(#app .ov .ht-toggle,#app #lk-scope,#cv #cvformat,#qrapp .qseg,main.quick-intro .segment,#timer .group){
+:is(#app :is(.ov,.pi-start) .ht-toggle,#app #lk-scope,#cv #cvformat,#qrapp .qseg,main.quick-intro .segment,#timer .group){
  background:white;border:1px solid var(--ax-line);border-radius:12px;gap:3px;
  padding:3px;height:auto;min-height:var(--ax-button);align-items:stretch
 }
-:is(#app .ov .ht-toggle,#app #lk-scope,#cv #cvformat,#qrapp .qseg,main.quick-intro .segment,#timer .group)>button{
+:is(#app :is(.ov,.pi-start) .ht-toggle,#app #lk-scope,#cv #cvformat,#qrapp .qseg,main.quick-intro .segment,#timer .group)>button{
  position:relative;isolation:isolate;border:0;border-radius:9px;min-height:36px;
  height:auto;background:transparent;box-shadow:none;padding-block:0;color:var(--ax-secondary);
  font-weight:600;font-size:14px;transition:color .115s
 }
-:is(#app .ov .ht-toggle,#app #lk-scope,#cv #cvformat,#qrapp .qseg,main.quick-intro .segment,#timer .group)>button[aria-pressed=true]{
+:is(#app :is(.ov,.pi-start) .ht-toggle,#app #lk-scope,#cv #cvformat,#qrapp .qseg,main.quick-intro .segment,#timer .group)>button[aria-pressed=true]{
  color:white;background:transparent;box-shadow:none
 }
-:is(#app .ov .ht-toggle,#app #lk-scope,#cv #cvformat,#qrapp .qseg,main.quick-intro .segment,#timer .group)>button[aria-pressed=true]::before{
+:is(#app :is(.ov,.pi-start) .ht-toggle,#app #lk-scope,#cv #cvformat,#qrapp .qseg,main.quick-intro .segment,#timer .group)>button[aria-pressed=true]::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:var(--ax-brand);transform-origin:left center
 }
-:is(#app .ov .ht-toggle,#app #lk-scope,#cv #cvformat,#qrapp .qseg,main.quick-intro .segment,#timer .group)>button[aria-pressed=false]:enabled:hover{color:var(--ax-hover);text-decoration:underline;text-underline-offset:3px}
-:is(#app .ov .ht-toggle,#app #lk-scope,#cv #cvformat,#qrapp .qseg,main.quick-intro .segment,#timer .group)>button:focus-visible{outline:2px solid var(--ax-brand);outline-offset:1px}
+:is(#app :is(.ov,.pi-start) .ht-toggle,#app #lk-scope,#cv #cvformat,#qrapp .qseg,main.quick-intro .segment,#timer .group)>button[aria-pressed=false]:enabled:hover{color:var(--ax-hover);text-decoration:underline;text-underline-offset:3px}
+:is(#app :is(.ov,.pi-start) .ht-toggle,#app #lk-scope,#cv #cvformat,#qrapp .qseg,main.quick-intro .segment,#timer .group)>button:focus-visible{outline:2px solid var(--ax-brand);outline-offset:1px}
 @media(max-width:1210px){
  #app .ov :is(.ht-toggle,#lk-scope) button,#qrapp #qtypes button{font-size:13px;padding-inline:5px}
 }
-:is(#app .ov .ht-toggle,#app #lk-scope,#cv #cvformat,#qrapp .qseg,main.quick-intro .segment,#timer .group) > button[aria-pressed=true]:is(:hover,:focus,:enabled,:disabled){color:white!important;background:transparent!important;box-shadow:none!important}
+:is(#app :is(.ov,.pi-start) .ht-toggle,#app #lk-scope,#cv #cvformat,#qrapp .qseg,main.quick-intro .segment,#timer .group) > button[aria-pressed=true]:is(:hover,:focus,:enabled,:disabled){color:white!important;background:transparent!important;box-shadow:none!important}
 #app .pics .picbar .ht-toggle button{justify-content:center}
 @media(prefers-reduced-motion:no-preference){
  :is(.ax-burst[aria-pressed=true],.ex-switch .ax-burst:has(input:checked))::after{content:"";position:absolute;z-index:3;inset:0;width:6px;height:6px;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.5) 0%,transparent 50%);box-shadow:0 0 6px #60a5fa,10px -10px 0 #60a5fa,-10px -10px 0 #60a5fa;animation:axoPug-ripple .8s ease-out}
@@ -18148,12 +18255,54 @@ else {address(source); $('target').prepend('Ukázka · ')}
 })()
 
 }
-function placeholder(n){if(n==='Screenshot')return openShot();if(n==='PDF')return axoPdf();if(n==='QR')return axoQR();app.innerHTML=\`<div class="intro"><h1>\${n}</h1><p>Tato obrazovka zatím není navržena.</p><button onclick="home()">Zpět domů</button></div>\`}function intro(){app.innerHTML=\`<div class="intro pi-start"><div class="pi-glow"><span class="pi-glow-ring" aria-hidden="true"></span><span class="pi-glow-ring" aria-hidden="true"></span><div class="panel hero"><div class="pi-copy"><h1>Page Inspector</h1><p>Prozkoumej obsah, strukturu a technická data<br>aktuální webové stránky na jednom místě.</p><p class="pi-message" role="status"></p><button class="primary" type="button" onclick="axoDashboard.inspectPage(this)">
-  <span class="pi-dots" aria-hidden="true">\${[0.4,1.8,0.9,1.45,0.16,2.1,1.3,0.65,1.6,0.34,2,1.1,0.75,1.52,0.2].map((delay,i)=>\`<i style="left:\${5+i*6.4}%;animation-delay:-\${delay}s"></i>\`).join('')}</span>
-  <span class="pi-action"><span class="pi-action-label">Spustit analýzu</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M4 12h16"/><path pathLength="1" d="m13 5 7 7-7 7"/></svg></span>
-  <span class="pi-progress">Analyzuji…</span>
-</button></div><div class="scan">
-  <svg viewBox="0 0 460 300" role="img" aria-label="Ilustrace skenování stránky" focusable="false">
+function placeholder(n){if(n==='Screenshot')return openShot();if(n==='PDF')return axoPdf();if(n==='QR')return axoQR();app.innerHTML=\`<div class="intro"><h1>\${n}</h1><p>Tato obrazovka zatím není navržena.</p><button onclick="home()">Zpět domů</button></div>\`}/* PI2 · Vstup do Inspectoru. Náhled historie filtruje před omezením počtu řádků. */
+const piPath=row=>row.path||'/osobni/oneplay'+row[1];
+function piMatches(row){
+ try{
+  const u=new URL(axoDashboard.currentAddress());
+  return ['www.o2.cz','o2.cz'].includes(u.hostname)&&u.pathname.replace(/\\/$/,'')===piPath(row)&&u.search===(row.query||'');
+ }catch{return false}
+}
+function piRecent(root){
+ const host=root.querySelector('.pi-list'),only=root.dataset.filter==='this';
+ if(!host.parentElement.clientHeight)return;
+ const rows=historyRows.filter(row=>!only||piMatches(row));
+ const esc=axoLinks.escape;
+ root.querySelectorAll('.pi-tabs button').forEach((el,i)=>{
+  const selected=!!i===only;
+  el.setAttribute('aria-pressed',String(selected));el.classList.toggle('selected',selected);
+ });
+ const available=host.parentElement.clientHeight-2;
+ const max=Math.min(6,Math.max(1,Math.floor(available/(innerHeight<600?55:62))));
+ const showing=rows.slice(0,max);
+ const stamp=[only,max,historyRows.length,axoDashboard.currentAddress()].join('|');
+ host.style.setProperty("--p2-height",Math.min(83,Math.max(52,Math.floor(available/max)))+"px");
+ if(host.dataset.stamp===stamp)return;
+ host.dataset.stamp=stamp;
+ root.querySelector('.p2-count').textContent=showing.length+' z '+rows.length;
+ host.innerHTML=showing.map(row=>{
+  const [name,,time]=row,n=row.total??(row[9]+row[10]),partial=row.partial;
+  const label=partial?'Částečná analýza':n===0?'Bez nálezů':n+' '+(n===1?'problém':n<5?'problémy':'problémů');
+  const tip=partial?'V ukázce je dostupná jen část údajů.':row.tip||'Odkazy s problémem: '+row[9]+' · Obrázky bez altu: '+row[10];
+  return \`<button type="button" class="pi-row" data-id="\${historyRows.indexOf(row)}">
+    <span class="pi-globe">\${axoLinks.icon('globe')}</span>
+    <span class="p2-url"><b>\${esc(name)}</b><small data-raw>o2.cz\${esc(piPath(row)+(row.query||''))}</small></span>
+    <span class="p2-finding" data-tone="\${partial?'partial':n?'bad':'good'}" data-ax-tip="\${esc(tip)}" aria-description="\${esc(tip)}">\${axoLinks.icon(partial?'circle-dashed':n?'circle-x':'circle-check')}\${label}</span>
+    <span class="pi-time">\${esc(time)}</span><span class="pi-chevron" aria-hidden="true">\${axoLinks.icon('chevron-right')}</span></button>\`
+ }).join('')||\`<div class="p2-empty">\${axoLinks.icon('search')}<b>Pro tuto stránku zatím nemáš žádnou analýzu.</b><button type="button" class="pi-all">Zobrazit všechny stránky</button></div>\`;
+}
+let piFit;
+function intro(focus=false){
+ piFit?.disconnect();
+ app.innerHTML=\`<section class="intro pi-start" data-filter="all" aria-labelledby="p2-title">
+ <div class="pi-glow"><div class="panel hero">
+ <div class="p2-copy">
+  <h1 id="p2-title" tabindex="-1">Page Inspector</h1>
+  <div class="p2-live" role="status" aria-atomic="true"><div class="p2-state"></div><p></p></div>
+  <div class="p2-actions"><button type="button" class="p2-main"></button><button type="button" class="p2-other"></button></div>
+ </div>
+ <div class="scan" aria-hidden="true">
+<svg viewBox="0 0 460 300" role="img" aria-label="Ilustrace skenování stránky" focusable="false">
     <defs>
       <radialGradient id="pi-halo">
         <stop stop-color="#bca0ff" stop-opacity=".35"/>
@@ -18227,7 +18376,54 @@ function placeholder(n){if(n==='Screenshot')return openShot();if(n==='PDF')retur
       </g>
     </g>
   </svg>
-</div></div></div><div class="pi-history"><div class="pi-history-head"><div><h2>Historie analýz</h2><p>Vrať se k výsledkům předchozích kontrol.</p></div><div class="pi-controls"><div class="pi-tabs"><button class="selected" onclick="piFilter(false,this)">Všechny stránky</button><button onclick="piFilter(true,this)">Aktuální stránka</button></div><button class="pi-all" onclick="openArchive(this,-1,!!document.querySelector('.pi-tabs button:last-child.selected'))">Zobrazit vše <svg class="axo-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></div></div><div class="panel pi-list">\${historyRows.slice(0,3).map(([n,path,time],i)=>\`<button class="pi-row" data-current="\${axoDashboard.currentAddress()==='https://www.o2.cz/osobni/oneplay'+path}" onclick="openArchive(this,\${i})"><span class="pi-globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg></span><span><b>\${n}</b><small>o2.cz/osobni/oneplay\${path}</small></span><span class="pi-time">\${time}</span><span class="pi-chevron">›</span></button>\`).join('')}</div></div></div>\`;axoDashboard.paintInspection()}function piFilter(current,b){document.querySelectorAll('.pi-tabs button').forEach(x=>x.classList.toggle('selected',x===b));document.querySelectorAll('.pi-row').forEach(x=>x.hidden=current&&x.dataset.current!=='true')}
+ </div>
+ <button class="p2-demo" type="button" aria-haspopup="dialog">\${axoLinks.icon('layers')}Ukázky stavů</button>
+ <div class="p2-progress" aria-hidden="true"><i></i></div>
+ </div></div>
+ <section class="pi-history" aria-labelledby="p2-history">
+  <div class="pi-history-head"><div class="p2-list-title"><h2 id="p2-history">Poslední analýzy</h2><span class="p2-count" role="status"></span></div>
+   <div class="pi-controls"><div class="pi-tabs ht-toggle" role="group" aria-label="Rozsah historie">
+    <button type="button">Všechny stránky</button><button type="button">Aktuální stránka</button>
+   </div><button type="button" class="pi-all">Celá historie \${axoLinks.icon('arrow-up-right')}</button></div>
+  </div>
+  <div class="p2-space"><div class="pi-list"></div></div>
+ </section>
+ <dialog class="p2-chooser" aria-labelledby="p2-choose"><div class="p2-dialog-title"><h2 id="p2-choose">Ukázky stavů</h2><button type="button" aria-label="Zavřít">\${axoLinks.icon('x')}</button></div>
+ <p>Vyzkoušej si chování prototypu. Ukázky používají vzorová data.</p>
+ <div class="p2-options">\${[
+ ['idle','Připraveno','search'],['busy','Průběh skenu','circle-play'],
+ ['done','Dokončeno · Oneplay','circle-check'],['partial','Částečně · Sport','circle-dashed'],
+ ['stale','Zastaralý výsledek','rotate-ccw'],['access','Chybí oprávnění','square'],
+ ['unavailable','Stránka nedostupná','unlink'],['stopped','Přerušeno','circle-dashed'],
+ ['failed','Chyba analýzy','triangle-alert'],['choose','Bez ukázkových dat','globe']
+ ].map(([mode,title,svg])=>\`<button type="button" data-mode="\${mode}">\${axoLinks.icon(svg)}\${title}</button>\`).join('')}</div>
+ </dialog></section>\`;
+ const root=app.querySelector('.pi-start'),get=s=>root.querySelector(s);
+ const setFilter=current=>{root.dataset.filter=current?'this':'all';piRecent(root)};
+ root.querySelectorAll('.pi-tabs button').forEach((b,i)=>b.onclick=()=>setFilter(!!i));
+ get('.pi-controls .pi-all').onclick=e=>openArchive(e.currentTarget,-1,root.dataset.filter==='this');
+ get('.pi-list').onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.matches('.pi-row'))openArchive(b,+b.dataset.id,root.dataset.filter==='this');
+  else{setFilter(false);get('.pi-tabs button').focus()}
+ };
+ const dlg=get('dialog'),demo=get('.p2-demo');
+ demo.onclick=()=>dlg.showModal();
+ dlg.onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b&&e.target!==dlg)return;
+  if(!b){const r=dlg.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)return}
+  dlg.close();
+  if(b?.dataset.mode)axoDashboard.tryState(b.dataset.mode)
+ };
+ piFit=new ResizeObserver(()=>{if(root.isConnected)piRecent(root)});
+ piFit.observe(get('.p2-space'));
+ piRecent(root);
+ axoDashboard.paintInspection();
+ app.scrollTop=0;
+ if(focus)get('h1').focus({preventScroll:true});
+}
 // Ostatní ukázky mají jen údaje z historie nebo z katalogu Web Brain.
 function sampleOverview(report){
  const esc=axoLinks.escape,r=report.record;
@@ -18297,7 +18493,7 @@ function openArchive(origin,initial=-1,current=false){
  const panel=document.createElement('div');
  panel.className='layout ov archive';
  app.append(panel);
- const url=r=>'o2.cz/osobni/oneplay'+r[1];
+ const records=historyRows.slice(),url=r=>'o2.cz'+piPath(r)+(r.query||'');
  const back=\`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg>\`;
  const esc=axoLinks.escape;
  const fold=t=>t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
@@ -18325,19 +18521,20 @@ function openArchive(origin,initial=-1,current=false){
  q('.ar-back').onclick=close;
  function filter(){
  filters.forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(current)));
- const items=historyRows.map((r,i)=>({r,i})).filter(({r})=>(!current||axoDashboard.currentAddress()==='https://www.o2.cz/osobni/oneplay'+r[1])&&fold(r[0]+' '+url(r)).includes(fold(input.value.trim())));
- q('.ar-count').textContent='Zobrazeno '+items.length+' z '+historyRows.length+' analýz';
- q('.ar-items').innerHTML=items.map(({r,i})=>\`<button class="ar-line" data-id="\${i}"><span class="ar-name"><span class="pi-globe">\${axoLinks.icon('globe')}</span><span><b>\${r[0]}</b><small>\${url(r)}</small></span></span><span>\${r[2]}</span><span>\${r[3]}</span><span>\${r[4]}</span><span>\${r[5]}</span><span class="ar-go">\${back}</span></button>\`).join('')||'<p class="ar-empty">Žádná analýza neodpovídá filtrům.</p>';
+ const term=input.value.trim().replace(/^https?:\\/\\//i,'').replace(/^www\\./i,'').replace(/\\/$/,'');
+ const items=records.map((r,i)=>({r,i})).filter(({r})=>(!current||piMatches(r))&&fold(r[0]+' '+url(r)).includes(fold(term)));
+ q('.ar-count').textContent='Zobrazeno '+items.length+' z '+records.length+' analýz';
+ q('.ar-items').innerHTML=items.map(({r,i})=>\`<button class="ar-line" data-id="\${i}"><span class="ar-name"><span class="pi-globe">\${axoLinks.icon('globe')}</span><span><b>\${r[0]}</b><small>\${esc(url(r))}</small></span></span><span>\${r[2]}</span><span>\${r[3]}</span><span>\${r[4]}</span><span>\${r[5]}</span><span class="ar-go">\${back}</span></button>\`).join('')||'<p class="ar-empty">Žádná analýza neodpovídá filtrům.</p>';
  sc.scrollTop=0;
  }
  filters.forEach((b,i)=>b.onclick=()=>{current=!!i;filter()});
  input.oninput=filter;q('.ar-reset').onclick=()=>{current=false;input.value='';filter();input.focus()};
  q('.ar-items').onclick=ev=>{const b=ev.target.closest('button');if(b)openDetail(+b.dataset.id)};
  function openDetail(id){
- const r=historyRows[id],top=sc.scrollTop;
+ const r=records[id],top=sc.scrollTop;
  list.hidden=true;detail.hidden=false;
  detail.innerHTML=\`<button class="ar-back">\${back}Historie analýz</button>
- <div class="ovhead"><div><h1 tabindex="-1">\${r[0]}</h1><p>\${url(r)}</p></div><div class="ovdate"><small>Analyzováno</small>\${r[2]}</div></div>
+ <div class="ovhead"><div><h1 tabindex="-1">\${r[0]}</h1><p>\${esc(url(r))}</p></div><div class="ovdate"><small>\${r.partial?"Částečná analýza":"Analyzováno"}</small>\${r[2]}</div></div>
  <div class="ar-cards">\${['Nadpisy','Odkazy a CTA','Obrázky'].map((l,i)=>\`<div>\${l}<b>\${r[3+i]}</b></div>\`).join('')}</div>
  <div class="ar-summary"><section><h2>Metadata</h2>\${['Title','Description'].map((k,i)=>\`<div><small>\${k} · \${Array.from(r[6+i]).length} znaků</small><p>\${esc(r[6+i])}</p></div>\`).join('')}</section>
  <section><h2>Obsah stránky</h2><div><small>Hlavní nadpis · H1</small><p>\${esc(r[8])}</p></div><div>Odkazy s problémem <b>\${r[9]}</b></div><div>Obrázky bez alternativního textu <b>\${r[10]}</b></div></section></div>\`;
@@ -18422,6 +18619,7 @@ function inspectorHeader(title){
   <div class="pi-title"><h1>\${title}</h1><p>\${axoLinks.escape(descriptions[title]||'')}</p></div>
   <div class="analysis-tools">
    <div class="ovdate" role="status" aria-atomic="true"><small>\${report?.full?'Ukázková analýza':'Částečná analýza'}</small><time>\${piStamp(report)}</time></div>
+   <button type="button" class="p2-home" \${report?.refreshing?"disabled":""} onclick="intro(true)" aria-label="Zpět na úvod Inspectoru" data-ax-tip="Zpět na úvod Inspectoru">\${axoLinks.icon('arrow-left')}</button>
    <button type="button" class="pi-renew" onclick="axoDashboard.refreshReport()" aria-label="Obnovit analýzu" data-ax-tip="Obnovit analýzu" aria-busy="\${!!report?.refreshing}" aria-disabled="\${!!report?.refreshing}">
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.36-6.36L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.36 6.36L3 16M3 21v-5h5"/></svg><span aria-hidden="true"><i></i><i></i><i></i></span>
    </button>
@@ -18437,6 +18635,7 @@ function piRefreshHeader(report){
  const head=rail.parentElement.querySelector('.pi-head');
  if(!head)return;
  head.querySelector('time').textContent=piStamp(report);
+ head.querySelector('.p2-home').disabled=!!report.refreshing;
  const btn=head.querySelector('.pi-renew');
  btn.setAttribute('aria-busy',String(!!report.refreshing));
  btn.setAttribute('aria-disabled',String(!!report.refreshing));
@@ -21146,35 +21345,110 @@ const axoDashboard=(()=>{
  function currentReport(){
   return inspection.phase==='done'&&inspection.url===currentUrl()?inspection.result:null
  }
+ const piSteps=['Načítám obsah stránky…','Kontroluji metadata a nadpisy…','Procházím odkazy a obrázky…','Porovnávám ceny a nabídky…','Připravuji výsledky…']
  function paintInspection(){
-  const {phase,message}=inspection
-  const working=phase==='busy', pick=phase==='choose'
-  const text=working?'Analyzuji':pick?'Vybrat stránku':phase==='done'?'Zobrazit výsledky':phase==='failed'?'Zkusit znovu':'Spustit analýzu'
+  const {phase,message,step=0}=inspection,report=currentReport()
+  const working=phase==='busy',partial=report&&!report.full
+  const text=working?'Skenuji…':phase==='choose'?'Vybrat stránku':report?'Zobrazit':phase==='failed'?'Zkusit znovu':'Skenovat'
   tileButton.disabled=working
   tileButton.setAttribute('aria-busy',String(working))
   tileButton.querySelector('.run-label').textContent=text
-  tileButton.setAttribute('aria-label',working?'Probíhá analýza':text)
-  snapshot()
+  tileButton.setAttribute('aria-label',text)
   tileMessage.textContent=message||''
-  const start=app.querySelector('.pi-start .pi-copy .primary')
-  if(start){
-   start.disabled=working
-   start.setAttribute('aria-busy',String(working))
-   start.querySelector('.pi-action-label').textContent=text
-   start.closest('.pi-copy').querySelector('.pi-message').textContent=message||''
+  snapshot()
+  const root=app.querySelector('.pi-start')
+  if(!root)return
+  const get=sel=>root.querySelector(sel),primary=get('.p2-main'),second=get('.p2-other'),preview=get('.p2-demo')
+  const last=historyRows.find(piMatches)
+  const state=partial?'partial':phase
+  const info={
+   idle:['','Zkontroluj metadata, nadpisy, odkazy, obrázky a ceny na vybrané stránce.','Skenovat'],
+   busy:['Krok '+(step+1)+' z '+piSteps.length,piSteps[step],'Zastavit'],
+   done:['Sken dokončen','V přehledu najdeš výsledky kontroly a místa, která vyžadují pozornost.','Zobrazit výsledky'],
+   partial:['Částečná analýza','Pro tuto stránku máme jen část údajů. V přehledu najdeš dostupné výsledky.','Zobrazit přehled'],
+   stale:['Zastaralý výsledek','Stránka se od poslední kontroly změnila. Pro aktuální výsledek ji znovu naskenuj.','Obnovit sken'],
+   access:['Chybí oprávnění','Otevři stránku v prohlížeči a klikni na ikonu AXO. Potom ji vyber z otevřených karet.','Vybrat kartu'],
+   unavailable:['Stránka je nedostupná','Zkontroluj připojení a ověř, že se stránka v prohlížeči načte.','Zkusit znovu'],
+   stopped:['Sken přerušen','Nedokončený sken se do historie neuložil. Můžeš ho spustit znovu.','Skenovat znovu'],
+   failed:['Analýza se nezdařila','Při zpracování stránky nastala chyba. Zkus sken zopakovat.','Zkusit znovu'],
+   choose:['Chybí ukázková data','Pro tuto adresu nemá prototyp připravené výsledky. Vyber některou z ukázkových karet.','Vybrat stránku']
+  }[state]
+  const [headline,copy,action]=info
+  const key=state+'-'+step+'-'+(report?.time||'')
+  if(root.dataset.rendered!==key){
+   root.dataset.rendered=key
+   root.dataset.phase=state
+   const icon={done:'circle-check',partial:'circle-dashed',stale:'rotate-ccw',stopped:'square',failed:'circle-x',access:'triangle-alert',unavailable:'unlink',choose:'triangle-alert'}[state]
+   get('.p2-state').innerHTML=working?'<span class="p2-dots" aria-hidden="true"><i></i><i></i><i></i></span>'+headline:(icon?axoLinks.icon(icon):'')+headline
+   get('.p2-live p').textContent=copy
+   get('.p2-progress i').style.transform='scaleX('+(working?(step+.55)/piSteps.length:report?1:0)+')'
+   if(primary.textContent.trim()!==action)primary.innerHTML=(working?axoLinks.icon('square'):'')+action+(working?'':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>')
   }
+  preview.disabled=working
+  primary.onclick=()=>{
+   if(working){inspection={phase:'stopped',url:currentUrl()};paintInspection();return}
+   if(state==='choose'||state==='access'){
+    if(sampleFor(currentUrl())){inspection={url:currentUrl(),phase:'idle'};paintInspection()}
+    return client.pickPage()
+   }
+   if(report)return openReport()
+   inspectPage(primary)
+  }
+  const pick=['unavailable','failed'].includes(state)
+  second.hidden=working||state==='choose'||(!report&&!last&&!pick)
+  if(!second.hidden){
+   const label=report?'Skenovat znovu':pick?'Vybrat jinou kartu':'Poslední analýza · '+last[2].replace('Dnes, ','dnes v ').replace('Včera, ','včera v ')
+   second.innerHTML=axoLinks.icon(report?'rotate-cw':pick?'globe':'rotate-ccw')+'<span>'+axoLinks.escape(label)+'</span>'
+   second.onclick=()=>{
+    if(pick)return client.pickPage()
+    if(report){primary.focus({preventScroll:true});return inspectPage(primary,{again:true})}
+    openArchive(second,historyRows.indexOf(last),true)
+   }
+  }
+  piRecent(root)
  }
  function updateInspectionTarget(){
   const url=currentUrl()
   if(inspection.url===url)return
-  inspection={url,phase:url?'idle':'choose'}
-  // Změna stránky ruší i dosud nedokončenou přípravu jejího přehledu.
+  inspection={url,phase:url&&sampleFor(url)?'idle':'choose'}
   if(app.firstElementChild?.matches('.layout:has(aside),.pi-start'))intro()
   paintInspection()
  }
+ // Záznamy PI2 jsou pouze v paměti aktuálního prototypu.
+ function keepSummary(report){
+  const u=new URL(report.url),r=report.record
+  const counts=report.full?[summaryHeadings().length,report.links.length,report.images]:r?r.slice(3,6):['—','—','—']
+  const states=report.full?piStates(report):null
+  const problems=states?[states[2][1],report.missing]:r?r.slice(9,11):['—','—']
+  const row=[report.name,'',report.time,...counts,report.title,report.description,r?.[8]||'—',...problems]
+  Object.assign(row,{path:u.pathname.replace(/\\/$/,''),query:u.search,partial:!report.full})
+  if(states){
+   row.total=states.reduce((total,s)=>total+s[1],0)
+   row.tip=states.map((s,i)=>s[1]?names[i]+': '+s[1]:'').filter(Boolean).join(' · ')||'Bez zjištěných problémů'
+  }
+  historyRows.unshift(row)
+ }
+ async function tryState(mode){
+  if(inspection.phase==='busy')return
+  const resultDemo=mode==='done'||mode==='partial'
+  if(resultDemo||mode==='stale'||!sampleFor(currentUrl())){
+   const path=mode==='partial'?'/osobni/oneplay/sport':'/osobni/oneplay'
+   const target=demoPages.find(p=>new URL(p.url).pathname===path)
+   if(target)selectPage(target)
+  }
+  const primary=app.querySelector('.pi-start .p2-main')
+  if(!primary)return
+  if(resultDemo||mode==='busy'){
+   inspection={url:currentUrl(),phase:'idle'}
+   return inspectPage(primary,{again:true,preview:resultDemo})
+  }
+  inspection={url:currentUrl(),phase:mode}
+  paintInspection()
+  primary.focus({preventScroll:true})
+ }
  async function collectExample(url){
   const [name,path,description]=sampleFor(url)
-  const record=historyRows.find(r=>'/osobni/oneplay'+r[1]===path)
+  const record=historyRows.find(r=>!r.path&&'/osobni/oneplay'+r[1]===path)
   const full=path==='/osobni/oneplay'
   const result={url,full,name,record,title:record?.[6]??name,description:record?.[7]??description}
   if(full){
@@ -21203,7 +21477,7 @@ const axoDashboard=(()=>{
    const [result]=await Promise.all([collectExample(url),new Promise(resolve=>setTimeout(resolve,1100))])
    if(inspection!==job||url!==currentUrl())return
    // Stejná ukázková stránka – zachovat výběry, rozepsané hodnoty i pozici v seznamu.
-   Object.assign(previous,result,{time:stampNow()})
+   Object.assign(previous,result,{time:stampNow()});job.preview=false;keepSummary(previous)
   }catch{
    previous.refreshError=true
   }finally{
@@ -21214,39 +21488,49 @@ const axoDashboard=(()=>{
    }
   }
  }
- async function inspectPage(origin){
+ async function inspectPage(origin,{again=false,preview=false,quick=false}={}){
   const url=currentUrl()
-  if(inspection.phase==='busy')return
-  if(!url||inspection.phase==='choose')return client.pickPage()
-  if(currentReport())return openReport()
+  if(inspection.phase==='busy'||currentReport()?.refreshing)return
+  if(!url||inspection.phase==='choose'||inspection.phase==='access')return client.pickPage()
+  if(currentReport()&&!again)return openReport()
   if(!sampleFor(url)){
-   inspection={url,phase:'choose',message:'Pro tuhle adresu v prototypu chybí data. Vyber ukázkovou stránku.'}
+   inspection={url,phase:'choose'}
    paintInspection()
    return
   }
-  const job=inspection={url,phase:'busy'}
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+  const job=inspection={url,phase:'busy',step:0,preview}
+  const valid=()=>inspection===job&&url===currentUrl()
+  const screen=origin?.closest('.pi-start')
+  const direct=preview||quick
   paintInspection()
-  const duration=1100
-  if(origin){
-   const scan=origin.closest('.hero').querySelector('.scan')
-   for(const motion of scan.getAnimations({subtree:true})){
-    motion.currentTime=0
-    motion.playbackRate=motion.effect.getTiming().duration/duration
-   }
-  }
+  if(origin)origin.focus({preventScroll:true})
   try{
-   const [result]=await Promise.all([collectExample(url),new Promise(resolve=>setTimeout(resolve,duration))])
-   if(inspection!==job||url!==currentUrl())return
+   const advance=async()=>{
+    if(direct)return
+    for(let i=0;i<piSteps.length;i++){
+     if(!valid())return
+     if(i){job.step=i;paintInspection()}
+     await wait(970)
+    }
+   }
+   const [result]=await Promise.all([collectExample(url),advance()])
+   if(!valid())return
    result.time=stampNow()
-   inspection={url,phase:'done',result}
+   job.phase='done'
+   job.result=result
+   if(!direct)keepSummary(result)
   }catch(error){
-   if(inspection!==job)return
-   inspection={url,phase:'failed',message:'Analýza se nepovedla. Zkus ji spustit znovu.'}
-   console.error(error)
+   if(!valid())return
+   inspection={url,phase:'failed'}
+   paintInspection()
+   return
   }
   paintInspection()
-  // Přímé spuštění z modulu zachovává jeho původní přechod. Widget čeká na další kliknutí.
-  if(origin?.isConnected && currentReport() && !modal.open && !app.querySelector('.archive'))openReport()
+  if(!screen||direct||!job.result.full||!screen.isConnected)return
+  await wait(1150)
+  if(valid()&&screen.isConnected&&!document.hidden&&!document.querySelector('dialog[open]')&&!app.querySelector('.archive')&&
+    (document.activeElement===origin||document.activeElement===document.body)&&!parent.document.querySelector('[role=listbox]'))openReport()
  }
  function openReport(){
   if(!currentReport())return
@@ -21304,7 +21588,7 @@ let client, assetsMode = false, demoPages = []
 function snapshot(){
  if (!client) return
  client.update({url:currentUrl(), name:active[0], phase:currentReport()?.refreshing?'busy':inspection.phase,
-                refreshError:currentReport()?.refreshError,time:currentReport()?.time})
+                preview:!!inspection.preview,partial:!!currentReport()&&!currentReport().full,refreshError:currentReport()?.refreshError,time:currentReport()?.time})
 }
 function selectPage(p) {
  const previous=currentUrl()
@@ -21326,7 +21610,7 @@ async function openSection(target){
  if(!currentReport()){
   intro()
   const screen=app.firstElementChild
-  if(inspection.phase==='idle'&&sampleFor(currentUrl()))await inspectPage()
+  if(inspection.phase==='idle'&&sampleFor(currentUrl()))await inspectPage(null,{quick:true})
   if(app.firstElementChild!==screen||!currentReport())return
  }
  show(target)
@@ -21440,7 +21724,7 @@ window.axoModules={park,restore,blank,connect,selectPage,openModule,openMini,lea
  return {
   home,
   currentAddress:currentUrl,
-  currentReport,inspectPage,paintInspection,refreshReport,pickPage:()=>client.pickPage(),
+  currentReport,inspectPage,paintInspection,refreshReport,tryState,pickPage:()=>client.pickPage(),
   showPdfSource(){
    const previous=active,source=pages.find(page=>page[1]==='https://www.o2.cz/osobni/ceniky-a-dokumenty')
    choose(source)
@@ -22030,7 +22314,7 @@ document.body.append(document.getElementById("axo-controls"));
  },true);
 })();
 <\/script></html>
-`,vo=["convert","qr","pdf","screen","edit","scan","search","desk","history","settings"],cm=["count","clean","timer","alerts","glossary"],Ob=new Map([["#pruzkumnik",["search"]],["#screenshot",["screen"]],["#editor",["edit"]],["#pdf",["pdf"]],["#qr",["qr"]],["#konvertor",["convert"]],["#prehled",["scan","Přehled"]],["#nahledy",["scan","Responzivní náhledy"]],["#ceny",["scan","Ceny a nabídky"]],["#obrazky",["scan","Obrázky"]],["#nadpisy",["scan","Nadpisy"]],["#odkazy",["scan","Odkazy a CTA"]],["#metadata",["scan","Metadata"]],["#og-social",["scan","OG Social"]]]);var Rb=rm();/* D5.2 · Z nástrojů se vracíme do výchozího modulu i po přepnutí mezi nástroji. */
+`,vo=["convert","qr","pdf","screen","edit","scan","search","desk","history","settings"],cm=["count","clean","timer","alerts","glossary"],Ob=new Map([["#sken",["scan"]],["#pruzkumnik",["search"]],["#screenshot",["screen"]],["#editor",["edit"]],["#pdf",["pdf"]],["#qr",["qr"]],["#konvertor",["convert"]],["#prehled",["scan","Přehled"]],["#nahledy",["scan","Responzivní náhledy"]],["#ceny",["scan","Ceny a nabídky"]],["#obrazky",["scan","Obrázky"]],["#nadpisy",["scan","Nadpisy"]],["#odkazy",["scan","Odkazy a CTA"]],["#metadata",["scan","Metadata"]],["#og-social",["scan","OG Social"]]]);var Rb=rm();/* D5.2 · Z nástrojů se vracíme do výchozího modulu i po přepnutí mezi nástroji. */
 const axFull=new Set(["convert","qr","pdf","screen","edit","history","settings"]);
 const axSystem=id=>id==="history"||id==="settings";
 const axMini=id=>id==="count"||id==="clean"||id==="timer";
@@ -22112,7 +22396,7 @@ function Vb({page,selectPage,onScan,onTimeout,pickPage}){
    update(data){
     const before=last.current;last.current=data;setPhase(data.phase);
     if(latest.current.page.url!==data.url)latest.current.selectPage(data);
-    if(data.phase==="done"&&!data.refreshError&&(before.url!==data.url||before.phase!=="done"))latest.current.onScan(data);
+    if(data.phase==="done"&&!data.preview&&!data.refreshError&&(before.url!==data.url||before.phase!=="done"))latest.current.onScan(data);
    },
    timer(state,time){
     setTimer(prev=>state==="running"||state==="paused"?prev?.time===time&&prev.state===state?prev:{state,time}:null);
@@ -22142,7 +22426,7 @@ function Vb({page,selectPage,onScan,onTimeout,pickPage}){
   if(last.current.phase!=="done")await bridge.current.inspect();
   if(where.current.id==="history"&&last.current.url===target.url&&last.current.phase==="done")show("scan",{replay:true});
  }
- return {host,quickHost,ready,phase,view:route.id,widget:panel,clock:timer?.time??null,dockTimer:timer,
+ return {host,quickHost,ready,phase,partial:last.current.partial,preview:last.current.preview,view:route.id,widget:panel,clock:timer?.time??null,dockTimer:timer,
   show,address,scan,replay,leave:()=>whenReady(()=>go("")),dismiss,back,
   backLabel:axFull.has(route.id)?axBackNames[route.origin?.id]||"Zpět na plochu":null,
   addNote:value=>{if(!bridge.current)throw new Error("Zápisník se ještě načítá");bridge.current.addNote(value)}
@@ -22583,8 +22867,8 @@ function i9({value,set,submit,tab,motion}){
   y.jsx("button",{type:"submit",className:"submit","aria-label":"Vyhledat",children:y.jsx(im,{})})
  ]})
 }
-function l9(){const[a,o]=mo("page",0),[l,i]=mo("dark",!1),[c,d]=mo("motion",!0),[f,x]=U.useState(null),[m,h]=U.useState(0),[v,A]=U.useState(""),[b,B]=U.useState(!1),[drafts,setDrafts]=U.useState(["",""]),z=drafts[m],N=value=>setDrafts(prev=>prev.map((current,index)=>index===m?value:current)),[R,I]=mo("scans",[]),[Q,q]=mo("alerts",[]),[Z,J]=U.useState(new Date),[ae,X]=U.useState(""),$=U.useRef(),he=f||tn[a]||tn[0],quickDraft=useAxQuickDraft(he.url),scanTimes=U.useRef(new Map()),re=j=>{X(j),clearTimeout($.current),$.current=setTimeout(()=>X(""),2400)},Y=j=>q(G=>[{t:j,at:Date.now(),read:!1},...G].slice(0,20)),O=Vb({page:he,pickPage:()=>B("tabs"),selectPage({name:j,url:G}){const oe=tn.find(de=>de.url===G);x(oe?null:{id:"manual",name:j,url:G,custom:!0}),oe&&o(oe.id)},onScan({name:j,url:G}){scanTimes.current.set(G,Date.now());const oe=tn.find(de=>de.url===G);oe&&I(de=>[{i:oe.id,at:Date.now()},...de].slice(0,25)),Y("Sken dokončen · "+((oe==null?void 0:oe.name)||j))},onTimeout(){re("Čas vypršel"),Y("Časovač skončil")}}),K=O.phase==="busy",lastScan=scanTimes.current.get(he.url)||R.find(entry=>tn[entry.i]?.url===he.url)?.at;U.useEffect(()=>{if(!b||!O.view)return;const j=()=>B(!1),G=O.host.current.contentDocument;return G.addEventListener("pointerdown",j,!0),G.addEventListener("focusin",j,!0),()=>{G.removeEventListener("pointerdown",j,!0),G.removeEventListener("focusin",j,!0)}},[b,O.view]);const P=j=>{B(!1),X(""),!cm.includes(j)&&O.dismiss(),vo.includes(j)||cm.includes(j)?(A(""),O.show(j,{query:z,assets:m===1})):A(j)},W=j=>{O.address(tn[j]),P("")},_=j=>O.address({custom:!0,id:"manual",url:j,name:new URL(j).hostname.replace(/^www[.]/,"")});async function ce(j){try{await navigator.clipboard.writeText(j),window.axDone(document.querySelector(".copy-address")),re("Zkopírováno do schránky")}catch{const G=document.createElement("textarea");G.value=j,G.style.cssText="position:fixed;opacity:0;top:0;left:0",(document.querySelector("dialog[open]")||document.body).append(G),G.select();let oe=!1;try{oe=document.execCommand("copy")}catch{}G.remove(),re(oe?"Zkopírováno do schránky":"Kopírování není v tomto prohlížeči dostupné")}}async function xe(j){if(j==="home"){P(""),O.view&&O.leave();return}j==="alerts"&&q(G=>G.map(oe=>({...oe,read:!0}))),P(j)}U.useEffect(()=>{const j=setInterval(()=>J(new Date),1e3);return()=>clearInterval(j)},[]),U.useEffect(()=>{function j(G){O.widget||(G.key==="Escape"&&!v&&B(!1),G.key.toLowerCase()==="k"&&(G.ctrlKey||G.metaKey)&&(G.preventDefault(),P("search")),!(v||b||G.target.matches("input,textarea"))&&(!O.view&&G.key==="/"&&(G.preventDefault(),document.querySelector(".finder input").focus()),G.key==="?"&&!G.ctrlKey&&!G.metaKey&&(G.preventDefault(),P("help"))))}return window.addEventListener("keydown",j),()=>window.removeEventListener("keydown",j)},[v,b,O.view,O.widget,z,m]);const w={page:he,select:W,open:P,copy:ce,toast:re,now:Z,onCustom:_,addNote:O.addNote},V=([j,G,oe])=>y.jsx("button",{"aria-label":G,"aria-current":j===(O.view||"home")?"page":void 0,onClick:()=>xe(j),"data-section":j,className:"nav-item",children:y.jsxs("span",{children:[y.jsx(oe,{}),y.jsx("b",{children:G})]})},j);return y.jsxs("div",{className:"shell"+(l?" dark":"")+(c?"":" still"),children:[y.jsxs("div",{className:"board","data-view":O.view||"home",children:[y.jsxs("nav",{className:"panel side-menu","aria-label":"Hlavní navigace",children:[y.jsx("button",{className:"logo-mark",onClick:()=>xe("home"),"aria-label":"AXO – domů",children:y.jsx("img",{alt:"",src:Kw})}),y.jsx("hr",{}),ev.map(V),y.jsx("span",{className:"space"}),y.jsxs("button",{className:"theme",onClick:()=>i(!l),"aria-label":l?"Světlý režim":"Tmavý režim","aria-pressed":l,children:[y.jsx(Sb,{}),y.jsx(bb,{})]})]}),!O.view&&y.jsxs(y.Fragment,{children:[y.jsxs("main",{children:[y.jsx(Ox,{...w,popup:b,setPopup:B,timer:O.clock}),y.jsx(o9,{minute:Gc(Z),page:he,action:K?"scanning":v||"idle"}),y.jsxs("div",{className:"explore",children:[y.jsx(AxJot,{draft:quickDraft,open:()=>P("note")}),y.jsxs("section",{className:"panel finder revised",children:[y.jsx("button",{type:"button",className:"open-explorer","aria-label":"Otevřít Průzkumník","data-ax-tip":"Otevřít Průzkumník",onClick:()=>{B(!1);X("");O.show("search",{query:"",assets:m===1})},children:y.jsx("img",{className:"explorer-art",alt:"",src:n9})}),y.jsxs("div",{className:"find-controls",children:[y.jsxs("div",{className:"find-heading",children:[y.jsx("h2",{children:"Průzkumník"}),y.jsx(a9,{values:["Fráze","Assety"],value:m,set:h})]}),y.jsx(i9,{value:z,set:N,tab:m,motion:c&&!v&&!b&&!O.widget,submit:()=>{P("search"),N("")}})]})]})]})]}),y.jsxs("aside",{children:[y.jsx(AxScanCard,{phase:O.phase,art:l?e9:_w,run:()=>{P("");O.scan()},choose:()=>B("tabs"),last:lastScan,now:Z}),y.jsx(am,{title:"Kancelář",desc:"Prostor pro poznámky, tabulky a plánování projektů.",art:l?t9:$w,action:"Otevřít",run:()=>P("desk")})]})]}),y.jsxs("section",{className:"panel work-area",inert:!O.view,"aria-hidden":!O.view,"aria-label":hc[O.view]||"Pracovní prostor",children:[O.view&&y.jsx(Ox,{compact:!0,...w,popup:b,setPopup:B,api:O}),y.jsx("iframe",{hidden:axSystem(O.view),style:axSystem(O.view)?{display:"none"}:undefined,title:hc[O.view]||"AXO · Prototyp 27",className:"screens27",srcDoc:Mb,ref:O.host,onLoad:O.ready}),axSystem(O.view)&&y.jsx(AxSystemPage,{api:O,entries:R,dark:l,setDark:i,motion:c,setMotion:d},O.view)]}),y.jsx(Ww,{openPanel:O.widget,onSelect:xe,current:O.view,motionEnabled:c,unread:Q.some(j=>!j.read),timer:O.dockTimer,suspended:!!v||!!O.widget})]}),y.jsx("div",{ref:O.quickHost,className:"quick-host"}),y.jsx(AxPanel,{api:O,dark:l,animated:c,alerts:Q,clear:()=>q([])}),v&&y.jsxs(r9,{title:hc[v],close:()=>P(""),children:[v==="note"?y.jsx(s9,{...w,draft:quickDraft}):v==="calendar"?y.jsx(u9,{now:Z}):v==="weather"?y.jsx(c9,{now:Z}):v==="help"?y.jsx(x9,{}):null,ae&&y.jsx("div",{className:"notice",role:"status",children:ae})]},v),ae&&!v&&y.jsx("div",{className:"notice",role:"status",children:ae})]})}function tv({icon:a,title:o,children:l}){return y.jsxs("div",{className:"empty",children:[y.jsx(a,{size:34}),y.jsx("b",{children:o}),y.jsx("p",{children:l})]})}/* D4 · Stav analýzy patří jen k právě vybrané adrese. */
-function AxScanCard({phase,art,run,choose,last,now}){
+function l9(){const[a,o]=mo("page",0),[l,i]=mo("dark",!1),[c,d]=mo("motion",!0),[f,x]=U.useState(null),[m,h]=U.useState(0),[v,A]=U.useState(""),[b,B]=U.useState(!1),[drafts,setDrafts]=U.useState(["",""]),z=drafts[m],N=value=>setDrafts(prev=>prev.map((current,index)=>index===m?value:current)),[R,I]=mo("scans",[]),[Q,q]=mo("alerts",[]),[Z,J]=U.useState(new Date),[ae,X]=U.useState(""),$=U.useRef(),he=f||tn[a]||tn[0],quickDraft=useAxQuickDraft(he.url),scanTimes=U.useRef(new Map()),re=j=>{X(j),clearTimeout($.current),$.current=setTimeout(()=>X(""),2400)},Y=j=>q(G=>[{t:j,at:Date.now(),read:!1},...G].slice(0,20)),O=Vb({page:he,pickPage:()=>B("tabs"),selectPage({name:j,url:G}){const oe=tn.find(de=>de.url===G);x(oe?null:{id:"manual",name:j,url:G,custom:!0}),oe&&o(oe.id)},onScan({name:j,url:G}){scanTimes.current.set(G,Date.now());const oe=tn.find(de=>de.url===G);oe&&I(de=>[{i:oe.id,at:Date.now()},...de].slice(0,25)),Y("Sken dokončen · "+((oe==null?void 0:oe.name)||j))},onTimeout(){re("Čas vypršel"),Y("Časovač skončil")}}),K=O.phase==="busy",lastScan=scanTimes.current.get(he.url)||R.find(entry=>tn[entry.i]?.url===he.url)?.at;U.useEffect(()=>{if(!b||!O.view)return;const j=()=>B(!1),G=O.host.current.contentDocument;return G.addEventListener("pointerdown",j,!0),G.addEventListener("focusin",j,!0),()=>{G.removeEventListener("pointerdown",j,!0),G.removeEventListener("focusin",j,!0)}},[b,O.view]);const P=j=>{B(!1),X(""),!cm.includes(j)&&O.dismiss(),vo.includes(j)||cm.includes(j)?(A(""),O.show(j,{query:z,assets:m===1})):A(j)},W=j=>{O.address(tn[j]),P("")},_=j=>O.address({custom:!0,id:"manual",url:j,name:new URL(j).hostname.replace(/^www[.]/,"")});async function ce(j){try{await navigator.clipboard.writeText(j),window.axDone(document.querySelector(".copy-address")),re("Zkopírováno do schránky")}catch{const G=document.createElement("textarea");G.value=j,G.style.cssText="position:fixed;opacity:0;top:0;left:0",(document.querySelector("dialog[open]")||document.body).append(G),G.select();let oe=!1;try{oe=document.execCommand("copy")}catch{}G.remove(),re(oe?"Zkopírováno do schránky":"Kopírování není v tomto prohlížeči dostupné")}}async function xe(j){if(j==="home"){P(""),O.view&&O.leave();return}j==="alerts"&&q(G=>G.map(oe=>({...oe,read:!0}))),P(j)}U.useEffect(()=>{const j=setInterval(()=>J(new Date),1e3);return()=>clearInterval(j)},[]),U.useEffect(()=>{function j(G){O.widget||(G.key==="Escape"&&!v&&B(!1),G.key.toLowerCase()==="k"&&(G.ctrlKey||G.metaKey)&&(G.preventDefault(),P("search")),!(v||b||G.target.matches("input,textarea"))&&(!O.view&&G.key==="/"&&(G.preventDefault(),document.querySelector(".finder input").focus()),G.key==="?"&&!G.ctrlKey&&!G.metaKey&&(G.preventDefault(),P("help"))))}return window.addEventListener("keydown",j),()=>window.removeEventListener("keydown",j)},[v,b,O.view,O.widget,z,m]);const w={page:he,select:W,open:P,copy:ce,toast:re,now:Z,onCustom:_,addNote:O.addNote},V=([j,G,oe])=>y.jsx("button",{"aria-label":G,"aria-current":j===(O.view||"home")?"page":void 0,onClick:()=>xe(j),"data-section":j,className:"nav-item",children:y.jsxs("span",{children:[y.jsx(oe,{}),y.jsx("b",{children:G})]})},j);return y.jsxs("div",{className:"shell"+(l?" dark":"")+(c?"":" still"),children:[y.jsxs("div",{className:"board","data-view":O.view||"home",children:[y.jsxs("nav",{className:"panel side-menu","aria-label":"Hlavní navigace",children:[y.jsx("button",{className:"logo-mark",onClick:()=>xe("home"),"aria-label":"AXO – domů",children:y.jsx("img",{alt:"",src:Kw})}),y.jsx("hr",{}),ev.map(V),y.jsx("span",{className:"space"}),y.jsxs("button",{className:"theme",onClick:()=>i(!l),"aria-label":l?"Světlý režim":"Tmavý režim","aria-pressed":l,children:[y.jsx(Sb,{}),y.jsx(bb,{})]})]}),!O.view&&y.jsxs(y.Fragment,{children:[y.jsxs("main",{children:[y.jsx(Ox,{...w,popup:b,setPopup:B,timer:O.clock}),y.jsx(o9,{minute:Gc(Z),page:he,action:K?"scanning":v||"idle"}),y.jsxs("div",{className:"explore",children:[y.jsx(AxJot,{draft:quickDraft,open:()=>P("note")}),y.jsxs("section",{className:"panel finder revised",children:[y.jsx("button",{type:"button",className:"open-explorer","aria-label":"Otevřít Průzkumník","data-ax-tip":"Otevřít Průzkumník",onClick:()=>{B(!1);X("");O.show("search",{query:"",assets:m===1})},children:y.jsx("img",{className:"explorer-art",alt:"",src:n9})}),y.jsxs("div",{className:"find-controls",children:[y.jsxs("div",{className:"find-heading",children:[y.jsx("h2",{children:"Průzkumník"}),y.jsx(a9,{values:["Fráze","Assety"],value:m,set:h})]}),y.jsx(i9,{value:z,set:N,tab:m,motion:c&&!v&&!b&&!O.widget,submit:()=>{P("search"),N("")}})]})]})]})]}),y.jsxs("aside",{children:[y.jsx(AxScanCard,{phase:O.phase,partial:O.partial,preview:O.preview,art:l?e9:_w,run:()=>{P("");O.scan()},choose:()=>B("tabs"),last:lastScan,now:Z}),y.jsx(am,{title:"Kancelář",desc:"Prostor pro poznámky, tabulky a plánování projektů.",art:l?t9:$w,action:"Otevřít",run:()=>P("desk")})]})]}),y.jsxs("section",{className:"panel work-area",inert:!O.view,"aria-hidden":!O.view,"aria-label":hc[O.view]||"Pracovní prostor",children:[O.view&&y.jsx(Ox,{compact:!0,...w,popup:b,setPopup:B,api:O}),y.jsx("iframe",{hidden:axSystem(O.view),style:axSystem(O.view)?{display:"none"}:undefined,title:hc[O.view]||"AXO · Prototyp 27",className:"screens27",srcDoc:Mb,ref:O.host,onLoad:O.ready}),axSystem(O.view)&&y.jsx(AxSystemPage,{api:O,entries:R,dark:l,setDark:i,motion:c,setMotion:d},O.view)]}),y.jsx(Ww,{openPanel:O.widget,onSelect:xe,current:O.view,motionEnabled:c,unread:Q.some(j=>!j.read),timer:O.dockTimer,suspended:!!v||!!O.widget})]}),y.jsx("div",{ref:O.quickHost,className:"quick-host"}),y.jsx(AxPanel,{api:O,dark:l,animated:c,alerts:Q,clear:()=>q([])}),v&&y.jsxs(r9,{title:hc[v],close:()=>P(""),children:[v==="note"?y.jsx(s9,{...w,draft:quickDraft}):v==="calendar"?y.jsx(u9,{now:Z}):v==="weather"?y.jsx(c9,{now:Z}):v==="help"?y.jsx(x9,{}):null,ae&&y.jsx("div",{className:"notice",role:"status",children:ae})]},v),ae&&!v&&y.jsx("div",{className:"notice",role:"status",children:ae})]})}function tv({icon:a,title:o,children:l}){return y.jsxs("div",{className:"empty",children:[y.jsx(a,{size:34}),y.jsx("b",{children:o}),y.jsx("p",{children:l})]})}/* D4 · Stav analýzy patří jen k právě vybrané adrese. */
+function AxScanCard({phase,partial,preview,art,run,choose,last,now}){
  const state=phase==="idle"&&last?"previous":phase;
  const busy=state==="busy";
  const stamp=last?new Date(last):null;
@@ -22593,7 +22877,11 @@ function AxScanCard({phase,art,run,choose,last,now}){
  const [message,action]=({
   idle:["Kontrola obsahu, metadat a odkazů na aktivní stránce.","Skenovat"],
   busy:["Probíhá kontrola aktivní stránky.","Skenuji…"],
-  done:[when?"Kontrola dokončena "+when+".":"Kontrola je hotová.","Zobrazit"],
+  done:[partial?"Částečná analýza. K dispozici je jen přehled.":preview?"Ukázka dokončené analýzy.":when?"Kontrola dokončena "+when+".":"Kontrola je hotová.","Zobrazit"],
+  stopped:["Sken byl přerušen. Výsledek se neuložil.","Skenovat znovu"],
+  stale:["Stránka se změnila. Obnov sken.","Obnovit sken"],
+  unavailable:["Stránka je nedostupná.","Zkusit znovu"],
+  access:["K této kartě chybí oprávnění.","Vybrat kartu"],
   previous:["Poslední sken "+when+". Aktuálnost není ověřená.","Obnovit sken"],
   choose:["Pro tuto URL chybí ukázková data.","Vybrat stránku"],
   failed:["Stránku se nepodařilo zkontrolovat.","Zkusit znovu"]
@@ -22601,7 +22889,7 @@ function AxScanCard({phase,art,run,choose,last,now}){
  return y.jsxs("article",{className:"panel module scan-tile","data-phase":state,children:[
   y.jsxs("div",{children:[y.jsx("h2",{children:"Sken"}),y.jsx("p",{role:"status","aria-atomic":true,children:y.jsx("span",{children:message},state)})]}),
   y.jsx("div",{className:"art","aria-hidden":true,children:y.jsx("img",{src:art,alt:""})}),
-  y.jsx("button",{type:"button",id:"ax-scan-action",className:"primary",disabled:busy,"aria-busy":busy,"aria-label":busy?action:undefined,onClick:state==="choose"?choose:run,
+  y.jsx("button",{type:"button",id:"ax-scan-action",className:"primary",disabled:busy,"aria-busy":busy,"aria-label":busy?action:undefined,onClick:state==="choose"||state==="access"?choose:run,
    children:busy?y.jsx("span",{className:"scan-dots","aria-hidden":true,children:[0,1,2].map(n=>y.jsx("i",{},n))}):action})
  ]})
 }
