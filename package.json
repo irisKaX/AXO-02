@@ -17,6 +17,9 @@
     "check:interface": "node --test tests/inspector/contract.mjs tests/inspector/session.mjs tests/issue20/seo.mjs tests/issue20/units.mjs",
     "check:core": "node build-core.mjs --check && npm run check:interface && npm run package:core && node tests/native/core.mjs --from extension-core && node tests/native/core.mjs --from AXO-1.3.3-test.1.zip && npm run check:native20",
     "check:native20": "xvfb-run -a node tests/issue20/native.mjs --from AXO-1.3.3-test.1.zip && xvfb-run -a node tests/issue20/native.mjs --from AXO-1.3.3-test.1-snimky.zip",
+    "build:ui": "node build-ui.mjs",
+    "package:ui": "python tests/package-ui.py",
+    "check:ui": "node build-ui.mjs --check && node --test tests/ui/state.mjs && npm run package:ui && node tests/ui/native.mjs",
     "check:final": "node final.mjs",
     "check:package": "python tests/package.py && python tests/check.py --zip && node tests/native/run.mjs"
   },
