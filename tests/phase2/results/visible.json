@@ -1,0 +1,673 @@
+{
+ "command": "node tests/visible/run.mjs --set <sada> --before git:773b813 --after .",
+ "note": "Souhrn 410 stavů skutečných stránek www.o2.cz. U shod s FAQ očekávání pravdu neuvádí, kontroluje se jen ok.",
+ "before": "Analyzer 1.4.4",
+ "after": "Analyzer 1.4.5",
+ "sets": {
+  "puvodni-15": {
+   "states": 120,
+   "measured": 120,
+   "skippedNoFaq": 0,
+   "errors": 0,
+   "from": "2027-01-01T12:50:36.849Z",
+   "before": {
+    "counts": {
+     "read": 834,
+     "structured:match": 770,
+     "wrong": 0,
+     "lost": 6,
+     "faq:match": 106
+    },
+    "notRead": [
+     [
+      "bezdratovy-internet",
+      "desktop",
+      "initial",
+      "bezdratovy-internet.dopl17",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "bezdratovy-internet",
+      "mobile",
+      "initial",
+      "bezdratovy-internet.dopl17",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "oneplay",
+      "desktop",
+      "initial",
+      "oneplay.dopl8",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "oneplay",
+      "desktop",
+      "initial",
+      "oneplay.dopl9",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "oneplay",
+      "mobile",
+      "initial",
+      "oneplay.dopl8",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "oneplay",
+      "mobile",
+      "initial",
+      "oneplay.dopl9",
+      "lost",
+      "NOT_FOUND"
+     ]
+    ]
+   },
+   "after": {
+    "counts": {
+     "read": 834,
+     "structured:match": 770,
+     "wrong": 0,
+     "lost": 6,
+     "faq:match": 106
+    },
+    "notRead": [
+     [
+      "bezdratovy-internet",
+      "desktop",
+      "initial",
+      "bezdratovy-internet.dopl17",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "bezdratovy-internet",
+      "mobile",
+      "initial",
+      "bezdratovy-internet.dopl17",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "oneplay",
+      "desktop",
+      "initial",
+      "oneplay.dopl8",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "oneplay",
+      "desktop",
+      "initial",
+      "oneplay.dopl9",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "oneplay",
+      "mobile",
+      "initial",
+      "oneplay.dopl8",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "oneplay",
+      "mobile",
+      "initial",
+      "oneplay.dopl9",
+      "lost",
+      "NOT_FOUND"
+     ]
+    ]
+   }
+  },
+  "kontrolni-1": {
+   "states": 130,
+   "measured": 130,
+   "skippedNoFaq": 0,
+   "errors": 0,
+   "from": "2027-01-01T12:52:11.430Z",
+   "before": {
+    "counts": {
+     "read": 646,
+     "structured:match": 20,
+     "wrong": 0,
+     "lost": 10,
+     "unknown": 4
+    },
+    "notRead": [
+     [
+      "smart-tv",
+      "desktop",
+      "initial",
+      "smart-tv.1",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "initial",
+      "smart-tv.2",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "initial",
+      "smart-tv.3",
+      "unknown",
+      "MISSING_PRODUCT_NAME"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "initial",
+      "smart-tv.5",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "initial",
+      "smart-tv.6",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "initial",
+      "smart-tv.7",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "initial",
+      "smart-tv.8",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "settled",
+      "smart-tv.3",
+      "unknown",
+      "MISSING_PRODUCT_NAME"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "settled",
+      "smart-tv.7",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "settled",
+      "smart-tv.8",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "mobile",
+      "initial",
+      "smart-tv.1",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "mobile",
+      "initial",
+      "smart-tv.2",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "mobile",
+      "initial",
+      "smart-tv.3",
+      "unknown",
+      "MISSING_PRODUCT_NAME"
+     ],
+     [
+      "smart-tv",
+      "mobile",
+      "settled",
+      "smart-tv.3",
+      "unknown",
+      "MISSING_PRODUCT_NAME"
+     ]
+    ]
+   },
+   "after": {
+    "counts": {
+     "read": 650,
+     "structured:match": 20,
+     "wrong": 0,
+     "lost": 8,
+     "unknown": 2
+    },
+    "notRead": [
+     [
+      "smart-tv",
+      "desktop",
+      "initial",
+      "smart-tv.1",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "initial",
+      "smart-tv.2",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "initial",
+      "smart-tv.3",
+      "unknown",
+      "MISSING_PRODUCT_NAME"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "initial",
+      "smart-tv.5",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "initial",
+      "smart-tv.6",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "initial",
+      "smart-tv.7",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "desktop",
+      "initial",
+      "smart-tv.8",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "mobile",
+      "initial",
+      "smart-tv.1",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "mobile",
+      "initial",
+      "smart-tv.2",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "smart-tv",
+      "mobile",
+      "initial",
+      "smart-tv.3",
+      "unknown",
+      "MISSING_PRODUCT_NAME"
+     ]
+    ]
+   }
+  },
+  "kontrolni-2": {
+   "states": 160,
+   "measured": 148,
+   "skippedNoFaq": 12,
+   "errors": 0,
+   "from": "2027-01-01T12:53:51.435Z",
+   "before": {
+    "counts": {
+     "read": 792,
+     "structured:match": 140,
+     "wrong": 0,
+     "structured:difference": 10,
+     "unknown": 12,
+     "lost": 6
+    },
+    "notRead": [
+     [
+      "rodinne-sledovani",
+      "desktop",
+      "initial",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "desktop",
+      "settled",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "desktop",
+      "cards-in-view",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "desktop",
+      "faq-open",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "desktop",
+      "faq-closed",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "mobile",
+      "initial",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "mobile",
+      "settled",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "mobile",
+      "cards-in-view",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "mobile",
+      "faq-open",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "mobile",
+      "faq-closed",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "vanoce",
+      "desktop",
+      "initial",
+      "vanoce.13",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "vanoce",
+      "desktop",
+      "initial",
+      "vanoce.14",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "vanoce",
+      "desktop",
+      "initial",
+      "vanoce.15",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "vanoce",
+      "desktop",
+      "initial",
+      "vanoce.16",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "vanoce",
+      "mobile",
+      "initial",
+      "vanoce.13",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "vanoce",
+      "mobile",
+      "initial",
+      "vanoce.14",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "vanoce",
+      "mobile",
+      "initial",
+      "vanoce.15",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "vanoce",
+      "mobile",
+      "initial",
+      "vanoce.16",
+      "lost",
+      "NOT_FOUND"
+     ]
+    ]
+   },
+   "after": {
+    "counts": {
+     "read": 792,
+     "structured:match": 140,
+     "wrong": 0,
+     "structured:difference": 10,
+     "unknown": 12,
+     "lost": 6
+    },
+    "notRead": [
+     [
+      "rodinne-sledovani",
+      "desktop",
+      "initial",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "desktop",
+      "settled",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "desktop",
+      "cards-in-view",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "desktop",
+      "faq-open",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "desktop",
+      "faq-closed",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "mobile",
+      "initial",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "mobile",
+      "settled",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "mobile",
+      "cards-in-view",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "mobile",
+      "faq-open",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "rodinne-sledovani",
+      "mobile",
+      "faq-closed",
+      "rodinne-sledovani.1",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "vanoce",
+      "desktop",
+      "initial",
+      "vanoce.13",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "vanoce",
+      "desktop",
+      "initial",
+      "vanoce.14",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "vanoce",
+      "desktop",
+      "initial",
+      "vanoce.15",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "vanoce",
+      "desktop",
+      "initial",
+      "vanoce.16",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "vanoce",
+      "mobile",
+      "initial",
+      "vanoce.13",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "vanoce",
+      "mobile",
+      "initial",
+      "vanoce.14",
+      "lost",
+      "NOT_FOUND"
+     ],
+     [
+      "vanoce",
+      "mobile",
+      "initial",
+      "vanoce.15",
+      "unknown",
+      "ROLE_MENTION"
+     ],
+     [
+      "vanoce",
+      "mobile",
+      "initial",
+      "vanoce.16",
+      "lost",
+      "NOT_FOUND"
+     ]
+    ]
+   }
+  }
+ }
+}
