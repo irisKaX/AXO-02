@@ -2,19 +2,19 @@
 
 **1. 1. 2027 · Fáze 2 · Sjednocení a ověření jádra v Chromu**
 
-**Druhé kolo.** Claude spojil jádro, Inspector a UI v [PR #31](https://github.com/irisKaX/AXO-02/pull/31). [Předaný ZIP 1.5.0-test.1](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8281525575) dostal při [nezávislé přejímce #30 výsledek FAIL](https://github.com/irisKaX/AXO-02/issues/30#issuecomment-8282790960). Oba pracovali se stejným commitem `d27a503` a stejným otiskem. **Na Macu zatím nic nepřeinstalovávat.**
+**Druhé kolo ukončeno s výsledkem FAIL.** Claude předal [AXO 1.5.1-test.1](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8285473876) v [PR #31](https://github.com/irisKaX/AXO-02/pull/31). [Nezávislá přejímka](https://github.com/irisKaX/AXO-02/issues/30#issuecomment-8286425373) ověřila stejný ZIP z commitu `cbabbc2` se stejným SHA-256. **Na Macu zatím nic nepřeinstalovávat.**
 
-Šest průchodů na živém webu prošlo. Řízené testy odhalily [čtyři závažné chyby](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8282797629). Citlivá hodnota se může objevit v titulku karty. Různé kupóny se mohou zaměnit. Částka z podmínky se může vydávat za další cenu. Při návratu může AXO dočasně ukázat starou shodu.
+Čtyři původní případy i šest průchodů na živém webu prošly. Na nových řízených vstupech zůstávají [tři blokující chyby](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8286432019). V detailu metadat může být čitelný přihlašovací kód. Při kombinaci kupónů se může ztratit hlavní cena nebo se částka z podmínky zobrazí jako další cena. Z 768 nových cenových případů neprošlo 96. Jde o testovací kombinace, nikoli o počet chyb na webu O2.
 
-| Kdo | Co je teď na řadě | Kde sledovat |
+| Kdo | Další krok | Kde sledovat |
 |---|---|---|
-| Claude | Opravit čtyři P1 ve stejném PR #31, prověřit testy U11 a U21 i klávesnici. Předat nový ZIP bez snímkování s novou verzí, commitem a SHA-256. | [#29 · předání kandidáta](https://github.com/irisKaX/AXO-02/issues/29) |
-| Codex | Po novém předání z #29 ověřit právě tento soubor, zopakovat čtyři nálezy a celou přejímku. Výsledek připojit do #30. | [#30 · přejímka](https://github.com/irisKaX/AXO-02/issues/30) |
-| Iris a ChatGPT | Po nezávislém PASS ověří Iris stejný ZIP na Macu. Návrh UI pokračuje odděleně, PI1 je schválené a PI2 pozastavené. | [Prototyp 27](https://iriskax.github.io/AXO-02/prototypes/AXO-prototyp-27.html) · [Katalog](https://iriskax.github.io/AXO-02/katalog/) |
+| Claude | V témže PR #31 opravit tři P1 a důvod „Bez závěru“, prověřit rozmezí útraty a stabilitu testu U29. Předat nový ZIP bez snímkování s novou verzí, commitem a SHA-256. | [#29 · nálezy druhého kola](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8286432019) |
+| Codex | Po novém předání ověřit právě tento ZIP, zopakovat obě sady případů a celou přejímku. | [#30 · přejímka](https://github.com/irisKaX/AXO-02/issues/30) |
+| Iris a ChatGPT | Návrhy sledovat ve sjednoceném prototypu. Praktické převzetí rozšíření na Macu až po nezávislém PASS. | [Prototyp 27](https://iriskax.github.io/AXO-02/prototypes/AXO-prototyp-27.html) · [Katalog](https://iriskax.github.io/AXO-02/katalog/) |
 
 ### Jak poznat správnou verzi
 
-Za kandidáta platí pouze poslední výslovné předání „Kandidát fáze 2“ v #29 s verzí, commitem, odkazem na konkrétní ZIP a SHA-256. Pro druhé kolo musí být předání novější než [vrácení chyb](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8282797629). V #30 musí být shodný otisk. Každá oprava po předání dostane nový ZIP a nové ověření. Předchozí pokus zůstává dohledatelný.
+Za kandidáta platí pouze poslední výslovné předání „Kandidát fáze 2“ v #29 s verzí, commitem, odkazem na konkrétní ZIP a SHA-256. Další předání musí být novější než [vrácení chyb druhého kola](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8286432019). V #30 musí být shodný otisk. Každá oprava po předání dostane nový ZIP a nové ověření. Předchozí pokus zůstává dohledatelný.
 
 **Výchozí stav.** [1.4.0-test.1](https://github.com/irisKaX/AXO-02/issues/26#issuecomment-8280042943) slouží k posouzení vzhledu a průchodu. Obsahuje starší jádro z [přejímky #25 s výsledkem FAIL](https://github.com/irisKaX/AXO-02/issues/25#issuecomment-8280162057). Podle této verze nelze spolehlivě schvalovat ceny, aktuálnost výsledku ani indexaci. Původní balíčky na main i čísla verzí v jednotlivých větvích jsou historické podklady.
 
@@ -44,9 +44,20 @@ Za kandidáta platí pouze poslední výslovné předání „Kandidát fáze 2�
 
 Katalog určuje podobu a chování jednotlivých prvků. Prototyp 27 určuje rozložení obrazovek a průchody. Aplikace čerpá skutečná data z jádra. Při tomto průchodu se upravuje odděleně pouze návrh. Přenos do aplikace projde kontrolou po ustálení společné verze.
 
-- Schválené jsou D3, D4, D5.1, D5.2 a [PI1](https://github.com/irisKaX/AXO-02/commit/af48f28f6586fd07a1b6e7562ee5fc807a1652ac) včetně zobrazení problémových odkazů. Po pauze navázat auditem PI2 (úvodní obrazovka, průběh analýzy a historie). Schválení návrhu neznamená schválení testovacího ZIPu.
+- Schválené jsou D3, D4, D5.1, D5.2 a [PI1](https://github.com/irisKaX/AXO-02/commit/af48f28f6586fd07a1b6e7562ee5fc807a1652ac) včetně zobrazení problémových odkazů. Do hlavního prototypu je začleněný [detail historické analýzy #32](https://github.com/irisKaX/AXO-02/pull/32) i [schválený konvertor QT1.1 až QT1.3.4.4a #33](https://github.com/irisKaX/AXO-02/pull/33). [Vyzkoušet konvertor v prototypu 27](https://iriskax.github.io/AXO-02/prototypes/AXO-prototyp-27.html#konvertor). Schválení návrhu neznamená schválení testovacího ZIPu.
 - U každého rozdílu určit příslušnou položku katalogu. Prověřit typografii, mezery, barvy, primární tlačítka #6D29D9, vlastní ovládací prvky, stavy při najetí, ovládání klávesnicí, delší texty, prázdné a chybové stavy, animace i omezený pohyb.
 - Kontrolovat desktop včetně menšího okna MacBooku. Zaznamenat rozdíl, opravu a ověření. Odložené položky 06 a 24 ponechat stranou. Zjištění, která mění pravdivost výsledku, patří do #29.
+
+## Odloženo na později
+
+### QT1.3.4.4b · Detailní statistiky a grafy konvertoru
+
+Mimo aktuální práci. Základní souhrn, čas, úspora a filtr Větší už jsou v QT1.3.4.4a. Podrobný dialog otevřít jako téma až při návratu k analytice nástrojů.
+
+- **Přehled.** Ikona grafu v technické liště otevře katalogový dialog. Ukázat počet převodů, vstupní a výstupní velikost a dobu převodu. Prstencový graf pro úsporu, při nárůstu oranžové srovnání s originálem. Kliknutím na vodorovný sloupec Menší, Větší, Beze změny nebo Chyba otevřít příslušné výsledky.
+- **Jednotlivé obrázky.** Miniatura, formáty, velikosti před a po, dvojice ukazatelů, změna v procentech a otevření stávajícího porovnání. Hledání, filtry a řazení.
+- **Doporučení.** Největší úspora a nárůst, průměrné velikosti a potenciální úspora při ponechání menších originálů. Nabídnout přechod na dotčené soubory, ponechat rozhodnutí na uživatelce.
+- **Výpočty a ovládání.** Rozlišit dávku a výběr. Použít součty skutečných velikostí úspěšně převedených dvojic, ZIP uvádět zvlášť. Po opravě přepočítat. Plynulé vykreslení grafů a čísel, katalogové popisky, omezený pohyb a návrat na původní pozici v galerii.
 
 ## Historie
 
