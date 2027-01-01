@@ -42,7 +42,7 @@ for case in ['headers','display','freshness','seo','sessions','capture','period'
     row=read(f)
     if 'files' in row: assert row['files']==list(pkg['files'])
     save(f,row)
-for case in ['quiet','early','dates','viewport','counters','contract','more-privacy','u11-local-diag','u11-net-diag','history/prices','editor','privacy30','watch','background','return']:
+for case in ['split','quiet','early','dates','viewport','counters','contract','more-privacy','u11-local-diag','u11-net-diag','history/prices','editor','privacy30','watch','background','return']:
     f=case+'.json'
     save(Path(f).name,read(f))
 for case in ['prices25','oneplay','history/prices-new','history/prices-matrix','history/prices-extra']:

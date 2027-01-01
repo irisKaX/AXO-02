@@ -566,6 +566,9 @@
     "source-ui": {
       "exit": 0
     },
+    "split": {
+      "exit": 1
+    },
     "u-local": {
       "exit": 0
     },
