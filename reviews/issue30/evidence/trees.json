@@ -1,9 +1,9 @@
 {
   "candidate": "d27a503b32347613652f7a5ed79de1dcad558893",
   "mainAtStart": "cefc73462ce0ea6596f258c5da0b85d9f33827de",
-  "mainAtEnd": "f9c115e0ed560689b7e090228b9fa1a0d8ce025c",
+  "mainAtEnd": "75e9d095c319a59a6629b914459a298c932e0e39",
   "mergeBase": "cefc73462ce0ea6596f258c5da0b85d9f33827de",
-  "computedTree": "366f783674542f442367f13e7d915a8421c09c76",
+  "computedTree": "d60bb2e0488503b955696a119589d426b227e288",
   "differencesFromCandidate": [
     "prototypes/AXO-prototyp-27.html"
   ],
@@ -14,7 +14,7 @@
   },
   "prototypeBlobs": [
     "fc5dc824c27acbd80854d33e35c6a4bc845dac7e",
-    "da358faa52492b888b97928f655e09db41c5c0dd",
-    "da358faa52492b888b97928f655e09db41c5c0dd"
+    "dae711dc65360e6554b35110126223a4d5a84a3e",
+    "dae711dc65360e6554b35110126223a4d5a84a3e"
   ]
 }

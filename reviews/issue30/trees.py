@@ -9,7 +9,7 @@ def git(*args):
 data = json.loads((root/'evidence/integrity.json').read_text())
 b = data['commit']
 orig = data['ancestors']['main']
-now = 'f9c115e0ed560689b7e090228b9fa1a0d8ce025c'
+now = '75e9d095c319a59a6629b914459a298c932e0e39'
 prototype = 'prototypes/AXO-prototyp-27.html'
 tree = git('merge-tree', '--write-tree', now, b)
 assert git('merge-base', now, b) == orig

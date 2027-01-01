@@ -79,6 +79,15 @@ def check():
     require(all(x['ok']==(x not in bad) for x in strict),'row flags')
     print('Strict failures',len(bad),'/',len(strict),'false',false,'missed',missed,'extra',extra,'lost',lost)
     failures.extend(sorted({x['id'] for x in bad}))
+    fragments=read('split')
+    require(len(fragments)==32 and all(not x['errors'] and [a for a,_ in x['current']]==['583'] for x in fragments),'inline fragments')
+    wrong=[x for x in fragments if x['got']!=x['want']]
+    print('Split failures',len(wrong),'/',len(fragments),Counter(x['got'] for x in wrong))
+    if wrong: failures.append('embedded markup')
+    for test in ('quiet','watch'):
+        for r in read(test)['rows']:
+            if r['mode'] in ['poll','large']:
+                require(r['sameHtml'] and r['old']['display']=='outdated' and r['fresh'][0].startswith('591 Kč'),test)
     title=read('privacy30')
     if any(v for r in title['rows'] for v in r['found'].values()): failures.append('tab title')
     changed=[x for x in read('background')['rows'] if x['mode'].startswith('return-') and x['changed']]

@@ -32,7 +32,7 @@ Tím se citlivý údaj přenáší do další záložky a může se objevit při
 | NORD-21-76 × NORD-76-21 | 4 | 4 | oba zdroje |
 | **Součet řádků** | **14** | **14** | dvě šířky |
 
-Řádky jsou měření, nikoliv počet unikátních závad. Po vyřazení stejného vstupu split-coupon zbývá 10 + 10 chybných rozhodnutí. Kód VLNA-29 proti VLNA-39 a identický kód mají očekávaný výsledek.
+Řádky počítají všechna měření včetně opakování. Po vyřazení stejného vstupu split-coupon zbývá 10 + 10 chybných rozhodnutí. Kód VLNA-29 proti VLNA-39 a identický kód mají očekávaný výsledek.
 
 Proto jsem provedl ještě [32 samostatných zkoušek](split.mjs) s opravdovou změnou HTML uvnitř kupónu. Test kontroluje rozdílné HTML a shodný vykreslený text před měřením. Při vložení `<em>` kolem číslic v kódu vzniklo [8 falešných shod a 8 rozporů](evidence/split.json). Všech 16 kontrolních případů se stejným kódem nebo jinými číslicemi prošlo. Tento dodatek nepřičítám k původním 176 řádkům.
 
