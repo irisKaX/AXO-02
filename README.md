@@ -1,4 +1,18 @@
-# AXO · Page Inspector 1.1.1
+# AXO · Rozšíření pro editory webu O2
+
+**Aktuálně probíhá fáze 2.** Spojujeme jádro, kontroly Page Inspectoru a nové rozhraní do jednoho ověřeného balíčku pro Chrome.
+
+**[Plán vývoje a stav projektu](ROADMAP.md)** · [Claude · společný ZIP #29](https://github.com/irisKaX/AXO-02/issues/29) · [Codex · nezávislé ověření #30](https://github.com/irisKaX/AXO-02/issues/30)
+
+Testovací balíček pro tuto fázi vybírej pouze podle posledního předání v #29. Před praktickým převzetím ověř stejnou verzi a otisk v #30. Do té doby slouží 1.4.0-test.1 ke zkoušení rozhraní. Ověření cen, aktuálnosti a indexace zůstává otevřené.
+
+[Prototyp 27](https://iriskax.github.io/AXO-02/prototypes/AXO-prototyp-27.html) · [Schválený katalog komponent](https://iriskax.github.io/AXO-02/katalog/)
+
+---
+
+## Archiv · Page Inspector 1.1.1
+
+Původní návod a příkazy níže patří historické verzi 1.1.1 na main. Pro současné testování použij plán výše.
 
 Lokální rozšíření Chrome Manifest V3 pro kontrolu metadat, strukturovaných dat, nadpisů, odkazů a obrázků. Verze 1.1 doplňuje původ hodnot, vztahy a stav prvků podle [Issue #2](https://github.com/irisKaX/AXO-02/issues/2). [Výsledky testů a omezení](REVIEW-1.1.1.md) · [Výchozí stav 1.1.0](REVIEW-1.1.0.md)
 
