@@ -128,7 +128,18 @@ export function incomparable(visible, declared) {
 
 // A gift beside the terms of a price: "samostatně, bonus do 31. 12.".
 const gift = /[,;·|(+]\s*(?:a |\+ ?)?(?:bonus|dárek|dárk)\p{L}*[^,;·|)]*\)?/gu;
+// "K objednávce přidáme dárek zdarma." is a sentence about the gift.
+const giftSentence =
+  /(?:^|(?<=[.!;]))\s*[^.!;]*(?<!\p{L})(?:přidáme|získáte|dostanete|obdržíte)(?!\p{L})[^.!;]*(?:bonus|dárek|dárk)[^.!;]*(?:[.!;]|$)/gu;
 export function withoutGift(text) {
-  const rest = text.replace(gift, " ").trim();
+  const rest = text.replace(gift, " ").replace(giftSentence, " ").trim();
   return /\p{L}/u.test(rest) ? rest : text;
+}
+
+const taxWords = /(?:ceny? )?(?:bez|s|vč\.?|včetně) dph/gu;
+/** What a label says besides the tax and the unit. Empty: nothing. */
+export function withoutUnits(text) {
+  let rest = clean(text).replace(taxWords, " ");
+  for (const [, pattern] of counted) rest = rest.replace(pattern, " ");
+  return rest.replace(/[\s,.;:()|/·–—-]+/gu, " ").trim();
 }

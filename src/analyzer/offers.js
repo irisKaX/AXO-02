@@ -7,7 +7,9 @@ import { compareBasis } from "./basis.js";
 import { conflict } from "./comparison.js";
 import { mergePeriods, period, periodRelation } from "./periods.js";
 import { clean as fold, decimal, nameKey } from "./values.js";
-import { incomparable, sameUnit, taxOf, unitOf, withoutGift } from "./terms.js";
+import { conditionIn, conditionInName, conditionsOfCard, mentioned } from "./restrictions.js";
+import { conditionsIn, onCard, states } from "./same-condition.js";
+import { incomparable, sameUnit, taxOf, unitOf, withoutGift, withoutUnits } from "./terms.js";
 const clean = fold;
 
 // Inputs are already scoped to a single paired product. Price, currency, DOM
@@ -212,11 +214,11 @@ function nearbyText(ctx, row) {
   return texts;
 }
 const notSellingPrice =
-  /odměn|bonus|kredit|úspor|ušetř|příplat|doplatek|doplněk|doplňku|poplatek za aktivaci|smluvní pokut|(?:^|\s)(?:až|do) (?!\d+ ?(?:licenc|uživatel|zařízení|osob|[gm]b(?!\p{L})|sms|kanál|minut))(?![1-9]\d{0,2}\. měsíce|\d{1,2}\. ?\d{1,2}\. ?\d{4}(?!\d))[€+−\d-]/u;
+  /odměn|bonus|kredit|úspor|ušetř|příplat|doplatek|doplněk|doplňku|poplatek za aktivaci|smluvní pokut|(?:^|\s)(?:až|do) (?!\d+ ?(?:licenc|uživatel|zařízení|osob|[gm]b(?!\p{L})|sms|kanál|minut|let(?!\p{L})))(?![1-9]\d{0,2}\. měsíce|\d{1,2}\. ?\d{1,2}\. ?\d{4}(?!\d))[€+−\d-]/u;
 // "Od 386 Kč" is the lowest price of an offer. Two lowest prices can be compared,
 // a lowest and a fixed one cannot.
 const lowerBound =
-  /(?:^|\s)od (?![1-9]\d{0,2}\. měsíce|\d{1,2}\. ?\d{1,2}\. ?\d{4}(?!\d))(?=[€+−\d-])(\d{1,3}(?: \d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)?/gu;
+  /(?:^|\s)od (?!\d{1,2} let(?!\p{L})|[1-9]\d{0,2}\. měsíce|\d{1,2}\. ?\d{1,2}\. ?\d{4}(?!\d))(?=[€+−\d-])(\d{1,3}(?: \d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)?/gu;
 const startingAt = (text) => [...fold(text).matchAll(lowerBound)].map((m) => money(m[1] ?? "?"));
 const unfit = (text) => notSellingPrice.test(fold(text)) || startingAt(text).length > 0;
 // The metadata route only supports an unconditional, single price. Test
@@ -358,6 +360,11 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
     if (values.conditions.state === "ambiguous" && fold(offer.label) === fold(term.value))
       values.conditions = value("absent", values.conditions.evidenceIds);
   }
+  // "Bez DPH", "za 3 licence": the tax and the unit are compared on their own. They
+  // are no unknown condition, as long as the declaration states the same.
+  const plain =
+    !!offer.label && values.conditions.state === "ambiguous" && !withoutUnits(offer.label);
+  if (plain) values.conditions = value("absent", values.conditions.evidenceIds);
   const nearby = nearbyText(ctx, row);
   const auxiliary =
     incidental(ctx, row, nearby, boxed) ||
@@ -428,6 +435,7 @@ function htmlRecord(ctx, row, oldPrices, shared, boxed) {
     lowest: starts.length > 0,
     // The lowest price itself, not another amount mentioned beside it.
     floor: starts.length > 0 && starts.every((x) => x === amount.normalized),
+    taxOnly: plain ? taxOf(offer.label) : null,
     ids: entries.map((e) => e.evidenceId),
     context: {
       sourceId: row.occurrenceId,
@@ -482,7 +490,7 @@ function structuredQuantity(offer, specs, byId) {
   return null;
 }
 
-function structuredRecord(ctx, offer, byId) {
+function structuredRecord(ctx, offer, byId, product) {
   // Prices that apply at another time than the snapshot were told apart before.
   const aside = setAside(ctx, offer.id);
   const links = offer.relations.filter(
@@ -509,6 +517,9 @@ function structuredRecord(ctx, offer, byId) {
   // "Data Pas 3 dny – běžná cena na 3 dny": the verified subject of the name is
   // not a statement about the price.
   const subjects = offer.ownership?.state === "present" ? offer.ownership.subjects : [];
+  const subjectNames = [...(subjects ?? []), product.fields.name?.[0]?.value].filter(
+    (n) => typeof n === "string",
+  );
   const texts = [
     ...names.map((e) => {
       if (typeof e.value !== "string") return e;
@@ -599,9 +610,12 @@ function structuredRecord(ctx, offer, byId) {
     extra: texts.some((e) => typeof e.value === "string" && unfit(e.value)),
     lowest: starts.length > 0,
     floor: starts.length > 0 && starts.every((x) => x === values.amount.normalized),
-    restriction: texts
-      .map((e) => (typeof e.value === "string" ? restriction.exec(fold(e.value))?.[0] : null))
-      .find(Boolean),
+    conditions: [
+      ...names.map((e) => conditionInName(e.value, subjectNames.join(" ")) && e.value),
+      ...descriptions.flatMap((e) =>
+        conditionsIn(e.value, [...names, ...subjectNames].map((n) => n.value ?? n).join(" ")),
+      ),
+    ].filter(Boolean),
     quantity: structuredQuantity(offer, specs, byId),
     addOn: texts
       .map((e) => (typeof e.value === "string" ? addOn.exec(fold(e.value))?.[1] : null))
@@ -752,6 +766,7 @@ const bars = {
   DIFFERENT_TAX_BASIS: "Jedna částka je s DPH a druhá bez DPH.",
   DIFFERENT_QUALIFICATION: "Jen jedna z částek je uvedena jako nejnižší cena.",
 };
+const paidOnce = /akontac|jednorázov|aktivac|zřízen|instalac/u;
 function phaseOf(ctx, sd) {
   if (sd.applicability === "inactive") return startsLater(ctx, sd.id) ? "future" : "past";
   return sd.applicability === "uncertain" ? "uncertain" : undefined;
@@ -764,9 +779,7 @@ function barrier(ctx, html, sd, grouped) {
   const declared = {
     phase: phaseOf(ctx, sd),
     unit: sd.unit,
-    role: /akontac|jednorázov|aktivac|zřízen|instalac/u.test(names.map(fold).join(" "))
-      ? "one-time"
-      : "current",
+    role: paidOnce.test(names.map(fold).join(" ")) ? "one-time" : "current",
     tax: taxOf(...names),
     period: sd.values.period,
   };
@@ -814,6 +827,10 @@ function split(list, side) {
     ? ` Liší se v údajích: ${differ.map((k) => axisNames[k]).join(", ")}. Rozhodlo by, kdyby je uváděla i ${side}.`
     : ` Ve svých podmínkách se neliší. Rozhodlo by jejich vlastní označení.`;
 }
+const onlyCard = (words) =>
+  `Karta omezuje cenu („${words.slice(0, 80)}“), deklarace to neuvádí. Rozhodlo by stejné omezení v datech.`;
+const limitedTo = (words) =>
+  `Deklarace omezuje nabídku („${words.trim().slice(0, 80)}“), karta to neuvádí. Rozhodlo by stejné omezení na kartě.`;
 function unpaired(html, sd, matched, reverse) {
   const parts = [];
   if (matched.length > 1)
@@ -830,10 +847,8 @@ function unpaired(html, sd, matched, reverse) {
         quoted(sd.texts.map((t) => t.value)) +
         ". Rozhodlo by stejné určení na kartě.",
     );
-  else if (sd.restriction && sd.eligibility !== "eligible")
-    parts.push(
-      `Deklarace omezuje nabídku („${sd.restriction.trim().slice(0, 80)}“), karta to neuvádí. Rozhodlo by stejné omezení na kartě.`,
-    );
+  else if (sd.cardCondition) parts.push(onlyCard(sd.cardCondition));
+  else if (sd.restriction && sd.eligibility !== "eligible") parts.push(limitedTo(sd.restriction));
   else if (sd.eligibility !== "eligible")
     parts.push("Deklarovaná nabídka má nejasný údaj o ceně, roli nebo podmínkách.");
   if (html && html.eligibility !== "eligible")
@@ -1005,31 +1020,7 @@ function statedRate(ctx, h, sd, names) {
 // "Zahrnuto v ceně u většiny firemních licencí Microsoft 365". Without such a line
 // the declaration speaks about an add-on that the card does not mention.
 const addOn = /(?:^| )cena (?:doplňku|doplnění) k (.{3,80})$/u;
-// "Platí pouze pro studenty", "o víkendech": a restriction that the card does not
-// repeat makes it another offer. New and existing customers are read elsewhere.
-const restriction =
-  /(?<!\p{L})(?:(?:pouze|jen|výhradně) (?:pro|při|ve?|se?|o|na) (?!nov|stávající|\d+ (?!měs|rok|let|dn|týd)|prvn|(?:rámci |balíčku |balíčkem )*o2 spolu|dph)|o víkendech|ve všední|pokud |při splnění|za předpokladu|podmínkou)[^.;!?]*/u;
 const included = /^(?:zahrnut|součást|doplněk k|doplňte)/u;
-const stems = (text) =>
-  text
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter((w) => w.length > 2 || /\d/u.test(w))
-    .map((w) => (/\d/u.test(w) ? w : w.slice(0, 6)));
-function mentioned(ctx, sources, wanted, form) {
-  const cardId = sources[0]?.offer.cardId;
-  if (!cardId) return null;
-  const row = (ctx.proofs.byCard.get(cardId) ?? []).find((r) => {
-    if (ctx.masked(r.value) || r.value.length > 160 || ctx.visibility(r) !== "eligible")
-      return false;
-    const text = fold(r.value);
-    const words = new Set(stems(text));
-    return form.test(text) && stems(wanted).every((w) => words.has(w));
-  });
-  return row
-    ? ctx.evidence(row.occurrenceId.split(":")[0], row, { field: "value", excerpt: row.value })
-    : null;
-}
-
 // One price in the card and one offer in the declaration leave nothing to
 // choose from. A billing interval stated by one side only then decides nothing
 // about the amount: it stays UNKNOWN in its own result.
@@ -1129,11 +1120,19 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   );
   const html = sources.map((s) => htmlRecord(ctx, s, oldPrices, shared, boxed));
   const structured = [];
+  const { cardId } = sources[0]?.offer ?? {};
+  const boxes = new Set(sources.filter((s) => s.offer.cardId === cardId).map((s) => s.offer.boxId));
+  const own = [product.fields.name?.[0]?.value, ...sources.map((s) => s.offer.name)]
+    .filter((n) => typeof n === "string")
+    .join(" ");
+  const cardConditions = conditionsOfCard(ctx, cardId, own).filter(
+    (c) => !c.boxId || boxes.has(c.boxId),
+  );
   for (const [first, ...copies] of repeated(offers, byId, (o) => [
     o.ownership?.state,
     o.ownership?.subjects,
   ])) {
-    const record = structuredRecord(ctx, first, byId);
+    const record = structuredRecord(ctx, first, byId, product);
     record.unit =
       record.quantity ??
       unitOf(
@@ -1142,16 +1141,40 @@ export function compareOffers(ctx, product, offers, sources, byId) {
           .map((t) => t.value),
         product.fields.name?.[0]?.value,
       );
-    for (const [wanted, form] of [
-      [record.addOn, included],
-      [record.restriction, restriction],
-    ]) {
-      if (!wanted) continue;
-      const proof = mentioned(ctx, sources, wanted, form);
+    if (record.addOn) {
+      const proof = mentioned(ctx, cardId, record.addOn, (text) => included.test(text));
       if (proof) {
         record.ids.push(proof);
         record.extra = false;
       } else if (record.eligibility === "eligible") record.eligibility = "unknown";
+    }
+    // Every condition needs its counterpart on the card, not only the first one.
+    record.restriction = null;
+    for (const wanted of record.conditions) {
+      const proof = onCard(ctx, cardId, wanted, own);
+      if (proof) {
+        record.ids.push(proof);
+        continue;
+      }
+      record.restriction ??= wanted;
+    }
+    if (record.restriction) {
+      record.restricted = record.eligibility === "eligible";
+      if (record.eligibility === "eligible") record.eligibility = "unknown";
+    } else if (record.conditions.length) record.extra = false;
+    // The other way round: the card has a condition that the declaration does not state.
+    const [texts, labels] = [record.texts, record.names].map((l) => l.map((t) => t.value));
+    const alone = cardConditions.find((c) => !states(texts, labels, c.text, own));
+    if (alone && record.eligibility === "eligible") {
+      record.cardCondition = alone.text;
+      record.restricted = true;
+      record.eligibility = "unknown";
+      record.ids.push(
+        ctx.evidence(alone.row.occurrenceId.split(":")[0], alone.row, {
+          field: "value",
+          excerpt: alone.row.value,
+        }),
+      );
     }
     // The same declaration twice is one declaration with more evidence.
     if (copies.length) {
@@ -1194,7 +1217,25 @@ export function compareOffers(ctx, product, offers, sources, byId) {
   const fits = (r) => shown.some((unit) => sameUnit(unit, r.unit));
   const valid = structured.filter((r) => !inactive.has(r));
   const elsewhere = new Set(valid.some(fits) ? valid.filter((r) => !fits(r)) : []);
-  const active = valid.filter((r) => !elsewhere.has(r));
+  // "Aktivační poplatek" beside a monthly price is another payment of the offer.
+  const once = (r) => paidOnce.test(r.names.map((n) => fold(n.value)).join(" "));
+  if (shown.length && prices.every((h) => ctx.observed?.get(h.id)?.role !== "one-time"))
+    if (valid.some((r) => !elsewhere.has(r) && !once(r)))
+      for (const r of valid) if (once(r)) elsewhere.add(r);
+  // An offer "pouze pro studenty" is no candidate for a card that does not say so,
+  // when the same terms are declared without any restriction.
+  const free = valid.filter(
+    (r) => !elsewhere.has(r) && !r.restricted && (!r.restriction || r.eligibility === "eligible"),
+  );
+  const restricted = new Set(
+    valid.filter((r) => r.restricted && !elsewhere.has(r) && free.some((f) => sameTerms(r, f))),
+  );
+  const active = valid.filter((r) => !elsewhere.has(r) && !restricted.has(r));
+  // A card that says only "bez DPH" cannot be compared with a silent declaration.
+  for (const h of prices)
+    if (h.taxOnly && h.eligibility === "eligible")
+      if (active.some((r) => taxOf(...r.names.map((n) => n.value)) !== h.taxOnly))
+        h.eligibility = "unknown";
   // A group is read from places that are filled once. A whole block repeated on
   // the page fills them evenly, a single repeated member may be meant otherwise.
   const even = new Set(structured.map((r) => (r.context.duplicates?.length ?? 0) + 1)).size < 2;
@@ -1274,18 +1315,24 @@ export function compareOffers(ctx, product, offers, sources, byId) {
           ? ["UNKNOWN", "INACTIVE_OFFER", "Platnost této nabídky nezahrnuje okamžik snímku."]
           : elsewhere.has(sd)
             ? ["UNKNOWN", "DIFFERENT_SUBJECT", bars.DIFFERENT_SUBJECT]
-            : verdict(
-                ctx,
-                key,
-                h,
-                sd,
-                actual,
-                paired,
-                complete,
-                (linked && (pairs.phase || pairs.timed?.has(sd))) || rates.has(sd),
-                linked && (pairs.phase || pairs.timed?.has(sd)),
-                [matched, h && sd ? lookupAll(key, h) : []],
-              );
+            : restricted.has(sd)
+              ? [
+                  "UNKNOWN",
+                  "UNCERTAIN_OFFER",
+                  sd.cardCondition ? onlyCard(sd.cardCondition) : limitedTo(sd.restriction),
+                ]
+              : verdict(
+                  ctx,
+                  key,
+                  h,
+                  sd,
+                  actual,
+                  paired,
+                  complete,
+                  (linked && (pairs.phase || pairs.timed?.has(sd))) || rates.has(sd),
+                  linked && (pairs.phase || pairs.timed?.has(sd)),
+                  [matched, h && sd ? lookupAll(key, h) : []],
+                );
     const time = sd && timingOf(ctx, sd.id);
     ctx.result({
       ruleId: "OFFER." + key.toUpperCase(),

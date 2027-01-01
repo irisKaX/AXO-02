@@ -1,0 +1,32 @@
+{
+ "interfaceVersion": "1.0",
+ "example": true,
+ "sequence": 0,
+ "requestId": 2,
+ "status": "unavailable",
+ "display": "none",
+ "reason": {
+  "code": "TAB_CLOSED",
+  "message": "Zdrojová karta je zavřená."
+ },
+ "can": {
+  "refresh": false,
+  "reopenFromIcon": false
+ },
+ "freshness": {
+  "state": "not-applicable",
+  "reason": null,
+  "areas": [],
+  "checkedAt": null,
+  "since": null
+ },
+ "source": {
+  "tabId": 1,
+  "url": "https://www.o2.cz/osobni/ukazka",
+  "title": "Tarify Alfa",
+  "collectedAt": "2027-01-15T09:00:00.000Z"
+ },
+ "identity": null,
+ "versions": null,
+ "data": null
+}

@@ -1,0 +1,24 @@
+{
+ "interfaceVersion": "1.0",
+ "example": true,
+ "sequence": 0,
+ "requestId": 1,
+ "status": "loading",
+ "display": "none",
+ "reason": null,
+ "can": {
+  "refresh": false,
+  "reopenFromIcon": false
+ },
+ "freshness": {
+  "state": "not-applicable",
+  "reason": null,
+  "areas": [],
+  "checkedAt": null,
+  "since": null
+ },
+ "source": null,
+ "identity": null,
+ "versions": null,
+ "data": null
+}

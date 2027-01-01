@@ -3,10 +3,12 @@ import { period } from "./periods.js";
 import { conflict } from "./comparison.js";
 import { answerOf, isHeading, within } from "./answers.js";
 import { assess, outside, ownTime } from "./applicability.js";
-import { parseDate } from "./dates.js";
-import { calendarIn, statedValidity } from "./stated-validity.js";
+import { parseDate, readClock } from "./dates.js";
+import { calendarIn, statedValidity, undated } from "./stated-validity.js";
 import { timingText } from "./validity.js";
 import { clean, decimal, nameKey } from "./values.js";
+import { conditionIn, conditionsOfCard, restrictionIn, unreadIn } from "./restrictions.js";
+import { conditionsIn, onCard as repeated, states } from "./same-condition.js";
 import { incomparable, taxOf, unitOf, withoutGift } from "./terms.js";
 
 // What a customer sees. The price of a card is an observation of its own: it is
@@ -146,7 +148,8 @@ function claimsIn(text) {
     }));
 }
 const edges = (claims) => {
-  const own = claims.filter((c) => ownTime.has(c.about));
+  // "Od 1. 2. už cena neplatí" begins nothing.
+  const own = claims.filter((c) => ownTime.has(c.about) && c.problem !== "UNSUPPORTED_CONDITION");
   const start = own.map((c) => c.intervals[0].start).find(Boolean);
   const end = own.map((c) => c.intervals.at(-1).end).find(Boolean);
   const read = (l) => (l.problem || l.partial || !l.normalized ? "unknown" : l.normalized);
@@ -158,19 +161,12 @@ function datesIn(text) {
   const own = claimsIn(text).filter((c) => ownTime.has(c.about));
   return own.length ? timed(own) : null;
 }
-function undated(value) {
-  const { text, found } = calendarIn(value);
-  let rest = text;
-  for (const f of found.toReversed())
-    if (f.start || f.end) rest = rest.slice(0, f.index) + " " + rest.slice(f.index + f.length);
-  return found.length ? rest : String(value ?? "");
-}
 
 // future, past, current or uncertain at the time of the snapshot in Prague.
 function timeOf(ctx, limits) {
   if (!limits) return { phase: "current", reason: "ACTIVE" };
   if (limits.state) return { phase: limits.state, reason: limits.reason };
-  const { state, reason } = assess(parseDate(ctx.raw.time), limits.claims);
+  const { state, reason } = assess(readClock(ctx.raw.time), limits.claims);
   const phase = state === "inactive" ? (reason === "NOT_STARTED" ? "future" : "past") : state;
   return { phase, reason };
 }
@@ -795,6 +791,51 @@ function introduced(ctx, row) {
   return null;
 }
 
+// "Pouze pro studenty:" restricts the prices below it in the same way.
+function restrictionAbove(ctx, row) {
+  const place = answerOf(ctx, row);
+  for (let i = (place?.at ?? 0) - 1; i >= 0; i--) {
+    const { text } = place.lines[i];
+    if (/:$/u.test(text) && !priced(text)) return conditionIn(undated(text));
+    if (/\?$/u.test(text)) return null;
+  }
+  return null;
+}
+
+// "Fjord – 611 Kč měsíčně. Platí jen s kódem.": the sentences next to an amount in
+// its paragraph are about it. A paragraph of its own above or below a list without
+// a blank of other prices is about the whole list.
+function around(ctx, row) {
+  const place = answerOf(ctx, row);
+  if (!place) return [];
+  const { lines, at } = place;
+  const inTable = (l) => row.table && within(ctx, l.nodeId, row.table.tableId);
+  const same = (l) => l.nodeId === lines[at].nodeId;
+  const apart = new Set(lines.filter((l) => priced(l.text)).map((l) => l.nodeId));
+  const found = [];
+  for (const step of [-1, 1]) {
+    let own = true, // still in the paragraph of the amount
+      list = true; // still among the prices of one list
+    for (let i = at + step; i >= 0 && i < lines.length; i += step) {
+      const line = lines[i];
+      own &&= same(line);
+      if (priced(line.text) || inTable(line)) {
+        own = false;
+        if (!list) break;
+        continue;
+      }
+      if (/\?$/u.test(line.text) || (step > 0 && !own && isHeading(ctx, line))) break;
+      // It stands in the paragraph of another price.
+      if (!own && apart.has(line.nodeId) && !same(line)) continue;
+      if (!own) list = false;
+      found.push(line.text);
+      // A heading begins the part of the answer that the list stands in.
+      if (isHeading(ctx, line) && !own) break;
+    }
+  }
+  return found;
+}
+
 const present = /(?:^|[^\p{L}])(?:stávající|současn\p{L}+|aktuáln\p{L}+|nyní|dnes|teď)(?!\p{L})/iu;
 const bygone = /(?:^|[^\p{L}])(?:původní|minul\p{L}+|předchozí|dřívější|dříve)(?!\p{L})/iu;
 
@@ -889,7 +930,7 @@ function surrounding(ctx, row) {
         if (c.problem ? !has("start") : c.intervals.length === 1) {
           const [x] = c.intervals;
           const missing = ["start", "end"].every((side) => !x[side] || !has(side));
-          const fits = assess(parseDate(ctx.raw.time), [...own, c]);
+          const fits = assess(readClock(ctx.raw.time), [...own, c]);
           if (c.problem || (missing && fits.reason !== "CONFLICTING_VALIDITY")) own.push(c);
         }
       }
@@ -1008,6 +1049,13 @@ function statedTerms(ctx, row, place, words = wording(ctx, row, row.table?.cellI
     role: once.test(text) ? "one-time" : "current",
     period: column ? { state: "present", normalized: column } : own,
     from: lowest.test(clean(words.before)),
+    restriction:
+      restrictionIn(line) ??
+      // The words behind the amount belong to it, whatever they are about.
+      unreadIn(undated(words.after), "", true) ??
+      restrictionAbove(ctx, row),
+    beside: around(ctx, row),
+    line,
   };
 }
 
@@ -1129,7 +1177,7 @@ function statements(ctx) {
 const timingOfAnswer = (ctx, s) => ({
   state: { future: "inactive", past: "inactive" }[s.phase] ?? s.phase,
   reason: s.reason ?? (s.phase === "past" ? "EXPIRED" : "ACTIVE"),
-  at: parseDate(ctx.raw.time)?.normalized ?? null,
+  at: readClock(ctx.raw.time)?.normalized ?? null,
   timeZone: "Europe/Prague",
   limits: s.limits.claims.map((c) => ({
     about: c.about,
@@ -1317,6 +1365,15 @@ export function comparePrices(ctx, cards) {
     if (report.visiblePrices) summarize(ctx);
   }
 }
+const explainUnmet = (found) =>
+  found
+    ? {
+        explanation:
+          found.by === "card"
+            ? `Karta uvádí cenu jen za podmínky („${found.wanted.trim().slice(0, 80)}“), odpověď ji neuvádí.`
+            : `Odpověď uvádí cenu jen za podmínky („${found.wanted.trim().slice(0, 80)}“), karta ji neuvádí.`,
+      }
+    : {};
 function compareAll(ctx, cards) {
   const { report } = ctx;
   if (!report.visiblePrices?.length) return;
@@ -1386,6 +1443,26 @@ function compareAll(ctx, cards) {
     const stated = faq.filter(
       (s) => keys.has(nameKey(s.name)) && (s.mode === "standalone" ? null : s.mode) === wanted,
     );
+    // A condition counts on whichever side it stands, until the other side repeats it.
+    const own = [...keys, item.product.name].filter(Boolean).join(" ");
+    const { cardId, boxId = null } = item.product;
+    const onCard = conditionsOfCard(ctx, cardId, own).filter(
+      (c) => !c.boxId || !boxId || c.boxId === boxId,
+    );
+    const unmet = (s) => {
+      const beside = s.beside.filter((t) => !changeIn(t) && conditionIn(undated(t), own));
+      // The whole sentence of the amount, not only the part where its condition begins.
+      const line = conditionsIn(undated(s.line).replace(" # ", " "), own);
+      const rest = s.restriction && !line.some((t) => clean(t).includes(clean(s.restriction)));
+      const wanted = [...line, ...(rest ? [s.restriction] : []), ...beside].find(
+        (t) => !repeated(ctx, cardId, t, own),
+      );
+      if (wanted) return { wanted, by: "answer" };
+      const card = onCard.find(
+        (c) => !states([s.line.replace(" # ", " "), ...s.beside], [], c.text, own),
+      );
+      return card ? { wanted: card.text, by: "card" } : null;
+    };
     // A price whose stated day has come outweighs a line without any date.
     const barred = new Map(
       stated.map((s) => [
@@ -1393,7 +1470,7 @@ function compareAll(ctx, cards) {
         incomparable(
           { ...item, tax: item.variant.tax ?? "included" },
           { ...s, tax: s.tax ?? "included" },
-        ),
+        ) ?? (unmet(s) ? "DIFFERENT_QUALIFICATION" : null),
       ]),
     );
     const now = stated.filter((s) => !barred.get(s));
@@ -1417,6 +1494,7 @@ function compareAll(ctx, cards) {
         reasonCode,
         ...statedValue(s),
         ...(status === "FAIL" ? gap(item, decimal(s.row.amount), s.row.currency) : {}),
+        ...(reasonCode === "DIFFERENT_QUALIFICATION" ? explainUnmet(unmet(s)) : {}),
         ...(reasonCode === "UNCERTAIN_VALIDITY" && timingText(s.reason)
           ? { explanation: timingText(s.reason) }
           : {}),

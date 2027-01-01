@@ -7,14 +7,20 @@
     "build": "node build.mjs",
     "test": "node --test tests/*.mjs && npm run check:collector",
     "check:collector": "python tests/check.py",
-    "check:analyzer": "npm test && node --test tests/reference/selftest.mjs tests/reference/regression.mjs tests/reference/joint.mjs tests/reference/hbo.mjs tests/visible/regression.mjs && node tests/reference/check.mjs && npm run check:issue13 && npm run check:issue14 && npm run check:issue15",
+    "check:analyzer": "npm test && node --test tests/reference/selftest.mjs tests/reference/regression.mjs tests/reference/joint.mjs tests/reference/hbo.mjs tests/visible/regression.mjs && node tests/reference/check.mjs && npm run check:issue13 && npm run check:issue14 && npm run check:issue15 && npm run check:issue17",
     "check:issue13": "node acceptance.mjs && node --test tests/issue13/privacy.mjs tests/issue13/prices.mjs tests/issue13/visibility.mjs tests/issue13/terms.mjs tests/issue13/counters.mjs tests/issue13/contract.mjs tests/issue13/evaluator.mjs tests/issue13/oneplay.mjs",
     "check:issue14": "node --test tests/issue14/validity.mjs tests/issue14/coverage.mjs",
     "check:issue15": "node --test tests/issue15/new.mjs && node tests/issue15/replay.mjs --list",
+    "check:issue17": "node --test tests/issue17/fresh.mjs tests/issue17/review19.mjs tests/issue17/review23.mjs tests/issue17/review25.mjs",
+    "build:core": "node build-core.mjs",
+    "package:core": "python tests/package-core.py",
+    "check:interface": "node --test tests/inspector/contract.mjs tests/inspector/session.mjs",
+    "check:core": "node build-core.mjs --check && npm run check:interface && npm run package:core && node tests/native/core.mjs --from extension-core && node tests/native/core.mjs --from AXO-1.2.4-test.1.zip",
     "check:final": "node final.mjs",
     "check:package": "python tests/package.py && python tests/check.py --zip && node tests/native/run.mjs"
   },
   "devDependencies": {
+    "ajv": "^8.21.0",
     "esbuild": "0.28.2",
     "postcss-value-parser": "4.2.0"
   }

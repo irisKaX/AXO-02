@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <title>AXO – technický výstup jádra</title>
+  </head>
+  <body>
+    <h1>AXO – technický výstup jádra</h1>
+    <p>Není to nové uživatelské rozhraní. Slouží jen k ověření, že jádro v Chromu funguje.</p>
+    <p role="status" id="status"></p>
+    <p id="freshness"></p>
+    <button id="refresh" type="button">Obnovit</button>
+    <button id="check" type="button">Ověřit aktuálnost</button>
+    <pre id="about"></pre>
+    <label>Oblast <select id="section"></select></label>
+    <label>Stav nálezu <select id="filter"></select></label>
+    <div id="result"></div>
+    <script type="module" src="ui.js"></script>
+  </body>
+</html>

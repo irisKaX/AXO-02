@@ -122,7 +122,11 @@ function completeDuration(tokens, end) {
   return /^(?:zdarma|samostatně|pro|při|platí|odměna|včetně)$/u.test(next);
 }
 
+// "Zákazníci do 26 let": the age of a person is no time of a price.
+const age =
+  /(?<!\p{L})(?:zákazn|klient|osob|dět|lid|student|senior|mlad|věk|uživatel)\p{L}* (?:do|od|nad|pod) \d{1,2} let(?!\p{L})/gu;
 export function period(text) {
+  text = text?.replace(age, " ");
   // A tax note after the interval says nothing about time.
   text = text?.replace(/ (?:cena )?(?:je )?(?:bez|s|vč\.?|včetně) dph(?!\p{L})/gu, "");
   if (!/(?:prvn|měsíc|měsíč|týd|rok|roc|roč|den|dn[íůey]|\blet\b)/u.test(text)) return null;

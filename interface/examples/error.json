@@ -1,0 +1,27 @@
+{
+ "interfaceVersion": "1.0",
+ "example": true,
+ "sequence": 0,
+ "requestId": 1,
+ "status": "error",
+ "display": "none",
+ "reason": {
+  "code": "COLLECTION_FAILED",
+  "message": "Sběr dat ze stránky selhal."
+ },
+ "can": {
+  "refresh": true,
+  "reopenFromIcon": false
+ },
+ "freshness": {
+  "state": "not-applicable",
+  "reason": null,
+  "areas": [],
+  "checkedAt": null,
+  "since": null
+ },
+ "source": null,
+ "identity": null,
+ "versions": null,
+ "data": null
+}
