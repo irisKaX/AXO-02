@@ -13,13 +13,15 @@ const remember = (date) => {
   return date;
 };
 export const parseDate = (value) => remember(read(value));
+/** The time of the snapshot itself. It limits nothing, so it is not one of the dates. */
+export const readClock = (value) => read(value);
 /** The first moment after `time` at which some date begins or ends, or null. */
 export function nextMoment(time) {
   const now = Date.parse(time);
   if (!Number.isFinite(now)) return null;
   const all = [...(known?.values() ?? [])].flatMap(({ day, ms }) =>
-    // The time of the snapshot is one of them and limits nothing.
-    day ? [midnight(ms), midnight(ms + 864e5)] : ms === now ? [] : [ms, ms + 1],
+    // An end that falls on the moment of the snapshot still has to end.
+    day ? [midnight(ms), midnight(ms + 864e5)] : [ms, ms + 1],
   );
   const next = Math.min(...all.filter((ms) => ms > now));
   return Number.isFinite(next) ? new Date(next).toISOString() : null;

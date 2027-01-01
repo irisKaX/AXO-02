@@ -65,9 +65,28 @@ pair("one condition more, in front", ISIC, `${DIRECT} ${ISIC}`, false);
 pair("one condition more, behind", ISIC, `${ISIC} ${DIRECT}`, false);
 pair("one side only", ISIC, "", false);
 
-for (const t of [ISIC, DIRECT, people("do 26 let"), people("od 26 let"), code("PRAMENJARO"), code("AB"), `${ISIC} ${DIRECT}`, "Cena platí jen při útratě nad 1 500 Kč.", "Cena platí jen při roční platbě.", "Tato cena neplatí pro studenty.", "Pouze pro studenty nebo seniory."])
+for (const t of [ISIC, DIRECT, people("do 26 let"), people("od 26 let"), code("PRAMENJARO"), code("AB"), `${ISIC} ${DIRECT}`, "Cena platí jen při roční platbě.", "Tato cena neplatí pro studenty.", "Pouze pro studenty nebo seniory."])
   pair("the same: " + t, t, t, true);
 pair("the same, other grammar", "Pouze pro studenty.", "Cena platí pouze pro studenty.", true);
 pair("the same, other case", "Nabídka jen pro držitele průkazu ISIC.", "Cena je určena pouze držitelům průkazu ISIC.", true);
 pair("the same, other order of sentences", `${ISIC} ${DIRECT}`, `${DIRECT} ${ISIC}`, true);
 pair("no condition beside", "Neomezené volání a SMS.", "", true);
+
+// The card shows "nad 1 500 Kč" as an amount of its own, so the price stays unverified.
+pair("limit: an amount inside a condition of the card", "Cena platí jen při útratě nad 1 500 Kč.", "Cena platí jen při útratě nad 1 500 Kč.", false);
+
+test("an end at the very moment of the snapshot still has to end", async () => {
+  const at = "2027-06-02T16:15:00.000Z";
+  const shot = async (end) =>
+    analyze(await snapshot(body(""), ld(NAME, offer("měsíčně", P, { validThrough: end })), "desktop"), at);
+  for (const [end, next] of [
+    [at, "2027-06-02T16:15:00.001Z"],
+    ["2027-06-02T18:15:00+02:00", "2027-06-02T16:15:00.001Z"],
+    ["2027-06-02T16:15:01Z", "2027-06-02T16:15:01.000Z"],
+  ]) {
+    const report = await shot(end);
+    assert.equal(report.scope.nextMoment, next, end);
+    assert.equal(said(report, P, "structured").verdicts[0][0], "PASS");
+  }
+  assert.equal((await shot(undefined)).scope.nextMoment, null);
+});

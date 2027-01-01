@@ -1,4 +1,4 @@
-import { parseDate, parseCzechDate, compareTime } from "./dates.js";
+import { parseDate, parseCzechDate, compareTime, readClock } from "./dates.js";
 import { details } from "./details.js";
 import { clean, nameKey, propertyKey, quantities, typedValue, channelReadings } from "./values.js";
 
@@ -366,7 +366,7 @@ export function tableCards(ctx, names) {
     card.savingsTable = group?.savings;
     if (group?.dates.size) {
       const start = [...group.dates][0];
-      const relation = compareTime(parseDate(ctx.raw.time), parseDate(start));
+      const relation = compareTime(readClock(ctx.raw.time), parseDate(start));
       if (group.dates.size !== 1 || relation === null || relation < 0) {
         card.eligibility = "unknown";
         card.blockedBy =

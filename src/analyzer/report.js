@@ -1,7 +1,7 @@
 import { references } from "./references.js";
 import { visibility } from "./visibility.js";
 
-export const ANALYZER_VERSION = "1.4.3";
+export const ANALYZER_VERSION = "1.4.4";
 
 // The only entry boundary for Collector transport data. Everything here is local
 // to one invocation. No DOM, clock, extension APIs or serialized global state.

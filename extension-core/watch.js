@@ -484,7 +484,7 @@
 
   // src/inspector/watch.js
   (() => {
-    const KEY = "__axoWatch1";
+    const KEY = "__axoWatch2";
     const world = globalThis;
     const hash = (text, seed = 5381) => {
       let h = seed;
@@ -671,12 +671,12 @@
         cost = last - begin;
         for (const entry of [...ports]) tell(entry, now);
       }
-      function tell(entry, now) {
+      function tell(entry, now, id) {
         const { base } = entry;
         entry.doubted = false;
-        if (!base) return send(entry, { type: "lost" });
+        if (!base) return send(entry, { type: "lost", id });
         const areas = Object.keys(now).filter((k) => now[k] !== base[k]);
-        send(entry, areas.length ? { type: "changed", areas } : { type: "same" });
+        send(entry, areas.length ? { type: "changed", areas, id } : { type: "same", id, cost });
         if (areas.length) ports.delete(entry);
       }
       chrome.runtime.onConnect.addListener((port) => {
@@ -691,9 +691,9 @@
           const begin = performance.now();
           observe();
           const now = look();
-          last = performance.now();
-          cost = last - begin;
-          tell(entry, now);
+          cost = performance.now() - begin;
+          if (message?.type !== "poll") last = performance.now();
+          tell(entry, now, message?.id);
         });
       });
       for (const event of ["popstate", "hashchange", "resize"])

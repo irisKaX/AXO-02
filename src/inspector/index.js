@@ -42,7 +42,7 @@ const within = (promise, ms) => {
 export function createInspector({
   tabId = tabFromAddress(),
   chrome = globalThis.chrome,
-  limits: { collectMs = 30000, answerMs = 2000 } = {},
+  limits: { collectMs = 30000, answerMs = 2000, pollMs = 1000 } = {},
 } = {}) {
   const listeners = new Set();
   let run = 0,
@@ -50,7 +50,18 @@ export function createInspector({
     stopped = false,
     port = null,
     waiting = 0,
+    beat = 0,
+    question = 0,
     alarm = 0;
+  // Those who wait for the answer to a question: [its number, what to call].
+  let asking = [],
+    heard = 0;
+  function answered(id = question) {
+    heard = Math.max(heard, id);
+    const ready = asking.filter(([n]) => n <= id);
+    asking = asking.filter(([n]) => n > id);
+    for (const [, done] of ready) done();
+  }
   // Everything that belongs to the shown result. Never mixed with the next one.
   let held = null;
   let state = makeState({ status: "idle" });
@@ -116,6 +127,8 @@ export function createInspector({
   function close() {
     clearTimeout(waiting);
     clearTimeout(alarm);
+    clearTimeout(beat);
+    answered();
     const old = port;
     port = null;
     try {
@@ -132,8 +145,16 @@ export function createInspector({
     own.onMessage.addListener((message) => {
       if (own !== port || mine !== run) return;
       clearTimeout(waiting);
-      if (message.type === "same") confirm();
-      else if (message.type === "maybe") {
+      if (message.type === "same") {
+        confirm();
+        // A rule added to a style sheet by a script shows another price and leaves no
+        // trace in the document. Only looking again finds it.
+        clearTimeout(beat);
+        beat = setTimeout(
+          () => ask({ type: "poll" }),
+          Math.min(Math.max(pollMs, (message.cost ?? 0) * 25), 10000),
+        );
+      } else if (message.type === "maybe") {
         // Something changed a moment ago. Nobody knows yet whether it matters.
         doubt("CHECKING");
         clearTimeout(waiting);
@@ -150,6 +171,7 @@ export function createInspector({
           areas,
         );
       }
+      if (message.id) answered(message.id);
     });
     own.onDisconnect.addListener(() => {
       void chrome.runtime.lastError;
@@ -162,13 +184,20 @@ export function createInspector({
   function ask(message) {
     if (!port) return;
     clearTimeout(waiting);
-    waiting = setTimeout(() => doubt("SOURCE_NOT_RESPONDING"), answerMs);
-    try {
-      port.postMessage(message);
-    } catch {
+    clearTimeout(beat);
+    const silent = () => {
       doubt("SOURCE_NOT_RESPONDING");
+      answered();
+    };
+    waiting = setTimeout(silent, answerMs);
+    try {
+      port.postMessage({ ...message, id: ++question });
+    } catch {
+      silent();
     }
   }
+  const answer = () =>
+    new Promise((done) => (heard >= question ? done() : asking.push([question, done])));
   // The connection ends when the document does. Ask Chrome what is there now.
   async function lost(mine, disconnected = false) {
     clearTimeout(waiting);
@@ -285,16 +314,24 @@ export function createInspector({
     }
   }
 
-  async function checkFreshness() {
+  function look() {
     if (stopped || !held || overdue()) return;
     if (port) ask({ type: "check" });
-    else await lost(run);
+    else return lost(run);
+  }
+  /** Ends when the source page has answered, or when it is known that it will not. The
+   * state it returns, and has published, is the result of this check. */
+  async function checkFreshness() {
+    await look();
+    if (port && held && held.status !== "stale") await answer();
+    if (held && state.freshness.checkedAt !== held.freshness.checkedAt) publish(held);
+    return state;
   }
 
   // What Chrome says about the tab without any further permission.
   const removed = (id) => id === tabId && gone("TAB_CLOSED");
   const replaced = (_, id) => id === tabId && gone("TAB_CLOSED");
-  const updated = (id) => id === tabId && checkFreshness();
+  const updated = (id) => id === tabId && look();
   const revoked = async () => {
     const mine = run;
     if (!held || (await sameDocument()) !== null || mine !== run) return;
@@ -302,7 +339,14 @@ export function createInspector({
     close();
     doubt("PERMISSION_LOST");
   };
-  const seen = () => globalThis.document?.visibilityState === "visible" && checkFreshness();
+  // Timers of a panel in the background sleep. What it shows on return is an old
+  // confirmation until the page answers.
+  const seen = () => {
+    if (globalThis.document?.visibilityState !== "visible") return;
+    const { checkedAt, state: known } = held?.freshness ?? {};
+    if (known === "current" && Date.now() - Date.parse(checkedAt) > 3 * pollMs) doubt("CHECKING");
+    look();
+  };
   // The icon was clicked again on the source page, which renews the access.
   const asked = (message, sender) => {
     if (sender?.id === chrome.runtime.id && message?.type === "axo-open" && message.tabId === tabId)

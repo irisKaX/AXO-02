@@ -3,7 +3,7 @@ import { period } from "./periods.js";
 import { conflict } from "./comparison.js";
 import { answerOf, isHeading, within } from "./answers.js";
 import { assess, outside, ownTime } from "./applicability.js";
-import { parseDate } from "./dates.js";
+import { parseDate, readClock } from "./dates.js";
 import { calendarIn, statedValidity, undated } from "./stated-validity.js";
 import { timingText } from "./validity.js";
 import { clean, decimal, nameKey } from "./values.js";
@@ -166,7 +166,7 @@ function datesIn(text) {
 function timeOf(ctx, limits) {
   if (!limits) return { phase: "current", reason: "ACTIVE" };
   if (limits.state) return { phase: limits.state, reason: limits.reason };
-  const { state, reason } = assess(parseDate(ctx.raw.time), limits.claims);
+  const { state, reason } = assess(readClock(ctx.raw.time), limits.claims);
   const phase = state === "inactive" ? (reason === "NOT_STARTED" ? "future" : "past") : state;
   return { phase, reason };
 }
@@ -930,7 +930,7 @@ function surrounding(ctx, row) {
         if (c.problem ? !has("start") : c.intervals.length === 1) {
           const [x] = c.intervals;
           const missing = ["start", "end"].every((side) => !x[side] || !has(side));
-          const fits = assess(parseDate(ctx.raw.time), [...own, c]);
+          const fits = assess(readClock(ctx.raw.time), [...own, c]);
           if (c.problem || (missing && fits.reason !== "CONFLICTING_VALIDITY")) own.push(c);
         }
       }
@@ -1177,7 +1177,7 @@ function statements(ctx) {
 const timingOfAnswer = (ctx, s) => ({
   state: { future: "inactive", past: "inactive" }[s.phase] ?? s.phase,
   reason: s.reason ?? (s.phase === "past" ? "EXPIRED" : "ACTIVE"),
-  at: parseDate(ctx.raw.time)?.normalized ?? null,
+  at: readClock(ctx.raw.time)?.normalized ?? null,
   timeZone: "Europe/Prague",
   limits: s.limits.claims.map((c) => ({
     about: c.about,
