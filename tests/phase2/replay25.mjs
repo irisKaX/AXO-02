@@ -54,7 +54,19 @@ writeFileSync(join(seed, "assess.mjs"), "import {amount,final,trace,verdict} fro
 const H = join(D, "history");
 mkdirSync(H);
 for (const [name, to] of [["old", "old"], ["a", "a"], ["b", "a"], ["next", "b"], ["rb", "rb"]]) symlinkSync(join(D, to), join(H, name));
-writeFileSync(join(prior, "prices.mjs"), swap(swap(swap(show(23, "prices.mjs"), "/ra/reviews/issue19/", "/rb/reviews/issue19/"), "'1.4.2'", `k === 'next' ? '${version}' : '1.4.3'`), "['old', 'a', 'b']", "['old', 'a', 'b', 'next']"));
+const collector = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
+// The reviewed script gives one snapshot to every Analyzer. It comes from the Collector of this package. The
+// former Analyzers do not know its number, its format has not changed, so for them alone it is renamed.
+let past23 = swap(show(23, "prices.mjs"), "/ra/reviews/issue19/", "/rb/reviews/issue19/");
+for (const [a, b] of [
+  ["'1.4.2'", `k === 'next' ? '${version}' : '1.4.3'`],
+  ["['old', 'a', 'b']", "['old', 'a', 'b', 'next']"],
+  ["  assert(\n    fs", "  assert(k === 'next' ||\n    fs"],
+  ["input.version, '1.1.7'", `input.version, '${collector}'`],
+  ["const s = JSON.parse(wire),", `const mine = k === 'next' ? wire : wire.replace('"version":"${collector}"', '"version":"1.1.7"'),\n              s = JSON.parse(mine),`],
+  ["JSON.stringify(s), wire", "JSON.stringify(s), mine"],
+]) past23 = swap(past23, a, b);
+writeFileSync(join(prior, "prices.mjs"), past23);
 // The icon opens the application, which waits for the button. The reviewed script then makes its own client.
 let panel = show(23, "panel.mjs");
 panel = swap(panel, "const { trigger, verifyPackage } = await import(seed + 'mv3.mjs');", `const verifyPackage = () => ({});

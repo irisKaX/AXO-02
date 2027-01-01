@@ -1,0 +1,1227 @@
+{
+ "from": "AXO-1.5.2-test.1.zip",
+ "sha256": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+ "analyzer": "1.4.7",
+ "reviews": {
+  "19": "382215cce5f5d4135c5e36e7158f53ffd65fad0e",
+  "23": "ff686d82603e224b81cbed5a5754b9ca4857d475",
+  "25": "d38b94cdedcf0bc8f1a0d798355465848cc2d169"
+ },
+ "exits": {
+  "history": 0,
+  "oneplay": 0,
+  "freshness": 0,
+  "headers": 0,
+  "prices25": 0,
+  "display": 0
+ },
+ "prices25": {
+  "all": 432,
+  "right": 432,
+  "falseMatch": 0,
+  "falseMismatch": 0,
+  "lost": 0,
+  "alarmMiss": 0
+ },
+ "oneplay": {
+  "all": 48,
+  "right": 48
+ },
+ "display": {
+  "browser": "159.0.8154.112",
+  "changes": [
+   {
+    "mode": "color",
+    "shown": [
+     "619 Kč / měsíc"
+    ],
+    "before": {
+     "status": "done",
+     "display": "current",
+     "reason": null,
+     "request": 18,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": true,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "swap": true,
+    "visible": [
+     "619 Kč / měsíc"
+    ],
+    "automatic": {
+     "status": "done",
+     "display": "current",
+     "reason": null,
+     "request": 18,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": true,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "manual": {
+     "status": "done",
+     "display": "current",
+     "reason": null,
+     "request": 18,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": true,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "fresh": {
+     "status": "done",
+     "display": "current",
+     "reason": null,
+     "request": 19,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": true,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "mode": "classes",
+    "shown": [
+     "619 Kč / měsíc"
+    ],
+    "before": {
+     "status": "done",
+     "display": "current",
+     "reason": null,
+     "request": 20,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": true,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "swap": true,
+    "visible": [
+     "641 Kč / měsíc"
+    ],
+    "automatic": {
+     "status": "stale",
+     "display": "outdated",
+     "reason": "CONTENT_CHANGED",
+     "request": 20,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": false,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "manual": {
+     "status": "stale",
+     "display": "outdated",
+     "reason": "CONTENT_CHANGED",
+     "request": 20,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": false,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "fresh": {
+     "status": "done",
+     "display": "current",
+     "reason": null,
+     "request": 21,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": true,
+     "prices": [
+      [
+       "641",
+       "mismatch",
+       [
+        [
+         "structured",
+         "FAIL",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "mode": "cssom",
+    "shown": [
+     "619 Kč / měsíc"
+    ],
+    "before": {
+     "status": "done",
+     "display": "current",
+     "reason": null,
+     "request": 22,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": true,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "swap": true,
+    "visible": [
+     "641 Kč / měsíc"
+    ],
+    "automatic": {
+     "status": "stale",
+     "display": "outdated",
+     "reason": "CONTENT_CHANGED",
+     "request": 22,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": false,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "manual": {
+     "status": "stale",
+     "display": "outdated",
+     "reason": "CONTENT_CHANGED",
+     "request": 22,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": false,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "fresh": {
+     "status": "done",
+     "display": "current",
+     "reason": null,
+     "request": 23,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": true,
+     "prices": [
+      [
+       "641",
+       "mismatch",
+       [
+        [
+         "structured",
+         "FAIL",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "mode": "replacedSheet",
+    "shown": [
+     "619 Kč / měsíc"
+    ],
+    "before": {
+     "status": "done",
+     "display": "current",
+     "reason": null,
+     "request": 24,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": true,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "swap": true,
+    "visible": [
+     "641 Kč / měsíc"
+    ],
+    "automatic": {
+     "status": "stale",
+     "display": "outdated",
+     "reason": "CONTENT_CHANGED",
+     "request": 24,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": false,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "manual": {
+     "status": "stale",
+     "display": "outdated",
+     "reason": "CONTENT_CHANGED",
+     "request": 24,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": false,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "fresh": {
+     "status": "done",
+     "display": "current",
+     "reason": null,
+     "request": 25,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": true,
+     "prices": [
+      [
+       "641",
+       "mismatch",
+       [
+        [
+         "structured",
+         "FAIL",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "mode": "cssom-return",
+    "shown": [
+     "619 Kč / měsíc"
+    ],
+    "before": {
+     "status": "done",
+     "display": "current",
+     "reason": null,
+     "request": 26,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": true,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "swap": true,
+    "visible": [
+     "641 Kč / měsíc"
+    ],
+    "automatic": {
+     "status": "stale",
+     "display": "outdated",
+     "reason": "CONTENT_CHANGED",
+     "request": 26,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": false,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "manual": {
+     "status": "stale",
+     "display": "outdated",
+     "reason": "CONTENT_CHANGED",
+     "request": 26,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": false,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "fresh": {
+     "status": "done",
+     "display": "current",
+     "reason": null,
+     "request": 27,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": true,
+     "prices": [
+      [
+       "641",
+       "mismatch",
+       [
+        [
+         "structured",
+         "FAIL",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "mode": "attribute",
+    "shown": [
+     "619 Kč / měsíc"
+    ],
+    "before": {
+     "status": "done",
+     "display": "current",
+     "reason": null,
+     "request": 28,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": true,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "swap": true,
+    "visible": [
+     "641 Kč / měsíc"
+    ],
+    "automatic": {
+     "status": "stale",
+     "display": "outdated",
+     "reason": "CONTENT_CHANGED",
+     "request": 28,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": false,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "manual": {
+     "status": "stale",
+     "display": "outdated",
+     "reason": "CONTENT_CHANGED",
+     "request": 28,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": false,
+     "prices": [
+      [
+       "619",
+       "match",
+       [
+        [
+         "structured",
+         "PASS",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    },
+    "fresh": {
+     "status": "done",
+     "display": "current",
+     "reason": null,
+     "request": 29,
+     "signal": "HEADERS_NOT_CHECKED",
+     "check": true,
+     "prices": [
+      [
+       "641",
+       "mismatch",
+       [
+        [
+         "structured",
+         "FAIL",
+         "619",
+         "r19"
+        ]
+       ]
+      ]
+     ]
+    }
+   }
+  ],
+  "conditions": [
+   {
+    "id": "open-below",
+    "q": 619,
+    "want": "PASS",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "match",
+      [
+       [
+        "structured",
+        "PASS",
+        "619",
+        "r17"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "open-below",
+    "q": 641,
+    "want": "FAIL",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "mismatch",
+      [
+       [
+        "structured",
+        "FAIL",
+        "641",
+        "r17"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "same-age-below",
+    "q": 619,
+    "want": "PASS",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "match",
+      [
+       [
+        "structured",
+        "PASS",
+        "619",
+        "r17"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "same-age-below",
+    "q": 641,
+    "want": "FAIL",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "mismatch",
+      [
+       [
+        "structured",
+        "FAIL",
+        "641",
+        "r17"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "age-order-below",
+    "q": 619,
+    "want": "NONE",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "unverified",
+      [
+       [
+        "structured",
+        "UNKNOWN",
+        "619",
+        "r17"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "age-order-below",
+    "q": 641,
+    "want": "NONE",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "unverified",
+      [
+       [
+        "structured",
+        "UNKNOWN",
+        "641",
+        "r17"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "age-order-split",
+    "q": 619,
+    "want": "NONE",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "unverified",
+      [
+       [
+        "structured",
+        "UNKNOWN",
+        "619",
+        "r17"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "age-order-split",
+    "q": 641,
+    "want": "NONE",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "unverified",
+      [
+       [
+        "structured",
+        "UNKNOWN",
+        "641",
+        "r17"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "other-code-folded",
+    "q": 619,
+    "want": "NONE",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "unverified",
+      [
+       [
+        "faq",
+        "UNKNOWN",
+        "619",
+        "r18"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "other-code-folded",
+    "q": 641,
+    "want": "NONE",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "unverified",
+      [
+       [
+        "faq",
+        "UNKNOWN",
+        "641",
+        "r18"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "short-code-label",
+    "q": 619,
+    "want": "NONE",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "unverified",
+      [
+       [
+        "structured",
+        "UNKNOWN",
+        "619",
+        "r17"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "short-code-label",
+    "q": 641,
+    "want": "NONE",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "unverified",
+      [
+       [
+        "structured",
+        "UNKNOWN",
+        "641",
+        "r17"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "different-second-on-claim-below",
+    "q": 619,
+    "want": "NONE",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "unverified",
+      [
+       [
+        "structured",
+        "UNKNOWN",
+        "619",
+        "r17"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "different-second-on-claim-below",
+    "q": 641,
+    "want": "NONE",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "unverified",
+      [
+       [
+        "structured",
+        "UNKNOWN",
+        "641",
+        "r17"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "joint-or-expanded",
+    "q": 619,
+    "want": "NONE",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "unverified",
+      [
+       [
+        "faq",
+        "UNKNOWN",
+        "619",
+        "r18"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "joint-or-expanded",
+    "q": 641,
+    "want": "NONE",
+    "display": "current",
+    "prices": [
+     [
+      "619",
+      "unverified",
+      [
+       [
+        "faq",
+        "UNKNOWN",
+        "641",
+        "r18"
+       ]
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "freshness": {
+  "noChange": {
+   "elapsed": 2,
+   "returned": [
+    1,
+    5,
+    "done",
+    "current",
+    null,
+    [
+     "619"
+    ]
+   ],
+   "sameCheck": false
+  },
+  "automatic": [
+   1,
+   6,
+   "stale",
+   "outdated",
+   "CONTENT_CHANGED",
+   [
+    "619"
+   ]
+  ],
+  "manual": {
+   "elapsed": 6.2999999998137355,
+   "returned": [
+    1,
+    6,
+    "stale",
+    "outdated",
+    "CONTENT_CHANGED",
+    [
+     "619"
+    ]
+   ],
+   "sameCheck": true
+  },
+  "later": [
+   1,
+   6,
+   "stale",
+   "outdated",
+   "CONTENT_CHANGED",
+   [
+    "619"
+   ]
+  ],
+  "refreshed": [
+   2,
+   10,
+   "done",
+   "current",
+   null,
+   [
+    "641"
+   ]
+  ]
+ },
+ "headers": {
+  "all": 14,
+  "right": 14,
+  "rows": [
+   {
+    "id": "open",
+    "want": "ALLOWED",
+    "result": "ALLOWED",
+    "color": "green"
+   },
+   {
+    "id": "past",
+    "want": "NOINDEX_IN_HEADER",
+    "result": "NOINDEX_IN_HEADER",
+    "color": "red"
+   },
+   {
+    "id": "later",
+    "want": "ALLOWED",
+    "result": "ALLOWED",
+    "color": "green"
+   },
+   {
+    "id": "meta-nonleap",
+    "want": "UNCLEAR_RULE",
+    "result": "UNCLEAR_RULE",
+    "color": "orange"
+   },
+   {
+    "id": "meta-april",
+    "want": "UNCLEAR_RULE",
+    "result": "UNCLEAR_RULE",
+    "color": "orange"
+   },
+   {
+    "id": "header-nonleap",
+    "want": "UNCLEAR_RULE",
+    "result": "UNCLEAR_RULE",
+    "color": "orange"
+   },
+   {
+    "id": "header-april",
+    "want": "UNCLEAR_RULE",
+    "result": "UNCLEAR_RULE",
+    "color": "orange"
+   },
+   {
+    "id": "meta-garbled",
+    "want": "UNCLEAR_RULE",
+    "result": "UNCLEAR_RULE",
+    "color": "orange"
+   },
+   {
+    "id": "header-garbled",
+    "want": "UNCLEAR_RULE",
+    "result": "UNCLEAR_RULE",
+    "color": "orange"
+   },
+   {
+    "id": "conflict",
+    "want": "NOINDEX_IN_HEADER",
+    "result": "NOINDEX_IN_HEADER",
+    "color": "red"
+   },
+   {
+    "id": "elsewhere",
+    "want": "ALLOWED",
+    "result": "ALLOWED",
+    "color": "green"
+   },
+   {
+    "id": "two-lines",
+    "want": "UNCLEAR_RULE",
+    "result": "UNCLEAR_RULE",
+    "color": "orange"
+   },
+   {
+    "id": "none",
+    "want": "NOINDEX_IN_PAGE",
+    "result": "NOINDEX_IN_PAGE",
+    "color": "red"
+   },
+   {
+    "id": "past-and-unknown",
+    "want": "EXPIRED",
+    "result": "EXPIRED",
+    "color": "red"
+   }
+  ]
+ },
+ "history": {
+  "new": {
+   "n": 214,
+   "old": {
+    "raw": 134,
+    "key": 134,
+    "falseMatch": 38,
+    "falseMismatch": 38,
+    "missed": 0,
+    "lost": 0,
+    "missing": 4,
+    "errors": 0
+   },
+   "a": {
+    "raw": 214,
+    "key": 214,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "missed": 0,
+    "lost": 0,
+    "missing": 0,
+    "errors": 0
+   },
+   "b": {
+    "raw": 214,
+    "key": 214,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "missed": 0,
+    "lost": 0,
+    "missing": 0,
+    "errors": 0
+   },
+   "next": {
+    "raw": 214,
+    "key": 214,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "missed": 0,
+    "lost": 0,
+    "missing": 0,
+    "errors": 0
+   }
+  },
+  "matrix": {
+   "n": 258,
+   "old": {
+    "raw": 230,
+    "key": 234,
+    "falseMatch": 12,
+    "falseMismatch": 12,
+    "missed": 0,
+    "lost": 0,
+    "missing": 0,
+    "errors": 0
+   },
+   "a": {
+    "raw": 254,
+    "key": 258,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "missed": 0,
+    "lost": 0,
+    "missing": 0,
+    "errors": 0
+   },
+   "b": {
+    "raw": 254,
+    "key": 258,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "missed": 0,
+    "lost": 0,
+    "missing": 0,
+    "errors": 0
+   },
+   "next": {
+    "raw": 254,
+    "key": 258,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "missed": 0,
+    "lost": 0,
+    "missing": 0,
+    "errors": 0
+   }
+  },
+  "extra": {
+   "n": 8,
+   "old": {
+    "raw": 8,
+    "key": 8,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "missed": 0,
+    "lost": 0,
+    "missing": 0,
+    "errors": 0
+   },
+   "a": {
+    "raw": 8,
+    "key": 8,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "missed": 0,
+    "lost": 0,
+    "missing": 0,
+    "errors": 0
+   },
+   "b": {
+    "raw": 8,
+    "key": 8,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "missed": 0,
+    "lost": 0,
+    "missing": 0,
+    "errors": 0
+   },
+   "next": {
+    "raw": 8,
+    "key": 8,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "missed": 0,
+    "lost": 0,
+    "missing": 0,
+    "errors": 0
+   }
+  }
+ },
+ "historyNote": "První běh skončil chybou skriptu (čekal číslo Collectoru 1.1.7). Po úpravě přehrávače zopakováno samostatně nad stejným ZIPem."
+}

@@ -1,7 +1,6 @@
 // The findings of the second round of Issue #30 as regression tests: conditions of use beside a price,
 // the ends of sentences, ranges of spending, the reason of "Bez závěru" and login codes in a title.
 // Every name, amount and code is made up here and differs from the ones of the review.
-//   AXO_ANALYZER=git:cbabbc2 node --test tests/phase2/review30b.mjs   the Analyzer before the repair
 import assert from "node:assert/strict";
 import test, { after } from "node:test";
 import { browser, page, read } from "../issue13/lib.mjs";

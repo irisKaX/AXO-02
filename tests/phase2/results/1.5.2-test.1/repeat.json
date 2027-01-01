@@ -1,0 +1,858 @@
+{
+ "from": "AXO-1.5.2-test.1.zip",
+ "note": "U29 skrývá kartu sám Chrome. samples = vzorky před odpovědí stránky, stale = vzorky se starou shodou, turns = [ms, stav karty].",
+ "together": [
+  {
+   "passed": 5,
+   "total": 5,
+   "repeatedClicks": 0,
+   "U11": {
+    "ok": true,
+    "ms": 10297
+   },
+   "U21": {
+    "ok": true,
+    "ms": 15617
+   },
+   "U28": {
+    "ok": true,
+    "ms": 11100
+   },
+   "U29": {
+    "ok": true,
+    "ms": 31750,
+    "returns": {
+     "zobrazit": {
+      "samples": 71,
+      "stale": 0,
+      "turns": []
+     },
+     "zobrazit-beze-zmeny": {
+      "samples": 68,
+      "stale": 0,
+      "turns": []
+     },
+     "navrat": {
+      "samples": 74,
+      "stale": 0,
+      "turns": [
+       [
+        -362,
+        "hidden"
+       ],
+       [
+        96,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-beze-zmeny": {
+      "samples": 34,
+      "stale": 0,
+      "turns": [
+       [
+        -363,
+        "hidden"
+       ],
+       [
+        610,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-po-case": {
+      "samples": 57,
+      "stale": 0,
+      "turns": [
+       [
+        -4207,
+        "hidden"
+       ],
+       [
+        156,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-nedostupna": {
+      "samples": 170,
+      "stale": 0,
+      "turns": [
+       [
+        -373,
+        "hidden"
+       ],
+       [
+        509,
+        "visible"
+       ]
+      ]
+     }
+    }
+   },
+   "U31": {
+    "ok": true,
+    "ms": 32138
+   }
+  },
+  {
+   "passed": 5,
+   "total": 5,
+   "repeatedClicks": 0,
+   "U11": {
+    "ok": true,
+    "ms": 12405
+   },
+   "U21": {
+    "ok": true,
+    "ms": 16156
+   },
+   "U28": {
+    "ok": true,
+    "ms": 14659
+   },
+   "U29": {
+    "ok": true,
+    "ms": 30725,
+    "returns": {
+     "zobrazit": {
+      "samples": 71,
+      "stale": 0,
+      "turns": []
+     },
+     "zobrazit-beze-zmeny": {
+      "samples": 68,
+      "stale": 0,
+      "turns": []
+     },
+     "navrat": {
+      "samples": 33,
+      "stale": 0,
+      "turns": [
+       [
+        -413,
+        "hidden"
+       ],
+       [
+        358,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-beze-zmeny": {
+      "samples": 76,
+      "stale": 0,
+      "turns": [
+       [
+        -356,
+        "hidden"
+       ],
+       [
+        69,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-po-case": {
+      "samples": 72,
+      "stale": 0,
+      "turns": [
+       [
+        -4217,
+        "hidden"
+       ],
+       [
+        76,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-nedostupna": {
+      "samples": 205,
+      "stale": 0,
+      "turns": [
+       [
+        -373,
+        "hidden"
+       ],
+       [
+        120,
+        "visible"
+       ]
+      ]
+     }
+    }
+   },
+   "U31": {
+    "ok": true,
+    "ms": 23782
+   }
+  },
+  {
+   "passed": 5,
+   "total": 5,
+   "repeatedClicks": 0,
+   "U11": {
+    "ok": true,
+    "ms": 11685
+   },
+   "U21": {
+    "ok": true,
+    "ms": 15403
+   },
+   "U28": {
+    "ok": true,
+    "ms": 13378
+   },
+   "U29": {
+    "ok": true,
+    "ms": 30307,
+    "returns": {
+     "zobrazit": {
+      "samples": 64,
+      "stale": 0,
+      "turns": []
+     },
+     "zobrazit-beze-zmeny": {
+      "samples": 70,
+      "stale": 0,
+      "turns": []
+     },
+     "navrat": {
+      "samples": 51,
+      "stale": 0,
+      "turns": [
+       [
+        -367,
+        "hidden"
+       ],
+       [
+        354,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-beze-zmeny": {
+      "samples": 64,
+      "stale": 0,
+      "turns": [
+       [
+        -360,
+        "hidden"
+       ],
+       [
+        163,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-po-case": {
+      "samples": 69,
+      "stale": 0,
+      "turns": [
+       [
+        -4214,
+        "hidden"
+       ],
+       [
+        84,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-nedostupna": {
+      "samples": 197,
+      "stale": 0,
+      "turns": [
+       [
+        -399,
+        "hidden"
+       ],
+       [
+        199,
+        "visible"
+       ]
+      ]
+     }
+    }
+   },
+   "U31": {
+    "ok": true,
+    "ms": 26003
+   }
+  },
+  {
+   "passed": 5,
+   "total": 5,
+   "repeatedClicks": 0,
+   "U11": {
+    "ok": true,
+    "ms": 10324
+   },
+   "U21": {
+    "ok": true,
+    "ms": 15764
+   },
+   "U28": {
+    "ok": true,
+    "ms": 11707
+   },
+   "U29": {
+    "ok": true,
+    "ms": 30761,
+    "returns": {
+     "zobrazit": {
+      "samples": 70,
+      "stale": 0,
+      "turns": []
+     },
+     "zobrazit-beze-zmeny": {
+      "samples": 66,
+      "stale": 0,
+      "turns": []
+     },
+     "navrat": {
+      "samples": 61,
+      "stale": 0,
+      "turns": [
+       [
+        -367,
+        "hidden"
+       ],
+       [
+        296,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-beze-zmeny": {
+      "samples": 62,
+      "stale": 0,
+      "turns": [
+       [
+        -544,
+        "hidden"
+       ],
+       [
+        123,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-po-case": {
+      "samples": 64,
+      "stale": 0,
+      "turns": [
+       [
+        -4208,
+        "hidden"
+       ],
+       [
+        105,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-nedostupna": {
+      "samples": 169,
+      "stale": 0,
+      "turns": [
+       [
+        -366,
+        "hidden"
+       ],
+       [
+        500,
+        "visible"
+       ]
+      ]
+     }
+    }
+   },
+   "U31": {
+    "ok": true,
+    "ms": 33465
+   }
+  },
+  {
+   "passed": 5,
+   "total": 5,
+   "repeatedClicks": 0,
+   "U11": {
+    "ok": true,
+    "ms": 13919
+   },
+   "U21": {
+    "ok": true,
+    "ms": 16344
+   },
+   "U28": {
+    "ok": true,
+    "ms": 14585
+   },
+   "U29": {
+    "ok": true,
+    "ms": 35422,
+    "returns": {
+     "zobrazit": {
+      "samples": 62,
+      "stale": 0,
+      "turns": []
+     },
+     "zobrazit-beze-zmeny": {
+      "samples": 69,
+      "stale": 0,
+      "turns": []
+     },
+     "navrat": {
+      "samples": 55,
+      "stale": 0,
+      "turns": [
+       [
+        -391,
+        "hidden"
+       ],
+       [
+        139,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-beze-zmeny": {
+      "samples": 66,
+      "stale": 0,
+      "turns": [
+       [
+        -356,
+        "hidden"
+       ],
+       [
+        71,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-po-case": {
+      "samples": 59,
+      "stale": 0,
+      "turns": [
+       [
+        -4231,
+        "hidden"
+       ],
+       [
+        98,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-nedostupna": {
+      "samples": 173,
+      "stale": 0,
+      "turns": [
+       [
+        -367,
+        "hidden"
+       ],
+       [
+        152,
+        "visible"
+       ]
+      ]
+     }
+    }
+   },
+   "U31": {
+    "ok": true,
+    "ms": 38523
+   }
+  }
+ ],
+ "U29alone": [
+  {
+   "passed": 1,
+   "total": 1,
+   "repeatedClicks": 0,
+   "U29": {
+    "ok": true,
+    "ms": 30031,
+    "returns": {
+     "zobrazit": {
+      "samples": 70,
+      "stale": 0,
+      "turns": []
+     },
+     "zobrazit-beze-zmeny": {
+      "samples": 63,
+      "stale": 0,
+      "turns": []
+     },
+     "navrat": {
+      "samples": 74,
+      "stale": 0,
+      "turns": [
+       [
+        -378,
+        "hidden"
+       ],
+       [
+        76,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-beze-zmeny": {
+      "samples": 48,
+      "stale": 0,
+      "turns": [
+       [
+        -379,
+        "hidden"
+       ],
+       [
+        425,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-po-case": {
+      "samples": 69,
+      "stale": 0,
+      "turns": [
+       [
+        -4212,
+        "hidden"
+       ],
+       [
+        106,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-nedostupna": {
+      "samples": 186,
+      "stale": 0,
+      "turns": [
+       [
+        -413,
+        "hidden"
+       ],
+       [
+        87,
+        "visible"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "passed": 1,
+   "total": 1,
+   "repeatedClicks": 0,
+   "U29": {
+    "ok": true,
+    "ms": 26807,
+    "returns": {
+     "zobrazit": {
+      "samples": 73,
+      "stale": 0,
+      "turns": []
+     },
+     "zobrazit-beze-zmeny": {
+      "samples": 68,
+      "stale": 0,
+      "turns": []
+     },
+     "navrat": {
+      "samples": 74,
+      "stale": 0,
+      "turns": [
+       [
+        -363,
+        "hidden"
+       ],
+       [
+        78,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-beze-zmeny": {
+      "samples": 74,
+      "stale": 0,
+      "turns": [
+       [
+        -357,
+        "hidden"
+       ],
+       [
+        63,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-po-case": {
+      "samples": 75,
+      "stale": 0,
+      "turns": [
+       [
+        -4210,
+        "hidden"
+       ],
+       [
+        84,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-nedostupna": {
+      "samples": 195,
+      "stale": 0,
+      "turns": [
+       [
+        -398,
+        "hidden"
+       ],
+       [
+        179,
+        "visible"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "passed": 1,
+   "total": 1,
+   "repeatedClicks": 0,
+   "U29": {
+    "ok": true,
+    "ms": 25184,
+    "returns": {
+     "zobrazit": {
+      "samples": 76,
+      "stale": 0,
+      "turns": []
+     },
+     "zobrazit-beze-zmeny": {
+      "samples": 73,
+      "stale": 0,
+      "turns": []
+     },
+     "navrat": {
+      "samples": 75,
+      "stale": 0,
+      "turns": [
+       [
+        -363,
+        "hidden"
+       ],
+       [
+        59,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-beze-zmeny": {
+      "samples": 76,
+      "stale": 0,
+      "turns": [
+       [
+        -359,
+        "hidden"
+       ],
+       [
+        65,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-po-case": {
+      "samples": 76,
+      "stale": 0,
+      "turns": [
+       [
+        -4224,
+        "hidden"
+       ],
+       [
+        57,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-nedostupna": {
+      "samples": 208,
+      "stale": 0,
+      "turns": [
+       [
+        -379,
+        "hidden"
+       ],
+       [
+        72,
+        "visible"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "passed": 1,
+   "total": 1,
+   "repeatedClicks": 0,
+   "U29": {
+    "ok": true,
+    "ms": 23210,
+    "returns": {
+     "zobrazit": {
+      "samples": 76,
+      "stale": 0,
+      "turns": []
+     },
+     "zobrazit-beze-zmeny": {
+      "samples": 74,
+      "stale": 0,
+      "turns": []
+     },
+     "navrat": {
+      "samples": 78,
+      "stale": 0,
+      "turns": [
+       [
+        -413,
+        "hidden"
+       ],
+       [
+        68,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-beze-zmeny": {
+      "samples": 75,
+      "stale": 0,
+      "turns": [
+       [
+        -369,
+        "hidden"
+       ],
+       [
+        90,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-po-case": {
+      "samples": 77,
+      "stale": 0,
+      "turns": [
+       [
+        -4213,
+        "hidden"
+       ],
+       [
+        68,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-nedostupna": {
+      "samples": 208,
+      "stale": 0,
+      "turns": [
+       [
+        -363,
+        "hidden"
+       ],
+       [
+        73,
+        "visible"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "passed": 1,
+   "total": 1,
+   "repeatedClicks": 0,
+   "U29": {
+    "ok": true,
+    "ms": 22448,
+    "returns": {
+     "zobrazit": {
+      "samples": 77,
+      "stale": 0,
+      "turns": []
+     },
+     "zobrazit-beze-zmeny": {
+      "samples": 76,
+      "stale": 0,
+      "turns": []
+     },
+     "navrat": {
+      "samples": 79,
+      "stale": 0,
+      "turns": [
+       [
+        -365,
+        "hidden"
+       ],
+       [
+        54,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-beze-zmeny": {
+      "samples": 72,
+      "stale": 0,
+      "turns": [
+       [
+        -358,
+        "hidden"
+       ],
+       [
+        149,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-po-case": {
+      "samples": 78,
+      "stale": 0,
+      "turns": [
+       [
+        -4206,
+        "hidden"
+       ],
+       [
+        71,
+        "visible"
+       ]
+      ]
+     },
+     "navrat-nedostupna": {
+      "samples": 210,
+      "stale": 0,
+      "turns": [
+       [
+        -427,
+        "hidden"
+       ],
+       [
+        72,
+        "visible"
+       ]
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

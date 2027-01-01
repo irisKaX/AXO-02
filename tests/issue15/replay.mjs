@@ -28,6 +28,9 @@ for (const [module, file] of [["plan", "expectations"], ["focus", "focus"], ["co
 }
 const collector = await loadCollector(".");
 const versions = [await loadAnalyzer(args.before), await loadAnalyzer(args.after)];
+// The former Analyzer knows the same format under the number of an earlier Collector.
+const alias = versions[0].analyze && args.before.startsWith("git:") && collector.version !== "1.1.7" ? "1.1.7" : undefined;
+if (alias) console.log(`Srovnávací Analyzer čte snímek Collectoru ${collector.version} jako ${alias}.`);
 
 function read(report, x) {
   const current = report.visiblePrices.filter((v) => v.current && v.status === "READ" && v.kind === "card");
@@ -85,7 +88,7 @@ for (const view of ["desktop", "mobile"]) {
     }
     const snapshot = { ...snapshots.get(x.key), time: x.time };
     const before = hash(snapshot);
-    const read2 = versions.map((v) => read(analyzeSnapshot(v, snapshot), x));
+    const read2 = versions.map((v, i) => read(analyzeSnapshot(v, snapshot, i ? undefined : alias), x));
     assert.equal(hash(snapshot), before, "Analyzer změnil vstup");
     rows.push({ x, view, before: read2[0], after: read2[1] });
   }
