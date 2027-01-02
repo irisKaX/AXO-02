@@ -30,16 +30,34 @@ async function renderer(base){
  })
  return pdfModule
 }
-export function mount({app,host,root,base,core,zip,format,active,select,explorer}){
+export function mount({app,host,root,base,core,zip,format,downloadButton,downloadBytes,active,select,explorer}){
  const {fileLimit,archiveLimit,pdfName,sizeBytes,pdfTargets}=core
  const sample=new URL('ukazka.html',base).href
+ const sampleBytes=new Map([["kontrola.pdf", 25223], ["obrazky.pdf", 23986], ["odkazy.pdf", 24024]].map(([name,n])=>[new URL(name,base).href,n]))
+ const filename=(d,rename)=>pdfName(d.url,rename||d.file||nameOf(d))
+ function uniqueName(names,d,rename){
+  const first=filename(d,rename)
+  let key=first,j=1
+  while(names.has(key.toLowerCase()))key=first.slice(0,-4)+' ('+(++j)+').pdf'
+  names.add(key.toLowerCase());return key
+ }
+ function attachDownload(button,label,items){
+  const names=new Set()
+  const known=items.length>0&&items.every(d=>Number.isFinite(d.bytes))
+  const bytes=known?downloadBytes(items,d=>d.bytes,d=>uniqueName(names,d)):undefined
+  downloadButton(button,label,bytes)
+  const hint=known?(items.some(d=>!d.exact)?'Přibližně ':'')+format(bytes):'Velikost zatím není známá'
+  button.dataset.axTip=hint
+  const accessible=label+', '+hint
+  if(button.getAttribute('aria-label')!==accessible)button.setAttribute('aria-label',accessible)
+ }
  const $=id=>root.getElementById(id)
  root.innerHTML=`<main class="quick-intro">
- <section><h1>PDF dokumenty</h1><p>Vyhledání, kontrola a stahování PDF dokumentů z webové stránky.</p></section>
+ <section><h1>PDF dokumenty</h1><p>Na jednom místě najdeš všechna PDF ze stránky. Můžeš si je prohlédnout a stáhnout jednotlivě nebo v ZIPu.</p></section>
  <article id="intro"><svg class="art" viewBox="0 0 160 136" aria-hidden="true"><rect x="36" y="24" width="82" height="99" rx="13" fill="#ede7ff" stroke="#8156ef" stroke-width="1.6" transform="rotate(-14 77 73)"/><rect x="44" y="24" width="82" height="99" rx="13" fill="#ecf3ff" stroke="#306bfa" stroke-width="1.6" transform="rotate(13 85 73)"/><path d="M49 10h47l27 27v69q0 12-12 12H49q-12 0-12-12V22q0-12 12-12" fill="white" stroke="#dddcec"/><path d="M96 10v17q0 10 10 10h17" fill="#ede8ff"/><path d="M55 41h24M55 52h49M55 63h36" stroke="#c4b5fb" stroke-width="4" stroke-linecap="round"/><rect x="52" y="76" width="56" height="27" rx="6" fill="#ef233c"/><text x="80" y="95" font-size="16" letter-spacing="1" font-weight="bold" text-anchor="middle" fill="white">PDF</text><path class="beam" d="M14 20h132" stroke="#6237eb" stroke-width="3" stroke-linecap="round"/></svg><h2 id="pageName"></h2><span id="page" data-raw></span>
  <button id="start" class="primary">Najít PDF dokumenty</button>
  <div id="notice" role="status"></div>
- <div class="examples"><button id="prices" class="link">Ceníky a dokumenty · 51 PDF</button><span>·</span><button class="link" id="samples">Vyzkoušet na vzorových PDF</button></div>
+ <div class="examples"><button id="prices" class="link">Prohlédnout 51 dokumentů O2</button><button class="link" id="samples">Vyzkoušet na vzorových PDF</button></div>
  </article>
  <article id="results" hidden>
  <div class="tools">
@@ -58,7 +76,7 @@ export function mount({app,host,root,base,core,zip,format,active,select,explorer
  <div class="grid cap"><span></span><b>Dokument</b><b>Velikost</b><b>Výskyty</b><b>Stav</b><b>Akce</b></div>
  <div id="list" aria-label="Seznam PDF"></div>
  <div id="progress" hidden><div id="message" role="status"></div><div id="recovery"></div><progress id="meter" aria-label="Průběh zpracování" hidden></progress></div>
- <div class="foot"><button class="link" id="verify">Ověřit dostupnost</button><span id="verified"></span><span class="limits">Soubor do 32 MiB · ZIP do 96 MiB</span></div>
+ <div class="foot"><button class="link" id="verify">Ověřit dostupnost</button><span id="verified"></span><span class="limits">Jedno PDF může mít až 32 MiB a celý ZIP až 96 MiB.</span></div>
  </article>
  </main>
  <dialog id="detail" aria-labelledby="dTitle"></dialog>
@@ -94,7 +112,7 @@ button.primary:enabled:hover{background:#4b13bf;color:white}
 #start{margin:13px 0 3px;padding-inline:22px;min-height:46px}
 #notice,.examples,.foot,.muted,.heading small{font-size:13px;color:var(--dim)}
 .examples,.tools,.selection,.selection label,.foot,.actions,#progress,#recovery,.dh,.df,#paging,.place,#confirm div,#find{display:flex;align-items:center;gap:10px}
-.examples{margin-top:14px;flex-wrap:wrap;justify-content:center;gap:6px 12px}
+.examples{margin-top:14px;flex-wrap:wrap;justify-content:center;gap:6px 24px}
 #results{display:flex;flex-direction:column;padding:0 18px;overflow:hidden}
 .tools,.selection,.foot{flex:none;padding:11px 0}
 .tools{border-bottom:1px solid var(--line);gap:8px}
@@ -110,7 +128,7 @@ button.primary:enabled:hover{background:#4b13bf;color:white}
 #chosen[aria-pressed=true]{color:var(--blue)}
 #bytes:empty{display:none}
 #bytes,#verified{color:var(--dim)}
-.grid{display:grid;grid-template-columns:37px minmax(0,1fr) 100px 86px 66px 126px;align-items:center;padding:0 12px;text-align:center;font-size:14px}
+.grid{display:grid;grid-template-columns:37px minmax(0,1fr) 100px 86px 66px 180px;align-items:center;padding:0 12px;text-align:center;font-size:14px}
 .grid>:nth-child(2){text-align:left}
 .grid>:nth-child(3){text-align:right;padding-right:10px}
 .grid>:last-child{justify-self:end}
@@ -119,8 +137,9 @@ button.primary:enabled:hover{background:#4b13bf;color:white}
 #list{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#aaaab4 transparent}
 .row{height:60px;border-bottom:1px solid #e8e8ec}
 .row:last-child{border-bottom:0}
-:host #list .row.chosen{background:#f3f6ff;box-shadow:inset 3px 0 #0050ff}
-:host #list .row.chosen:hover{background:#e8efff}
+:host(#pdf-tool) #list .row.chosen{box-shadow:none}
+#list .row.chosen .doc strong{font-weight:700}
+#list .row .doc strong{transition:color .15s}
 .row input,.selection input{margin:0}
 .doc{background:none;border:none;justify-content:flex-start;padding:0;gap:12px;min-width:0;height:52px;font-weight:400;border-radius:6px}
 .doc:enabled:hover{background:none}
@@ -194,8 +213,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
 .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes bop{to{transform:translateY(-4px);opacity:.5}}
 @media(max-height:590px){.tools,.selection{padding-block:6px;min-height:0}.foot{padding:3px 0}.row{height:54px}.cap{min-height:33px}#intro{gap:3px;padding:10px}.examples{margin-top:6px}#start{margin-top:8px}main.quick-intro{gap:9px}}
-@media(max-width:930px){#results{padding:0 10px}.selection{gap:9px;font-size:13px}.grid{grid-template-columns:32px minmax(0,1fr) 83px 68px 48px 112px;padding-inline:7px}#batch{font-size:13px;padding:0 11px}.actions{gap:0}.heading b{font-size:15px}#bytes{display:none}}
-@media(max-width:755px){.selection,.tools,.foot,#progress{flex-wrap:wrap}.tools{gap:4px}#find{width:225px}.heading small{font-size:11px}.grid{grid-template-columns:32px minmax(0,1fr) 77px 45px 113px}.grid>:nth-child(4){display:none}#results{overflow:auto}#list{min-height:125px}.limits{font-size:11px}}
+@media(max-width:930px){#results{padding:0 10px}.selection{gap:9px;font-size:13px}.grid{grid-template-columns:32px minmax(0,1fr) 83px 68px 48px 165px;padding-inline:7px}#batch{font-size:13px;padding:0 11px}.actions{gap:0}.heading b{font-size:15px}#bytes{display:none}}
+@media(max-width:755px){.selection,.tools,.foot,#progress{flex-wrap:wrap}.tools{gap:4px}#find{width:225px}.heading small{font-size:11px}.grid{grid-template-columns:32px minmax(0,1fr) 77px 45px 165px}.grid>:nth-child(4){display:none}#results{overflow:auto}#list{min-height:125px}.limits{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 :host([data-static]) *{animation:none!important;transition:none!important}
 :host(#pdf-tool) main.quick-intro > article:is(#intro,#results){flex:1 1 0;min-height:0}
@@ -210,6 +229,23 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
 #list .grid{padding-right:2px}
 #results .selection{flex-wrap:wrap;row-gap:2px}
 #list .grid .doc:focus-visible{outline-offset:-1px}
+
+/* QT3 uses the same sliding download label as the image converter. */
+button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px;border-radius:11px}
+#results #batch.cv-download{min-width:152px}
+#list .quickSave{background:transparent;min-width:0;width:94px;font-size:13px;font-weight:600;min-height:36px;height:36px;border:none;padding:0 6px;color:var(--purple)}
+#list .quickSave:enabled:is(:hover,:focus-visible),#menu button.cv-download:enabled:is(:hover,:focus-visible){background:var(--purple);color:white}
+#menu button.cv-download{height:36px;padding:0 10px}
+#menu button.cv-download .cv-dl-label{justify-content:flex-start}
+#list .actions{gap:0}
+#list .actions .sq{width:34px}
+@media(max-width:930px){#list .quickSave{width:82px;padding:0 2px}}
+:host(#pdf-tool) .cv-dl-frame{position:relative;display:grid;align-items:center;width:100%;height:100%;overflow:hidden;color:inherit}
+:host(#pdf-tool) .cv-dl-label,:host(#pdf-tool) .cv-dl-icon{display:flex;align-items:center;justify-content:center;top:0;width:100%;height:100%;position:relative;transition:transform .26s var(--ax-ease);white-space:nowrap}
+:host(#pdf-tool) .cv-dl-icon{transform:translateY(100%);position:absolute;left:0}
+:host(#pdf-tool) .cv-dl-icon svg{width:20px;height:20px;stroke-width:1.8}
+:host(#pdf-tool) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-label{transform:translateY(-100%)}
+:host(#pdf-tool) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-icon{transform:translateY(0)}
 `;root.append(style)
  const search=$('find').querySelector('input'),list=$('list'),menu=$('menu'),panel=$('detail'),modal=$('confirm')
  let source='',mode='',docs=[],shown=[],selected=new Set(),places=[],filters={},sort=0,only=false,failedOnly=false,failed=[],busy=null,scanJob=null,preview=null,token=0,toastTimer,opener
@@ -220,7 +256,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
  observer.observe(app,{childList:true})
  function toast(s){if(panel.open)panel.append($('toast'));else root.append($('toast'));clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3200)}
  async function copy(value){try{await navigator.clipboard.writeText(value);toast('Zkopírováno')}catch{promptCopy(value)}}
- function promptCopy(value){ask('Zkopírovat ručně','Kopírování není dostupné. Vyber text a použij ⌘C nebo Ctrl+C.','Zavřít',()=>{},value,true)}
+ function promptCopy(value){ask('Zkopírovat ručně','Kopírování není dostupné. Označ text a stiskni ⌘C nebo Ctrl+C.','Zavřít',()=>{},value,true)}
  function reset(){filters={state:0,size:0,place:0};search.value='';only=false;failedOnly=false;sort=0;list.scrollTop=0}
  function demoFor(url){
   const u=new URL(url)
@@ -235,7 +271,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
   const url=new URL(source),demo=demoFor(source)
   $('pageName').textContent=source===sample?'Ukázkové dokumenty':source===catalog?'Ceníky a dokumenty':demo?({'/osobni/oneplay':'Oneplay','/osobni/oneplay/sport':'Sport','/osobni/oneplay/tarify':'Tarify Oneplay','/osobni/oneplay/hbo-max':'HBO Max','/osobni/mobilni-tarify':'NEO+','/osobni/internet':'Internet'}[url.pathname.replace(/\/$/,'')]||'Ceníky a dokumenty'):url.hostname
   $('page').textContent=source;$('page').title=source
-  $('notice').textContent=demo===snapshot?'Snímek stránky z 29. 12. 2026':demo?'Ukázková data pro vybranou kartu':source===sample?'Tři vzorové dokumenty pro náhled a stažení.':'Načtení vyžaduje, aby web povoloval přístup z této stránky.'
+  $('notice').textContent=demo===snapshot?'Snímek stránky z 29. 12. 2026':demo?'Ukázka pro vybranou stránku':source===sample?'Tři vzorové dokumenty pro náhled a stažení.':'Dokumenty se zobrazí, pokud web povolí přístup.'
   $('prices').disabled=source===catalog;$('samples').disabled=source===sample
   $('start').disabled=false;$('start').textContent='Najít PDF dokumenty';$('intro').removeAttribute('aria-busy')
  }
@@ -255,7 +291,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
    if(example){
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
     found=example.map(d=>({...d,places:[{place:example===snapshot?'Ceníky a dokumenty':'Ukázková sekce dokumentů',quote:d.title,example:true}]}))
-    description=example===snapshot?'Snímek · 29. 12. 2026':'Ukázková data'
+    description=example===snapshot?'Stav k 29. 12. 2026':'Ukázková data'
    }else{
     const u=new URL(from)
     if(!/^https?:$/.test(u.protocol)||u.username||u.password)throw Error('Zadej veřejnou adresu stránky.')
@@ -269,14 +305,16 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
      try{origin=new URL(template.content.querySelector('base[href]')?.getAttribute('href')||from,from).href}catch{}
      found=pdfTargets(template.content,origin)
     }
-    description=from===sample?'Vzorová PDF':'HTML · '+new Date().toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})
+    description=from===sample?'Vzorová PDF':'Načteno v '+new Date().toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})
    }
    if(job.signal.aborted||source!==from)return
    const keep=new Set(chosen().map(d=>d.url));selected.clear();failed=[];failedOnly=false
    docs=found.map((d,i)=>{
     const u=new URL(d.url),asset=u.hostname==='www.o2.cz'?u.pathname.match(/\/-(a\d{1,12})$/)?.[1]:''
     const file=pathName(d.url)
-    const row={...d,i,asset,file:/\.pdf$/i.test(file)?file:'',bytes:sizeBytes(d.size),state:0,reason:'',places:d.places||[{place:'Obsah stránky'}]}
+    const actual=sampleBytes.get(d.url)
+    if(actual)d.size=format(actual)
+    const row={...d,i,asset,file:/\.pdf$/i.test(file)?file:'',bytes:actual??sizeBytes(d.size),exact:!!actual,state:0,reason:'',places:d.places||[{place:'Obsah stránky'}]}
     if(keep.has(row.url))selected.add(row)
     return row
    })
@@ -303,7 +341,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
    <svg class="paper" viewBox="0 0 30 34" aria-hidden="true"><path d="M4 23V2h14l8 8v13M18 2v8h8M4 28v4h22v-4" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round"/><rect y="14" width="30" height="14" rx="3" fill="currentColor"/><text x="15" y="24.6" font-size="11" font-weight="700" text-anchor="middle" fill="white">PDF</text></svg>
    <span><strong data-raw>${name}</strong><small>${esc(d.note||'')}</small></span></button>
    <span class="size">${esc(d.size||'—')}</span><button class="occ" data-go="places" title="Umístění na stránce">${d.places[0].example?"—":d.places.length+"×"}</button>
-   ${statusDot(d)}<div class="actions"><a class="sq" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" aria-label="Otevřít ${name}" title="Otevřít PDF">${glyph('ExternalLink')}</a>${iconBtn('single','Download','Stáhnout PDF')}${iconBtn('more','Ellipsis','Akce dokumentu')}</div></div>`
+   ${statusDot(d)}<div class="actions"><a class="sq" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" aria-label="Otevřít ${name}" title="Otevřít PDF">${glyph('ExternalLink')}</a><button data-go="single" class="quickSave"></button>${iconBtn('more','Ellipsis','Akce dokumentu')}</div></div>`
  }
  function draw(){
   const words=fold(search.value.trim()).split(/\s+/)
@@ -315,6 +353,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
   if(sort)shown.sort((a,b)=>sort<=2?(sort===1?1:-1)*nameOf(a).localeCompare(nameOf(b),'cs',{numeric:true}):a.bytes==null?b.bytes==null?0:1:b.bytes==null?-1:(sort===3?-1:1)*(a.bytes-b.bytes))
   const y=list.scrollTop
   list.innerHTML=shown.map(rowHTML).join('')||`<div class="empty">${glyph('FolderSearch')}<b>${docs.length?'Žádný dokument neodpovídá výběru.':'Na stránce jsme nenašli žádné PDF.'}</b><button class="link" data-go="${docs.length?'reset':'back'}">${docs.length?'Zrušit hledání a filtry':'Vybrat jinou stránku'}</button></div>`
+  for(const row of list.querySelectorAll('.row'))attachDownload(row.querySelector('.quickSave'),'Stáhnout',[docs[row.dataset.i]])
   list.scrollTop=y;controls()
  }
  function controls(){
@@ -326,10 +365,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
   $('filters').classList.toggle('on',!!f);root.querySelector('[data-go=sort]').classList.toggle('on',!!sort)
   $('alltext').textContent=filtered?'Vybrat zobrazené':'Vybrat vše'
   $('all').checked=m>0&&m===shown.length;$('all').indeterminate=m>0&&m<shown.length
-  $('chosen').hidden=$('clear').hidden=!n;$('chosen').textContent=(only?'Zobrazit všechny':'Vybráno '+n)+(n>m?' · '+(n-m)+' mimo filtr':'')
+  $('chosen').hidden=$('clear').hidden=!n;$('chosen').textContent=(only?'Zobrazit všechny':'Vybráno '+n)+(n>m?', z toho '+(n-m)+' mimo filtr':'')
   $('chosen').setAttribute('aria-pressed',String(only));$('chosen').title=only?'Zobrazit všechny':'Pouze vybrané'
-  $('bytes').textContent=n&&items.every(d=>Number.isFinite(d.bytes))?format(items.reduce((sum,d)=>sum+d.bytes,0)):''
-  $('batch').textContent=items.length===1?'Stáhnout PDF':(n?'Stáhnout vybrané':filtered?'Stáhnout zobrazené':'Stáhnout vše')+' ('+items.length+') · ZIP'
+  $('bytes').textContent=n&&items.every(d=>Number.isFinite(d.bytes))?'Celkem '+format(items.reduce((sum,d)=>sum+d.bytes,0)):''
+  const label=items.length<=1?'Stáhnout PDF':n?'Stáhnout výběr v ZIPu':filtered?'Stáhnout zobrazené v ZIPu':'Stáhnout vše v ZIPu'
+  attachDownload($('batch'),label,items)
   $('verify').textContent=n?'Ověřit vybrané':'Ověřit dostupnost'
   const checked=docs.filter(d=>d.state).length
   $('verified').textContent=checked?'Zkontrolováno '+checked+' z '+docs.length:''
@@ -351,11 +391,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
    const b=document.createElement('button');b.textContent=label;b.className='link';b.onclick=run;$('recovery').append(b)
   }
  }
- function ask(title,text,yes,run,initial=null,readonly=false){
+ function ask(title,text,yes,run,initial=null,readonly=false,item=null){
   modal.innerHTML=`<h2 id="confirmTitle">${esc(title)}</h2><p>${esc(text)}</p>${initial!==null?'<input aria-label="Hodnota" maxlength="160">':''}<div><button id="no">Zrušit</button><button id="ok" class="primary">${esc(yes)}</button></div>`
   const field=modal.querySelector('input')
   $('no').onclick=()=>modal.close()
   $('ok').onclick=()=>{modal.close();run(field?.value.trim())}
+  if(item)attachDownload($('ok'),yes,[item])
   modal.showModal()
   if(field){field.value=initial;field.readOnly=readonly;field.select();field.onkeydown=e=>{if(e.key==='Enter')$('ok').click()}}
  }
@@ -363,8 +404,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
   menu.hidePopover();opener=anchor;menu.replaceChildren()
   for(const [heading,entries] of groups){
    if(heading){const h=document.createElement('b');h.textContent=heading;menu.append(h)}
-   for(const [label,fn,checked,disabled] of entries){
+   for(const [label,fn,checked,disabled,bytes] of entries){
     const b=document.createElement('button');b.textContent=label;b.disabled=!!disabled
+    if(Number.isFinite(bytes))downloadButton(b,label,bytes)
     if(checked!=null){b.setAttribute('aria-pressed',String(checked));if(checked)b.insertAdjacentHTML('beforeend',glyph('Check'))}
     b.onclick=()=>{menu.hidePopover();anchor.focus({preventScroll:true});fn()}
     menu.append(b)
@@ -382,10 +424,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
   if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();buttons[e.key==='Home'?0:e.key==='End'?buttons.length-1:(buttons.indexOf(root.activeElement)+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus()}
  }
  list.addEventListener('scroll',()=>menu.hidePopover())
- function exportRows(items){
+ function csvBlob(items){
   const cell=v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
   const rows=[['Dokument','Soubor','URL','Asset ID','Velikost','Stav','Počet výskytů','Umístění','Zdrojová stránka','Původ dat'],...items.map(d=>[nameOf(d),d.file,d.url,d.asset,d.size,stateOf(d),d.places[0].example?"":d.places.length,d.places.map(p=>p.place).join(' | '),source,mode])]
-  download(new Blob(['\ufeff'+rows.map(row=>row.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'AXO-dokumenty.csv')
+  return new Blob(['\ufeff'+rows.map(row=>row.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})
  }
  function locationLink(p){
   const u=new URL(source)
@@ -408,10 +450,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
     break
    }
    case 'actions':{
-    const items=targets()
+    const items=targets(),csv=csvBlob(items)
     popup(b,[['Dokumenty',[
      ['Pouze vybrané',()=>$('chosen').click(),only,!selected.size],
-     ['Exportovat '+(selected.size?'výběr':'seznam')+' do CSV',()=>exportRows(items),null,!items.length],
+     ['Exportovat '+(selected.size?'výběr':'seznam')+' do CSV',()=>download(csv,'AXO-dokumenty.csv'),null,!items.length,csv.size],
      ['Kopírovat URL ('+items.length+')',()=>copy(items.map(d=>d.url).join('\n')),null,!items.length],
      ['Změnit zdroj',()=>change()]
     ]]]);break
@@ -419,7 +461,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
    case 'more':popup(b,[['Dokument',[
     ['Kopírovat URL',()=>copy(d.url)],
     ...(d.asset?[['Kopírovat Asset ID',()=>copy(d.asset)],['Najít výskyty na webu',()=>explorer(d.asset)]]:[]),
-    ['Stáhnout pod jiným názvem',()=>ask('Stáhnout PDF','Přípona .pdf se doplní automaticky.','Stáhnout',v=>prepare([d],false,v||nameOf(d)),pdfName(d.url,nameOf(d)))],
+    ['Stáhnout jako…',()=>ask('Stáhnout PDF','Přípona .pdf se doplní automaticky.','Stáhnout',v=>prepare([d],false,v||nameOf(d)),pdfName(d.url,nameOf(d)),false,d)],
     ['Zobrazit na stránce',()=>locate(d)],['Zobrazit HTML odkazu',()=>detail(d,'html')],['Ověřit dostupnost',()=>prepare([d],true)]
    ]]]);break
    case 'detail':case 'places':case 'status':detail(d,b.dataset.go);break
@@ -451,7 +493,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
    const cd=r.headers.get('content-disposition')||''
    const actual=cd.match(/filename\*=UTF-8''([^;]+)/i)?.[1]||cd.match(/filename="?([^";]+)/i)?.[1]
    if(actual)try{d.file=decodeURIComponent(actual).split('/').pop()}catch{}
-   d.bytes=n;d.size=format(n);d.state=1;d.reason='';d.note=''
+   d.bytes=n;d.exact=true;d.size=format(n);d.state=1;d.reason='';d.note=''
    return blob
   }catch(err){
    if(signal.aborted)throw err
@@ -465,7 +507,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
   const big=items.filter(d=>d.bytes>fileLimit),rest=items.filter(d=>!big.includes(d))
   const split=rest.reduce((n,d)=>n+(d.bytes||0)+100+2*new TextEncoder().encode(nameOf(d)).length,22)>archiveLimit
   if(big.length||split){
-   const t=[big.length?'Nad limit 32 MiB jsou tyto soubory: '+big.map(nameOf).join(', ')+'. Otevři je samostatně.':'',split&&!verify?'Výběr překračuje 96 MiB. Rozdělím jej do více ZIPů.':''].filter(Boolean).join(' ')
+   const t=[big.length?'Limit 32 MiB překračují následující soubory. '+big.map(nameOf).join(', ')+'. Otevři je samostatně.':'',split&&!verify?'Výběr překračuje 96 MiB. Rozdělím jej do více ZIPů.':''].filter(Boolean).join(' ')
    if(!rest.length){message(t,[['Otevřít PDF',()=>window.open(items[0].url,'_blank','noopener,noreferrer')],['Zavřít',()=>message('')]],true);return}
    ask('Velikost souborů',t,big.length?'Pokračovat bez nich':'Rozdělit do ZIPů',()=>run(rest,verify,rename))
   }else run(items,verify,rename)
@@ -477,7 +519,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
   const sendPart=(final=false)=>{
    if(!files.length)return
    download(zip(files),'AXO-dokumenty'+(part===1&&final?'':'-'+part)+'.zip')
-   part++;files=[];used=22;for(const d of inZip)d.note='Vytvořen ZIP';inZip.length=0
+   part++;files=[];used=22;for(const d of inZip)d.note='Součást ZIPu';inZip.length=0
   }
   controls()
   message('Příprava…',[['Zastavit',()=>job.abort()]])
@@ -485,16 +527,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
   try{
    for(const [index,d] of items.entries()){
     if(job.signal.aborted)break
-    const info=(verify?'Ověřuji ':'Stahuji ')+(index+1)+' z '+items.length+' · '+nameOf(d)
+    const info=(verify?'Ověřuji dokument ':'Stahuji dokument ')+(index+1)+' z '+items.length+' („'+nameOf(d)+'“)'
     $('message').textContent=info
     try{
-     const blob=await read(d,job.signal,(n,total)=>{$('meter').value=index+(total?Math.min(1,n/total):0);$('message').textContent=info+' · '+format(n)})
+     const blob=await read(d,job.signal,(n,total)=>{$('meter').value=index+(total?Math.min(1,n/total):0);$('message').textContent=info+', '+format(n)})
      if(job.signal.aborted)break
      if(!verify){
-      const filename=pdfName(d.url,rename||d.file||nameOf(d));let key=filename,j=1
-      while(names.has(key.toLowerCase()))key=filename.slice(0,-4)+' ('+(++j)+').pdf'
-      names.add(key.toLowerCase())
-      if(items.length===1){download(blob,key);d.note='Předáno ke stažení'}
+      const key=uniqueName(names,d,rename)
+      if(items.length===1){download(blob,key);d.note='Stahování zahájeno'}
       else{
        const bytes=76+2*new TextEncoder().encode(key).length+blob.size
        const data=new Uint8Array(await blob.arrayBuffer());if(job.signal.aborted)break
@@ -511,12 +551,17 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
    if(job!==busy)return
    if(job.signal.aborted){
     for(const d of inZip)d.note=''
-    message('Zastaveno.'+(part>1?' Dokončené archivy už byly předány ke stažení.':''),[['Spustit znovu',()=>prepare(items,verify,rename)]])
+    message('Zpracování se zastavilo.'+(part>1?' Dokončené archivy už byly předány ke stažení.':''),[['Spustit znovu',()=>prepare(items,verify,rename)]])
     return
    }
    sendPart(true)
    failed=errors;failedOnly=false
-   const txt=(verify?'Dostupných PDF: ':'Předáno ke stažení: ')+done+' z '+items.length+(part>2?' · ZIPů: '+(part-1):'')+(errors.length?' · Neúspěšné: '+errors.length:'')
+   const txt=verify
+    ?(items.length===1?(done?'PDF je dostupné.':'Dostupnost PDF se nepodařilo potvrdit.'):'Dostupnost se podařilo ověřit u '+done+' z '+items.length+' dokumentů.')
+    :!done?(items.length===1?'PDF se nepodařilo stáhnout.':'Nepodařilo se stáhnout žádný dokument.')
+    :items.length===1?'Stahování PDF začalo.'
+    :part>2?'Dokumenty se stahují v několika ZIPech. Počet archivů je '+(part-1)+'.'
+    :errors.length?'ZIP obsahuje '+done+' z '+items.length+' dokumentů.':'ZIP obsahuje '+countText(done)+'.'
    message(txt,errors.length?[
     ['Zobrazit neúspěšné',()=>{reset();selected.clear();failedOnly=true;redraw()}],
     ['Zkusit znovu',()=>prepare(errors,verify,rename)],
@@ -554,12 +599,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
    <div class="df"><a class="button" target="_blank" rel="noopener noreferrer" href="${esc(d.url)}">Otevřít PDF</a><button class="primary" id="save">Stáhnout PDF</button></div>`
   const key=k=>panel.querySelector('[data-go="'+k+'"]')
   function fields(){
-   $('state').textContent=stateOf(d);$('filename').textContent=d.file||'Název souboru není dostupný';$('weight').textContent=d.size||'Neuvedena'
+   attachDownload($('save'),'Stáhnout PDF',[d]);$('state').textContent=stateOf(d);$('filename').textContent=d.file||'Název souboru není dostupný';$('weight').textContent=d.size||'Neuvedena'
   }
   fields();panel.showModal()
   key('close').onclick=out;key('copy').onclick=()=>copy(d.url)
   if(d.asset){key('asset').onclick=()=>copy(d.asset);$('explore').onclick=()=>{out();explorer(d.asset)}}
-  $('save').onclick=()=>{const blob=p.blob;out();if(blob&&d.state===1){download(blob,pdfName(d.url,d.file||nameOf(d)));message('PDF předáno ke stažení.',[['Zavřít',()=>message('')]])}else prepare([d])}
+  $('save').onclick=()=>{const blob=p.blob;out();if(blob&&d.state===1){download(blob,pdfName(d.url,d.file||nameOf(d)));message('Stahování PDF začalo.',[['Zavřít',()=>message('')]])}else prepare([d])}
   if(focus==='places'||focus==='html')$('body').scrollTop=$('where').offsetTop
   const canvas=panel.querySelector('canvas')
   function error(msg){$('hint').textContent=msg;$('hint').hidden=false;canvas.hidden=true}

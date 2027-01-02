@@ -5272,12 +5272,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app :is(#cv,.pi8,.pi9,.pi10,#qrapp) button.cv-download:enabled:hover{background:#4b13bf}
 #app :is(#cv,.pi8,.pi9,.pi10,#qrapp) button.cv-download:enabled:active{scale:.98}
 #app :is(#cv,.pi8,.pi9,.pi10,#qrapp) button.cv-download:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:0 0 0 2px #6d29d9}
-:is(#cv,.pi8,.pi9,.pi10,#qrapp) .cv-dl-frame{position:relative;display:grid;align-items:center;width:100%;height:100%;overflow:hidden;color:inherit}
-:is(#cv,.pi8,.pi9,.pi10,#qrapp) .cv-dl-label,:is(#cv,.pi8,.pi9,.pi10,#qrapp) .cv-dl-icon{display:flex;align-items:center;justify-content:center;top:0;width:100%;height:100%;position:relative;transition:transform .26s var(--ax-ease);white-space:nowrap}
-:is(#cv,.pi8,.pi9,.pi10,#qrapp) .cv-dl-icon{transform:translateY(100%);position:absolute;left:0}
-:is(#cv,.pi8,.pi9,.pi10,#qrapp) .cv-dl-icon svg{width:20px;height:20px;stroke-width:1.8}
-:is(#cv,.pi8,.pi9,.pi10,#qrapp) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-label{transform:translateY(-100%)}
-:is(#cv,.pi8,.pi9,.pi10,#qrapp) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-icon{transform:translateY(0)}
+:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) .cv-dl-frame{position:relative;display:grid;align-items:center;width:100%;height:100%;overflow:hidden;color:inherit}
+:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) .cv-dl-label,:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) .cv-dl-icon{display:flex;align-items:center;justify-content:center;top:0;width:100%;height:100%;position:relative;transition:transform .26s var(--ax-ease);white-space:nowrap}
+:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) .cv-dl-icon{transform:translateY(100%);position:absolute;left:0}
+:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) .cv-dl-icon svg{width:20px;height:20px;stroke-width:1.8}
+:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-label{transform:translateY(-100%)}
+:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-icon{transform:translateY(0)}
+#app .pi6 #lk-bulk button.cv-download{height:36px;padding-block:0}
+#app .pi6 #lk-export button.cv-download{height:42px;padding-block:0}
+#app .pi6 #lk-export .cv-dl-label{justify-content:flex-start}
 #cv #cmpsave.cv-download{height:40px;padding-inline:16px}
 /* QT1.1 • příjem obrázků a výchozí nastavení */
 #app #cv #cvleft{border:none;background:none;box-shadow:none;padding:0}
@@ -7880,7 +7883,7 @@ const makeLinks = saved => {
   }
   const btn=(act,title,i,label='',extra='')=>\`<button type="button" class="lk-btn \${label?'':'lk-square'} \${extra}" data-action="\${act}" aria-label="\${title}" title="\${title}">\${i?icon(i):''}\${label}</button>\`;
   const actions=(r,full=false)=>\`\${r.href?btn('copy','Kopírovat URL','copy',full?'Kopírovat URL':''):''}\${r.web?\`<a class="lk-btn \${full?'':'lk-square'}" href="\${escape(r.href)}" target="_blank" rel="noopener noreferrer" aria-label="Otevřít odkaz v nové kartě" title="Otevřít odkaz v nové kartě">\${icon('external-link')}\${full?'Otevřít odkaz':''}</a>\`:''}\`;
-  function exportLinks(list=rows,mode='all'){
+  function linkCsv(list){
     const columns=['Stránka','Text odkazu','Přístupný název','Cílová URL','Původní href','Typ cíle','CTA','Účel CTA','Umístění','Viditelnost','Otevření','rel','Stav (simulace)','Problém'];
     columns.push('Doporučení','HTTP','Řádek');
     const values=list.map(r=>[base,r.text,r.alt||r.name,r.href,r.raw,r.type,r.cta?'Ano':'Ne',r.cta,r.area,r.visible,openMode(r),r.rel,color6(r)[1],problem(r)?verdict6(r)[0]:'',problem(r)||color6(r)[0]==='manual'?verdict6(r)[2]:'',r.eligible&&completed.has(r.href)?outcome.get(r.raw)||200:'',r.id+1]);
@@ -7890,8 +7893,11 @@ const makeLinks = saved => {
       return '"'+safe.replaceAll('"','""')+'"';
     };
     const csv=[columns,...values].map(line=>line.map(cell).join(';')).join('\\r\\n');
-    const link=document.createElement('a');
-    link.href=URL.createObjectURL(new Blob(['\\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+    return new Blob(['\\uFEFF',csv],{type:'text/csv;charset=utf-8'});
+  }
+  function exportLinks(list=rows,mode='all'){
+    const link=parent.document.createElement('a');
+    link.href=parent.URL.createObjectURL(linkCsv(list));
     link.download='AXO-odkazy-a-CTA-oneplay-'+mode+'.csv';
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),30000);
@@ -8711,6 +8717,7 @@ const makeLinks = saved => {
    bar.hidden=!n;
    if(!n)return;
    const hidden=items.filter(r=>!view6.includes(r)).length;
+   axoDownloadButton(bar.querySelector('[data-action=save-chosen]'),'Stáhnout CSV',linkCsv(items).size);
    bar.firstChild.textContent='Vybráno '+n+(hidden?' ('+hidden+' mimo filtr)':'');
    bar.querySelector('[data-action=copy-chosen]').disabled=!items.some(x=>x.href);
    bar.querySelector('[data-action=check-chosen]').disabled=state.busy||!!job6?.paused||!urls6(items).length;
@@ -8729,6 +8736,11 @@ const makeLinks = saved => {
    if(cmd==='save-chosen'){exportLinks(chosen6(),'vyber');return true}
    if(cmd==='export'){
     el.innerHTML='<small>Stáhnout CSV po jednotlivých výskytech</small>'+exportLists6().map(([id,label,list])=>\`<button data-action="download" data-kind="\${id}" \${!list.length?'disabled':''}>\${label}<b>\${list.length}</b></button>\`).join('');
+    for(const [id,label,rows] of exportLists6()){
+     if(!rows.length)continue;
+     const item=el.querySelector('[data-kind="'+id+'"]');
+     axoDownloadButton(item,label+' ('+rows.length+')',linkCsv(rows).size);
+    }
     el.showPopover();popup6(el,b);el.querySelector('button').focus({preventScroll:true});return true;
    }
    if(cmd==='download'){
@@ -23418,8 +23430,8 @@ function axoPdf(){
  const root=host.attachShadow({mode:'open'})
  app.replaceChildren(host);app.scrollTop=0
  const base=new URL('./qt3/',parent.location.href)
- const start=()=>import(new URL('pdf-tool.js?v=3.1',base).href).then(({mount})=>{
-  if(host.isConnected)mount({app,host,root,base,core:axoPDFCore,zip:picZip,format:axoDownloadSize,
+ const start=()=>import(new URL('pdf-tool.js?v=3.2',base).href).then(({mount})=>{
+  if(host.isConnected)mount({app,host,root,base,core:axoPDFCore,zip:picZip,format:axoDownloadSize,downloadButton:axoDownloadButton,downloadBytes:axoDownloadBytes,
     active:()=>axoDashboard.currentAddress(),select:p=>window.axoModules.selectPage(p),
     explorer:value=>axoDashboard.findPDFAsset(value)})
  }).catch(error=>{
@@ -26143,12 +26155,12 @@ function axoDownloadBytes(items,lengthOf,nameOf){
 /* From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/afraid-yak-30
    MIT License, Copyright (c) satyamchaudharydev (satyam) */
 function axoDownloadButton(button,label,bytes,reset){
- const amount=axoDownloadSize(bytes),signature=label+' · '+amount;
+ const amount=Number.isFinite(bytes)?axoDownloadSize(bytes):'Velikost není známá',signature=label+', '+amount;
  if(button.classList.contains('cv-download')&&button.dataset.fileLabel===signature&&button.querySelector('.cv-dl-frame'))return;
  reset?.(button);button.dataset.fileLabel=signature;
  button.classList.add('cv-download');
- button.dataset.axTip='Velikost souboru · '+amount;
- button.setAttribute('aria-label',label+' · '+amount);
+ button.dataset.axTip=amount;
+ button.setAttribute('aria-label',signature);
  button.innerHTML=\`<span class="cv-dl-frame"><span class="cv-dl-label">\${label}</span><span class="cv-dl-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg></span></span>\`;
 }
 async function converter(batch=[],fromPics=false){
@@ -26730,7 +26742,7 @@ function updateActions(){
   repeat.length?'Opakovat neúspěšné · '+repeat.length:failed.length===1?'Vyřešit chybu':'Vyřešit chyby · '+failed.length;
  q('bar').classList.toggle('partial',!zip.hidden&&!all.hidden);
  if(!q('clear').firstChild)q('clear').innerHTML=trash+' Smazat vše';
- if(!zip.hidden){zip.disabled=false;downloadLabel(zip,ready,ready.length===1?'Stáhnout · 1':'Stáhnout ZIP · '+ready.length)}
+ if(!zip.hidden){zip.disabled=false;downloadLabel(zip,ready,ready.length===1?'Stáhnout soubor':'Stáhnout v ZIPu ('+ready.length+')')}
 }
 function resetMode(){
  only=false;priorOnly=null;filter=0;criteria={};q('query').value='';setFinder(false)
@@ -26790,7 +26802,7 @@ function syncTray(visible){
  go.hidden=!todo.length&&!blocked.length;get.hidden=!ready.length;
  if(!todo.length&&blocked.length)go.textContent=blocked.length===1?'Vyřešit chybu':'Vyřešit chyby · '+blocked.length;
  if(todo.length)go.textContent=(todo.every(f=>f.failed)?'Zkusit znovu':'Převést')+' · '+todo.length;
- if(ready.length)downloadLabel(get,ready,ready.length===1?(n===1?'Stáhnout':'Stáhnout · 1'):'Stáhnout ZIP · '+ready.length);
+ if(ready.length)downloadLabel(get,ready,ready.length===1?(n===1?'Stáhnout':'Stáhnout soubor'):'Stáhnout v ZIPu ('+ready.length+')');
  if(!busy)tray.querySelectorAll('button').forEach(b=>b.disabled=false)
 }
 function visibleCards(){
