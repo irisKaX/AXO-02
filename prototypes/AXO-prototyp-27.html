@@ -2933,18 +2933,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 [data-tone=ok]{--signal:#098446;--accent:#066444}
 #app .pi4 [data-tone=warn]{--signal:#ff7900;--accent:#ff6200}
 #app .pi4 [data-tone=bad]{--signal:#ef233c;--accent:#c61836}
-#app .layout:is(.pi4,.pi5,.pi6,.pi7,.pi8) .pi-title{display:flex;align-items:center;gap:15px;flex-wrap:wrap;row-gap:2px}
-#app .layout:is(.pi4,.pi5,.pi6,.pi7,.pi8) .pi-title h1{margin:0}
-#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8) .pi-head .pi-title p{flex-basis:100%;font-size:clamp(13px,1.43cqw,15px);line-height:1.32;color:var(--sub4);text-wrap:pretty}
+#app .layout:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-title{display:flex;align-items:center;gap:15px;flex-wrap:wrap;row-gap:2px}
+#app .layout:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-title h1{margin:0}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-head .pi-title p{flex-basis:100%;font-size:clamp(13px,1.43cqw,15px);line-height:1.32;color:var(--sub4);text-wrap:pretty}
 /* Katalog 02, 44. Souhrn v záhlaví používá plný štítek jako v konvertoru. */
-#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8) .pi-head .pi-title .m6-badge{
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-head .pi-title .m6-badge{
  display:inline-flex;align-items:center;gap:6px;max-width:100%;margin:0;padding:6px 11px;
  border-radius:7px;background:#545260;color:white;font:650 clamp(13px,1.35cqw,14px)/1.25 AxInter,sans-serif;letter-spacing:-.012em;
 }
-#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8) .pi-head .pi-title .m6-badge[data-tone=warn]{background:var(--accent);color:#101310}
-#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8) .pi-head .pi-title .m6-badge[data-tone=ok]{background:#1ee308;color:#101310}
-#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8) .pi-head .pi-title .m6-badge[data-tone=bad]{background:#c61836}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .pi-title .m6-badge svg{flex:none;width:1.24em;height:1.24em;stroke-width:2.4;color:inherit}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-head .pi-title .m6-badge[data-tone=warn]{background:var(--accent);color:#101310}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-head .pi-title .m6-badge[data-tone=ok]{background:#1ee308;color:#101310}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-head .pi-title .m6-badge[data-tone=bad]{background:#c61836}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-title .m6-badge svg{flex:none;width:1.24em;height:1.24em;stroke-width:2.4;color:inherit}
 #app .pi4 .m4-state svg{height:1.22em;width:1.22em;color:var(--signal);stroke-width:2.1}
 #app .pi4 .m4-grid{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:var(--space4);flex:1 0 auto;align-content:stretch;min-height:min-content;padding:2px;font:400 clamp(14px,1.52cqw,17px)/1.44 AxInter,sans-serif;letter-spacing:-.014em;color:var(--ink)}
 #app .pi4 .m4-stack{display:grid;grid-template-rows:auto auto auto;min-height:0;gap:var(--space4);grid-template-columns:minmax(0,1fr)}
@@ -3094,18 +3094,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  :root:not([data-static]) #app .pi4 .m5-stage.m5-switch{animation:m5-enter .21s ease-out}
 }
 @keyframes m5-enter{from{opacity:.55;transform:translateY(2px)}}
-#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8) .pi-head .analysis-tools .m4-examples{display:inline-flex!important;align-items:center;width:auto;height:auto;gap:4px;padding:3px 4px;margin:-3px -4px;border-radius:6px;color:#6d29d9;background:white;font:650 13px/1.3 AxInter,sans-serif;transition:background .15s,color .15s}
-#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8) .pi-head .analysis-tools .m4-examples:hover{color:white;background:#6d29d9}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-examples svg{width:15px;height:15px}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal{width:min(580px,95vw);padding:21px;overflow:auto;scrollbar-gutter:auto}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal .p2-options{gap:7px}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal .p2-options button{display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;border-radius:11px;padding:9px 10px;text-align:left;color:var(--ink);border:1px solid var(--rule);font:650 14px/1.25 AxInter,sans-serif;transition:background .16s,color .16s}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal small{display:block;color:var(--sub4);font-size:12px;font-weight:450;margin-top:3px}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal .p2-options button[aria-pressed=true]{color:#0050ff;box-shadow:inset 0 0 0 1px #0050ff;border-color:#0050ff}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal .p2-options button:hover{color:#fff;background:#6d29d9;border-color:#6d29d9;box-shadow:none}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal .p2-options button:hover :is(svg,small){color:inherit}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal button:focus-visible,#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-examples:focus-visible{outline:2px solid #6d29d9;outline-offset:2px}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal .p2-dialog-title button{border:0;cursor:pointer}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-head .analysis-tools .m4-examples{display:inline-flex!important;align-items:center;width:auto;height:auto;gap:4px;padding:3px 4px;margin:-3px -4px;border-radius:6px;color:#6d29d9;background:white;font:650 13px/1.3 AxInter,sans-serif;transition:background .15s,color .15s}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-head .analysis-tools .m4-examples:hover{color:white;background:#6d29d9}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-examples svg{width:15px;height:15px}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal{width:min(580px,95vw);padding:21px;overflow:auto;scrollbar-gutter:auto}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options{gap:7px}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button{display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;border-radius:11px;padding:9px 10px;text-align:left;color:var(--ink);border:1px solid var(--rule);font:650 14px/1.25 AxInter,sans-serif;transition:background .16s,color .16s}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal small{display:block;color:var(--sub4);font-size:12px;font-weight:450;margin-top:3px}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button[aria-pressed=true]{color:#0050ff;box-shadow:inset 0 0 0 1px #0050ff;border-color:#0050ff}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button:hover{color:#fff;background:#6d29d9;border-color:#6d29d9;box-shadow:none}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button:hover :is(svg,small){color:inherit}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal button:focus-visible,#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-examples:focus-visible{outline:2px solid #6d29d9;outline-offset:2px}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-dialog-title button{border:0;cursor:pointer}
 #app .pi4 .m4-robots dl{align-content:space-evenly}
 #app .pi4 .m4-field:has(textarea:not([hidden])) .m4-head{margin-bottom:5px}
 #app .pi4 .m4-field .m4-value:has(textarea:not([hidden])){margin-bottom:4px}
@@ -3117,9 +3117,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 .m4-robots[data-tone=bad] dd[data-alert],#app .pi4 .m4-robots[data-tone=warn] dd[data-alert]{color:var(--accent)}
 #app .pi4 .m4-field .m4-state svg{flex:none}
 @media(max-height:550px){
- #app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal{padding:14px 18px;max-height:96vh}
- #app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal p{margin:6px 0 10px}
- #app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal .p2-options button{padding:6px 9px}
+ #app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal{padding:14px 18px;max-height:96vh}
+ #app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal p{margin:6px 0 10px}
+ #app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button{padding:6px 9px}
 }
 @container(max-width:745px){
  #app .pi4 .m4-stack+.m4-stack{grid-template-rows:auto auto}
@@ -3134,29 +3134,29 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  #app .pi4 .m4-field .m4-value p{font-size:.96em}
  #app .pi4 .m4-grid{font-size:13px}
 }
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal .p2-options button[data-case=clean]:not(:hover) svg{color:#098446}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal .p2-options button[data-tone=bad]:not(:hover) svg{color:#ef233c}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal .p2-options button[data-tone=warn]:not(:hover) svg{color:#ff7900}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal .p2-options button[data-tone=none]:not(:hover) svg{color:#62626c}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8) .m4-modal .p2-options button[aria-pressed=true]:not(:hover) small{color:#0050ff}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button[data-case=clean]:not(:hover) svg{color:#098446}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button[data-tone=bad]:not(:hover) svg{color:#ef233c}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button[data-tone=warn]:not(:hover) svg{color:#ff7900}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button[data-tone=none]:not(:hover) svg{color:#62626c}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button[aria-pressed=true]:not(:hover) small{color:#0050ff}
 #app .pi4 .m4-result .m4-source small{overflow-wrap:anywhere}
 #app .pi4 .m4-grid .m4-field .m4-value textarea{min-width:0}
 </style>
 <style id="pi54">
-:is(#app .pi5 #ht-options [role=switch]) i{
+:is(#app .pi5 #ht-options [role=switch],#app .pi9 [role=switch]) i{
  position:relative;display:block;width:48px;height:28px;flex:none;border-radius:20px;
  background:#777582;transition:background-color .2s
 }
-:is(#app .pi5 #ht-options [role=switch]) i::before{
+:is(#app .pi5 #ht-options [role=switch],#app .pi9 [role=switch]) i::before{
  content:"";position:absolute;inset:3px 23px 3px 3px;width:auto;height:auto;transform:none;
  background:white;border-radius:11px;transition:left .24s cubic-bezier(.2,.82,.32,1),right .24s cubic-bezier(.32,.5,.32,1)
 }
-:is(#app .pi5 #ht-options [role=switch]):hover i{background:#555161}
-:is(#app .pi5 #ht-options [role=switch])[aria-checked=true] i{background:var(--ax-blue)}
-:is(#app .pi5 #ht-options [role=switch])[aria-checked=true]:hover i{background:#003bd6}
-:is(#app .pi5 #ht-options [role=switch])[aria-checked=true] i::before{left:23px;right:3px;transform:none;transition-timing-function:cubic-bezier(.32,.5,.32,1),cubic-bezier(.2,.82,.32,1)}
-:is(#app .pi5 #ht-options [role=switch]):focus-visible{outline:none}
-:is(#app .pi5 #ht-options [role=switch]):focus-visible i{outline:3px solid var(--ax-brand);outline-offset:3px}
+:is(#app .pi5 #ht-options [role=switch],#app .pi9 [role=switch]):hover i{background:#555161}
+:is(#app .pi5 #ht-options [role=switch],#app .pi9 [role=switch])[aria-checked=true] i{background:var(--ax-blue)}
+:is(#app .pi5 #ht-options [role=switch],#app .pi9 [role=switch])[aria-checked=true]:hover i{background:#003bd6}
+:is(#app .pi5 #ht-options [role=switch],#app .pi9 [role=switch])[aria-checked=true] i::before{left:23px;right:3px;transform:none;transition-timing-function:cubic-bezier(.32,.5,.32,1),cubic-bezier(.2,.82,.32,1)}
+:is(#app .pi5 #ht-options [role=switch],#app .pi9 [role=switch]):focus-visible{outline:none}
+:is(#app .pi5 #ht-options [role=switch],#app .pi9 [role=switch]):focus-visible i{outline:3px solid var(--ax-brand);outline-offset:3px}
 /* PI5.4 • Hledání, podmínky, společné výskyty */
 #app .layout.pi5 #ht-list .ht-node[aria-selected=true]>.ht-row [data-branch]:hover{color:#0050ff;background:#fff}
 #app .pi5 .ht-row [data-branch]{transition:color .14s,background .14s;cursor:pointer}
@@ -3419,6 +3419,184 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  #app .pi5 #ht-issues span{display:none}
 }
 @media(prefers-reduced-motion:reduce){#app .pi5 .h55-note{animation:none}}
+</style>
+<style id="pi9">
+#app .layout.ov.pi9>.ovmain{container-type:inline-size;display:flex;flex-direction:column;overflow:auto;--sub4:#585568;--accent:#ff6200;--sp:clamp(10px,1.55vh,16px);--edge:#dedee3;--ink:#161617}
+#app .layout.ov.pi9 .ovhead.pi-head{padding-bottom:0;border-bottom:0;margin:0 0 var(--sp)}
+#app .layout.ov.pi9 .pi-title{column-gap:12px}
+#app .pi9 [hidden]{display:none!important}
+#app .pi9 button{cursor:pointer}
+#app .pi9 button:disabled{opacity:.42;cursor:default}
+#app .pi9 :is(button,input,textarea,[tabindex]):focus-visible{outline:2px solid #6d29d9;outline-offset:2px}
+#app .pi9 .v9-grid{display:grid;grid-template-columns:1.9fr 1.15fr 1fr;gap:clamp(10px,1.42cqw,20px);padding:2px;min-height:290px;flex:1}
+#app .pi9 .v9-card{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative;padding:clamp(10px,1.15cqw,16px);border:1px solid var(--edge);border-radius:16px;background:white;gap:10px;transition:box-shadow .16s}
+#app .pi9 .v9-card:hover{box-shadow:0 3px 11px #12132b1a}
+#app .pi9 :is(.v9-name,.v9-actions,.v9-tools,.v9-foot,.v9-line,.v9-head,.v9-row){display:flex;align-items:center;gap:8px}
+#app .pi9 .v9-name>svg{width:24px;height:24px;color:#6d29d9;flex:none}
+#app .pi9 .v9-name h2{color:#161617;font:750 clamp(16px,1.8cqw,21px)/1.25 AxInter,sans-serif;letter-spacing:-.03em;margin:0}
+#app .pi9 .v9-name small{display:block;color:#575761;font:500 13px/1.5 AxInter,sans-serif;white-space:nowrap}
+#app .pi9 .v9-state{margin-left:auto;display:flex;align-items:center}
+#app .pi9 .v9-dot{display:block;width:10px;height:10px;border-radius:50%;background:#faa307}
+#app .pi9 .v9-actions{justify-content:space-between;gap:2px;border-top:1px solid var(--edge);padding-top:7px}
+#app .pi9 .v9-card [data-ax]{--ax-box:clamp(30px,3.55cqw,38px);--ax-glyph:18px}
+#app .pi9 svg{width:18px;height:18px;flex:none}
+#app .pi9 .v9-btn{border:1px solid #c9c9cf;background:white;font:700 14px AxInter,sans-serif;color:#161617;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;min-height:38px;gap:6px;padding:0 13px;transition:background .16s,color .16s,border-color .16s}
+#app .pi9 .v9-btn.primary,#app .pi9 .v9-btn:enabled:hover{background:#6d29d9;color:white;border-color:#6d29d9}
+#app .pi9 .v9-btn.primary:enabled:hover{background:#4b13bf;border-color:#4b13bf}
+#app .pi9 .v9-btn:active{scale:.98}
+#app .pi9 .v9-btn.red{background:#c61836;color:white;border-color:#c61836}
+#app .pi9 .v9-paper{flex:1;min-height:0;overflow:hidden}
+#app .pi9 .v9-port img{display:block;width:100%}
+#app .pi9 .v9-paper,#app .pi9 .v9-canvas{background:radial-gradient(#dcdce7 .85px,transparent 1px) 0 0/14px 14px,#f8f8fb;border-radius:10px}
+#app .pi9 .v9-paper{container-type:size;display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);padding:8px}
+#app .pi9 .v9-port{width:min(100cqw,calc(100cqh * var(--ratio) + 14px));height:min(100cqh,calc((100cqw - 14px)/var(--ratio)));overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior:contain;border-radius:7px;box-shadow:0 2px 9px #11112a29;outline:1px solid #20203933;background:white;cursor:zoom-in}
+#app .pi9 .v9-port img{height:auto;max-height:none;user-select:none;-webkit-user-drag:none}
+@container(max-width:780px){
+ #app .pi9 .v9-card{padding:8px;gap:7px}
+ #app .pi9 .v9-card [data-ax]{--ax-box:28px;--ax-glyph:16px}
+ #app .pi9 .v9-grid{grid-template-columns:1.55fr 1.1fr 1fr}
+ #app .pi9 .v9-name>svg{width:18px}
+ #app .pi9 .v9-name small{font-size:12px}
+ #app .pi9 .v9-name{gap:4px}
+}
+@container(max-width:585px){
+ #app .pi9 .v9-grid{grid-template-columns:1fr 1fr;min-height:630px}
+ #app .pi9 .v9-grid[data-mode="0"] article:first-child{grid-column:span 2}
+}
+#app .pi9 .v9-tools{margin:0 2px var(--sp);justify-content:space-between;flex-wrap:wrap}
+#app .pi9 .v9-options{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#app .pi9 .ht-toggle{flex:none;display:flex;align-items:center;min-height:38px;height:40px;padding:4px;gap:3px}
+#app .pi9 .ht-toggle button{height:30px;min-height:30px;font:680 13px AxInter,sans-serif;display:flex;align-items:center;justify-content:center;padding:0 clamp(8px,1.3cqw,20px)}
+#app .pi9 .v9-grid[data-mode="1"]{grid-template-columns:calc(var(--split) - 9px) 18px 1fr;gap:0}
+#app .pi9 .v9-grid[data-mode="2"]{grid-template-columns:1fr}
+#app .pi9 .v9-grid:not([data-mode="0"]) .v9-port{width:min(100%,var(--orig));height:100%}
+#app .pi9 .v9-grid:not([data-mode="0"]) .v9-actions{position:absolute;top:15px;right:13px;border:0;padding:0;gap:4px}
+#app .pi9 .v9-grid:not([data-mode="0"]) .v9-state{margin-left:3px}
+#app .pi9 .v9-grid:not([data-mode="0"]) .v9-card{container-type:inline-size}
+@container(max-width:305px){
+ #app .pi9 .v9-grid:not([data-mode="0"]) .v9-actions{position:static;justify-content:space-around}
+}
+#app .pi9 .v9-div{grid-column:2;grid-row:1;cursor:col-resize;touch-action:none;display:grid;place-items:center}
+#app .pi9 .v9-div:after{content:'';height:54px;width:5px;border-radius:4px;background:#a5a4b2;transition:background .16s}
+#app .pi9 .v9-div:hover:after,#app .pi9 .v9-div:active:after{background:#6d29d9}
+#app .pi9 .v9-name button{display:flex;align-items:center;gap:4px;background:none;border:0;font:inherit;color:inherit;padding:0}
+#app .pi9 .v9-name button:hover{color:#6d29d9}
+#app .pi9 .v9-pop{position:fixed;inset:auto;margin:0;padding:6px;min-width:175px;max-height:min(350px,85vh);overflow:auto;border-radius:14px;background:white;border:1px solid var(--edge,#dedee3);box-shadow:0 8px 26px #14162f24}
+#app .pi9 .v9-pop button{display:flex;align-items:center;gap:9px;font:550 14px AxInter,sans-serif;padding:10px 12px;color:#161617;background:white;border-radius:9px;border:0;width:100%;text-align:left}
+#app .pi9 .v9-pop button[aria-pressed=true]{background:#0050ff;color:white}
+#app .pi9 .v9-pop button:hover{background:#6d29d9;color:white}
+#app .pi9 [role=switch]{border:0;background:none;padding:0;display:flex;align-items:center;gap:8px;font:620 13px AxInter,sans-serif;color:#23232b;white-space:nowrap;cursor:pointer}
+#app .pi9 .v9-options{gap:14px}
+@container(max-width:840px){#app .pi9 [role=switch] span{display:none}}
+#app .pi9 .v9-pop input{width:100%;height:38px;border:1px solid #b2b1ba;border-radius:9px;padding:0 10px;font:500 14px AxInter,sans-serif}
+#app .pi9 .v9-pop:has(input){padding:10px;width:272px}
+#app .pi9 .v9-pop small{display:block;color:#575761;padding:12px}
+#app .pi9 .v9-list{margin-top:7px;max-height:min(260px,52vh);overflow:auto;padding:3px;scrollbar-gutter:stable;overscroll-behavior:contain}
+#app .pi9 .v9-toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);border-radius:13px;font:650 14px AxInter,sans-serif;background:#161617;color:white;box-shadow:0 5px 16px #18192525;z-index:3000;padding:13px 20px;pointer-events:none}
+#app .pi9 .v9-jump{font-size:13px}
+@container(max-width:725px){#app .pi9 .v9-tools .ht-toggle button{padding-inline:7px;font-size:12px}#app .pi9 .v9-jump{padding:0 7px;font-size:12px}}
+#app .pi9 .v9-detail{width:96vw;height:95vh;overflow:hidden;padding:0 16px 12px;border-radius:20px;--edge:#dedee3}
+#app .pi9 .v9-head{display:grid;grid-template-columns:1fr auto 1fr;min-height:62px;gap:12px}
+#app .pi9 .v9-head .v9-line{justify-content:flex-end;gap:4px}
+#app .pi9 .v9-head h2{display:flex;gap:12px;align-items:center;font:750 22px AxInter,sans-serif;letter-spacing:-.03em;margin:0}
+#app .pi9 .v9-head small{color:#575761;font:500 14px AxInter,sans-serif;letter-spacing:0}
+#app .pi9 .v9-space{display:flex;gap:12px;min-height:0;flex:1}
+#app .pi9 .v9-canvas{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;touch-action:none;user-select:none;display:flex}
+#app .pi9 .v9-sheet{position:relative;margin:auto;flex:none;box-shadow:0 2px 12px #11112a20}
+#app .pi9 .v9-sheet>img{width:100%;height:auto;max-height:none;display:block;pointer-events:none}
+@media(max-width:950px){#app .pi9 .v9-head h2{display:block;font-size:17px}#app .pi9 .v9-head small{display:block;font-size:12px}}
+#app .pi9 .v9-canvas{cursor:grab}
+#app .pi9 .v9-canvas:active{cursor:grabbing}
+#app .pi9 .v9-zoom{display:flex;align-items:center;justify-content:center;align-self:center;gap:4px;padding:4px;background:white;border-radius:13px;border:1px solid var(--edge);margin-top:9px;box-shadow:0 2px 6px #1010230d;--ax-box:32px}
+#app .pi9 .v9-zoom output{min-width:60px;font:700 14px AxInter,sans-serif;text-align:center}
+#app .pi9 .v9-zoom i{height:20px;margin:0 4px;border-left:1px solid var(--edge)}
+#app .pi9 .v9-real{font:700 14px AxInter,sans-serif;padding:0 8px;height:32px;color:#161617;background:white;border:none;border-radius:9px}
+#app .pi9 .v9-zoom button[aria-pressed=true]:enabled{background:#0050ff;color:white}
+#app .pi9 .v9-real:hover{background:#6d29d9;color:white}
+#app .pi9 .v9-map{display:flex;align-items:center;justify-content:center;border:1px solid var(--edge);border-radius:11px;width:clamp(72px,8vw,134px);padding:7px;background:#f7f7f9}
+#app .pi9 .v9-map>div{height:100%;width:100%;position:relative;cursor:crosshair;touch-action:none;user-select:none;overflow:hidden;border-radius:4px}
+#app .pi9 .v9-map img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#app .pi9 .v9-map span{position:absolute;box-shadow:0 0 0 1600px #10101e66,inset 0 0 0 1px white;border:2px solid #0050ff;pointer-events:none}
+#app .pi9 .v9-layer{position:relative}
+#app .pi9 .v9-fold{position:absolute;left:0;right:0;transform:translateY(-100%);height:0;border-bottom:2px dashed #0050ff;pointer-events:none;filter:drop-shadow(0 1px 0 white)}
+#app .pi9 .v9-fold span{position:absolute;bottom:2px;right:0;padding:3px 6px;border-radius:6px 0 0;background:#0050ff;color:white;font:650 11px AxInter,sans-serif}
+#app .pi9 [data-v9=fold][aria-pressed=true]:enabled{background:#0050ff;color:white}
+#app .pi9 .v9-options{gap:9px}
+#app .pi9 .v9-canvas:focus-visible{outline-offset:1px}
+
+#app .pi9 .v9-row{justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+#app .pi9 .v9-modal{--sub4:#585568;--edge:#dedee3}
+#app .pi9 .v9-modal textarea{display:block;width:100%;border:1px solid #acacb3;border-radius:12px;padding:12px;resize:vertical;font:450 15px/1.45 AxInter,sans-serif;margin:8px 0}
+#app .pi9 .v9-modal label{font:650 14px AxInter,sans-serif}
+#app .pi9 .v9-modal .v9-text{color:#161617;font:600 16px/1.5 AxInter,sans-serif;overflow-wrap:anywhere;white-space:pre-wrap}
+#app .pi9 .v9-notes button{border:0;border-bottom:1px solid var(--edge);width:100%;display:flex;align-items:center;text-align:left;background:white;font:550 14px/1.4 AxInter,sans-serif;padding:9px;gap:12px;overflow-wrap:anywhere}
+#app .pi9 .v9-notes button:hover{color:#6d29d9}
+#app .pi9 :is(.v9-notes b,.v9-count,.v9-pin){border:0;color:white;background:#c61836;font:750 13px AxInter,sans-serif;border-radius:7px;min-width:22px;height:22px;display:grid;place-items:center}
+#app .pi9 .v9-pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 2px white,0 1px 9px #1115;min-width:25px;height:25px;z-index:1}
+#app .pi9 .v9-pin:hover{scale:1.08}
+#app .pi9 .v9-sheet.marking{cursor:crosshair}
+#app .pi9 .v9-place{display:flex;align-items:center;gap:12px;position:absolute;bottom:72px;left:50%;transform:translateX(-50%);background:#161617;color:white;padding:7px 8px 7px 14px;font:650 14px AxInter,sans-serif;border-radius:14px;z-index:5}
+#app .pi9 .v9-place button{min-height:32px}
+#app .pi9 .v9-actions .is-ok:not(:hover){color:#078247}
+#app .pi9 .v9-foot:not(:empty){margin-top:7px}
+#app .pi9 .findings{color:#c61836;border:0;min-height:28px;padding:0 5px}
+#app .pi9 .findings:hover{background:#c61836}
+#app .pi9 .v9-map{width:clamp(60px,6vw,108px);background:white}
+#app .pi9 .v9-map>div{background:radial-gradient(#d5d4db .8px,transparent 1px) 0 0/9px 9px,#f6f6f9}
+#app .pi9 .v9-map span{box-shadow:0 0 0 1500px #15152522,inset 0 0 0 1px #fff}
+#app .pi9 .v9-map b{position:absolute;background:#ef233c;width:9px;height:9px;border-radius:50%;right:2px;box-shadow:0 0 0 2px white;pointer-events:none}
+#app .pi9 .v9-modal .p2-options svg{flex:none}
+#app .pi9 .v9-modal .p2-options button{text-align:left;font:650 14px AxInter,sans-serif}
+#app .pi9 .v9-modal .p2-options button:hover svg{color:white}
+#app .pi9 .v9-export{justify-content:space-between}
+#app .pi9 .v9-out{display:flex;align-items:center;gap:6px;min-height:40px;margin-left:auto;font:540 14px AxInter,sans-serif}
+#app .pi9 .v9-out .p2-dots i{background:#6d29d9}
+#app .pi9 .v9-modal .p2-options [data-format=zip]{grid-column:span 2}
+#app .pi9 .v9-modal [data-ax=icon]:enabled:hover svg{color:white}
+#app .pi9 .v9-modal .cv-download{min-width:120px;height:40px;padding:0 12px}
+#app .pi9 .v9-modal .cv-download svg{color:white}
+#app .pi9 .v9-sheet.cutting{overflow:hidden;cursor:crosshair}
+#app .pi9 .v9-sheet.cutting .v9-pin{pointer-events:none}
+#app .pi9 .v9-select{position:absolute;box-shadow:0 0 0 20000px #10101c66;outline:2px solid #0050ff;outline-offset:0;border:1px solid white;pointer-events:none}
+#app .pi9 .v9-detail:has(.v9-crop) :is(.v9-zoom,.v9-head),#app .pi9 .v9-detail:has(.v9-place) .v9-line{pointer-events:none;opacity:.5}
+#app .pi9 .v9-place .v9-btn.primary{color:white}
+
+#app .p3 .sumShot .rpport:not(:has(img)){display:flex;align-items:center;text-align:center;padding:6px;color:#575761;font:500 13px AxInter,sans-serif}
+#app .pi9 .v9-export [role=switch] span{display:inline}
+#app .pi9 .v9-missing{display:flex;flex-direction:column;align-items:center;gap:12px;color:#585568;text-align:center;font:550 14px AxInter,sans-serif}
+#app .pi9 .v9-missing svg{width:26px;height:26px}
+#app .pi9 .v9-missing i{background:#6d29d9}
+#app .pi9 .v9-fix{background:none;color:#6d29d9;border:0;font:700 13px AxInter,sans-serif;padding:0}
+#app .pi9 .v9-fix:hover{text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+ #app .pi9 .v9-card,#app .pi9 .v9-pop:popover-open,#app .pi9 .v9-detail[open]{animation:pi2-enter .18s ease-out}
+ #app .pi9 .v9-toast{animation:v9-toast 2.2s ease both}
+ #app .pi9 .v9-pin{animation:v9-marker .2s ease-out}
+}
+@keyframes v9-toast{0%,100%{opacity:0;translate:0 6px}10%,86%{opacity:1;translate:0}}
+@keyframes v9-marker{from{opacity:0;scale:.7}}
+@media(prefers-reduced-motion:reduce){#app .pi9 *,#app .pi9 *:before,#app .pi9 *:after{animation:none!important;transition:none!important}}
+#app .pi9 .v9-pin{border-radius:50%;font:750 13px/1 AxInter,sans-serif;min-height:26px;height:26px;min-width:26px;width:26px;padding:0;display:grid;place-items:center}
+#app .pi9 .v9-toast:has(button){pointer-events:auto;display:flex;align-items:center;gap:12px;padding:6px 12px}
+#app .pi9 .v9-toast button{background:transparent;border:none;color:white;text-decoration:underline;text-underline-offset:4px;padding:0 6px}
+#app .pi9 .v9-options [role=switch] i{border-radius:30px}
+#app .pi9 .v9-head .v9-line{--ax-box:34px}
+#app .pi9 .v9-pop button[aria-pressed=true]:hover{background:#0050ff}
+#app .pi9 .v9-name .v9-count{height:22px;font:700 12px AxInter,sans-serif;background:#c61836;color:white;justify-content:center;border-radius:7px}
+#app .pi9 .v9-name .v9-count:hover{background:#a40e2b}
+#app .pi9 .v9-name button:focus-visible{border-radius:5px}
+#app .pi9 .v9-modal .p2-options [aria-pressed=true]:not(:hover){color:#0050ff}
+@container(max-width:680px){#app .pi9 .v9-tools{gap:4px}#app .pi9 .v9-options{gap:6px}}
+
+#app .pi9 .v9-map{position:relative}
+#app .pi9 .v9-map output{position:absolute;right:calc(100% + 6px);max-width:235px;white-space:nowrap;pointer-events:none;background:#17171b;color:white;padding:7px 10px;border-radius:8px;font:600 13px AxInter,sans-serif;box-shadow:0 3px 10px #0002;z-index:5}
+#app .pi9 .v9-map:not(:hover) output{display:none}
+#app .pi9 .v9-layer:has(.v9-fold){overflow:clip}
+#app .pi9 .v9-modal .p2-options [data-format]:enabled:hover{color:white}
+#app .pi9 .v9-modal .p2-options [data-format]:disabled{pointer-events:none}
+#app .pi9 .v9-zoom [aria-pressed=true]:enabled:hover{background:#003bd6}
+#app .pi9 .v9-canvas .v9-sheet:has(.v9-fold):not(.cutting){overflow:clip}
+
 </style>
 <style id="pi8">
 #app .layout.ov.pi8>.ovmain{container-type:inline-size;--sub4:#585568;--accent:#ff6200;--sp:clamp(10px,1.55vh,16px);--edge:#dedee3;--ink:#161617}
@@ -4506,21 +4684,21 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 /* From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/afraid-yak-30
    MIT License, Copyright (c) satyamchaudharydev (satyam) */
 /* AXO 13 a 55 • vlastní animace obsahu, společný tooltip AXO */
-#app :is(#cv,.pi8) button.cv-download:enabled{
+#app :is(#cv,.pi8,.pi9) button.cv-download:enabled{
  position:relative;overflow:hidden;text-align:center;border-radius:11px;
  background:#6d29d9;color:#fff;border:0;box-shadow:none;
  font-weight:650;font-family:AxInter,Inter,Arial,sans-serif;
  transition:background-color .15s,box-shadow .15s,scale 90ms
 }
-#app :is(#cv,.pi8) button.cv-download:enabled:hover{background:#4b13bf}
-#app :is(#cv,.pi8) button.cv-download:enabled:active{scale:.98}
-#app :is(#cv,.pi8) button.cv-download:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:0 0 0 2px #6d29d9}
-:is(#cv,.pi8) .cv-dl-frame{position:relative;display:grid;align-items:center;width:100%;height:100%;overflow:hidden;color:inherit}
-:is(#cv,.pi8) .cv-dl-label,:is(#cv,.pi8) .cv-dl-icon{display:flex;align-items:center;justify-content:center;top:0;width:100%;height:100%;position:relative;transition:transform .26s var(--ax-ease);white-space:nowrap}
-:is(#cv,.pi8) .cv-dl-icon{transform:translateY(100%);position:absolute;left:0}
-:is(#cv,.pi8) .cv-dl-icon svg{width:20px;height:20px;stroke-width:1.8}
-:is(#cv,.pi8) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-label{transform:translateY(-100%)}
-:is(#cv,.pi8) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-icon{transform:translateY(0)}
+#app :is(#cv,.pi8,.pi9) button.cv-download:enabled:hover{background:#4b13bf}
+#app :is(#cv,.pi8,.pi9) button.cv-download:enabled:active{scale:.98}
+#app :is(#cv,.pi8,.pi9) button.cv-download:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:0 0 0 2px #6d29d9}
+:is(#cv,.pi8,.pi9) .cv-dl-frame{position:relative;display:grid;align-items:center;width:100%;height:100%;overflow:hidden;color:inherit}
+:is(#cv,.pi8,.pi9) .cv-dl-label,:is(#cv,.pi8,.pi9) .cv-dl-icon{display:flex;align-items:center;justify-content:center;top:0;width:100%;height:100%;position:relative;transition:transform .26s var(--ax-ease);white-space:nowrap}
+:is(#cv,.pi8,.pi9) .cv-dl-icon{transform:translateY(100%);position:absolute;left:0}
+:is(#cv,.pi8,.pi9) .cv-dl-icon svg{width:20px;height:20px;stroke-width:1.8}
+:is(#cv,.pi8,.pi9) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-label{transform:translateY(-100%)}
+:is(#cv,.pi8,.pi9) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-icon{transform:translateY(0)}
 #cv #cmpsave.cv-download{height:40px;padding-inline:16px}
 /* QT1.1 • příjem obrázků a výchozí nastavení */
 #app #cv #cvleft{border:none;background:none;box-shadow:none;padding:0}
@@ -22592,7 +22770,7 @@ function piOverviewData(report){
   issues.length?[issues.some(x=>x.status[0]==='Chyba')?'bad':'warn',issues.length,linkNote]:ok(linkNote),
   diff.length||unknown.length?[diff.length?'bad':'warn',diff.length+unknown.length,priceNote]:priceScope.length?ok(priceNote):['none',0,priceNote],
   pics8.mark,
-  [screens===3?'manual':'none',0,screens===3?'Vzhled stránky vyžaduje ruční kontrolu.':'K dispozici je '+screens+' ze 3 snímků.'],
+  review9(report.views),
   check.state?[check.state===2?'bad':'warn',check.rows.filter(row=>row.state).length,'Adresa pro sdílení vyžaduje kontrolu.']:ok('Adresa pro sdílení odpovídá stránce.')
  ];
  return {states,links,scope,headings,h1,diff,unknown,screens,priceScope,pics8};
@@ -22639,7 +22817,7 @@ function overview(){
   const affected=states.filter(([,n])=>n).length,done=states.length-areas('none');
   const resultLabel=hvHitsLabel(count())+(affected?(affected===4?' ve ':' v ')+affected+' '+(affected===1?'oblasti':'oblastech'):'');
   if(title.textContent!==resultLabel)title.textContent=resultLabel;
-  const metric=(tone,ic,headline,sub)=>\`<button type="button" data-tone="\${tone}" data-ax-tip="\${tone==='all'?'Všechny oblasti. Snímky vyžadují ruční kontrolu.':tone==='bad'?'Zvýraznit chyby':tone==='warn'?'Zvýraznit doporučení':'Zvýraznit oblasti bez nálezů'}" aria-pressed="false" \${tone!=='all'&&!areas(tone)?'disabled':''}>
+  const metric=(tone,ic,headline,sub)=>\`<button type="button" data-tone="\${tone}" data-ax-tip="\${tone==='all'?'Všechny oblasti. '+states[5][2]:tone==='bad'?'Zvýraznit chyby':tone==='warn'?'Zvýraznit doporučení':'Zvýraznit oblasti bez nálezů'}" aria-pressed="false" \${tone!=='all'&&!areas(tone)?'disabled':''}>
    \${icon(ic)}<span><b>\${headline}</b><small>\${sub}</small></span></button>\`;
   const areaCount=t=>plural(areas(t),'oblast','oblasti','oblastí');
   const meter=states.map(([tone])=>\`<i class="\${tone}"></i>\`).join('');
@@ -22667,7 +22845,7 @@ function overview(){
    const name=\`<span class="p3-name">\${symbols[i]}\${i===5?'Mobilní náhled':names[i]}</span>\`;
    if(i===5){
     const mobile=card.querySelector('.p3-mobile');
-    mobile.innerHTML=name+state;
+    mobile.innerHTML=name+state.replace('>'+label+'<','>'+esc(note)+'<');
     mobile.setAttribute('aria-label','Responzivní náhledy. '+note);
     mobile.dataset.axTip='Dostupné snímky '+screens+' ze 3';
     continue;
@@ -22721,8 +22899,8 @@ function overview(){
  if(!snap.images[2]){port.textContent='Náhled není dostupný';return}
  port.replaceChildren(snap.images[2]);
  port.scrollTop=snap.offsets[2]*(port.scrollHeight-port.clientHeight);
- port.onscroll=()=>snap.offsets[2]=port.scrollTop/Math.max(1,port.scrollHeight-port.clientHeight);
- port.onclick=()=>{show('Responzivní náhledy');const dlg=app.querySelector('.rpd');dlg.addEventListener('close',()=>{if(dlg.isConnected){overview();app.querySelector('.rpport').focus({preventScroll:true})}},{once:true});snap.ready.then(()=>app.querySelector('[data-zoom="2"]')?.click())};
+ port.onscroll=()=>{if(!port.isConnected)return;snap.offsets[2]=port.scrollTop/Math.max(1,port.scrollHeight-port.clientHeight);const s=inspection9(snap);if(s.pos)s.pos[2]=snap.offsets[2]*Math.max(0,snap.images[2].naturalHeight-844)};
+ port.onclick=()=>{show('Responzivní náhledy');const dlg=app.querySelector('.rpd');dlg.addEventListener('close',()=>{if(dlg.isConnected){overview();app.querySelector('.rpport').focus({preventScroll:true})}},{once:true});app.querySelector('.pi9')?.openMobile()};
  port.onkeydown=e=>{if(e.key==='Enter')port.click()}
  })
 }
@@ -23773,7 +23951,7 @@ function inspectorHeader(title,saved){
   'Odkazy a CTA':'Kontrola cílových adres, funkčnosti odkazů a akcí tlačítek',
   'Ceny a nabídky':'Kontrola cen na stránce a jejich shody se strukturovanými daty',
   'Obrázky':'Soubory, rozměry a alternativní texty',
-  'Responzivní náhledy':'Snímky stránky v době kontroly',
+  'Responzivní náhledy':'Snímky stránky na počítači, tabletu a mobilu v době analýzy',
   'OG Social':'Údaje Open Graph a náhledy sdílení'
  };
  return \`<div class="ovhead pi-head">
@@ -27401,7 +27579,649 @@ function prepareViews(){
  }));
  return result.ready
 }
+// PI9.1 – Kontrola patří ke konkrétní analýze. Dostupný snímek ještě není ověřený.
+function inspection9(snap){
+ return snap.check9??={checked:[false,false,false],notes:[],mode:0,devices:[0,2],active:0,split:60,case:'oneplay'};
+}
+function review9(snap){
+ const s=inspection9(snap),n=snap.images.filter(Boolean).length,k=s.checked.filter((v,i)=>v&&snap.images[i]).length;
+ if(s.notes.length)return ['bad',s.notes.length,hvPlural(s.notes.length,'problém','problémy','problémů')];
+ if(s.pending?.size)return ['none',0,'Pořizuji snímky…'];
+ if(s.short)return ['none',0,'Neúplný snímek mobilu'];
+ if(n<3)return ['none',0,n?'Snímky '+n+' ze 3':'Snímky nejsou dostupné'];
+ return k===3?['ok',0,'Zkontrolováno']:['manual',0,k?'Zkontrolováno '+k+' ze 3':'Čeká na ruční kontrolu'];
+}
+function views9(){
+ const area=names[5],snap=axoDashboard.currentReport().views,s=inspection9(snap);
+ piSection(area);
+ const {escape:esc,icon}=axoLinks;
+ piApp.innerHTML=\`<div class="layout ov pi9">\${sideNav(area)}<div class="ovmain">\${inspectorHeader(area)}<div class="v9-tools"></div><div class="v9-grid"></div><div class="v9-foot"></div></div></div>\`;
+ const root=piApp.querySelector('.pi9'),q=sel=>root.querySelector(sel),all=sel=>Array.from(root.querySelectorAll(sel)),grid=q('.v9-grid'),tools=q('.v9-tools'),foot=q('.v9-foot');
+ q('.pi-title h1').insertAdjacentHTML('afterend','<span class="m6-badge" role="status"></span>');
+ function status(){
+  const [tone,n,label]=review9(snap),badge=q('.m6-badge');
+  badge.dataset.tone=tone==='manual'?'warn':tone;
+  badge.innerHTML=icon(({manual:'triangle-alert',bad:'circle-x',ok:'circle-check',none:'circle-dashed'})[tone])+label;
+  piUpdateMarks();
+ }
+ function render(){status();fill();layout();availability();bindPorts();paint();marks();q('[data-v9=sync]').hidden=s.mode===2;}
+ // PI9.2 – Kompaktní karty se společnými ikonovými akcemi.
+ const paths={expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',flag:'M5 22V4q4-3 8-1t7 0v11q-3 2-7 0t-8 1',plus:'M4 12h16M12 4v16',minus:'M4 12h16',fit:'M3 5v14m18-14v14M6 12h12m-9-3-3 3 3 3m6-6 3 3-3 3',map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16',page:'M5 2h14v20H5zM8 6h8m-8 4h8m-8 4h8',close:'M6 6l12 12M6 18 18 6',prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',crop:'M6 3v15h15M3 6h15v15',more:'M5 12h.2M12 12h.2M19 12h.2',arrow:'M6 9l6 6 6-6'};
+ const glyph=k=>paths[k]?rpSvg(\`<path d="\${paths[k]}"/>\`):picIcon(k);
+ const tool=(cmd,title,k,attrs='')=>\`<button type="button" data-ax="icon" data-v9="\${cmd}" data-ax-tip="\${esc(title)}" aria-label="\${esc(title)}" \${attrs}>\${glyph(k)}</button>\`;
+ const btn=(cmd,title,cls='')=>\`<button type="button" class="v9-btn \${cls}" data-v9="\${cmd}">\${title}</button>\`;
+ const dims=(w,h)=>w+' × '+h+' px';
+ const visible=()=>s.mode===2?[s.active]:s.mode===1?s.devices:[0,1,2];
+ const image=i=>snap.images[i];
+ function card(i){
+  const [name,w,h,,path]=profiles[i],a=\`data-i="\${i}"\`;
+  return \`<article class="v9-card" \${a}><div class="v9-name">\${rpSvg(path)}<div><h2>\${name}</h2><small>\${dims(w,h)}</small></div><div class="v9-state"></div></div>
+  <div class="v9-paper"><div class="v9-port" role="region" aria-label="\${name}, posuvný náhled" tabindex="0" style="--ratio:\${w/h};--orig:\${w+14}px"></div></div>
+  <div class="v9-actions">\${tool('open','Zvětšit náhled','expand',\`data-zoom="\${i}"\`)}\${tool('copy','Kopírovat aktuální výřez','copy') }\${tool('export','Stáhnout snímek','download')}\${tool('check','Ruční kontrola','circle-check')}</div></article>\`;
+ }
+ function fill(){
+  grid.innerHTML=visible().map(card).join('');
+  for(const el of all('.v9-card')){
+   const i=+el.dataset.i,port=el.querySelector('.v9-port'),pic=image(i);
+   if(pic){const layer=document.createElement('div');layer.className='v9-layer';layer.append(pic.cloneNode());port.append(layer)}else port.textContent='Náhled není dostupný';
+
+  }
+ }
+ // PI9.3 – Pozici ukládáme v pixelech původního snímku.
+ const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+ const ports=()=>all('.v9-port:has(img)');
+ const idx=el=>+el.closest('[data-i]')?.dataset.i;
+ const scale=el=>el.querySelector('img').getBoundingClientRect().width/profiles[idx(el)][1];
+ const at=el=>el.scrollTop/scale(el);
+ const pos=s.pos??=profiles.map((p,i)=>(snap.offsets[i]||0)*Math.max(0,(image(i)?.naturalHeight||0)-p[2]));
+ function move(el,y){
+  el.scrollTop=y*scale(el);el.lock=el.scrollTop;remember(el);
+ }
+ function remember(el){
+  const i=idx(el);
+  pos[i]=at(el);snap.offsets[i]=clamp(pos[i]/Math.max(1,image(i).naturalHeight-profiles[i][2]),0,1);
+ }
+ function bindPorts(){
+  for(const el of ports()){
+   const i=idx(el);
+   move(el,pos[i]);el.onscroll=()=>{
+    if(!el.isConnected||!el.clientHeight||!image(i)||dlg.open)return;
+    if(el.scrollTop===el.lock)return;
+    el.lock=null;remember(el);s.active=i;sync(i);
+   };
+   el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();el.click()}};
+  }
+ }
+ const observer=new ResizeObserver(()=>{if(!root.isConnected||dlg.open)return;for(const el of ports())move(el,pos[idx(el)])});
+ observer.observe(grid);
+ // PI9.4 – Přepnutí rozložení nemění uložené snímky.
+ const toggle=(cmd,labels,label)=>\`<div class="ht-toggle" role="group" aria-label="\${label}">\${labels.map((v,i)=>\`<button data-v9="\${cmd}" data-n="\${i}" aria-pressed="false">\${v}</button>\`).join('')}</div>\`;
+ const modes=toggle('mode',['Všechny','Porovnat','Samostatně'],'Režim zobrazení');
+ const devices=profiles.map(p=>p[0]);
+ tools.innerHTML=modes+'<div class="v9-options"></div>';
+ const opts=q('.v9-options');
+ function layout(){
+  grid.dataset.mode=s.mode;
+  all('[data-v9=mode]').forEach((el,i)=>el.setAttribute('aria-pressed',i===s.mode));
+  if(s.mode===1){
+   grid.insertAdjacentHTML('beforeend','<div class="v9-div" role="separator" aria-label="Poměr šířek" aria-orientation="vertical" tabindex="0"></div>');
+   const bar=q('.v9-div');
+   function split(n){
+    s.split=clamp(n,Math.min(50,Math.max(25,19000/grid.clientWidth)),Math.max(50,Math.min(75,100-19000/grid.clientWidth)));
+    grid.style.setProperty('--split',s.split+'%');
+    bar.setAttribute('aria-valuenow',Math.round(s.split));
+    requestAnimationFrame(()=>ports().forEach(el=>move(el,pos[idx(el)])));
+   }
+   bar.onpointerdown=e=>bar.setPointerCapture(e.pointerId);
+   bar.onpointermove=e=>{if(bar.hasPointerCapture(e.pointerId))split(100*(e.clientX-grid.getBoundingClientRect().left)/grid.clientWidth)};
+   bar.ondblclick=()=>split(60);
+   bar.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home'].includes(e.key)){e.preventDefault();split(e.key==='Home'?60:s.split+(e.key==='ArrowLeft'?-2:2))}};
+   split(s.split);
+  }
+  for(const name of all('.v9-name h2')){
+   const i=idx(name);
+   if(s.mode)name.innerHTML=\`<button data-v9="device" aria-label="Změnit zařízení, \${devices[i]}" aria-haspopup="true">\${devices[i]}\${glyph('arrow')}</button>\`;
+  }
+ }
+ const pop=document.createElement('div');pop.className='v9-pop';pop.popover='auto';root.append(pop);
+ function menu(b,html){
+  if(pop.matches(':popover-open'))pop.hidePopover();
+  pop.innerHTML=html;pop.showPopover();
+  const r=b.getBoundingClientRect();
+  pop.style.left=clamp(r.left,10,innerWidth-pop.offsetWidth-12)+'px';
+  pop.style.top=clamp(r.bottom+6+pop.offsetHeight>innerHeight?r.top-6-pop.offsetHeight:r.bottom+6,10,innerHeight-pop.offsetHeight-10)+'px';
+  pop.querySelector('input,button:not(:disabled)')?.focus({preventScroll:true});
+ }
+ function deviceMenu(b,i){
+  menu(b,devices.map((v,j)=>\`<button data-v9="select" data-i="\${i}" data-n="\${j}" aria-pressed="\${i===j}">\${rpSvg(profiles[j][4])}\${v}</button>\`).join(''));
+ }
+ const actions={
+  mode(b,i,n){s.mode=n;if(n===1&&!s.devices.includes(s.active))s.active=s.devices[0];render();if(s.sync)sync(s.active)},
+  device:deviceMenu,
+  select(b,i,n){
+   if(s.mode===1)s.devices=s.devices.map(d=>d===i?n:d===n?i:d);
+   const y=s.sync&&image(i)?paired(pos[i],i,n):pos[n];s.active=n;pos[n]=y;render();q(\`article[data-i="\${n}"] h2 button\`)?.focus();
+  }
+ };
+ root.addEventListener('click',e=>{
+  const b=e.target.closest('[data-v9]');if(!b||b.disabled)return;
+  if(pop.contains(b))pop.hidePopover();
+  if(dlg.contains(b)&&(cropping||placing)&&!['stop','cancelCrop','useCrop','close'].includes(b.dataset.v9))return;
+  actions[b.dataset.v9]?.(b,idx(b),+b.dataset.n,e);
+ });
+ // PI9.5 – Ručně ověřené souřadnice v ukázkových snímcích Oneplay.
+ // Dvojice bloků, které na desktopu sdílejí řádek, mají stejnou výšku kotvy.
+ const anchors=[
+ ['Začátek stránky',0,0,0],['Přizpůsobte si Oneplay',960,1050,1090],['HBO Max',1110,1300,1310],
+ ['Rodinné sledování',1110,1730,1800],['TV kanály',1760,2240,2370],
+ ['Nabídka tarifů',2180,2760,3010],['Komfort',2340,2970,3240],['Extra Zábava',2340,3790,4070],
+ ['Extra Sport',2340,4930,5240],['Maximum',2340,6150,6470],['Výběr tarifu',3810,7510,7820],
+ ['Zařízení k Oneplay',4480,8120,8580],['Jak si objednat Oneplay?',5100,9240,9700],
+ ['Oneplay výhodněji u O₂',5710,10230,10780],['Ceny s O₂ Spolu',5890,10460,11000],
+ ['Výhody Oneplay',6230,10770,11510],['Časté otázky',7110,11640,12340],['Další služby',8600,13090,13640],
+ ['Patička',9000,13740,14580],['Konec stránky',9918,15071,15730]];
+ function paired(y,i,j){
+  if(s.anchor!=null&&Math.abs(y-anchors[s.anchor][i+1])<4)return anchors[s.anchor][j+1];
+  const k=anchors.findIndex((a,k)=>a[i+1]<=y&&anchors[k+1]?.[i+1]>y);
+  if(k<0)return y<=0?0:anchors.at(-1)[j+1];
+  let a=anchors[k],b=anchors[k+1];
+  if(i===0&&k>0&&anchors[k-1][1]===a[1]){
+   let first=k;while(first>0&&anchors[first-1][1]===a[1])first--;
+   a=anchors[s.anchor>=first&&s.anchor<=k?s.anchor:first];
+  }
+  return a[j+1]+(y-a[i+1])/(b[i+1]-a[i+1])*(b[j+1]-a[j+1]);
+ }
+ function sync(i){
+  if(!s.sync||!image(i))return;
+  for(const el of ports())if(idx(el)!==i)move(el,paired(pos[i],i,idx(el)));
+ }
+ const sw=(key,label,on=s[key])=>\`<button role="switch" aria-checked="\${!!on}" data-v9="\${key}" aria-label="\${label}" data-ax-tip="\${label}"><i></i><span>\${label}</span></button>\`;
+ opts.innerHTML=sw('sync','Synchronizovat posun');
+ actions.sync=b=>{s.sync=!s.sync;b.setAttribute('aria-checked',s.sync);sync(s.active)};
+ // PI9.6 – Hledání sekce skáče na stejné místo i bez propojeného posunu.
+ const norm=v=>v.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'');
+ opts.insertAdjacentHTML('beforeend',btn('jump','Přejít na část stránky'+glyph('arrow'),'v9-jump'));
+ actions.jump=b=>{
+  menu(b,\`<input type="search" aria-label="Hledat část stránky" placeholder="Hledat část stránky"><div class="v9-list">\${anchors.map(([v],n)=>\`<button data-v9="go" data-n="\${n}">\${v}</button>\`).join('')}</div><small hidden>Žádná část neodpovídá hledání</small>\`);
+  const input=pop.querySelector('input');
+  input.oninput=()=>{
+   for(const el of pop.querySelectorAll('button'))el.hidden=!norm(el.textContent).includes(norm(input.value.trim()));
+   pop.querySelector('small').hidden=!!pop.querySelector('button:not([hidden])');
+  };
+  input.onkeydown=e=>{const first=pop.querySelector('button:not([hidden])');if(e.key==='Enter'){e.preventDefault();first?.click()}if(e.key==='ArrowDown'){e.preventDefault();first?.focus()}};
+ };
+ pop.onkeydown=e=>{
+  if(e.target.tagName!=='BUTTON'||!['ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();const list=[...pop.querySelectorAll('button:not([hidden])')];
+  list[(list.indexOf(e.target)+(e.key==='ArrowUp'?-1:1)+list.length)%list.length].focus();
+ };
+ actions.go=(b,i,n)=>{
+  s.anchor=n;
+  for(let j=0;j<3;j++)pos[j]=anchors[n][j+1];
+  for(const el of ports())move(el,pos[idx(el)]);
+  q('[data-v9=jump]').focus({preventScroll:true});
+  if(s.short&&anchors[n][3]>=image(2)?.naturalHeight)notice('Na mobilním snímku tato část chybí');else notice(anchors[n][0]);
+ };
+ function notice(text,host=root){
+  q('.v9-toast')?.remove();
+  const toast=document.createElement('div');toast.className='v9-toast';toast.setAttribute('role','status');toast.textContent=text;host.append(toast);
+  setTimeout(()=>toast.remove(),2200)
+ }
+ // PI9.7 – Tentýž detail z Přehledu, karet i dvojice.
+ const dlg=document.createElement('dialog');dlg.className='rpd v9-detail';dlg.setAttribute('aria-labelledby','v9-title');root.append(dlg);
+ dlg.innerHTML=\`<div class="v9-head"><h2 id="v9-title"></h2>\${toggle('choose',devices,'Zařízení')}
+  <div class="v9-line">\${tool('copy','Kopírovat aktuální výřez','copy')}\${tool('export','Stáhnout snímek','download')}\${tool('check','Ruční kontrola','circle-check')}\${tool('close','Zavřít','close')}</div></div>
+  <div class="v9-space"><div class="v9-canvas" tabindex="0" role="region" aria-label="Zvětšený snímek"><div class="v9-sheet"></div></div></div><div class="v9-zoom"></div>\`;
+ const canvas=q('.v9-canvas'),sheet=q('.v9-sheet'),zoom=q('.v9-zoom');
+ let current=0,factor=1,fit='default';
+ function open(i,y=pos[i]){
+  if(!image(i)||pending.has(i))return;
+  place(false);current=i;dlg.dataset.i=i;trackMap.querySelector('img').src=image(i).src;
+  const [name,w,h]=profiles[i];
+  dlg.querySelector('[data-v9=check]').disabled=!!s.short&&i===2;
+  q('#v9-title').innerHTML=name+'<small>'+dims(w,h)+'</small>';
+  all('[data-v9=choose]').forEach((el,j)=>{el.setAttribute('aria-pressed',j===i);el.disabled=!image(j)||pending.has(j)});
+  const pic=image(i).cloneNode();pic.draggable=false;sheet.replaceChildren(pic);
+  if(!dlg.open)dlg.showModal();
+  canvas.scrollLeft=0;setScale(s.fold&&y===0?'viewport':'default',0,y);paint();canvas.focus({preventScroll:true});
+ }
+ function track(){
+  if(!dlg.open||fit==='page'||!image(current))return;
+  pos[current]=canvas.scrollTop/factor;
+  snap.offsets[current]=clamp(pos[current]/Math.max(1,image(current).naturalHeight-profiles[current][2]),0,1);
+ }
+ canvas.onscroll=()=>{track();updateMap()};
+ dlg.onclose=()=>{
+  if(!root.isConnected)return;
+  if(s.sync)sync(current);
+  if(s.mode===2){s.active=current;render();q('[data-v9=open]')?.focus()}
+  else for(const el of ports())move(el,pos[idx(el)]);
+ };
+ dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+ actions.open=(b,i)=>open(i);
+ actions.choose=(b,i,n)=>{track();open(n,s.sync?paired(pos[current],current,n):pos[n])};
+ actions.close=()=>dlg.close();
+ grid.addEventListener('click',e=>{const el=e.target.closest('.v9-port');if(el&&!e.target.closest('button'))open(idx(el))});
+
+ // PI9.8 – Zachování bodu pod kurzorem při zoomu, posun bez přepnutí zařízení.
+ zoom.innerHTML=\`\${tool('minus','Oddálit','minus')}<output aria-label="Přiblížení"></output>\${tool('plus','Přiblížit','plus')}<i></i>
+ <button class="v9-real" data-v9="real" data-ax-tip="Skutečná velikost" aria-label="Skutečná velikost">1:1</button>
+ \${tool('fit','Přizpůsobit šířce','fit')+tool('page','Celá stránka','page')}\`;
+ function setScale(mode,x=canvas.clientWidth/2,y=null,cy=canvas.clientHeight/2){
+  const pic=image(current),w=pic.naturalWidth,h=pic.naturalHeight,box=canvas.getBoundingClientRect(),r=sheet.getBoundingClientRect();
+  const px=(box.left+x-r.left)/factor,py=(box.top+cy-r.top)/factor;
+  const full=Math.min(canvas.clientHeight/h,canvas.clientWidth/w);
+  fit=mode;
+  factor=mode==='viewport'?Math.min(canvas.clientHeight/profiles[current][2],canvas.clientWidth/w):mode==='page'?full:mode==='real'?1:mode==='fit'?canvas.clientWidth/w:mode==='default'?Math.min(1,canvas.clientWidth/w):clamp(mode,full,6);
+  sheet.style.width=w*factor+'px';
+  canvas.scrollLeft=y===null?px*factor-x:0;
+  canvas.scrollTop=y===null?py*factor-cy:y*factor;
+  zoom.querySelector('output').textContent=Math.round(factor*100)+' %';
+  for(const key of ['fit','real','page'])zoom.querySelector('[data-v9='+key+']').setAttribute('aria-pressed',mode===key||mode==='default'&&key===(factor===1?'real':'fit'));
+  zoom.querySelector('[data-v9=minus]').disabled=factor<=full+.0001;
+  zoom.querySelector('[data-v9=plus]').disabled=factor>=6;
+  track();updateMap();
+ }
+ for(const key of ['fit','real','page'])actions[key]=()=>setScale(key);
+ actions.minus=()=>setScale(factor/1.25);actions.plus=()=>setScale(factor*1.25);
+ function pointed(e,v){const r=canvas.getBoundingClientRect();setScale(v,e.clientX-r.left,null,e.clientY-r.top)}
+ canvas.ondblclick=e=>{if(!cropping&&!placing&&!e.target.closest('button'))pointed(e,factor>=1.5?'default':factor<.9?1:2)};
+ canvas.addEventListener('wheel',e=>{if(!cropping&&(e.ctrlKey||e.metaKey)){e.preventDefault();pointed(e,factor*Math.exp(-e.deltaY*.008))}},{passive:false});
+ let drag;
+ canvas.onpointerdown=e=>{
+  if(placing||e.button||e.target.closest('button')||e.clientX>=canvas.getBoundingClientRect().left+canvas.clientWidth)return;
+  drag=[e.clientX,e.clientY,canvas.scrollLeft,canvas.scrollTop];canvas.setPointerCapture(e.pointerId);
+ };
+ canvas.onpointermove=e=>{if(drag){canvas.scrollLeft=drag[2]+drag[0]-e.clientX;canvas.scrollTop=drag[3]+drag[1]-e.clientY}};
+ canvas.onlostpointercapture=()=>drag=null;
+ dlg.onkeydown=e=>{
+  if(cropping||placing)return;
+  if(placing&&e.key==='Enter'){e.preventDefault();addPoint(Math.min(image(current).naturalWidth/2,(canvas.clientWidth/2)/factor)+canvas.scrollLeft/factor,(canvas.scrollTop+canvas.clientHeight/2)/factor);return}
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea'))return;
+  if(['ArrowRight','ArrowLeft'].includes(e.key)){
+   if(canvas.scrollWidth>canvas.clientWidth&&!e.shiftKey&&e.target===canvas)return;
+   const d=e.key==='ArrowRight'?1:-1;
+   for(let j=1;j<=3;j++){const n=(current+d*j+3)%3;if(image(n)){actions.choose(null,current,n);break}}
+  }else if(['+','=','-','0','1'].includes(e.key))actions[({'-':'minus','0':'fit','1':'real'})[e.key]||'plus']();
+  else return;
+  e.preventDefault();
+ };
+ const resize9=new ResizeObserver(()=>{if(!root.isConnected)return;if(dlg.open&&canvas.clientWidth)setScale(fit)});
+ resize9.observe(canvas);
+ // PI9.9 – Minimapa se řídí rozměry zobrazeného snímku, včetně vodorovného výřezu.
+ const map=document.createElement('div');map.className='v9-map';map.hidden=true;
+ map.innerHTML='<div tabindex="0" role="slider" aria-label="Poloha na stránce" aria-valuemin="0" aria-valuemax="100"><img alt=""><span></span></div>';
+ q('.v9-space').append(map);const trackMap=map.firstChild;
+ zoom.insertAdjacentHTML('beforeend','<i></i>'+tool('map','Minimapa','map'));
+ try{s.map=localStorage.getItem('axo.pi9.map')==='1'}catch{}
+ function mapState(){
+  map.hidden=!s.map;
+  q('[data-v9=map]').setAttribute('aria-pressed',!!s.map);
+ }
+ function updateMap(){
+  if(!s.map||!dlg.open)return;
+  const max=canvas.scrollHeight-canvas.clientHeight;
+  trackMap.setAttribute('aria-valuenow',Math.round(100*canvas.scrollTop/Math.max(1,max)));
+  Object.assign(trackMap.querySelector('span').style,{top:100*canvas.scrollTop/canvas.scrollHeight+'%',height:100*canvas.clientHeight/canvas.scrollHeight+'%',left:100*canvas.scrollLeft/canvas.scrollWidth+'%',width:100*canvas.clientWidth/canvas.scrollWidth+'%'});
+ }
+ function seek(e){
+  const r=trackMap.getBoundingClientRect();
+  canvas.scrollTop=(e.clientY-r.top)/r.height*canvas.scrollHeight-canvas.clientHeight/2;
+  canvas.scrollLeft=(e.clientX-r.left)/r.width*canvas.scrollWidth-canvas.clientWidth/2;
+ }
+ trackMap.onpointerdown=e=>{trackMap.setPointerCapture(e.pointerId);seek(e)};
+ trackMap.onpointermove=e=>{if(trackMap.hasPointerCapture(e.pointerId))seek(e)};
+ trackMap.onkeydown=e=>{
+  const n=({Home:-Infinity,End:Infinity,ArrowDown:100,ArrowUp:-100,PageDown:canvas.clientHeight,PageUp:-canvas.clientHeight})[e.key];if(!n)return;
+  e.preventDefault();canvas.scrollTop=clamp(canvas.scrollTop+n,0,canvas.scrollHeight);
+ };
+ actions.map=()=>{s.map=!s.map;try{localStorage.setItem('axo.pi9.map',+s.map)}catch{}mapState();updateMap()};
+ mapState();
+ // PI9.10 – Hranice první obrazovky je součástí souřadnic snímku.
+ paths.fold='M3 9V4h18v5M3 15v5h18v-5M2 12h4m4 0h4m4 0h4';
+ for(const el of [opts,zoom])el.insertAdjacentHTML('beforeend',tool('fold','První obrazovka','fold'));
+ function overlay(layer,i){
+  layer.querySelectorAll('.v9-fold,.v9-pin').forEach(el=>el.remove());
+  if(s.fold)layer.insertAdjacentHTML('beforeend',\`<div class="v9-fold" style="top:\${profiles[i][2]*100/image(i).naturalHeight}%"><span>\${profiles[i][2]} px</span></div>\`);
+  pins(layer,i);
+ }
+ function paint(){
+  all('[data-v9=fold]').forEach(el=>el.setAttribute('aria-pressed',!!s.fold));
+  for(const el of ports())overlay(el.firstChild,idx(el));
+  if(dlg.open){overlay(sheet,current);mapNotes()}
+ }
+ actions.fold=()=>{
+  s.fold=!s.fold;
+  if(s.fold){
+   if(dlg.open){setScale('viewport',0,0)}
+   else for(const el of ports())move(el,0);
+  }else if(dlg.open&&fit==='viewport')setScale('default',0,0);
+  paint();
+ };
+ // PI9.11 – Výsledek ruční kontroly a poznámky v souřadnicích originálu.
+ const modal=document.createElement('dialog');modal.className='p2-chooser m4-modal v9-modal';modal.setAttribute('aria-labelledby','v9-label');root.append(modal);
+ function panel(title,body,i){
+  modal.dataset.i=i;
+  modal.innerHTML=\`<div class="p2-dialog-title"><h2 id="v9-label">\${esc(title)}</h2>\${tool('dismiss','Zavřít','close')}</div>\${body}\`;
+  if(!modal.open)modal.showModal();
+ }
+ actions.dismiss=()=>modal.close();
+ modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}};
+ const notesFor=i=>s.notes.filter(n=>n.i===i);
+ function marks(){
+  for(const el of all('.v9-card')){
+   const i=idx(el),n=notesFor(i).length,ok=s.checked[i],label=pending.has(i)?'Pořizuji snímek':s.short&&i===2?'Neúplný snímek':!image(i)?'Snímek není dostupný':n?hvPlural(n,'problém','problémy','problémů'):ok?'Zkontrolováno':'Čeká na kontrolu';
+   el.querySelector('.v9-state').innerHTML=n?\`<button class="v9-count" data-ax-tip="\${label}" aria-label="\${label}" data-v9="check">\${n}</button>\`:\`<span class="v9-dot" style="background:\${!image(i)||pending.has(i)?'#999':ok?'#1ee308':'#faa307'}" data-ax-tip="\${label}" role="img" aria-label="\${label}"></span>\`;
+   el.querySelector('[data-v9=check]').classList.toggle('is-ok',ok&&!n);
+  }
+  foot.innerHTML=s.notes.length?btn('first',hvPlural(s.notes.length,'problém','problémy','problémů')+' – Projít nálezy','findings'):'';
+ }
+ function pins(layer,i){
+  s.notes.forEach((v,n)=>{
+   if(v.i!==i)return;
+   const b=document.createElement('button');b.className='v9-pin';b.dataset.v9='pin';b.dataset.n=n;
+   b.dataset.axTip=v.text;b.setAttribute('aria-label',(n+1)+'. '+v.text);b.textContent=n+1;
+   b.style.left='clamp(15px,'+100*v.x/profiles[i][1]+'%,100% - 15px)';b.style.top='clamp(15px,'+100*v.y/image(i).naturalHeight+'%,100% - 15px)';layer.append(b)
+  });
+ }
+ actions.check=(b,i)=>{
+  const items=notesFor(i);
+  panel('Kontrola snímku – '+devices[i],\`<p>\${items.length?'Vyber nález, který chceš zkontrolovat.':s.checked[i]?'Tento snímek už máš zkontrolovaný.':'Zkontroluj čitelnost textů, ořez obrázků a umístění tlačítek.'}</p>
+   <div class="v9-notes">\${items.map(v=>\`<button data-v9="pin" data-n="\${s.notes.indexOf(v)}"><b>\${s.notes.indexOf(v)+1}</b>\${esc(v.text)}</button>\`).join('')}</div>
+   <div class="v9-row">\${btn('flag','Označit problém') }\${items.length?'':btn('ok',s.checked[i]?'Vrátit ke kontrole':'V pořádku','primary')}</div>\`,i);
+ };
+ function changed(){status();paint();marks();updateMap()}
+ actions.ok=(b,i)=>{s.checked[i]=!s.checked[i];modal.close();changed();notice(s.checked[i]?'Kontrola uložena':'Vráceno ke kontrole',dlg.open?dlg:root)};
+ let placing=false,draft;
+ function place(v){
+  placing=v;sheet.classList.toggle('marking',v);q('.v9-place')?.remove();
+  if(v)dlg.insertAdjacentHTML('beforeend',\`<div role="status" class="v9-place">Klikni na místo problému\${btn('stop','Zrušit')}</div>\`);
+ }
+ actions.stop=()=>place(false);
+ actions.flag=(b,i)=>{
+  modal.close();if(!dlg.open)open(i);
+  if(fit==='page')setScale('default');place(true);canvas.focus();
+ };
+ dlg.addEventListener('cancel',e=>{if(placing){e.preventDefault();place(false)}});
+ dlg.addEventListener('close',()=>place(false));
+ canvas.addEventListener('click',e=>{
+  if(!placing||e.target.closest('button'))return;
+  const r=sheet.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(x<0||y<0||x>r.width||y>r.height)return;
+  addPoint(x/factor,y/factor);
+ });
+ function addPoint(x,y){
+  place(false);editor({x,y,i:current,text:''});
+ }
+ function editor(v){
+  draft=v;
+  panel(v.text?'Upravit poznámku':'Označit problém',\`<p>\${devices[v.i]} – \${anchors.filter(a=>a[v.i+1]<=v.y).at(-1)[0]}</p><label>Co je potřeba opravit?<textarea maxlength="400" rows="3" placeholder="Například se cena překrývá s tlačítkem.">\${esc(v.text)}</textarea></label>
+   <div class="v9-row">\${btn('dismiss','Zrušit')+btn('save','Uložit','primary')}</div>\`,v.i);
+  const input=modal.querySelector('textarea');input.focus();
+  input.oninput=()=>modal.querySelector('[data-v9=save]').disabled=!input.value.trim();input.oninput();
+  input.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))modal.querySelector('[data-v9=save]').click()};
+ }
+ actions.save=()=>{
+  const text=modal.querySelector('textarea').value.trim();if(!text)return;
+  draft.text=text;if(!s.notes.includes(draft))s.notes.push(draft);
+  s.checked[draft.i]=false;modal.close();changed();notice('Poznámka uložena',dlg);
+ };
+ actions.first=()=>showNote(0);
+ actions.pin=(b,i,n)=>showNote(n);
+ let selected;
+ function showNote(n){
+  selected=n;const v=s.notes[n];if(!v)return;
+  modal.close();open(v.i);
+  setScale('real',0,v.y-canvas.clientHeight/2);canvas.scrollLeft=v.x-canvas.clientWidth/2;
+  panel(devices[v.i]+' – '+(n+1)+' z '+s.notes.length,\`<p class="v9-text">\${esc(v.text)}</p>
+  \${v.auto?\`<strong>Ukázkový automatický nález</strong><p>\${esc(v.help)}</p>\`:''}
+  <div class="v9-row">\${s.notes.length>1?tool('back','Předchozí nález','prev')+tool('next','Další nález','next'):''}
+  \${v.auto?btn('remove','Ověřeno bez chyby'):btn('remove','Odstranit')+btn('edit','Upravit')}\${btn('dismiss','Zobrazit místo','primary')}</div>\`,v.i);
+ }
+ actions.back=()=>showNote((selected+s.notes.length-1)%s.notes.length);
+ actions.next=()=>showNote((selected+1)%s.notes.length);
+ actions.edit=()=>editor(s.notes[selected]);
+ actions.remove=()=>{
+  const [v]=s.notes.splice(selected,1);modal.close();changed();
+  notice(v.auto?'Nález zkontrolován':'Poznámka odstraněna',dlg);
+  const undo=btn('undo','Vrátit zpět');q('.v9-toast').insertAdjacentHTML('beforeend',undo);
+  actions.undo=()=>{s.notes.splice(selected,0,v);q('.v9-toast')?.remove();changed()};
+ };
+ // PI9.12 – Ukázkové důkazy kopírují místa v demo snímcích, nikoli výsledek živého měření.
+ const cases=[
+  ['oneplay','Oneplay','Vlastní kontrola tří snímků','layers'],
+  ['find','Nálezy','Dvě místa k ověření','circle-x'],
+  ['partial','Rozpracováno','Dvě zařízení zkontrolována','triangle-alert'],
+  ['clean','Zkontrolováno','Všechna zařízení bez problémů','circle-check']
+ ];
+ const trigger=q('.ovdate small');
+ function exampleLabel(){
+  trigger.innerHTML=\`<button type="button" class="m4-examples" aria-haspopup="dialog">\${s.case==='oneplay'?'Ukázky stavů':cases.find(c=>c[0]===s.case)[1]} \${icon('chevron-down')}</button>\`;
+ }
+ exampleLabel();
+ trigger.onclick=()=>{
+  panel('Ukázky stavů',\`<p>Ukázky používají uložené snímky Oneplay. K vlastní kontrole se vrátíš volbou Oneplay.</p>
+  <div class="p2-options">\${cases.map(([id,label,hint,ic],n)=>\`<button data-v9="sample" data-n="\${n}" data-tone="\${ic==='circle-x'?'bad':'warn'}" aria-pressed="\${id===s.case}">\${icon(ic)}<span>\${label}<small>\${hint}</small></span></button>\`).join('')}</div>\`);
+  modal.querySelector('[aria-pressed=true]').focus()
+ };
+ const originals=snap.originals9??=snap.images.slice();
+ actions.sample=(b,i,n)=>{
+  modal.close();const type=cases[n][0];
+  if(s.case==='oneplay')s.saved={notes:s.notes,checked:s.checked};
+  s.anchor=0;s.sync=false;s.fold=false;s.case=type;s.notes=[];s.checked=[0,1,2].map(j=>type==='clean'||type==='partial'&&j<2);
+  if(type==='oneplay'&&s.saved)Object.assign(s,s.saved);
+  if(type==='find')s.notes=[
+   {auto:true,i:2,x:347,y:11338,text:'Pravý okraj tabulky s cenami je mimo snímek.',help:'Ověř, zda lze na mobilu posunout tabulku až ke sloupci s úsporou. Pokud ne, uprav šířku sloupců.'},
+   {auto:true,i:1,x:388,y:5870,text:'Názvy stanic u tarifu Extra Sport se lámou po písmenech.',help:'Zkontroluj šířku sloupců a načtení log na tabletu. Zkus rozložit stanice do více řádků.'}
+  ];
+  snap.images=originals.slice();s.mode=0;s.active=0;pos.fill(0);snap.offsets.fill(0);
+  scenario(type);
+  for(const v of s.notes)pos[v.i]=Math.max(0,v.y-profiles[v.i][2]/2);
+  exampleLabel();render();
+ };
+ function mapNotes(){
+  trackMap.querySelectorAll('b').forEach(el=>el.remove());
+  for(const v of notesFor(current)){
+   const dot=document.createElement('b');dot.style.top=v.y*100/image(current).naturalHeight+'%';trackMap.append(dot)
+  }
+ }
+ // PI9.13 – Výřezy a export se vždy počítají z původních pixelů, bez ovládacích prvků.
+ const dots='<span class="p2-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+ function boxFor(i,type){
+  const pic=image(i),w=pic.naturalWidth,h=pic.naturalHeight;
+  if(type==='custom')return cropBox;
+  if(type==='first')return [0,0,w,profiles[i][2]];
+  if(type==='view'){
+   if(!dlg.open&&s.mode===0)return [0,clamp(Math.round(pos[i]),0,h-profiles[i][2]),w,profiles[i][2]];
+   const el=dlg.open?canvas:q(\`article[data-i="\${i}"] .v9-port\`),z=dlg.open?factor:scale(el);
+   const x=clamp(Math.round(el.scrollLeft/z),0,w-1),y=clamp(Math.round(el.scrollTop/z),0,h-1);
+   return [x,y,Math.min(w-x,Math.round(el.clientWidth/z)),Math.min(h-y,Math.round(el.clientHeight/z))];
+  }
+  return [0,0,w,h];
+ }
+ const fileName=(i,rect)=>\`Oneplay-\${devices[i].toLowerCase()}-\${rect[2]}x\${rect[3]}.png\`;
+ async function snapshot(i,rect,annotated){
+  const [x,y,w,h]=rect,el=document.createElement('canvas');
+  el.width=w;el.height=h;
+  const ctx=el.getContext('2d');ctx.drawImage(image(i),x,y,w,h,0,0,w,h);
+  if(annotated)s.notes.forEach((v,n)=>{
+   if(v.i!==i||v.x<x||v.y<y||v.x>x+w||v.y>y+h)return;
+   const a=clamp(v.x-x,16,w-16),b=clamp(v.y-y,16,h-16);
+   ctx.beginPath();ctx.arc(a,b,14,0,Math.PI*2);ctx.fillStyle='#c61836';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=2;ctx.stroke();
+   ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='white';ctx.fillText(String(n+1),a,b);
+  });
+  const result=await new Promise(resolve=>el.toBlob(resolve,'image/png'));el.width=el.height=0;
+  if(!result)throw Error('PNG');
+  return new File([result],fileName(i,rect),{type:'image/png'});
+ }
+ let cropBox,cropping=false,start,session=0,prepared,type='first',annotate=false;
+ function stopCrop(){
+  cropping=false;start=null;sheet.classList.remove('cutting');q('.v9-select')?.remove();q('.v9-crop')?.remove();
+ }
+ function startCrop(i){
+  modal.close();if(!dlg.open)open(i);
+  if(fit==='page')setScale('default');place(false);cropping=true;sheet.classList.add('cutting');
+  dlg.insertAdjacentHTML('beforeend',\`<div class="v9-place v9-crop"><span>Tažením vyber část snímku</span>\${btn('cancelCrop','Zrušit')+btn('useCrop','Použít','primary')}</div>\`);
+  q('[data-v9=useCrop]').disabled=true;
+  const rect=document.createElement('div');rect.className='v9-select';rect.hidden=true;sheet.append(rect);
+ }
+ actions.cancelCrop=stopCrop;
+ actions.useCrop=()=>{stopCrop();exportPanel(current,'custom')};
+ dlg.addEventListener('cancel',e=>{if(cropping){e.preventDefault();stopCrop()}});
+ dlg.addEventListener('close',stopCrop);
+ function point(e){
+  const r=sheet.getBoundingClientRect();
+  return [clamp(Math.round((e.clientX-r.left)/factor),0,image(current).naturalWidth),clamp(Math.round((e.clientY-r.top)/factor),0,image(current).naturalHeight)];
+ }
+ sheet.onpointerdown=e=>{
+  if(!cropping||e.button)return;
+  e.stopPropagation();start=point(e);sheet.setPointerCapture(e.pointerId);
+ };
+ sheet.onpointermove=e=>{
+  if(!cropping||!start)return;
+  const [a,b]=point(e),x=Math.min(start[0],a),y=Math.min(start[1],b),w=Math.abs(a-start[0]),h=Math.abs(b-start[1]);
+  cropBox=[x,y,w,h];
+  const rect=q('.v9-select');rect.hidden=false;
+  Object.assign(rect.style,{top:y*factor+'px',left:x*factor+'px',width:w*factor+'px',height:h*factor+'px'});
+  q('.v9-crop span').textContent=dims(w,h);
+  q('[data-v9=useCrop]').disabled=w<4||h<4;
+ };
+ sheet.onlostpointercapture=()=>start=null;
+ function exportPanel(i,choice){
+  type=choice;prepared=null;
+  const formats=[['first','První obrazovka'],['view','Aktuální výřez'],['full',s.short&&i===2?'Dostupná část':'Celá stránka'],['custom','Vlastní výřez'],['zip','Všechny náhledy']];
+  const count=snap.images.filter(Boolean).length;
+  panel('Stáhnout snímek – '+devices[i],\`<p>Vyber rozsah snímku v původním rozlišení.</p><div class="p2-options">
+   \${formats.map(([k,label])=>\`<button data-v9="format" data-format="\${k}" aria-pressed="\${k===choice}" \${k==='zip'&&count<2?'disabled':''}><span>\${label}<small>\${k==='zip'?count+' snímky v ZIP':k==='custom'&&choice!=='custom'?'Vybrat tažením':dims(...boxFor(i,k).slice(2))}</small></span></button>\`).join('')}</div>
+   <div class="v9-row v9-export">\${(type==='zip'?s.notes:notesFor(i)).length?sw('annotate','Zahrnout značky',annotate):''}<div class="v9-out" role="status"></div></div>\`,i);
+  prepare(i);
+ }
+ async function prepare(i){
+  const id=++session,out=q('.v9-out');prepared=null;
+  out.innerHTML=dots+' Připravuji…';
+  const zip=type==='zip',rect=boxFor(i,type),mark=annotate;
+  try{
+   if(s.failDownload){s.failDownload=false;throw Error('demo')}
+   if(zip){
+    const files=[];
+    for(const j of [0,1,2])if(image(j)){
+     const file=await snapshot(j,boxFor(j,'full'),mark);
+     if(id!==session||!out.isConnected||!modal.open)return;
+     files.push([file.name,new Uint8Array(await file.arrayBuffer())]);
+    }
+    prepared=new File([picZip(files)],'Oneplay-nahledy.zip',{type:'application/zip'});
+   }else{
+    const file=await snapshot(i,rect,mark);
+    if(id!==session||!out.isConnected||!modal.open)return;
+    prepared=file;
+   }
+   out.innerHTML=(zip?'':tool('copyFile','Kopírovat výsledek','copy')+tool('convert','Do konvertoru','convert')+tool('editor','Do editoru','edit'))+btn('download','Stáhnout');
+   axoDownloadButton(out.lastChild,zip?'Stáhnout ZIP':'Stáhnout',prepared.size);
+  }catch{if(id===session)out.innerHTML='Příprava se nezdařila. '+btn('again','Zkusit znovu')}
+ }
+ actions.again=(b,i)=>prepare(i);
+ actions.export=(b,i)=>{annotate=false;exportPanel(i,dlg.open?'view':'first')};
+ actions.format=(b,i)=>b.dataset.format==='custom'?startCrop(i):exportPanel(i,b.dataset.format);
+ actions.annotate=(b,i)=>{annotate=!annotate;b.setAttribute('aria-checked',annotate);prepare(i)};
+ actions.download=()=>{
+  if(!prepared)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(prepared);a.download=prepared.name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);modal.close();notice('Stažení zahájeno',dlg.open?dlg:root);
+ };
+ async function clipboard(file,host){
+  try{
+   await navigator.clipboard.write([new ClipboardItem({'image/png':file})]);
+   notice('Snímek zkopírován',host);
+  }catch{notice('Kopírování se nezdařilo. Zkontroluj přístup ke schránce.',host)}
+ }
+ actions.copyFile=()=>clipboard(prepared,modal);
+ actions.copy=(b,i)=>clipboard(snapshot(i,boxFor(i,'view'),false),dlg.open?dlg:root);
+ 
+ modal.addEventListener('close',()=>{if(!modal.open){session++;prepared=null}});
+
+ // PI9.14 – Předává se právě připravený PNG, včetně výřezu a případných značek.
+ async function handoff(edit){
+  if(!prepared||prepared.type!=='image/png')return;
+  const file=prepared;
+  modal.close();if(dlg.open)dlg.close();
+  window.axoModules.park('scan');
+  try{
+   if(edit)await openAXOEditor([file]);
+   else{
+    await converter([file],true);
+    const back=piApp.querySelector('.cvback');
+    if(back){back.textContent='← Zpět na náhledy';back.onclick=()=>window.parent.history.back()}
+   }
+  }catch{window.axoModules.restore('scan');notice('Předání snímku se nezdařilo. Zkus to znovu.')}
+ }
+ actions.convert=()=>handoff(false);
+ actions.editor=()=>handoff(true);
+ root.openMobile=()=>{pos[2]=snap.offsets[2]*Math.max(0,image(2).naturalHeight-profiles[2][2]);open(2)};
+
+ // PI9.15 – Obnova vždy znovu dekóduje jen zvolený snímek.
+ cases.push(['loading','Pořizování','Postupné načtení snímků','layers'],['missing','Chybí tablet','Jeden nedostupný snímek','triangle-alert'],['empty','Nedostupné','Chybí všechna zařízení','circle-x'],['short','Neúplný snímek','Na mobilu chybí konec','triangle-alert'],['file','Chyba stažení','První příprava selže','circle-x']);
+ const pending=s.pending??=new Set();
+ function scenario(type){
+  pending.clear();s.batch=(s.batch||0)+1;s.failDownload=type==='file';s.short=type==='short';
+  if(type==='missing')snap.images[1]=null;
+  if(type==='empty'||type==='loading')snap.images=[null,null,null];
+  if(s.short&&originals[2]){
+   const cut=document.createElement('canvas');cut.width=390;cut.height=7250;
+   cut.getContext('2d').drawImage(originals[2],0,0);
+   const img=new Image();img.src=cut.toDataURL('image/webp',.94);img.alt='Neúplný snímek stránky Oneplay';snap.images[2]=img;
+  }
+  if(type==='loading')for(let j=0;j<3;j++)retry(j,850+j*1000);
+ }
+ function availability(){
+  for(const el of all('.v9-card')){
+   const i=idx(el),pic=image(i);
+   if(!pic||pending.has(i)){
+    el.querySelector('.v9-paper').innerHTML=\`<div role="status" class="v9-missing">\${pending.has(i)?dots+'Pořizuji snímek…':icon('circle-dashed')+'Snímek není dostupný'+btn('retry','Zkusit znovu')}</div>\`;
+    el.querySelector('.v9-actions').hidden=true
+   }else if(s.short&&i===2){
+    el.querySelector('.v9-actions').insertAdjacentHTML('beforebegin','<button class="v9-fix" data-v9="retry">Chybí konec. Pořídit znovu</button>');
+    el.querySelector('[data-v9=check]').disabled=true;
+   }
+  }
+  q('[data-v9=jump]').disabled=ports().length===0;
+  q('[data-v9=sync]').disabled=ports().length<2;
+ }
+ async function retry(i,delay=690){
+  if(pending.has(i))return;
+  const batch=s.batch;
+  pending.add(i);
+  if(delay===690)render();
+  const pic=new Image();pic.src=previewFiles[i];pic.alt=devices[i]+' – Oneplay';
+  let ok=false;
+  try{await Promise.all([pic.decode(),new Promise(resolve=>setTimeout(resolve,delay))]);ok=pic.naturalWidth===profiles[i][1]&&pic.naturalHeight>=profiles[i][2]}catch{}
+  if(s.batch!==batch)return;
+  pending.delete(i);snap.images[i]=ok?pic:null;
+  if(ok){originals[i]=pic;if(i===2)s.short=false}
+  if(root.isConnected){render();if(delay===690)notice(ok?'Snímek je připravený':'Snímek se nepodařilo načíst')}
+  else if(axoDashboard.currentReport()?.views===snap){
+   const other=piApp.querySelector('.pi9');
+   if(other)other.refresh9?.();
+   else if(piApp.querySelector('.p3'))overview();
+   else piUpdateMarks();
+  }
+ }
+ actions.retry=(b,i)=>retry(i);
+ root.refresh9=render;
+
+ // Popisek minimapy umožní cílit i na dlouhém mobilním snímku.
+ const hint=document.createElement('output');hint.setAttribute('aria-hidden','true');map.append(hint);
+ trackMap.addEventListener('pointermove',e=>{
+  const r=trackMap.getBoundingClientRect(),atY=clamp(e.clientY-r.top,0,r.height);
+  const a=anchors.filter(a=>a[current+1]<=atY/r.height*image(current).naturalHeight).at(-1);
+  hint.textContent=current===0&&a[1]===2340?'Nabídka tarifů':a[0];
+  hint.style.top=clamp(atY-8,0,r.height-20)+'px';
+ });
+
+
+ render();
+}
 function responsiveViews(saved){
+ if(!saved)return views9();
  const app=saved?saved.host:piApp,section='Responzivní náhledy';
  if(!saved)piSection(section);
  const snap=saved?saved.views:rpSnapshot;
@@ -30464,6 +31284,7 @@ function Vb({page,selectPage,onScan,onTimeout,pickPage}){
  }
  function deepLink(){
   const fragment=location.hash,link=Ob.get(fragment);
+  if(fragment==="#nahledy"&&new URLSearchParams(location.search).get("demo")==="oneplay")address(tn[0]);
   if(!link)return false;
   history.replaceState(null,"",location.pathname+location.search);
   show(link[0],{section:link[1],fragment,replay:true});return true;
