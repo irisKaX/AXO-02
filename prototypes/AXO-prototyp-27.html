@@ -3490,18 +3490,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi10 .o10-pair{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;flex:1}
 #app .pi10 :is(.o10-switch,.o10-nets,.o10-bottom){display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
 #app .pi10 .o10-switch{border-top:1px solid var(--edge);padding-top:12px}
-#app .pi10 .o10-nets{gap:clamp(7px,1cqw,14px);padding-top:3px}
-#app .pi10 .o10-nets button{display:grid;place-items:center;position:relative;width:clamp(30px,3.8cqw,40px);aspect-ratio:1;border:0;border-radius:50%;background:var(--brand);color:white;padding:0;transition:scale .16s}
-#app .pi10 .o10-nets button:hover{scale:1.08}
-#app .pi10 .o10-nets button[aria-pressed=true]:before{content:"";position:absolute;top:-9px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#6d29d9}
-#app .pi10 .o10-nets svg{width:55%;height:55%}
-#app .pi10 .o10-nets [data-brand=Instagram] svg{width:65%;height:65%}
-#app .pi10 .o10-nets [data-brand=Facebook] svg{width:99%;height:99%}
-#app .pi10 .o10-nets [data-brand=WhatsApp] svg{width:65%;height:65%}
+#app .pi10 .o10-nets.ht-toggle{display:flex;flex-wrap:nowrap;gap:3px;align-self:center}
+#app .pi10 .o10-nets.ht-toggle button[data-brand]{display:grid;place-items:center;width:clamp(31px,4cqw,40px);padding:0}
+#app .pi10 .o10-nets svg{width:21px;height:21px}
+@container(max-width:850px){
+ #app .pi10 .o10-nets.ht-toggle button[data-brand]{width:clamp(25px,4cqw,34px)}
+ #app .pi10 .o10-nets svg{width:18px;height:18px}
+}
 #app .pi10 .o10-bottom{gap:6px}
 #app .pi10 .o10-switch .ht-toggle{min-height:36px}
 #app .pi10 .o10-switch .ht-toggle button{min-height:30px;font-size:13px;padding:0 10px}
-@container(max-width:850px){#app .pi10 .o10-switch .ht-toggle button{padding-inline:6px;font-size:12px}#app .pi10 .o10-nets{gap:6px}#app .pi10 .o10-nets button{width:27px}}
+@container(max-width:850px){#app .pi10 .o10-switch .ht-toggle button{padding-inline:6px;font-size:12px}}
 #app .pi10 .o10-post{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale10));transform-origin:center;max-width:none;line-height:1.32;font-family:"Segoe UI",Arial,sans-serif;letter-spacing:normal;color:#131416;border-radius:11px}
 #app .pi10 .o10-post .og-ig{align-items:center}
 #app .pi10 .o10-post .og-ig-link{align-self:center}
@@ -3518,10 +3517,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi10 .o10-large .o10-head .ht-toggle{margin-left:auto;margin-right:8px}
 #app .pi10 .o10-large .o10-switch{justify-content:center;gap:20px}
 #app .pi10 .o10-large .o10-context{justify-content:center;gap:14px}
-#app .pi10 .o10-dialog.o10-code{width:min(830px,92vw)}
-#app .pi10 .ht-code{flex:none}
-#app .pi10 .o10-code .ht-code .ht-code-top button[data-ax]{margin-left:auto}
-#app .pi10 .o10-code pre code{display:block;color:white;font:14px/1.6 monospace}
+#app .pi10 .o10-code,#app .pi10 .o10-code .ht-code{display:flex;flex:1;min-height:0;flex-direction:column;gap:8px}
+#app .pi10 .o10-code .ht-code{gap:0}
+#app .pi10 .o10-code .ht-code .ht-code-top button[data-o=copyHtml]{margin-left:auto}
+#app .pi10 .o10-code .ht-code .ht-code-top button[data-o=hideHtml]{margin-left:0}
+#app .pi10 .o10-code .ht-code pre{max-height:none;flex:1;min-height:0;border-radius:0;outline-offset:-2px;outline-color:white}
+#app .pi10 .o10-code pre code{display:block;color:white;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+#app .pi10 .o10-code .p7-line{grid-template-columns:34px minmax(0,1fr);gap:10px}
+#app .pi10 .o10-bottom [data-o=html] svg{transform:none}
+@media(prefers-reduced-motion:no-preference){#app .pi10 .o10-code{animation:ax-in .16s ease-out}}
 #app .pi10 .o10-empty{grid-column:1/-1;align-self:center;text-align:center;padding:30px}
 #app .pi10 .o10-empty svg{width:50px;height:50px;color:#585568}
 #app .pi10 .p2-options svg{flex:none}
@@ -3548,8 +3552,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi10 .o10-fields .o10-card .o10-head{min-height:26px}
 #app .pi10 .o10-file{grid-template-columns:clamp(90px,13cqw,150px) minmax(0,1fr)}
 #app .pi10 .o10-switch .ht-toggle button{padding-inline:8px}
-#app .pi10 .o10-pair .o10-switch{flex-wrap:nowrap}
-#app .pi10 .o10-nets{flex-wrap:nowrap}
+#app .pi10 .o10-pair .o10-switch{flex-wrap:wrap}
 #app .pi10 .o10-fields .o10-head small{font-size:12px}
 #app .pi10 .o10-fields .o10-card>.o10-actions [data-ax]{--ax-box:32px}
 @container(max-width:850px){
@@ -3561,12 +3564,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  #app .pi10 .o10-head [data-ax=icon]{--ax-box:27px;--ax-glyph:16px}
  #app .pi10 .o10-switch .ht-toggle button{padding-inline:5px;font-size:12px}
  #app .pi10 .o10-fields .o10-card .o10-link{font-size:12px}
- #app .pi10 .o10-nets{gap:5px}
  #app .pi10 .o10-props{font-size:12px}
  #app .pi10 .o10-switch{gap:6px}
 }
 @container(max-width:690px){
- #app .pi10 .o10-nets button{width:24px}
  #app .pi10 .o10-fields .o10-head small{order:3;flex:0 0 100%;padding-left:32px}
  #app .pi10 .o10-head>.o10-actions{gap:1px}
  #app .pi10 .o10-head h2{font-size:14px}
@@ -3586,7 +3587,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  #app .pi10 .o10-switch .ht-toggle[aria-label="Zařízení"]{width:120px}
  #app .pi10 .o10-switch .ht-toggle[aria-label="Zařízení"] button{font-size:12px}
 }
-@container(max-width:690px){#app .pi10 .o10-pair .o10-switch{flex-wrap:wrap}}
+
+#app .pi10 .o10-code .p7-line button[data-line]{display:flex;align-items:flex-start;justify-content:flex-end;border-radius:0}
 
 </style>
 <style id="pi9">
@@ -9104,10 +9106,10 @@ function urlTools10(c){
  c.actions.openUrl=()=>window.open(c.data.audit.href,'_blank','noopener,noreferrer');
 }
 // PI10.10 – jedna volba zařízení v obou režimech.
-const brands10={Facebook:['#0866ff','2.2 4.36 20 20'],Instagram:['linear-gradient(35deg,#fa9400,#df196d,#742dd8)','1 1 22 22'],LinkedIn:['#0a66c2','2.36 2.38 19 19'],X:['#000','-1 -1 26 26'],WhatsApp:['#0ba955','-.5 -.5 25 25']};
+const brands10={Facebook:'0.2 2.36 24 24',Instagram:'0 0 24 24',LinkedIn:'1 1 22 22',X:'-2 -2 28 28',WhatsApp:'-1 -1 26 26'};
 function net10(c,slot){
  const net=c.s[slot];
- return \`<div class="o10-nets og-tabs" role="group" aria-label="\${slot==='net'?'První síť':'Druhá síť'}">\${Object.entries(brands10).map(([name,[bg,v]])=>\`<button type="button" aria-label="\${name}" data-brand="\${name}" data-ax-tip="\${name==='Instagram'?'Instagram – soukromá zpráva':name}" style="--brand:\${bg}" aria-pressed="\${net===name}" tabindex="\${net===name?0:-1}" data-o="network"><svg viewBox="\${v}" fill="currentColor" aria-hidden="true"><path d="\${socialBrandPaths[name]}"/></svg></button>\`).join('')}</div>\`;
+ return \`<div class="o10-nets ht-toggle og-tabs" role="group" aria-label="\${slot==='net'?'První síť':'Druhá síť'}">\${Object.entries(brands10).map(([name,v])=>\`<button type="button" aria-label="\${name}" data-brand="\${name}" data-ax-tip="\${name==='Instagram'?'Instagram – soukromá zpráva':name}" aria-pressed="\${net===name}" tabindex="\${net===name?0:-1}" data-o="network"><svg viewBox="\${v}" fill="currentColor" aria-hidden="true"><path d="\${socialBrandPaths[name]}"/></svg></button>\`).join('')}</div>\`;
 }
 function device10(c){
  return toggle10('device','Zařízení',['Počítač','Mobil'],c.s.device);
@@ -9117,7 +9119,7 @@ function preview10(c){
  const panel=q('.o10-preview');
  panel.innerHTML=\`<div class="o10-head"><h2>\${g('visible')}Náhled sdílení</h2><div class="o10-actions">\${tool('compare','compare','Porovnat dvě sítě')}\${tool('large','expand','Zvětšit náhled')}\${tool('snapshot','copy','Kopírovat náhled jako obrázek')}</div></div>
  <div class="o10-pair" data-slot="net"><div class="o10-switch">\${net10(c,'net')}\${device10(c)}</div>\${stage10()}</div>
- <div class="o10-row o10-bottom"><span class="o10-meta">Orientační náhled</span><button type="button" class="o10-link" data-o="html">\${g('source')} Zobrazit HTML</button></div>\`;
+ <div class="o10-row o10-bottom"><span class="o10-meta">Orientační náhled</span><button type="button" class="o10-link" data-o="html" aria-controls="og10-source" aria-expanded="false">\${g('source')} <span>Zobrazit HTML</span></button></div>\`;
  c.repaint=()=>{
   all('[data-slot]').forEach(box=>{
    const net=s[box.dataset.slot];
@@ -9200,25 +9202,45 @@ function capture10(post){
 }
 // PI10.13 – kopie původních řádků ukázky, žádné doplněné náhradní hodnoty.
 function code10(c){
- c.actions.html=()=>{
-  const lines=c.data.lines,chosen=new Set();
-  const mark=l=>c.esc(l).replace(/(&lt;)(\\w+)/g,'$1<span class="tn">$2</span>').replace(/(\\s)([\\w-]+)(?==&quot;)/g,'$1<span class="attr">$2</span>');
-  const d=c.dialog('Značky pro sdílení',\`<div class="ht-code"><div class="ht-code-top"><b>HTML</b><span role="status"></span>\${c.tool('copyHtml','copy','Kopírovat HTML')}</div><pre><code>\${lines.map((l,i)=>\`<span class="p7-line"><button data-line="\${i}" aria-label="Vybrat řádek \${i+1}" aria-pressed="false">\${i+1}</button><span>\${mark(l)}</span></span>\`).join('')}</code></pre></div><div class="o10-meta">HTML ukázkové stránky. Kliknutím na číslo vyberete řádek, se Shiftem celý rozsah.</div>\`,'o10-code');
-  const copy=d.querySelector('[data-o=copyHtml]');
-  let last=-1;
-  function refresh(){
-   d.querySelector('.ht-code-top span').textContent=chosen.size?'Vybráno '+chosen.size+' z '+lines.length:hvPlural(lines.length,'řádek','řádky','řádků');
-   copy.dataset.axTip=chosen.size?'Kopírovat výběr':'Kopírovat HTML';copy.setAttribute('aria-label',copy.dataset.axTip);
-   d.querySelectorAll('[data-line]').forEach((b,i)=>b.setAttribute('aria-pressed',chosen.has(i)));
+ const panel=c.q('.o10-preview'),toggle=panel.querySelector('[data-o=html]');
+ const d=document.createElement('div');
+ d.id='og10-source';d.className='o10-code';d.hidden=true;
+ panel.querySelector('.o10-bottom').before(d);
+ function show(open){
+  panel.querySelector('.o10-pair').hidden=open;
+  panel.querySelector('.o10-actions').hidden=open;
+  panel.querySelector('.o10-bottom .o10-meta').textContent=open?'HTML ukázkové stránky':'Orientační náhled';
+  d.hidden=!open;
+  toggle.setAttribute('aria-expanded',open);
+  toggle.querySelector('span').textContent=open?'Skrýt HTML':'Zobrazit HTML';
+  if(open){
+   const pre=d.querySelector('pre');pre.scrollTop=0;pre.focus({preventScroll:true});
+  }else{
+   chosen.clear();last=-1;refresh();
+   toggle.focus({preventScroll:true});
+   c.repaint();
   }
-  d.querySelectorAll('[data-line]').forEach((b,i)=>b.onclick=e=>{
-   if(e.shiftKey&&last>=0){for(let j=Math.min(last,i);j<=Math.max(last,i);j++)chosen.add(j)}
-   else{chosen.has(i)?chosen.delete(i):chosen.add(i);last=i}
-   refresh();
-  });
+ }
+ c.actions.html=()=>show(d.hidden);
+ c.actions.hideHtml=()=>show(false);
+ panel.addEventListener('keydown',e=>{if(!d.hidden&&e.key==='Escape'){e.preventDefault();e.stopPropagation();show(false)}});
+ const lines=c.data.lines,chosen=new Set();
+ const mark=l=>c.esc(l).replace(/(&lt;)(\\w+)/g,'$1<span class="tn">$2</span>').replace(/(\\s)([\\w-]+)(?==&quot;)/g,'$1<span class="attr">$2</span>');
+ d.innerHTML=\`<div class="ht-code"><div class="ht-code-top"><b>HTML</b><span role="status"></span>\${c.tool('copyHtml','copy','Kopírovat HTML')}\${c.tool('hideHtml','close','Skrýt HTML')}</div><pre tabindex="0" aria-label="HTML značky pro sdílení"><code>\${lines.map((l,i)=>\`<span class="p7-line"><button data-line="\${i}" aria-label="Vybrat řádek \${i+1}" aria-pressed="false">\${i+1}</button><span>\${mark(l)}</span></span>\`).join('')}</code></pre></div><div class="o10-meta">Kliknutím na číslo vyberete řádek, se Shiftem celý rozsah.</div>\`;
+ const copy=d.querySelector('[data-o=copyHtml]');
+ let last=-1;
+ function refresh(){
+  d.querySelector('.ht-code-top span').textContent=chosen.size?'Vybráno '+chosen.size+' z '+lines.length:hvPlural(lines.length,'řádek','řádky','řádků');
+  copy.dataset.axTip=chosen.size?'Kopírovat výběr':'Kopírovat HTML';copy.setAttribute('aria-label',copy.dataset.axTip);
+  d.querySelectorAll('[data-line]').forEach((b,i)=>b.setAttribute('aria-pressed',chosen.has(i)));
+ }
+ d.querySelectorAll('[data-line]').forEach((b,i)=>b.onclick=e=>{
+  if(e.shiftKey&&last>=0){for(let j=Math.min(last,i);j<=Math.max(last,i);j++)chosen.add(j)}
+  else{chosen.has(i)?chosen.delete(i):chosen.add(i);last=i}
   refresh();
-  c.actions.copyHtml=b=>copy10(c,b,lines.filter((l,i)=>!chosen.size||chosen.has(i)).join('\\n'),'HTML zkopírováno');
- };
+ });
+ refresh();
+ c.actions.copyHtml=b=>copy10(c,b,lines.filter((l,i)=>!chosen.size||chosen.has(i)).join('\\n'),'HTML zkopírováno');
 }
 // PI10.14 – samostatný vzorek pro každou kontrolu.
 const cases10=[
