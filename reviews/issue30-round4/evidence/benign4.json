@@ -1,0 +1,2236 @@
+{
+  "info": {
+    "sha": "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19",
+    "chrome": "159.0.8154.112",
+    "width": 1366,
+    "height": 768,
+    "headless": false,
+    "fixture": true,
+    "manifest": "1.5.3-test.1",
+    "granted": {
+      "origins": [],
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ]
+    },
+    "clicks": [
+      [
+        1,
+        3853
+      ],
+      [
+        1,
+        4763
+      ],
+      [
+        1,
+        4327
+      ],
+      [
+        1,
+        3994
+      ],
+      [
+        1,
+        6758
+      ],
+      [
+        1,
+        8336
+      ],
+      [
+        1,
+        6582
+      ],
+      [
+        1,
+        5706
+      ],
+      [
+        1,
+        11711
+      ],
+      [
+        1,
+        4081
+      ],
+      [
+        1,
+        4479
+      ],
+      [
+        1,
+        6237
+      ],
+      [
+        1,
+        9045
+      ],
+      [
+        1,
+        4835
+      ]
+    ],
+    "requestsFromPanel": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "id": "help",
+      "label": "Kde najdu svůj přihlašovací kód?",
+      "secret": false,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 100,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "help",
+      "label": "Kde najdu svůj přihlašovací kód?",
+      "secret": false,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 100,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "sale",
+      "label": "Slevový kód LETO-57 | Nové tarify",
+      "secret": false,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 100,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "sale",
+      "label": "Slevový kód LETO-57 | Nové tarify",
+      "secret": false,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 100,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "pn",
+      "label": "Produktový kód 715881 | Modem",
+      "secret": false,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 100,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "pn",
+      "label": "Produktový kód 715881 | Modem",
+      "secret": false,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 100,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "model",
+      "label": "Samsung Galaxy A56 128 GB",
+      "secret": false,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 118,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "model",
+      "label": "Samsung Galaxy A56 128 GB",
+      "secret": false,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 118,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "promo",
+      "label": "Akční kód LUNA-65 na internet",
+      "secret": false,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 100,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "promo",
+      "label": "Akční kód LUNA-65 na internet",
+      "secret": false,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 100,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "public-year",
+      "label": "Ceník pro rok 2027 | Moje O₂",
+      "secret": false,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 100,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "public-year",
+      "label": "Ceník pro rok 2027 | Moje O₂",
+      "secret": false,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 118,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "shopping",
+      "label": "Kód produktu 74121 – Router",
+      "secret": false,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 118,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "shopping",
+      "label": "Kód produktu 74121 – Router",
+      "secret": false,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": false,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "detailOnly": true,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "detailOnly": false,
+          "sourceOnly": false,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 100,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": true
+    }
+  ]
+}

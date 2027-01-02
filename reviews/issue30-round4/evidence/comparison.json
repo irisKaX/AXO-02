@@ -1,0 +1,781 @@
+{
+  "baseline": "c5da6db07d6953cd4287a7ec7dbc4f0658d89db8",
+  "keyComparison": {
+    "independent": {
+      "keys": [
+        "view",
+        "sha",
+        "visible",
+        "id",
+        "format",
+        "source",
+        "p",
+        "q",
+        "left",
+        "right",
+        "want"
+      ],
+      "identical": 1024
+    },
+    "novel": {
+      "keys": [
+        "view",
+        "sha",
+        "visible",
+        "id",
+        "format",
+        "source",
+        "p",
+        "q",
+        "left",
+        "right",
+        "want"
+      ],
+      "identical": 768
+    },
+    "explain": {
+      "keys": [
+        "id",
+        "format",
+        "sha",
+        "q",
+        "offers"
+      ],
+      "identical": 192
+    },
+    "prices25": {
+      "keys": [
+        "id",
+        "view",
+        "p",
+        "q",
+        "source",
+        "time",
+        "want"
+      ],
+      "identical": 432
+    },
+    "oneplay": {
+      "keys": [
+        "view",
+        "open",
+        "structured",
+        "ms",
+        "p",
+        "time",
+        "expected"
+      ],
+      "identical": 48
+    },
+    "dates": {
+      "keys": [
+        "kind",
+        "stamp",
+        "valid",
+        "ms"
+      ],
+      "identical": 48
+    },
+    "new-prices": {
+      "keys": [
+        "view",
+        "id",
+        "source",
+        "q",
+        "want"
+      ],
+      "identical": 176
+    },
+    "split": {
+      "keys": [
+        "view",
+        "id",
+        "source",
+        "q",
+        "want"
+      ],
+      "identical": 32
+    },
+    "headers-b-zip": {
+      "keys": [
+        "id",
+        "meta",
+        "tag",
+        "want"
+      ],
+      "identical": 14
+    }
+  },
+  "independent": {
+    "before": {
+      "n": 1024,
+      "correct": 896,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 128,
+      "missingMain": 0,
+      "extra": 64,
+      "wrongRole": 0,
+      "got": {
+        "PASS": 240,
+        "FAIL": 240,
+        "NONE": 544
+      },
+      "limits": {}
+    },
+    "after": {
+      "n": 1024,
+      "correct": 1024,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 0,
+      "missingMain": 0,
+      "extra": 0,
+      "wrongRole": 0,
+      "got": {
+        "PASS": 304,
+        "FAIL": 304,
+        "NONE": 416
+      }
+    },
+    "distinctHtml": 512,
+    "distinctRenderedText": 57,
+    "expected": {
+      "PASS": 304,
+      "FAIL": 304,
+      "NONE": 416
+    },
+    "uniqueTrials": 1024,
+    "confusion": {
+      "PASS": {
+        "PASS": 304
+      },
+      "FAIL": {
+        "FAIL": 304
+      },
+      "NONE": {
+        "NONE": 416
+      }
+    },
+    "reasons": {
+      "structured": {
+        "PASS": 152,
+        "FAIL": 152,
+        "different": 208
+      },
+      "faq": {
+        "PASS": 152,
+        "FAIL": 152,
+        "different": 208
+      }
+    }
+  },
+  "novel": {
+    "before": {
+      "n": 768,
+      "correct": 768,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 0,
+      "missingMain": 0,
+      "extra": 0,
+      "wrongRole": 0,
+      "got": {
+        "PASS": 224,
+        "FAIL": 224,
+        "NONE": 320
+      },
+      "limits": {}
+    },
+    "after": {
+      "n": 768,
+      "correct": 768,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 0,
+      "missingMain": 0,
+      "extra": 0,
+      "wrongRole": 0,
+      "got": {
+        "PASS": 224,
+        "FAIL": 224,
+        "NONE": 320
+      }
+    },
+    "distinctHtml": 384,
+    "distinctRenderedText": 60,
+    "expected": {
+      "PASS": 224,
+      "FAIL": 224,
+      "NONE": 320
+    },
+    "uniqueTrials": 768,
+    "confusion": {
+      "PASS": {
+        "PASS": 224
+      },
+      "FAIL": {
+        "FAIL": 224
+      },
+      "NONE": {
+        "NONE": 320
+      }
+    },
+    "reasons": {
+      "structured": {
+        "PASS": 112,
+        "FAIL": 112,
+        "different": 144,
+        "ambiguous": 16
+      },
+      "faq": {
+        "PASS": 112,
+        "FAIL": 112,
+        "different": 144,
+        "ambiguous": 16
+      }
+    }
+  },
+  "new-prices": {
+    "before": {
+      "n": 152,
+      "correct": 152,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 0,
+      "missingMain": 0,
+      "extra": 0,
+      "wrongRole": 0,
+      "got": {
+        "PASS": 32,
+        "FAIL": 32,
+        "NONE": 88
+      },
+      "limits": {
+        "NONE": 20,
+        "PASS": 2,
+        "FAIL": 2
+      }
+    },
+    "after": {
+      "n": 152,
+      "correct": 152,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 0,
+      "missingMain": 0,
+      "extra": 0,
+      "wrongRole": 0,
+      "got": {
+        "PASS": 32,
+        "FAIL": 32,
+        "NONE": 88
+      },
+      "limits": {
+        "NONE": 20,
+        "PASS": 2,
+        "FAIL": 2
+      }
+    }
+  },
+  "split": {
+    "before": {
+      "n": 32,
+      "correct": 32,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 0,
+      "missingMain": 0,
+      "extra": 0,
+      "wrongRole": 0,
+      "got": {
+        "NONE": 24,
+        "PASS": 4,
+        "FAIL": 4
+      },
+      "limits": {}
+    },
+    "after": {
+      "n": 32,
+      "correct": 32,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 0,
+      "missingMain": 0,
+      "extra": 0,
+      "wrongRole": 0,
+      "got": {
+        "NONE": 24,
+        "PASS": 4,
+        "FAIL": 4
+      },
+      "limits": {}
+    }
+  },
+  "fixedDistinctHtml": 72,
+  "repeatedHtml": [
+    [
+      [
+        "coupon-punct",
+        "desktop",
+        "structured",
+        583,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "desktop",
+        "structured",
+        583,
+        "NONE"
+      ],
+      [
+        "coupon-punct",
+        "mobile",
+        "structured",
+        583,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "mobile",
+        "structured",
+        583,
+        "NONE"
+      ]
+    ],
+    [
+      [
+        "coupon-punct",
+        "desktop",
+        "structured",
+        617,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "desktop",
+        "structured",
+        617,
+        "NONE"
+      ],
+      [
+        "coupon-punct",
+        "mobile",
+        "structured",
+        617,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "mobile",
+        "structured",
+        617,
+        "NONE"
+      ]
+    ],
+    [
+      [
+        "coupon-punct",
+        "desktop",
+        "faq",
+        583,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "desktop",
+        "faq",
+        583,
+        "NONE"
+      ],
+      [
+        "coupon-punct",
+        "mobile",
+        "faq",
+        583,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "mobile",
+        "faq",
+        583,
+        "NONE"
+      ]
+    ],
+    [
+      [
+        "coupon-punct",
+        "desktop",
+        "faq",
+        617,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "desktop",
+        "faq",
+        617,
+        "NONE"
+      ],
+      [
+        "coupon-punct",
+        "mobile",
+        "faq",
+        617,
+        "NONE"
+      ],
+      [
+        "split-coupon",
+        "mobile",
+        "faq",
+        617,
+        "NONE"
+      ]
+    ]
+  ],
+  "explanation": {
+    "before": 0,
+    "after": 0
+  },
+  "variants": {
+    "after": {
+      "n": 384,
+      "correct": 384,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missingDecision": 0,
+      "missingMain": 0,
+      "extra": 0,
+      "wrongRole": 0,
+      "got": {
+        "PASS": 96,
+        "FAIL": 96,
+        "NONE": 192
+      }
+    },
+    "distinctHtml": 192,
+    "distinctRenderedText": 12,
+    "expected": {
+      "PASS": 96,
+      "FAIL": 96,
+      "NONE": 192
+    },
+    "uniqueTrials": 384,
+    "confusion": {
+      "PASS": {
+        "PASS": 96
+      },
+      "FAIL": {
+        "FAIL": 96
+      },
+      "NONE": {
+        "NONE": 192
+      }
+    },
+    "reasons": {
+      "structured": {
+        "PASS": 48,
+        "FAIL": 48,
+        "different": 88,
+        "ambiguous": 8
+      },
+      "faq": {
+        "PASS": 48,
+        "FAIL": 48,
+        "different": 88,
+        "ambiguous": 8
+      }
+    }
+  },
+  "multiple": {
+    "all": 100,
+    "groups": {
+      "total": {
+        "n": 100,
+        "correct": 92,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 4,
+        "lostMismatch": 4,
+        "amountOrRole": 0
+      },
+      "absent-card": {
+        "n": 4,
+        "correct": 4,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "absent-source": {
+        "n": 4,
+        "correct": 4,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "blocks-other": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "blocks-same": {
+        "n": 8,
+        "correct": 0,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 4,
+        "lostMismatch": 4,
+        "amountOrRole": 0
+      },
+      "double": {
+        "n": 2,
+        "correct": 2,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "first": {
+        "n": 2,
+        "correct": 2,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "inline-other": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "inline-same": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "line-other": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "line-same": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "list-other": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "list-same": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "next": {
+        "n": 2,
+        "correct": 2,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "one-other": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "one-same": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "separate": {
+        "n": 2,
+        "correct": 2,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "unrelated": {
+        "n": 4,
+        "correct": 4,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      }
+    }
+  },
+  "logic": {
+    "all": 96,
+    "groups": {
+      "total": {
+        "n": 96,
+        "correct": 80,
+        "falseMatch": 6,
+        "falseMismatch": 6,
+        "lostMatch": 2,
+        "lostMismatch": 2,
+        "amountOrRole": 0
+      },
+      "end-a-a": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "end-a-nebo": {
+        "n": 8,
+        "correct": 4,
+        "falseMatch": 2,
+        "falseMismatch": 2,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "end-nebo-a": {
+        "n": 8,
+        "correct": 0,
+        "falseMatch": 4,
+        "falseMismatch": 4,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "end-nebo-nebo": {
+        "n": 8,
+        "correct": 4,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 2,
+        "lostMismatch": 2,
+        "amountOrRole": 0
+      },
+      "plain-a-a": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "plain-a-nebo": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "plain-nebo-a": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "plain-nebo-nebo": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "start-a-a": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "start-a-nebo": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "start-nebo-a": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      },
+      "start-nebo-nebo": {
+        "n": 8,
+        "correct": 8,
+        "falseMatch": 0,
+        "falseMismatch": 0,
+        "lostMatch": 0,
+        "lostMismatch": 0,
+        "amountOrRole": 0
+      }
+    }
+  }
+}

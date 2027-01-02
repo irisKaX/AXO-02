@@ -1,0 +1,347 @@
+{
+  "info": {
+    "sha": "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19",
+    "chrome": "159.0.8154.112",
+    "width": 1366,
+    "height": 768,
+    "headless": false,
+    "fixture": true,
+    "manifest": "1.5.3-test.1",
+    "granted": {
+      "origins": [],
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ]
+    },
+    "clicks": [
+      [
+        1,
+        7817
+      ],
+      [
+        1,
+        4332
+      ],
+      [
+        1,
+        7749
+      ],
+      [
+        1,
+        4450
+      ],
+      [
+        1,
+        14769
+      ],
+      [
+        1,
+        5098
+      ],
+      [
+        1,
+        4137
+      ]
+    ],
+    "requestsFromPanel": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "label": "Přihlašovací kód je",
+      "before": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "home": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "list": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "overview": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "detail": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "detailMatchesOriginal": false,
+      "inTitleSection": false,
+      "closed": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "request": 1
+    },
+    {
+      "label": "Přihlašovací kód je",
+      "before": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "home": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "list": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "overview": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "detail": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "detailMatchesOriginal": false,
+      "inTitleSection": false,
+      "closed": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "request": 1
+    },
+    {
+      "label": "Přihlašovací kód je",
+      "before": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "home": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "list": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "overview": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "detail": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "detailMatchesOriginal": false,
+      "inTitleSection": false,
+      "closed": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "request": 1
+    },
+    {
+      "label": "Ověřovací kód je",
+      "before": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "home": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "list": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "overview": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "detail": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "detailMatchesOriginal": false,
+      "inTitleSection": false,
+      "closed": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "request": 1
+    },
+    {
+      "label": "Přístupový kód je",
+      "before": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "home": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "list": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "overview": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "detail": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "detailMatchesOriginal": false,
+      "inTitleSection": false,
+      "closed": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "request": 1
+    },
+    {
+      "label": "Přihlašovací kód:",
+      "before": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "home": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "list": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "overview": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "detail": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "detailMatchesOriginal": false,
+      "inTitleSection": false,
+      "closed": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "request": 1
+    },
+    {
+      "label": "Váš jednorázový kód je",
+      "before": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "home": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "list": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "overview": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "detail": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "detailMatchesOriginal": false,
+      "inTitleSection": false,
+      "closed": {
+        "document": false,
+        "visible": false,
+        "title": false,
+        "storage": false
+      },
+      "request": 1
+    }
+  ],
+  "consoleHits": 0
+}
