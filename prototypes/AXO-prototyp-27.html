@@ -3437,7 +3437,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi9 .v9-name small{display:block;color:#575761;font:500 13px/1.5 AxInter,sans-serif;white-space:nowrap}
 #app .pi9 .v9-state{margin-left:auto;display:flex;align-items:center}
 #app .pi9 .v9-dot{display:block;width:10px;height:10px;border-radius:50%;background:#faa307}
-#app .pi9 .v9-actions{justify-content:space-between;gap:2px;border-top:1px solid var(--edge);padding-top:7px}
+#app .pi9 .v9-actions{justify-content:center;gap:4px;border-top:1px solid var(--edge);padding-top:7px}
 #app .pi9 .v9-card [data-ax]{--ax-box:clamp(30px,3.55cqw,38px);--ax-glyph:18px}
 #app .pi9 svg{width:18px;height:18px;flex:none}
 #app .pi9 .v9-btn{border:1px solid #c9c9cf;background:white;font:700 14px AxInter,sans-serif;color:#161617;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;min-height:38px;gap:6px;padding:0 13px;transition:background .16s,color .16s,border-color .16s}
@@ -3453,6 +3453,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi9 .v9-port img{height:auto;max-height:none;user-select:none;-webkit-user-drag:none}
 @container(max-width:780px){
  #app .pi9 .v9-card{padding:8px;gap:7px}
+ #app .pi9 .v9-actions{gap:2px}
  #app .pi9 .v9-card [data-ax]{--ax-box:28px;--ax-glyph:16px}
  #app .pi9 .v9-grid{grid-template-columns:1.55fr 1.1fr 1fr}
  #app .pi9 .v9-name>svg{width:18px}
@@ -3470,11 +3471,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi9 .v9-grid[data-mode="1"]{grid-template-columns:calc(var(--split) - 9px) 18px 1fr;gap:0}
 #app .pi9 .v9-grid[data-mode="2"]{grid-template-columns:1fr}
 #app .pi9 .v9-grid:not([data-mode="0"]) .v9-port{width:min(100%,var(--orig));height:100%}
-#app .pi9 .v9-grid:not([data-mode="0"]) .v9-actions{position:absolute;top:15px;right:13px;border:0;padding:0;gap:4px}
+#app .pi9 .v9-grid:not([data-mode="0"]) .v9-actions{position:absolute;top:15px;right:13px;border:0;padding:0}
 #app .pi9 .v9-grid:not([data-mode="0"]) .v9-state{margin-left:3px}
 #app .pi9 .v9-grid:not([data-mode="0"]) .v9-card{container-type:inline-size}
 @container(max-width:305px){
- #app .pi9 .v9-grid:not([data-mode="0"]) .v9-actions{position:static;justify-content:space-around}
+ #app .pi9 .v9-grid:not([data-mode="0"]) .v9-actions{position:static}
 }
 #app .pi9 .v9-div{grid-column:2;grid-row:1;cursor:col-resize;touch-action:none;display:grid;place-items:center}
 #app .pi9 .v9-div:after{content:'';height:54px;width:5px;border-radius:4px;background:#a5a4b2;transition:background .16s}
@@ -3923,7 +3924,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 #app .pi8 .p8-actions button.cv-download{flex:none;padding:0 10px;height:32px;font-size:13px}
 #app .pi8 .p8-actions [data-ax]{--ax-box:32px;--ax-glyph:17px}
-#app .pi8 .p8-card .p8-actions{container-type:inline-size}
+#app .pi8 .p8-card .p8-actions{container-type:inline-size;justify-content:center;gap:4px}
 @container(max-width:224px){
  #app .pi8 .p8-card .p8-actions button.cv-download{padding-inline:7px;font-size:12px}
  #app .pi8 .p8-card .p8-actions button[data-ax]{--ax-box:26px;--ax-glyph:16px}
