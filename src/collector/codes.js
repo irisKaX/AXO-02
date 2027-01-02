@@ -19,19 +19,39 @@ export const namesCode = (text) => text.length < 90 && label.test(text.trim());
 
 const digits = String.raw`(?:\p{Lu}{1,3}-)?\d(?:[ \u00a0.-]?\d){3,11}(?![\p{L}\d]|[ \u00a0]?(?:Kč|CZK|€|EUR|korun|znak|čísli|míst|minut|hodin|sekund|dn[íůy]))`;
 const notYear = String.raw`(?!(?:19|20)\d\d(?![ \u00a0-]?\d))`;
-// "Přihlašovací kód k účtu O2 482 913", "Ověřovací kód (platí 5 minut): 48-29-13".
-const ahead = new RegExp(`${edge}${codeNoun}[^.!?\\n\\d]{0,40}?(?:(?:o2|5|10|15|30)(?!\\d)[^.!?\\n\\d]{1,24}?)?${edge}${notYear}(${digits})`, "giu");
+// A dot ends a statement only where a new one can begin. "č. 42", "tel. č. 7", "2. zařízení",
+// "5 min., je" go on. Such a dot becomes another sign of the same length, so every index stays.
+const shortened = String.raw`(?<![\p{L}\p{N}])(?:č|čp|čj|tel|mob|tj|tzv|tzn|např|resp|popř|příp|vč|mj|ul|sml|obj|poř|zař|zák|uživ|ev|ref|acct|no|nr|st|sv|max|min|cca|\d{1,2})`;
+const inner = [new RegExp(`(?<=${shortened})\\.`, "giu"), /\.(?=[ \u00a0]*[\p{Ll}\d,;:)–—-])/gu];
+const running = (text) => inner.reduce((t, dots) => t.replace(dots, (dot, at) => (/\d/.test(text[at - 1] ?? "") && /\d/.test(text[at + 1] ?? "") ? dot : "·")), text);
+const ending = /[!?\n]|\.(?=\s|$)/;
+// "PIN pro účet č. 42", "Heslo k modemu": said for something, not the word alone.
+const named = String.raw`(?:pin|puk|hesl(?:o|em)|password|passcode)${s}(?:pro|k|ke|na|do|for|to)(?!\p{L})`;
+const labelled = new RegExp(`${edge}(?:${codeNoun}|(${named}))`, "giu");
+const candidate = new RegExp(`${edge}${notYear}(${digits})`, "giu");
+// What gives a value its name: "… je", "… :", "… zadejte".
+const given = /(?:[:=–—-]|(?<!\p{L})(?:je|zní|is|bude|byl|zadejte|použijte|opište|enter|use))[ \u00a0]*["'„“‚‘«(]*$/iu;
+// "Přihlašovací kód k účtu O2 482 913", "Ověřovací kód pro účet č. 42 (platí 5 minut): 48-29-13".
+// The first number is not always the code. Every one up to the end of the statement is looked at.
+function behindLabel(text) {
+  const flat = running(text), spans = [];
+  for (const m of flat.matchAll(labelled)) {
+    const from = m.index + m[0].length;
+    const stop = flat.slice(from).search(ending);
+    const part = flat.slice(from, Math.min(from + 200, stop < 0 ? flat.length : from + stop));
+    for (const c of part.matchAll(candidate)) {
+      const before = part.slice(0, c.index);
+      if ((before.length <= 60 && !m[1]) || given.test(before)) spans.push([from + c.index, from + c.index + c[0].length]);
+    }
+  }
+  return spans;
+}
 // "482913 je váš přihlašovací kód", "G-482913 is your verification code", "482913 – ověřovací kód".
 const behind = new RegExp(`${edge}(${digits})(?:${s}(?:je|is|bude)${s}|[ \\u00a0]*[-–—:|][ \\u00a0]*)(?:(?:\\p{L}+|o2)${s}){0,3}?${codeNoun}`, "giu");
 /** Ranges of the codes that a running text gives away. */
 export function codeSpans(text) {
-  if (!/k[óo]d|code/i.test(text) || !/\d/.test(text)) return [];
-  return [ahead, behind].flatMap((pattern) =>
-    [...text.matchAll(pattern)].map((m) => {
-      const at = m.index + m[0].lastIndexOf(m[1]);
-      return pattern === ahead ? [at, at + m[1].length] : [m.index, m.index + m[1].length];
-    }),
-  );
+  if (!/k[óo]d|code|pin|puk|hesl|password/i.test(text) || !/\d/.test(text)) return [];
+  return [...behindLabel(text), ...[...text.matchAll(behind)].map((m) => [m.index, m.index + m[1].length])];
 }
 
 // ---- the title of a document or of a tab
@@ -42,10 +62,10 @@ const offered = String.raw`(?<!(?:slevov\p{L}{1,3}|promo|akčn\p{L}{1,3}|qr|čá
 const goods = String.raw`(?!${s}(?:produkt|zboží|tarif|výrobk|balíč|země|zemi|slev|akc|nabídk|modelu|banky)\p{L}*)`;
 const secretWord = String.raw`(?:hesl(?:o|a|u|em)|passw(?:or)?ds?|passphrase|pin(?:em|u)?|puk(?:em|u)?|otp|token(?:em|u)?|${offered}(?:k[oó]d(?:em|u)?|(?:pass)?code)${goods}|login|username|(?:přihlašovací|uživatelské)${s}jméno)(?!\p{L})`;
 const clause = String.raw`[^.!?\n|]`;
+const secret = new RegExp(`${edge}${secretWord}`, "giu");
+// "Heslo: …", "Váš kód k účtu č. 42 – …", "… je …"; the value is the rest.
+const assigned = new RegExp(`[:=][ \\u00a0]*(?=\\S)|[ \\u00a0][–—-][ \\u00a0]+(?=\\S)|${s}(?:je|zní|is|bude|byl[oa]?|máte)${s}`, "giu");
 const told = [
-  // "Heslo: …", "Váš kód k účtu – …"; the value is the rest.
-  new RegExp(`${edge}${secretWord}${clause}{0,40}?[ \\u00a0]*(?:[:=]|[ \\u00a0][–—-](?=[ \\u00a0]))[ \\u00a0]*(?=\\S)`, "iu"),
-  new RegExp(`${edge}${secretWord}${clause}{0,40}?${s}(?:je|zní|is|bude|byl[oa]?|máte)${s}`, "iu"),
   new RegExp(`${edge}${secretWord}(?=["'„“‚‘«(\\s]{1,3}["'„“‚‘«(])`, "iu"),
   new RegExp(`${edge}${secretWord}[^\\d|]{0,24}?(?=[ \\u00a0#(„"'][^\\s]*\\d)`, "iu"),
 ];
@@ -53,6 +73,8 @@ const saidBehind = new RegExp(`(?:^|[|–—:][ \\u00a0]*|${s})((?:\\d{1,4}[ -])
 // "Přihlašovací kód QWERTZ": no verb, no digit, yet no name of a service either.
 const loose = new RegExp(`${edge}${codeNoun}[ \\u00a0]+(?!(?:ESIM|ONEPLAY|NETFLIX|HBO|ONLINE)(?!\\p{L}))(?=(?:\\p{Lu}){5,}(?![\\p{L}\\d]))`, "u");
 const number = /^["'„“(#]*\d(?:[ \u00a0-]?\d){2,}(?!\d|[.,]\d)/u;
+// "Kód je 42": nothing but a number.
+const alone = /^["'„“(]*\d{1,3}["'“)]*(?:\.?$|[ \u00a0]*[|;,–—]|\.\s+\p{Lu})/u;
 const publicRest = /^["'„“(]*(?:\d[\d ]*(?:,\d+)?(?:,-)?[ \u00a0]?(?:kč|czk|€|eur)|(?:o2|o₂|moje o2)(?:$|[ \u00a0]*[|–—-]))/iu;
 const question = /(?:^|[|–—:]\s*)(?:jak|kde|proč|kdy|co|kolik|k čemu|how|where|why|what)\s|\?\s*(?:$|[|–—-])/iu;
 
@@ -83,14 +105,33 @@ export function titleSpans(text, plain = () => false) {
     const word = m[0].replace(/^[.,;:!?–—-]+|[.,;:!?–—-]+$/gu, "");
     if (opaque(word)) spans.push([m.index, m.index + m[0].length]);
   }
-  for (const pattern of told) {
-    const m = pattern.exec(text);
-    if (!m) continue;
-    const at = m.index + m[0].length;
-    const rest = text.slice(at);
-    if (!rest.trim() || publicRest.test(rest.trim()) || (!number.test(rest.trim()) && plain(rest)) || question.test(text)) continue;
+  const flat = running(text);
+  const asks = (at) => question.test(text.slice(Math.max(...[...text.slice(0, at).matchAll(/[:?!|–—]/g)].map((m) => m.index + 1), 0)));
+  const says = (at) => {
+    const rest = text.slice(at), said = rest.trim();
+    if (!said || publicRest.test(said) || (!number.test(said) && !alone.test(said) && plain(rest))) return;
     spans.push([at + rest.search(/\S/), text.length]);
+  };
+  // The whole statement behind the label is read: the value may come after the number of an
+  // account, the order of a device or a note in brackets.
+  for (const m of flat.matchAll(secret)) {
+    const from = m.index + m[0].length;
+    if (asks(m.index)) continue;
+    const stop = flat.slice(from).search(new RegExp(`${ending.source}|\\|`));
+    for (const a of (stop < 0 ? flat.slice(from) : flat.slice(from, from + stop)).matchAll(assigned)) says(from + a.index + a[0].length);
   }
+  for (const pattern of told) {
+    const m = pattern.exec(flat);
+    if (m && !question.test(text)) says(m.index + m[0].length);
+  }
+  // A number that could be the code and that nothing above has placed: the statement is hidden.
+  const starts = [...flat.matchAll(labelled)].map((m) => m.index + m[0].length);
+  const first = Math.min(...starts, ...(question.test(text) ? [] : [...flat.matchAll(secret)].map((m) => m.index + m[0].length)));
+  if (Number.isFinite(first))
+    for (const c of text.matchAll(candidate)) {
+      if (c.index >= first) { spans.push([first + text.slice(first).search(/\S/), text.length]); break; }
+      if (!question.test(text)) spans.push([c.index, c.index + c[0].length]);
+    }
   const caps = /\p{Ll}/u.test(text) && !question.test(text) && loose.exec(text.replace(/^(\p{Lu})/u, (c) => c.toLowerCase()));
   if (caps) spans.push([caps.index + caps[0].length, text.length]);
   const back = saidBehind.exec(text);

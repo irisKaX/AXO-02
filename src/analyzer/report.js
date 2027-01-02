@@ -1,7 +1,7 @@
 import { references } from "./references.js";
 import { visibility } from "./visibility.js";
 
-export const ANALYZER_VERSION = "1.4.7";
+export const ANALYZER_VERSION = "1.4.8";
 
 // The only entry boundary for Collector transport data. Everything here is local
 // to one invocation. No DOM, clock, extension APIs or serialized global state.
@@ -39,6 +39,7 @@ const formats = new Map([
   ["1.1.6", "1.0"],
   ["1.1.7", "1.0"],
   ["1.1.8", "1.0"],
+  ["1.1.9", "1.0"],
 ]);
 function supported(request) {
   const d = request?.snapshot;

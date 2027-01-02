@@ -167,6 +167,14 @@ import { uniqueId } from "../collector/dom.js";
     let last = 0,
       cost = 0,
       timer = 0;
+    // A busy computer stretches every look, the page itself is no more demanding. The shortest
+    // of the last few is what the look costs, so one slow moment does not postpone the next one.
+    const costs = [];
+    const measured = (ms) => {
+      costs.push(ms);
+      if (costs.length > 5) costs.shift();
+      cost = Math.min(...costs);
+    };
     const observed = new WeakSet();
     // Whether a record can change anything that was collected. When in doubt, yes.
     const matters = (record) => {
@@ -235,7 +243,7 @@ import { uniqueId } from "../collector/dom.js";
       observe();
       const now = look();
       last = performance.now();
-      cost = last - begin;
+      measured(last - begin);
       for (const entry of [...ports]) tell(entry, now);
     }
     // `id` names the question that this answers, a report of its own has none.
@@ -265,7 +273,7 @@ import { uniqueId } from "../collector/dom.js";
         const begin = performance.now();
         observe();
         const now = look();
-        cost = performance.now() - begin;
+        measured(performance.now() - begin);
         // The regular question is paced by the panel and does not delay a report.
         if (message?.type !== "poll") last = performance.now();
         tell(entry, now, message?.id);
@@ -280,7 +288,9 @@ import { uniqueId } from "../collector/dom.js";
     return {
       remember() {
         observe();
+        const begin = performance.now();
         memory.push([new Date().toISOString(), look()]);
+        measured(performance.now() - begin);
         if (memory.length > 8) memory.shift();
       },
     };

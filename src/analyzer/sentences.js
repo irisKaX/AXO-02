@@ -33,16 +33,27 @@ function dot(text, at) {
 // A line that breaks inside a sentence: "za 460 Kč⏎a 945 Kč", "při útratě nad⏎800 Kč".
 const unfinished = /(?:^|\s)(?:a|i|nebo|či|až|ale|do|od|za|na|nad|pod|přes|při|s|se|v|ve|pro|k|ke|z|ze|jen|pouze|alespoň|minimálně|nejméně|maximálně|nejvýše|než|,|\S,)\s*$/iu;
 const goesOn = /^\s*(?:(?:a|i|nebo|či|až|ale|do)\s)/u;
+/** The words in front of a list that finishes a condition: "Cena platí jen při odběru služeb:" */
+export const opensList =
+  /(?<!\p{L})(?:(?:platí|platn\p{L}+|dostupn\p{L}+|určen\p{L}*|nabíz\p{L}+|získáte|dostanete)(?: \p{L}+){0,3}? (?:jen|jenom|pouze|výhradně)|(?:jen|jenom|pouze|výhradně),? (?:při|pokud|když|jestliže|pro|s|se|v|ve|na|za|k|ke)|podmínk(?:ou|a|y)(?: \p{L}+){0,4}? (?:je|jsou|musí být)|za předpokladu|při splnění)(?!\p{L})[^.!?]*$/iu;
+/** A line break in a folded text leaves no space behind: "za385 Kč a965 Kčtelevize". */
+export const unglue = (text) =>
+  text.replace(/(?<=\d\s?(?:Kč|CZK|€))(?=\p{L}|\d)|(?<=:)(?=\p{L}|\d)|(?<=(?<!\p{L})(?:za|od|do|a|i|nad|pod|nebo|až|než))(?=\d[\d \u00a0]*(?:,\d+)?\s?(?:Kč|CZK|€))/gu, " ");
 /** The ends of sentences as [from, to): the sign and the space behind it. */
 export function endsOf(text) {
   const found = [];
   for (const { 0: sign, index: at } of text.matchAll(/\n|[.!?;…]/gu)) {
     if (sign === "\n") {
       const before = text.slice(Math.max(0, at - 30), at);
+      // "… při odběru služeb:⏎internet za 300 Kč⏎televize za 900 Kč": the lines are its list.
+      const said = text.slice(found.at(-1)?.[1] ?? 0, at);
+      if (said.includes(":") && opensList.test(said.slice(0, said.indexOf(":") + 1)) && /^[^\S\n]*(?:[-–•*]\s*)?(?!cen|bez |jinak|platí|podmín)[^\n.!?]*\d\s?(?:kč|czk|€)/iu.test(text.slice(at + 1, at + 120))) continue;
       if (unfinished.test(before) || (goesOn.test(text.slice(at + 1, at + 12)) && !/[.!?;:…]\s*$/u.test(before))) continue;
       found.push([at, at + 1]);
       continue;
     }
+    // "za 300 Kč; 900 Kč a 1 200 Kč": a list of amounts.
+    if (sign === ";" && /\d\s?(?:kč|czk|€|eur)\s*$/iu.test(text.slice(Math.max(0, at - 12), at)) && /^\s*\d[\d\s.]*(?:,\d+)?\s?(?:kč|czk|€|eur)(?!\p{L})/iu.test(text.slice(at + 1, at + 24))) continue;
     // "LETO!B" is a code, "3.1" a number.
     if (sign === "." ? !dot(text, at) : sign !== ";" && !/^[.!?…"'“”»)\]]*(?:\s|$)/u.test(text.slice(at + 1))) continue;
     const tail = /^["'“”»)\]]*\s*/u.exec(text.slice(at + 1))[0].replace(/\n[^]*$/u, "");

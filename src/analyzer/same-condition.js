@@ -1,6 +1,7 @@
 import { linesOf } from "./answers.js";
 import { number } from "./periods.js";
-import { conditionIn, conditionInName } from "./restrictions.js";
+import { conditionIn, conditionInName, conditionsOfCard } from "./restrictions.js";
+import { unglue } from "./sentences.js";
 import { undated } from "./stated-validity.js";
 import { clean } from "./values.js";
 
@@ -117,7 +118,7 @@ function tokensOf(text, loud, own) {
   return tokens;
 }
 function read(value, own) {
-  const text = undated(value).normalize("NFC").replace(invisible, "").replace(/[\u2010\u2011]/gu, "-");
+  const text = unglue(undated(value)).normalize("NFC").replace(invisible, "").replace(/[\u2010\u2011]/gu, "-");
   const loud = !/\p{Ll}/u.test(text);
   const tokens = tokensOf(text, loud, own);
   const found = [];
@@ -148,7 +149,9 @@ function read(value, own) {
     if (denial.test(word)) return ((ordered = true), add("exact", "ne", "turn"));
     if (direction.has(word)) {
       // The tax is compared elsewhere.
-      if (word === "bez" && next === "dph") return;
+      // The tax of the price is compared elsewhere, the one of an amount that the customer
+      // has to spend belongs to the condition.
+      if (word === "bez" && next === "dph") return spoken === null ? undefined : add("exact", "bez dph", "tax");
       ordered = true;
       return add("exact", direction.get(word), "turn");
     }
@@ -209,6 +212,26 @@ export function conditionsIn(text, own) {
 export const states = (texts, names, wanted, own) =>
   texts.some((t) => conditionsIn(undated(t), own).some((c) => sameCondition(c, wanted, own))) ||
   names.some((n) => conditionInName(n, own) && sameCondition(n, wanted, own));
+/** A quoted condition. Cut only where the quotation would fill the screen, and then it says so. */
+export const shorten = (text) => {
+  const said = unglue(text).replace(/\s+/gu, " ").trim();
+  return said.length > 200 ? said.slice(0, 199).replace(/\s+\S*$/u, "") + "…" : said;
+};
+/**
+ * What the other side says about a condition that it does not repeat: nothing ("absent"), another
+ * condition ("other"), or the same one that could not be assigned to the price ("unassigned").
+ * `theirs` are its conditions, `ours` the ones of this side, `texts` everything it says.
+ */
+export function counterpart(wanted, theirs, ours, texts, own) {
+  const bare = (t) => clean(String(t)).replace(/[\s.,;:!?]+/gu, "");
+  const said = texts.filter((t) => typeof t === "string");
+  if (said.some((t) => bare(t).includes(bare(wanted)) || conditionsIn(undated(t), own).some((c) => sameCondition(c, wanted, own)))) return { kind: "unassigned" };
+  const other = theirs.find((t) => !ours.some((o) => sameCondition(o, t, own)));
+  if (other) return { kind: "other", words: other.trim() };
+  // The same codes and amounts stand there in a sentence that was not read as a condition.
+  const exact = read(wanted, new Set(clean(own).split(/[^\p{L}\p{N}]+/u))).found.filter((w) => w.kind === "exact" && w.form !== "turn").map((w) => bare(w.word));
+  return { kind: exact.length && exact.every((w) => said.some((t) => bare(t).includes(w))) ? "unassigned" : "absent" };
+}
 /** The text of the card that states the same condition, as evidence. */
 export function onCard(ctx, cardId, wanted, own) {
   if (!cardId) return null;
@@ -219,6 +242,10 @@ export function onCard(ctx, cardId, wanted, own) {
       ctx.visibility(r) === "eligible" &&
       conditionsIn(r.value, own).some((c) => sameCondition(c, wanted, own)),
   );
+  if (!row) {
+    const listed = conditionsOfCard(ctx, cardId, own).find((c) => c.list && sameCondition(c.text, wanted, own));
+    return listed ? ctx.evidence(listed.row.occurrenceId.split(":")[0], listed.row, { field: "value", excerpt: listed.row.value }) : null;
+  }
   return row
     ? ctx.evidence(row.occurrenceId.split(":")[0], row, { field: "value", excerpt: row.value })
     : null;

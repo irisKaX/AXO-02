@@ -105,7 +105,7 @@ function start() {
 export function observeCounters(root = document) {
   const found = Document.prototype.querySelectorAll.call(root, selector);
   if (!found.length) return { proof: () => null, found: 0, unwatched: 0 };
-  const key = Symbol.for("axo.collector.1.1.8.counters");
+  const key = Symbol.for("axo.collector.1.1.9.counters");
   const counters = (globalThis[key] ??= start());
   let unwatched = 0;
   for (const el of found) if (!counters.watch(el)) unwatched++;

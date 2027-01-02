@@ -10,6 +10,20 @@
   <body>
     <div class="shell" id="shell">
       <div class="board" id="board" data-view="home">
+        <!-- First in the document: the keyboard reaches Skenovat at once. The grid keeps its place on the right. -->
+        <aside id="modules">
+          <article class="panel module" id="scan-card">
+            <div><h2>Sken</h2><p id="scan-text" role="status"></p></div>
+            <div class="art"><img alt="" src="img/scan.webp" /></div>
+            <button type="button" class="primary" id="scan-action"></button>
+          </article>
+          <article class="panel module">
+            <div><h2>Kancelář</h2><p>Prostor pro poznámky, tabulky a plánování projektů.</p></div>
+            <div class="art"><img alt="" src="img/workspace.webp" /></div>
+            <button type="button" class="primary" data-off="Kancelář">Otevřít</button>
+          </article>
+        </aside>
+
         <nav class="panel side-menu" aria-label="Hlavní navigace">
           <button type="button" class="logo-mark" data-view-to="home" aria-label="AXO – domů"><img alt="" src="img/logo.png" /></button>
           <hr />
@@ -66,19 +80,6 @@
             </section>
           </div>
         </main>
-
-        <aside id="modules">
-          <article class="panel module" id="scan-card">
-            <div><h2>Sken</h2><p id="scan-text" role="status"></p></div>
-            <div class="art"><img alt="" src="img/scan.webp" /></div>
-            <button type="button" class="primary" id="scan-action"></button>
-          </article>
-          <article class="panel module">
-            <div><h2>Kancelář</h2><p>Prostor pro poznámky, tabulky a plánování projektů.</p></div>
-            <div class="art"><img alt="" src="img/workspace.webp" /></div>
-            <button type="button" class="primary" data-off="Kancelář">Otevřít</button>
-          </article>
-        </aside>
 
         <section class="panel work-area" id="work" aria-label="Page Inspector" hidden>
           <section class="panel context context-v2 compact-context" id="work-head" aria-label="Aktivní stránka"></section>

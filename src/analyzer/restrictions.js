@@ -1,4 +1,5 @@
 import { linesOf } from "./answers.js";
+import { conditionLists, listAround } from "./condition-lists.js";
 import { number } from "./periods.js";
 import { sentencesOf } from "./sentences.js";
 import { undated } from "./stated-validity.js";
@@ -152,6 +153,14 @@ export function conditionsOfCard(ctx, cardId, own) {
     for (const { text } of linesOf(row.value))
       if (conditionIn(undated(text), own))
         found.push({ text: text.trim(), row, boxId: row.areas.priceBox ?? null });
+  }
+  // A condition that goes on in a list is one condition, not its first words and its items.
+  for (const list of conditionLists(ctx)) {
+    const row = rows.find((r) => r.nodeId === list.leadNode && !(r.visibility?.hidden && !r.visibility.collapsed) && !ctx.masked(r.value));
+    if (!row) continue;
+    for (let i = found.length - 1; i >= 0; i--)
+      if (found[i].text === list.lead || listAround(ctx, found[i].row.nodeId)?.list === list || (found[i].row === row && list.items.some((x) => found[i].text.includes(x.text)))) found.splice(i, 1);
+    found.push({ text: list.text, row, boxId: row.areas.priceBox ?? null, list: true });
   }
   cache.set(key, found);
   return found;

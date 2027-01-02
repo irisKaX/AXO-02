@@ -1,6 +1,6 @@
 {
   "name": "axo-page-inspector",
-  "version": "1.1.8",
+  "version": "1.1.9",
   "private": true,
   "type": "module",
   "scripts": {
@@ -15,12 +15,12 @@
     "build:core": "node build-core.mjs",
     "package:core": "python tests/package-core.py",
     "check:interface": "node --test tests/inspector/contract.mjs tests/inspector/session.mjs tests/issue20/seo.mjs tests/issue20/units.mjs",
-    "check:core": "node build-core.mjs --check && npm run check:interface && npm run package:core && node tests/native/core.mjs --from extension-core && node tests/native/core.mjs --from AXO-1.3.7-test.1.zip && npm run check:native20",
-    "check:native20": "xvfb-run -a node tests/issue20/native.mjs --from AXO-1.3.7-test.1.zip && xvfb-run -a node tests/issue20/native.mjs --from AXO-1.3.7-test.1-snimky.zip",
+    "check:core": "node build-core.mjs --check && npm run check:interface && npm run package:core && node tests/native/core.mjs --from extension-core && node tests/native/core.mjs --from AXO-1.3.8-test.1.zip && npm run check:native20",
+    "check:native20": "xvfb-run -a node tests/issue20/native.mjs --from AXO-1.3.8-test.1.zip && xvfb-run -a node tests/issue20/native.mjs --from AXO-1.3.8-test.1-snimky.zip",
     "build:ui": "node build-ui.mjs",
     "package:ui": "python tests/package-ui.py",
-    "check:ui": "node build-ui.mjs --check && node --test tests/ui/state.mjs tests/phase2/thresholds.mjs tests/phase2/review30.mjs tests/phase2/review30b.mjs && npm run package:ui && node tests/ui/native.mjs",
-    "check:phase2": "node --test tests/phase2/thresholds.mjs tests/phase2/review30.mjs tests/phase2/review30b.mjs && node tests/phase2/replay25.mjs --from AXO-1.5.2-test.1.zip && node tests/phase2/replay30.mjs --from AXO-1.5.2-test.1.zip && node tests/phase2/replay30.mjs --round 2 --from AXO-1.5.2-test.1.zip",
+    "check:ui": "node build-ui.mjs --check && node --test tests/ui/state.mjs tests/phase2/thresholds.mjs tests/phase2/review30.mjs tests/phase2/review30b.mjs tests/phase2/review30c.mjs tests/phase2/all.test.mjs && npm run package:ui && node tests/ui/native.mjs",
+    "check:phase2": "node tests/phase2/all.mjs",
     "check:final": "node final.mjs",
     "check:package": "python tests/package.py && python tests/check.py --zip && node tests/native/run.mjs"
   },

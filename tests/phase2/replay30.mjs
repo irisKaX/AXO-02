@@ -1,12 +1,13 @@
 // The independent findings of Issue #30 once more, over the package that is handed over.
-//   node tests/phase2/replay30.mjs --from <zip> [--round 2] [--only matrix,split] [--out <json>]
-// --round 1 (default) runs the first review, --round 2 the second one with its 768 new inputs.
+//   node tests/phase2/replay30.mjs --from <zip> [--round 2|3] [--only matrix,split] [--out <json>]
+// --round 1 (default) runs the first review, --round 2 the second one with its 768 new inputs, --round 3 the third
+// one with 1 024 new inputs and the titles with a login code.
 // The scripts of the reviewer are read from git at their own commit and run as they are. Adapted is only what
 // names the version: the name, the hash and the version of the package. Expectations and pages are untouched.
 // U11 runs in the mode "net": the test now has its own local HTTPS origin, a second one would shadow it.
-// In return.mjs the document stays visible (the reviewer did not use it as evidence of a return), a real return
-// is measured by background.mjs. So "return" ends with 1 because of its two rows without a hidden tab.
-// Round 2 does not run its return.mjs at all: the reviewer proved with focus.mjs that it cannot hide the tab.
+// return.mjs is left out: the reviewer proved with focus.mjs that it cannot hide the tab, so its two rows named
+// "return" measure a page that never left. A real return is measured by background.mjs here and by U29 of
+// tests/ui/native.mjs, which check:phase2 runs as a part of its own. --with-return runs the original all the same.
 // Needs the history with the review branches, Xvfb and a Chrome with a window.
 import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -20,12 +21,17 @@ const arg = (name, other) => (process.argv.includes("--" + name) ? process.argv[
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const from = resolve(arg("from"));
 const only = arg("only")?.split(",");
-const second = arg("round", "1") === "2";
-const REVIEW = { 19: "382215cce5f5d4135c5e36e7158f53ffd65fad0e", 30: second ? "dd4ca879bd6e095e6087101f86bd61d8f72163f2" : "016a732823bb37d891da1cc08bb782844b8137c8" };
-const FORMER = second
-  ? { sha: "7962d6875dd087e7b29fd143e463e43f02552396a286678e61509343c24eb981", name: "AXO-1.5.1-test.1.zip", version: "1.5.1-test.1" }
-  : { sha: "58ed3484c10d306e0add9a33baffabc7bda888d4f0ac099987f206f16c36012a", name: "AXO-1.5.0-test.1.zip", version: "1.5.0-test.1" };
-const show = (issue, name) => execFileSync("git", ["show", `${REVIEW[issue]}:reviews/issue${issue}${issue === 30 && second ? "-round2" : ""}/${name}`], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 });
+const round = Number(arg("round", "1"));
+const ROUNDS = {
+  1: { commit: "016a732823bb37d891da1cc08bb782844b8137c8", folder: "issue30", sha: "58ed3484c10d306e0add9a33baffabc7bda888d4f0ac099987f206f16c36012a", version: "1.5.0-test.1", more: [] },
+  2: { commit: "dd4ca879bd6e095e6087101f86bd61d8f72163f2", folder: "issue30-round2", sha: "7962d6875dd087e7b29fd143e463e43f02552396a286678e61509343c24eb981", version: "1.5.1-test.1", more: ["novel", "explain", "otp", "titles", "check-ui", "visibility", "focus"] },
+  3: { commit: "c5da6db07d6953cd4287a7ec7dbc4f0658d89db8", folder: "issue30-round3", sha: "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3", version: "1.5.2-test.1", more: ["independent", "shield", "proof"] },
+};
+if (!ROUNDS[round]) throw new Error("--round 1, 2 nebo 3");
+const second = round === 2, third = round === 3;
+const REVIEW = { 19: "382215cce5f5d4135c5e36e7158f53ffd65fad0e", 30: ROUNDS[round].commit };
+const FORMER = { ...ROUNDS[round], name: `AXO-${ROUNDS[round].version}.zip` };
+const show = (issue, name) => execFileSync("git", ["show", `${REVIEW[issue]}:reviews/${issue === 30 ? ROUNDS[round].folder : "issue" + issue}/${name}`], { cwd: root, encoding: "utf8", maxBuffer: 1 << 26 });
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 // The sources that build the package: this tree, or another checkout for the state before the repair.
 const sources = resolve(arg("sources", root));
@@ -59,7 +65,7 @@ writeFileSync(join(seed, "assess.mjs"), "import {amount,final,trace,verdict} fro
 const inside = JSON.parse(execFileSync("python3", ["-I", "-c", "import sys,zipfile,json,hashlib;z=zipfile.ZipFile(sys.argv[1]);print(json.dumps({n:hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist()}))", from], { encoding: "utf8" }));
 writeFileSync(join(D, "integrity.json"), JSON.stringify({ sha256: hash, files: inside }));
 const named = (text) => text.replaceAll(FORMER.sha, hash).replaceAll(FORMER.name, basename(from)).replaceAll(FORMER.version, version);
-for (const name of ["adapter", "chrome", "matrix", "split", "privacy", "more-privacy", "editor", "return", "background", "u11", "dates", ...(second ? ["novel", "explain", "otp", "titles", "check-ui", "visibility", "focus"] : [])]) writeFileSync(join(lib, name + ".mjs"), named(show(30, name + ".mjs")));
+for (const name of ["adapter", "chrome", "matrix", "split", "privacy", "more-privacy", "editor", "return", "background", "u11", "dates"].filter((name) => !third || ["adapter", "chrome", "matrix"].includes(name)).concat(ROUNDS[round].more)) writeFileSync(join(lib, name + ".mjs"), named(show(30, name + ".mjs")));
 
 const chrome = process.env.AXO_CHROMIUM ?? "/usr/bin/google-chrome";
 const env = { ...process.env, AXO_CHROMIUM: chrome, CHROME: chrome };
@@ -69,8 +75,18 @@ const all = { matrix: plain("matrix", "run"), split: plain("split"), dates: plai
 if (second) {
   // explain.mjs reads the output of novel.mjs.
   Object.assign(all, { novel: ["sh", "-c", `node ${join(lib, "novel.mjs")} ${D} novel; a=$?; node ${join(lib, "explain.mjs")} ${D}; b=$?; echo "novel $a, explain $b"; exit $((a | b))`], otp: shown("otp"), titles: shown("titles"), "check-ui": shown("check-ui"), visibility: shown("background", "extra"), focus: shown("focus") });
-  delete all.return;
+
 }
+if (third) {
+  // The third review put its own inputs beside the former ones. Each part ends with its own code.
+  for (const name of Object.keys(all)) delete all[name];
+  Object.assign(all, { independent: plain("independent", "independent"),
+    // One Chrome gets twelve panels at most. After dozens of panels opened and closed within seconds Chrome is busy
+    // giving their memory back and the next one opens late (measured in #29: it ends by itself within half a minute).
+    "shield-1": shown("shield", "shield-1", "original,time,account,sentence,grouped,hyphens"), "shield-2": shown("shield", "shield-2", "after,before,question,diacritics,english,mobile"), "shield-3": shown("shield", "shield-3", "sms,short,pin,nonbreaking,second,multi"),
+    ordinary: shown("shield", "ordinary", "tariff,shop,year,phone,how,login"), confirm: shown("shield", "confirm", "account,second"), proof: shown("proof") });
+}
+if (!process.argv.includes("--with-return")) delete all.return;
 const tasks = Object.entries(all).filter(([name]) => !only || only.includes(name));
 const runs = {};
 // Those that measure time never run beside another one.
@@ -115,7 +131,18 @@ const inputs = (rows) => {
     bad: rows.filter((r) => !r.ok).map((r) => [r.view, r.id, r.format, r.source, r.q, r.want, r.got, r.current]),
   };
 };
+const own = read("independent.json"), shields = ["shield-1", "shield-2", "shield-3", "ordinary", "confirm"].map((name) => [name, read(name + ".json")]).filter(([, r]) => r), proof = read("proof.json");
+// A wrong role, a missing or an added price, a lost comparison and a wrong verdict are four different failures.
+const told = (rows) => ({
+  all: rows.length, right: rows.filter((r) => r.ok).length, want: Object.fromEntries(["PASS", "FAIL", "NONE"].map((w) => [w, rows.filter((r) => r.want === w && r.ok).length])),
+  wrongRole: rows.filter((r) => r.roles.some((x) => x[1] && x[2] !== "current")).length, missingPrice: rows.filter((r) => !r.current.some(([a]) => a === "731")).length, addedPrice: rows.filter((r) => r.current.length > 1).length,
+  lostComparison: rows.filter((r) => r.want !== "NONE" && r.got === "NONE").length, wrongVerdict: rows.filter((r) => r.got !== "NONE" && r.got !== r.want).length,
+  bad: rows.filter((r) => !r.ok).map((r) => [r.view, r.id, r.format, r.source, r.q, r.want, r.got, r.current, r.reasons]),
+});
 const report = {
+  ...(own && { independent: told(own) }),
+  ...Object.fromEntries(shields.map(([name, r]) => [name, { all: r.rows.length, right: r.rows.filter((x) => x.ok).length, kept741: r.rows.filter((x) => x.price).length, bad: r.rows.filter((x) => !x.ok).map((x) => [x.id, x.copies]) }])),
+  ...(proof && { proof: proof.rows.map((r) => [r.id, r.format, r.source, r.q, r.want, r.model.items.filter((x) => x[2]), r.detail.match(/(?:Porovnání|Důvod|Bez závěru)[^.]*\./g)?.slice(0, 4)]) }),
   ...(novel && { novel: inputs(novel) }),
   ...(explain && { explain: { all: explain.length, wrongAbsence: explain.filter((r) => r.incorrect).length } }),
   ...(otp && { otp: otp.rows.map((r) => [r.label, Object.entries(r).filter(([, v]) => v && typeof v === "object" && Object.values(v).some(Boolean)).map(([k]) => k)]), otpConsole: otp.consoleHits }),

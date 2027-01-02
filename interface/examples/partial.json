@@ -31,8 +31,8 @@
   "chromeDocumentId": "UKAZKA"
  },
  "versions": {
-  "collector": "1.1.8",
-  "analyzer": "1.4.7",
+  "collector": "1.1.9",
+  "analyzer": "1.4.8",
   "output": "1.0",
   "ruleset": "1.0",
   "policy": "1.0"

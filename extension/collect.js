@@ -564,7 +564,7 @@ var snapshot = (() => {
   function observeCounters(root = document) {
     const found = Document.prototype.querySelectorAll.call(root, selector);
     if (!found.length) return { proof: () => null, found: 0, unwatched: 0 };
-    const key = /* @__PURE__ */ Symbol.for("axo.collector.1.1.8.counters");
+    const key = /* @__PURE__ */ Symbol.for("axo.collector.1.1.9.counters");
     const counters = globalThis[key] ??= start();
     let unwatched = 0;
     for (const el of found) if (!counters.watch(el)) unwatched++;
@@ -587,31 +587,46 @@ var snapshot = (() => {
   var namesCode = (text) => text.length < 90 && label.test(text.trim());
   var digits = String.raw`(?:\p{Lu}{1,3}-)?\d(?:[ \u00a0.-]?\d){3,11}(?![\p{L}\d]|[ \u00a0]?(?:Kč|CZK|€|EUR|korun|znak|čísli|míst|minut|hodin|sekund|dn[íůy]))`;
   var notYear = String.raw`(?!(?:19|20)\d\d(?![ \u00a0-]?\d))`;
-  var ahead = new RegExp(`${edge}${codeNoun}[^.!?\\n\\d]{0,40}?(?:(?:o2|5|10|15|30)(?!\\d)[^.!?\\n\\d]{1,24}?)?${edge}${notYear}(${digits})`, "giu");
+  var shortened = String.raw`(?<![\p{L}\p{N}])(?:č|čp|čj|tel|mob|tj|tzv|tzn|např|resp|popř|příp|vč|mj|ul|sml|obj|poř|zař|zák|uživ|ev|ref|acct|no|nr|st|sv|max|min|cca|\d{1,2})`;
+  var inner = [new RegExp(`(?<=${shortened})\\.`, "giu"), /\.(?=[ \u00a0]*[\p{Ll}\d,;:)–—-])/gu];
+  var running = (text) => inner.reduce((t, dots) => t.replace(dots, (dot, at) => /\d/.test(text[at - 1] ?? "") && /\d/.test(text[at + 1] ?? "") ? dot : "·"), text);
+  var ending = /[!?\n]|\.(?=\s|$)/;
+  var named = String.raw`(?:pin|puk|hesl(?:o|em)|password|passcode)${s}(?:pro|k|ke|na|do|for|to)(?!\p{L})`;
+  var labelled = new RegExp(`${edge}(?:${codeNoun}|(${named}))`, "giu");
+  var candidate = new RegExp(`${edge}${notYear}(${digits})`, "giu");
+  var given = new RegExp(`(?:[:=–—-]|(?<!\\p{L})(?:je|zní|is|bude|byl|zadejte|použijte|opište|enter|use))[ \\u00a0]*["'„“‚‘«(]*$`, "iu");
+  function behindLabel(text) {
+    const flat2 = running(text), spans = [];
+    for (const m of flat2.matchAll(labelled)) {
+      const from = m.index + m[0].length;
+      const stop = flat2.slice(from).search(ending);
+      const part = flat2.slice(from, Math.min(from + 200, stop < 0 ? flat2.length : from + stop));
+      for (const c of part.matchAll(candidate)) {
+        const before2 = part.slice(0, c.index);
+        if (before2.length <= 60 && !m[1] || given.test(before2)) spans.push([from + c.index, from + c.index + c[0].length]);
+      }
+    }
+    return spans;
+  }
   var behind = new RegExp(`${edge}(${digits})(?:${s}(?:je|is|bude)${s}|[ \\u00a0]*[-–—:|][ \\u00a0]*)(?:(?:\\p{L}+|o2)${s}){0,3}?${codeNoun}`, "giu");
   function codeSpans(text) {
-    if (!/k[óo]d|code/i.test(text) || !/\d/.test(text)) return [];
-    return [ahead, behind].flatMap(
-      (pattern) => [...text.matchAll(pattern)].map((m) => {
-        const at = m.index + m[0].lastIndexOf(m[1]);
-        return pattern === ahead ? [at, at + m[1].length] : [m.index, m.index + m[1].length];
-      })
-    );
+    if (!/k[óo]d|code|pin|puk|hesl|password/i.test(text) || !/\d/.test(text)) return [];
+    return [...behindLabel(text), ...[...text.matchAll(behind)].map((m) => [m.index, m.index + m[1].length])];
   }
   var offered = String.raw`(?<!(?:slevov\p{L}{1,3}|promo|akčn\p{L}{1,3}|qr|čárov\p{L}{1,3}|ean|zdrojov\p{L}{1,3}|směrovac\p{L}{1,3}|produktov\p{L}{1,3}|discount|promotional|source|zip|postal|bar|country|area)[ \u00a0-]?)`;
   var goods = String.raw`(?!${s}(?:produkt|zboží|tarif|výrobk|balíč|země|zemi|slev|akc|nabídk|modelu|banky)\p{L}*)`;
   var secretWord = String.raw`(?:hesl(?:o|a|u|em)|passw(?:or)?ds?|passphrase|pin(?:em|u)?|puk(?:em|u)?|otp|token(?:em|u)?|${offered}(?:k[oó]d(?:em|u)?|(?:pass)?code)${goods}|login|username|(?:přihlašovací|uživatelské)${s}jméno)(?!\p{L})`;
   var clause = String.raw`[^.!?\n|]`;
+  var secret = new RegExp(`${edge}${secretWord}`, "giu");
+  var assigned = new RegExp(`[:=][ \\u00a0]*(?=\\S)|[ \\u00a0][–—-][ \\u00a0]+(?=\\S)|${s}(?:je|zní|is|bude|byl[oa]?|máte)${s}`, "giu");
   var told = [
-    // "Heslo: …", "Váš kód k účtu – …"; the value is the rest.
-    new RegExp(`${edge}${secretWord}${clause}{0,40}?[ \\u00a0]*(?:[:=]|[ \\u00a0][–—-](?=[ \\u00a0]))[ \\u00a0]*(?=\\S)`, "iu"),
-    new RegExp(`${edge}${secretWord}${clause}{0,40}?${s}(?:je|zní|is|bude|byl[oa]?|máte)${s}`, "iu"),
     new RegExp(`${edge}${secretWord}(?=["'„“‚‘«(\\s]{1,3}["'„“‚‘«(])`, "iu"),
     new RegExp(`${edge}${secretWord}[^\\d|]{0,24}?(?=[ \\u00a0#(„"'][^\\s]*\\d)`, "iu")
   ];
   var saidBehind = new RegExp(`(?:^|[|–—:][ \\u00a0]*|${s})((?:\\d{1,4}[ -]){1,4}\\d{1,4}|\\S+)(?:${s}(?:je|is|bude)${s}|[ \\u00a0]+[–—-][ \\u00a0]+)(?:(?!(?:jak|kde|proč|kdy|co)${s})\\p{L}+${s}){0,3}?${secretWord}`, "iu");
   var loose = new RegExp(`${edge}${codeNoun}[ \\u00a0]+(?!(?:ESIM|ONEPLAY|NETFLIX|HBO|ONLINE)(?!\\p{L}))(?=(?:\\p{Lu}){5,}(?![\\p{L}\\d]))`, "u");
   var number = /^["'„“(#]*\d(?:[ \u00a0-]?\d){2,}(?!\d|[.,]\d)/u;
+  var alone = new RegExp(`^["'„“(]*\\d{1,3}["'“)]*(?:\\.?$|[ \\u00a0]*[|;,–—]|\\.\\s+\\p{Lu})`, "u");
   var publicRest = /^["'„“(]*(?:\d[\d ]*(?:,\d+)?(?:,-)?[ \u00a0]?(?:kč|czk|€|eur)|(?:o2|o₂|moje o2)(?:$|[ \u00a0]*[|–—-]))/iu;
   var question = /(?:^|[|–—:]\s*)(?:jak|kde|proč|kdy|co|kolik|k čemu|how|where|why|what)\s|\?\s*(?:$|[|–—-])/iu;
   var model = new RegExp("^(?:\\p{Lu}{1,5}\\d{1,5}\\p{Lu}{0,3}\\d{0,3}\\p{Lu}?|\\p{Lu}[\\p{Ll}\\p{Lu}]+\\d{1,4}(?:\\p{L}{1,5})?|\\d+\\p{L}{1,4}(?:\\/\\p{L}{1,4})?)$", "u");
@@ -634,14 +649,33 @@ var snapshot = (() => {
       const word = m[0].replace(/^[.,;:!?–—-]+|[.,;:!?–—-]+$/gu, "");
       if (opaque(word)) spans.push([m.index, m.index + m[0].length]);
     }
-    for (const pattern of told) {
-      const m = pattern.exec(text);
-      if (!m) continue;
-      const at = m.index + m[0].length;
-      const rest = text.slice(at);
-      if (!rest.trim() || publicRest.test(rest.trim()) || !number.test(rest.trim()) && plain2(rest) || question.test(text)) continue;
+    const flat2 = running(text);
+    const asks = (at) => question.test(text.slice(Math.max(...[...text.slice(0, at).matchAll(/[:?!|–—]/g)].map((m) => m.index + 1), 0)));
+    const says = (at) => {
+      const rest = text.slice(at), said = rest.trim();
+      if (!said || publicRest.test(said) || !number.test(said) && !alone.test(said) && plain2(rest)) return;
       spans.push([at + rest.search(/\S/), text.length]);
+    };
+    for (const m of flat2.matchAll(secret)) {
+      const from = m.index + m[0].length;
+      if (asks(m.index)) continue;
+      const stop = flat2.slice(from).search(new RegExp(`${ending.source}|\\|`));
+      for (const a of (stop < 0 ? flat2.slice(from) : flat2.slice(from, from + stop)).matchAll(assigned)) says(from + a.index + a[0].length);
     }
+    for (const pattern of told) {
+      const m = pattern.exec(flat2);
+      if (m && !question.test(text)) says(m.index + m[0].length);
+    }
+    const starts = [...flat2.matchAll(labelled)].map((m) => m.index + m[0].length);
+    const first = Math.min(...starts, ...question.test(text) ? [] : [...flat2.matchAll(secret)].map((m) => m.index + m[0].length));
+    if (Number.isFinite(first))
+      for (const c of text.matchAll(candidate)) {
+        if (c.index >= first) {
+          spans.push([first + text.slice(first).search(/\S/), text.length]);
+          break;
+        }
+        if (!question.test(text)) spans.push([c.index, c.index + c[0].length]);
+      }
     const caps = new RegExp("\\p{Ll}", "u").test(text) && !question.test(text) && loose.exec(text.replace(new RegExp("^(\\p{Lu})", "u"), (c) => c.toLowerCase()));
     if (caps) spans.push([caps.index + caps[0].length, text.length]);
     const back = saidBehind.exec(text);
@@ -770,7 +804,7 @@ var snapshot = (() => {
     // Heslem je X. Heslo máte X. Heslo bude X.
     make(String.raw`${secretNoun}${s2}(?:je|zní|máte|máš|mám|bude|byl[oa]?|is|was)${s2}`)
   ];
-  var alone = /(?<=^\s*|["'>\n]\s*)(?:hesl[oa]|password|passphrase|passcode)[ \u00a0]*(?:[ \u00a0]|\n)(?=[^\s"'<>]+(?:[ \u00a0][^\s"'<>]+)?\s*(?:$|["'<\n]))/giu;
+  var alone2 = /(?<=^\s*|["'>\n]\s*)(?:hesl[oa]|password|passphrase|passcode)[ \u00a0]*(?:[ \u00a0]|\n)(?=[^\s"'<>]+(?:[ \u00a0][^\s"'<>]+)?\s*(?:$|["'<\n]))/giu;
   var quotedNoun = make(String.raw`${secretNoun}[ \u00a0\n]*(?=["„“‚‘«(])`);
   var behind2 = new RegExp("(?<![\\p{L}\\p{N}-])((?:[\\p{L}\\p{N}_-]+[ \\u00a0]+){0,2}[\\p{L}\\p{N}_-]{3,})[ \\u00a0\\n]+(?:je|is)[ \\u00a0\\n]+(?:(?:va[sš]e|tvoje|moje|jeho|nov[eé]|your|my|the|new)[ \\u00a0\\n]+){1,2}(?:\\p{L}+[ \\u00a0\\n]+)?(?:heslo|password|passphrase|passcode)(?!\\p{L})", "giu");
   function valueAt(text, at) {
@@ -800,7 +834,7 @@ var snapshot = (() => {
         if (/pod\s+$/i.test(text.slice(Math.max(0, m.index - 6), m.index))) continue;
         add(valueAt(text, m.index + m[0].length));
       }
-    for (const m of text.matchAll(alone)) add(valueAt(text, m.index + m[0].length));
+    for (const m of text.matchAll(alone2)) add(valueAt(text, m.index + m[0].length));
     for (const m of text.matchAll(quotedNoun)) {
       if (/pod\s+$/i.test(text.slice(Math.max(0, m.index - 6), m.index))) continue;
       add(valueAt(text, m.index + m[0].length));
@@ -919,10 +953,10 @@ var snapshot = (() => {
     }
     return explains(value);
   }
-  function looseValue(name, text, alone2) {
+  function looseValue(name, text, alone3) {
     const value = text.trim();
     if (secretValue(value, name) || /^\d{4,}$/.test(value)) return true;
-    if (alone2 && !topical(name) && name.split(" ").length < 4 && bareValue(value)) return true;
+    if (alone3 && !topical(name) && name.split(" ").length < 4 && bareValue(value)) return true;
     return !topical(name) && new RegExp("^\\p{Ll}", "u").test(value) && !cost.test(value) && wordsOf(value).length <= 6;
   }
   var isTopic = topical;
@@ -1313,13 +1347,13 @@ var snapshot = (() => {
       if (safe !== m[0]) result.push([m.index, end, safe, false]);
     }
     const outside = ([start2]) => !addresses.some(([from, to]) => start2 >= from && start2 < to);
-    let labelled = labelSpans(text, remember, mode);
-    if (inTag) labelled = labelled.filter(([start2]) => inTag(start2));
+    let labelled2 = labelSpans(text, remember, mode);
+    if (inTag) labelled2 = labelled2.filter(([start2]) => inTag(start2));
     const line = mode === "run" ? text.replace(/\n/g, " ") : text;
     const view = collapse(line);
     const source = ([a, b]) => view.map ? [view.map[a], view.map[b - 1] + 1] : [a, b];
     for (const span of [
-      ...labelled,
+      ...labelled2,
       ...schemeSpans(line),
       ...personalSpans(view.text, { phones: !identifiers, numbers: !identifiers }).map(source)
     ])
@@ -1358,16 +1392,16 @@ var snapshot = (() => {
     }
     put(text.slice(from).replace(/[\t\n\r\f]/g, " "), from, 1);
     const result = [];
-    for (const [a, b, , secret] of textSpans(flat2, remember, false, "run")) {
+    for (const [a, b, , secret2] of textSpans(flat2, remember, false, "run")) {
       let start2 = starts[a];
       const end = starts[b - 1] + 1;
       for (const m of found) {
         if (m.index + m[0].length <= start2 || m[0][0] === "&") continue;
         if (m.index >= end) break;
-        if (text.slice(start2, m.index).trim()) result.push([start2, m.index, marker, secret]);
+        if (text.slice(start2, m.index).trim()) result.push([start2, m.index, marker, secret2]);
         start2 = m.index + m[0].length;
       }
-      if (text.slice(start2, end).trim()) result.push([start2, end, marker, secret]);
+      if (text.slice(start2, end).trim()) result.push([start2, end, marker, secret2]);
     }
     return result;
   }
@@ -1400,7 +1434,7 @@ var snapshot = (() => {
     return { value: result, spans };
   }
   var urlLike = /^(?:https?:\/\/|(?:\.{0,2}\/|[?#])\S|(?:tel|sms|mailto|callto|skype|viber|whatsapp):\S)/i;
-  var candidate = /[@:=：＝?%\\/\d]|bearer|basic|eyJ|AKIA|ASIA|gh[pousr]_|xox|AIza|hesl|passw|passphrase|passcode|k[oó]d|code|token|\b(?:pin|puk)\b/i;
+  var candidate2 = /[@:=：＝?%\\/\d]|bearer|basic|eyJ|AKIA|ASIA|gh[pousr]_|xox|AIza|hesl|passw|passphrase|passcode|k[oó]d|code|token|\b(?:pin|puk)\b/i;
   function privacy() {
     const aliases = /* @__PURE__ */ new Map(), secrets = /* @__PURE__ */ new Set();
     const scope = Array.from(
@@ -1427,7 +1461,7 @@ var snapshot = (() => {
       return known2.get(text);
     }
     function clean(text, id = false, address = false, mode = "string") {
-      if (!text || !candidate.test(text)) return text;
+      if (!text || !candidate2.test(text)) return text;
       if (id && /^[-+\d\s.,]+$/.test(text)) return text;
       const key = mode[0] + (id ? "i" : "") + (address ? "u" : "") + ":" + text;
       if (cache.has(key)) return cache.get(key);
@@ -1470,7 +1504,7 @@ var snapshot = (() => {
       if (!value || typeof value !== "object") return value;
       if (Array.isArray(value)) return value.map((v) => typed(v, "", state));
       const names = /* @__PURE__ */ new Set();
-      const labelled = typeof value.name === "string" && ["string", "number"].includes(typeof value.value) && classifyLabel(value.name) === "strong" && !publicValue(value.name, String(value.value));
+      const labelled2 = typeof value.name === "string" && ["string", "number"].includes(typeof value.value) && classifyLabel(value.name) === "strong" && !publicValue(value.name, String(value.value));
       return Object.fromEntries(
         Object.entries(value).map(([name, v]) => {
           state.properties++;
@@ -1482,7 +1516,7 @@ var snapshot = (() => {
               safe = base + " " + i;
           }
           names.add(safe);
-          return [safe, typed(v, labelled && name === "value" ? "password" : name, state)];
+          return [safe, typed(v, labelled2 && name === "value" ? "password" : name, state)];
         })
       );
     }
@@ -1535,8 +1569,8 @@ var snapshot = (() => {
       }
       walk(data, "layout");
       function copies(text) {
-        for (const secret of secrets)
-          if (text.includes(secret)) text = text.replaceAll(secret, marker);
+        for (const secret2 of secrets)
+          if (text.includes(secret2)) text = text.replaceAll(secret2, marker);
         for (const [whole, safe] of titles) if (text.includes(whole)) text = text.replaceAll(whole, safe);
         return text;
       }
@@ -1567,7 +1601,7 @@ var snapshot = (() => {
       return data;
     }
     function visibleText(text) {
-      if (!candidate.test(text)) return text;
+      if (!candidate2.test(text)) return text;
       let result = "", cursor = 0;
       for (const [from, to] of redacted(text).spans) {
         result += text.slice(cursor, from) + "￼".repeat(to - from);
@@ -1575,7 +1609,7 @@ var snapshot = (() => {
       }
       return result + text.slice(cursor);
     }
-    const runSpans = (text) => candidate.test(text) ? textSpans(text, remember, false, "run").map(([a, b, , secret]) => [a, b, secret]) : [];
+    const runSpans = (text) => candidate2.test(text) ? textSpans(text, remember, false, "run").map(([a, b, , secret2]) => [a, b, secret2]) : [];
     const hides = (text, start2, end) => redacted(text).spans.some(([from, to]) => from <= start2 && to >= end);
     return { seal, title, addressId, remember, visibleText, runSpans, hides };
   }
@@ -1635,9 +1669,9 @@ var snapshot = (() => {
         ))
           return false;
     }
-    for (let inner = el, box = parent(el); box; inner = box, box = parent(box)) {
+    for (let inner2 = el, box = parent(el); box; inner2 = box, box = parent(box)) {
       for (const node of read(box, "childNodes")) {
-        if (node === inner) continue;
+        if (node === inner2) continue;
         const type = read(node, "nodeType");
         if (type === Node.TEXT_NODE ? node.data.trim() : isPhrase(node, type))
           return true;
@@ -1801,10 +1835,10 @@ var snapshot = (() => {
       if (!hit.length || sealed?.(hit)) return;
       if (credential)
         for (const { el, from, to } of run.elements) {
-          const inner = run.text.slice(from, to);
-          if (!inner.trim()) continue;
-          const lead = inner.length - inner.trimStart().length;
-          if (from + lead >= start2 && from + inner.trimEnd().length <= end) mask(el);
+          const inner2 = run.text.slice(from, to);
+          if (!inner2.trim()) continue;
+          const lead = inner2.length - inner2.trimStart().length;
+          if (from + lead >= start2 && from + inner2.trimEnd().length <= end) mask(el);
         }
       for (const { node, from, to, map } of hit) {
         if (isPrivate(node)) continue;
@@ -1829,22 +1863,22 @@ var snapshot = (() => {
       })(el);
       return run;
     }
-    function decide(label2, value, loose2, alone2) {
+    function decide(label2, value, loose2, alone3) {
       const text = value.trim();
       if (!text) return null;
       if (label2.kind === "weak") return secretValue(text, label2.name) ? "all" : null;
       if (publicValue(label2.name, text)) return "embedded";
-      if (loose2 && !looseValue(label2.name, text, alone2)) return null;
+      if (loose2 && !looseValue(label2.name, text, alone3)) return null;
       return "all";
     }
     function remember(value, label2) {
       for (const [word] of value.matchAll(/[^\s"'\\<>]+/g))
         guard.remember(word, label2.name);
     }
-    function check(label2, target, loose2 = false, alone2 = false) {
+    function check(label2, target, loose2 = false, alone3 = false) {
       if (!target || isPrivate(target)) return;
       const value = content(target);
-      const verdict = decide(label2, value, loose2, alone2);
+      const verdict = decide(label2, value, loose2, alone3);
       if (verdict === "all" && isTopic(label2.name) && !/\d/.test(value) && Element.prototype.querySelector.call(target, "a[href],button,[role=button]"))
         return;
       if (verdict === "all") {
@@ -1989,8 +2023,8 @@ var snapshot = (() => {
     }
     const childrenOf = (root) => {
       if (root === from) return read(root, "childNodes");
-      const assigned = matches(root, "slot") && root.assignedNodes?.();
-      return assigned?.length ? assigned : read(read(root, "shadowRoot") ?? root, "childNodes");
+      const assigned2 = matches(root, "slot") && root.assignedNodes?.();
+      return assigned2?.length ? assigned2 : read(read(root, "shadowRoot") ?? root, "childNodes");
     };
     function visit(root) {
       for (const node of childrenOf(root)) {
@@ -2662,8 +2696,8 @@ var snapshot = (() => {
             }
             const detail = propertyValue(node, kind);
             const sensitiveField = sensitive(key);
-            const value = sensitiveField ? privacy2.remember(detail.value) : named(key, detail.value);
-            const text = named(key, content(node).trim());
+            const value = sensitiveField ? privacy2.remember(detail.value) : named2(key, detail.value);
+            const text = named2(key, content(node).trim());
             evidence.push({
               ...base,
               via: detail.via,
@@ -2689,7 +2723,7 @@ var snapshot = (() => {
         }
       }
       let hidden = false;
-      const named = (key, value) => {
+      const named2 = (key, value) => {
         const safe = key === "title" && typeof value === "string" ? privacy2.title(value) : value;
         hidden ||= safe !== value;
         return safe;
@@ -3041,7 +3075,7 @@ var snapshot = (() => {
         offset: match.index
       };
       const word = text.slice(Math.max(0, match.index - 40), match.index).match(/([\p{L}\p{N}+-]+)[ \u00a0]+$/u)?.[1];
-      const named = Boolean(word && !prefix && !priceWords.test(word));
+      const named2 = Boolean(word && !prefix && !priceWords.test(word));
       let doubt = null;
       if (end) {
         const low = normalize(start2), high = normalize(end);
@@ -3055,9 +3089,9 @@ var snapshot = (() => {
         } else {
           item.kind = "range";
           item.endAmount = high;
-          if (named && new RegExp("\\s[-–—]\\s").test(raw)) doubt = high;
+          if (named2 && new RegExp("\\s[-–—]\\s").test(raw)) doubt = high;
         }
-      } else if (named) {
+      } else if (named2) {
         const parts = start2.match(/^[+−-]?\d{1,2} (\d{3}.*)$/);
         if (parts && !new RegExp("^\\p{Ll}+$", "u").test(word)) doubt = normalize(parts[1]);
       }
@@ -3125,12 +3159,12 @@ var snapshot = (() => {
           rank = level(prev);
           continue;
         }
-        const inner = Array.from(
+        const inner2 = Array.from(
           Element.prototype.querySelectorAll.call(prev, headingSelector)
         ).filter((x) => level(x) < rank);
-        if (inner.length > 1 || inner.length && prev !== firstChild(node))
+        if (inner2.length > 1 || inner2.length && prev !== firstChild(node))
           return null;
-        if (inner.length) return isPrivate(inner[0]) ? null : inner[0];
+        if (inner2.length) return isPrivate(inner2[0]) ? null : inner2[0];
       }
     }
     return null;
@@ -3180,17 +3214,17 @@ var snapshot = (() => {
         (m) => !new RegExp("(?:^|\\P{L})(?:od|from)\\s+$", "iu").test(t.text.slice(0, m.offset))
       );
     }
-    const candidate2 = (t) => t.priced && !t.section;
+    const candidate3 = (t) => t.priced && !t.section;
     const result = /* @__PURE__ */ new Map();
     for (const t of titles) {
       const peers = titles.filter(
-        (x) => x.above === t.above && x.rank === t.rank && candidate2(x)
+        (x) => x.above === t.above && x.rank === t.rank && candidate3(x)
       );
       result.set(t.node, {
         // Terms next to a product are its subsection at any rank.
         section: t.section && products,
         top: t.rank === top,
-        offer: t.rank > top && candidate2(t) && Boolean(t.above) && !t.above.ownPrice && peers.length > 1
+        offer: t.rank > top && candidate3(t) && Boolean(t.above) && !t.above.ownPrice && peers.length > 1
       });
     }
     cache.set(block, result);
@@ -3240,8 +3274,8 @@ var snapshot = (() => {
     return siblings.get(container);
   }
   function wrappedHeading(el) {
-    const inner = Element.prototype.querySelectorAll.call(el, headingSelector);
-    return inner.length === 1 && !isPrivate(inner[0]) && isPart(inner[0]) ? inner[0] : null;
+    const inner2 = Element.prototype.querySelectorAll.call(el, headingSelector);
+    return inner2.length === 1 && !isPrivate(inner2[0]) && isPart(inner2[0]) ? inner2[0] : null;
   }
   function nearestHeading(el, headings) {
     if (matches(el, headingSelector)) return el;
@@ -3321,18 +3355,18 @@ var snapshot = (() => {
       if (!pos) return null;
       const headers = attr(cell, "headers")?.trim().split(/\s+/);
       const rows = [], columns = [];
-      const usable = (candidate2) => candidate2 !== cell && (!headers || headers.includes(attr(candidate2, "id")));
-      const scopeOf = (candidate2) => attr(candidate2, "scope") || attr(candidate2, "role");
-      const isHeader = (candidate2) => matches(candidate2, "th,[role=rowheader],[role=columnheader]");
-      for (const [candidate2, p] of labels.rows[pos.y] ?? []) {
-        if (usable(candidate2) && p.x < pos.x && (isHeader(candidate2) || p.x === 0) && !["col", "columnheader"].includes(scopeOf(candidate2)))
-          rows.push(candidate2);
+      const usable = (candidate3) => candidate3 !== cell && (!headers || headers.includes(attr(candidate3, "id")));
+      const scopeOf = (candidate3) => attr(candidate3, "scope") || attr(candidate3, "role");
+      const isHeader = (candidate3) => matches(candidate3, "th,[role=rowheader],[role=columnheader]");
+      for (const [candidate3, p] of labels.rows[pos.y] ?? []) {
+        if (usable(candidate3) && p.x < pos.x && (isHeader(candidate3) || p.x === 0) && !["col", "columnheader"].includes(scopeOf(candidate3)))
+          rows.push(candidate3);
       }
       for (let x = pos.x; x < pos.x + pos.width; x++)
-        for (const [candidate2, p] of labels.columns[x] ?? []) {
+        for (const [candidate3, p] of labels.columns[x] ?? []) {
           if (p.y >= pos.y || columns.length > 2) break;
-          if (usable(candidate2) && !columns.includes(candidate2) && (isHeader(candidate2) || p.y === 0 || closest(candidate2, "thead")) && !["row", "rowheader"].includes(scopeOf(candidate2)))
-            columns.push(candidate2);
+          if (usable(candidate3) && !columns.includes(candidate3) && (isHeader(candidate3) || p.y === 0 || closest(candidate3, "thead")) && !["row", "rowheader"].includes(scopeOf(candidate3)))
+            columns.push(candidate3);
         }
       const label2 = (options) => {
         if (options.length !== 1) return null;
@@ -3893,7 +3927,7 @@ var snapshot = (() => {
   // src/collector/index.js
   function collect() {
     const data = {
-      version: "1.1.8",
+      version: "1.1.9",
       url: location.href,
       time: (/* @__PURE__ */ new Date()).toISOString(),
       source: "Živý DOM",
@@ -3936,15 +3970,15 @@ var snapshot = (() => {
         const h = heading(
           closest(el, '.d3-faq__question,[itemtype$="/Question"]')
         );
-        const inner = Element.prototype.querySelector.call(
+        const inner2 = Element.prototype.querySelector.call(
           el,
           ":scope > .d3-faq__question__content__inner"
         );
         add("answers", {
           question: content(h).trim(),
           headingId: index.id(h),
-          contentId: index.id(inner),
-          contentVisibility: index.id(inner) ? layout.inspect(inner) : null
+          contentId: index.id(inner2),
+          contentVisibility: index.id(inner2) ? layout.inspect(inner2) : null
         });
       }
       const ctx = { ...entry, data, index, add, layout, privacy: guard };

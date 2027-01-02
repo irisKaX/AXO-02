@@ -17,7 +17,9 @@ export async function launchPlain({ from, browser } = {}) {
   if (from.endsWith(".zip")) execFileSync("python3", ["-I", "-c", "import sys,zipfile;zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])", from, extension]);
   else cpSync(from, extension, { recursive: true });
   const pages = {};
-  const server = await serve(({ path }) => (pages[path] ? { body: pages[path], headers: { "cache-control": "no-store" } } : null));
+  // A page that asks for this address waits with its whole thread until the test lets it go.
+  let gate = null;
+  const server = await serve(async ({ path }) => path === "/axo-ui/podrzet" ? (await gate?.open, { body: "ok", headers: { "cache-control": "no-store" } }) : (pages[path] ? { body: pages[path], headers: { "cache-control": "no-store" } } : null));
   const chrome = spawn(path, ["--headless=new", "--user-data-dir=" + join(folder, "profile"), "--remote-debugging-pipe", "--enable-unsafe-extension-debugging", "--no-first-run", "--no-default-browser-check", "--disable-background-networking", "--disable-default-apps", "--password-store=basic", "--window-size=1440,900", ...(process.getuid?.() === 0 ? ["--no-sandbox"] : []), ...lead(server.port), "about:blank"], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] });
   const waiting = new Map();
   let seq = 0, rest = "";
@@ -57,6 +59,16 @@ export async function launchPlain({ from, browser } = {}) {
   const { id } = await send("Extensions.loadUnpacked", { path: extension });
   return {
     until,
+    /** Keep the page busy: every second of it is a second without an answer. `free()` ends it. */
+    async hold(tab) {
+      let free;
+      gate = { open: new Promise((r) => (free = r)) };
+      const began = await tab.evaluate(() => {
+        setTimeout(() => { const x = new XMLHttpRequest(); x.open("GET", "/axo-ui/podrzet", false); x.send(); window.freeAt = Date.now(); });
+        return Date.now();
+      });
+      return { began, free };
+    },
     version: (await send("Browser.getVersion")).product,
     async page(name, html) {
       pages["/axo-ui/" + name] = html;

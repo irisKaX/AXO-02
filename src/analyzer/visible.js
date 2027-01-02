@@ -6,11 +6,12 @@ import { assess, outside, ownTime } from "./applicability.js";
 import { parseDate, readClock } from "./dates.js";
 import { calendarIn, statedValidity, undated } from "./stated-validity.js";
 import { timingText } from "./validity.js";
-import { endsOf } from "./sentences.js";
+import { endsOf, unglue } from "./sentences.js";
 import { labelOf as labelSays, measuresCondition, offerText, onlyMeasures } from "./thresholds.js";
 import { clean, decimal, nameKey } from "./values.js";
 import { conditionIn, conditionsOfCard, restrictionIn, unreadIn } from "./restrictions.js";
-import { conditionsIn, onCard as repeated, states } from "./same-condition.js";
+import { conditionLists } from "./condition-lists.js";
+import { conditionsIn, counterpart, onCard as repeated, shorten, states } from "./same-condition.js";
 import { incomparable, taxOf, unitOf, withoutGift } from "./terms.js";
 
 // What a customer sees. The price of a card is an observation of its own: it is
@@ -831,26 +832,33 @@ function around(ctx, row) {
   const { lines, at } = place;
   const inTable = (l) => row.table && within(ctx, l.nodeId, row.table.tableId);
   // "Platí jen při útratě nad 500 Kč" has an amount and is a condition all the same.
-  const selling = (l) => priced(l.text);
+  const selling = (l) => priced(unglue(l.text));
   const same = (l) => l.nodeId === lines[at].nodeId;
   const apart = new Set(lines.filter(selling).map((l) => l.nodeId));
   const found = [];
   for (const step of [-1, 1]) {
     let own = true, // still in the paragraph of the amount
-      list = true; // still among the prices of one list
+      prices = true; // still among the prices of one list
     for (let i = at + step; i >= 0 && i < lines.length; i += step) {
       const line = lines[i];
       own &&= same(line);
+      // "Cena platí jen při odběru:" and its list are one condition of this price.
+      const list = conditionLists(ctx).find((l) => (l.leadNode === line.nodeId && line.text.replace(/\s+/gu, " ") === l.lead) || l.items.some((x) => x.nodeId === line.nodeId));
+      if (list) {
+        if (!found.includes(list.text)) found.push(list.text);
+        own = false;
+        continue;
+      }
       if (selling(line) || inTable(line)) {
         own = false;
-        if (!list) break;
+        if (!prices) break;
         continue;
       }
       if (/\?$/u.test(line.text) || (step > 0 && !own && isHeading(ctx, line))) break;
       // It stands in the paragraph of another price.
       if (!own && apart.has(line.nodeId) && !same(line)) continue;
-      if (!own) list = false;
-      found.push(line.text);
+      if (!own) prices = false;
+      found.push(unglue(line.text));
       // A heading begins the part of the answer that the list stands in.
       if (isHeading(ctx, line) && !own) break;
     }
@@ -1396,15 +1404,18 @@ function linkedOnly(report, rows) {
   const amount = report.results.find((r) => r.ruleId === "OFFER.AMOUNT" && ids.has(r.offerId) && r.explanation);
   return { explanation: amount?.explanation ?? "Nabídka v datech stránky je, ale nelze doložit, že její cena patří k ceně na kartě." };
 }
-const explainUnmet = (found) =>
-  found
-    ? {
-        explanation:
-          found.by === "card"
-            ? `Karta uvádí cenu jen za podmínky („${found.wanted.trim().slice(0, 80)}“), odpověď ji neuvádí.`
-            : `Odpověď uvádí cenu jen za podmínky („${found.wanted.trim().slice(0, 80)}“), karta ji neuvádí.`,
-      }
-    : {};
+// The source may state no condition, another one, or the same one that could not be assigned.
+function explainUnmet(found) {
+  if (!found) return {};
+  const [here, there] = found.by === "card" ? ["Karta", "odpověď"] : ["Odpověď", "karta"];
+  const said = `${here} uvádí cenu jen za podmínky („${shorten(found.wanted)}“), ${there} `;
+  const { kind, words } = found.opposite;
+  return {
+    explanation:
+      said +
+      (kind === "other" ? `uvádí jinou („${shorten(words)}“).` : kind === "unassigned" ? "ji uvádí také, ale AXO ji nedokázalo ke stejné ceně jistě přiřadit." : "ji neuvádí."),
+  };
+}
 function compareAll(ctx, cards) {
   const { report } = ctx;
   if (!report.visiblePrices?.length) return;
@@ -1490,14 +1501,17 @@ function compareAll(ctx, cards) {
       // The whole sentence of the amount, not only the part where its condition begins.
       const line = conditionsIn(undated(s.line).replace(" # ", " "), own);
       const rest = s.restriction && !line.some((t) => clean(t).includes(clean(s.restriction)));
+      const shown = onCard.map((c) => c.text);
+      const answered = [...line, ...(rest ? [s.restriction] : []), ...beside];
+      const texts = (ctx.proofs.byCard.get(cardId) ?? []).filter((r) => !r.visibility?.hidden && !ctx.masked(r.value)).map((r) => r.value);
       const wanted = [...line, ...(rest ? [s.restriction] : []), ...beside].find(
         (t) => !repeated(ctx, cardId, t, own),
       );
-      if (wanted) return { wanted, by: "answer" };
+      if (wanted) return { wanted, by: "answer", opposite: counterpart(wanted, shown, answered, texts, own) };
       const card = onCard.find(
         (c) => !states([s.line.replace(" # ", " "), ...s.beside], [], c.text, own),
       );
-      return card ? { wanted: card.text, by: "card" } : null;
+      return card ? { wanted: card.text, by: "card", opposite: counterpart(card.text, answered, shown, [s.line.replace(" # ", " "), ...s.beside, ...(answerOf(ctx, s.row)?.lines.map((l) => l.row.value) ?? [])], own) } : null;
     };
     // A price whose stated day has come outweighs a line without any date.
     const barred = new Map(

@@ -11,21 +11,26 @@
   var label = new RegExp(`^(?:\\p{L}+[ \\u00a0]+){0,3}?${codeNoun}(?:[ \\u00a0]+(?:\\p{L}|[\\p{L}\\d][\\p{L}\\d-]*[ \\u00a0]?){1,24})?$`, "iu");
   var digits = String.raw`(?:\p{Lu}{1,3}-)?\d(?:[ \u00a0.-]?\d){3,11}(?![\p{L}\d]|[ \u00a0]?(?:Kč|CZK|€|EUR|korun|znak|čísli|míst|minut|hodin|sekund|dn[íůy]))`;
   var notYear = String.raw`(?!(?:19|20)\d\d(?![ \u00a0-]?\d))`;
-  var ahead = new RegExp(`${edge}${codeNoun}[^.!?\\n\\d]{0,40}?(?:(?:o2|5|10|15|30)(?!\\d)[^.!?\\n\\d]{1,24}?)?${edge}${notYear}(${digits})`, "giu");
+  var shortened = String.raw`(?<![\p{L}\p{N}])(?:č|čp|čj|tel|mob|tj|tzv|tzn|např|resp|popř|příp|vč|mj|ul|sml|obj|poř|zař|zák|uživ|ev|ref|acct|no|nr|st|sv|max|min|cca|\d{1,2})`;
+  var inner = [new RegExp(`(?<=${shortened})\\.`, "giu"), /\.(?=[ \u00a0]*[\p{Ll}\d,;:)–—-])/gu];
+  var named = String.raw`(?:pin|puk|hesl(?:o|em)|password|passcode)${s}(?:pro|k|ke|na|do|for|to)(?!\p{L})`;
+  var labelled = new RegExp(`${edge}(?:${codeNoun}|(${named}))`, "giu");
+  var candidate = new RegExp(`${edge}${notYear}(${digits})`, "giu");
+  var given = new RegExp(`(?:[:=–—-]|(?<!\\p{L})(?:je|zní|is|bude|byl|zadejte|použijte|opište|enter|use))[ \\u00a0]*["'„“‚‘«(]*$`, "iu");
   var behind = new RegExp(`${edge}(${digits})(?:${s}(?:je|is|bude)${s}|[ \\u00a0]*[-–—:|][ \\u00a0]*)(?:(?:\\p{L}+|o2)${s}){0,3}?${codeNoun}`, "giu");
   var offered = String.raw`(?<!(?:slevov\p{L}{1,3}|promo|akčn\p{L}{1,3}|qr|čárov\p{L}{1,3}|ean|zdrojov\p{L}{1,3}|směrovac\p{L}{1,3}|produktov\p{L}{1,3}|discount|promotional|source|zip|postal|bar|country|area)[ \u00a0-]?)`;
   var goods = String.raw`(?!${s}(?:produkt|zboží|tarif|výrobk|balíč|země|zemi|slev|akc|nabídk|modelu|banky)\p{L}*)`;
   var secretWord = String.raw`(?:hesl(?:o|a|u|em)|passw(?:or)?ds?|passphrase|pin(?:em|u)?|puk(?:em|u)?|otp|token(?:em|u)?|${offered}(?:k[oó]d(?:em|u)?|(?:pass)?code)${goods}|login|username|(?:přihlašovací|uživatelské)${s}jméno)(?!\p{L})`;
   var clause = String.raw`[^.!?\n|]`;
+  var secret = new RegExp(`${edge}${secretWord}`, "giu");
+  var assigned = new RegExp(`[:=][ \\u00a0]*(?=\\S)|[ \\u00a0][–—-][ \\u00a0]+(?=\\S)|${s}(?:je|zní|is|bude|byl[oa]?|máte)${s}`, "giu");
   var told = [
-    // "Heslo: …", "Váš kód k účtu – …"; the value is the rest.
-    new RegExp(`${edge}${secretWord}${clause}{0,40}?[ \\u00a0]*(?:[:=]|[ \\u00a0][–—-](?=[ \\u00a0]))[ \\u00a0]*(?=\\S)`, "iu"),
-    new RegExp(`${edge}${secretWord}${clause}{0,40}?${s}(?:je|zní|is|bude|byl[oa]?|máte)${s}`, "iu"),
     new RegExp(`${edge}${secretWord}(?=["'„“‚‘«(\\s]{1,3}["'„“‚‘«(])`, "iu"),
     new RegExp(`${edge}${secretWord}[^\\d|]{0,24}?(?=[ \\u00a0#(„"'][^\\s]*\\d)`, "iu")
   ];
   var saidBehind = new RegExp(`(?:^|[|–—:][ \\u00a0]*|${s})((?:\\d{1,4}[ -]){1,4}\\d{1,4}|\\S+)(?:${s}(?:je|is|bude)${s}|[ \\u00a0]+[–—-][ \\u00a0]+)(?:(?!(?:jak|kde|proč|kdy|co)${s})\\p{L}+${s}){0,3}?${secretWord}`, "iu");
   var loose = new RegExp(`${edge}${codeNoun}[ \\u00a0]+(?!(?:ESIM|ONEPLAY|NETFLIX|HBO|ONLINE)(?!\\p{L}))(?=(?:\\p{Lu}){5,}(?![\\p{L}\\d]))`, "u");
+  var alone = new RegExp(`^["'„“(]*\\d{1,3}["'“)]*(?:\\.?$|[ \\u00a0]*[|;,–—]|\\.\\s+\\p{Lu})`, "u");
   var model = new RegExp("^(?:\\p{Lu}{1,5}\\d{1,5}\\p{Lu}{0,3}\\d{0,3}\\p{Lu}?|\\p{Lu}[\\p{Ll}\\p{Lu}]+\\d{1,4}(?:\\p{L}{1,5})?|\\d+\\p{L}{1,4}(?:\\/\\p{L}{1,4})?)$", "u");
 
   // src/collector/statements.js
@@ -646,6 +651,12 @@
       const memory = [];
       const ports = /* @__PURE__ */ new Set();
       let last = 0, cost = 0, timer2 = 0;
+      const costs = [];
+      const measured2 = (ms) => {
+        costs.push(ms);
+        if (costs.length > 5) costs.shift();
+        cost = Math.min(...costs);
+      };
       const observed = /* @__PURE__ */ new WeakSet();
       const matters = (record) => {
         const { type, target, attributeName: name } = record;
@@ -707,7 +718,7 @@
         observe();
         const now = look();
         last = performance.now();
-        cost = last - begin;
+        measured2(last - begin);
         for (const entry of [...ports]) tell(entry, now);
       }
       function tell(entry, now, id) {
@@ -735,7 +746,7 @@
           const begin = performance.now();
           observe();
           const now = look();
-          cost = performance.now() - begin;
+          measured2(performance.now() - begin);
           if (message?.type !== "poll") last = performance.now();
           tell(entry, now, message?.id);
         });
@@ -748,7 +759,9 @@
       return {
         remember() {
           observe();
+          const begin = performance.now();
           memory.push([(/* @__PURE__ */ new Date()).toISOString(), look()]);
+          measured2(performance.now() - begin);
           if (memory.length > 8) memory.shift();
         }
       };

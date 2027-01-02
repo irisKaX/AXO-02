@@ -1,3 +1,4 @@
+import { listAround } from "./condition-lists.js";
 import { sentencesOf } from "./sentences.js";
 
 // "Cena platí jen při měsíční útratě od 800 Kč do 1 800 Kč a s kupónem VLNA-29." The
@@ -48,20 +49,52 @@ const limiting = E(`${start}${spent} (?:\\p{L}+ ){0,2}?(?:činí|je)`);
 // The next amount of one list: "za 300 Kč a 900 Kč", "500 až 900 Kč", "nad 800 Kč, ale
 // nejvýše 1 800 Kč", "vyšší než 800 Kč a zároveň nižší než 1 800 Kč".
 const more = `(?:(?:za|vyšší|nižší|menší|větší|${bound}) ){0,3}`;
-const join = "(?:a|až|i|do|nebo|ale|či|–|-|—|,|a zároveň|a současně|a také|a nejvýše|ale zároveň|, ale)";
+const join = "(?:\\+|&|plus|a|až|i|do|nebo|ale|či|–|-|—|,|a zároveň|a současně|a také|a nejvýše|ale zároveň|, ale)";
 const listed = E(`(?:^| )\\d[\\d .]*(?:,(?:\\d+|-|–))? ?(?:kč|czk|€|eur|korun\\p{L}*)?(?: včetně)? ?${join} ?${more}$`);
 // "Při útratě nad 1 000 Kč, 583 Kč měsíčně": a comma alone may end the condition. It goes
 // on only when the list does: "300 Kč, 500 Kč a 900 Kč".
 const comma = E(`, ${more}$`);
-const continued = E(`^\\d[\\d .]*(?:,(?:\\d+|-|–))? ?(?:kč|czk|€|eur)? ?(?:a|až|i|nebo|,) ?${more}\\d`);
+const continued = E(`^\\d[\\d .]*(?:,(?:\\d+|-|–))? ?(?:kč|czk|€|eur)? ?(?:a|až|i|nebo|,|;|\\+|&|plus|či|resp\\.) ?${more}\\d`);
+
+
+// A sentence that limits its offer is one condition from its opening to its end: "Cena platí jen
+// při odběru dvou služeb (za 300 Kč a 900 Kč)", "… za tyto částky: 300 Kč + 900 Kč", "… internetu
+// za 300 Kč bez DPH a televize za 900 Kč bez DPH". What joins the amounts does not matter. Only
+// words that turn to a price, a saving or another payment end it.
+const limited = E(
+  `${start}(?:(?:platí|platn\\p{L}+|dostupn\\p{L}+|určen\\p{L}*|nabíz\\p{L}+|získáte|dostanete)(?: \\p{L}+){0,3}? (?:jen|pouze|výhradně)|(?:jen|pouze|výhradně),? ${opener}|podmínk(?:ou|a|y)(?: \\p{L}+){0,4}? (?:je|jsou|musí být))(?!\\p{L})[^#]*?(?:${spending}|(?<!\\p{L})(?:odeb[íe]r|utrat|utrác|nakoup|nakupuj|objedn|dobij|dobíj|provol)\\p{L}*)`,
+);
+const away = E(
+  `${start}(?:${price}|slev|ušetř|úspor|bonus|odměn|dár|navíc|potom|pak|poplat|doplat|příplat|doprav|aktivac|instalac|poštov|zálo[hz])|(?<!\\p{L})(?:je|jsou|bude|budou)(?: \\p{L}+){0,2}$`,
+);
+// The amount right behind a colon or a dash is the price, unless the words announce amounts or
+// the list goes on: "při odběru televize: 583 Kč" and "za tyto částky: 300 Kč a 900 Kč".
+const broken = /[:;,–—-]$/u;
+const announced = /(?:částk|hodnot|součt|cen(?:ách|y|ami)?|za (?:tyto|tuto|následující|celkem))[^#]{0,20}:$/u;
+// Words that stay with their amount and say nothing about its role.
+const local = (text) => text.replace(/ ?[([]?(?<!\p{L})(?:(?:bez|včetně|vč\.|s|i s) dph|(?:\/|za) ?měs(?:íc|\.)?(?!\p{L}))[)\]]?/gu, "");
+function inCondition(before, rest) {
+  const opening = limited.exec(before);
+  if (!opening) return false;
+  const since = before.slice(opening.index + opening[0].length);
+  if (away.test(since)) return false;
+  const end = since.replace(/[ ([]+$/u, "");
+  if (!broken.test(end)) return true;
+  // Behind another amount it is the next one of the list, or a bare price after a comma.
+  if (/\d ?(?:kč|czk|€|eur|korun\p{L}*) ?[–—-]$/u.test(end)) return true;
+  return announced.test(end) || continued.test(rest) || (/,$/u.test(end) && announced.test(end.slice(0, end.search(/:[^:]*$/u) + 1)));
+}
 
 /** Does an amount with this text in front of it and behind it only measure a condition? */
-const wordy = (text) => text.replace(/\s+/gu, " ").trim();
+const wordy = (text) => local(text.replace(/\s+/gu, " ")).trim();
 function measures(head, tail) {
   let before = wordy(head);
   // "při nákupu telefonu od 0 Kč": nobody has to spend nothing.
   const rest = wordy(tail);
   if (/^0(?![\d ,.]*[1-9])/u.test(rest)) return false;
+  // "… online a doprava je za 99 Kč": the sentence went over to another payment.
+  if (/(?:^| )(?:je|jsou|bude|budou) (?:\p{L}+ )?za$/u.test(before)) return false;
+  if (inCondition(before, rest)) return true;
   // "500," may be the list or the end of the clause, "460,-" is neither.
   if (comma.test(before + " ") && !continued.test(rest)) return false;
   for (let last = null; last !== before; ) {
@@ -182,6 +215,13 @@ export function measuresCondition(ctx, row) {
 }
 const solid = (text) => String(text ?? "").replace(/\s+/gu, "");
 function measuredIn(ctx, row) {
+  const inList = listAround(ctx, row.nodeId);
+  if (inList) {
+    const { list, item } = inList;
+    const inside = item.text.replace(/\s+/gu, " ").indexOf(String(row.raw).replace(/\s+/gu, " ").trim());
+    const at = item.at + Math.max(inside, 0);
+    if (inside >= 0 && measures(view(list.text.slice(0, at)), view(list.text.slice(at)))) return true;
+  }
   let node = row.nodeId;
   for (let depth = 0; node && depth < 6; depth++) {
     for (const text of ctx.byNode.get(node) ?? []) {

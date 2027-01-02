@@ -9,7 +9,7 @@ import { mergePeriods, period, periodRelation } from "./periods.js";
 import { labelOf, measuresCondition, offerText } from "./thresholds.js";
 import { clean as fold, decimal, nameKey } from "./values.js";
 import { conditionIn, conditionInName, conditionsOfCard, mentioned } from "./restrictions.js";
-import { conditionsIn, onCard, states } from "./same-condition.js";
+import { conditionsIn, counterpart, onCard, shorten, states } from "./same-condition.js";
 import { incomparable, sameUnit, taxOf, unitOf, withoutGift, withoutUnits } from "./terms.js";
 const clean = fold;
 
@@ -838,10 +838,15 @@ function split(list, side) {
     ? ` Liší se v údajích: ${differ.map((k) => axisNames[k]).join(", ")}. Rozhodlo by, kdyby je uváděla i ${side}.`
     : ` Ve svých podmínkách se neliší. Rozhodlo by jejich vlastní označení.`;
 }
-const onlyCard = (words) =>
-  `Karta omezuje cenu („${words.slice(0, 80)}“), deklarace to neuvádí. Rozhodlo by stejné omezení v datech.`;
-const limitedTo = (words) =>
-  `Deklarace omezuje nabídku („${words.trim().slice(0, 80)}“), karta to neuvádí. Rozhodlo by stejné omezení na kartě.`;
+// The other side states no condition, another one, or the same one that nobody could assign.
+const limits = (who, other, place) => (words, found) => {
+  const said = `${who} („${shorten(words)}“), `;
+  if (found?.kind === "other") return said + `${other} uvádí jinou podmínku („${shorten(found.words)}“). Rozhodlo by stejné omezení ${place}.`;
+  if (found?.kind === "unassigned") return said + `${other} ho uvádí také, ale AXO ho nedokázalo ke stejné ceně jistě přiřadit.`;
+  return said + `${other} to neuvádí. Rozhodlo by stejné omezení ${place}.`;
+};
+const onlyCard = limits("Karta omezuje cenu", "deklarace", "v datech");
+const limitedTo = limits("Deklarace omezuje nabídku", "karta", "na kartě");
 function unpaired(html, sd, matched, reverse) {
   const parts = [];
   if (matched.length > 1)
@@ -858,8 +863,8 @@ function unpaired(html, sd, matched, reverse) {
         quoted(sd.texts.map((t) => t.value)) +
         ". Rozhodlo by stejné určení na kartě.",
     );
-  else if (sd.cardCondition) parts.push(onlyCard(sd.cardCondition));
-  else if (sd.restriction && sd.eligibility !== "eligible") parts.push(limitedTo(sd.restriction));
+  else if (sd.cardCondition) parts.push(onlyCard(sd.cardCondition, sd.opposite));
+  else if (sd.restriction && sd.eligibility !== "eligible") parts.push(limitedTo(sd.restriction, sd.opposite));
   else if (sd.eligibility !== "eligible")
     parts.push("Deklarovaná nabídka má nejasný údaj o ceně, roli nebo podmínkách.");
   if (html && html.eligibility !== "eligible")
@@ -1169,7 +1174,10 @@ export function compareOffers(ctx, product, offers, sources, byId) {
       }
       record.restriction ??= wanted;
     }
+    const shown = cardConditions.map((c) => c.text);
     if (record.restriction) {
+      const said = (ctx.proofs.byCard.get(cardId) ?? []).filter((r) => !r.visibility?.hidden && !ctx.masked(r.value)).map((r) => r.value);
+      record.opposite = counterpart(record.restriction, shown, record.conditions, said, own);
       record.restricted = record.eligibility === "eligible";
       if (record.eligibility === "eligible") record.eligibility = "unknown";
     } else if (record.conditions.length) record.extra = false;
@@ -1178,6 +1186,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
     const alone = cardConditions.find((c) => !states(texts, labels, c.text, own));
     if (alone && record.eligibility === "eligible") {
       record.cardCondition = alone.text;
+      record.opposite = counterpart(alone.text, record.conditions, shown, [...texts, ...labels], own);
       record.restricted = true;
       record.eligibility = "unknown";
       record.ids.push(
@@ -1330,7 +1339,7 @@ export function compareOffers(ctx, product, offers, sources, byId) {
               ? [
                   "UNKNOWN",
                   "UNCERTAIN_OFFER",
-                  sd.cardCondition ? onlyCard(sd.cardCondition) : limitedTo(sd.restriction),
+                  sd.cardCondition ? onlyCard(sd.cardCondition, sd.opposite) : limitedTo(sd.restriction, sd.opposite),
                 ]
               : verdict(
                   ctx,
