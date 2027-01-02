@@ -118,7 +118,11 @@ function tokensOf(text, loud, own) {
   return tokens;
 }
 function read(value, own) {
-  const text = unglue(undated(value)).normalize("NFC").replace(invisible, "").replace(/[\u2010\u2011]/gu, "-");
+  const text = unglue(undated(value)).normalize("NFC").replace(invisible, "").replace(/[\u2010\u2011]/gu, "-")
+    // What stands between two amounts says how they belong together: a range is no list, a slash is neither.
+    .replace(/(?<=\d(?:[ \u00a0]?(?:Kč|CZK|€))?)[ \u00a0]?[–—−][ \u00a0]?(?=\d[\d \u00a0]*(?:,\d+)?[ \u00a0]?(?:Kč|CZK|€))/giu, " až ")
+    .replace(/(?<=\d[ \u00a0]?(?:Kč|CZK|€))[ \u00a0]?\/[ \u00a0]?(?=\d)/giu, " lomeno ")
+    .replace(/€/gu, " eur ");
   const loud = !/\p{Ll}/u.test(text);
   const tokens = tokensOf(text, loud, own);
   const found = [];

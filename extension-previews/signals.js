@@ -12,7 +12,7 @@
   var namesCode = (text) => text.length < 90 && label.test(text.trim());
   var digits = String.raw`(?:\p{Lu}{1,3}-)?\d(?:[ \u00a0.-]?\d){3,11}(?![\p{L}\d]|[ \u00a0]?(?:Kč|CZK|€|EUR|korun|znak|čísli|míst|minut|hodin|sekund|dn[íůy]))`;
   var notYear = String.raw`(?!(?:19|20)\d\d(?![ \u00a0-]?\d))`;
-  var shortened = String.raw`(?<![\p{L}\p{N}])(?:č|čp|čj|tel|mob|tj|tzv|tzn|např|resp|popř|příp|vč|mj|ul|sml|obj|poř|zař|zák|uživ|ev|ref|acct|no|nr|st|sv|max|min|cca|\d{1,2})`;
+  var shortened = String.raw`(?<![\p{L}\p{N}])(?:č|čp|čj|tel|mob|tj|tzv|tzn|např|resp|popř|příp|vč|mj|ul|sml|obj|poř|zař|zák|uživ|ev|ref|acct|no|nr|st|sv|max|min|cca|ing|mgr|bc|dr|mudr|judr|phdr|úč|uc|čís|cis|c|zar|\p{L}|\d{1,2})`;
   var inner = [new RegExp(`(?<=${shortened})\\.`, "giu"), /\.(?=[ \u00a0]*[\p{Ll}\d,;:)–—-])/gu];
   var running = (text) => inner.reduce((t, dots) => t.replace(dots, (dot, at) => /\d/.test(text[at - 1] ?? "") && /\d/.test(text[at + 1] ?? "") ? dot : "·"), text);
   var ending = /[!?\n]|\.(?=\s|$)/;
@@ -49,11 +49,20 @@
     new RegExp(`${edge}${secretWord}[^\\d|]{0,24}?(?=[ \\u00a0#(„"'][^\\s]*\\d)`, "iu")
   ];
   var saidBehind = new RegExp(`(?:^|[|–—:][ \\u00a0]*|${s})((?:\\d{1,4}[ -]){1,4}\\d{1,4}|\\S+)(?:${s}(?:je|is|bude)${s}|[ \\u00a0]+[–—-][ \\u00a0]+)(?:(?!(?:jak|kde|proč|kdy|co)${s})\\p{L}+${s}){0,3}?${secretWord}`, "iu");
-  var loose = new RegExp(`${edge}${codeNoun}[ \\u00a0]+(?!(?:ESIM|ONEPLAY|NETFLIX|HBO|ONLINE)(?!\\p{L}))(?=(?:\\p{Lu}){5,}(?![\\p{L}\\d]))`, "u");
+  var services = String.raw`(?!(?:ESIM|ONEPLAY|NETFLIX|HBO|ONLINE)(?!\p{L}))`;
+  var loose = new RegExp(`${edge}${codeNoun}[ \\u00a0]+${services}(?=(?:\\p{Lu}){5,}(?![\\p{L}\\d]))`, "u");
   var number = /^["'„“(#]*\d(?:[ \u00a0-]?\d){2,}(?!\d|[.,]\d)/u;
   var alone = new RegExp(`^["'„“(]*\\d{1,3}["'“)]*(?:\\.?$|[ \\u00a0]*[|;,–—]|\\.\\s+\\p{Lu})`, "u");
   var publicRest = /^["'„“(]*(?:\d[\d ]*(?:,\d+)?(?:,-)?[ \u00a0]?(?:kč|czk|€|eur)|(?:o2|o₂|moje o2)(?:$|[ \u00a0]*[|–—-]))/iu;
   var question = /(?:^|[|–—:]\s*)(?:jak|kde|proč|kdy|co|kolik|k čemu|how|where|why|what)\s|\?\s*(?:$|[|–—-])/iu;
+  var token = String.raw`((?:\d+[ \u00a0-]){0,3}\d+|(?=\S*[\d\p{Lu}])\S{4,})`;
+  var handed = [
+    new RegExp(`${edge}(?:[Zz]adejte|[Pp]oužijte|[Oo]pište|[Vv]ložte|[Nn]apište|[Ee]nter|[Uu]se)${s}${token}${s}(?:k|ke|pro|jako|to|for|as)${s}(?:\\p{L}+${s}){0,3}?(?:${purpose}|${codeNoun})`, "gu"),
+    new RegExp(`${edge}(?:[Pp]řihl|[Oo]věř|[Pp]otvrď|[Oo]demkn|[Ss]ign in|[Ll]og in|[Vv]erify)[^|!?]{0,80}?${s}(?:k[óo]dem|with(?: the)? code)${s}${token}`, "gu")
+  ];
+  handed.push(new RegExp(`^[ \\u00a0]*${services}(\\p{Lu}{5,})[ \\u00a0]+[–—-][ \\u00a0]+(?:\\p{L}+${s}){0,3}?${codeNoun}`, "gu"));
+  var shouted = (word) => /\d/.test(word) || !new RegExp("\\p{Ll}", "u").test(word);
+  var anyNumber = /(?<![\p{L}\d.,])(?<!(?:rok|roku|roce|verze|verzi)[ \u00a0])\d(?:[ \u00a0-]?\d){2,}(?![\p{L}\d]|[.,]\d|[ \u00a0]?(?:Kč|CZK|€|EUR|korun|znak|čísli|míst|minut|hodin|sekund|dn[íůy]|MB|GB|%))/gu;
   var model = new RegExp("^(?:\\p{Lu}{1,5}\\d{1,5}\\p{Lu}{0,3}\\d{0,3}\\p{Lu}?|\\p{Lu}[\\p{Ll}\\p{Lu}]+\\d{1,4}(?:\\p{L}{1,5})?|\\d+\\p{L}{1,4}(?:\\/\\p{L}{1,4})?)$", "u");
   function opaque(word) {
     if (word.length < 6) return false;
@@ -100,6 +109,18 @@
           break;
         }
         if (!question.test(text)) spans.push([c.index, c.index + c[0].length]);
+      }
+    if (starts.length && !question.test(text)) {
+      const from = Math.min(...starts);
+      for (const c of text.matchAll(anyNumber)) if (c.index >= from) {
+        spans.push([from + text.slice(from).search(/\S/), text.length]);
+        break;
+      }
+    }
+    for (const pattern of handed)
+      for (const m of flat.matchAll(pattern)) if (shouted(m[1])) {
+        const at = m.index + m[0].lastIndexOf(m[1]);
+        spans.push([at, at + m[1].length]);
       }
     const caps = new RegExp("\\p{Ll}", "u").test(text) && !question.test(text) && loose.exec(text.replace(new RegExp("^(\\p{Lu})", "u"), (c) => c.toLowerCase()));
     if (caps) spans.push([caps.index + caps[0].length, text.length]);
@@ -322,12 +343,12 @@
     return last || (/^p(?:in|uk) k[oó]d$/i.test(words3.join(" ")) ? "weak" : "");
   }
   function secretValue(text, name = "") {
-    let token = text.trim();
+    let token2 = text.trim();
     if (/^(?:p(?:in|uk)(?: k[oó]d)?|otp|totp|code|cvv|cvc)$/i.test(name.trim())) {
-      if (/^\d[\d ]{2,}$/.test(token)) return true;
+      if (/^\d[\d ]{2,}$/.test(token2)) return true;
     }
-    if (!token || /\s/.test(token)) return false;
-    return token.length >= 6 && new RegExp("\\p{L}", "u").test(token) && /\d/.test(token) || token.length >= 20 && !/^https?:/i.test(token) || token.length >= 6 && token.includes("_");
+    if (!token2 || /\s/.test(token2)) return false;
+    return token2.length >= 6 && new RegExp("\\p{L}", "u").test(token2) && /\d/.test(token2) || token2.length >= 20 && !/^https?:/i.test(token2) || token2.length >= 6 && token2.includes("_");
   }
   var cost = /\d\s*(?:,[-–])?\s*(?:Kč|CZK|€|EUR|korun)|€\s*\d/i;
   var onlyCost = new RegExp("^(?:(?:od|do|za|jen|from)\\s+)?(?:€\\s*)?\\d[\\d\\s.,–-]*(?:Kč|CZK|€|EUR|korun)?(?:\\s*(?:\\/|za|per)?\\s*(?:měs\\p{L}*\\.?|rok|ročně|month))?$", "iu");

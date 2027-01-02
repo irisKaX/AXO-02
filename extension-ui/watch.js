@@ -11,7 +11,7 @@
   var label = new RegExp(`^(?:\\p{L}+[ \\u00a0]+){0,3}?${codeNoun}(?:[ \\u00a0]+(?:\\p{L}|[\\p{L}\\d][\\p{L}\\d-]*[ \\u00a0]?){1,24})?$`, "iu");
   var digits = String.raw`(?:\p{Lu}{1,3}-)?\d(?:[ \u00a0.-]?\d){3,11}(?![\p{L}\d]|[ \u00a0]?(?:Kč|CZK|€|EUR|korun|znak|čísli|míst|minut|hodin|sekund|dn[íůy]))`;
   var notYear = String.raw`(?!(?:19|20)\d\d(?![ \u00a0-]?\d))`;
-  var shortened = String.raw`(?<![\p{L}\p{N}])(?:č|čp|čj|tel|mob|tj|tzv|tzn|např|resp|popř|příp|vč|mj|ul|sml|obj|poř|zař|zák|uživ|ev|ref|acct|no|nr|st|sv|max|min|cca|\d{1,2})`;
+  var shortened = String.raw`(?<![\p{L}\p{N}])(?:č|čp|čj|tel|mob|tj|tzv|tzn|např|resp|popř|příp|vč|mj|ul|sml|obj|poř|zař|zák|uživ|ev|ref|acct|no|nr|st|sv|max|min|cca|ing|mgr|bc|dr|mudr|judr|phdr|úč|uc|čís|cis|c|zar|\p{L}|\d{1,2})`;
   var inner = [new RegExp(`(?<=${shortened})\\.`, "giu"), /\.(?=[ \u00a0]*[\p{Ll}\d,;:)–—-])/gu];
   var named = String.raw`(?:pin|puk|hesl(?:o|em)|password|passcode)${s}(?:pro|k|ke|na|do|for|to)(?!\p{L})`;
   var labelled = new RegExp(`${edge}(?:${codeNoun}|(${named}))`, "giu");
@@ -29,8 +29,15 @@
     new RegExp(`${edge}${secretWord}[^\\d|]{0,24}?(?=[ \\u00a0#(„"'][^\\s]*\\d)`, "iu")
   ];
   var saidBehind = new RegExp(`(?:^|[|–—:][ \\u00a0]*|${s})((?:\\d{1,4}[ -]){1,4}\\d{1,4}|\\S+)(?:${s}(?:je|is|bude)${s}|[ \\u00a0]+[–—-][ \\u00a0]+)(?:(?!(?:jak|kde|proč|kdy|co)${s})\\p{L}+${s}){0,3}?${secretWord}`, "iu");
-  var loose = new RegExp(`${edge}${codeNoun}[ \\u00a0]+(?!(?:ESIM|ONEPLAY|NETFLIX|HBO|ONLINE)(?!\\p{L}))(?=(?:\\p{Lu}){5,}(?![\\p{L}\\d]))`, "u");
+  var services = String.raw`(?!(?:ESIM|ONEPLAY|NETFLIX|HBO|ONLINE)(?!\p{L}))`;
+  var loose = new RegExp(`${edge}${codeNoun}[ \\u00a0]+${services}(?=(?:\\p{Lu}){5,}(?![\\p{L}\\d]))`, "u");
   var alone = new RegExp(`^["'„“(]*\\d{1,3}["'“)]*(?:\\.?$|[ \\u00a0]*[|;,–—]|\\.\\s+\\p{Lu})`, "u");
+  var token = String.raw`((?:\d+[ \u00a0-]){0,3}\d+|(?=\S*[\d\p{Lu}])\S{4,})`;
+  var handed = [
+    new RegExp(`${edge}(?:[Zz]adejte|[Pp]oužijte|[Oo]pište|[Vv]ložte|[Nn]apište|[Ee]nter|[Uu]se)${s}${token}${s}(?:k|ke|pro|jako|to|for|as)${s}(?:\\p{L}+${s}){0,3}?(?:${purpose}|${codeNoun})`, "gu"),
+    new RegExp(`${edge}(?:[Pp]řihl|[Oo]věř|[Pp]otvrď|[Oo]demkn|[Ss]ign in|[Ll]og in|[Vv]erify)[^|!?]{0,80}?${s}(?:k[óo]dem|with(?: the)? code)${s}${token}`, "gu")
+  ];
+  handed.push(new RegExp(`^[ \\u00a0]*${services}(\\p{Lu}{5,})[ \\u00a0]+[–—-][ \\u00a0]+(?:\\p{L}+${s}){0,3}?${codeNoun}`, "gu"));
   var model = new RegExp("^(?:\\p{Lu}{1,5}\\d{1,5}\\p{Lu}{0,3}\\d{0,3}\\p{Lu}?|\\p{Lu}[\\p{Ll}\\p{Lu}]+\\d{1,4}(?:\\p{L}{1,5})?|\\d+\\p{L}{1,4}(?:\\/\\p{L}{1,4})?)$", "u");
 
   // src/collector/statements.js
@@ -568,8 +575,8 @@
         const tokens = el.getAttribute("aria-controls");
         const expanded = el.getAttribute("aria-expanded");
         if (!tokens?.trim() || expanded === null) continue;
-        for (const token of tokens.trim().split(/\s+/)) {
-          const target = uniqueId(el, token);
+        for (const token2 of tokens.trim().split(/\s+/)) {
+          const target = uniqueId(el, token2);
           if (target)
             controlled.set(target, [
               ...controlled.get(target) ?? [],

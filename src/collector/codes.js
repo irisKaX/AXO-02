@@ -21,7 +21,7 @@ const digits = String.raw`(?:\p{Lu}{1,3}-)?\d(?:[ \u00a0.-]?\d){3,11}(?![\p{L}\d
 const notYear = String.raw`(?!(?:19|20)\d\d(?![ \u00a0-]?\d))`;
 // A dot ends a statement only where a new one can begin. "č. 42", "tel. č. 7", "2. zařízení",
 // "5 min., je" go on. Such a dot becomes another sign of the same length, so every index stays.
-const shortened = String.raw`(?<![\p{L}\p{N}])(?:č|čp|čj|tel|mob|tj|tzv|tzn|např|resp|popř|příp|vč|mj|ul|sml|obj|poř|zař|zák|uživ|ev|ref|acct|no|nr|st|sv|max|min|cca|\d{1,2})`;
+const shortened = String.raw`(?<![\p{L}\p{N}])(?:č|čp|čj|tel|mob|tj|tzv|tzn|např|resp|popř|příp|vč|mj|ul|sml|obj|poř|zař|zák|uživ|ev|ref|acct|no|nr|st|sv|max|min|cca|ing|mgr|bc|dr|mudr|judr|phdr|úč|uc|čís|cis|c|zar|\p{L}|\d{1,2})`;
 const inner = [new RegExp(`(?<=${shortened})\\.`, "giu"), /\.(?=[ \u00a0]*[\p{Ll}\d,;:)–—-])/gu];
 const running = (text) => inner.reduce((t, dots) => t.replace(dots, (dot, at) => (/\d/.test(text[at - 1] ?? "") && /\d/.test(text[at + 1] ?? "") ? dot : "·")), text);
 const ending = /[!?\n]|\.(?=\s|$)/;
@@ -70,13 +70,26 @@ const told = [
   new RegExp(`${edge}${secretWord}[^\\d|]{0,24}?(?=[ \\u00a0#(„"'][^\\s]*\\d)`, "iu"),
 ];
 const saidBehind = new RegExp(`(?:^|[|–—:][ \\u00a0]*|${s})((?:\\d{1,4}[ -]){1,4}\\d{1,4}|\\S+)(?:${s}(?:je|is|bude)${s}|[ \\u00a0]+[–—-][ \\u00a0]+)(?:(?!(?:jak|kde|proč|kdy|co)${s})\\p{L}+${s}){0,3}?${secretWord}`, "iu");
+const services = String.raw`(?!(?:ESIM|ONEPLAY|NETFLIX|HBO|ONLINE)(?!\p{L}))`;
 // "Přihlašovací kód QWERTZ": no verb, no digit, yet no name of a service either.
-const loose = new RegExp(`${edge}${codeNoun}[ \\u00a0]+(?!(?:ESIM|ONEPLAY|NETFLIX|HBO|ONLINE)(?!\\p{L}))(?=(?:\\p{Lu}){5,}(?![\\p{L}\\d]))`, "u");
+const loose = new RegExp(`${edge}${codeNoun}[ \\u00a0]+${services}(?=(?:\\p{Lu}){5,}(?![\\p{L}\\d]))`, "u");
 const number = /^["'„“(#]*\d(?:[ \u00a0-]?\d){2,}(?!\d|[.,]\d)/u;
 // "Kód je 42": nothing but a number.
 const alone = /^["'„“(]*\d{1,3}["'“)]*(?:\.?$|[ \u00a0]*[|;,–—]|\.\s+\p{Lu})/u;
 const publicRest = /^["'„“(]*(?:\d[\d ]*(?:,\d+)?(?:,-)?[ \u00a0]?(?:kč|czk|€|eur)|(?:o2|o₂|moje o2)(?:$|[ \u00a0]*[|–—-]))/iu;
 const question = /(?:^|[|–—:]\s*)(?:jak|kde|proč|kdy|co|kolik|k čemu|how|where|why|what)\s|\?\s*(?:$|[|–—-])/iu;
+
+// "Zadejte 482913 jako přihlašovací kód", "Použijte QWERTZ k přihlášení", "Přihlaste se kódem QWERTZ".
+const token = String.raw`((?:\d+[ \u00a0-]){0,3}\d+|(?=\S*[\d\p{Lu}])\S{4,})`;
+const handed = [
+  new RegExp(`${edge}(?:[Zz]adejte|[Pp]oužijte|[Oo]pište|[Vv]ložte|[Nn]apište|[Ee]nter|[Uu]se)${s}${token}${s}(?:k|ke|pro|jako|to|for|as)${s}(?:\\p{L}+${s}){0,3}?(?:${purpose}|${codeNoun})`, "gu"),
+  new RegExp(`${edge}(?:[Pp]řihl|[Oo]věř|[Pp]otvrď|[Oo]demkn|[Ss]ign in|[Ll]og in|[Vv]erify)[^|!?]{0,80}?${s}(?:k[óo]dem|with(?: the)? code)${s}${token}`, "gu"),
+];
+handed.push(new RegExp(`^[ \\u00a0]*${services}(\\p{Lu}{5,})[ \\u00a0]+[–—-][ \\u00a0]+(?:\\p{L}+${s}){0,3}?${codeNoun}`, "gu"));
+const shouted = (word) => /\d/.test(word) || !/\p{Ll}/u.test(word);
+// Behind an explicit name of a login code every longer number may be the code, also one that looks
+// like a year. Only a year that is called one, a price or a measure stays.
+const anyNumber = /(?<![\p{L}\d.,])(?<!(?:rok|roku|roce|verze|verzi)[ \u00a0])\d(?:[ \u00a0-]?\d){2,}(?![\p{L}\d]|[.,]\d|[ \u00a0]?(?:Kč|CZK|€|EUR|korun|znak|čísli|míst|minut|hodin|sekund|dn[íůy]|MB|GB|%))/gu;
 
 // "q7f3k29d4" is no word that a page would put into its name for people. "PlayStation5",
 // "5G", "256GB" and "HS8145V5" are.
@@ -132,6 +145,12 @@ export function titleSpans(text, plain = () => false) {
       if (c.index >= first) { spans.push([first + text.slice(first).search(/\S/), text.length]); break; }
       if (!question.test(text)) spans.push([c.index, c.index + c[0].length]);
     }
+  if (starts.length && !question.test(text)) {
+    const from = Math.min(...starts);
+    for (const c of text.matchAll(anyNumber)) if (c.index >= from) { spans.push([from + text.slice(from).search(/\S/), text.length]); break; }
+  }
+  for (const pattern of handed)
+    for (const m of flat.matchAll(pattern)) if (shouted(m[1])) { const at = m.index + m[0].lastIndexOf(m[1]); spans.push([at, at + m[1].length]); }
   const caps = /\p{Ll}/u.test(text) && !question.test(text) && loose.exec(text.replace(/^(\p{Lu})/u, (c) => c.toLowerCase()));
   if (caps) spans.push([caps.index + caps[0].length, text.length]);
   const back = saidBehind.exec(text);
