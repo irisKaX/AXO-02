@@ -562,10 +562,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 .kp .kp-week{align-items:center;text-align:center;height:clamp(32px,5.2vh,46px);font-size:14px;color:#565568}
 .kp .kp-week b:nth-last-child(-n+2){color:var(--vio)}
 .kp .kp-days{flex:1;min-height:0;grid-template-rows:repeat(6,1fr);background:var(--line);gap:1px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.kp button.kp-cell{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;background:#fff;font-size:clamp(18px,2.7vh,25px);transition:box-shadow .16s,color .16s}
+.kp button.kp-cell{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;background:#fff;font-size:clamp(18px,2.7vh,25px);transition:color .16s}
 .kp .kp-cell:nth-child(7n),.kp .kp-cell:nth-child(7n-1){color:var(--vio)}
 .kp .kp-cell.kp-out{background:#f8f8fa;color:#aaa9b6}
-.kp .kp-cell:hover,.kp .kp-cell:focus-visible{box-shadow:inset 0 0 0 2px var(--vio);outline:none;border-radius:10px;color:var(--vio)}
+.kp .kp-cell::after{content:"";position:absolute;inset:0;pointer-events:none;border:2px solid var(--vio);border-radius:10px;opacity:0;transition:opacity .16s;z-index:1}
+.kp .kp-cell:first-child::after{border-top-left-radius:13px}
+.kp .kp-cell:nth-child(7)::after{border-top-right-radius:13px}
+.kp .kp-cell:nth-last-child(7)::after{border-bottom-left-radius:13px}
+.kp .kp-cell:last-child::after{border-bottom-right-radius:13px}
+.kp .kp-cell:is(:hover,:focus-visible){outline:none;color:var(--vio)}
+.kp .kp-cell:is(:hover,:focus-visible)::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.kp .kp-cell::after{transition:none}}
+.kp[data-motion=no] .kp-cell::after{transition:none}
 .kp .kp-num{display:grid;place-items:center;font-weight:700;min-width:1.75em;height:1.75em;border-radius:50%;letter-spacing:-.03em}
 .kp [aria-current=date] .kp-num{background:#0050ff;color:white}
 .kp .kp-now{display:none}
@@ -663,6 +671,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 .shell .kp-peek>div span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap}
 .shell .kp-peek .kp-slip{width:18px;height:18px;flex-shrink:0;rotate:-6deg;margin-top:3px}
 .shell .kp-peek small{color:#e5e5ee}
+.shell .kp-peek .kp-peek-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.shell .kp-peek .kp-peek-title time{color:#dfdfe7;font:500 13px/1.4 Inter,sans-serif;white-space:nowrap}
 .kp .kp-scene{position:absolute;height:100%;width:40%;left:33%;bottom:0;pointer-events:none;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 17% 83%,transparent)}
 .kp .kp-cap[data-motif="sky"]{background:linear-gradient(113deg,#4b13bf 4%,#10084f 50%,#1246d7)}
 .kp .kp-cap[data-motif="tree"]{background:linear-gradient(113deg,#4b13bf 4%,#122f86 48%,#0050ff)}
@@ -33413,7 +33423,7 @@ const AxPaperCal=(()=>{
     fest&&h('i',{className:'kp-daily-fest'},glyph(fest[1])),
     n>0&&h('i',{className:'kp-slip','data-tint':notes.at(-1).color,'aria-hidden':true},n>1?h('b',null,n):null)),
    h('span',{className:'daily-text'},h('b',null,Zt(now,{weekday:'long'})),h('small',null,Zt(now,{month:'long',year:'numeric'})))),
-   n>0&&h('div',{ref:preview,className:'kp-peek',popover:'manual',role:'tooltip'},h('b',null,'Dnes'),
+   n>0&&h('div',{ref:preview,className:'kp-peek',popover:'manual',role:'tooltip'},h('div',{className:'kp-peek-title'},h('b',null,'Dnes'),h('time',{dateTime:today},asDay(today).toLocaleDateString('cs-CZ',{day:'numeric',month:'long',year:'numeric',timeZone:zone}))),
     notes.slice(-3).reverse().map(note=>h('div',{key:note.id},h('i',{className:'kp-slip','data-tint':note.color}),h('span',null,note.text))),
     n>3&&h('small',null,'+ '+(n-3)+' další')))
  }
