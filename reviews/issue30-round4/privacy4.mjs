@@ -116,6 +116,8 @@ try {
         const exact = (x) => clean(x).includes(clean(title));
         return {
           text: seen(document.body.innerText),
+          detailOnly: seen(document.querySelector('#detail')?.innerText ?? ''),
+          sourceOnly: seen(document.querySelector('#source')?.innerText ?? ''),
           full: exact(document.body.innerText),
           html: seen(document.documentElement.outerHTML),
           storage: seen(JSON.stringify([localStorage, sessionStorage])),
