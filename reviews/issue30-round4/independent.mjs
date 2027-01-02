@@ -105,6 +105,14 @@ async function run() {
       for (const item of items) {
         const { html, ...meta } = item;
         await tab.setContent(html);
+        const sourceRead=await tab.evaluate(({source,right,q})=>{
+          if(source==='structured'){
+            const data=Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(s=>JSON.parse(s.textContent));
+            return JSON.stringify(data).includes(right)&&JSON.stringify(data).includes(String(q));
+          }
+          return Array.from(document.querySelectorAll('[hidden]')).some(e=>e.textContent.includes(right)&&e.textContent.includes(String(q))&&e.getClientRects().length===0);
+        },meta);
+        assert(sourceRead,'counterpart not present: '+item.id+' '+item.source);
         const main = tab.locator('article strong');
         assert((await main.isVisible()) && (await main.innerText()) === p + ' Kč / měsíc');
         const article = await tab.locator('article').innerText();
@@ -132,6 +140,9 @@ async function run() {
           !errors.length;
         rows.push({
           ...meta,
+          sourceRead,
+          explanation: buildData(s,r).sections.prices.items.filter(x=>x.current).map(x=>x.verdict.explanation),
+          offerRead: r.entities.filter(x=>x.kind==='Offer').map(x=>[x.fields.price?.[0]?.value,x.fields.description?.[0]?.value]),
           view,
           sha: sum(html),
           visible: sum(article),

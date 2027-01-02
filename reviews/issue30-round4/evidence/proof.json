@@ -1,0 +1,840 @@
+{
+  "info": {
+    "sha": "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19",
+    "chrome": "159.0.8154.112",
+    "width": 1366,
+    "height": 768,
+    "headless": false,
+    "fixture": true,
+    "manifest": "1.5.3-test.1",
+    "granted": {
+      "origins": [],
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ]
+    },
+    "clicks": [
+      [
+        1,
+        431
+      ],
+      [
+        1,
+        329
+      ],
+      [
+        1,
+        345
+      ],
+      [
+        1,
+        347
+      ],
+      [
+        1,
+        380
+      ],
+      [
+        1,
+        338
+      ],
+      [
+        1,
+        425
+      ],
+      [
+        1,
+        360
+      ],
+      [
+        1,
+        419
+      ],
+      [
+        1,
+        652
+      ],
+      [
+        1,
+        759
+      ],
+      [
+        1,
+        321
+      ],
+      [
+        1,
+        333
+      ],
+      [
+        1,
+        551
+      ],
+      [
+        1,
+        375
+      ],
+      [
+        1,
+        392
+      ]
+    ],
+    "requestsFromPanel": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "id": "parentheses",
+      "format": "plain",
+      "source": "structured",
+      "q": 731,
+      "want": "PASS",
+      "article": "Jiskra\n731 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru dvou služeb (za 385 Kč a 965 Kč).",
+      "sha": "4b1b7a269ba25ed5c2d1953473a7ef8f08b62e77732e35aaf6735936a03d6934",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nStejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená.\n1\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:09 (16:09:51) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 731 Kč V datech stránky 731 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 731 Kč Varianta samostatně s DPH Zdroje 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "731 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH"
+          ],
+          [
+            385,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            965,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "colon",
+      "format": "plain",
+      "source": "faq",
+      "q": 769,
+      "want": "FAIL",
+      "article": "Jiskra\n731 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za tyto částky: 385 Kč a 965 Kč.",
+      "sha": "808a60633fb3332b5d9e129f37f83871fdba4730788859f976be6272fe62bc64",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nRozpory zkontroluj. Správnost cen není ověřená.\n1\nNalezené ceny\n1\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:09 (16:09:53) Rozpory zkontroluj. Správnost cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Možný rozpor Na stránce 731 Kč V častých dotazech 769 Kč Zkontroluj, jestli obě ceny platí za stejných podmínek. Text na stránce 731 Kč Varianta samostatně s DPH Zdroje 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) HTML stránky · Viditelné v okně Jiskra 731 Kč / měsíc samostatně s DPH Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za tyto částky: 385 Kč a 965 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) HTML stránky · Viditelné v okně 769 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) HTML stránky",
+      "folds": [
+        "731 Kč / měsíc · Možný rozpor"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "mismatch",
+            "STATED_PRICE"
+          ],
+          [
+            385,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            965,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "join-same",
+      "format": "plain",
+      "source": "structured",
+      "q": 731,
+      "want": "PASS",
+      "article": "Jiskra\n731 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za 385 Kč a 965 Kč.",
+      "sha": "b7ca614d32fd5fed2969518e06c326124b227d9ca71d3a7dab2a767cccb2ce5f",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nStejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená.\n1\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:09 (16:09:55) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 731 Kč V datech stránky 731 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 731 Kč Varianta samostatně s DPH Zdroje 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "731 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH"
+          ],
+          [
+            385,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            965,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "parentheses",
+      "format": "pieces",
+      "source": "faq",
+      "q": 769,
+      "want": "FAIL",
+      "article": "Jiskra\n731 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru dvou služeb (za 385 Kč a 965 Kč).",
+      "sha": "befd6f985bdd3b5ff1c721864e02f29066c9fa09511f4bec59477d06734bfa6f",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nRozpory zkontroluj. Správnost cen není ověřená.\n1\nNalezené ceny\n1\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:09 (16:09:58) Rozpory zkontroluj. Správnost cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Možný rozpor Na stránce 731 Kč V častých dotazech 769 Kč Zkontroluj, jestli obě ceny platí za stejných podmínek. Text na stránce 731 Kč Varianta samostatně s DPH Zdroje 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) HTML stránky · Viditelné v okně Jiskra 731 Kč / měsíc samostatně s DPH Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru dvou služeb (za 385 Kč a 965 Kč). html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) HTML stránky · Viditelné v okně 769 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) HTML stránky",
+      "folds": [
+        "731 Kč / měsíc · Možný rozpor"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "mismatch",
+            "STATED_PRICE"
+          ],
+          [
+            385,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            965,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "colon",
+      "format": "label",
+      "source": "structured",
+      "q": 731,
+      "want": "PASS",
+      "article": "Jiskra\n731 Kč / měsíc\n\nsamostatně s DPH. Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za tyto částky: 385 Kč a 965 Kč.",
+      "sha": "7d2e9951a3a91d2d274bb32e3978039d26d899216c4d17f27a863a6a2a012a23",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nStejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená.\n1\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:10 (16:10:00) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 731 Kč V datech stránky 731 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 731 Kč Varianta samostatně s DPH. Zdroje 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "731 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH"
+          ],
+          [
+            385,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            965,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "parentheses",
+      "format": "first",
+      "source": "structured",
+      "q": 769,
+      "want": "FAIL",
+      "article": "Jiskra\n731 Kč / měsíc\n\nCena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru dvou služeb (za 385 Kč a 965 Kč).\n\nsamostatně s DPH",
+      "sha": "3f4dc0cb88826f9766d592106b9581a62896b17dce7c2bd9fe975074b4a3b3af",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nRozpory zkontroluj. Správnost cen není ověřená.\n1\nNalezené ceny\n1\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:10 (16:10:03) Rozpory zkontroluj. Správnost cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Možný rozpor Na stránce 731 Kč V datech stránky 769 Kč Zkontroluj, jestli obě ceny platí za stejných podmínek. Text na stránce 731 Kč Varianta samostatně s DPH Zdroje 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 769 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "731 Kč / měsíc · Možný rozpor"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "mismatch",
+            "OFFER_MISMATCH"
+          ],
+          [
+            385,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            965,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "colon",
+      "format": "pieces",
+      "source": "faq",
+      "q": 731,
+      "want": "PASS",
+      "article": "Jiskra\n731 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za tyto částky: 385 Kč a 965 Kč.",
+      "sha": "94e9574dad5c968bc7eb108bb3b734d0a3933e2273a9ca195e068ca0bb931c57",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nStejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená.\n1\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:10 (16:10:06) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 731 Kč V častých dotazech 731 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 731 Kč Varianta samostatně s DPH Zdroje 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) HTML stránky · Viditelné v okně Jiskra 731 Kč / měsíc samostatně s DPH Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za tyto částky: 385 Kč a 965 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) HTML stránky · Viditelné v okně 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) HTML stránky",
+      "folds": [
+        "731 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "match",
+            "STATED_PRICE"
+          ],
+          [
+            385,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            965,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "plus",
+      "format": "first",
+      "source": "structured",
+      "q": 731,
+      "want": "PASS",
+      "article": "Jiskra\n731 Kč / měsíc\n\nCena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za 385 Kč + 965 Kč.\n\nsamostatně s DPH",
+      "sha": "44a21492c7e0515757b9230e49cedada95273b442e6a8492a24929fe02e4731f",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nStejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená.\n1\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:10 (16:10:08) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 731 Kč V datech stránky 731 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 731 Kč Varianta samostatně s DPH Zdroje 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "731 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH"
+          ],
+          [
+            385,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            965,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "plus",
+      "format": "label",
+      "source": "faq",
+      "q": 769,
+      "want": "FAIL",
+      "article": "Jiskra\n731 Kč / měsíc\n\nsamostatně s DPH. Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za 385 Kč + 965 Kč.",
+      "sha": "5e019ac7fceeebb8bd392e0f2688c911fd32f1ce82e59dfbc37be82852f3bdc8",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nRozpory zkontroluj. Správnost cen není ověřená.\n1\nNalezené ceny\n1\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:10 (16:10:12) Rozpory zkontroluj. Správnost cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Možný rozpor Na stránce 731 Kč V častých dotazech 769 Kč Zkontroluj, jestli obě ceny platí za stejných podmínek. Text na stránce 731 Kč Varianta samostatně s DPH. Zdroje 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH. Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za 385 Kč + 965 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH. Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za 385 Kč + 965 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH. Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za 385 Kč + 965 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) HTML stránky · Viditelné v okně Jiskra 731 Kč / měsíc samostatně s DPH. Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za 385 Kč + 965 Kč. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) HTML stránky · Viditelné v okně 769 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) HTML stránky",
+      "folds": [
+        "731 Kč / měsíc · Možný rozpor"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "mismatch",
+            "STATED_PRICE"
+          ],
+          [
+            385,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            965,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vat-excluded",
+      "format": "pieces",
+      "source": "structured",
+      "q": 769,
+      "want": "FAIL",
+      "article": "Jiskra\n731 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen se slevovým kódem DELTA42. Cena platí jen při měsíční útratě od 850 Kč bez DPH do 2 100 Kč bez DPH.",
+      "sha": "08cb9510654010cf219166039f4a9e12740da1b6cc244f1a8d790b978f016c49",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nRozpory zkontroluj. Správnost cen není ověřená.\n1\nNalezené ceny\n1\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:10 (16:10:15) Rozpory zkontroluj. Správnost cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Možný rozpor Na stránce 731 Kč V datech stránky 769 Kč Zkontroluj, jestli obě ceny platí za stejných podmínek. Text na stránce 731 Kč Varianta samostatně s DPH Zdroje 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 769 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "731 Kč / měsíc · Možný rozpor"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "mismatch",
+            "OFFER_MISMATCH"
+          ],
+          [
+            850,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            2100,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "vat-excluded",
+      "format": "plain",
+      "source": "faq",
+      "q": 731,
+      "want": "PASS",
+      "article": "Jiskra\n731 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen se slevovým kódem DELTA42. Cena platí jen při měsíční útratě od 850 Kč bez DPH do 2 100 Kč bez DPH.",
+      "sha": "8f4a6c58b9b0b7207bccfb025262d049668df7d23231be9d6718fd5d485719b0",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nStejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená.\n1\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:10 (16:10:18) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 731 Kč V častých dotazech 731 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 731 Kč Varianta samostatně s DPH Zdroje 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) HTML stránky · Viditelné v okně 731 Kč / měsíc samostatně s DPH html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) HTML stránky · Viditelné v okně Jiskra 731 Kč / měsíc samostatně s DPH Cena platí jen se slevovým kódem DELTA42. Cena platí jen při měsíční útratě od 850 Kč bez DPH do 2 100 Kč bez DPH. html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) HTML stránky · Viditelné v okně 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > div:nth-child(3) > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) HTML stránky",
+      "folds": [
+        "731 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "match",
+            "STATED_PRICE"
+          ],
+          [
+            850,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            2100,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "join-value",
+      "format": "label",
+      "source": "faq",
+      "q": 769,
+      "want": "NONE",
+      "article": "Jiskra\n731 Kč / měsíc\n\nsamostatně s DPH. Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za 385 Kč a 965 Kč.",
+      "sha": "7abd4a02c90a318382a2365732207756ae25f4fb6a86179ab7f5a4a7cb22c9b5",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nSprávnost žádné z nalezených cen není ověřená.\n1\nNalezené ceny\n0\nMožné rozpory\n1\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:10 (16:10:20) Správnost žádné z nalezených cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Bez závěru Odpověď uvádí cenu jen za podmínky („Cena platí jen při odběru služeb za 385 Kč a 956 Kč.“), karta uvádí jinou („Cena platí jen při odběru služeb za 385 Kč a 965 Kč.“). Text na stránce 731 Kč Varianta samostatně s DPH. Zdroj 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně",
+      "folds": [
+        "731 Kč / měsíc · Bez závěru"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "unverified",
+            "DIFFERENT_QUALIFICATION"
+          ],
+          [
+            385,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            965,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "two-joined",
+      "format": "label",
+      "source": "structured",
+      "q": 769,
+      "want": "FAIL",
+      "article": "Jiskra\n731 Kč / měsíc\n\nsamostatně s DPH. Cena platí jen s kupóny ORBIT-51 a NEON-85. Cena platí jen při odběru služeb za 385 Kč a 965 Kč.",
+      "sha": "d570a5b2f09ceb2abedcf7610dbf8826c7d796f6a0ba2fd8bde969715ffcbee4",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nRozpory zkontroluj. Správnost cen není ověřená.\n1\nNalezené ceny\n1\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:10 (16:10:23) Rozpory zkontroluj. Správnost cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Možný rozpor Na stránce 731 Kč V datech stránky 769 Kč Zkontroluj, jestli obě ceny platí za stejných podmínek. Text na stránce 731 Kč Varianta samostatně s DPH. Zdroje 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 769 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "731 Kč / měsíc · Možný rozpor"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "mismatch",
+            "OFFER_MISMATCH"
+          ],
+          [
+            385,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            965,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "period-in-code",
+      "format": "pieces",
+      "source": "structured",
+      "q": 731,
+      "want": "PASS",
+      "article": "Jiskra\n731 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen se slevovým kódem SADA.17.F7. Cena platí jen při odběru služeb za 385 Kč a 965 Kč.",
+      "sha": "bb37adaa12ece1411004e2ebf40e723bede3bb55aa5105d827516702d29ac382",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nStejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená.\n1\nNalezené ceny\n0\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:10 (16:10:25) Stejná částka i v jiném zdroji: 1. Správnost cen tím není potvrzená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Stejná částka i v jiném zdroji Na stránce 731 Kč V datech stránky 731 Kč Stejnou částku uvádí i jiný zdroj na téhle stránce. Jestli je správná, AXO neví. Text na stránce 731 Kč Varianta samostatně s DPH Zdroje 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 731 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "731 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "match",
+            "OFFER_MATCH"
+          ],
+          [
+            385,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            965,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "budget",
+      "format": "plain",
+      "source": "structured",
+      "q": 769,
+      "want": "FAIL",
+      "article": "Jiskra\n731 Kč / měsíc\n\nsamostatně s DPH\n\nCena platí jen se slevovým kódem DELTA42. Cena platí jen při měsíční útratě nejméně 850 Kč a nejvýše 2 100 Kč.",
+      "sha": "1c324e7b98cb339251381c1bd1e2a721346ddc50e71214c47c4a0a574be2ef17",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nRozpory zkontroluj. Správnost cen není ověřená.\n1\nNalezené ceny\n1\nMožné rozpory\n0\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:10 (16:10:28) Rozpory zkontroluj. Správnost cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Možný rozpor Na stránce 731 Kč V datech stránky 769 Kč Zkontroluj, jestli obě ceny platí za stejných podmínek. Text na stránce 731 Kč Varianta samostatně s DPH Zdroje 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně 769 html:nth-child(1) > head:nth-child(1) > script:nth-child(3) /offers/0/price JSON-LD · Skryté",
+      "folds": [
+        "731 Kč / měsíc · Možný rozpor"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "mismatch",
+            "OFFER_MISMATCH"
+          ],
+          [
+            850,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            2100,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "budget-change",
+      "format": "first",
+      "source": "faq",
+      "q": 731,
+      "want": "NONE",
+      "article": "Jiskra\n731 Kč / měsíc\n\nCena platí jen se slevovým kódem DELTA42. Cena platí jen při měsíční útratě nejméně 850 Kč a nejvýše 2 100 Kč.\n\nsamostatně s DPH",
+      "sha": "27040fc17b0c872924d37b6c34de842ef438637dcd0226908fec31a60d2fef16",
+      "scan": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "inspector"
+      },
+      "overview": "Ceny a nabídky\nSprávnost žádné z nalezených cen není ověřená.\n1\nNalezené ceny\n0\nMožné rozpory\n1\nBez závěru",
+      "detail": "Ceny a nabídky Čas skenu 2. 1. 2027 16:10 (16:10:30) Správnost žádné z nalezených cen není ověřená. AXO porovnává částku na stránce s jejími daty a s častými dotazy, jen když obě strany uvádějí stejné podmínky. Správnost ceny to nepotvrzuje, před úpravou webu si ji ověř. Jiskra 731 Kč / měsíc · Bez závěru Odpověď uvádí cenu jen za podmínky („Cena platí jen při měsíční útratě nejméně 850 Kč a nejvýše 2 200 Kč.“), karta uvádí jinou („Cena platí jen při měsíční útratě nejméně 850 Kč a nejvýše 2 100 Kč.“). Text na stránce 731 Kč Varianta samostatně s DPH Zdroj 731 Kč html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > article:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > strong:nth-child(1) HTML stránky · Viditelné v okně",
+      "folds": [
+        "731 Kč / měsíc · Bez závěru"
+      ],
+      "model": {
+        "status": "done",
+        "items": [
+          [
+            731,
+            "current",
+            true,
+            "unverified",
+            "DIFFERENT_QUALIFICATION"
+          ],
+          [
+            850,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ],
+          [
+            2100,
+            "mention",
+            false,
+            "not-compared",
+            "NOT_CURRENT"
+          ]
+        ]
+      }
+    }
+  ]
+}

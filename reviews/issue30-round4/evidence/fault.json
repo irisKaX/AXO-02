@@ -1,0 +1,326 @@
+{
+  "original": "b11af76756ca67932f07488ce64211fc7cd8528657a439ab21bf8716c6f70649",
+  "synthetic": true,
+  "rows": [
+    {
+      "inject": "clean",
+      "markers": [
+        "25",
+        "30-1",
+        "30-2",
+        "30-3",
+        "navrat"
+      ],
+      "failed": [],
+      "results": [
+        {
+          "name": "testy",
+          "code": 0,
+          "seconds": 2
+        },
+        {
+          "name": "25",
+          "code": 0,
+          "seconds": 1
+        },
+        {
+          "name": "30-1",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "30-2",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "30-3",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "navrat",
+          "code": 0,
+          "seconds": 1
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "inject": "testy",
+      "markers": [
+        "25",
+        "30-1",
+        "30-2",
+        "30-3",
+        "navrat"
+      ],
+      "failed": [
+        "testy"
+      ],
+      "results": [
+        {
+          "name": "testy",
+          "code": 1,
+          "seconds": 2
+        },
+        {
+          "name": "25",
+          "code": 0,
+          "seconds": 1
+        },
+        {
+          "name": "30-1",
+          "code": 0,
+          "seconds": 1
+        },
+        {
+          "name": "30-2",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "30-3",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "navrat",
+          "code": 0,
+          "seconds": 0
+        }
+      ],
+      "exit": 1
+    },
+    {
+      "inject": "25",
+      "markers": [
+        "25",
+        "30-1",
+        "30-2",
+        "30-3",
+        "navrat"
+      ],
+      "failed": [
+        "25"
+      ],
+      "results": [
+        {
+          "name": "testy",
+          "code": 0,
+          "seconds": 2
+        },
+        {
+          "name": "25",
+          "code": 7,
+          "seconds": 0
+        },
+        {
+          "name": "30-1",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "30-2",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "30-3",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "navrat",
+          "code": 0,
+          "seconds": 0
+        }
+      ],
+      "exit": 1
+    },
+    {
+      "inject": "30-1",
+      "markers": [
+        "25",
+        "30-1",
+        "30-2",
+        "30-3",
+        "navrat"
+      ],
+      "failed": [
+        "30-1"
+      ],
+      "results": [
+        {
+          "name": "testy",
+          "code": 0,
+          "seconds": 2
+        },
+        {
+          "name": "25",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "30-1",
+          "code": 7,
+          "seconds": 0
+        },
+        {
+          "name": "30-2",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "30-3",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "navrat",
+          "code": 0,
+          "seconds": 1
+        }
+      ],
+      "exit": 1
+    },
+    {
+      "inject": "30-2",
+      "markers": [
+        "25",
+        "30-1",
+        "30-2",
+        "30-3",
+        "navrat"
+      ],
+      "failed": [
+        "30-2"
+      ],
+      "results": [
+        {
+          "name": "testy",
+          "code": 0,
+          "seconds": 1
+        },
+        {
+          "name": "25",
+          "code": 0,
+          "seconds": 1
+        },
+        {
+          "name": "30-1",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "30-2",
+          "code": 7,
+          "seconds": 0
+        },
+        {
+          "name": "30-3",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "navrat",
+          "code": 0,
+          "seconds": 0
+        }
+      ],
+      "exit": 1
+    },
+    {
+      "inject": "30-3",
+      "markers": [
+        "25",
+        "30-1",
+        "30-2",
+        "30-3",
+        "navrat"
+      ],
+      "failed": [
+        "30-3"
+      ],
+      "results": [
+        {
+          "name": "testy",
+          "code": 0,
+          "seconds": 2
+        },
+        {
+          "name": "25",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "30-1",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "30-2",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "30-3",
+          "code": 7,
+          "seconds": 0
+        },
+        {
+          "name": "navrat",
+          "code": 0,
+          "seconds": 0
+        }
+      ],
+      "exit": 1
+    },
+    {
+      "inject": "navrat",
+      "markers": [
+        "25",
+        "30-1",
+        "30-2",
+        "30-3",
+        "navrat"
+      ],
+      "failed": [
+        "navrat"
+      ],
+      "results": [
+        {
+          "name": "testy",
+          "code": 0,
+          "seconds": 1
+        },
+        {
+          "name": "25",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "30-1",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "30-2",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "30-3",
+          "code": 0,
+          "seconds": 0
+        },
+        {
+          "name": "navrat",
+          "code": 7,
+          "seconds": 1
+        }
+      ],
+      "exit": 1
+    }
+  ]
+}
