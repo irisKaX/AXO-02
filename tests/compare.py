@@ -1,6 +1,6 @@
 """Compare two packed versions on the same local DOM. Time collection only, then check every join.
 
-python tests/compare.py [old new]   default: the previous package and the current build
+python tests/compare.py [old new]   default: the last package kept here and the current build
 """
 import json
 import shutil
@@ -56,7 +56,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("NEOVĚŘENO: Python -O")
     scripts = {}
-    for version in sys.argv[1:] or ("1.1.8", "1.1.9"):
+    for version in sys.argv[1:] or ("1.1.7", "1.1.9"):
         if not Path(f"AXO-{version}.zip").exists():
             scripts[version] = Path("extension/collect.js").read_text()
             assert f'version: "{version}"' in scripts[version]
