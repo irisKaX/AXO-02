@@ -2340,6 +2340,207 @@ body>main{height:calc(100dvh - 65 * var(--u) - max(56px,51 * var(--u)))}
 @media(max-width:570px){#cv .cmpstats{grid-template-columns:1fr 1fr}#cv .cmpstats>div:last-child{grid-column:span 2}#cv .cmptools{flex-wrap:wrap;gap:7px}#cv .cmptools>div{order:3;flex-basis:100%;justify-content:center}#cv .cmpfoot{flex-wrap:wrap}#cv .cmpfoot button{width:100%}#cv .cvcompare button{height:33px}#cv .cmphead{gap:5px}}
 #cv .cvshort{display:none}
 @media(max-width:530px){#cv .cvshort{display:inline}#cv .cvfull{display:none}}
+</style><style>
+#app #qrapp.qt2{--gap:clamp(12px,1.8vh,20px);--edge:#dedde4;--muted:#565568;--vio:#6d29d9;--blue:#0050ff;--err:#c61836;--ink:#161617;--row:40px;height:100%;margin:auto;box-sizing:border-box;display:flex;flex-direction:column;min-height:425px;color:var(--ink);font:500 14px/1.4 AxInter,Inter,sans-serif}
+#app #qrapp.qt2 *{box-sizing:border-box}
+#app #qrapp.qt2 .qheading{display:flex;align-items:center;gap:20px;margin:0 0 var(--gap);padding:0 0 var(--gap)}
+#app #qrapp.qt2 .qheading p{margin:0;border-left:1px solid var(--edge);padding:3px 0 3px 20px;font-size:14px;color:var(--muted)}
+#app #qrapp.qt2 .qcols{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(345px,1fr);gap:var(--gap);min-height:0;flex:1}
+#app #qrapp.qt2 .qcard{border:1px solid var(--edge);border-radius:16px;box-shadow:none;padding:var(--gap);min-height:0;background:#fff}
+#app #qrapp.qt2 .qleft{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#b6b3c9 transparent;overscroll-behavior:contain}
+#app #qrapp.qt2 :is(.qx-row,.qcheckhead,.qexport){display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#app #qrapp.qt2 .qcard h2{color:var(--ink);font:750 clamp(17px,1.37vw,21px)/1.2 AxInter,Inter,sans-serif;text-transform:none;letter-spacing:-.03em;margin:0}
+#app #qrapp.qt2 .qpart{margin:var(--gap) 0 0;padding:var(--gap) 0 0;border-top:1px solid var(--edge)}
+#app #qrapp.qt2 .qleft>.qpart:first-of-type,#app #qrapp.qt2 .qx-row:first-child+.qpart{padding-top:0;border:0;margin-top:10px}
+#app #qrapp.qt2 button.qx-link{font:700 13px AxInter,Inter,sans-serif;color:var(--vio);border:0;background:none;padding:3px;min-height:24px;cursor:pointer}
+#app #qrapp.qt2 button.qx-link:hover{color:#4b13bf;text-decoration:underline;text-underline-offset:3px}
+#app #qrapp.qt2 .qright{display:flex;flex-direction:column;gap:10px}
+#app #qrapp.qt2 .qarea{flex:1;min-height:0;margin:0;padding:0;border:0}
+#app #qrapp.qt2 .qpaper{min-height:0;position:relative;overflow:hidden}
+#app #qrapp.qt2 .qexport,#app #qrapp.qt2 .qactions{margin:0;padding:0;border:0}
+#app #qrapp.qt2 #qresult{margin:0;min-height:0}
+#app #qrapp.qt2 .qcard button:focus-visible,#app #qrapp.qt2 summary:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+@media(max-height:570px){#app #qrapp.qt2{--gap:11px;--row:36px}#app #qrapp.qt2 .qright{gap:7px}}
+@media(max-width:850px){#app #qrapp.qt2 .qheading p{display:none}#app #qrapp.qt2 .qcols{grid-template-columns:minmax(0,1.2fr) minmax(317px,1fr)}}
+@media(max-width:700px){#app #qrapp.qt2{height:auto}#app #qrapp.qt2 .qcols{display:flex;flex-direction:column}#app #qrapp.qt2 .qright{height:540px}#app #qrapp.qt2 .qleft{overflow:visible}}
+#app #qrapp.qt2 #qfields{display:grid;position:relative;grid-template-columns:1fr;gap:12px;margin:12px 0 0}
+#app #qrapp.qt2 #qfields[data-mode="4"]{grid-template-columns:1.04fr 1fr}
+#app #qrapp.qt2 #qfields label{display:grid;gap:6px;min-width:0;font:700 14px/1.35 AxInter,sans-serif}
+#app #qrapp.qt2 #qfields label.wide{grid-column:1/-1}
+#app #qrapp.qt2 #qfields small{font:500 12px AxInter,sans-serif;color:var(--muted)}
+#app #qrapp.qt2 #qfields :is(input,textarea){width:100%;margin:0;height:var(--row);min-height:0;padding:8px 12px;font:450 15px/1.4 AxInter,sans-serif}
+#app #qrapp.qt2 #qfields textarea{height:84px;resize:vertical;min-height:70px;max-height:206px}
+#app #qrapp.qt2 #quse{position:absolute;top:-3px;right:0}
+#app #qrapp.qt2 .qx-link:disabled{color:#777584;cursor:default;text-decoration:none}
+#app #qrapp.qt2 #qtypes{margin:0}
+#app #qrapp.qt2 .qleft .qpart{margin-top:12px;padding-top:12px}
+#app #qrapp.qt2 .qleft .qx-row:first-child+.qpart{margin-top:8px;padding:0}
+#app #qrapp.qt2 #qerror,#app #qrapp.qt2 .qx-error{color:#c61836;font-size:13px;font-weight:600;margin-top:6px}
+#app #qrapp.qt2 #qfields [aria-invalid=true]{border-color:#c61836;box-shadow:none}
+#app #qrapp.qt2 #qcapacity{display:flex;align-items:center;color:var(--muted);gap:10px;font-size:12px;margin:9px 0 0;--fill:#0050ff}
+#app #qrapp.qt2 #qcapacity[data-warn=warn]{--fill:#faa307}
+#app #qrapp.qt2 #qcapacity[data-warn=error]{--fill:#ef233c}
+#app #qrapp.qt2 #qcapacity i{height:6px;flex:1;background:linear-gradient(to right,var(--fill) var(--level),#ebeaf1 var(--level));border-radius:8px}
+#app #qrapp.qt2 #qstyles{margin-top:10px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#app #qrapp.qt2 #qstyles button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-width:0;height:clamp(64px,12vh,94px);padding:4px 1px;border-radius:12px}
+#app #qrapp.qt2 #qstyles button svg{width:clamp(30px,5.6vh,46px);height:auto;flex:none}
+#app #qrapp.qt2 #qstyles button span{font-size:clamp(11px,1.08vw,14px)}
+#app #qrapp.qt2 #qstyles button[data-risk=true]:after{content:"!";position:absolute;right:4px;top:4px;color:#161617;background:#faa307;width:16px;line-height:16px;border-radius:50%;font-weight:800}
+@media(max-width:820px){#app #qrapp.qt2 #qstyles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#app #qrapp.qt2 #qpaint{display:flex;align-items:center;gap:8px;width:auto;min-width:132px;height:38px;border:1px solid #bbb9c6;border-radius:10px;padding:4px 8px;background:white;font-size:13px;font-weight:650}
+#app #qrapp.qt2 #qpaint i{width:24px;height:24px;border-radius:6px;background:var(--q-ink);box-shadow:inset 0 0 0 1px #0001}
+#app #qrapp.qt2 #qpaint[aria-expanded=true] svg{rotate:180deg}
+#app #qrapp.qt2 #qpaint:hover{border-color:var(--vio)}
+#app #qrapp.qt2 #qpalette{display:grid;position:static;inset:auto;width:auto;height:auto;max-height:none;gap:12px;padding:12px 0 4px;margin:0;box-shadow:none;background:white;border:0}
+#app #qrapp.qt2 #qpad{height:125px}
+#app #qrapp.qt2 #qcontrast{font-size:12px;color:var(--muted);margin:5px 0}
+#app #qrapp.qt2 #qcontrast.qx-error{color:var(--err)}
+#app #qrapp.qt2 .qhex{width:auto;padding:0 10px;display:flex;align-items:center;gap:10px;height:38px}
+#app #qrapp.qt2 .qhex input{width:80px}
+#app #qrapp.qt2 .qtints{margin-top:7px}
+#app #qrapp.qt2 #qcolors{gap:10px}
+#app #qrapp.qt2 .qx-paper-tools{position:absolute;display:grid;gap:6px;right:9px;top:9px;z-index:1}
+#app #qrapp.qt2 .qx-paper-tools button{border:1px solid var(--edge);background:white;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;padding:0}
+#app #qrapp.qt2 .qx-paper-tools button:hover{color:var(--vio);border-color:var(--vio)}
+#app #qrapp.qt2 .qpaper.qx-night,#app #qrapp.qt2 #qbig.qx-night{background:radial-gradient(#434350 1px,transparent 1.15px) center/16px 16px,#212128;color:white}
+#app #qrapp.qt2 .qx-night #qmessage{color:white}
+#app #qrapp.qt2 #qpreview{width:min(90cqh,100cqw - 100px);border-radius:5px}
+#app #qrapp.qt2 #qcontent{width:100%;text-align:left;color:var(--muted);background:none;height:22px;font-size:13px;font-weight:500;justify-content:center;min-height:0;padding:0;border:none}
+#app #qrapp.qt2 #qcontent span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#app #qrapp.qt2 #qcontent svg{width:16px;flex-shrink:0;color:var(--vio)}
+#app #qrapp.qt2 #qcontent:enabled:hover{color:var(--vio)}
+#app #qrapp.qt2 #qfull{width:min(690px,92vw);max-height:94vh;inset:0;padding:18px;border:0;border-radius:16px;background:white;margin:auto;color:var(--ink)}
+#app #qrapp.qt2 #qfull::backdrop{background:#12122088}
+#app #qrapp.qt2 #qbig{display:grid;place-items:center;background:#f6f6f8;padding:12px;border-radius:12px;margin:12px 0}
+#app #qrapp.qt2 #qbig svg{display:block;width:min(55vh,100%);height:auto}
+#app #qrapp.qt2 pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:13vh;overflow:auto;margin:6px 0 0;font:14px/1.45 AxInter,sans-serif}
+#app #qrapp.qt2 #qresult{display:inline-flex;align-items:center;gap:6px;min-height:26px;line-height:1.15;padding:6px 10px;border-radius:8px;color:#444352;background:#f1f1f5;font-weight:700;font-size:13px}
+#app #qrapp.qt2 #qresult:before{display:none}
+#app #qrapp.qt2 #qresult[data-state=ok]{color:#10210b;background:#1ee308}
+#app #qrapp.qt2 #qresult[data-state=ok]:before{display:inline;content:'✓';background:none;width:auto;height:auto}
+#app #qrapp.qt2 #qresult[data-state=fail]{background:#c41732;color:white}
+#app #qrapp.qt2 #qresult[data-state=risk]{background:#faa307;color:#161617}
+#app #qrapp.qt2 #qnotice{font-size:13px;color:var(--err);line-height:1.3}
+#app #qrapp.qt2 #qfix{white-space:nowrap}
+#app #qrapp.qt2 .qcheckhead{min-height:26px}
+#app #qrapp.qt2 .qx-more{margin-top:12px;border-top:1px solid var(--edge)}
+#app #qrapp.qt2 .qx-more summary{display:flex;align-items:center;justify-content:space-between;padding:12px 3px 4px;cursor:pointer;color:var(--vio);font-weight:700;list-style:none}
+#app #qrapp.qt2 .qx-more summary:after{content:'';display:block;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;transition:rotate .18s;margin-right:5px}
+#app #qrapp.qt2 .qx-more[open] summary:after{rotate:225deg}
+#app #qrapp.qt2 .qx-adv{margin-top:12px;flex-wrap:wrap}
+#app #qrapp.qt2 #qeyes{width:auto;display:inline-flex}
+#app #qrapp.qt2 #qeyes button{min-width:40px;padding-inline:10px;height:32px}
+#app #qrapp.qt2 #qeyes button svg{display:block;width:19px;height:19px}
+#app #qrapp.qt2 #qbadge{width:32px;height:32px;object-fit:contain}
+#app #qrapp.qt2 #qremove{color:var(--err)}
+#app #qrapp.qt2 #qdrop{padding:10px;border:1px dashed #aaa8b5;border-radius:12px}
+#app #qrapp.qt2 #qdrop.over{border-color:var(--vio);box-shadow:0 0 0 2px var(--vio)}
+#app #qrapp.qt2 #qbg{width:auto;display:inline-flex}
+#app #qrapp.qt2 :is(#qeyes,#qbg) button{padding-inline:13px;font-size:13px}
+#app #qrapp.qt2 .qx-alpha:not(.qx-night){background:repeating-conic-gradient(#ededf1 0% 25%,#fff 0% 50%) 0 0/18px 18px}
+#app #qrapp.qt2 .qx-alpha #qpreview{box-shadow:none}
+#app #qrapp.qt2 #qnotice{flex-wrap:wrap;gap:4px}
+#app #qrapp.qt2 .qexport{gap:8px;display:flex}
+#app #qrapp.qt2 #qformat{display:inline-flex;width:auto;flex-shrink:0}
+#app #qrapp.qt2 #qformat button{height:30px;font-size:13px;padding:0 clamp(9px,1vw,18px)}
+#app #qrapp.qt2 .qx-name{display:flex;align-items:center;gap:0;min-width:0;flex:1;padding:0 10px;height:40px;border:1px solid #c6c5cc;border-radius:11px;color:var(--muted)}
+#app #qrapp.qt2 .qx-name input{flex:1;min-width:0;width:100%;height:34px;border:none;outline:0;box-shadow:none;background:none;color:var(--ink);font:500 14px AxInter,sans-serif;padding:0;text-overflow:ellipsis}
+#app #qrapp.qt2 .qx-name:focus-within{border-color:var(--vio);box-shadow:0 0 0 2px #6d29d926}
+#app #qrapp.qt2 #qdim{position:relative}
+#app #qrapp.qt2 #qsize{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:96px;font-size:13px;color:var(--ink);background:white;height:40px;border:1px solid #c6c5cc;padding-inline:10px;border-radius:11px;white-space:nowrap}
+#app #qrapp.qt2 #qsize svg{width:16px}
+#app #qrapp.qt2 #qsizes{position:absolute;bottom:calc(100% + 6px);right:0;width:202px;padding:12px;border:1px solid var(--edge);background:white;border-radius:14px;box-shadow:0 6px 24px #14102124;display:grid;gap:3px;color:var(--ink);z-index:6}
+#app #qrapp.qt2 #qsizes label{display:grid;gap:5px;margin-top:8px}
+#app #qrapp.qt2 #qsizes input{border:1px solid #bcb9c9;border-radius:10px;width:100%;padding:7px;font:inherit}
+#app #qrapp.qt2 #qsizes button[data-px]{text-align:left;background:white;border:none;justify-content:flex-start;border-radius:8px;padding:6px 8px;min-height:28px;height:30px}
+#app #qrapp.qt2 #qsizes button[aria-pressed=true]{color:white;background:var(--blue)}
+#app #qrapp.qt2 #qsizes button[data-px]:hover{color:white;background:var(--vio)}
+#app #qrapp.qt2 #qpxerror{color:var(--err)}
+#app #qrapp.qt2 .qactions{display:flex;align-items:center;gap:8px}
+#app #qrapp.qt2 .qactions :is(#qcopy,#qeditor){width:40px;height:40px}
+#app #qrapp.qt2 #qsave{height:42px;padding:0;filter:none;border-radius:11px}
+#app #qrapp.qt2 #qsave .cv-dl-icon svg{display:block;color:white}
+#app #qrapp.qt2 #qsave:enabled:hover{background:#4b13bf}
+#app #qrapp.qt2 #qutm{margin-top:7px;border-top:0}
+#app #qrapp.qt2 #qutm summary{justify-content:flex-start;gap:12px;padding:3px 1px;font-size:13px}
+#app #qrapp.qt2 #qutm summary:after{width:6px;height:6px}
+#app #qrapp.qt2 #qutmcount{font-weight:700}
+#app #qrapp.qt2 .qx-campaign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+#app #qrapp.qt2 .qx-campaign label{display:grid;gap:5px;font-weight:650;font-size:13px}
+#app #qrapp.qt2 .qx-campaign input{width:100%;height:38px;min-width:0;border:1px solid #bcb9c9;border-radius:10px;font:14px AxInter,sans-serif;padding:0 10px}
+#app #qrapp.qt2 .qx-campaign input:focus{border-color:var(--vio);outline:2px solid #6d29d926}
+#app #qrapp.qt2 .qheading{margin-bottom:var(--gap)!important;padding-bottom:var(--gap)!important}
+#app #qrapp.qt2 .qcols{margin:0!important;padding:0!important}
+#app #qrapp.qt2 .qcard #qtoast{position:absolute;inset:auto 50% 108px auto;transform:translateX(50%);white-space:nowrap;max-width:95%;padding:11px 15px;border-radius:12px;background:#161617;color:#fff;z-index:5;pointer-events:none;box-shadow:0 6px 16px #19151e1a;font:650 13px/1.35 AxInter,sans-serif}
+#app #qrapp.qt2 .qcard button{transition:background .16s,color .16s,border-color .16s,box-shadow .16s,scale .1s}
+#app #qrapp.qt2 .qcard button:enabled:active{scale:.98}
+#app #qrapp.qt2 .qcard button:disabled{cursor:default}
+#app #qrapp.qt2 #qstyles button:hover{border-color:var(--blue)}
+#app #qrapp.qt2 #qmore summary{padding-bottom:2px}
+#app #qrapp.qt2 #qresult[data-state=pending]{background:#f1f1f4}
+#app #qrapp.qt2 #qcontent{font-variant-numeric:tabular-nums}
+#app #qrapp.qt2 #qname:focus{outline:none!important;box-shadow:none!important;border:none!important}
+#app #qrapp.qt2 #qcapacity i{transition:background .16s}
+#app #qrapp.qt2 #qcontrast{margin-bottom:0}
+@media(min-height:520px) and (max-height:665px){
+ #app #qrapp.qt2 .qleft .qpart{margin-top:9px;padding-top:9px}
+ #app #qrapp.qt2 #qstyles{margin-top:7px}
+ #app #qrapp.qt2 #qstyles button{height:64px}
+ #app #qrapp.qt2 #qfields{margin-top:8px}
+ #app #qrapp.qt2 .qtints{margin-top:4px}
+ #app #qrapp.qt2 .qx-more{margin-top:9px}
+ #app #qrapp.qt2 #qmore summary{padding-top:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #app #qrapp.qt2 :is(.qx-campaign,#qpalette,#qmore[open]>.qx-adv,#qerror,#qtoast,#qnotice,#qsizes,#qfull[open],#qresult[data-state=ok]){animation:qx-appear .18s ease-out}
+ #app #qrapp.qt2 #qstyles button svg{transition:transform .19s}
+ #app #qrapp.qt2 #qstyles button:hover svg{transform:translateY(-1px) scale(1.05)}
+ #app #qrapp.qt2 #qpreview svg{animation:qx-focus .15s ease-out}
+}
+@keyframes qx-appear{from{opacity:0;translate:0 3px}}
+@keyframes qx-focus{from{opacity:.82}}
+@media(prefers-reduced-motion:reduce){#app #qrapp.qt2 *,#app #qrapp.qt2 *:before,#app #qrapp.qt2 *:after{animation:none!important;transition:none!important}}
+@media(max-height:570px){
+ #app #qrapp.qt2 .qheading{margin-bottom:8px!important;padding-bottom:8px!important}
+ #app #qrapp.qt2 .qleft .qpart{margin-top:7px;padding-top:7px}
+ #app #qrapp.qt2 #qstyles{margin-top:6px}
+ #app #qrapp.qt2 #qstyles button{gap:4px;height:58px}
+ #app #qrapp.qt2 #qstyles button svg{width:26px}
+ #app #qrapp.qt2 #qfields{margin-top:6px}
+ #app #qrapp.qt2 #qfields label{gap:3px}
+ #app #qrapp.qt2 #qmore{margin-top:6px}
+ #app #qrapp.qt2 #qmore summary{padding-top:6px}
+ #app #qrapp.qt2 .qtints{margin-top:3px}
+ #app #qrapp.qt2 #qcontrast{margin-top:2px}
+ #app #qrapp.qt2 #qpaint{height:34px}
+ #app #qrapp.qt2 #qutm{margin-top:3px}
+ #app #qrapp.qt2 #qtypes{height:40px}
+}
+@media(max-height:520px){
+ #app #qrapp.qt2 .qheading{display:none}
+ #app #qrapp.qt2{padding-block:10px!important}
+ #app #qrapp.qt2 .qleft{padding-top:10px}
+ #app #qrapp.qt2 .qleft .qx-row:first-child+.qpart{margin-top:5px}
+}
+@media(max-height:520px) and (min-height:465px){
+ #app #qrapp.qt2 .qheading{display:flex;margin-bottom:8px!important;padding-bottom:7px!important}
+ #app #qrapp.qt2 .qheading h1{font-size:28px}
+ #app #qrapp.qt2 .qheading p{font-size:13px}
+}
+#app #qrapp.qt2 #qpreview{background:none}
+#app #qrapp.qt2 .qleft #qfields textarea{scrollbar-width:thin}
+#app #qrapp.qt2 .qleft #qeyes button:first-child{min-width:94px}
+#app #qrapp.qt2 #qmore .qx-adv{gap:10px}
+#app #qrapp.qt2 .qcard #qtoast{white-space:normal;width:max-content;text-align:center}
+#app #qrapp.qt2 .qcard #qsize:hover{border-color:var(--vio)}
+#app #qrapp.qt2 #qpalette .qhex input{border:none;outline:none}
+#app #qrapp.qt2 #qpalette .qhex:focus-within{box-shadow:0 0 0 2px var(--vio)}
+#app #qrapp.qt2 #qerror:empty{display:none}
+#app #qrapp.qt2 #qcontrast span{line-height:1.35}
+#app #qrapp.qt2 #qsize[aria-expanded=true] svg{transform:rotate(180deg)}
+#app #qrapp.qt2 #qstyles button[data-risk=true]:not([aria-pressed=true]){border-color:#faa307}
+#app #qrapp.qt2 #qreset:focus-visible{outline-offset:0}
+
 </style><style>#qrapp{width:90%;max-width:1400px;margin:auto;padding:clamp(20px,4vh,52px) 0;color:#24242b;--ac:#6639dd;font:15px Arial,sans-serif}
 #qrapp [hidden]{display:none!important}
 #qrapp .qheading{margin-bottom:clamp(18px,3vh,32px);border-bottom:1px solid #e3e3e7;padding-bottom:18px}
@@ -5052,21 +5253,21 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 /* From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/afraid-yak-30
    MIT License, Copyright (c) satyamchaudharydev (satyam) */
 /* AXO 13 a 55 • vlastní animace obsahu, společný tooltip AXO */
-#app :is(#cv,.pi8,.pi9,.pi10) button.cv-download:enabled{
+#app :is(#cv,.pi8,.pi9,.pi10,#qrapp) button.cv-download:enabled{
  position:relative;overflow:hidden;text-align:center;border-radius:11px;
  background:#6d29d9;color:#fff;border:0;box-shadow:none;
  font-weight:650;font-family:AxInter,Inter,Arial,sans-serif;
  transition:background-color .15s,box-shadow .15s,scale 90ms
 }
-#app :is(#cv,.pi8,.pi9,.pi10) button.cv-download:enabled:hover{background:#4b13bf}
-#app :is(#cv,.pi8,.pi9,.pi10) button.cv-download:enabled:active{scale:.98}
-#app :is(#cv,.pi8,.pi9,.pi10) button.cv-download:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:0 0 0 2px #6d29d9}
-:is(#cv,.pi8,.pi9,.pi10) .cv-dl-frame{position:relative;display:grid;align-items:center;width:100%;height:100%;overflow:hidden;color:inherit}
-:is(#cv,.pi8,.pi9,.pi10) .cv-dl-label,:is(#cv,.pi8,.pi9,.pi10) .cv-dl-icon{display:flex;align-items:center;justify-content:center;top:0;width:100%;height:100%;position:relative;transition:transform .26s var(--ax-ease);white-space:nowrap}
-:is(#cv,.pi8,.pi9,.pi10) .cv-dl-icon{transform:translateY(100%);position:absolute;left:0}
-:is(#cv,.pi8,.pi9,.pi10) .cv-dl-icon svg{width:20px;height:20px;stroke-width:1.8}
-:is(#cv,.pi8,.pi9,.pi10) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-label{transform:translateY(-100%)}
-:is(#cv,.pi8,.pi9,.pi10) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-icon{transform:translateY(0)}
+#app :is(#cv,.pi8,.pi9,.pi10,#qrapp) button.cv-download:enabled:hover{background:#4b13bf}
+#app :is(#cv,.pi8,.pi9,.pi10,#qrapp) button.cv-download:enabled:active{scale:.98}
+#app :is(#cv,.pi8,.pi9,.pi10,#qrapp) button.cv-download:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:0 0 0 2px #6d29d9}
+:is(#cv,.pi8,.pi9,.pi10,#qrapp) .cv-dl-frame{position:relative;display:grid;align-items:center;width:100%;height:100%;overflow:hidden;color:inherit}
+:is(#cv,.pi8,.pi9,.pi10,#qrapp) .cv-dl-label,:is(#cv,.pi8,.pi9,.pi10,#qrapp) .cv-dl-icon{display:flex;align-items:center;justify-content:center;top:0;width:100%;height:100%;position:relative;transition:transform .26s var(--ax-ease);white-space:nowrap}
+:is(#cv,.pi8,.pi9,.pi10,#qrapp) .cv-dl-icon{transform:translateY(100%);position:absolute;left:0}
+:is(#cv,.pi8,.pi9,.pi10,#qrapp) .cv-dl-icon svg{width:20px;height:20px;stroke-width:1.8}
+:is(#cv,.pi8,.pi9,.pi10,#qrapp) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-label{transform:translateY(-100%)}
+:is(#cv,.pi8,.pi9,.pi10,#qrapp) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-icon{transform:translateY(0)}
 #cv #cmpsave.cv-download{height:40px;padding-inline:16px}
 /* QT1.1 • příjem obrázků a výchozí nastavení */
 #app #cv #cvleft{border:none;background:none;box-shadow:none;padding:0}
@@ -22757,79 +22958,156 @@ const specs=[
  [['E-mailová adresa','jmeno@domena.cz','email'],['Předmět','Nepovinné','text'],['Zpráva','Text e-mailu (nepovinné)','area']]
 ];
 const drafts=[[axoDashboard.currentAddress()],[''],[''],['',''],['','','']];
+let sidePx=1200,editedName=false,readyBlob=null,transparent=false,eye=0,logo='',logoVersion=0,correction='';
 let mode=0,style=0,color=colors[0],format='PNG',svg='',matrix,prev='',timer;
 const copyIcon=icon('<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/>');
+const positions=[
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
 function draw(a,t,ink,pad=4){
- const n=a.length,s=n+2*pad,at=(x,y)=>a[y]?.[x];
+ const n=a.length,s=n+2*pad,centers=positions[(n-21)/4]||[];
+ const fixed=(x,y)=>n>10&&(x===6||y===6||centers.some(c=>Math.abs(x-c)<=2)&&centers.some(c=>Math.abs(y-c)<=2));
+ const at=(x,y)=>a[y]?.[x]&&!fixed(x,y);
  let body='',d='';
  const rect=(x,y,w,h,r)=>\`<rect x="\${x}" y="\${y}" width="\${w}" height="\${h}" rx="\${r}"/>\`;
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
- if(!at(x,y))continue;
+ if(!a[y][x])continue;
  if(n>10&&((x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7)))continue;
- if(n>10&&(t===2||t===5)&&(x===6||y===6||(n>=25&&Math.abs(n-7-x)<=2&&Math.abs(n-7-y)<=2))){body+=rect(x,y,1,1,0);continue}
+ if(fixed(x,y)){body+=rect(x,y,1,1,0);continue}
  if(t===0)d+='M'+x+' '+y+'h1v1h-1z';
  if(t===1)body+=rect(x+.02,y+.02,.96,.96,.28);
  if(t===2)body+=\`<circle cx="\${x+.5}" cy="\${y+.5}" r=".5"/>\`;
- if(t===3&&!at(x,y-1)){let h=1;while(at(x,y+h))h++;body+=rect(x+.063,y+.03,.874,h-.06,.43)}
- if(t===4&&!at(x-1,y)){let w=1;while(at(x+w,y))w++;body+=rect(x+.03,y+.063,w-.06,.874,.43)}
+ if(t===3&&!at(x,y-1)){let h=1;while(at(x,y+h))h++;body+=rect(x+.035,y+.02,.93,h-.04,.4)}
+ if(t===4&&!at(x-1,y)){let w=1;while(at(x+w,y))w++;body+=rect(x+.02,y+.035,w-.04,.93,.4)}
  if(t===5)d+='M'+(x+.5)+' '+y+'h.13l.37 .37v.26l-.37 .37h-.26l-.37-.37v-.26l.37-.37z'
  }
  if(d)body+='<path d="'+d+'"/>';
  if(n>10)for(const [x,y] of [[0,0],[n-7,0],[0,n-7]]){
- const r=[0,1.6,2.4,1,1,.65][t];
- body+=rect(x,y,7,7,r)+'<g fill="white">'+rect(x+1,y+1,5,5,Math.max(0,r-.65))+'</g>'+rect(x+2,y+2,3,3,r*.6)
+ const r=eye?[0,0,1.55,3.5][eye]:[0,1.6,2.4,1,1,.65][t];
+ if(transparent){body+=\`<rect x="\${x+.5}" y="\${y+.5}" width="6" height="6" rx="\${Math.max(0,r-.5)}" stroke="\${ink}" stroke-width="1" fill="none"/>\`+rect(x+2,y+2,3,3,Math.min(1.5,r*.6));continue}
+ body+=rect(x,y,7,7,r)+'<g fill="white">'+rect(x+1,y+1,5,5,Math.max(0,r-(r>2.5?1:.65)))+'</g>'+rect(x+2,y+2,3,3,Math.min(1.5,r*.6))
  }
  return \`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 \${s} \${s}" \${!t?'shape-rendering="crispEdges"':''}><rect width="100%" height="100%" fill="white"/><g transform="translate(\${pad} \${pad})" fill="\${ink}">\${body}</g></svg>\`
 }
 const sample=['1101011','1101100','0010111','1011001','1110100','0100111','1011101'].map(row=>[...row].map(Number));
 const tabs=(id,arr)=>\`<div class="qseg" id="\${id}" role="group" aria-label="\${id==='qtypes'?'Typ obsahu':'Formát souboru'}">\${arr.map((t,i)=>\`<button aria-pressed="\${!i}">\${id==='qtypes'?icon(symbols[i]):''}\${t}</button>\`).join('')}</div>\`;
-app.innerHTML=\`<div id="qrapp"><div class="qheading"><h1>Generátor QR kódů</h1><p>QR kódy pro webové adresy, text, telefonní čísla, SMS a e-maily.</p></div>
-<div class="qcols"><section class="qcard"><h2>Nastavení QR kódu</h2><p>Obsah, styl a barva výsledného kódu.</p>
-<div class="qpart">\${tabs('qtypes',modes)}<div id="qfields"></div></div>
-<div class="qpart"><b>Styl QR kódu</b><div id="qstyles" role="group" aria-label="Styl QR kódu">\${styles.map((name,i)=>\`<button aria-pressed="\${i===0}">\${draw(sample,i,'currentColor',0).replace('<rect width="100%" height="100%" fill="white"/>','')}<span>\${name}</span></button>\`).join('')}</div></div>
-<div class="qpart"><b>Barva QR kódu</b><div class="qtints"><div id="qcolors">\${colors.map((c,i)=>\`<button style="--ink:\${c}" aria-label="\${c}" aria-pressed="\${i===0}">\${icon('<path d="m5 12 4 4L19 6"/>')}</button>\`).join('')}</div><div class="qhex"><button type="button" id="qpaint" aria-label="Vybrat vlastní barvu" title="Vybrat vlastní barvu" popovertarget="qpalette" aria-expanded="false"></button>
-<div id="qpalette" popover role="group" aria-label="Vlastní barva QR kódu">
-<div class="qline"><strong>Vlastní barva</strong><output id="qcode"></output></div>
-<div id="qpad" tabindex="0" role="slider" aria-label="Sytost vodorovně, jas svisle" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+app.innerHTML=\`<div id="qrapp" class="qt2"><div class="qheading"><h1>Generátor QR kódů</h1><p>Vytváření a přizpůsobení QR kódů pro web i tisk.</p></div>
+<div class="qcols"><section class="qcard qleft" aria-label="Nastavení QR kódu"><div class="qx-row"><h2>Obsah</h2><button class="qx-link" id="qclear">Vymazat</button></div>
+<div class="qpart">\${tabs('qtypes',modes)}<div id="qfields"></div><div id="qerror" role="status" hidden></div><div id="qcapacity" hidden><span>Kapacita</span><i></i><output></output></div></div>
+<details id="qutm" class="qx-more"><summary><span>Parametry kampaně <b id="qutmcount">UTM</b></span></summary>
+<div class="qx-campaign">\${[['source','Zdroj','letak'],['medium','Médium','qr'],['campaign','Název kampaně','oneplay'],['content','Varianta','banner-1'],['term','Klíčové slovo','sport'],['id','ID kampaně','123']].map(([key,title,ph])=>\`<label>\${title}<input data-utm="utm_\${key}" aria-label="\${title} (utm_\${key})" placeholder="\${ph}" autocomplete="off"></label>\`).join('')}</div>
+<div class="qx-row"><button id="qucopy" class="qx-link">Kopírovat výslednou URL</button><button id="quclear" class="qx-link">Odebrat UTM</button></div></details>
+<div class="qpart"><div class="qx-row"><h2>Vzhled</h2><button id="qreset" class="qx-link">Obnovit vzhled</button></div><div id="qstyles" role="group" aria-label="Styl QR kódu">\${styles.map((name,i)=>\`<button aria-pressed="\${i===0}">\${draw(sample,i,'var(--q-ink)',0).replace('<rect width="100%" height="100%" fill="white"/>','')}<span>\${name}</span></button>\`).join('')}</div></div>
+<div class="qpart"><b>Barva QR kódu</b><div class="qtints"><div id="qcolors">\${colors.map((c,i)=>\`<button style="--ink:\${c}" aria-label="\${c}" aria-pressed="\${i===0}">\${icon('<path d="m5 12 4 4L19 6"/>')}</button>\`).join('')}</div><button type="button" id="qpaint" aria-label="Vlastní barva QR kódu" aria-controls="qpalette" aria-expanded="false"><i></i><output id="qcode"></output>\${icon('<path d="m6 9 6 6 6-6"/>')}</button></div>
+<div class="qx-row" id="qcontrast"><span role="status"></span><button class="qx-link" id="qdarker" hidden></button></div>
+<div id="qpalette" hidden role="group" aria-label="Vlastní barva QR kódu">
+<div id="qpad"<div id="qpad" tabindex="0" role="slider" aria-label="Sytost vodorovně, jas svisle" aria-valuemin="0" aria-valuemax="100"><i></i></div>
 <input type="range" min="0" max="360" id="qhue" aria-label="Odstín">
-<div class="qline"><span>Odstín</span><button id="qfinish" type="button">Hotovo</button></div>
-</div><input type="text" maxlength="7" aria-label="Kód barvy HEX" value="#000000" spellcheck="false"></div></div></div>
-</section>
-<section class="qcard qright"><div class="qcheckhead"><h2>Náhled QR kódu</h2><button id="qverify" title="Ověřit čitelnost" aria-label="Ověřit čitelnost">\${icon('<path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M7 12l3.5 3.5L17 9"/>')}<span>Ověřit čitelnost</span></button></div><p id="qresult" role="status"></p>
-<div class="qpart qarea"><div class="qpaper"><div id="qpreview" role="img" aria-label="Vygenerovaný QR kód"></div><div id="qmessage" role="status"></div></div></div>
-<div class="qexport">\${tabs('qformat',['PNG','SVG'])}<span id="qsize">1 200 × 1 200 px</span></div>
-<div class="qactions"><button id="qsave">\${icon('<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>')} Stáhnout PNG</button><button id="qcopy" title="Kopírovat obrázek PNG" aria-label="Kopírovat obrázek PNG">\${copyIcon}</button></div><div id="qtoast" role="status" hidden></div></section></div></div>\`;
+<div class="qx-row"><label class="qhex">HEX <input type="text" maxlength="7" aria-label="Kód barvy HEX" spellcheck="false"></label><button id="qhexcopy" class="qx-link">Kopírovat HEX</button><button id="qfinish" class="qx-link">Hotovo</button></div></div></div>
+<details id="qmore" class="qx-more"><summary>Další nastavení vzhledu</summary>
+<div class="qx-row qx-adv"><b>Rohy kódu</b><div class="qseg" id="qeyes" role="group" aria-label="Rohy kódu"><button aria-pressed="true">Podle stylu</button>\${['Hranaté','Zaoblené','Kulaté'].map((title,i)=>\`<button title="\${title}" aria-label="\${title}" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="\${[0,5,9][i]}" stroke="currentColor" stroke-width="2" fill="none"/><rect x="8" y="8" width="8" height="8" rx="\${[0,2,4][i]}" fill="currentColor"/></svg></button>\`).join('')}</div></div>
+<div class="qx-row qx-adv"><b>Pozadí kódu</b><div class="qseg" id="qbg" role="group" aria-label="Pozadí kódu"><button aria-pressed="true">Bílé</button><button aria-pressed="false">Průhledné</button></div></div>
+<div id="qdrop" class="qx-row qx-adv"><b>Logo uprostřed</b><div class="qx-row"><img id="qbadge" alt="" hidden><input type="file" id="qupload" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden><button class="qx-link" id="qpick">Nahrát logo</button><button class="qx-link" id="qremove" hidden>Odebrat</button></div></div><div class="qx-error" role="alert" id="qlogofail" hidden></div></details></section>
+<section class="qcard qright"><div class="qcheckhead"><h2>Náhled</h2><span id="qresult" role="status"></span></div>
+<div class="qx-row" role="status" id="qnotice" hidden><span></span><button class="qx-link" id="qfix">Použít klasický</button></div>
+<div class="qpart qarea"><div class="qpaper"><div class="qx-paper-tools"><button id="qdark" aria-label="Tmavý podklad náhledu" aria-pressed="false" title="Tmavý podklad náhledu">\${icon('<path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/>')}</button><button id="qzoom" aria-label="Zvětšit náhled" title="Zvětšit náhled">\${icon('<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>')}</button></div><div id="qpreview" role="img" aria-label="Vygenerovaný QR kód"></div><div id="qmessage" role="status"></div></div></div>
+<button id="qcontent" class="qx-row" title="Zobrazit obsah kódu"><span></span>\${icon('<path d="m9 6 6 6-6 6"/>')}</button>
+<dialog id="qfull" aria-labelledby="qft"><div class="qx-row"><h2 id="qft">Náhled QR kódu</h2><button class="qx-link" id="qclose">Zavřít</button></div><div id="qbig"></div><strong>Obsah po načtení</strong><pre></pre></dialog>
+<div class="qexport">\${tabs('qformat',['PNG','SVG'])}<label class="qx-name"><input id="qname" aria-label="Název souboru bez přípony" maxlength="96" spellcheck="false"><span id="qext">.png</span></label>
+<div id="qdim"><button id="qsize" aria-expanded="false" aria-label="Rozměr PNG" aria-controls="qsizes"><span>1 200 px</span>\${icon('<path d="m6 9 6 6 6-6"/>')}</button>
+<div id="qsizes" hidden><b>Rozměr PNG</b>\${[512,1024,1200,2048].map(n=>\`<button data-px="\${n}" aria-pressed="\${n===1200}">\${n} × \${n} px</button>\`).join('')}<label>Vlastní rozměr<input id="qpx" inputmode="numeric" placeholder="256–4096 px" maxlength="4"></label><small id="qpxerror" role="status"></small><button class="qx-link" id="qapply">Použít</button></div></div></div>
+<div class="qactions"><button id="qsave" class="cv-download"><span class="cv-dl-frame"><span class="cv-dl-label">Stáhnout PNG</span><span class="cv-dl-icon" aria-hidden="true">\${icon('<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>')}</span></span></button><button id="qcopy" data-ax="icon" data-ax-tip="Kopírovat obrázek PNG" aria-label="Kopírovat obrázek PNG">\${copyIcon}</button><button id="qeditor" data-ax="icon" data-ax-tip="Otevřít v editoru jako PNG" aria-label="Otevřít v editoru jako PNG">\${icon('<path d="m15 5 4 4M4 16 17 3a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1Z"/>')}</button></div><div id="qtoast" role="status" hidden></div></section></div></div>\`;
 app.scrollTop=0;
 const root=app.querySelector('#qrapp'),q=id=>root.querySelector('#q'+id);
-root.insertAdjacentHTML('beforeend','<dialog id="qedit" aria-labelledby="qtitle"><h2 id="qtitle"></h2><textarea aria-labelledby="qtitle" autofocus></textarea><div><button>Zrušit</button><button>Hotovo</button></div></dialog>');
-const edit=q('edit'),box=edit.querySelector('textarea');
 root.addEventListener('axo:page',({detail})=>{
- if(drafts[0][0]!==detail.previous)return
+ if(drafts[0][0]!==detail.previous){if(!mode)update();return}
  drafts[0][0]=detail.url
  if(mode===0){
   q('fields').querySelector('input').value=detail.url
   update()
  }
 });
-edit.querySelector('button').onclick=()=>edit.close();
-edit.querySelector('button:last-child').onclick=()=>{const f=q('fields').querySelector('textarea');f.value=box.value;f.oninput();edit.close()};
+const utm=[...root.querySelectorAll('[data-utm]')];
+function syncTags(){
+ const link=drafts[0][0].split('#')[0],tags=new URLSearchParams(link.slice(link.indexOf('?')<0?link.length:link.indexOf('?')+1));
+ let count=0;
+ for(const el of utm){if(document.activeElement!==el)el.value=tags.get(el.dataset.utm)||'';if(tags.has(el.dataset.utm))count++}
+ q('utmcount').textContent=count?'UTM ('+count+')':'UTM';
+ q('uclear').disabled=!count
+}
+function editTag(el){
+ const raw=drafts[0][0].trim();
+ if(!raw){q('fields').querySelector('input').focus();return}
+ const [before,...hash]=raw.split('#'),[path,...query]=before.split('?');
+ const keys=el?[el.dataset.utm]:utm.map(item=>item.dataset.utm);
+ const parts=query.join('?').split('&').filter(pair=>pair&&!keys.includes(new URLSearchParams(pair).keys().next().value));
+ if(el&&el.value.trim())parts.push(new URLSearchParams([[el.dataset.utm,el.value.trim()]]).toString());
+ drafts[0][0]=path+(parts.length?'?'+parts.join('&'):'')+(hash.length?'#'+hash.join('#'):'');
+ q('fields').querySelector('input').value=drafts[0][0];update()
+}
+utm.forEach(el=>{el.oninput=()=>editTag(el);el.onblur=()=>el.value=el.value.trim()});
+q('uclear').onclick=()=>editTag(null);
+q('ucopy').onclick=async()=>{try{await navigator.clipboard.writeText(data());note('Adresa zkopírována.')}catch{note('Adresu se nepodařilo zkopírovat.')}};
 function fields(){
- q('fields').innerHTML=specs[mode].map(([label,ph,type],i)=>\`<label>\${label}\${type==='area'?\`<textarea rows="\${mode===1?3:2}" placeholder="\${ph}"></textarea>\`:\`<input type="\${type}" placeholder="\${ph}" autocomplete="off">\`}</label>\`).join('');
- q('fields').querySelectorAll('input,textarea').forEach((el,i)=>{el.value=drafts[mode][i];el.oninput=()=>{drafts[mode][i]=el.value;update()}})
- const area=q('fields').querySelector('textarea');
- if(area){
- const button=document.createElement('button');button.id='qexpand';button.title='Rozbalit text';button.setAttribute('aria-label',button.title);
- button.innerHTML=icon('<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/>');
- button.onclick=()=>{q('title').textContent=mode===1?'Text':mode===3?'Text SMS':'Text e-mailu';box.value=area.value;edit.showModal();box.setSelectionRange(area.selectionStart,area.selectionEnd)};
- q('fields').append(button)
+ q('utm').hidden=mode!==0;
+ const box=q('fields');
+ box.dataset.mode=mode;
+ box.innerHTML=specs[mode].map(([label,ph,type],i)=>\`<label class="\${type==='area'?'wide':''}"><span>\${label}\${i?' <small>(nepovinné)</small>':''}</span>\${type==='area'?\`<textarea rows="3" placeholder="\${mode===1?'Napiš text…':'Napiš zprávu…'}"></textarea>\`:\`<input type="\${type}" placeholder="\${i?'Zadej předmět':ph}" autocomplete="off">\`}</label>\`).join('');
+ box.querySelectorAll('input,textarea').forEach((el,i)=>{
+  el.value=drafts[mode][i];
+  el.oninput=()=>{drafts[mode][i]=el.value;update()}
+ });
+ if(!mode){
+  const btn=document.createElement('button');btn.textContent='Použít aktuální URL';btn.className='qx-link';btn.id='quse';
+  btn.onclick=()=>{const el=box.querySelector('input');el.value=axoDashboard.currentAddress();el.oninput();el.focus()};
+  box.append(btn)
  }
 }
 function data(){
  const [a,b,c]=drafts[mode],v=a.trim(),enc=encodeURIComponent;
- if(!v)throw Error('Pro náhled vyplň první pole.');
+ if(!v)throw Error(['Zadej webovou adresu.','Napiš text.','Zadej telefonní číslo.','Zadej číslo příjemce.','Zadej e-mail příjemce.'][mode]);
  if(mode===0){
  const link=/^https?:\\/\\//i.test(v)?v:'https://'+v;
- try{const u=new URL(link);if(!u.hostname||/\\s/.test(link)||(!/^https?:/i.test(v)&&/^[^/]+:\\/\\//.test(v))||u.username||u.password||(!u.hostname.includes('.')&&u.hostname!=='localhost'&&!u.hostname.includes(':')))throw 0}catch{throw Error('Zadej platnou webovou adresu.')}
+ try{const u=new URL(link);if(!u.hostname||u.hostname.includes('..')||u.hostname.startsWith('.')||/\\s/.test(link)||(!/^https?:/i.test(v)&&/^[^/]+:\\/\\//.test(v))||u.username||u.password||(!u.hostname.includes('.')&&u.hostname!=='localhost'&&!u.hostname.includes(':')))throw 0}catch{throw Error('Zadej platnou webovou adresu.')}
  return link
  }
  if(mode===1)return a;
@@ -22839,59 +23117,157 @@ function data(){
  const params=[b?'subject='+enc(b):'',c?'body='+enc(c.replace(/\\n/g,'\\r\\n')):''].filter(Boolean);
  return 'mailto:'+v+(params.length?'?'+params.join('&'):'')
 }
-const verify=q('verify'),result=q('result');
-let revision=0;
-function resetRead(){
- revision++;
- verify.disabled=!svg;
- result.dataset.state='';
- result.textContent='Živý náhled podle aktuálního nastavení.';
+const board=root.querySelector('.qpaper'),full=q('full');
+q('dark').onclick=()=>{q('dark').setAttribute('aria-pressed',board.classList.toggle('qx-night'));if(transparent)resetRead()};
+function enlarge(){
+ q('big').innerHTML=svg;q('big').classList.toggle('qx-night',board.classList.contains('qx-night'));
+ full.querySelector('pre').textContent=prev;full.showModal()
 }
-verify.onclick=async()=>{
- if(!svg||verify.disabled)return;
- const rev=revision,expected=prev;
- verify.disabled=true;
- result.dataset.state='pending';result.textContent='Ověřuji čitelnost…';
+q('content').onclick=q('zoom').onclick=enlarge;
+q('close').onclick=()=>full.close();
+full.onclick=e=>{if(e.target===full&&e.target.closest('dialog')===full){const r=full.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)full.close()}};
+const result=q('result');
+let revision=0,timeout,verified=false,optionsKey='';
+const stylesList=[...q('styles').children];
+function lock(on){
+ verified=!on;
+ q('save').disabled=q('copy').disabled=q('editor').disabled=on
+}
+function report(status,label,msg=''){
+ if(status==='ok')result.setAttribute('title','Čtečka načetla obsah a porovnala ho se zadáním.');else result.removeAttribute('title');
+ result.dataset.state=status;result.textContent=label;
+ q('notice').hidden=!msg;q('notice').firstChild.textContent=msg;
+ q('fix').hidden=!style;
+ lock(status!=='ok')
+}
+async function raster(source,side,base){
+ const blob=source instanceof Blob?source:new Blob([source],{type:'image/svg+xml'});
+ const url=URL.createObjectURL(blob),img=new Image();
  try{
- const img=await createImageBitmap(await file('PNG'));
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
- canvas.width=img.width;canvas.height=img.height;
- ctx.drawImage(img,0,0);img.close();
- if(revision!==rev)return;
- let read=jsQR(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height,{inversionAttempts:'dontInvert'});
- for(const side of [600,360]){
- if(read)break;
- const scaled=document.createElement('canvas');scaled.width=scaled.height=side;
- const c=scaled.getContext('2d');c.drawImage(canvas,0,0,side,side);
- read=jsQR(c.getImageData(0,0,side,side).data,side,side,{inversionAttempts:'dontInvert'});
- }
- const ok=read&&read.data===expected;
- result.dataset.state=ok?'ok':'fail';
- result.textContent=ok?'Kód je čitelný. Obsah se shoduje.':read?'Přečtený obsah se liší.':'Kód nelze přečíst. Zkus jiný styl.';
- }catch(e){if(rev===revision){result.dataset.state='fail';result.textContent='Ověření se nezdařilo. Zkus to znovu.'}}
- finally{if(rev===revision)verify.disabled=false}
-};
-
+  img.src=url;await img.decode();
+  const c=document.createElement('canvas');c.width=c.height=side;
+  const ctx=c.getContext('2d',{willReadFrequently:true});
+  if(base){ctx.fillStyle=base;ctx.fillRect(0,0,side,side)}
+  ctx.drawImage(img,0,0,side,side);return c
+ }finally{URL.revokeObjectURL(url)}
+}
+async function probe(source,rev,side){
+ const canvas=await raster(source,side,'#fff');
+ if(rev!==revision)return false;
+ const read=jsQR(canvas.getContext('2d').getImageData(0,0,side,side).data,side,side,{inversionAttempts:'dontInvert'});
+ return !!read&&read.data===prev
+}
+function resetRead(){
+ q('save').removeAttribute('data-ax-tip');readyBlob=null;const rev=++revision;clearTimeout(timeout);
+ const id=prev+color+eye+logo+format+sidePx+transparent;
+ if(id!==optionsKey){stylesList.forEach(b=>{b.removeAttribute('data-risk');b.removeAttribute('aria-label')});optionsKey=id}
+ if(!svg){report('empty','Bez náhledu');return}
+ if(transparent&&board.classList.contains('qx-night')){report('risk','Slabý kontrast','Na tmavém podkladu zvol bílé pozadí.');q('fix').hidden=false;q('fix').textContent='Použít bílé';return}
+ q('fix').textContent='Použít klasický';
+ report('pending','Ověřuji…');
+ timeout=setTimeout(async()=>{
+  if(rev!==revision)return;
+  try{
+   const side=format==='PNG'?sidePx:1200;
+   if(side<(matrix.length+8)*3){
+    report('risk','Příliš malé','Zvětši rozměr alespoň na '+(matrix.length+8)*3+' px.');q('fix').hidden=true;return
+   }
+   const blob=await file(format);
+   if(rev!==revision)return;
+   const good=await probe(blob,rev,Math.min(side,1200))||await probe(blob,rev,Math.min(side,(matrix.length+8)*6));
+   if(rev!==revision)return;
+   readyBlob=blob;
+   q('save').dataset.axTip=(blob.size/1000).toLocaleString('cs-CZ',{maximumFractionDigits:1})+' kB';
+   stylesList[style].dataset.risk=!good;
+   stylesList[style].setAttribute('aria-label',styles[style]+(good?'':', nelze ověřit čitelnost'));
+   if(good)report('ok',transparent?'Ověřeno na bílé':'Ověřeno');
+   else report('fail','Neověřeno','Kontrola kód nepřečetla. '+(style?'Zkus klasický styl.':'Zkrať obsah nebo obnov vzhled.'));
+  }catch{if(rev===revision)report('fail','Neověřeno','Kontrola selhala. Obnov vzhled.')}
+ },260)
+}
+q('fix').onclick=()=>transparent&&board.classList.contains('qx-night')?q('bg').children[0].click():stylesList[0].click();
 function update(){
- const oldSvg=svg;
+ const oldSvg=svg;if(!editedName)q('name').value=defaultName();
+ let inputOk=false;
+ if(mode===0){syncTags();q('ucopy').disabled=true;utm.forEach(el=>el.disabled=!drafts[0][0].trim())}
+ const field=q('fields').querySelector('input,textarea');
+ field.removeAttribute('aria-invalid');field.setAttribute('aria-describedby','qerror');q('error').hidden=true;q('capacity').hidden=true;
+ if(q('use'))q('use').hidden=drafts[0][0]===axoDashboard.currentAddress();
+ q('clear').disabled=!drafts[mode].some(Boolean);
  try{
- const value=data();
- if(!/^#[\\da-f]{6}$/i.test(color))throw Error('Zadej barvu ve formátu #RRGGBB.');
- const lum=color.slice(1).match(/../g).reduce((s,h,i)=>{const a=parseInt(h,16)/255;return s+[.2126,.7152,.0722][i]*(a<=.04045?a/12.92:((a+.055)/1.055)**2.4)},0);
- if(lum>.1833)throw Error('Vyber tmavší barvu pro lepší čitelnost na bílém pozadí.');
- if(value!==prev){
- if(new TextEncoder().encode(value).length>1600)throw Error('Obsah je příliš dlouhý. Zkrať ho prosím.');
- const qr=qrcode(0,'Q');qr.addData(value,'Byte');qr.make();const n=qr.getModuleCount();matrix=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>qr.isDark(i,j)));prev=value;
+ const value=data();if(!mode)q('ucopy').disabled=false;
+ const limit=logo?1200:1600,bytes=new TextEncoder().encode(value).length,capacity=q('capacity');
+ capacity.hidden=bytes<180;
+ capacity.querySelector('output').textContent=Math.ceil(bytes/limit*100)+' %';
+ capacity.style.setProperty('--level',Math.min(100,bytes/limit*100)+'%');
+ capacity.dataset.warn=bytes>limit?'error':bytes>limit*.75?'warn':'';
+ if(bytes>limit)throw Error('Obsah přesahuje kapacitu kódu. Zkrať ho prosím.');
+ inputOk=true;
+ if(!paintOK)throw Error('Zkontroluj barvu kódu.');
+ const level=logo?'H':'Q';if(value!==prev||correction!==level){
+
+ const qr=qrcode(0,level);qr.addData(value,'Byte');qr.make();const n=qr.getModuleCount();matrix=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>qr.isDark(i,j)));prev=value;correction=level;
  }
- svg=draw(matrix,style,color);q('message').textContent=''
- }catch(e){svg='';q('message').textContent=e.message||'Obsah je příliš dlouhý.'}
+ svg=draw(matrix,style,color);
+ if(transparent)svg=svg.replace('<rect width="100%" height="100%" fill="white"/>','');
+ if(logo){
+  const n=matrix.length,s=n+8,w=n*.18,x=(s-w)/2,m=w*.11;
+  svg=svg.replace('</svg>',\`<rect x="\${x}" y="\${x}" width="\${w}" height="\${w}" rx="\${m}" fill="white"/><image href="\${logo}" x="\${x+m}" y="\${x+m}" width="\${w-2*m}" height="\${w-2*m}" preserveAspectRatio="xMidYMid meet"/></svg>\`)
+ }
+ q('message').textContent=''
+ }catch(e){
+ svg='';
+ const wrong=!inputOk&&drafts[mode][0].trim();
+ if(wrong){q('error').hidden=false;q('error').textContent=e.message;field.setAttribute('aria-invalid','true')}
+ q('message').textContent=wrong?'Oprav zadaný obsah.':e.message||'Zkontroluj nastavení kódu.'
+ }
  if(oldSvg!==svg||!revision)resetRead();
- q('preview').innerHTML=svg;q('preview').hidden=!svg;q('save').disabled=q('copy').disabled=!svg;
+ q('zoom').disabled=q('content').disabled=!svg;
+ q('content').firstChild.textContent=svg?prev:'Čeká na platný obsah';
+ if(oldSvg!==svg)q('preview').innerHTML=svg;q('preview').hidden=!svg;
  q('colors').querySelectorAll('button').forEach((el,i)=>el.setAttribute('aria-pressed',colors[i]===color))
 }
 function group(id,fn){const buttons=[...q(id).children];buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(i);update()})}
-group('types',i=>{mode=i;fields()});group('styles',i=>style=i);
-group('format',i=>{format=i?'SVG':'PNG';q('size').textContent=i?'Vektorový formát':'1 200 × 1 200 px';q('save').lastChild.textContent=' Stáhnout '+format});
+q('more').ontoggle=()=>{if(q('more').open)q('more').scrollIntoView({block:'nearest'})};
+group('bg',i=>{transparent=!!i;board.classList.toggle('qx-alpha',transparent)});
+group('eyes',i=>eye=i);
+group('types',i=>{if(mode===i)return;editedName=false;mode=i;fields()});group('styles',i=>style=i);
+function sizeMenu(open){
+ q('sizes').hidden=!open;q('size').setAttribute('aria-expanded',open);
+ if(open){q('pxerror').textContent='';q('px').value=sidePx;(q('sizes').querySelector('[aria-pressed=true]')||q('px')).focus()}
+}
+q('size').onclick=()=>sizeMenu(q('sizes').hidden);
+root.addEventListener('pointerdown',e=>{if(!e.target.closest('#qdim'))sizeMenu(false)});
+q('dim').onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();sizeMenu(false);q('size').focus()}};
+q('dim').onfocusout=e=>{if(!q('dim').contains(e.relatedTarget))sizeMenu(false)};
+function resize(n){
+ if(!Number.isInteger(n)||n<256||n>4096){q('pxerror').textContent='Zadej 256 až 4 096 px.';return}
+ sidePx=n;q('size').firstChild.textContent=n.toLocaleString('cs-CZ')+' px';
+ q('sizes').querySelectorAll('[data-px]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.px===n));
+ sizeMenu(false);q('size').focus();resetRead()
+}
+q('px').onkeydown=e=>{if(e.key==='Enter')q('apply').click()};
+q('apply').onclick=()=>resize(/^\\d+$/.test(q('px').value)?Number(q('px').value):0);
+q('sizes').querySelectorAll('[data-px]').forEach(b=>b.onclick=()=>resize(+b.dataset.px));
+function defaultName(){
+ if(!mode)try{
+ const u=new URL(data());
+ const part=u.pathname.split('/').filter(Boolean).pop()||u.hostname.replace(/^www\\./,'');
+ return 'QR-'+cleanName(decodeURIComponent(part)).slice(0,65)
+ }catch{}
+ return 'QR-'+['odkaz','text','telefon','sms','email'][mode]
+}
+function cleanName(s){return s.replace(/[\\\\/:*?"<>|\\x00-\\x1f]/g,'-').trim().replace(/\\.(png|svg)$/i,'').replace(/[. ]+$/,'')}
+const outName=()=>cleanName(q('name').value)||defaultName();
+q('name').onfocus=()=>q('name').select();
+q('name').oninput=()=>editedName=!!q('name').value.trim();
+q('name').onblur=()=>q('name').value=outName();
+group('format',i=>{
+ format=i?'SVG':'PNG';q('dim').hidden=!!i;q('ext').textContent='.'+format.toLowerCase();
+ q('save').querySelector('.cv-dl-label').textContent='Stáhnout '+format;
+ const label=i?'Kopírovat kód SVG':'Kopírovat obrázek PNG';
+ q('copy').setAttribute('aria-label',label);q('copy').dataset.axTip=label;resetRead()
+});
 const hex=root.querySelector('.qhex [type=text]'),paint=q('paint'),palette=q('palette'),pad=q('pad'),hue=q('hue');
 let saturation=0,light=0;
 function mark(){
@@ -22902,13 +23278,29 @@ function mark(){
  pad.setAttribute('aria-valuetext','Sytost '+Math.round(saturation*100)+' %, jas '+Math.round(light*100)+' %');
  q('code').textContent=color;
 }
+let paintOK=true;
+function contrast(c){
+ const lum=c.slice(1).match(/../g).reduce((s,h,i)=>{const a=parseInt(h,16)/255;return s+[.2126,.7152,.0722][i]*(a<=.04045?a/12.92:((a+.055)/1.055)**2.4)},0);
+ return 1.05/(lum+.05)
+}
 function tint(c,fromPad=false){
  color=c.toUpperCase();
  const valid=/^#[0-9A-F]{6}$/.test(color);
- hex.setAttribute('aria-invalid',!valid);
+ const ratio=valid?contrast(color):0;
+ paintOK=ratio>=4.5;
+ const help=q('contrast'),dark=q('darker');
+ help.firstChild.textContent=valid?'Kontrast na bílé '+ratio.toLocaleString('cs-CZ',{maximumFractionDigits:1})+' : 1'+(paintOK?'':' — zvol tmavší barvu'):'Použij formát #RRGGBB.';
+ help.classList.toggle('qx-error',!paintOK);dark.hidden=!valid||paintOK;
+ if(!dark.hidden){
+ let d=color;
+ while(contrast(d)<5)d='#'+d.slice(1).match(/../g).map(x=>Math.floor(parseInt(x,16)*.92).toString(16).padStart(2,'0')).join('');
+ dark.textContent='Použít '+d.toUpperCase();dark.onclick=()=>tint(d)
+ }
+ q('hexcopy').disabled=!valid;
+ hex.setAttribute('aria-invalid',!paintOK);
  if(valid){
-  hex.value=color;
-  paint.style.backgroundColor=color;
+  root.style.setProperty('--q-ink',color);hex.value=color;
+  
   if(!fromPad){
    const [r,g,b]=color.slice(1).match(/../g).map(x=>parseInt(x,16)/255);
    light=Math.max(r,g,b);
@@ -22945,27 +23337,67 @@ pad.onkeydown=e=>{
  light=clamp01(light+(e.key==='ArrowUp'?d:e.key==='ArrowDown'?-d:0));apply()
 };
 hue.oninput=apply;
-function position(){
- const r=paint.getBoundingClientRect();
- palette.style.left=Math.max(8,Math.min(innerWidth-palette.offsetWidth-8,r.left))+'px';
- palette.style.top=Math.max(8,Math.min(innerHeight-palette.offsetHeight-8,r.top-palette.offsetHeight-8))+'px';
+function togglePalette(open){
+ palette.hidden=!open;paint.setAttribute('aria-expanded',open);
+ if(open){pad.focus({preventScroll:true});palette.scrollIntoView({block:'nearest'})}else paint.focus()
 }
-palette.ontoggle=()=>{
- const open=palette.matches(':popover-open');
- paint.setAttribute('aria-expanded',open);
- if(open){position();pad.focus({preventScroll:true})}
+paint.onclick=()=>togglePalette(palette.hidden);
+q('finish').onclick=()=>togglePalette(false);
+q('hexcopy').onclick=async()=>{try{await navigator.clipboard.writeText(color);note('HEX zkopírován.')}catch{hex.select()}};
+palette.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();togglePalette(false)}};
+function note(msg){clearTimeout(timer);q('toast').textContent=msg;q('toast').hidden=false;timer=setTimeout(()=>q('toast').hidden=true,2100)}
+async function file(type,pixels=sidePx){
+ if(type==='SVG')return new Blob([svg],{type:'image/svg+xml'});
+ const c=await raster(svg,pixels);
+ return new Promise((ok,fail)=>c.toBlob(blob=>blob?ok(blob):fail(),'image/png'))
+}
+q('save').onclick=async()=>{try{const a=document.createElement('a');a.download=outName()+'.'+format.toLowerCase();a.href=URL.createObjectURL(readyBlob);a.click();note('Stažení zahájeno.');setTimeout(()=>URL.revokeObjectURL(a.href),30000)}catch{note('Stažení se nezdařilo.')}};
+q('copy').onclick=async()=>{
+ if(!verified)return;
+ try{
+  if(format==='SVG')await navigator.clipboard.writeText(svg);
+  else await navigator.clipboard.write([new ClipboardItem({'image/png':readyBlob})]);
+  window.axDone(q('copy'));note(format==='SVG'?'Kód SVG zkopírován.':'Obrázek PNG zkopírován.')
+ }catch{note('Kopírování se nezdařilo. Použij stažení.')}
 };
-root.addEventListener('scroll',()=>{if(palette.matches(':popover-open'))position()},true);
-q('finish').onclick=()=>{palette.hidePopover();paint.focus()};
-paint.style.backgroundColor=color;hex.value=color;
-function note(msg){clearTimeout(timer);q('toast').textContent=msg;q('toast').hidden=false;timer=setTimeout(()=>q('toast').hidden=true,2400)}
-async function file(type){
- const blob=new Blob([svg],{type:'image/svg+xml'});if(type==='SVG')return blob;
- const img=new Image(),url=URL.createObjectURL(blob);img.src=url;
- try{await img.decode();const canvas=document.createElement('canvas');canvas.width=canvas.height=1200;canvas.getContext('2d').drawImage(img,0,0,1200,1200);return await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))}finally{URL.revokeObjectURL(url)}
+q('editor').onclick=async()=>{
+ if(!verified)return;
+ const token=revision;
+ try{
+  const png=format==='PNG'?readyBlob:await file('PNG',1200);
+  if(token!==revision||!root.isConnected)return;
+  window.axoModules.park('qr');
+  await openAXOEditor([new File([png],outName()+'.png',{type:'image/png'})])
+ }catch{window.axoModules.restore('qr');note('Otevření v editoru se nezdařilo.')}
+};
+function setLogo(src){
+ logoVersion++;logo=src;q('logofail').hidden=true;
+ q('remove').hidden=q('badge').hidden=!src;
+ if(src)q('badge').src=src;else q('badge').removeAttribute('src');
+ q('pick').textContent=src?'Změnit logo':'Nahrát logo';update()
 }
-q('save').onclick=async()=>{try{const a=document.createElement('a');a.download='AXO-QR-'+['url','text','telefon','sms','email'][mode]+'.'+format.toLowerCase();a.href=URL.createObjectURL(await file(format));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}catch{note('Stažení se nezdařilo.')}};
-q('copy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':file('PNG')})]);window.axDone(q('copy'));note('QR kód zkopírován.')}catch{note('Prohlížeč nepovolil kopírování. Použij stažení.')}};
+async function loadLogo(file){
+ if(!file)return;
+ const token=++logoVersion;
+ let url;
+ try{
+  if(!['image/png','image/jpeg','image/webp','image/svg+xml'].includes(file.type)||file.size>5242880)throw Error();
+  const im=new Image();url=URL.createObjectURL(file);im.src=url;await im.decode();
+  if(token!==logoVersion)return;
+  const k=384/Math.max(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);setLogo(c.toDataURL('image/png'))
+ }catch{if(token===logoVersion){q('logofail').textContent='Logo se nepodařilo načíst. Použij PNG, JPG, WebP nebo SVG do 5 MB.';q('logofail').hidden=false}}
+ finally{if(url)URL.revokeObjectURL(url)}
+}
+q('pick').onclick=()=>q('upload').click();
+q('remove').onclick=()=>setLogo('');
+q('upload').onchange=e=>{loadLogo(e.target.files[0]);e.target.value=''};
+q('drop').ondragover=e=>{e.preventDefault();q('drop').classList.add('over')};
+q('drop').ondragleave=()=>q('drop').classList.remove('over');
+q('drop').ondrop=e=>{e.preventDefault();q('drop').classList.remove('over');loadLogo(e.dataTransfer.files[0])};
+q('reset').onclick=()=>{palette.hidden=true;paint.setAttribute('aria-expanded','false');setLogo('');q('bg').children[0].click();q('eyes').children[0].click();q('styles').children[0].click();tint(colors[0]);note('Výchozí vzhled obnoven.')};
+q('clear').onclick=()=>{drafts[mode].fill('');fields();update();q('fields').querySelector('input,textarea').focus()};
 fields();tint(colors[0])
 }
 
