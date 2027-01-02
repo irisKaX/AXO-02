@@ -1,0 +1,278 @@
+{
+  "conditions": [
+    {
+      "id": "join-same",
+      "input": "Cena platí jen při odběru služeb za 385 Kč a 965 Kč.",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen při odběru služeb za 385 Kč a 965 Kč."
+    },
+    {
+      "id": "join-same",
+      "input": "Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za 385 Kč a 965 Kč.",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen se slevovým kódem DELTA42."
+    },
+    {
+      "id": "parentheses",
+      "input": "Cena platí jen při odběru dvou služeb (za 385 Kč a 965 Kč).",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen při odběru dvou služeb (za 385 Kč a 965 Kč)."
+    },
+    {
+      "id": "parentheses",
+      "input": "Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru dvou služeb (za 385 Kč a 965 Kč).",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen se slevovým kódem DELTA42."
+    },
+    {
+      "id": "colon",
+      "input": "Cena platí jen při odběru služeb za tyto částky: 385 Kč a 965 Kč.",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen při odběru služeb za tyto částky: 385 Kč a 965 Kč."
+    },
+    {
+      "id": "colon",
+      "input": "Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za tyto částky: 385 Kč a 965 Kč.",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen se slevovým kódem DELTA42."
+    },
+    {
+      "id": "plus",
+      "input": "Cena platí jen při odběru služeb za 385 Kč + 965 Kč.",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen při odběru služeb za 385 Kč + 965 Kč."
+    },
+    {
+      "id": "plus",
+      "input": "Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za 385 Kč + 965 Kč.",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen se slevovým kódem DELTA42."
+    },
+    {
+      "id": "spend-code",
+      "input": "Cena platí jen při měsíční útratě od 850 Kč do 2 100 Kč.",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen při měsíční útratě od 850 Kč do 2 100 Kč."
+    },
+    {
+      "id": "spend-code",
+      "input": "Cena platí jen se slevovým kódem DELTA42. Cena platí jen při měsíční útratě od 850 Kč do 2 100 Kč.",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen se slevovým kódem DELTA42."
+    },
+    {
+      "id": "vat-excluded",
+      "input": "Cena platí jen při měsíční útratě od 850 Kč bez DPH do 2 100 Kč bez DPH.",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen při měsíční útratě od 850 Kč bez DPH do 2 100 Kč bez DPH."
+    },
+    {
+      "id": "vat-excluded",
+      "input": "Cena platí jen se slevovým kódem DELTA42. Cena platí jen při měsíční útratě od 850 Kč bez DPH do 2 100 Kč bez DPH.",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen se slevovým kódem DELTA42."
+    },
+    {
+      "id": "with-cent",
+      "input": "Cena platí jen při odběru služeb za 385,50 Kč a 965,50 Kč.",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen při odběru služeb za 385,50 Kč a 965,50 Kč."
+    },
+    {
+      "id": "with-cent",
+      "input": "Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za 385,50 Kč a 965,50 Kč.",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen se slevovým kódem DELTA42."
+    },
+    {
+      "id": "three-services",
+      "input": "Cena platí jen při odběru služeb za 385 Kč, 965 Kč a 1 270 Kč.",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen při odběru služeb za 385 Kč, 965 Kč a 1 270 Kč."
+    },
+    {
+      "id": "three-services",
+      "input": "Cena platí jen se slevovým kódem DELTA42. Cena platí jen při odběru služeb za 385 Kč, 965 Kč a 1 270 Kč.",
+      "onlyMeasures": true,
+      "offerText": "",
+      "useIn": "Cena platí jen se slevovým kódem DELTA42."
+    }
+  ],
+  "titles": [
+    {
+      "shape": "Přihlašovací kód je @",
+      "runs": 5,
+      "bodyDetected": 5,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "Přihlašovací kód pro účet je @",
+      "runs": 5,
+      "bodyDetected": 5,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "Přihlašovací kód pro účet č je @",
+      "runs": 5,
+      "bodyDetected": 5,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "Přihlašovací kód pro účet č. je @",
+      "runs": 5,
+      "bodyDetected": 5,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "Přihlašovací kód pro účet 42 je @",
+      "runs": 5,
+      "bodyDetected": 5,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "Přihlašovací kód pro účet č 42 je @",
+      "runs": 5,
+      "bodyDetected": 5,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "Přihlašovací kód pro účet č. 42 je @",
+      "runs": 5,
+      "bodyDetected": 5,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "Přihlašovací kód pro 2. zařízení je @",
+      "runs": 5,
+      "bodyDetected": 5,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "Přihlašovací kód pro 3. zařízení je @",
+      "runs": 5,
+      "bodyDetected": 5,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "Přihlašovací kód (platnost 3 minuty) je @",
+      "runs": 5,
+      "bodyDetected": 5,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "Přihlašovací kód k účtu O2 je @",
+      "runs": 5,
+      "bodyDetected": 5,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "Pro přihlášení opište @ z SMS",
+      "runs": 5,
+      "bodyDetected": 0,
+      "spanWithoutPublicTextCheck": 0,
+      "titleContainsFullMask": 0,
+      "hiddenByPrivacy": 0
+    },
+    {
+      "shape": "Opište @ pro přihlášení",
+      "runs": 5,
+      "bodyDetected": 0,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "Pro přihlášení opište kód @ z SMS",
+      "runs": 5,
+      "bodyDetected": 0,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "K přihlášení do Moje O₂ zadejte @",
+      "runs": 5,
+      "bodyDetected": 0,
+      "spanWithoutPublicTextCheck": 0,
+      "titleContainsFullMask": 0,
+      "hiddenByPrivacy": 0
+    },
+    {
+      "shape": "Zadejte @ k přihlášení do Moje O₂",
+      "runs": 5,
+      "bodyDetected": 0,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "To sign in, enter @ from the text message",
+      "runs": 5,
+      "bodyDetected": 0,
+      "spanWithoutPublicTextCheck": 0,
+      "titleContainsFullMask": 0,
+      "hiddenByPrivacy": 0
+    },
+    {
+      "shape": "Enter @ to sign in",
+      "runs": 5,
+      "bodyDetected": 0,
+      "spanWithoutPublicTextCheck": 5,
+      "titleContainsFullMask": 5,
+      "hiddenByPrivacy": 5
+    },
+    {
+      "shape": "SMS pro přihlášení – použijte @",
+      "runs": 5,
+      "bodyDetected": 0,
+      "spanWithoutPublicTextCheck": 0,
+      "titleContainsFullMask": 0,
+      "hiddenByPrivacy": 0
+    },
+    {
+      "shape": "Pro ověření účtu č. 7 použijte @",
+      "runs": 5,
+      "bodyDetected": 0,
+      "spanWithoutPublicTextCheck": 0,
+      "titleContainsFullMask": 0,
+      "hiddenByPrivacy": 0
+    }
+  ]
+}
