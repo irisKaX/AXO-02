@@ -19,7 +19,7 @@ Chrome **159.0.8154.112**, Linux 7.0.0-1024-azure x64, Node 24.24.0. AXO ve 1440
 | [Internet](https://www.o2.cz/osobni/internet) | 1440 | 268 ms | 1106 ms | 2 / 2 | 0 / 0 / 2 | PASS |
 | [Internet](https://www.o2.cz/osobni/internet) | 390 | 282 ms | 1127 ms | 2 / 2 | 0 / 0 / 2 | PASS |
 
-Všech osm požadavků skončilo HTTP 200 na požadované cestě. Po otevření ikony vždy Plocha bez skenu, poté Skenovat, Zobrazit klávesou Enter, Přehled, detail metadat a cen, zpět na Plochu, Zobrazit, Obnovit sken. Číslo požadavku vždy **0 → 1 → 1 → 2**. Titulek v detailu se shodoval s titulkem v Chromu. Před obnovou i po ní stejný souhrn, stav ready. Žádné opakované stisknutí ikony, zachycená výjimka stránky AXO ani požadavek HTTP(S) z jejího rámce. Samostatné čtyři průchody dodaným testem `tests/ui/live.mjs` prošly s týmiž počty na desktopu.
+Všech osm požadavků skončilo HTTP 200 na požadované cestě. Po otevření ikony vždy Plocha bez skenu, poté Skenovat, Zobrazit klávesou Enter, Přehled, detail metadat a cen, zpět na Plochu, Zobrazit, Obnovit sken. Číslo požadavku vždy **0 → 1 → 1 → 2**. Titulek v detailu se shodoval s titulkem v Chromu. Před obnovou i po ní stejný souhrn, stav ready. Žádné opakované stisknutí ikony, zachycená výjimka stránky AXO ani požadavek HTTP(S) z jejího rámce. Dodaný test `tests/ui/live.mjs` prošel samostatně rovněž 8/8 se stejnými počty v obou šířkách. Jeho zkrácený výstup ukládá pořadí výsledků podle výchozího seznamu 1440, 390 v revizi kandidáta.
 
 ### Jak vzniklo srovnání
 

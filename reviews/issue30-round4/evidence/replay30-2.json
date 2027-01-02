@@ -1,0 +1,760 @@
+{
+  "novel": {
+    "all": 768,
+    "right": 768,
+    "want": {
+      "PASS": 224,
+      "FAIL": 224,
+      "NONE": 320
+    },
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "withoutMainPrice": 0,
+    "extraPrice": 0,
+    "lostWithPrice": 0,
+    "bad": []
+  },
+  "explain": {
+    "all": 192,
+    "wrongAbsence": 0
+  },
+  "otp": [
+    [
+      "Přihlašovací kód je",
+      []
+    ],
+    [
+      "Přihlašovací kód je",
+      []
+    ],
+    [
+      "Přihlašovací kód je",
+      []
+    ],
+    [
+      "Ověřovací kód je",
+      []
+    ],
+    [
+      "Přístupový kód je",
+      []
+    ],
+    [
+      "Přihlašovací kód:",
+      []
+    ],
+    [
+      "Váš jednorázový kód je",
+      []
+    ]
+  ],
+  "otpConsole": 0,
+  "titles": {
+    "rows": [
+      [
+        "normal",
+        true
+      ],
+      [
+        "normal-unit",
+        true
+      ],
+      [
+        "password",
+        true
+      ],
+      [
+        "wifi",
+        true
+      ],
+      [
+        "pin",
+        true
+      ],
+      [
+        "code",
+        true
+      ],
+      [
+        "mail",
+        true
+      ],
+      [
+        "text-secret",
+        true
+      ],
+      [
+        "reset",
+        true
+      ],
+      [
+        "short-otp",
+        true
+      ],
+      [
+        "passphrase",
+        true
+      ],
+      [
+        "basic",
+        true
+      ],
+      [
+        "token",
+        true
+      ]
+    ],
+    "switching": true,
+    "console": 0
+  },
+  "visibility": [
+    {
+      "mode": "quick-change",
+      "frames": 134,
+      "stale": 0,
+      "events": [
+        "hidden",
+        "visible"
+      ],
+      "ok": true
+    },
+    {
+      "mode": "quick-same",
+      "frames": 139,
+      "stale": 0,
+      "events": [
+        "hidden",
+        "visible"
+      ],
+      "ok": true
+    },
+    {
+      "mode": "twice-change",
+      "frames": 174,
+      "stale": 0,
+      "events": [
+        "hidden",
+        "visible",
+        "hidden",
+        "visible"
+      ],
+      "ok": true
+    },
+    {
+      "mode": "twice-same",
+      "frames": 201,
+      "stale": 0,
+      "events": [
+        "hidden",
+        "visible",
+        "hidden",
+        "visible"
+      ],
+      "ok": true
+    },
+    {
+      "mode": "timeout-change",
+      "frames": 321,
+      "stale": 0,
+      "events": [
+        "hidden",
+        "visible",
+        "hidden",
+        "visible"
+      ],
+      "ok": true
+    },
+    {
+      "mode": "timeout-same",
+      "frames": 325,
+      "stale": 0,
+      "events": [
+        "hidden",
+        "visible",
+        "hidden",
+        "visible"
+      ],
+      "ok": true
+    }
+  ],
+  "ui": [
+    [
+      "pair",
+      "label",
+      "structured",
+      647,
+      "PASS",
+      [
+        [
+          647,
+          "current",
+          true,
+          "match",
+          "OFFER_MATCH"
+        ]
+      ]
+    ],
+    [
+      "joined",
+      "label",
+      "faq",
+      647,
+      "NONE",
+      [
+        [
+          647,
+          "current",
+          true,
+          "unverified",
+          "DIFFERENT_QUALIFICATION"
+        ]
+      ]
+    ],
+    [
+      "pair",
+      "plain",
+      "structured",
+      647,
+      "PASS",
+      [
+        [
+          647,
+          "current",
+          true,
+          "match",
+          "OFFER_MATCH"
+        ]
+      ]
+    ],
+    [
+      "prices",
+      "label",
+      "structured",
+      647,
+      "PASS",
+      [
+        [
+          647,
+          "current",
+          true,
+          "match",
+          "OFFER_MATCH"
+        ]
+      ]
+    ],
+    [
+      "pair-other",
+      "first",
+      "faq",
+      713,
+      "NONE",
+      [
+        [
+          647,
+          "current",
+          true,
+          "unverified",
+          "DIFFERENT_QUALIFICATION"
+        ]
+      ]
+    ],
+    [
+      "joined",
+      "plain",
+      "structured",
+      713,
+      "NONE",
+      [
+        [
+          647,
+          "current",
+          true,
+          "unverified",
+          "UNCERTAIN_OFFER"
+        ]
+      ]
+    ],
+    [
+      "two-clauses",
+      "inline",
+      "faq",
+      647,
+      "PASS",
+      [
+        [
+          647,
+          "current",
+          true,
+          "match",
+          "STATED_PRICE"
+        ]
+      ]
+    ],
+    [
+      "two-clauses",
+      "label",
+      "structured",
+      713,
+      "FAIL",
+      [
+        [
+          647,
+          "current",
+          true,
+          "mismatch",
+          "OFFER_MISMATCH"
+        ]
+      ]
+    ],
+    [
+      "range",
+      "plain",
+      "structured",
+      647,
+      "PASS",
+      [
+        [
+          647,
+          "current",
+          true,
+          "match",
+          "OFFER_MATCH"
+        ]
+      ]
+    ],
+    [
+      "range",
+      "plain",
+      "faq",
+      647,
+      "PASS",
+      [
+        [
+          647,
+          "current",
+          true,
+          "match",
+          "STATED_PRICE"
+        ]
+      ]
+    ],
+    [
+      "two-services",
+      "label",
+      "faq",
+      713,
+      "FAIL",
+      [
+        [
+          647,
+          "current",
+          true,
+          "mismatch",
+          "STATED_PRICE"
+        ]
+      ]
+    ],
+    [
+      "two-services",
+      "first",
+      "structured",
+      647,
+      "PASS",
+      [
+        [
+          647,
+          "current",
+          true,
+          "match",
+          "OFFER_MATCH"
+        ]
+      ]
+    ]
+  ],
+  "focus": [
+    [
+      "no-emulation",
+      [
+        "visible",
+        "hidden",
+        "visible"
+      ]
+    ],
+    [
+      "owner-on",
+      [
+        "visible",
+        "visible",
+        "visible"
+      ]
+    ],
+    [
+      "second-off",
+      [
+        "visible",
+        "visible",
+        "visible"
+      ]
+    ],
+    [
+      "owner-off",
+      [
+        "visible",
+        "hidden",
+        "visible"
+      ]
+    ]
+  ],
+  "from": "AXO-1.5.3-test.1.zip",
+  "sha256": "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19",
+  "version": "1.5.3-test.1",
+  "review": "dd4ca879bd6e095e6087101f86bd61d8f72163f2",
+  "exits": {
+    "dates": 0,
+    "privacy": 0,
+    "split": 0,
+    "matrix": 0,
+    "more-privacy": 0,
+    "u11": 0,
+    "editor": 0,
+    "otp": 0,
+    "check-ui": 0,
+    "focus": 0,
+    "novel": 0,
+    "titles": 0,
+    "background": 0,
+    "visibility": 0
+  },
+  "matrix": {
+    "all": 152,
+    "right": 152,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "lost": 0,
+    "extraPrices": 0,
+    "limits": {
+      "all": 24,
+      "right": 24,
+      "open": 20
+    },
+    "bad": []
+  },
+  "split": {
+    "all": 32,
+    "right": 32,
+    "falseMatch": 0,
+    "falseMismatch": 0,
+    "lost": 0,
+    "extraPrices": 0,
+    "bad": []
+  },
+  "privacy": {
+    "leaks": [
+      [
+        "idle",
+        []
+      ],
+      [
+        "scanned",
+        []
+      ],
+      [
+        "choices",
+        []
+      ],
+      [
+        "overview",
+        []
+      ],
+      [
+        "manual",
+        []
+      ],
+      [
+        "closed",
+        []
+      ]
+    ],
+    "console": 0
+  },
+  "morePrivacy": {
+    "info": {
+      "sha": "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19",
+      "chrome": "159.0.8154.112",
+      "width": 1366,
+      "height": 768,
+      "headless": false,
+      "fixture": true,
+      "manifest": "1.5.3-test.1",
+      "granted": {
+        "origins": [],
+        "permissions": [
+          "activeTab",
+          "scripting"
+        ]
+      },
+      "clicks": [
+        [
+          1,
+          4605
+        ]
+      ],
+      "requestsFromPanel": 0,
+      "errors": 0
+    },
+    "output": {
+      "split": {
+        "hits": [],
+        "retained": true,
+        "request": 1
+      },
+      "meta": {
+        "hits": [],
+        "retained": true,
+        "request": 2
+      },
+      "ld": {
+        "hits": [],
+        "retained": true,
+        "request": 3
+      },
+      "hidden": {
+        "hits": [],
+        "retained": true,
+        "request": 4
+      },
+      "control": {
+        "hits": [],
+        "retained": true,
+        "request": 5
+      },
+      "login": {
+        "hits": [],
+        "retained": true,
+        "request": 6
+      },
+      "alt": {
+        "hits": [],
+        "retained": true,
+        "request": 7
+      },
+      "aria": {
+        "hits": [],
+        "retained": true,
+        "request": 8
+      },
+      "instructions": {
+        "hits": [],
+        "retained": true,
+        "request": 9
+      }
+    }
+  },
+  "background": [
+    {
+      "mode": "return-short",
+      "staleSamples": [],
+      "samples": 114,
+      "after": [
+        "visible",
+        "old"
+      ]
+    },
+    {
+      "mode": "return-long",
+      "staleSamples": [],
+      "samples": 92,
+      "after": [
+        "visible",
+        "old"
+      ]
+    },
+    {
+      "mode": "return-control",
+      "staleSamples": [
+        1685,
+        1710,
+        1717,
+        1739,
+        1741,
+        1762,
+        1773,
+        1791,
+        1808,
+        1824,
+        1840,
+        1858,
+        1874,
+        1894,
+        1907,
+        1925,
+        1945,
+        1958,
+        1974,
+        1991,
+        2008,
+        2034,
+        2041,
+        2057,
+        2074,
+        2092,
+        2107,
+        2133,
+        2140,
+        2157,
+        2175,
+        2192,
+        2211,
+        2225,
+        2241,
+        2257,
+        2275,
+        2293,
+        2307,
+        2334,
+        2341,
+        2362,
+        2388,
+        2391,
+        2410,
+        2463,
+        2473,
+        2474,
+        2492,
+        2507,
+        2533,
+        2542,
+        2564,
+        2575,
+        2594,
+        2748,
+        2751,
+        2757,
+        2777
+      ],
+      "samples": 129,
+      "after": [
+        "visible",
+        "ready"
+      ]
+    },
+    {
+      "mode": "api-same",
+      "elapsed": 773,
+      "reply": [
+        "done",
+        "current",
+        null
+      ]
+    },
+    {
+      "mode": "api-change",
+      "elapsed": 791,
+      "reply": [
+        "stale",
+        "outdated",
+        "CONTENT_CHANGED"
+      ]
+    },
+    {
+      "mode": "api-timeout",
+      "elapsed": 2786,
+      "reply": [
+        "done",
+        "unconfirmed",
+        "SOURCE_NOT_RESPONDING"
+      ]
+    }
+  ],
+  "editor": [
+    {
+      "id": "seven",
+      "tabToScan": 1,
+      "tabToShow": 0,
+      "folds": [
+        "533 Kč / měsíc · Bez závěru",
+        "544 Kč / měsíc · Bez závěru",
+        "555 Kč / měsíc · Bez závěru",
+        "566 Kč / měsíc · Bez závěru",
+        "577 Kč / měsíc · Bez závěru",
+        "588 Kč / měsíc · Bez závěru",
+        "599 Kč / měsíc · Bez závěru"
+      ]
+    },
+    {
+      "id": "coupon-swapnum",
+      "q": 583,
+      "source": "structured",
+      "folds": [
+        "583 Kč / měsíc · Bez závěru"
+      ]
+    },
+    {
+      "id": "coupon-swapnum",
+      "q": 617,
+      "source": "faq",
+      "folds": [
+        "583 Kč / měsíc · Bez závěru"
+      ]
+    },
+    {
+      "id": "coupon-punct",
+      "q": 583,
+      "source": "faq",
+      "folds": [
+        "583 Kč / měsíc · Bez závěru"
+      ]
+    },
+    {
+      "id": "coupon-punct",
+      "q": 617,
+      "source": "structured",
+      "folds": [
+        "583 Kč / měsíc · Bez závěru"
+      ]
+    },
+    {
+      "id": "label-two",
+      "q": 583,
+      "source": "faq",
+      "folds": [
+        "583 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ]
+    },
+    {
+      "id": "label-two",
+      "q": 617,
+      "source": "structured",
+      "folds": [
+        "583 Kč / měsíc · Možný rozpor"
+      ]
+    },
+    {
+      "id": "two",
+      "q": 583,
+      "source": "faq",
+      "folds": [
+        "583 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ]
+    },
+    {
+      "id": "two",
+      "q": 617,
+      "source": "structured",
+      "folds": [
+        "583 Kč / měsíc · Možný rozpor"
+      ]
+    },
+    {
+      "id": "threshold",
+      "q": 583,
+      "source": "structured",
+      "folds": [
+        "583 Kč / měsíc · Stejná částka i v jiném zdroji"
+      ]
+    }
+  ],
+  "dates": {
+    "all": 48
+  }
+}
