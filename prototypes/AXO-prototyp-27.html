@@ -2933,18 +2933,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 [data-tone=ok]{--signal:#098446;--accent:#066444}
 #app .pi4 [data-tone=warn]{--signal:#ff7900;--accent:#ff6200}
 #app .pi4 [data-tone=bad]{--signal:#ef233c;--accent:#c61836}
-#app .layout:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-title{display:flex;align-items:center;gap:15px;flex-wrap:wrap;row-gap:2px}
-#app .layout:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-title h1{margin:0}
-#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-head .pi-title p{flex-basis:100%;font-size:clamp(13px,1.43cqw,15px);line-height:1.32;color:var(--sub4);text-wrap:pretty}
+#app .layout:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .pi-title{display:flex;align-items:center;gap:15px;flex-wrap:wrap;row-gap:2px}
+#app .layout:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .pi-title h1{margin:0}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .pi-head .pi-title p{flex-basis:100%;font-size:clamp(13px,1.43cqw,15px);line-height:1.32;color:var(--sub4);text-wrap:pretty}
 /* Katalog 02, 44. Souhrn v záhlaví používá plný štítek jako v konvertoru. */
-#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-head .pi-title .m6-badge{
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .pi-head .pi-title .m6-badge{
  display:inline-flex;align-items:center;gap:6px;max-width:100%;margin:0;padding:6px 11px;
  border-radius:7px;background:#545260;color:white;font:650 clamp(13px,1.35cqw,14px)/1.25 AxInter,sans-serif;letter-spacing:-.012em;
 }
-#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-head .pi-title .m6-badge[data-tone=warn]{background:var(--accent);color:#101310}
-#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-head .pi-title .m6-badge[data-tone=ok]{background:#1ee308;color:#101310}
-#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-head .pi-title .m6-badge[data-tone=bad]{background:#c61836}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-title .m6-badge svg{flex:none;width:1.24em;height:1.24em;stroke-width:2.4;color:inherit}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .pi-head .pi-title .m6-badge[data-tone=warn]{background:var(--accent);color:#101310}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .pi-head .pi-title .m6-badge[data-tone=ok]{background:#1ee308;color:#101310}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .pi-head .pi-title .m6-badge[data-tone=bad]{background:#c61836}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .pi-title .m6-badge svg{flex:none;width:1.24em;height:1.24em;stroke-width:2.4;color:inherit}
 #app .pi4 .m4-state svg{height:1.22em;width:1.22em;color:var(--signal);stroke-width:2.1}
 #app .pi4 .m4-grid{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:var(--space4);flex:1 0 auto;align-content:stretch;min-height:min-content;padding:2px;font:400 clamp(14px,1.52cqw,17px)/1.44 AxInter,sans-serif;letter-spacing:-.014em;color:var(--ink)}
 #app .pi4 .m4-stack{display:grid;grid-template-rows:auto auto auto;min-height:0;gap:var(--space4);grid-template-columns:minmax(0,1fr)}
@@ -2969,16 +2969,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 .m4-count{display:grid;justify-items:center;gap:1px;color:var(--sub4);font-size:clamp(11.5px,1.22cqw,14px);min-width:3.75em}
 #app .pi4 .m4-count b{font:750 clamp(22px,2.52cqw,31px)/1 AxInter,sans-serif;letter-spacing:-.05em;color:var(--ink);font-variant-numeric:tabular-nums}
 #app .pi4 .m4-scale{flex:1;display:grid;gap:6px;min-width:0;border-left:1px solid var(--line4);padding:0 6px 0 clamp(14px,1.9cqw,24px)}
-#app .pi4 .m4-track{position:relative;display:grid;grid-template-columns:18% 64% 18%;align-items:center;height:17px}
-#app .pi4 .m4-track span{height:9px;background:repeating-linear-gradient(90deg,#c7c7d0 0 3px,transparent 3px 7px);border-radius:1px}
-#app .pi4 .m4-track span:nth-child(2){height:13px;background:repeating-linear-gradient(90deg,#098446 0 3px,transparent 3px 7px);box-shadow:inset -2px 0 #098446}
-#app .pi4 .m4-track i{height:18px;width:10px;box-sizing:border-box;position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 1.5px var(--signal),0 2px 6px #0002;background:var(--signal);border-radius:6px;transition:left .26s cubic-bezier(.22,1,.36,1),box-shadow .18s,background .18s}
+#app :is(.pi4,.pi10) .m4-track{position:relative;display:grid;grid-template-columns:18% 64% 18%;align-items:center;height:17px}
+#app :is(.pi4,.pi10) .m4-track span{height:9px;background:repeating-linear-gradient(90deg,#c7c7d0 0 3px,transparent 3px 7px);border-radius:1px}
+#app :is(.pi4,.pi10) .m4-track span:nth-child(2){height:13px;background:repeating-linear-gradient(90deg,#098446 0 3px,transparent 3px 7px);box-shadow:inset -2px 0 #098446}
+#app :is(.pi4,.pi10) .m4-track i{height:18px;width:10px;box-sizing:border-box;position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 1.5px var(--signal),0 2px 6px #0002;background:var(--signal);border-radius:6px;transition:left .26s cubic-bezier(.22,1,.36,1),box-shadow .18s,background .18s}
 #app .pi4 .m4-legend{display:grid;grid-template-columns:36% 28% 36%;justify-items:center;align-items:center;font-size:clamp(11.5px,1.2cqw,14px);color:var(--sub4);white-space:nowrap;letter-spacing:-.015em}
 #app .pi4 .m4-legend span:nth-child(2){color:#066444;font-weight:650}
 #app .pi4 .m4-legend b{color:var(--ink);font-weight:700}
 @media(max-height:570px){
  #app .pi4 .m4-scale{gap:4px}
- #app .pi4 .m4-track{height:15px}
+ #app :is(.pi4,.pi10) .m4-track{height:15px}
  #app .pi4 .m4-count b{font-size:21px}
 }
 @container(max-width:465px){
@@ -3094,18 +3094,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  :root:not([data-static]) #app .pi4 .m5-stage.m5-switch{animation:m5-enter .21s ease-out}
 }
 @keyframes m5-enter{from{opacity:.55;transform:translateY(2px)}}
-#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-head .analysis-tools .m4-examples{display:inline-flex!important;align-items:center;width:auto;height:auto;gap:4px;padding:3px 4px;margin:-3px -4px;border-radius:6px;color:#6d29d9;background:white;font:650 13px/1.3 AxInter,sans-serif;transition:background .15s,color .15s}
-#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .pi-head .analysis-tools .m4-examples:hover{color:white;background:#6d29d9}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-examples svg{width:15px;height:15px}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal{width:min(580px,95vw);padding:21px;overflow:auto;scrollbar-gutter:auto}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options{gap:7px}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button{display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;border-radius:11px;padding:9px 10px;text-align:left;color:var(--ink);border:1px solid var(--rule);font:650 14px/1.25 AxInter,sans-serif;transition:background .16s,color .16s}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal small{display:block;color:var(--sub4);font-size:12px;font-weight:450;margin-top:3px}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button[aria-pressed=true]{color:#0050ff;box-shadow:inset 0 0 0 1px #0050ff;border-color:#0050ff}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button:hover{color:#fff;background:#6d29d9;border-color:#6d29d9;box-shadow:none}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button:hover :is(svg,small){color:inherit}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal button:focus-visible,#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-examples:focus-visible{outline:2px solid #6d29d9;outline-offset:2px}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-dialog-title button{border:0;cursor:pointer}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .pi-head .analysis-tools .m4-examples{display:inline-flex!important;align-items:center;width:auto;height:auto;gap:4px;padding:3px 4px;margin:-3px -4px;border-radius:6px;color:#6d29d9;background:white;font:650 13px/1.3 AxInter,sans-serif;transition:background .15s,color .15s}
+#app .layout.ov:is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .pi-head .analysis-tools .m4-examples:hover{color:white;background:#6d29d9}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-examples svg{width:15px;height:15px}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal{width:min(580px,95vw);padding:21px;overflow:auto;scrollbar-gutter:auto}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal .p2-options{gap:7px}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal .p2-options button{display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;border-radius:11px;padding:9px 10px;text-align:left;color:var(--ink);border:1px solid var(--rule);font:650 14px/1.25 AxInter,sans-serif;transition:background .16s,color .16s}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal small{display:block;color:var(--sub4);font-size:12px;font-weight:450;margin-top:3px}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal .p2-options button[aria-pressed=true]{color:#0050ff;box-shadow:inset 0 0 0 1px #0050ff;border-color:#0050ff}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal .p2-options button:hover{color:#fff;background:#6d29d9;border-color:#6d29d9;box-shadow:none}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal .p2-options button:hover :is(svg,small){color:inherit}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal button:focus-visible,#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-examples:focus-visible{outline:2px solid #6d29d9;outline-offset:2px}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal .p2-dialog-title button{border:0;cursor:pointer}
 #app .pi4 .m4-robots dl{align-content:space-evenly}
 #app .pi4 .m4-field:has(textarea:not([hidden])) .m4-head{margin-bottom:5px}
 #app .pi4 .m4-field .m4-value:has(textarea:not([hidden])){margin-bottom:4px}
@@ -3117,9 +3117,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi4 .m4-robots[data-tone=bad] dd[data-alert],#app .pi4 .m4-robots[data-tone=warn] dd[data-alert]{color:var(--accent)}
 #app .pi4 .m4-field .m4-state svg{flex:none}
 @media(max-height:550px){
- #app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal{padding:14px 18px;max-height:96vh}
- #app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal p{margin:6px 0 10px}
- #app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button{padding:6px 9px}
+ #app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal{padding:14px 18px;max-height:96vh}
+ #app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal p{margin:6px 0 10px}
+ #app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal .p2-options button{padding:6px 9px}
 }
 @container(max-width:745px){
  #app .pi4 .m4-stack+.m4-stack{grid-template-rows:auto auto}
@@ -3134,11 +3134,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  #app .pi4 .m4-field .m4-value p{font-size:.96em}
  #app .pi4 .m4-grid{font-size:13px}
 }
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button[data-case=clean]:not(:hover) svg{color:#098446}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button[data-tone=bad]:not(:hover) svg{color:#ef233c}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button[data-tone=warn]:not(:hover) svg{color:#ff7900}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button[data-tone=none]:not(:hover) svg{color:#62626c}
-#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9) .m4-modal .p2-options button[aria-pressed=true]:not(:hover) small{color:#0050ff}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal .p2-options button[data-case=clean]:not(:hover) svg{color:#098446}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal .p2-options button[data-tone=bad]:not(:hover) svg{color:#ef233c}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal .p2-options button[data-tone=warn]:not(:hover) svg{color:#ff7900}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal .p2-options button[data-tone=none]:not(:hover) svg{color:#62626c}
+#app :is(.pi4,.pi5,.pi6,.pi7,.pi8,.pi9,.pi10) .m4-modal .p2-options button[aria-pressed=true]:not(:hover) small{color:#0050ff}
 #app .pi4 .m4-result .m4-source small{overflow-wrap:anywhere}
 #app .pi4 .m4-grid .m4-field .m4-value textarea{min-width:0}
 </style>
@@ -3363,13 +3363,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app :is(.pi5,.pi6) :is(.h56-foot button,.h56-show):focus-visible{outline:2px solid #6d29d9;outline-offset:3px}
 #app .pi5 .ht-code{position:relative;z-index:1;margin:4px 8px 10px 47px;animation:ax-in .16s ease-out}
 #app .pi5 #ht-dialog .ht-code{margin:4px 0 0}
-#app :is(.pi5,.pi6,.pi7,.pi8) .ht-code .ht-code-top{background:#28282f;font:500 13px AxInter,sans-serif;color:#c9c9d2;gap:7px;padding:6px 9px 6px 16px}
-#app :is(.pi5,.pi6,.pi7,.pi8) .ht-code .ht-code-top b{color:#fff;margin-right:8px}
-#app :is(.pi5,.pi6,.pi7,.pi8) .ht-code .ht-code-top [data-ax]{--ax-box:32px;--ax-glyph:17px;--ax-round:8px;--ax-idle:white;margin-left:0}
-#app :is(.pi5,.pi6,.pi7,.pi8) .ht-code .ht-code-top :is([data-do=copy-code],[data-action=code]){margin-left:auto}
-#app :is(.pi5,.pi6,.pi7,.pi8) .ht-code pre{background:#1b1b20!important;color:#aaaab5}
-#app :is(.pi5,.pi6,.pi7,.pi8) .ht-code .tn{color:#79c5ff}
-#app :is(.pi5,.pi6,.pi7,.pi8) .ht-code .attr{color:#ffc18c}
+#app :is(.pi5,.pi6,.pi7,.pi8,.pi10) .ht-code .ht-code-top{background:#28282f;font:500 13px AxInter,sans-serif;color:#c9c9d2;gap:7px;padding:6px 9px 6px 16px}
+#app :is(.pi5,.pi6,.pi7,.pi8,.pi10) .ht-code .ht-code-top b{color:#fff;margin-right:8px}
+#app :is(.pi5,.pi6,.pi7,.pi8,.pi10) .ht-code .ht-code-top [data-ax]{--ax-box:32px;--ax-glyph:17px;--ax-round:8px;--ax-idle:white;margin-left:0}
+#app :is(.pi5,.pi6,.pi7,.pi8,.pi10) .ht-code .ht-code-top :is([data-do=copy-code],[data-action=code]){margin-left:auto}
+#app :is(.pi5,.pi6,.pi7,.pi8,.pi10) .ht-code pre{background:#1b1b20!important;color:#aaaab5}
+#app :is(.pi5,.pi6,.pi7,.pi8,.pi10) .ht-code .tn{color:#79c5ff}
+#app :is(.pi5,.pi6,.pi7,.pi8,.pi10) .ht-code .attr{color:#ffc18c}
 #app .pi5 .ht-node[aria-selected=true]>.ht-row .lk-acts button{--ax-hot:#00008c}
 #app .pi5 .hf-entry:focus-within{box-shadow:inset 3px 0 #0050ff}
 @media(prefers-reduced-motion:reduce){#app .pi5 :is(#ht-dialog[open],.h56-inner,.ht-code),#app #lk-screen.pi6 :is(#lk-grid,.six-detail) .ht-code{animation:none!important}}
@@ -3419,6 +3419,175 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  #app .pi5 #ht-issues span{display:none}
 }
 @media(prefers-reduced-motion:reduce){#app .pi5 .h55-note{animation:none}}
+</style>
+<style id="pi10">
+#app .layout.ov.pi10>.ovmain{container-type:inline-size;display:flex;flex-direction:column;overflow:auto;--sub4:#585568;--accent:#ff6200;--sp:clamp(10px,1.55vh,16px);--edge:#dedee3;--ink:#161617}
+#app .layout.ov.pi10 .pi-title{column-gap:12px}
+#app .pi10 [hidden]{display:none!important}
+#app .pi10 button{cursor:pointer}
+#app .pi10 button:disabled{opacity:.5;cursor:default}
+#app .pi10 :is(button,a,[tabindex]):focus-visible{outline:2px solid #6d29d9;outline-offset:2px}
+#app .pi10 .o10-grid{flex:1;min-height:330px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:var(--sp);color:var(--ink);font:450 clamp(14px,1.44cqw,16px)/1.4 AxInter,sans-serif;letter-spacing:-.014em;padding:2px}
+#app .pi10 :is(.o10-fields,.o10-card,.o10-dialog){display:flex;flex-direction:column;gap:clamp(8px,1.25vh,14px);min-width:0;min-height:0}
+#app .pi10 .o10-fields{overflow:auto;overscroll-behavior:contain;padding:2px 6px 2px 2px;margin:-2px;scroll-padding:4px}
+#app .pi10 .o10-card{padding:clamp(11px,1.7vh,19px) clamp(12px,1.45cqw,22px);border:1px solid var(--edge);background:white;border-radius:16px;flex:1 0 auto;justify-content:center}
+#app .pi10 .o10-preview{flex:auto;justify-content:flex-start}
+#app .pi10 :is(.o10-head,.o10-actions,.o10-row,.o10-head h2){display:flex;align-items:center;gap:8px;min-width:0}
+#app .pi10 .o10-head h2{color:#161617;font:730 clamp(16px,1.8cqw,19px)/1.25 AxInter,sans-serif;letter-spacing:-.03em;margin:0}
+#app .pi10 .o10-head h2 svg{box-sizing:border-box;background:#0050ff;color:white;width:26px;height:26px;border-radius:7px;padding:4px;flex:none}
+#app .pi10 .o10-actions{gap:4px;margin-left:auto}
+#app .pi10 .o10-head small,#app .pi10 .o10-meta{font:500 12px/1.4 AxInter,sans-serif;color:var(--sub4)}
+#app .pi10 [data-ax=icon]{--ax-box:32px;--ax-glyph:17px;flex:none}
+#app .pi10 .o10-head{gap:7px;flex-wrap:wrap}
+#app .pi10 .o10-head>.o10-actions{margin-block:-3px}
+#app .pi10 .o10-dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(620px,95vw);max-width:96vw;max-height:95vh;overflow:auto;background:white;color:#161617;border:none;border-radius:20px;box-shadow:0 12px 64px #0e0a2440;padding:20px;gap:15px;font:450 15px/1.45 AxInter,sans-serif;--edge:#dedee3;--sub4:#585568;--ink:#161617}
+#app .pi10 .o10-dialog:not([open]){display:none}
+#app .pi10 .o10-dialog::backdrop{background:#12122080}
+#app .pi10 .o10-dialog>.o10-head{justify-content:space-between}
+#app .pi10 .o10-toast:not(:empty){position:fixed;z-index:2000;bottom:15px;left:50%;transform:translateX(-50%);border-radius:12px;padding:12px 18px;font:650 14px AxInter,sans-serif;color:#fff;background:#161617;pointer-events:none}
+#app .pi10 .o10-toast:empty{display:none}
+#app .pi10 .o10-link{display:inline-flex;align-items:center;gap:5px;color:#6d29d9;background:none;border:0;padding:1px 0;font:700 13px/1.4 AxInter,sans-serif;align-self:flex-start;text-align:left}
+#app .pi10 .o10-link:hover{text-decoration:underline;color:#4b13bf}
+#app .pi10 .o10-link svg{width:16px;height:16px}
+#app .pi10 .o10-card p{margin:0;overflow-wrap:anywhere;user-select:text}
+#app .pi10 .o10-note{display:flex;gap:6px;align-items:flex-start;color:#44434d;font-size:13px;line-height:1.36}
+#app .pi10 .o10-note svg{flex:none;width:17px;height:17px;color:#ff6200;stroke-width:2.4}
+#app .pi10 .o10-note[data-tone=bad] :is(svg,b){color:#c61836}
+#app .pi10 .o10-note b{color:#161617;font-weight:650}
+#app .pi10 .o10-meter{display:flex;align-items:center;gap:14px;color:var(--sub4);font-size:12px;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+#app .pi10 .o10-meter b{color:#161617;font-weight:720}
+#app .pi10 .o10-meter>span:first-child b{font-size:17px}
+#app .pi10 .o10-meter .m4-track{flex:1;grid-template-columns:0 74% 26%}
+#app .pi10 [data-field=title] .o10-value{font-size:1.07em;font-weight:600;letter-spacing:-.02em}
+#app .pi10 .o10-value{font-size:clamp(14px,1.42cqw,16px);line-height:1.42;white-space:pre-wrap;text-wrap:pretty}
+#app .pi10 .o10-extra{border-top:1px solid var(--edge);padding-top:8px;font-size:14px;overflow-wrap:anywhere}
+#app .pi10 .o10-link[aria-expanded=true] svg{transform:rotate(180deg)}
+#app .pi10 textarea{font:inherit;border:1px solid var(--edge);border-radius:10px;padding:12px}
+#app .pi10 .o10-file{display:grid;align-items:center;grid-template-columns:minmax(85px,31%) 1fr;gap:12px;overflow-wrap:anywhere}
+#app .pi10 .o10-thumb{border:0;background:#f6f6f8;padding:0;border-radius:9px;overflow:hidden;cursor:zoom-in}
+#app .pi10 .o10-thumb img{display:block;width:100%;aspect-ratio:1.91;object-fit:contain;transition:scale .18s}
+#app .pi10 .o10-thumb:hover img{scale:1.04}
+#app .pi10 .o10-props{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:13px;margin:4px 0}
+#app .pi10 .o10-props span+span{border-left:1px solid var(--edge);padding-left:8px}
+#app .pi10 [data-field=image]>.o10-actions{margin:0;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--edge);padding-top:6px}
+#app .pi10 button.cv-download{height:32px;padding:0 10px;font-size:13px}
+#app .pi10 .o10-dialog.o10-crop{width:min(980px,94vw);height:min(830px,92vh)}
+#app .pi10 .ht-toggle{flex:none;align-self:flex-start;max-width:100%}
+#app .pi10 .o10-mat,#app .pi10 .o10-stage{background:radial-gradient(#dcdce7 .85px,transparent 1px) 0 0/14px 14px,#f8f8fb;min-height:0;flex:1;display:grid;place-items:center;overflow:hidden;border-radius:11px;position:relative}
+#app .pi10 .o10-mat{container-type:size}
+#app .pi10 .o10-cut{width:min(95cqw,calc(93cqh * var(--r10)));aspect-ratio:var(--r10);position:relative;display:grid;place-items:center;overflow:hidden;border-radius:8px}
+#app .pi10 .o10-cut img{position:absolute;width:100%;height:100%;object-fit:cover}
+#app .pi10 .o10-cut i{position:absolute;border:2px dashed white;box-shadow:0 0 0 1200px #080520a6,inset 0 0 0 1px #16161770}
+#app .pi10 .o10-caption{text-align:center;font-size:14px;color:var(--sub4)}
+#app .pi10 .o10-result{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid var(--edge);font-size:13px}
+#app .pi10 .o10-result b{margin-left:auto;max-width:52%;text-align:right}
+#app .pi10 .o10-extra p{margin-block:5px}
+#app .pi10 .o10-pass{display:flex;align-items:center;gap:4px;color:#066444;font:650 13px AxInter,sans-serif}
+#app .pi10 [data-field=url] .o10-row{flex-wrap:wrap;justify-content:space-between}
+#app .pi10 :is(.o10-result,.o10-pass) svg{width:16px;height:16px;color:#098446;flex:none}
+#app .pi10 .o10-result[data-state="1"] svg{color:#ff7900}
+#app .pi10 .o10-result[data-state="2"] svg{color:#c61836}
+#app .pi10 .o10-pair{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;flex:1}
+#app .pi10 :is(.o10-switch,.o10-nets,.o10-bottom){display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+#app .pi10 .o10-switch{border-top:1px solid var(--edge);padding-top:12px}
+#app .pi10 .o10-nets{gap:clamp(7px,1cqw,14px);padding-top:3px}
+#app .pi10 .o10-nets button{display:grid;place-items:center;position:relative;width:clamp(30px,3.8cqw,40px);aspect-ratio:1;border:0;border-radius:50%;background:var(--brand);color:white;padding:0;transition:scale .16s}
+#app .pi10 .o10-nets button:hover{scale:1.08}
+#app .pi10 .o10-nets button[aria-pressed=true]:before{content:"";position:absolute;top:-9px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#6d29d9}
+#app .pi10 .o10-nets svg{width:55%;height:55%}
+#app .pi10 .o10-nets [data-brand=Instagram] svg{width:65%;height:65%}
+#app .pi10 .o10-nets [data-brand=Facebook] svg{width:99%;height:99%}
+#app .pi10 .o10-nets [data-brand=WhatsApp] svg{width:65%;height:65%}
+#app .pi10 .o10-bottom{gap:6px}
+#app .pi10 .o10-switch .ht-toggle{min-height:36px}
+#app .pi10 .o10-switch .ht-toggle button{min-height:30px;font-size:13px;padding:0 10px}
+@container(max-width:850px){#app .pi10 .o10-switch .ht-toggle button{padding-inline:6px;font-size:12px}#app .pi10 .o10-nets{gap:6px}#app .pi10 .o10-nets button{width:27px}}
+#app .pi10 .o10-post{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale10));transform-origin:center;max-width:none;line-height:1.32;font-family:"Segoe UI",Arial,sans-serif;letter-spacing:normal;color:#131416;border-radius:11px}
+#app .pi10 .o10-post .og-ig{align-items:center}
+#app .pi10 .o10-post .og-ig-link{align-self:center}
+#app .pi10 .o10-post .og-x strong{font-size:15px;line-height:20px;padding:3px 6px}
+#app .pi10 .o10-post .og-sender .avatar:not(.axo-photo),#app .pi10 .o10-post .x-post .avatar{font-size:19px}
+#app .pi10 .o10-context{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--sub4)}
+#app .pi10 .o10-context b{font-size:14px;color:#161617}
+#app .pi10 .o10-missing{display:grid;place-items:center;background:#e8e8ec;color:#575761;height:95px;min-width:100px;font-size:14px}
+#app .pi10 .o10-post .og-li .o10-missing{height:65px}
+#app .pi10 .o10-post .og-x .o10-missing{height:165px}
+#app .pi10 .o10-dialog.o10-large{width:96vw;height:95vh}
+#app .pi10 .o10-zoom{flex:1;display:flex;gap:18px;min-height:0}
+#app .pi10 .o10-large:not(:has([data-slot=second])){max-width:860px}
+#app .pi10 .o10-large .o10-head .ht-toggle{margin-left:auto;margin-right:8px}
+#app .pi10 .o10-large .o10-switch{justify-content:center;gap:20px}
+#app .pi10 .o10-large .o10-context{justify-content:center;gap:14px}
+#app .pi10 .o10-dialog.o10-code{width:min(830px,92vw)}
+#app .pi10 .ht-code{flex:none}
+#app .pi10 .o10-code .ht-code .ht-code-top button[data-ax]{margin-left:auto}
+#app .pi10 .o10-code pre code{display:block;color:white;font:14px/1.6 monospace}
+#app .pi10 .o10-empty{grid-column:1/-1;align-self:center;text-align:center;padding:30px}
+#app .pi10 .o10-empty svg{width:50px;height:50px;color:#585568}
+#app .pi10 .p2-options svg{flex:none}
+#app .pi10 .p2-options button{font:650 14px AxInter,sans-serif}
+#app .pi10 .p2-options button:hover svg{color:white}
+#app .pi10 .o10-post .o10-lit{outline:2px solid #6d29d9;outline-offset:-1px;border-radius:4px}
+#app .pi10 .o10-arrive[data-level]{border-color:#ff7900;box-shadow:inset 0 0 0 1px #ff7900;outline:none}
+#app .pi10 .o10-arrive[data-level=bad]{border-color:#ef233c;box-shadow:inset 0 0 0 1px #ef233c}
+#app .pi10 .o10-card p.o10-value{color:#161617}
+#app .pi10 .o10-fields{scrollbar-gutter:stable}
+#app .pi10 .o10-card{transition:border-color .2s,box-shadow .2s}
+@media(max-height:705px){
+ #app .pi10 .o10-card{gap:7px;padding:10px 12px}
+ #app .pi10 .o10-pair{gap:8px}
+ #app .pi10 .o10-switch{padding-top:10px}
+ #app .pi10 .o10-fields{gap:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #app .pi10 .o10-dialog[open]{animation:og-enter .16s ease-out}
+ #app .pi10 .o10-extra{animation:og-enter .18s ease-out}
+}
+@media(prefers-reduced-motion:reduce){#app .pi10 *,#app .pi10 *::before{transition:none!important;animation:none!important}}
+#app .pi10 .o10-fields .o10-card{padding-block:clamp(10px,1.4vh,14px);gap:clamp(6px,.94vh,10px)}
+#app .pi10 .o10-fields .o10-card .o10-head{min-height:26px}
+#app .pi10 .o10-file{grid-template-columns:clamp(90px,13cqw,150px) minmax(0,1fr)}
+#app .pi10 .o10-switch .ht-toggle button{padding-inline:8px}
+#app .pi10 .o10-pair .o10-switch{flex-wrap:nowrap}
+#app .pi10 .o10-nets{flex-wrap:nowrap}
+#app .pi10 .o10-fields .o10-head small{font-size:12px}
+#app .pi10 .o10-fields .o10-card>.o10-actions [data-ax]{--ax-box:32px}
+@container(max-width:850px){
+ #app .pi10 .o10-fields .o10-card>.o10-actions [data-ax]{--ax-box:26px;--ax-glyph:16px}
+ #app .pi10 .o10-fields .o10-head{gap:4px}
+ #app .pi10 .o10-fields .o10-head h2,#app .pi10 .o10-head h2{font-size:15px;gap:6px}
+ #app .pi10 .o10-fields .o10-head small{font-size:11px}
+ #app .pi10 .o10-fields .o10-head>.o10-actions,#app .pi10 .o10-preview .o10-actions{gap:2px;--ax-box:27px}
+ #app .pi10 .o10-head [data-ax=icon]{--ax-box:27px;--ax-glyph:16px}
+ #app .pi10 .o10-switch .ht-toggle button{padding-inline:5px;font-size:12px}
+ #app .pi10 .o10-fields .o10-card .o10-link{font-size:12px}
+ #app .pi10 .o10-nets{gap:5px}
+ #app .pi10 .o10-props{font-size:12px}
+ #app .pi10 .o10-switch{gap:6px}
+}
+@container(max-width:690px){
+ #app .pi10 .o10-nets button{width:24px}
+ #app .pi10 .o10-fields .o10-head small{order:3;flex:0 0 100%;padding-left:32px}
+ #app .pi10 .o10-head>.o10-actions{gap:1px}
+ #app .pi10 .o10-head h2{font-size:14px}
+ #app .pi10 .o10-fields .o10-card>.o10-actions [data-ax]{--ax-box:24px}
+ #app .pi10 .o10-fields .o10-card>.o10-actions{gap:3px}
+ #app .pi10 .o10-head [data-ax=icon]{--ax-box:25px}
+}
+@container(max-width:590px){
+ #app .pi10 .o10-grid{display:flex;flex-direction:column;overflow:visible}
+ #app .pi10 .o10-preview{min-height:490px;order:-1}
+ #app .pi10 .o10-fields{overflow:visible}
+ #app .pi10 .o10-switch{flex-wrap:wrap}
+}
+#app .pi10 .ht-toggle[aria-label="Zařízení"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:146px;align-self:center}
+#app .pi10 .ht-toggle[aria-label="Zařízení"] button{padding-inline:0;min-width:0;font-size:13px}
+@container(max-width:850px){
+ #app .pi10 .o10-switch .ht-toggle[aria-label="Zařízení"]{width:120px}
+ #app .pi10 .o10-switch .ht-toggle[aria-label="Zařízení"] button{font-size:12px}
+}
+@container(max-width:690px){#app .pi10 .o10-pair .o10-switch{flex-wrap:wrap}}
+
 </style>
 <style id="pi9">
 #app .layout.ov.pi9>.ovmain{container-type:inline-size;display:flex;flex-direction:column;overflow:auto;--sub4:#585568;--accent:#ff6200;--sp:clamp(10px,1.55vh,16px);--edge:#dedee3;--ink:#161617}
@@ -3761,19 +3930,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 #app .pi8 .p8-btn:disabled{opacity:.5;cursor:default}
 #app .pi8 :is(.p8-notice,.p8-msg):not(:empty){position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:11px 16px;border-radius:12px;background:#161617;color:white;font:650 14px AxInter,sans-serif;pointer-events:none;z-index:9}
 
-#app .pi8 .ht-code{margin:0}
-#app .pi8 .ht-code .ht-code-top button{margin-left:auto}
-#app .pi8 .ht-code pre{display:block;padding:13px 0;max-height:51vh;overflow:auto;overscroll-behavior:contain}
-#app .pi8 .ht-code pre:before{display:none}
-#app .pi8 .p7-line{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding-right:12px;line-height:1.75}
-#app .pi8 .p7-line button{font:inherit;color:#b5b5c1;background:none;border:0;border-right:1px solid #ffffff25;text-align:right;padding:0 12px 0 0;cursor:pointer;align-self:stretch}
-#app .pi8 .p7-line button:focus-visible{outline-offset:-2px;outline-color:white}
-#app .pi8 .p7-line[data-price=true]{background:#ffffff12;box-shadow:inset 3px 0 #79c5ff}
-#app .pi8 .p7-line:has(button:hover){background:#ffffff22}
-#app .pi8 .p7-line:has(button[aria-pressed=true]){background:#462790;box-shadow:inset 3px 0 #bc9cff}
+#app :is(.pi8,.pi10) .ht-code{margin:0}
+#app :is(.pi8,.pi10) .ht-code .ht-code-top button{margin-left:auto}
+#app :is(.pi8,.pi10) .ht-code pre{display:block;padding:13px 0;max-height:51vh;overflow:auto;overscroll-behavior:contain}
+#app :is(.pi8,.pi10) .ht-code pre:before{display:none}
+#app :is(.pi8,.pi10) .p7-line{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding-right:12px;line-height:1.75}
+#app :is(.pi8,.pi10) .p7-line button{font:inherit;color:#b5b5c1;background:none;border:0;border-right:1px solid #ffffff25;text-align:right;padding:0 12px 0 0;cursor:pointer;align-self:stretch}
+#app :is(.pi8,.pi10) .p7-line button:focus-visible{outline-offset:-2px;outline-color:white}
+#app :is(.pi8,.pi10) .p7-line[data-price=true]{background:#ffffff12;box-shadow:inset 3px 0 #79c5ff}
+#app :is(.pi8,.pi10) .p7-line:has(button:hover){background:#ffffff22}
+#app :is(.pi8,.pi10) .p7-line:has(button[aria-pressed=true]){background:#462790;box-shadow:inset 3px 0 #bc9cff}
 
-#app .pi8 .ht-code .ht-code-top button[data-ax]{margin-left:auto}
-#app .pi8 .p7-line>span{white-space:pre-wrap;overflow-wrap:anywhere}
+#app :is(.pi8,.pi10) .ht-code .ht-code-top button[data-ax]{margin-left:auto}
+#app :is(.pi8,.pi10) .p7-line>span{white-space:pre-wrap;overflow-wrap:anywhere}
 #app .pi8 .p8-map>div,#app .pi8 .p8-map>button{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;width:100%;border:0;background:white;border-radius:10px;color:#161617;font:500 14px AxInter,sans-serif}
 #app .pi8 .p8-map>[aria-current=true]{background:#0050ff;color:white}
 #app .pi8 .p8-map>button:not([aria-current=true]):hover{background:#6d29d9;color:white}
@@ -4685,21 +4854,21 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 /* From Uiverse.io by satyamchaudharydev - https://uiverse.io/satyamchaudharydev/afraid-yak-30
    MIT License, Copyright (c) satyamchaudharydev (satyam) */
 /* AXO 13 a 55 • vlastní animace obsahu, společný tooltip AXO */
-#app :is(#cv,.pi8,.pi9) button.cv-download:enabled{
+#app :is(#cv,.pi8,.pi9,.pi10) button.cv-download:enabled{
  position:relative;overflow:hidden;text-align:center;border-radius:11px;
  background:#6d29d9;color:#fff;border:0;box-shadow:none;
  font-weight:650;font-family:AxInter,Inter,Arial,sans-serif;
  transition:background-color .15s,box-shadow .15s,scale 90ms
 }
-#app :is(#cv,.pi8,.pi9) button.cv-download:enabled:hover{background:#4b13bf}
-#app :is(#cv,.pi8,.pi9) button.cv-download:enabled:active{scale:.98}
-#app :is(#cv,.pi8,.pi9) button.cv-download:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:0 0 0 2px #6d29d9}
-:is(#cv,.pi8,.pi9) .cv-dl-frame{position:relative;display:grid;align-items:center;width:100%;height:100%;overflow:hidden;color:inherit}
-:is(#cv,.pi8,.pi9) .cv-dl-label,:is(#cv,.pi8,.pi9) .cv-dl-icon{display:flex;align-items:center;justify-content:center;top:0;width:100%;height:100%;position:relative;transition:transform .26s var(--ax-ease);white-space:nowrap}
-:is(#cv,.pi8,.pi9) .cv-dl-icon{transform:translateY(100%);position:absolute;left:0}
-:is(#cv,.pi8,.pi9) .cv-dl-icon svg{width:20px;height:20px;stroke-width:1.8}
-:is(#cv,.pi8,.pi9) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-label{transform:translateY(-100%)}
-:is(#cv,.pi8,.pi9) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-icon{transform:translateY(0)}
+#app :is(#cv,.pi8,.pi9,.pi10) button.cv-download:enabled:hover{background:#4b13bf}
+#app :is(#cv,.pi8,.pi9,.pi10) button.cv-download:enabled:active{scale:.98}
+#app :is(#cv,.pi8,.pi9,.pi10) button.cv-download:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:0 0 0 2px #6d29d9}
+:is(#cv,.pi8,.pi9,.pi10) .cv-dl-frame{position:relative;display:grid;align-items:center;width:100%;height:100%;overflow:hidden;color:inherit}
+:is(#cv,.pi8,.pi9,.pi10) .cv-dl-label,:is(#cv,.pi8,.pi9,.pi10) .cv-dl-icon{display:flex;align-items:center;justify-content:center;top:0;width:100%;height:100%;position:relative;transition:transform .26s var(--ax-ease);white-space:nowrap}
+:is(#cv,.pi8,.pi9,.pi10) .cv-dl-icon{transform:translateY(100%);position:absolute;left:0}
+:is(#cv,.pi8,.pi9,.pi10) .cv-dl-icon svg{width:20px;height:20px;stroke-width:1.8}
+:is(#cv,.pi8,.pi9,.pi10) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-label{transform:translateY(-100%)}
+:is(#cv,.pi8,.pi9,.pi10) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-icon{transform:translateY(0)}
 #cv #cmpsave.cv-download{height:40px;padding-inline:16px}
 /* QT1.1 • příjem obrázků a výchozí nastavení */
 #app #cv #cvleft{border:none;background:none;box-shadow:none;padding:0}
@@ -5900,11 +6069,11 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .og-file img{display:block;width:8em;height:auto;border-radius:8px}
 .og-feedback:not(:empty){position:fixed;bottom:12%;left:50%;transform:translateX(-50%);z-index:1000;border-radius:10px;padding:.65em 1em;color:white;background:#242036;box-shadow:var(--axo-card-shadow)}
 .og-stage{display:grid;align-items:center;min-height:clamp(245px,23vw,380px);padding:1em;background:#f6f6fb;border:1px solid #ebebf3;border-radius:12px}
-.og-stage #social-body{min-width:0;width:100%}
+.og-stage :is(#social-body,.o10-post){min-width:0;width:100%}
 .og-stage .og-li{background:white}
 .og-stage .og-ig-card{background:white;box-shadow:0 2px 10px #26234d12}
 .og-note{color:#525264;margin-top:1.05em;font-size:.93em}
-@media(prefers-reduced-motion:no-preference){#social-body>div{animation:og-enter .2s ease-out}@keyframes og-enter{from{opacity:.5;transform:translateY(4px)}}}
+@media(prefers-reduced-motion:no-preference){:is(#social-body,.o10-post)>div{animation:og-enter .2s ease-out}@keyframes og-enter{from{opacity:.5;transform:translateY(4px)}}}
 @media(max-width:1100px){.og-stage{padding:.6em}.og-file img{width:6.5em}.og-label small{font-size:.82em}.og-field{padding:.7em 0}}
 .og-preview{overflow-anchor:none}
 .social-tabs{display:flex;align-items:center;justify-content:center;gap:clamp(15px,1.55vw,28px);padding:1.7em 0 1.15em}
@@ -5924,29 +6093,29 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .og-ig-card>div{padding:12px 15px}
 .og-ig-card strong{font-weight:600;margin-bottom:4px}
 @media(max-width:380px){.social-tabs{gap:10px}.social-tabs button{width:32px}}
-#social-body{font:15px/1.32 Arial,sans-serif;overflow-wrap:anywhere;max-width:560px;margin:auto}
-#social-body img{display:block;width:100%;height:auto;object-fit:cover}
-#social-body strong,#social-body span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-#social-body small{display:block;color:#65676b;font-size:13px}
+:is(#social-body,.o10-post){font:15px/1.32 Arial,sans-serif;overflow-wrap:anywhere;max-width:560px;margin:auto}
+:is(#social-body,.o10-post) img{display:block;width:100%;height:auto;object-fit:cover}
+:is(#social-body,.o10-post) strong,:is(#social-body,.o10-post) span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+:is(#social-body,.o10-post) small{display:block;color:#65676b;font-size:13px}
 .og-fb{background:#f0f2f5;border:1px solid #dadde1;color:#050505;overflow:hidden}
 .og-fb>div{padding:10px 14px 12px}
 .og-fb small{text-transform:uppercase}
 .og-fb strong{font:600 17px/1.25 "Segoe UI",Arial,sans-serif;margin:4px 0}
-#social-body .og-fb span{color:#65676b;-webkit-line-clamp:1}
+:is(#social-body,.o10-post) .og-fb span{color:#65676b;-webkit-line-clamp:1}
 .og-li{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #dfdfde;border-radius:9px;color:#191919}
-#social-body .og-li img{width:30%;max-width:128px;aspect-ratio:1.91;flex:none;border-radius:4px}
+:is(#social-body,.o10-post) .og-li img{width:30%;max-width:128px;aspect-ratio:1.91;flex:none;border-radius:4px}
 .og-li strong{font-size:14px;line-height:1.43;margin-bottom:4px}
 .og-x>div{position:relative;overflow:hidden;border:1px solid #cfd9de;border-radius:16px}
-#social-body .og-x img{aspect-ratio:2}
-#social-body .og-x strong{position:absolute;bottom:12px;left:12px;max-width:calc(100% - 24px);padding:2px 6px;color:white;background:#000c;font-size:13px;font-weight:400;border-radius:4px;display:block;white-space:nowrap;text-overflow:ellipsis}
-#social-body .og-x small{margin-top:5px;color:#536471}
+:is(#social-body,.o10-post) .og-x img{aspect-ratio:2}
+:is(#social-body,.o10-post) .og-x strong{position:absolute;bottom:12px;left:12px;max-width:calc(100% - 24px);padding:2px 6px;color:white;background:#000c;font-size:13px;font-weight:400;border-radius:4px;display:block;white-space:nowrap;text-overflow:ellipsis}
+:is(#social-body,.o10-post) .og-x small{margin-top:5px;color:#536471}
 .og-wa{background:#fff;border-radius:10px;padding:16px 21px}
 .og-message{position:relative;background:#d9fdd3;border-radius:10px 0 10px 10px;padding:4px;max-width:360px;margin-left:auto;box-shadow:0 1px 1px #0002;color:#111b21}
 .og-message:after{content:"";position:absolute;left:100%;top:0;border-top:11px solid #d9fdd3;border-right:9px solid transparent}
 .og-attachment{background:#0000000d;overflow:hidden;border-radius:7px}
 .og-attachment>div{padding:8px 10px;font-size:14px}
 .og-attachment span{margin:3px 0 5px;color:#48575e;font-size:13px}
-#social-body .og-attachment small,#social-body .og-sent small{color:#52656a;font-size:12px}
+:is(#social-body,.o10-post) .og-attachment small,:is(#social-body,.o10-post) .og-sent small{color:#52656a;font-size:12px}
 .og-sent{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:end;padding:6px 5px 2px;color:#027eb5;font-size:14px}
 .og-sent small{margin-left:auto}
 .og-sent svg{width:18px;vertical-align:middle}
@@ -6195,7 +6364,7 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .size-switch button{padding:8px;border-radius:50%}
 .size-switch svg{stroke:currentColor;fill:none;stroke-width:1.7}
 .social-screen .og-note{justify-content:center;border:0;padding:8px;background:#ffffffdf;border-radius:11px}
-.social-screen #social-body{background:white;border-radius:18px;box-shadow:0 3px 14px #25293f12,0 0 0 1px #2320390b;overflow:hidden}
+.social-screen :is(#social-body,.o10-post){background:white;border-radius:18px;box-shadow:0 3px 14px #25293f12,0 0 0 1px #2320390b;overflow:hidden}
 .og-sender,.og-reactions{display:flex;align-items:center;gap:10px;padding:10px 14px;font-weight:600;line-height:1.15}
 .og-sender .avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:white;background:#0741b3}
 .og-sender small{font-weight:400;margin-top:3px}
@@ -6203,7 +6372,7 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .og-sender i:last-child{margin-left:auto;font-size:15px;color:#535363}
 [data-net=WhatsApp] .og-sender{background:#075e54;color:white}
 [data-net=WhatsApp] .og-sender .avatar,[data-net=Instagram] .og-sender .avatar{background:linear-gradient(135deg,#673c99,#d74684)}
-[data-net=WhatsApp] .og-sender i:last-child,[data-net=WhatsApp] #social-body .og-sender small{color:white}
+[data-net=WhatsApp] .og-sender i:last-child,[data-net=WhatsApp] :is(#social-body,.o10-post) .og-sender small{color:white}
 .og-reactions{border-top:1px solid #eee;justify-content:center;color:#55606d;font-size:13px}
 .social-screen .og-wa,.social-screen .og-fb{border-radius:0;border:0}
 
@@ -6248,7 +6417,7 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .og-length{position:relative;display:flex}
 .og-length button{display:flex;align-items:center;gap:5px;font:400 13px/1.2 Arial,sans-serif;color:#60606a;background:none;padding:0;border:none;cursor:help}
 .og-length button:hover,.og-length button:focus-visible{color:#6634dc}
-.og-grid .og-length button svg:not(.social-tabs svg,#social-body svg){width:15px;height:15px}
+.og-grid .og-length button svg:not(.social-tabs svg,:is(#social-body,.o10-post) svg){width:15px;height:15px}
 .og-limit-tip{display:none;position:absolute;top:calc(100% + 6px);right:0;width:min(254px,75cqw);padding:10px 12px;border-radius:8px;color:white;background:#292831;font:400 13px/1.45 Arial,sans-serif;z-index:5;box-shadow:0 3px 12px #24213722}
 .og-limit-tip:before{content:"";position:absolute;bottom:100%;inset-inline:0;height:7px}
 .og-length:hover button:not([data-dismiss])+.og-limit-tip,.og-length button:focus:not([data-dismiss])+.og-limit-tip{display:block}
@@ -6336,7 +6505,7 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .og-toolbar :is(.social-tabs,.size-switch) button{width: min(12cqw,52px)}
 .og-preview .size-switch[hidden]{display:none}
 .og-preview[data-net="HTML"] .og-canvas{padding:10px 0 0;background:none}
-.og-preview[data-net="HTML"] #social-body{width:100%;height:100%;max-width:none;min-height:0;border-radius:10px;box-shadow:none;background:#302c42}
+.og-preview[data-net="HTML"] :is(#social-body,.o10-post){width:100%;height:100%;max-width:none;min-height:0;border-radius:10px;box-shadow:none;background:#302c42}
 .og-preview .ht-code{margin:0;height:100%;display:flex;flex-direction:column;box-shadow:none}
 .og-preview .ht-code-top{flex:none}
 .og-preview .og-source{overflow:auto;overscroll-behavior:contain;padding:14px 12px}
@@ -6344,9 +6513,9 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .og-source-line+.og-source-line{margin-top:10px}
 .og-source-line:before{content:attr(data-n);color:#a59fba;border-right:1px solid #ffffff25;padding-right:10px;user-select:none}
 .og-source-line .val{color:#abe3af}
-#social-body .og-source-line code span{display:inline;margin:0;padding:0;white-space:inherit;font:inherit}
-#social-body .ht-code-top button{width:auto;white-space:nowrap;flex:none}
-#social-body .ht-code-top button svg{width:15px;height:15px;flex:none}
+:is(#social-body,.o10-post) .og-source-line code span{display:inline;margin:0;padding:0;white-space:inherit;font:inherit}
+:is(#social-body,.o10-post) .ht-code-top button{width:auto;white-space:nowrap;flex:none}
+:is(#social-body,.o10-post) .ht-code-top button svg{width:15px;height:15px;flex:none}
 
 .og-url-info button{gap:9px}
 .og-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1ee308;flex:none}
@@ -6361,60 +6530,60 @@ button:is(.tile, .ovcard, .card, .im-card):focus-visible {
 .og-url-date{display:block;color:#cecbda;margin-top:3px}
 .og-ops a.og-action{text-decoration:none}
 .og-preview:not([data-net=HTML]) .og-stage{position:relative;display:block}
-.og-preview:not([data-net=HTML]) #social-body{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--og-scale,1));transform-origin:center;max-width:none;line-height:1.32;font-family:"Segoe UI",Arial,sans-serif;color:#131416;border-radius:10px}
-#social-body .og-sender{font-size:15px;line-height:1.25;gap:10px;padding:12px 16px}
-#social-body .avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:white;background-color:#0054fc;flex:none;font:600 23px/1 Arial}
-#social-body .og-sender small{font-weight:400;font-size:13px;margin-top:3px}
-#social-body .og-sender small svg{width:12px;height:12px;vertical-align:-1px}
-#social-body .og-sender i{display:flex;align-items:center;gap:18px;font:600 16px Arial;color:inherit}
-#social-body .og-reactions{justify-content:space-around;gap:4px;padding:10px 6px;font-size:14px;color:#565c65}
-#social-body .og-reactions>div{display:flex;gap:7px;align-items:center}
-#social-body .og-fb img{aspect-ratio:1.91;object-fit:cover}
-#social-body .og-fb>div{padding:10px 16px 12px}
-#social-body .og-fb strong{font:600 17px/21px "Segoe UI",Arial,sans-serif;margin:3px 0 0}
-#social-body .og-fb span{margin-top:3px;font-size:15px;line-height:20px}
-#social-body .og-fb span[hidden]{display:none}
-.phone #social-body .og-fb strong{font-size:16px}
-.phone #social-body .og-fb>div{padding:9px 12px}
-[data-net=LinkedIn] #social-body .avatar{border-radius:1px;width:48px;height:48px}
-#social-body .og-li{margin:0;border:none;border-radius:0;padding:13px;background:#edf3f7;gap:14px}
-#social-body .og-li img{width:120px;height:68px;aspect-ratio:auto;object-fit:cover;border-radius:6px}
-#social-body .og-li strong{font:600 15px/21px Arial;margin:0 0 5px}
-#social-body .og-li small{font-size:13px;color:#666}
-.phone #social-body .og-li img{width:96px;height:58px}
-.phone #social-body .og-li{padding:10px;gap:10px}
-.phone #social-body .og-li strong{font-size:14px;line-height:18px}
+.og-preview:not([data-net=HTML]) :is(#social-body,.o10-post){position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--og-scale,1));transform-origin:center;max-width:none;line-height:1.32;font-family:"Segoe UI",Arial,sans-serif;color:#131416;border-radius:10px}
+:is(#social-body,.o10-post) .og-sender{font-size:15px;line-height:1.25;gap:10px;padding:12px 16px}
+:is(#social-body,.o10-post) .avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:white;background-color:#0054fc;flex:none;font:600 23px/1 Arial}
+:is(#social-body,.o10-post) .og-sender small{font-weight:400;font-size:13px;margin-top:3px}
+:is(#social-body,.o10-post) .og-sender small svg{width:12px;height:12px;vertical-align:-1px}
+:is(#social-body,.o10-post) .og-sender i{display:flex;align-items:center;gap:18px;font:600 16px Arial;color:inherit}
+:is(#social-body,.o10-post) .og-reactions{justify-content:space-around;gap:4px;padding:10px 6px;font-size:14px;color:#565c65}
+:is(#social-body,.o10-post) .og-reactions>div{display:flex;gap:7px;align-items:center}
+:is(#social-body,.o10-post) .og-fb img{aspect-ratio:1.91;object-fit:cover}
+:is(#social-body,.o10-post) .og-fb>div{padding:10px 16px 12px}
+:is(#social-body,.o10-post) .og-fb strong{font:600 17px/21px "Segoe UI",Arial,sans-serif;margin:3px 0 0}
+:is(#social-body,.o10-post) .og-fb span{margin-top:3px;font-size:15px;line-height:20px}
+:is(#social-body,.o10-post) .og-fb span[hidden]{display:none}
+.phone :is(#social-body,.o10-post) .og-fb strong{font-size:16px}
+.phone :is(#social-body,.o10-post) .og-fb>div{padding:9px 12px}
+[data-net=LinkedIn] :is(#social-body,.o10-post) .avatar{border-radius:1px;width:48px;height:48px}
+:is(#social-body,.o10-post) .og-li{margin:0;border:none;border-radius:0;padding:13px;background:#edf3f7;gap:14px}
+:is(#social-body,.o10-post) .og-li img{width:120px;height:68px;aspect-ratio:auto;object-fit:cover;border-radius:6px}
+:is(#social-body,.o10-post) .og-li strong{font:600 15px/21px Arial;margin:0 0 5px}
+:is(#social-body,.o10-post) .og-li small{font-size:13px;color:#666}
+.phone :is(#social-body,.o10-post) .og-li img{width:96px;height:58px}
+.phone :is(#social-body,.o10-post) .og-li{padding:10px;gap:10px}
+.phone :is(#social-body,.o10-post) .og-li strong{font-size:14px;line-height:18px}
 .phone[data-net=LinkedIn] .og-reactions>div{flex-direction:column;gap:4px;font-size:12px}
-#social-body .x-post{display:flex;gap:10px;padding:12px 16px 0}
+:is(#social-body,.o10-post) .x-post{display:flex;gap:10px;padding:12px 16px 0}
 .x-inner{min-width:0;flex:1}
 .x-name{color:#536471;font-size:15px;line-height:21px}
 .x-name b{color:#101418}.x-name i{float:right;font-style:normal}
-#social-body .og-x{margin:10px 0 0}
-#social-body .og-x img{aspect-ratio:1.91}
-#social-body .og-x strong{bottom:10px;left:10px;max-width:calc(100% - 20px);background:#000b;font:400 13px/18px Arial;padding:1px 5px}
-#social-body .x-post .og-reactions{border:none;justify-content:space-between;padding:12px 0;color:#536471}
-#social-body .x-post .og-reactions div:nth-last-child(2){margin-right:-12%}
-#social-body .og-ig{display:flex;align-items:flex-end;flex-direction:column;margin:0;padding:14px 14px 18px}
-#social-body .og-ig-link{background:#465fff;margin:0 0 3px;padding:9px 14px;max-width:95%;text-align:left;border-radius:19px 19px 5px 19px}
-#social-body .og-ig-card{width:324px;max-width:100%;border-radius:18px 5px 18px 18px;background:#f0f0f0}
-#social-body .og-ig-card img{aspect-ratio:1.91}
-#social-body .og-ig-card span{font-size:14px;line-height:18px;color:#555;margin:4px 0}
-#social-body .og-ig-card strong{font-size:15px;line-height:19px}
-.phone #social-body .og-ig-card{width:268px}
-[data-net=Instagram] #social-body .og-sender{border-bottom:1px solid #e6e6e6}
-#social-body .og-wa{background:white;padding:16px}
-#social-body .og-message{margin:0 0 0 auto;max-width:366px;padding:4px;border-radius:13px}
-#social-body .og-attachment{background:#0000000c;border-radius:9px}
-#social-body .og-attachment strong{font-size:14px;line-height:19px;font-weight:600}
-#social-body .og-attachment span{font-size:13px;line-height:17px;margin:3px 0 4px;color:#49605b}
-#social-body .og-attachment img{aspect-ratio:1.91}
-#social-body .og-sent{gap:4px 9px;font-size:14px;padding:6px 6px 3px}
-#social-body .og-sent small{display:flex;align-items:center;gap:4px}
-.phone #social-body .og-message{max-width:311px}
-.phone #social-body .og-sent{font-size:15px}
-.phone #social-body .og-sender{padding:9px 13px}
-.phone #social-body .og-attachment span{font-size:14px;line-height:18px}
-.phone #social-body .og-sender .avatar{width:35px;height:35px}
+:is(#social-body,.o10-post) .og-x{margin:10px 0 0}
+:is(#social-body,.o10-post) .og-x img{aspect-ratio:1.91}
+:is(#social-body,.o10-post) .og-x strong{bottom:10px;left:10px;max-width:calc(100% - 20px);background:#000b;font:400 13px/18px Arial;padding:1px 5px}
+:is(#social-body,.o10-post) .x-post .og-reactions{border:none;justify-content:space-between;padding:12px 0;color:#536471}
+:is(#social-body,.o10-post) .x-post .og-reactions div:nth-last-child(2){margin-right:-12%}
+:is(#social-body,.o10-post) .og-ig{display:flex;align-items:flex-end;flex-direction:column;margin:0;padding:14px 14px 18px}
+:is(#social-body,.o10-post) .og-ig-link{background:#465fff;margin:0 0 3px;padding:9px 14px;max-width:95%;text-align:left;border-radius:19px 19px 5px 19px}
+:is(#social-body,.o10-post) .og-ig-card{width:324px;max-width:100%;border-radius:18px 5px 18px 18px;background:#f0f0f0}
+:is(#social-body,.o10-post) .og-ig-card img{aspect-ratio:1.91}
+:is(#social-body,.o10-post) .og-ig-card span{font-size:14px;line-height:18px;color:#555;margin:4px 0}
+:is(#social-body,.o10-post) .og-ig-card strong{font-size:15px;line-height:19px}
+.phone :is(#social-body,.o10-post) .og-ig-card{width:268px}
+[data-net=Instagram] :is(#social-body,.o10-post) .og-sender{border-bottom:1px solid #e6e6e6}
+:is(#social-body,.o10-post) .og-wa{background:white;padding:16px}
+:is(#social-body,.o10-post) .og-message{margin:0 0 0 auto;max-width:366px;padding:4px;border-radius:13px}
+:is(#social-body,.o10-post) .og-attachment{background:#0000000c;border-radius:9px}
+:is(#social-body,.o10-post) .og-attachment strong{font-size:14px;line-height:19px;font-weight:600}
+:is(#social-body,.o10-post) .og-attachment span{font-size:13px;line-height:17px;margin:3px 0 4px;color:#49605b}
+:is(#social-body,.o10-post) .og-attachment img{aspect-ratio:1.91}
+:is(#social-body,.o10-post) .og-sent{gap:4px 9px;font-size:14px;padding:6px 6px 3px}
+:is(#social-body,.o10-post) .og-sent small{display:flex;align-items:center;gap:4px}
+.phone :is(#social-body,.o10-post) .og-message{max-width:311px}
+.phone :is(#social-body,.o10-post) .og-sent{font-size:15px}
+.phone :is(#social-body,.o10-post) .og-sender{padding:9px 13px}
+.phone :is(#social-body,.o10-post) .og-attachment span{font-size:14px;line-height:18px}
+.phone :is(#social-body,.o10-post) .og-sender .avatar{width:35px;height:35px}
 .summary .ovmain{display:flex;flex-direction:column;container-type:inline-size}
 .summary .ovhead{flex:none}
 .summary h1:focus{outline:none}
@@ -8698,7 +8867,437 @@ function ogUrlReport(raw,page,canonical,response){
   const state=Math.max(...rows.map(r=>r.state));
   return {href:u?.href,rows,state,title:['V pořádku','Vyžaduje kontrolu','Chybná URL'][state]};
 }
+function postMarkup10(net,phone,tags,url,domain,image){
+  const glyph=(key)=>{
+    const lines={
+      like:'M7 10v11H3V10h4l5-8q4 0 2 7h6q2 0 1 4l-2 7H7',
+      comment:'M20 15a9 9 0 1 0-13 5l-4 2 2-5 M20 15q-1 4-6 6',
+      share:'M3 19q1-11 11-11V3l8 9-8 8v-5q-7-1-11 4Z',
+      repost:'M3 7l4-4 4 4M7 3v13q0 3 3 3h3m8-2-4 4-4-4m4 4V8q0-3-3-3h-3',
+      send:'M2 10 22 2l-8 20-3-9ZM11 13 22 2',
+      heart:'M12 21 3 12C-3 3 8-1 12 6c4-7 15-3 9 6Z',
+      stats:'M4 20v-8m5 8V3m6 17V8m5 12V5',
+      save:'M6 3h12v18l-6-4-6 4Z',
+      upload:'M4 15v5h16v-5M12 15V3m-5 5 5-5 5 5',
+      back:'M20 12H4m7-7-7 7 7 7',
+      call:'M4 3h4l2 5-2 2q2 4 6 6l2-2 5 2v4q0 2-4 1C9 19 5 15 3 7Q2 3 4 3Z',
+      video:'M3 6h12v12H3zM15 10l6-3v10l-6-3',
+      search:'M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
+      world:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20'
+    };
+    return \`<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="\${lines[key]}"/></svg>\`;
+  };
+    const t=axoLinks.escape(tags.title),d=axoLinks.escape(tags.description),link=axoLinks.escape(url);
+    const author='<div class="avatar">'+(arguments[6]?"O₂":"O2")+'</div>';
+    const postHead=\`<div class="og-sender">\${author}<div>O2 CZ<small>2 h · \${glyph('world')}</small></div><i>•••</i></div>\`;
+    const chatHead=(wa)=>\`<div class="og-sender">\${phone?glyph('back'):''}<div class="avatar axo-photo"></div><div>Axo</div><i>\${!phone&&wa?glyph('search'):glyph('video')}\${glyph('call')}\${wa?'⋮':''}</i></div>\`;
+    const actions=items=>\`<div class="og-reactions" aria-hidden="true">\${items.map(([key,label])=>\`<div>\${glyph(key)}\${label||''}</div>\`).join('')}</div>\`;
+    switch(net){
+      case 'Facebook':
+        return postHead+\`<div class="og-fb">\${image}<div><small>\${domain}</small><strong>\${t}</strong><span>\${d}</span></div></div>\`+actions([['like','To se mi líbí'],['comment','Komentář'],['share','Sdílet']]);
+      case 'LinkedIn':
+        return postHead+\`<div class="og-li">\${image}<div><strong>\${t}</strong><small>\${domain}</small></div></div>\`+actions([['like','Líbí se mi'],['comment','Komentář'],['repost','Přesdílet'],['send','Odeslat']]);
+      case 'X':
+        return \`<div class="x-post">\${author}<div class="x-inner"><div class="x-name"><b>O2 CZ</b> @O2_CZ · 2 h <i>•••</i></div><div class="og-x"><div>\${image}<strong>\${t}</strong></div><small>Z webu \${domain}</small></div>\${actions([['comment'],['repost'],['heart'],['stats'],['save'],['upload']])}</div></div>\`;
+      case 'Instagram':
+        return chatHead(false)+\`<div class="og-ig"><div class="og-ig-link">\${link}</div><div class="og-ig-card">\${image}<div><strong>\${t}</strong>\${phone?'':\`<span>\${d}</span>\`}<small>\${domain}</small></div></div></div>\`;
+      case 'WhatsApp':
+        return chatHead(true)+\`<div class="og-wa"><div class="og-message"><div class="og-attachment">\${image}<div><strong>\${t}</strong><span>\${d}</span><small>\${domain}</small></div></div><div class="og-sent"><u>\${link}</u><small>13:34 <svg aria-hidden="true" viewBox="0 0 20 12" fill="none" stroke="#199ee5" stroke-width="1.6"><path d="m1 6 4 4 8-9M7 7l3 3 9-9"/></svg></small></div></div></div>\`;
+    }
+  }
+// PI10.1 – stav nové analýzy je oddělený od uloženého reportu.
+const ogSessions10=new WeakMap();
+function state10(r){
+ if(!ogSessions10.has(r))ogSessions10.set(r,{sample:'oneplay',device:0,net:'Facebook',second:'WhatsApp',index:0});
+ return ogSessions10.get(r);
+}
+function social10(){
+ const report=axoDashboard.currentReport(),s=state10(report),area=names[6];
+ const {escape:esc,icon}=axoLinks;
+ piSection(area);
+ piApp.innerHTML=\`<div class="layout ov pi10">\${sideNav(area)}<div class="ovmain">\${inspectorHeader(area)}<div class="o10-grid"></div></div></div>\`;
+ const root=piApp.querySelector('.pi10'),q=k=>root.querySelector(k),all=k=>Array.from(root.querySelectorAll(k));
+ const ctx={report,s,root,q,all,esc,icon};
+ q('.pi-title h1').insertAdjacentHTML('afterend','<span class="m6-badge" role="status"></span>');
+ function status(){
+  const [tone,n,note]=piStates(report)[6],badge=q('.m6-badge');
+  badge.dataset.tone=tone;
+  badge.innerHTML=icon(({ok:'circle-check',bad:'circle-x',warn:'triangle-alert',none:'circle-dashed'})[tone])+(tone==='bad'?hvHitsLabel(n):tone==='warn'?n+' doporučení':tone==='ok'?'V pořádku':'Neúplná data');
+  badge.setAttribute('aria-label',badge.textContent+'. '+note);
+ }
+ status();
+ mount10(ctx);
+}
+// PI10.2 – společná pracovní plocha a katalogové akce.
+function mount10(c){
+ const {root,q,report,s,esc}=c;
+ c.data=data10(report);
+ const paths={expand:'M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5',compare:'M3 4h18v16H3zM12 4v16',title:'M4 7V4h16v3M12 4v16m-4 0h8',close:'M6 6l12 12M6 18 18 6',desktop:'M2 4h20v13H2zM12 17v4M8 21h8',phone:'M6 2h12v20H6zM11 19h2',link:'M9 15l6-6M6 13l-1 1a4 4 0 0 0 6 6l3-3M18 11l1-1a4 4 0 0 0-6-6l-3 3',open:'M14 4h6v6M20 4L9 15M10 5H4v15h15v-6',source:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16'};
+ c.g=k=>paths[k]?rpSvg(\`<path d="\${paths[k]}"/>\`):picIcon(k);
+ c.tool=(a,k,title)=>\`<button type="button" data-ax="icon" data-o="\${a}" data-ax-tip="\${esc(title)}" aria-label="\${esc(title)}">\${c.g(k)}</button>\`;
+ c.head=(key,k,label,actions='')=>\`<div class="o10-head"><h2>\${c.g(k)}\${label}</h2><small>og:\${key}</small><div class="o10-actions">\${actions}</div></div>\`;
+ q('.o10-grid').innerHTML=\`<div class="o10-fields" aria-label="Údaje pro sdílení" role="region" tabindex="0">\${text10(c,'title')}\${text10(c,'description')}\${photo10(c)}\${address10(c)}</div><section class="o10-preview o10-card"></section>\`;
+ root.insertAdjacentHTML('beforeend','<div class="o10-toast" role="status"></div>');
+ c.notify=msg=>{clearTimeout(c.timer);const out=q('dialog[open] .o10-toast')||q('.o10-toast');out.textContent=msg;c.timer=setTimeout(()=>out.textContent='',2200)};
+ c.actions={};
+ c.dialog=(label,content,cls='')=>{
+  const d=document.createElement('dialog');
+  d.className='o10-dialog '+cls;
+  d.setAttribute('aria-label',label);
+  d.innerHTML=\`<div class="o10-head"><h2>\${esc(label)}</h2>\${c.tool('close','close','Zavřít')}</div>\${content}<div class="o10-toast" role="status"></div>\`;
+  root.append(d);d.onclose=()=>d.remove();
+  d.onclick=e=>{if(e.target===d&&e.clientX!==0){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}};
+  d.showModal();return d;
+ };
+ c.actions.close=b=>b.closest('dialog').close();
+ root.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)c.actions[b.dataset.o]?.(b)});
+ for(const init of [compareText10,imageTools10,urlTools10,preview10,code10,scenarios10,finish10])init(c);
+}
+// PI10.3 – kontrola jednotlivých značek nad jedním snímkem.
+const originalBytes10=atob(socialArt.split(',')[1]).length;
+const limits10={title:60,description:125};
+function data10(report){
+ const raw=fixture10(state10(report).sample),issues=[];
+ const {title,description,type,images,url}=raw;
+ const issue=(field,tone,text,action)=>issues.push({field,tone,text,action});
+ if(!raw.unknown){
+  if(!title)issue('title','bad','Chybí titulek pro sdílení.','Doplňte og:title. Ukázka používá Title stránky.');
+  else if([...title].length>limits10.title)issue('title','warn','Dlouhý titulek se může zkrátit.','Přesuňte hlavní sdělení na začátek.');
+  if(raw.other)issue('title','warn','Stránka obsahuje dva různé titulky.','Ponechte jen zamýšlený titulek. Druhý zní „'+raw.other+'“.');
+  if(!description)issue('description','warn','Chybí popis pro sdílení.','Doplňte stručné shrnutí do og:description.');
+  else if([...description].length>limits10.description)issue('description','warn','Konec popisu se může při sdílení zkrátit.','Nejdůležitější informace dejte na začátek.');
+  if(!type)issue('url','bad','Chybí typ obsahu.','Pro běžnou stránku doplňte og:type s hodnotou website.');
+  if(!images.length)issue('image','bad','Chybí obrázek pro sdílení.','Doplňte og:image s úplnou adresou obrázku.');
+  images.forEach((v,i)=>{
+   const label=images.length>1?'Obrázek '+(i+1)+' z '+images.length+'. ':'';
+   if(!v.src)issue('image','bad',label+'Obrázek není dostupný (HTTP 404).','Opravte adresu souboru v og:image.');
+   else{
+    const checks=ogImageChecks(v.w,v.h,v.bytes);
+    const failed=checks.filter(r=>r[1]===false);
+    if(failed.length)issue('image','warn',label+'Obrázek není vhodný pro všechny formáty.',failed.map(r=>r[4]).join(' '));
+    if(!v.alt)issue('image','warn',label+'Chybí alternativní text.','Popište obsah v og:image:alt.');
+   }
+  });
+ }
+ const audit=ogUrlReport(url,raw.page,raw.canonical,raw.response);
+ const tracking=audit.href&&audit.rows.find(row=>row.name==='Měřicí parametry'&&row.state);
+ if(tracking)issue('url','warn','Adresa pro sdílení obsahuje měřicí parametry.','Z og:url odstraňte '+tracking.note+' a ponechte čistou adresu stránky.');
+ else if(!raw.unknown&&audit.state)issue('url',audit.state===2?'bad':'warn',!audit.href?'Neplatná adresa pro sdílení.':audit.rows[0].state?'Odkaz vede na jinou stránku.':'Ověřte adresu pro sdílení.',!audit.href?'Doplňte úplnou adresu včetně https://.':'Porovnejte og:url s kanonickou adresou a zkontrolujte dostupnost.');
+ const tones=issues.map(x=>x.tone),tone=raw.unknown?'none':tones.includes('bad')?'bad':tones.length?'warn':'ok';
+ const first=issues.find(x=>x.tone===tone);
+ const mark=[tone,issues.length,raw.unknown?'Údaje pro sdílení se nepodařilo načíst.':first?.text||'Titulek, popis, obrázek i adresa jsou v pořádku.'];
+ return {...raw,audit,mark,tones,issues,first};
+}
+function notes10(c,key){
+ return c.data.issues.filter(x=>x.field===key).map(x=>\`<p class="o10-note" data-tone="\${x.tone}">\${c.icon(x.tone==='warn'?'triangle-alert':'circle-x')}<span><b>\${c.esc(x.text)}</b> \${c.esc(x.action)}</span></p>\`).join('');
+}
+// PI10.4 – stupnice bez umělé minimální délky.
+function meter10(c,key){
+ const n=[...c.data[key]].length,max=limits10[key],pos=Math.min(100,n/max*74);
+ return \`<div class="o10-meter" style="--pos:\${pos}%;--signal:\${n>max?'#ff7900':'#098446'}"><span><b>\${n}</b> \${n===1?'znak':n>=2&&n<=4?'znaky':'znaků'}</span><div class="m4-track" aria-hidden="true"><span></span><span></span><span></span><i></i></div><span>Orientačně do <b>\${max}</b></span></div>\`;
+}
+function text10(c,key){
+ const title=key==='title',value=c.data[key];
+ return \`<section class="o10-card" data-field="\${key}" tabindex="-1">\${c.head(key,title?'title':'list',title?'Titulek pro sdílení':'Popis pro sdílení',value?c.tool(key,'copy',title?'Kopírovat titulek':'Kopírovat popis'):'')}
+ \${value?textValue10(c,key)+meter10(c,key):''}\${notes10(c,key)}\${compareLabel10(c,key)}</section>\`;
+}
+// PI10.5 – celé znění zůstane kopírovatelné i u zkráceného náhledu.
+function textValue10(c,key){
+ return \`<p class="o10-value" dir="auto">\${c.esc(c.data[key])}</p>\`;
+}
+// PI10.6 – porovnáváme se skenem stránky, nikoliv s koncepty v Metadatech.
+function compareLabel10({data,report,esc,icon},k){
+ const name=k==='title'?'Title':'Description',meta=report[k]||'';
+ if(meta&&meta===data[k])return \`<span class="o10-meta">Shoduje se s \${name} stránky</span>\`;
+ return \`<button type="button" class="o10-link" data-o="compareText" aria-expanded="false" aria-controls="meta10-\${k}">\${data[k]?'Liší se od '+name+' stránky':'Zobrazit '+name+' stránky'} \${icon('chevron-down')}</button><div class="o10-extra" id="meta10-\${k}" hidden><b>\${name} stránky</b><p>\${esc(meta||'Údaj na stránce chybí.')}</p></div>\`;
+}
+function compareText10(c){
+ c.actions.compareText=b=>{
+  const target=c.q('#'+b.getAttribute('aria-controls'));
+  target.hidden=!target.hidden;b.setAttribute('aria-expanded',!target.hidden);
+  if(!target.hidden)target.scrollIntoView({block:'nearest'});
+ };
+ for(const k of ['title','description','url'])c.actions[k]=b=>copy10(c,b,c.data[k]);
+}
+async function copy10(c,b,value,message='Zkopírováno'){
+ try{
+  if(typeof value==='string')await navigator.clipboard.writeText(value);
+  else await navigator.clipboard.write([new ClipboardItem({'image/png':value})]);
+  if(b.matches('[data-ax=icon]'))window.axDone(b);
+  c.notify(message);
+ }catch{
+  if(typeof value!=='string')return c.notify('Obrázek se nepodařilo zkopírovat.');
+  const d=c.dialog('Zkopírujte výběr ručně','<textarea rows="6" readonly aria-label="Text ke kopírování"></textarea>');
+  const ta=d.querySelector('textarea');ta.value=value;ta.focus();ta.select();
+ }
+}
+// PI10.7 – soubor, kontrola a předání originálu.
+function photo10(c){
+ const {data,s,head,tool,esc,icon}=c,imgs=data.images,v=imgs[s.index];
+ const tabs=imgs.length<2?'':toggle10('pickImage','Obrázek pro náhled',imgs.map((_,i)=>i?'Další '+i:'Hlavní'),s.index);
+ const actions=tool('expandImage','expand','Zvětšit a zkontrolovat ořezy')+tool('open','open','Otevřít originál')+tool('copyImg','copy','Kopírovat obrázek')+tool('copySrc','link','Kopírovat URL obrázku')+tool('convert','convert','Do konvertoru')+tool('edit','edit','Do editoru');
+ const body=v?.src?\`<div class="o10-file"><button type="button" class="o10-thumb" data-o="expandImage" aria-label="Zkontrolovat ořez"><img src="\${v.src}" alt="\${esc(v.alt)}"></button><div><b>\${esc(v.file)}</b><div class="o10-props"><span>\${v.w} × \${v.h} px</span><span>\${v.format}</span><span>\${axoDownloadSize(v.bytes)}</span></div><div class="o10-meta">\${esc(v.alt?'Alt: '+v.alt:'Bez alternativního textu')}</div></div></div>
+ <div class="o10-actions">\${actions}<button data-o="save" type="button">Stáhnout</button></div>\`:'';
+ return \`<section class="o10-card" data-field="image" tabindex="-1">\${head('image','all','Obrázek pro sdílení',v?.src?\`<button type="button" data-o="compareText" class="o10-link" aria-expanded="false" aria-controls="img10">Kontrola \${icon('chevron-down')}</button>\`:'')}\${tabs}\${body}\${notes10(c,'image')}
+ \${v?.src?\`<div class="o10-extra" id="img10" hidden>\${rows10(c,[...ogImageChecks(v.w,v.h,v.bytes).map(([value,ok,name],i)=>[name,i===2?axoDownloadSize(v.bytes):value,ok?0:1]),['Dostupnost','Dostupný',0],['Alternativní text',v.alt||'Chybí',v.alt?0:1]])}<p class="o10-meta">\${esc(v.url)}</p></div>\`:''}</section>\`;
+}
+function imageTools10(c){
+ const {s,data,q,actions}=c,v=data.images[s.index];
+ for(let i=0;i<data.images.length;i++)actions['pickImage'+i]=()=>{s.index=i;social10();piApp.querySelector('[data-o=pickImage'+i+']')?.focus()};
+ if(!v?.src)return;
+ const download=q('[data-o=save]');
+ axoDownloadButton(download,'Stáhnout',v.bytes);download.dataset.axTip='Velikost souboru '+axoDownloadSize(v.bytes);
+ const file=()=>new File([Uint8Array.from(atob(v.src.split(',')[1]),x=>x.charCodeAt(0))],v.file,{type:v.src.split(';')[0].slice(5)});
+ actions.expandImage=()=>crop10(c,v);
+ actions.copySrc=b=>copy10(c,b,v.url,'URL obrázku zkopírována');
+ actions.copyImg=b=>copy10(c,b,png10(v.src),'Obrázek zkopírován');
+ for(const k of ['open','save'])actions[k]=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(file());
+  if(k==='open'){a.target='_blank';a.rel='noopener'}else a.download=v.file;
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),90000);
+ };
+ for(const k of ['convert','edit'])actions[k]=async()=>{
+  window.axoModules.park('scan');
+  try{
+   if(k==='edit')await openAXOEditor([file()]);
+   else{await converter([file()],true);const back=piApp.querySelector('.cvback');if(back){back.textContent='← Zpět na OG Social';back.onclick=()=>window.parent.history.back()}}
+  }catch{window.axoModules.restore('scan');c.notify('Předání obrázku se nezdařilo.')}
+ };
+}
+async function png10(src){
+ const img=new Image();img.src=src;await img.decode();
+ const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+ canvas.getContext('2d').drawImage(img,0,0);
+ return new Promise((ok,fail)=>canvas.toBlob(x=>x?ok(x):fail(),'image/png'));
+}
+// PI10.8 – průnik středových výřezů v souřadnicích originálu.
+function toggle10(cmd,label,items,index){
+ return \`<div class="ht-toggle" role="group" aria-label="\${label}">\${items.map((item,i)=>\`<button type="button" aria-pressed="\${index===i}" data-o="\${cmd}\${i}">\${item}</button>\`).join('')}</div>\`;
+}
+function crop10(c,v){
+ const ratio=v.w/v.h,formats=[ratio,1.91,1,16/9,ratio];
+ const d=c.dialog('Kontrola ořezu',toggle10('cut','Formát náhledu',['Originál','Široký','Čtverec','Miniatura','Bezpečná oblast'],0)+\`<div class="o10-mat"><div class="o10-cut"><img alt="\${c.esc(v.alt)}" src="\${v.src}"><i hidden></i></div></div><div class="o10-caption" role="status"></div>\`,'o10-crop');
+ const frame=d.querySelector('.o10-cut'),mask=frame.querySelector('i');
+ mask.style.width=Math.min(1,1/ratio)*100+'%';mask.style.height=Math.min(1,ratio/1.91)*100+'%';
+ function set(i){
+  d.querySelectorAll('.ht-toggle button').forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+  frame.style.setProperty('--r10',formats[i]);frame.style.maxWidth=i===3?'140px':'100%';mask.hidden=i!==4;
+  d.querySelector('.o10-caption').textContent=[v.file+' ('+v.w+' × '+v.h+' px)','Široký výřez v poměru 1,91 ∶ 1.','Čtvercový výřez ze středu obrázku.','Malý náhled 16 ∶ 9 vedle textu odkazu.','Ohraničená část zůstane vidět ve všech třech modelových výřezech ze středu.'][i];
+ }
+ formats.forEach((v,i)=>c.actions['cut'+i]=()=>set(i));set(0);
+}
+// PI10.9 – výsledky se rozbalují v toku dokumentu.
+function rows10(c,rows){
+ return rows.map(([name,value,state])=>\`<div class="o10-result" data-state="\${state}">\${c.icon(['circle-check','triangle-alert','circle-x'][state])}<span>\${c.esc(name)}</span><b>\${c.esc(value)}</b></div>\`).join('');
+}
+function address10(c){
+ const {data:d,head,tool,esc,icon}=c;
+ const results=d.audit.rows.map(r=>[r.name,r.note,r.state]);
+ return \`<section class="o10-card" data-field="url" tabindex="-1">
+ \${head('url','link','Adresa pro sdílení',(d.audit.href?tool('openUrl','open','Otevřít adresu v nové kartě'):'')+(d.url?tool('url','copy','Kopírovat URL'):''))}
+ <p class="o10-value">\${esc(d.url||'Adresa chybí')}</p>
+ \${notes10(c,'url')}
+ <div class="o10-row">\${d.audit.state?'':\`<span class="o10-pass">\${icon('circle-check')} Shoda se stránkou</span>\`}<button type="button" class="o10-link" data-o="compareText" aria-expanded="false" aria-controls="url10">Výsledky kontroly \${icon('chevron-down')}</button></div>
+ <div id="url10" class="o10-extra" hidden><p>Stránka<br><b>\${esc(d.page)}</b></p><p>Kanonická URL<br><b>\${esc(d.canonical)}</b></p>\${rows10(c,[...results,['Typ obsahu',d.type||'Chybí',d.type?0:2]])}<p class="o10-meta">Stav při analýze \${esc(c.report.time||'')}</p></div></section>\`;
+}
+function urlTools10(c){
+ c.actions.openUrl=()=>window.open(c.data.audit.href,'_blank','noopener,noreferrer');
+}
+// PI10.10 – jedna volba zařízení v obou režimech.
+const brands10={Facebook:['#0866ff','2.2 4.36 20 20'],Instagram:['linear-gradient(35deg,#fa9400,#df196d,#742dd8)','1 1 22 22'],LinkedIn:['#0a66c2','2.36 2.38 19 19'],X:['#000','-1 -1 26 26'],WhatsApp:['#0ba955','-.5 -.5 25 25']};
+function net10(c,slot){
+ const net=c.s[slot];
+ return \`<div class="o10-nets og-tabs" role="group" aria-label="\${slot==='net'?'První síť':'Druhá síť'}">\${Object.entries(brands10).map(([name,[bg,v]])=>\`<button type="button" aria-label="\${name}" data-brand="\${name}" data-ax-tip="\${name==='Instagram'?'Instagram – soukromá zpráva':name}" style="--brand:\${bg}" aria-pressed="\${net===name}" tabindex="\${net===name?0:-1}" data-o="network"><svg viewBox="\${v}" fill="currentColor" aria-hidden="true"><path d="\${socialBrandPaths[name]}"/></svg></button>\`).join('')}</div>\`;
+}
+function device10(c){
+ return toggle10('device','Zařízení',['Počítač','Mobil'],c.s.device);
+}
+function preview10(c){
+ const {q,all,g,s,tool,actions}=c;
+ const panel=q('.o10-preview');
+ panel.innerHTML=\`<div class="o10-head"><h2>\${g('visible')}Náhled sdílení</h2><div class="o10-actions">\${tool('compare','compare','Porovnat dvě sítě')}\${tool('large','expand','Zvětšit náhled')}\${tool('snapshot','copy','Kopírovat náhled jako obrázek')}</div></div>
+ <div class="o10-pair" data-slot="net"><div class="o10-switch">\${net10(c,'net')}\${device10(c)}</div>\${stage10()}</div>
+ <div class="o10-row o10-bottom"><span class="o10-meta">Orientační náhled</span><button type="button" class="o10-link" data-o="html">\${g('source')} Zobrazit HTML</button></div>\`;
+ c.repaint=()=>{
+  all('[data-slot]').forEach(box=>{
+   const net=s[box.dataset.slot];
+   box.querySelectorAll('[data-brand]').forEach(b=>{b.tabIndex=b.dataset.brand===net?0:-1;b.setAttribute('aria-pressed',!b.tabIndex)});
+   paint10(c,box,net);
+  });
+  all('[data-o^=device]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o==='device'+s.device));
+ };
+ actions.network=b=>{
+  const slot=b.closest('[data-slot]').dataset.slot,other=slot==='net'?'second':'net';
+  if(s[other]===b.dataset.brand)s[other]=s[slot];
+  s[slot]=b.dataset.brand;c.repaint();
+ };
+ c.root.addEventListener('keydown',e=>{
+  if(!e.target.dataset.brand)return;
+  const btns=[...e.target.parentElement.children],i=btns.indexOf(e.target),n=btns.length;
+  const dest={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key];
+  if(dest!=null){e.preventDefault();e.stopPropagation();btns[dest].click();btns[dest].focus()}
+ });
+ [0,1].forEach(i=>actions['device'+i]=()=>{s.device=i;c.repaint()});
+ c.repaint();
+ zoom10(c);
+}
+// PI10.11 – samostatný výstup pro každou kombinaci sítě a zařízení.
+function stage10(){
+ return '<div class="o10-stage social-screen"><div class="o10-post"></div></div><div class="o10-context" aria-live="polite"></div>';
+}
+function paint10(c,box,net){
+ const {data:d,s,report,esc}=c,stage=box.querySelector('.o10-stage'),post=stage.firstElementChild;
+ stage.dataset.net=net;stage.classList.toggle('phone',!!s.device);
+ const v=d.images[s.index],x=net==='X'&&d.x;
+ const img=v?.src?\`<img src="\${v.src}" alt="\${esc(v.alt)}" width="\${v.w}" height="\${v.h}">\`:'<div class="o10-missing">Bez obrázku</div>';
+ const title=x?.title||d.title||report.title||'Bez titulku',description=d.description||'';
+ post.style.width=(s.device?390:{Facebook:500,Instagram:440,LinkedIn:530,X:520,WhatsApp:462}[net])+'px';
+ post.innerHTML=postMarkup10(net,!!s.device,{title,description},d.url||d.page,new URL(d.page).hostname.replace(/^www[.]/,''),img);
+ const fb=post.querySelector('.og-fb strong');
+ if(fb&&fb.offsetHeight>parseFloat(getComputedStyle(fb).lineHeight)*1.5)fb.nextElementSibling.hidden=true;
+ const desc=post.querySelector('.og-fb span,.og-attachment span,.og-ig-card span');
+ const context=box.querySelector('.o10-context');
+ const label=net==='Instagram'?'Instagram DM':net;
+ context.innerHTML=\`<b>\${label}</b><span>\${x?'Titulek z twitter:title':!d.title?'Použit Title stránky':!description?'Popis chybí':!desc||desc.hidden?'Tento náhled popis nezobrazuje':desc.scrollHeight>desc.clientHeight+1?'Popis je v náhledu zkrácený':'Celý popis je vidět'}</span>\`;
+ function fit(){
+  const scale=Math.min(box.closest('dialog')?1.32:1.04,(stage.clientWidth-18)/post.offsetWidth,(stage.clientHeight-18)/post.offsetHeight);
+  post.style.setProperty('--scale10',Math.max(.05,scale));
+ }
+ if(!stage.resize10){
+  stage.resize10=new ResizeObserver(()=>{if(!stage.isConnected)stage.resize10.disconnect();else fit()});
+  stage.resize10.observe(stage);stage.resize10.observe(post);
+ }
+ fit();
+}
+// PI10.12 – větší náhled, dvojice sítí a lokální kopie.
+function zoom10(c){
+ const {actions,s,tool}=c;
+ function show(compare){
+  const pair=slot=>\`<div class="o10-pair" data-slot="\${slot}"><div class="o10-switch">\${net10(c,slot)}\${tool('snapshot','copy','Kopírovat náhled jako obrázek')}</div>\${stage10()}</div>\`;
+  const d=c.dialog(compare?'Porovnání sítí':'Náhled sdílení',\`<div class="o10-zoom">\${pair('net')}\${compare?pair('second'):''}</div>\`,'o10-large');
+  d.querySelector('.o10-head h2').insertAdjacentHTML('afterend',device10(c));
+  c.repaint();
+ }
+ actions.large=()=>show(false);actions.compare=()=>show(true);
+ actions.snapshot=b=>{
+  const post=b.closest('[data-slot],.o10-preview').querySelector('.o10-post');
+  return copy10(c,b,capture10(post),'Náhled zkopírován jako obrázek');
+ };
+}
+function capture10(post){
+ const clone=post.cloneNode(true),w=post.offsetWidth,h=post.offsetHeight;
+ const inline=(a,b)=>{
+  const st=getComputedStyle(a);
+  for(const name of st)if(!name.startsWith('--')&&!name.startsWith('animation')&&!name.startsWith('transition'))b.style.setProperty(name,st.getPropertyValue(name));
+  b.style.transform='none';b.style.opacity='1';b.style.outline='none';
+  Array.from(a.children).forEach((el,i)=>inline(el,b.children[i]));
+ };
+ inline(post,clone);
+ Object.assign(clone.style,{position:'static',inset:'auto',margin:'0',transform:'none',translate:'none',boxShadow:'none',borderRadius:'0'});
+ const xml=new XMLSerializer().serializeToString(clone);
+ const svg=\`<svg xmlns="http://www.w3.org/2000/svg" width="\${w*2}" height="\${h*2}" viewBox="0 0 \${w} \${h}"><foreignObject width="\${w}" height="\${h}">\${xml}</foreignObject></svg>\`;
+ return png10('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
+}
+// PI10.13 – kopie původních řádků ukázky, žádné doplněné náhradní hodnoty.
+function code10(c){
+ c.actions.html=()=>{
+  const lines=c.data.lines,chosen=new Set();
+  const mark=l=>c.esc(l).replace(/(&lt;)(\\w+)/g,'$1<span class="tn">$2</span>').replace(/(\\s)([\\w-]+)(?==&quot;)/g,'$1<span class="attr">$2</span>');
+  const d=c.dialog('Značky pro sdílení',\`<div class="ht-code"><div class="ht-code-top"><b>HTML</b><span role="status"></span>\${c.tool('copyHtml','copy','Kopírovat HTML')}</div><pre><code>\${lines.map((l,i)=>\`<span class="p7-line"><button data-line="\${i}" aria-label="Vybrat řádek \${i+1}" aria-pressed="false">\${i+1}</button><span>\${mark(l)}</span></span>\`).join('')}</code></pre></div><div class="o10-meta">HTML ukázkové stránky. Kliknutím na číslo vyberete řádek, se Shiftem celý rozsah.</div>\`,'o10-code');
+  const copy=d.querySelector('[data-o=copyHtml]');
+  let last=-1;
+  function refresh(){
+   d.querySelector('.ht-code-top span').textContent=chosen.size?'Vybráno '+chosen.size+' z '+lines.length:hvPlural(lines.length,'řádek','řádky','řádků');
+   copy.dataset.axTip=chosen.size?'Kopírovat výběr':'Kopírovat HTML';copy.setAttribute('aria-label',copy.dataset.axTip);
+   d.querySelectorAll('[data-line]').forEach((b,i)=>b.setAttribute('aria-pressed',chosen.has(i)));
+  }
+  d.querySelectorAll('[data-line]').forEach((b,i)=>b.onclick=e=>{
+   if(e.shiftKey&&last>=0){for(let j=Math.min(last,i);j<=Math.max(last,i);j++)chosen.add(j)}
+   else{chosen.has(i)?chosen.delete(i):chosen.add(i);last=i}
+   refresh();
+  });
+  refresh();
+  c.actions.copyHtml=b=>copy10(c,b,lines.filter((l,i)=>!chosen.size||chosen.has(i)).join('\\n'),'HTML zkopírováno');
+ };
+}
+// PI10.14 – samostatný vzorek pro každou kontrolu.
+const cases10=[
+ ['oneplay','Oneplay','Delší popis','layers'],['ok','Bez nálezů','Všechny údaje v pořádku','circle-check'],
+ ['missing','Chybějící údaje','Chybí titulek, popis a typ','circle-x'],['conflict','Dva titulky','Rozdílné hodnoty og:title','triangle-alert'],
+ ['long','Dlouhé texty','Zkrácení textu v náhledech','triangle-alert'],['x','Vlastní titulek X','Odlišná hodnota twitter:title','layers'],
+ ['empty','Bez obrázku','Chybí og:image','circle-x'],['broken','Chyba načtení','Obrázek vrací HTTP 404','circle-x'],
+ ['small','Malý obrázek','Rozměry, poměr stran a alt','triangle-alert'],['many','Více obrázků','Hlavní a další obrázek','layers'],
+ ['other','Odlišná URL','Rozpor s kanonickou URL','triangle-alert'],['invalid','Neplatná URL','Chybí protokol','circle-x'],
+ ['tracking','Měřicí parametry','URL obsahuje UTM','triangle-alert'],['unknown','Neúplná data','Kontrola neproběhla','circle-dashed']
+];
+function fixture10(id){
+ const page=ogPageSnapshot.page;
+ const original={src:socialArt,w:1200,h:630,bytes:originalBytes10,format:'WebP',file:'oneplay.webp',alt:'Logo Oneplay na tmavém pozadí',url:'https://www.o2.cz/img/oneplay.webp'};
+ const [src,bytes,w,h]=samples8[2],extra={src,bytes,w,h,format:'WebP',file:'extra-zabava.webp',alt:'Fotbalová Chance Liga',url:'https://www.o2.cz/img/extra-zabava.webp'};
+ const d={page,url:page,canonical:page,title:'Oneplay – televize, filmy, seriály a sport online',type:'website',description:'Objevte filmy, seriály, živé televizní vysílání a sportovní přenosy na Oneplay.',images:[original]};
+ switch(id){
+  case 'oneplay':d.description='Sledujte oblíbené filmy, seriály, televizní pořady a sportovní přenosy na Oneplay. Užijte si nejlepší zábavu na jednom místě, kdykoliv a kdekoliv na svých zařízeních.';break;
+  case 'missing':d.title=d.description=d.type='';break;
+  case 'conflict':d.other='Oneplay – vyberte si tarif';break;
+  case 'long':d.title+=' pro celou rodinu kdykoliv a kdekoliv na vašich zařízeních';d.description+=' Vyberte si tarif podle toho, co rádi sledujete, a přehrajte si pořady na televizi, v mobilu nebo na počítači.';break;
+  case 'x':d.x={title:'Oneplay | Sledujte sport živě'};break;
+  case 'empty':d.images=[];break;
+  case 'broken':original.src='';original.url='https://www.o2.cz/img/nedostupny.webp';break;
+  case 'small':d.images=[{...extra,alt:''}];break;
+  case 'many':d.images.push(extra);break;
+  case 'other':d.url=page+'/sport';break;
+  case 'invalid':d.url='www.o2.cz/osobni/oneplay';break;
+  case 'tracking':d.url=page+'?utm_source=social';break;
+  case 'unknown':d.unknown=true;d.images=[];d.title=d.type=d.description=d.url='';break;
+ }
+ d.response={requested:d.url,final:d.url,status:200,redirected:false};
+ const lines=[];
+ function tag(name,value){
+  if(value)lines.push(\`<meta \${name.startsWith('twitter:')?'name':'property'}="\${name}" content="\${axoLinks.escape(value)}">\`);
+ }
+ tag('og:title',d.title);tag('og:title',d.other);tag('og:type',d.type);tag('og:description',d.description);
+ for(const v of d.images){tag('og:image',v.url);tag('og:image:alt',v.alt)}
+ tag('og:url',d.url);tag('twitter:card',d.x?'summary_large_image':null);tag('twitter:title',d.x?.title);
+ return {...d,lines};
+}
+function scenarios10(c){
+ const {s,icon,q}=c;
+ q('.ovdate small').innerHTML=\`<button class="m4-examples" type="button" aria-haspopup="dialog" data-o="scenarios" aria-label="Ukázky stavů OG Social">\${s.sample==='oneplay'?'Ukázky stavů':cases10.find(x=>x[0]===s.sample)[1]} \${icon('chevron-down')}</button>\`;
+ c.actions.scenarios=()=>{
+  const dialog=c.dialog('Ukázky stavů',\`<div class="p2-options">\${cases10.map(([id,label,hint,ic])=>\`<button type="button" data-case="\${id}" aria-pressed="\${id===s.sample}">\${icon(ic)}<span>\${label}<small>\${hint}</small></span></button>\`).join('')}</div>\`,'m4-modal p2-chooser');
+  dialog.querySelector('[aria-pressed=true]').focus();
+  dialog.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{
+   s.sample=b.dataset.case;s.index=0;
+   if(s.sample==='x'){s.net='X';s.second='Facebook'}
+   dialog.close();social10();piApp.querySelector('.pi10 .m4-examples').focus({preventScroll:true});
+  });
+ };
+ if(c.data.unknown){
+  q('.o10-grid').innerHTML=\`<div class="o10-empty">\${icon('circle-dashed')}<h2>Údaje pro sdílení nejsou dostupné</h2><p>Kontrola se nedokončila. Nelze určit, které značky na stránce chybí.</p><button class="o10-link" data-o="retry">Zkusit znovu</button></div>\`;
+  c.actions.retry=()=>{s.sample='oneplay';social10()};
+ }
+}
+// PI10.15 – návaznost na Přehled, zvýraznění odpovídající části ukázky.
+function finish10(c){
+ const {root,q,all,data}=c;
+ root.firstIssue=()=>{
+  const el=q('[data-field="'+data.first?.field+'"]');if(!el)return;
+  el.dataset.level=data.mark[0];el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});
+  el.classList.add('o10-arrive');setTimeout(()=>el.classList.remove('o10-arrive'),1800);
+ };
+ for(const card of all('[data-field]')){
+  function light(on){
+   const sel={image:'img',title:'strong',description:'.og-fb span,.og-attachment span,.og-ig-card span'}[card.dataset.field];
+   if(!sel)return;
+   q('.o10-post')?.querySelectorAll(sel).forEach(el=>el.classList.toggle('o10-lit',on));
+  }
+  for(const ev of ['pointerenter','focusin'])card.addEventListener(ev,()=>light(true));
+  for(const ev of ['pointerleave','focusout'])card.addEventListener(ev,()=>light(false));
+ }
+}
+
 function socialScreen(saved){
+ if(!saved)return social10();
   const app=saved?saved.host:piApp,{title:metaTitle,description:metaDescription}=saved||piMeta,ogPageSnapshot=saved?saved.og:piOg;
   // The chosen network belongs to this screen, a saved record must not change the live preview.
   let net27=saved?saved.net:socialPlatform;
@@ -8759,45 +9358,7 @@ function socialScreen(saved){
   </article>\`;
   // Representative CSS widths for the post/message, not device resolutions.
   const widths={Facebook:[500,390],Instagram:[440,390],LinkedIn:[552,390],X:[566,390],WhatsApp:[462,390]};
-  const glyph=(key)=>{
-    const lines={
-      like:'M7 10v11H3V10h4l5-8q4 0 2 7h6q2 0 1 4l-2 7H7',
-      comment:'M20 15a9 9 0 1 0-13 5l-4 2 2-5 M20 15q-1 4-6 6',
-      share:'M3 19q1-11 11-11V3l8 9-8 8v-5q-7-1-11 4Z',
-      repost:'M3 7l4-4 4 4M7 3v13q0 3 3 3h3m8-2-4 4-4-4m4 4V8q0-3-3-3h-3',
-      send:'M2 10 22 2l-8 20-3-9ZM11 13 22 2',
-      heart:'M12 21 3 12C-3 3 8-1 12 6c4-7 15-3 9 6Z',
-      stats:'M4 20v-8m5 8V3m6 17V8m5 12V5',
-      save:'M6 3h12v18l-6-4-6 4Z',
-      upload:'M4 15v5h16v-5M12 15V3m-5 5 5-5 5 5',
-      back:'M20 12H4m7-7-7 7 7 7',
-      call:'M4 3h4l2 5-2 2q2 4 6 6l2-2 5 2v4q0 2-4 1C9 19 5 15 3 7Q2 3 4 3Z',
-      video:'M3 6h12v12H3zM15 10l6-3v10l-6-3',
-      search:'M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
-      world:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20'
-    };
-    return \`<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="\${lines[key]}"/></svg>\`;
-  };
-  const previews=()=>{
-    const phone=preview.classList.contains('phone'), net=net27;
-    const t=axoLinks.escape(tags.title),d=axoLinks.escape(tags.description),link=axoLinks.escape(url);
-    const author='<div class="avatar">O₂</div>';
-    const postHead=\`<div class="og-sender">\${author}<div>O2 CZ<small>2 h · \${glyph('world')}</small></div><i>•••</i></div>\`;
-    const chatHead=(wa)=>\`<div class="og-sender">\${phone?glyph('back'):''}<div class="avatar axo-photo"></div><div>Axo</div><i>\${!phone&&wa?glyph('search'):glyph('video')}\${glyph('call')}\${wa?'⋮':''}</i></div>\`;
-    const actions=items=>\`<div class="og-reactions" aria-hidden="true">\${items.map(([key,label])=>\`<div>\${glyph(key)}\${label||''}</div>\`).join('')}</div>\`;
-    switch(net){
-      case 'Facebook':
-        return postHead+\`<div class="og-fb">\${image}<div><small>\${domain}</small><strong>\${t}</strong><span>\${d}</span></div></div>\`+actions([['like','To se mi líbí'],['comment','Komentář'],['share','Sdílet']]);
-      case 'LinkedIn':
-        return postHead+\`<div class="og-li">\${image}<div><strong>\${t}</strong><small>\${domain}</small></div></div>\`+actions([['like','Líbí se mi'],['comment','Komentář'],['repost','Přesdílet'],['send','Odeslat']]);
-      case 'X':
-        return \`<div class="x-post">\${author}<div class="x-inner"><div class="x-name"><b>O2 CZ</b> @O2_CZ · 2 h <i>•••</i></div><div class="og-x"><div>\${image}<strong>\${t}</strong></div><small>Z webu \${domain}</small></div>\${actions([['comment'],['repost'],['heart'],['stats'],['save'],['upload']])}</div></div>\`;
-      case 'Instagram':
-        return chatHead(false)+\`<div class="og-ig"><div class="og-ig-link">\${link}</div><div class="og-ig-card">\${image}<div><strong>\${t}</strong>\${phone?'':\`<span>\${d}</span>\`}<small>\${domain}</small></div></div></div>\`;
-      case 'WhatsApp':
-        return chatHead(true)+\`<div class="og-wa"><div class="og-message"><div class="og-attachment">\${image}<div><strong>\${t}</strong><span>\${d}</span><small>\${domain}</small></div></div><div class="og-sent"><u>\${link}</u><small>13:34 <svg aria-hidden="true" viewBox="0 0 20 12" fill="none" stroke="#199ee5" stroke-width="1.6"><path d="m1 6 4 4 8-9M7 7l3 3 9-9"/></svg></small></div></div></div>\`;
-    }
-  };
+  const previews=()=>postMarkup10(net27,preview.classList.contains("phone"),tags,url,domain,image,true);
   app.innerHTML = \`<div class="layout ov md social-screen\${saved?' hv-ro':''}">\${sideNav('OG Social',saved?.states)}
     <div class="ovmain">
       \${inspectorHeader('OG Social',saved)}
@@ -22762,7 +23323,7 @@ function piOverviewData(report){
  const headings=summaryHeadings(),{h1,state:headingState}=piHeadingCheck(headings);
  const pics8=summary8(report);
  const {diff,unknown,priceNote,scope:priceScope}=summary7(report);
- const og=ogPageSnapshot,check=ogUrlReport(og.ogUrl,og.page,og.canonical,og.response);
+ const og=data10(report);
  const screens=report.views.images.filter(Boolean).length;
  const ok=hint=>['ok',0,hint];
  const states=[
@@ -22772,9 +23333,9 @@ function piOverviewData(report){
   diff.length||unknown.length?[diff.length?'bad':'warn',diff.length+unknown.length,priceNote]:priceScope.length?ok(priceNote):['none',0,priceNote],
   pics8.mark,
   review9(report.views),
-  check.state?[check.state===2?'bad':'warn',check.rows.filter(row=>row.state).length,'Adresa pro sdílení vyžaduje kontrolu.']:ok('Adresa pro sdílení odpovídá stránce.')
+  og.mark
  ];
- return {states,links,scope,headings,h1,diff,unknown,screens,priceScope,pics8};
+ return {states,links,scope,headings,h1,diff,unknown,screens,priceScope,pics8,og};
 }
 function overview(){
  section='Přehled';
@@ -22800,21 +23361,21 @@ function overview(){
  const plural=hvPlural;
  const toneIcon={ok:'circle-check',bad:'circle-x',warn:'triangle-alert',none:'circle-dashed',manual:'triangle-alert'};
  const stat=(value,label,limit,hint)=>\`<span \${hint?'data-ax-tip="'+esc(hint)+'"':''} class="p3-stat\${limit&&value>limit?' p3-over':''}"><b>\${esc(value)}\${limit?'<small> / '+limit+'</small>':''}</b><span>\${esc(label)}</span></span>\`;
- const ogImage='<img alt="" src="'+socialArt+'">';
+
  const thumb=a=>\`<img alt="" src="\${esc(imSrc(a))}" data-ax-tip="\${esc(a[0])}">\`;
  let selection='all';
  function highlight(tone){
   selection=tone;
   for(const button of strip.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.tone===tone));
-  for(const card of root.querySelectorAll('.p3-card'))card.classList.toggle('p3-match',tone!=='all'&&(card.dataset.tone===tone||['2','3','4'].includes(card.dataset.area)&&card.dataset.tones?.includes(tone)));
+  for(const card of root.querySelectorAll('.p3-card'))card.classList.toggle('p3-match',tone!=='all'&&(card.dataset.tone===tone||['2','3','4','6'].includes(card.dataset.area)&&card.dataset.tones?.includes(tone)));
  }
  function update(){
-  const {states,links,scope,headings,h1,diff,unknown,screens,priceScope,pics8}=piOverviewData(report);
+  const {states,links,scope,headings,h1,diff,unknown,screens,priceScope,pics8,og}=piOverviewData(report);
   const linkTones=links.filter(x=>x.hit).map(x=>x.status[0]==='Chyba'?'bad':'warn');
   const priceTones=diff.map(()=>'bad').concat(unknown.map(()=>'warn'));
-  const tones=(i,tone)=>i===2&&linkTones.length?linkTones:i===3&&priceTones.length?priceTones:i===4&&pics8.tones.length?pics8.tones:[tone];
+  const tones=(i,tone)=>i===6&&og.tones.length?og.tones:i===2&&linkTones.length?linkTones:i===3&&priceTones.length?priceTones:i===4&&pics8.tones.length?pics8.tones:[tone];
   const areas=t=>states.filter(([tone],i)=>tones(i,tone).includes(t)).length;
-  const count=t=>states.reduce((n,[tone,v],i)=>n+(!t?v:(i===2||i===3||i===4)&&v?tones(i,tone).filter(k=>k===t).length:t===tone?v:0),0);
+  const count=t=>states.reduce((n,[tone,v],i)=>n+(!t?v:(i===2||i===3||i===4||i===6)&&v?tones(i,tone).filter(k=>k===t).length:t===tone?v:0),0);
   const affected=states.filter(([,n])=>n).length,done=states.length-areas('none');
   const resultLabel=hvHitsLabel(count())+(affected?(affected===4?' ve ':' v ')+affected+' '+(affected===1?'oblasti':'oblastech'):'');
   if(title.textContent!==resultLabel)title.textContent=resultLabel;
@@ -22836,12 +23397,12 @@ function overview(){
    stat(matched,'Shoda')+stat(diff.length,diff.some(r=>r.expired||r.conflict)?'Problémy':'Neshoda')+stat(unknown.length,'Nelze porovnat',null,unknown.map(x=>x.name+' – '+x.note).join(', ')),
    stat(pics8.rows.length,'Celkem')+stat(pics8.rows.filter(r=>r.alt==='').length,'Prázdný alt',null,'U dekorativních obrázků může být prázdný alt záměrný.')+\`<span class="p3-pics">\${missing.slice(0,2).map(thumb).join('')}</span>\`,
    '',
-   \`<span class="p3-og"><span class="p3-preview"></span><strong>\${esc(report.title)}</strong></span>\`
+   \`<span class="p3-og"><span class="p3-preview"></span><strong>\${esc(og.title||(!og.unknown?"Chybí titulek":"Neověřeno"))}</strong></span>\`
   ];
   for(const card of root.querySelectorAll('.p3-card')){
    const i=+card.dataset.area,[tone,n,note]=states[i];
    card.dataset.tone=tone;
-   const label=i===4&&!n&&!pics8.rows.length?(pics8.s.sample==='empty'?'Žádné obrázky':'Nedostupné'):n?(i===0&&tone==='warn'?n+' doporučení':i===3?hvHitsLabel(n):i===4?hvHitsLabel(n):i===2?plural(n,'problém','problémy','problémů'):hvHitsLabel(n)):({ok:'V pořádku',manual:'Ruční kontrola',none:'Částečně',warn:'K ověření'})[tone];
+   const label=i===4&&!n&&!pics8.rows.length?(pics8.s.sample==='empty'?'Žádné obrázky':'Nedostupné'):n?((i===0||i===6)&&tone==='warn'?n+' doporučení':i===3?hvHitsLabel(n):i===4?hvHitsLabel(n):i===2?plural(n,'problém','problémy','problémů'):hvHitsLabel(n)):({ok:'V pořádku',manual:'Ruční kontrola',none:'Částečně',warn:'K ověření'})[tone];
    const state=\`<span class="p3-state">\${icon(toneIcon[tone])}\${label}</span>\`;
    const name=\`<span class="p3-name">\${symbols[i]}\${i===5?'Mobilní náhled':names[i]}</span>\`;
    if(i===5){
@@ -22851,10 +23412,10 @@ function overview(){
     mobile.dataset.axTip='Dostupné snímky '+screens+' ze 3';
     continue;
    }
-   if(i===4)card.dataset.tones=pics8.tones.join(' ');
+   if(i===6)card.dataset.tones=og.tones.join(' ');if(i===4)card.dataset.tones=pics8.tones.join(' ');
    if(i===3)card.dataset.tones=[diff.length?'bad':'',unknown.length?'warn':''].join(' ');
    if(i===2)card.dataset.tones=linkTones.join(' ');
-   const direct=n&&[0,2,3,4].includes(i);
+   const direct=n&&[0,2,3,4,6].includes(i);
    const signature=JSON.stringify([tone,n,note,extras[i]]);
    if(card.p3Signature===signature)continue;
    card.p3Signature=signature;
@@ -22864,7 +23425,7 @@ function overview(){
     <span class="p3-info">\${extras[i]}</span></button>
     \${direct?\`<button class="p3-direct" type="button" data-only="\${i}" aria-label="Zobrazit nálezy v oblasti \${names[i]} (\${n})">\${state}\${arrow}</button>\`:''}\`;
    card.innerHTML=markup;
-   if(i===6)card.querySelector('.p3-preview').innerHTML=ogImage;
+   if(i===6&&og.images[0]?.src){const img=document.createElement('img');img.src=og.images[0].src;img.alt='';card.querySelector('.p3-preview').append(img)}
   }
   highlight(areas(selection)?selection:'all');
  }
@@ -22890,7 +23451,7 @@ function overview(){
    if(!only)app.querySelector('#lk-screen [data-action="reset"]')?.click();
   }
   if(i===3)app.querySelector('.pi7')?.priceView(only?'issues':'all');
-  if(i===4)app.querySelector('.pi8')?.inspectImages(only);
+  if(i===4)app.querySelector('.pi8')?.inspectImages(only);if(i===6&&only)app.querySelector('.pi10')?.firstIssue();
  };
  update();
  root.updateResults=update;
@@ -23953,7 +24514,7 @@ function inspectorHeader(title,saved){
   'Ceny a nabídky':'Kontrola cen na stránce a jejich shody se strukturovanými daty',
   'Obrázky':'Soubory, rozměry a alternativní texty',
   'Responzivní náhledy':'Snímky stránky na počítači, tabletu a mobilu v době analýzy',
-  'OG Social':'Údaje Open Graph a náhledy sdílení'
+  'OG Social':'Jak se stránka zobrazí na sociálních sítích a v soukromých zprávách'
  };
  return \`<div class="ovhead pi-head">
   <div class="pi-title"><h1>\${title}</h1><p>\${axoLinks.escape(descriptions[title]||'')}</p></div>
@@ -31285,7 +31846,7 @@ function Vb({page,selectPage,onScan,onTimeout,pickPage}){
  }
  function deepLink(){
   const fragment=location.hash,link=Ob.get(fragment);
-  if(fragment==="#nahledy"&&new URLSearchParams(location.search).get("demo")==="oneplay")address(tn[0]);
+  if((fragment==="#nahledy"||fragment==="#og-social")&&new URLSearchParams(location.search).get("demo")==="oneplay")address(tn[0]);
   if(!link)return false;
   history.replaceState(null,"",location.pathname+location.search);
   show(link[0],{section:link[1],fragment,replay:true});return true;
