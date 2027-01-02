@@ -1,20 +1,20 @@
 # AXO · Plán vývoje
 
-**1. 1. 2027 · Fáze 2 · Sjednocení a ověření jádra v Chromu**
+**2. 1. 2027 · Fáze 2 · Čtvrté kolo oprav a nezávislé přejímky**
 
-**Druhé kolo ukončeno s výsledkem FAIL.** Claude předal [AXO 1.5.1-test.1](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8285473876) v [PR #31](https://github.com/irisKaX/AXO-02/pull/31). [Nezávislá přejímka](https://github.com/irisKaX/AXO-02/issues/30#issuecomment-8286425373) ověřila stejný ZIP z commitu `cbabbc2` se stejným SHA-256. **Na Macu zatím nic nepřeinstalovávat.**
+**Třetí kolo skončilo výsledkem FAIL.** Claude předal [AXO 1.5.2-test.1](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8290311171) v [PR #31](https://github.com/irisKaX/AXO-02/pull/31). [Codex ověřil stejný ZIP](https://github.com/irisKaX/AXO-02/issues/30#issuecomment-8291498025) z commitu `930c31f`. **Na Macu zatím nic nepřeinstalovávat.**
 
-Čtyři původní případy i šest průchodů na živém webu prošly. Na nových řízených vstupech zůstávají [tři blokující chyby](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8286432019). V detailu metadat může být čitelný přihlašovací kód. Při kombinaci kupónů se může ztratit hlavní cena nebo se částka z podmínky zobrazí jako další cena. Z 768 nových cenových případů neprošlo 96. Jde o testovací kombinace, nikoli o počet chyb na webu O2.
+Předchozích 768 cenových případů prošlo. Ve třetím kole se na řízených vstupech projevily [dvě blokující chyby](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8291503673). Přihlašovací kód může být vidět už při výběru karty. Částka z podmínky odběru se může zobrazit jako další aktuální cena a zakrýt rozpor. Z nové sady 1 024 cenových kontrol prošlo 896.
 
 | Kdo | Další krok | Kde sledovat |
 |---|---|---|
-| Claude | V témže PR #31 opravit tři P1 a důvod „Bez závěru“, prověřit rozmezí útraty a stabilitu testu U29. Předat nový ZIP bez snímkování s novou verzí, commitem a SHA-256. | [#29 · nálezy druhého kola](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8286432019) |
-| Codex | Po novém předání ověřit právě tento ZIP, zopakovat obě sady případů a celou přejímku. | [#30 · přejímka](https://github.com/irisKaX/AXO-02/issues/30) |
-| Iris a ChatGPT | Návrhy sledovat ve sjednoceném prototypu. Praktické převzetí rozšíření na Macu až po nezávislém PASS. | [Prototyp 27](https://iriskax.github.io/AXO-02/prototypes/AXO-prototyp-27.html) · [Katalog](https://iriskax.github.io/AXO-02/katalog/) |
+| Claude | V PR #31 opravit ochranu údajů, vyhodnocení cen i vysvětlení, spolehlivost testů a přístup ke skenu klávesnicí. Poté předat nový ZIP. | [#29 · Čtvrté kolo oprav](https://github.com/irisKaX/AXO-02/issues/29) |
+| Codex | Po výslovném předání ověřit identitu nového ZIPu, zopakovat reprodukce, přidat vlastní případy a provést celou nezávislou přejímku. | [#30 · Čtvrté kolo přejímky](https://github.com/irisKaX/AXO-02/issues/30) |
+| Iris a ChatGPT | Návrhy sledovat v prototypu 27. PI10 OG Social je schválený. Praktické převzetí rozšíření na Macu až po nezávislém PASS. | [Prototyp 27](https://iriskax.github.io/AXO-02/prototypes/AXO-prototyp-27.html?demo=oneplay#og-social) · [Katalog](https://iriskax.github.io/AXO-02/katalog/) |
 
 ### Jak poznat správnou verzi
 
-Za kandidáta platí pouze poslední výslovné předání „Kandidát fáze 2“ v #29 s verzí, commitem, odkazem na konkrétní ZIP a SHA-256. Další předání musí být novější než [vrácení chyb druhého kola](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8286432019). V #30 musí být shodný otisk. Každá oprava po předání dostane nový ZIP a nové ověření. Předchozí pokus zůstává dohledatelný.
+Pro čtvrté kolo platí poslední výslovné předání „Kandidát fáze 2 – 4. kolo“ v [#29](https://github.com/irisKaX/AXO-02/issues/29) po [vrácení třetího kola](https://github.com/irisKaX/AXO-02/issues/29#issuecomment-8291503673). Musí obsahovat vyšší verzi než 1.5.2-test.1, plný SHA commitu z #31, odkaz na ZIP na tomto commitu a nový SHA-256. V #30 musí být shodný otisk. Každá změna balíčku vyžaduje nové předání a nové ověření. [Druhé kolo](https://github.com/irisKaX/AXO-02/issues/30#issuecomment-8286425373) zůstává k porovnání.
 
 **Výchozí stav.** [1.4.0-test.1](https://github.com/irisKaX/AXO-02/issues/26#issuecomment-8280042943) slouží k posouzení vzhledu a průchodu. Obsahuje starší jádro z [přejímky #25 s výsledkem FAIL](https://github.com/irisKaX/AXO-02/issues/25#issuecomment-8280162057). Podle této verze nelze spolehlivě schvalovat ceny, aktuálnost výsledku ani indexaci. Původní balíčky na main i čísla verzí v jednotlivých větvích jsou historické podklady.
 
