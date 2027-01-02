@@ -1,0 +1,45 @@
+{
+  "version": "Chrome/159.0.8154.112",
+  "rows": [
+    {
+      "name": "no-emulation",
+      "owner": null,
+      "other": null,
+      "seen": [
+        "visible",
+        "hidden",
+        "visible"
+      ]
+    },
+    {
+      "name": "owner-on",
+      "owner": true,
+      "other": null,
+      "seen": [
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "name": "second-off",
+      "owner": true,
+      "other": false,
+      "seen": [
+        "visible",
+        "visible",
+        "visible"
+      ]
+    },
+    {
+      "name": "owner-off",
+      "owner": false,
+      "other": false,
+      "seen": [
+        "visible",
+        "hidden",
+        "visible"
+      ]
+    }
+  ]
+}

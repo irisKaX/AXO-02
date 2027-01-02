@@ -1,0 +1,1543 @@
+{
+  "sha256": "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19",
+  "runs": [
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:34:44.110Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 7,
+      "total": 7,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U11",
+          "name": "výběr karty a vlastní adresa nespustí sken",
+          "ok": true,
+          "ms": 11942
+        },
+        {
+          "id": "U19",
+          "name": "výměna ceny jen přes CSSOM se pozná sama, bez zásahu a bez nového skenu",
+          "ok": true,
+          "ms": 9998,
+          "detail": {
+            "delayMs": 824
+          }
+        },
+        {
+          "id": "U20",
+          "name": "stránka neodpovídá: hodnocení zmizí, po odpovědi se vrátí",
+          "ok": true,
+          "ms": 17505,
+          "detail": {
+            "delayMs": 32
+          }
+        },
+        {
+          "id": "U21",
+          "name": "konec validThrough stáhne hodnocení sám, bez změny stránky",
+          "ok": true,
+          "ms": 16937,
+          "detail": {
+            "marginMs": 9943,
+            "leftMs": 7172,
+            "lateMs": 36,
+            "attempts": 1
+          }
+        },
+        {
+          "id": "U28",
+          "name": "citlivý titulek karty se neobjeví nikde, běžný zůstane",
+          "ok": true,
+          "ms": 8992,
+          "detail": {
+            "usual": "Tarify Omega",
+            "out": [
+              "Heslo",
+              "Vítejte"
+            ]
+          }
+        },
+        {
+          "id": "U29",
+          "name": "Zobrazit a skutečný návrat ze skryté karty: ani jeden vzorek staré shody před odpovědí stránky",
+          "ok": true,
+          "ms": 25853,
+          "detail": {
+            "zobrazit": {
+              "samples": 73,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  94,
+                  "checking"
+                ],
+                [
+                  564,
+                  "checking"
+                ],
+                [
+                  1361,
+                  "old"
+                ],
+                [
+                  1362,
+                  "old"
+                ],
+                [
+                  1485,
+                  "old"
+                ]
+              ]
+            },
+            "zobrazit-beze-zmeny": {
+              "samples": 71,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  88,
+                  "checking"
+                ],
+                [
+                  600,
+                  "checking"
+                ],
+                [
+                  1441,
+                  "checking"
+                ],
+                [
+                  1464,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat": {
+              "samples": 72,
+              "stale": 0,
+              "turns": [
+                [
+                  -366,
+                  "hidden"
+                ],
+                [
+                  70,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  67,
+                  "checking"
+                ],
+                [
+                  70,
+                  "checking"
+                ],
+                [
+                  84,
+                  "checking"
+                ],
+                [
+                  583,
+                  "checking"
+                ],
+                [
+                  657,
+                  "checking"
+                ],
+                [
+                  1344,
+                  "old"
+                ],
+                [
+                  1345,
+                  "old"
+                ],
+                [
+                  1406,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-beze-zmeny": {
+              "samples": 59,
+              "stale": 0,
+              "turns": [
+                [
+                  -359,
+                  "hidden"
+                ],
+                [
+                  344,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  342,
+                  "checking"
+                ],
+                [
+                  344,
+                  "checking"
+                ],
+                [
+                  389,
+                  "checking"
+                ],
+                [
+                  866,
+                  "checking"
+                ],
+                [
+                  935,
+                  "checking"
+                ],
+                [
+                  1332,
+                  "checking"
+                ],
+                [
+                  1349,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat-po-case": {
+              "samples": 76,
+              "stale": 0,
+              "turns": [
+                [
+                  -4244,
+                  "hidden"
+                ],
+                [
+                  59,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  52,
+                  "checking"
+                ],
+                [
+                  58,
+                  "checking"
+                ],
+                [
+                  61,
+                  "checking"
+                ],
+                [
+                  579,
+                  "checking"
+                ],
+                [
+                  673,
+                  "checking"
+                ],
+                [
+                  1340,
+                  "old"
+                ],
+                [
+                  1340,
+                  "old"
+                ],
+                [
+                  1399,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-nedostupna": {
+              "samples": 124,
+              "stale": 0,
+              "turns": [
+                [
+                  -403,
+                  "hidden"
+                ],
+                [
+                  61,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  58,
+                  "checking"
+                ],
+                [
+                  59,
+                  "checking"
+                ],
+                [
+                  63,
+                  "checking"
+                ],
+                [
+                  585,
+                  "checking"
+                ],
+                [
+                  658,
+                  "checking"
+                ],
+                [
+                  2078,
+                  "unsure"
+                ],
+                [
+                  2078,
+                  "unsure"
+                ],
+                [
+                  2178,
+                  "old"
+                ],
+                [
+                  2228,
+                  "old"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "id": "U30",
+          "name": "klávesnicí: Skenovat na první Tab, po skenu hned Zobrazit, zaměření jinde zůstane",
+          "ok": true,
+          "ms": 8040,
+          "detail": {
+            "tabs": 1,
+            "order": [
+              "#modules",
+              ".side-menu",
+              ".address-row",
+              ".today-strip",
+              ".explore",
+              ".dock-bar"
+            ]
+          }
+        }
+      ],
+      "name": "alone-1",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:35:22.228Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 7,
+      "total": 7,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U11",
+          "name": "výběr karty a vlastní adresa nespustí sken",
+          "ok": true,
+          "ms": 11071
+        },
+        {
+          "id": "U19",
+          "name": "výměna ceny jen přes CSSOM se pozná sama, bez zásahu a bez nového skenu",
+          "ok": true,
+          "ms": 8517,
+          "detail": {
+            "delayMs": 834
+          }
+        },
+        {
+          "id": "U20",
+          "name": "stránka neodpovídá: hodnocení zmizí, po odpovědi se vrátí",
+          "ok": true,
+          "ms": 16782,
+          "detail": {
+            "delayMs": 23
+          }
+        },
+        {
+          "id": "U21",
+          "name": "konec validThrough stáhne hodnocení sám, bez změny stránky",
+          "ok": true,
+          "ms": 17849,
+          "detail": {
+            "marginMs": 9916,
+            "leftMs": 7754,
+            "lateMs": 110,
+            "attempts": 1
+          }
+        },
+        {
+          "id": "U28",
+          "name": "citlivý titulek karty se neobjeví nikde, běžný zůstane",
+          "ok": true,
+          "ms": 10891,
+          "detail": {
+            "usual": "Tarify Omega",
+            "out": [
+              "Heslo",
+              "Vítejte"
+            ]
+          }
+        },
+        {
+          "id": "U29",
+          "name": "Zobrazit a skutečný návrat ze skryté karty: ani jeden vzorek staré shody před odpovědí stránky",
+          "ok": true,
+          "ms": 25326,
+          "detail": {
+            "zobrazit": {
+              "samples": 66,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  60,
+                  "checking"
+                ],
+                [
+                  564,
+                  "checking"
+                ],
+                [
+                  1386,
+                  "old"
+                ],
+                [
+                  1386,
+                  "old"
+                ],
+                [
+                  1538,
+                  "old"
+                ]
+              ]
+            },
+            "zobrazit-beze-zmeny": {
+              "samples": 55,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  109,
+                  "checking"
+                ],
+                [
+                  662,
+                  "checking"
+                ],
+                [
+                  1338,
+                  "checking"
+                ],
+                [
+                  1350,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat": {
+              "samples": 77,
+              "stale": 0,
+              "turns": [
+                [
+                  -509,
+                  "hidden"
+                ],
+                [
+                  69,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  67,
+                  "checking"
+                ],
+                [
+                  69,
+                  "checking"
+                ],
+                [
+                  73,
+                  "checking"
+                ],
+                [
+                  600,
+                  "checking"
+                ],
+                [
+                  693,
+                  "checking"
+                ],
+                [
+                  1395,
+                  "old"
+                ],
+                [
+                  1398,
+                  "old"
+                ],
+                [
+                  1460,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-beze-zmeny": {
+              "samples": 79,
+              "stale": 0,
+              "turns": [
+                [
+                  -357,
+                  "hidden"
+                ],
+                [
+                  61,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  59,
+                  "checking"
+                ],
+                [
+                  61,
+                  "checking"
+                ],
+                [
+                  63,
+                  "checking"
+                ],
+                [
+                  576,
+                  "checking"
+                ],
+                [
+                  628,
+                  "checking"
+                ],
+                [
+                  1332,
+                  "checking"
+                ],
+                [
+                  1343,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat-po-case": {
+              "samples": 80,
+              "stale": 0,
+              "turns": [
+                [
+                  -4222,
+                  "hidden"
+                ],
+                [
+                  58,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  51,
+                  "checking"
+                ],
+                [
+                  58,
+                  "checking"
+                ],
+                [
+                  60,
+                  "checking"
+                ],
+                [
+                  563,
+                  "checking"
+                ],
+                [
+                  610,
+                  "checking"
+                ],
+                [
+                  1358,
+                  "old"
+                ],
+                [
+                  1358,
+                  "old"
+                ],
+                [
+                  1410,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-nedostupna": {
+              "samples": 120,
+              "stale": 0,
+              "turns": [
+                [
+                  -360,
+                  "hidden"
+                ],
+                [
+                  63,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  61,
+                  "checking"
+                ],
+                [
+                  63,
+                  "checking"
+                ],
+                [
+                  65,
+                  "checking"
+                ],
+                [
+                  578,
+                  "checking"
+                ],
+                [
+                  628,
+                  "checking"
+                ],
+                [
+                  2077,
+                  "unsure"
+                ],
+                [
+                  2077,
+                  "unsure"
+                ],
+                [
+                  2156,
+                  "old"
+                ],
+                [
+                  2204,
+                  "old"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "id": "U30",
+          "name": "klávesnicí: Skenovat na první Tab, po skenu hned Zobrazit, zaměření jinde zůstane",
+          "ok": true,
+          "ms": 7567,
+          "detail": {
+            "tabs": 1,
+            "order": [
+              "#modules",
+              ".side-menu",
+              ".address-row",
+              ".today-strip",
+              ".explore",
+              ".dock-bar"
+            ]
+          }
+        }
+      ],
+      "name": "alone-2",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:35:58.950Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 7,
+      "total": 7,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U11",
+          "name": "výběr karty a vlastní adresa nespustí sken",
+          "ok": true,
+          "ms": 11801
+        },
+        {
+          "id": "U19",
+          "name": "výměna ceny jen přes CSSOM se pozná sama, bez zásahu a bez nového skenu",
+          "ok": true,
+          "ms": 7728,
+          "detail": {
+            "delayMs": 855
+          }
+        },
+        {
+          "id": "U20",
+          "name": "stránka neodpovídá: hodnocení zmizí, po odpovědi se vrátí",
+          "ok": true,
+          "ms": 16096,
+          "detail": {
+            "delayMs": 20
+          }
+        },
+        {
+          "id": "U21",
+          "name": "konec validThrough stáhne hodnocení sám, bez změny stránky",
+          "ok": true,
+          "ms": 14622,
+          "detail": {
+            "marginMs": 9957,
+            "leftMs": 8469,
+            "lateMs": 18,
+            "attempts": 1
+          }
+        },
+        {
+          "id": "U28",
+          "name": "citlivý titulek karty se neobjeví nikde, běžný zůstane",
+          "ok": true,
+          "ms": 7728,
+          "detail": {
+            "usual": "Tarify Omega",
+            "out": [
+              "Heslo",
+              "Vítejte"
+            ]
+          }
+        },
+        {
+          "id": "U29",
+          "name": "Zobrazit a skutečný návrat ze skryté karty: ani jeden vzorek staré shody před odpovědí stránky",
+          "ok": true,
+          "ms": 28534,
+          "detail": {
+            "zobrazit": {
+              "samples": 75,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  64,
+                  "checking"
+                ],
+                [
+                  594,
+                  "checking"
+                ],
+                [
+                  1359,
+                  "old"
+                ],
+                [
+                  1360,
+                  "old"
+                ],
+                [
+                  1392,
+                  "old"
+                ]
+              ]
+            },
+            "zobrazit-beze-zmeny": {
+              "samples": 79,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  61,
+                  "checking"
+                ],
+                [
+                  559,
+                  "checking"
+                ],
+                [
+                  1341,
+                  "checking"
+                ],
+                [
+                  1349,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat": {
+              "samples": 79,
+              "stale": 0,
+              "turns": [
+                [
+                  -365,
+                  "hidden"
+                ],
+                [
+                  55,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  53,
+                  "checking"
+                ],
+                [
+                  54,
+                  "checking"
+                ],
+                [
+                  71,
+                  "checking"
+                ],
+                [
+                  568,
+                  "checking"
+                ],
+                [
+                  666,
+                  "checking"
+                ],
+                [
+                  1363,
+                  "old"
+                ],
+                [
+                  1363,
+                  "old"
+                ],
+                [
+                  1412,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-beze-zmeny": {
+              "samples": 71,
+              "stale": 0,
+              "turns": [
+                [
+                  -360,
+                  "hidden"
+                ],
+                [
+                  112,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  110,
+                  "checking"
+                ],
+                [
+                  111,
+                  "checking"
+                ],
+                [
+                  142,
+                  "checking"
+                ],
+                [
+                  623,
+                  "checking"
+                ],
+                [
+                  678,
+                  "checking"
+                ],
+                [
+                  1331,
+                  "checking"
+                ],
+                [
+                  1345,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat-po-case": {
+              "samples": 77,
+              "stale": 0,
+              "turns": [
+                [
+                  -4221,
+                  "hidden"
+                ],
+                [
+                  59,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  52,
+                  "checking"
+                ],
+                [
+                  59,
+                  "checking"
+                ],
+                [
+                  62,
+                  "checking"
+                ],
+                [
+                  564,
+                  "checking"
+                ],
+                [
+                  610,
+                  "checking"
+                ],
+                [
+                  1348,
+                  "old"
+                ],
+                [
+                  1349,
+                  "old"
+                ],
+                [
+                  1415,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-nedostupna": {
+              "samples": 114,
+              "stale": 0,
+              "turns": [
+                [
+                  -361,
+                  "hidden"
+                ],
+                [
+                  62,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  59,
+                  "checking"
+                ],
+                [
+                  62,
+                  "checking"
+                ],
+                [
+                  64,
+                  "checking"
+                ],
+                [
+                  574,
+                  "checking"
+                ],
+                [
+                  647,
+                  "checking"
+                ],
+                [
+                  2073,
+                  "unsure"
+                ],
+                [
+                  2073,
+                  "unsure"
+                ],
+                [
+                  2228,
+                  "old"
+                ],
+                [
+                  2299,
+                  "old"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "id": "U30",
+          "name": "klávesnicí: Skenovat na první Tab, po skenu hned Zobrazit, zaměření jinde zůstane",
+          "ok": true,
+          "ms": 6140,
+          "detail": {
+            "tabs": 1,
+            "order": [
+              "#modules",
+              ".side-menu",
+              ".address-row",
+              ".today-strip",
+              ".explore",
+              ".dock-bar"
+            ]
+          }
+        }
+      ],
+      "name": "alone-3",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:36:39.376Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U29",
+          "name": "Zobrazit a skutečný návrat ze skryté karty: ani jeden vzorek staré shody před odpovědí stránky",
+          "ok": true,
+          "ms": 22914,
+          "detail": {
+            "zobrazit": {
+              "samples": 76,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  66,
+                  "checking"
+                ],
+                [
+                  564,
+                  "checking"
+                ],
+                [
+                  1370,
+                  "old"
+                ],
+                [
+                  1371,
+                  "old"
+                ],
+                [
+                  1410,
+                  "old"
+                ]
+              ]
+            },
+            "zobrazit-beze-zmeny": {
+              "samples": 73,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  63,
+                  "checking"
+                ],
+                [
+                  567,
+                  "checking"
+                ],
+                [
+                  1379,
+                  "checking"
+                ],
+                [
+                  1390,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat": {
+              "samples": 80,
+              "stale": 0,
+              "turns": [
+                [
+                  -365,
+                  "hidden"
+                ],
+                [
+                  60,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  58,
+                  "checking"
+                ],
+                [
+                  59,
+                  "checking"
+                ],
+                [
+                  62,
+                  "checking"
+                ],
+                [
+                  580,
+                  "checking"
+                ],
+                [
+                  668,
+                  "checking"
+                ],
+                [
+                  1361,
+                  "old"
+                ],
+                [
+                  1361,
+                  "old"
+                ],
+                [
+                  1403,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-beze-zmeny": {
+              "samples": 82,
+              "stale": 0,
+              "turns": [
+                [
+                  -404,
+                  "hidden"
+                ],
+                [
+                  62,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  60,
+                  "checking"
+                ],
+                [
+                  61,
+                  "checking"
+                ],
+                [
+                  70,
+                  "checking"
+                ],
+                [
+                  573,
+                  "checking"
+                ],
+                [
+                  623,
+                  "checking"
+                ],
+                [
+                  1341,
+                  "checking"
+                ],
+                [
+                  1355,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat-po-case": {
+              "samples": 80,
+              "stale": 0,
+              "turns": [
+                [
+                  -4209,
+                  "hidden"
+                ],
+                [
+                  67,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  63,
+                  "checking"
+                ],
+                [
+                  66,
+                  "checking"
+                ],
+                [
+                  69,
+                  "checking"
+                ],
+                [
+                  576,
+                  "checking"
+                ],
+                [
+                  622,
+                  "checking"
+                ],
+                [
+                  1336,
+                  "old"
+                ],
+                [
+                  1337,
+                  "old"
+                ],
+                [
+                  1374,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-nedostupna": {
+              "samples": 121,
+              "stale": 0,
+              "turns": [
+                [
+                  -366,
+                  "hidden"
+                ],
+                [
+                  61,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  59,
+                  "checking"
+                ],
+                [
+                  61,
+                  "checking"
+                ],
+                [
+                  63,
+                  "checking"
+                ],
+                [
+                  572,
+                  "checking"
+                ],
+                [
+                  673,
+                  "checking"
+                ],
+                [
+                  2078,
+                  "unsure"
+                ],
+                [
+                  2078,
+                  "unsure"
+                ],
+                [
+                  2157,
+                  "old"
+                ],
+                [
+                  2214,
+                  "old"
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "name": "alone-4",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:37:02.413Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U29",
+          "name": "Zobrazit a skutečný návrat ze skryté karty: ani jeden vzorek staré shody před odpovědí stránky",
+          "ok": true,
+          "ms": 22771,
+          "detail": {
+            "zobrazit": {
+              "samples": 78,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  57,
+                  "checking"
+                ],
+                [
+                  560,
+                  "checking"
+                ],
+                [
+                  1360,
+                  "old"
+                ],
+                [
+                  1360,
+                  "old"
+                ],
+                [
+                  1409,
+                  "old"
+                ]
+              ]
+            },
+            "zobrazit-beze-zmeny": {
+              "samples": 76,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  58,
+                  "checking"
+                ],
+                [
+                  555,
+                  "checking"
+                ],
+                [
+                  1337,
+                  "checking"
+                ],
+                [
+                  1341,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat": {
+              "samples": 78,
+              "stale": 0,
+              "turns": [
+                [
+                  -363,
+                  "hidden"
+                ],
+                [
+                  55,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  52,
+                  "checking"
+                ],
+                [
+                  55,
+                  "checking"
+                ],
+                [
+                  62,
+                  "checking"
+                ],
+                [
+                  569,
+                  "checking"
+                ],
+                [
+                  687,
+                  "checking"
+                ],
+                [
+                  1379,
+                  "old"
+                ],
+                [
+                  1379,
+                  "old"
+                ],
+                [
+                  1491,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-beze-zmeny": {
+              "samples": 76,
+              "stale": 0,
+              "turns": [
+                [
+                  -358,
+                  "hidden"
+                ],
+                [
+                  123,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  121,
+                  "checking"
+                ],
+                [
+                  122,
+                  "checking"
+                ],
+                [
+                  153,
+                  "checking"
+                ],
+                [
+                  636,
+                  "checking"
+                ],
+                [
+                  693,
+                  "checking"
+                ],
+                [
+                  1343,
+                  "checking"
+                ],
+                [
+                  1358,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat-po-case": {
+              "samples": 77,
+              "stale": 0,
+              "turns": [
+                [
+                  -4215,
+                  "hidden"
+                ],
+                [
+                  65,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  62,
+                  "checking"
+                ],
+                [
+                  64,
+                  "checking"
+                ],
+                [
+                  73,
+                  "checking"
+                ],
+                [
+                  581,
+                  "checking"
+                ],
+                [
+                  629,
+                  "checking"
+                ],
+                [
+                  1339,
+                  "old"
+                ],
+                [
+                  1340,
+                  "old"
+                ],
+                [
+                  1380,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-nedostupna": {
+              "samples": 129,
+              "stale": 0,
+              "turns": [
+                [
+                  -375,
+                  "hidden"
+                ],
+                [
+                  69,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  68,
+                  "checking"
+                ],
+                [
+                  69,
+                  "checking"
+                ],
+                [
+                  74,
+                  "checking"
+                ],
+                [
+                  579,
+                  "checking"
+                ],
+                [
+                  621,
+                  "checking"
+                ],
+                [
+                  2085,
+                  "unsure"
+                ],
+                [
+                  2086,
+                  "unsure"
+                ],
+                [
+                  2175,
+                  "old"
+                ],
+                [
+                  2293,
+                  "old"
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "name": "alone-5",
+      "exit": 0
+    }
+  ]
+}

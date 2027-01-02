@@ -1,0 +1,38 @@
+{
+  "new": {
+    "n": 214,
+    "next": {
+      "raw": 214,
+      "key": 214,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missed": 0,
+      "missing": 0,
+      "errors": 0
+    }
+  },
+  "matrix": {
+    "n": 258,
+    "next": {
+      "raw": 254,
+      "key": 258,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missed": 0,
+      "missing": 0,
+      "errors": 0
+    }
+  },
+  "extra": {
+    "n": 8,
+    "next": {
+      "raw": 8,
+      "key": 8,
+      "falseMatch": 0,
+      "falseMismatch": 0,
+      "missed": 0,
+      "missing": 0,
+      "errors": 0
+    }
+  }
+}

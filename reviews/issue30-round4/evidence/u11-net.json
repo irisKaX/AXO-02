@@ -1,0 +1,55 @@
+{
+  "from": "AXO-1.5.3-test.1.zip",
+  "sha256": "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19",
+  "environment": {
+    "browser": "Google Chrome 159.0.8154.112",
+    "headless": true,
+    "system": "linux x64",
+    "node": "v24.22.3"
+  },
+  "when": "2027-01-02T15:21:59.029Z",
+  "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+  "passed": 1,
+  "total": 1,
+  "repeatedClicks": 0,
+  "failedStarts": [],
+  "results": [
+    {
+      "id": "U11",
+      "name": "výběr karty a vlastní adresa nespustí sken",
+      "ok": true,
+      "ms": 45304
+    }
+  ],
+  "files": {
+    "LICENSES-UI.txt": "24b4332746dc2609b162232c9f220f0dc550c2dd5f6b05581c5fa147e3a0601e",
+    "THIRD-PARTY.txt": "46171a8e43381e546a282c122a4f6878ef3e69beeae82473e9fa0e709a2b1f3d",
+    "app.js": "8dcbec5fe166ff271d70045d85ddc7c866941124b73d83461f4ecd6456096105",
+    "collect.js": "3b2a41a22f0d2d8dce9622fa0ba13dc97c9b3c2fab15df3177849b7541af4db7",
+    "dom.js": "1cd876ccdb471aa63fb4ace906d655fcce95449708d091a4c7e4faeee8e91c1b",
+    "fonts/big-shoulders-700.woff": "24f6433fa669126038510a131acfbf4a5591d1b8d75dc7999e8eef0bb235e2a9",
+    "fonts/inter-400.woff": "9a01b6c236f25ddbe8d382e4927d4edb9fa070211821604236607450a65fe262",
+    "fonts/inter-600-900.woff": "f0b79c7372ed209da23a3b5ac8969e77c52c17da7962bb1fda49a62402d607ea",
+    "icons.svg": "e528d3b7bc0cd8d48bb757b5793cf568fa786ba829c0bf9bf35a79cac233b895",
+    "img/explorer.webp": "3acaf0f5c63b22d08e6c34ab34ef1b8aa88e6165fd08768d237b824df1a8fd9e",
+    "img/logo.png": "d34d4b7d4efd03f5359cfb35e02c82269cd82dc83dad49a64b37d5ee217ff936",
+    "img/note.webp": "7faff9545a888590ac8c3945627011055f8a7c3ce62dd15333f7a9d621b11106",
+    "img/office.webp": "6821d5202fcc2315d6bf8695c4fcc030f5f3c5dfa9a9aac578f980a9a12baea7",
+    "img/scan-dark.webp": "c4c76eae87f06921d3f5c6251963d144795e1afa29743c3cd5450bc06e72d822",
+    "img/scan.webp": "4cb811cba3022f0a69c8f16ce304d7bc3916830054c32738d659b6affebb097e",
+    "img/weather.webp": "6d4fb6624ae990da9e2aee4ce5e4798db250ef6545763d9755495665a793387e",
+    "img/workspace-dark.webp": "eb3e9a47c893d317e16edc7a1791822cdfb704cdda29d31a0a7c78727639584d",
+    "img/workspace.webp": "7acdaf1a4811c39a540588e63af4565fff331e6b60bb5181060e1dae2c3fcda9",
+    "index.html": "cba238632e6f5b0ce5b7676634d01df6093aaff22b942526ced801d8bb5ebb66",
+    "inspector.css": "2740d444a156c776aa1b60870a9956320de9651f67201bc7d4573a5c28e7553b",
+    "inspector.js": "5981c81e15bedd8dcb96c2e91ee7f12eef6a8816c730a43a74dd3d3be6c97ddc",
+    "manifest.json": "ce5d235edadb5cabee311e15e6c7a9dc2770d192e3c7d4860bd7663ce53aad09",
+    "overview.js": "8a0aa93c45a391392f8804a14ae94db02b1e0ffdf31e47304827ed97f12ccbc6",
+    "shell.css": "3801bda45c2b340b0901bc354e2a48d359860aa817de1e5ed1b09e82924b1f2e",
+    "signals.js": "0625287b1dca11a8348cc136eb9cbcc1b205a960f0838dd20e005756715786b1",
+    "source.js": "ecef1f62dce68a8842db01e80ebd5c52059b54fb34eb39b40bd399eb3e55a0c7",
+    "state.js": "85c63b933d8fa41526e50e2d0ef03e1c2fcdecf155d3edbc0448853baed69de2",
+    "watch.js": "a55fb228311ad9d508e81e9516e5dcad551665b650e30819c50b35c2bf4cd9e9",
+    "worker.js": "6ee8401d30089caaaea6367508dc5f75cf10efdeb3c4ff64d2868cc0ddbda31e"
+  }
+}

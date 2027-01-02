@@ -1,0 +1,582 @@
+{
+  "info": {
+    "sha": "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19",
+    "chrome": "159.0.8154.112",
+    "width": 1366,
+    "height": 768,
+    "headless": false,
+    "fixture": true,
+    "manifest": "1.5.3-test.1",
+    "granted": {
+      "origins": [],
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ]
+    },
+    "clicks": [
+      [
+        1,
+        3683
+      ],
+      [
+        1,
+        3265
+      ],
+      [
+        1,
+        3537
+      ],
+      [
+        1,
+        3308
+      ],
+      [
+        1,
+        3883
+      ],
+      [
+        1,
+        7455
+      ],
+      [
+        1,
+        3508
+      ],
+      [
+        1,
+        4221
+      ],
+      [
+        1,
+        3346
+      ],
+      [
+        1,
+        4888
+      ],
+      [
+        1,
+        4837
+      ],
+      [
+        1,
+        3908
+      ],
+      [
+        1,
+        8107
+      ],
+      [
+        1,
+        5976
+      ]
+    ],
+    "requestsFromPanel": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "id": "normal",
+      "before": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "beforeOK": true,
+      "preList": [
+        2,
+        0
+      ],
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "postList": [
+        2,
+        0
+      ],
+      "ordinaryTitle": true,
+      "retained": true,
+      "last": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "hits": [],
+      "ok": true
+    },
+    {
+      "id": "normal-unit",
+      "before": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "beforeOK": true,
+      "preList": [
+        2,
+        0
+      ],
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "postList": [
+        2,
+        0
+      ],
+      "ordinaryTitle": true,
+      "retained": true,
+      "last": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "hits": [],
+      "ok": true
+    },
+    {
+      "id": "password",
+      "before": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "preList": [
+        2,
+        0
+      ],
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "postList": [
+        2,
+        0
+      ],
+      "retained": true,
+      "last": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "hits": [],
+      "ok": true
+    },
+    {
+      "id": "wifi",
+      "before": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "preList": [
+        3,
+        0
+      ],
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "postList": [
+        3,
+        0
+      ],
+      "retained": true,
+      "last": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "hits": [],
+      "ok": true
+    },
+    {
+      "id": "pin",
+      "before": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "preList": [
+        3,
+        0
+      ],
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "postList": [
+        3,
+        0
+      ],
+      "retained": true,
+      "last": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "hits": [],
+      "ok": true
+    },
+    {
+      "id": "code",
+      "before": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "preList": [
+        3,
+        0
+      ],
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "postList": [
+        3,
+        0
+      ],
+      "retained": true,
+      "last": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "hits": [],
+      "ok": true
+    },
+    {
+      "id": "mail",
+      "before": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "preList": [
+        3,
+        0
+      ],
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "postList": [
+        3,
+        0
+      ],
+      "retained": true,
+      "last": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "hits": [],
+      "ok": true
+    },
+    {
+      "id": "text-secret",
+      "before": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "preList": [
+        3,
+        0
+      ],
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "postList": [
+        3,
+        0
+      ],
+      "retained": true,
+      "last": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "hits": [],
+      "ok": true
+    },
+    {
+      "id": "reset",
+      "before": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "preList": [
+        3,
+        0
+      ],
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "postList": [
+        3,
+        0
+      ],
+      "retained": true,
+      "last": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "hits": [],
+      "ok": true
+    },
+    {
+      "id": "short-otp",
+      "before": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "preList": [
+        3,
+        0
+      ],
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "postList": [
+        3,
+        0
+      ],
+      "retained": true,
+      "last": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "hits": [],
+      "ok": true
+    },
+    {
+      "id": "passphrase",
+      "before": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "preList": [
+        3,
+        0
+      ],
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "postList": [
+        3,
+        0
+      ],
+      "retained": true,
+      "last": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "hits": [],
+      "ok": true
+    },
+    {
+      "id": "basic",
+      "before": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "preList": [
+        3,
+        0
+      ],
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "postList": [
+        3,
+        0
+      ],
+      "retained": true,
+      "last": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "hits": [],
+      "ok": true
+    },
+    {
+      "id": "token",
+      "before": {
+        "phase": "idle",
+        "status": "idle",
+        "display": "none",
+        "request": 0,
+        "view": "home"
+      },
+      "preList": [
+        3,
+        0
+      ],
+      "home": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "postList": [
+        3,
+        0
+      ],
+      "retained": true,
+      "last": {
+        "phase": "ready",
+        "status": "done",
+        "display": "current",
+        "request": 1,
+        "view": "home"
+      },
+      "hits": [],
+      "ok": true
+    }
+  ],
+  "consoleHits": 0,
+  "switching": {
+    "before": {
+      "phase": "idle",
+      "status": "idle",
+      "display": "none",
+      "request": 0,
+      "view": "home"
+    },
+    "preList": [
+      3,
+      0
+    ],
+    "home": {
+      "phase": "ready",
+      "status": "done",
+      "display": "current",
+      "request": 1,
+      "view": "home"
+    },
+    "postList": [
+      3,
+      0
+    ],
+    "retained": true,
+    "last": {
+      "phase": "ready",
+      "status": "done",
+      "display": "current",
+      "request": 1,
+      "view": "home"
+    },
+    "hits": [],
+    "end": {
+      "phase": "idle",
+      "status": "idle",
+      "display": "none",
+      "request": 0,
+      "view": "home"
+    },
+    "normalAgain": true,
+    "ok": true
+  }
+}

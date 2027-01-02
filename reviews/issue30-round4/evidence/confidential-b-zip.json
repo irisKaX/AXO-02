@@ -1,0 +1,201 @@
+{
+  "perms": {
+    "origins": [],
+    "permissions": [
+      "activeTab",
+      "scripting"
+    ]
+  },
+  "manifest": "1.5.3-test.1",
+  "version": "159.0.8154.112",
+  "files": [
+    "LICENSES-UI.txt",
+    "THIRD-PARTY.txt",
+    "app.js",
+    "collect.js",
+    "dom.js",
+    "fonts/big-shoulders-700.woff",
+    "fonts/inter-400.woff",
+    "fonts/inter-600-900.woff",
+    "icons.svg",
+    "img/explorer.webp",
+    "img/logo.png",
+    "img/note.webp",
+    "img/office.webp",
+    "img/scan-dark.webp",
+    "img/scan.webp",
+    "img/weather.webp",
+    "img/workspace-dark.webp",
+    "img/workspace.webp",
+    "index.html",
+    "inspector.css",
+    "inspector.js",
+    "manifest.json",
+    "overview.js",
+    "shell.css",
+    "signals.js",
+    "source.js",
+    "state.js",
+    "watch.js",
+    "worker.js"
+  ],
+  "trials": [
+    {
+      "hidden": true,
+      "cookieVisible": true,
+      "requests": [],
+      "header": "failed",
+      "why": "ADDRESS_HIDDEN",
+      "previews": "unavailable",
+      "prices": [
+        "619"
+      ],
+      "events": {
+        "n": 7,
+        "versions": {
+          "collector": "1.1.9",
+          "analyzer": "1.4.8",
+          "output": "1.0",
+          "ruleset": "1.0",
+          "policy": "1.0"
+        },
+        "iface": "1.1",
+        "flow": [
+          [
+            0,
+            "idle",
+            "none",
+            null,
+            "unavailable"
+          ],
+          [
+            1,
+            "loading",
+            "none",
+            null,
+            "unavailable"
+          ],
+          [
+            1,
+            "done",
+            "unconfirmed",
+            "CHECKING",
+            "unavailable"
+          ],
+          [
+            1,
+            "done",
+            "current",
+            null,
+            "unavailable"
+          ],
+          [
+            1,
+            "done",
+            "current",
+            null,
+            "unavailable"
+          ],
+          [
+            1,
+            "done",
+            "current",
+            null,
+            "unavailable"
+          ],
+          [
+            1,
+            "done",
+            "current",
+            null,
+            "unavailable"
+          ]
+        ]
+      },
+      "consoleHits": 0,
+      "exposed": false
+    },
+    {
+      "hidden": false,
+      "cookieVisible": true,
+      "requests": [
+        [
+          "GET",
+          false,
+          false,
+          false
+        ]
+      ],
+      "header": "checked",
+      "why": null,
+      "previews": "unavailable",
+      "prices": [
+        "619"
+      ],
+      "events": {
+        "n": 7,
+        "versions": {
+          "collector": "1.1.9",
+          "analyzer": "1.4.8",
+          "output": "1.0",
+          "ruleset": "1.0",
+          "policy": "1.0"
+        },
+        "iface": "1.1",
+        "flow": [
+          [
+            0,
+            "idle",
+            "none",
+            null,
+            "unavailable"
+          ],
+          [
+            1,
+            "loading",
+            "none",
+            null,
+            "unavailable"
+          ],
+          [
+            1,
+            "done",
+            "unconfirmed",
+            "CHECKING",
+            "unavailable"
+          ],
+          [
+            1,
+            "done",
+            "current",
+            null,
+            "unavailable"
+          ],
+          [
+            1,
+            "done",
+            "current",
+            null,
+            "unavailable"
+          ],
+          [
+            1,
+            "done",
+            "current",
+            null,
+            "unavailable"
+          ],
+          [
+            1,
+            "done",
+            "current",
+            null,
+            "unavailable"
+          ]
+        ]
+      },
+      "consoleHits": 0,
+      "exposed": false
+    }
+  ]
+}

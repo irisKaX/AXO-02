@@ -1,0 +1,79 @@
+{
+  "d3133821531b74f0ccdd594cfc8d6940152a8722": [
+    {
+      "content": "width=device-width, initial-scale=xxx",
+      "declaration": {
+        "state": "valid",
+        "values": {
+          "width": "device-width"
+        },
+        "invalid": [
+          "initial-scale"
+        ]
+      },
+      "summary": {
+        "state": "partly-invalid",
+        "count": 1,
+        "deviceWidth": true,
+        "invalid": [
+          "initial-scale"
+        ]
+      }
+    },
+    {
+      "content": "width=device-width, initial-scale=1",
+      "declaration": {
+        "state": "valid",
+        "values": {
+          "width": "device-width",
+          "initial-scale": "1"
+        },
+        "invalid": []
+      },
+      "summary": {
+        "state": "valid",
+        "count": 1,
+        "deviceWidth": true,
+        "invalid": []
+      }
+    },
+    {
+      "content": "minimum-scale=wrong, width=device-width",
+      "declaration": {
+        "state": "valid",
+        "values": {
+          "width": "device-width"
+        },
+        "invalid": [
+          "minimum-scale"
+        ]
+      },
+      "summary": {
+        "state": "partly-invalid",
+        "count": 1,
+        "deviceWidth": true,
+        "invalid": [
+          "minimum-scale"
+        ]
+      }
+    },
+    {
+      "content": "width=0",
+      "declaration": {
+        "state": "invalid",
+        "values": {},
+        "invalid": [
+          "width"
+        ]
+      },
+      "summary": {
+        "state": "invalid",
+        "count": 1,
+        "deviceWidth": null,
+        "invalid": [
+          "width"
+        ]
+      }
+    }
+  ]
+}

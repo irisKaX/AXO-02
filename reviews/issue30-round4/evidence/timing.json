@@ -1,0 +1,433 @@
+{
+  "repeat": {
+    "runs": 10,
+    "startFailures": 0,
+    "repeatedClicks": 0,
+    "passOfTotal": {
+      "U11": [
+        10,
+        10
+      ],
+      "U19": [
+        10,
+        10
+      ],
+      "U20": [
+        10,
+        10
+      ],
+      "U21": [
+        10,
+        10
+      ],
+      "U28": [
+        10,
+        10
+      ],
+      "U29": [
+        10,
+        10
+      ],
+      "U30": [
+        10,
+        10
+      ]
+    },
+    "failures": [],
+    "U19": {
+      "min": 267,
+      "max": 1229,
+      "median": 665.0,
+      "n": 10
+    },
+    "U20": {
+      "min": 91,
+      "max": 395,
+      "median": 174.0,
+      "n": 10
+    },
+    "U21": {
+      "min": 83,
+      "max": 686,
+      "median": 181.0,
+      "n": 10
+    },
+    "U21additionalScans": 5,
+    "U29": {
+      "samples": {
+        "min": 31,
+        "max": 70,
+        "median": 33.0,
+        "n": 60
+      },
+      "totalSamples": 2174,
+      "intervalsAtMost20": 0,
+      "intervalsBelow30": 0,
+      "stale": 0,
+      "returns": 40,
+      "hiddenThenVisible": 40,
+      "timeouts": 10,
+      "unsure": 10
+    },
+    "U30": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "direct": {
+    "runs": 1,
+    "startFailures": 0,
+    "repeatedClicks": 0,
+    "passOfTotal": {
+      "U11": [
+        1,
+        1
+      ],
+      "U19": [
+        1,
+        1
+      ],
+      "U20": [
+        1,
+        1
+      ],
+      "U21": [
+        1,
+        1
+      ],
+      "U28": [
+        1,
+        1
+      ],
+      "U29": [
+        1,
+        1
+      ],
+      "U30": [
+        1,
+        1
+      ]
+    },
+    "failures": [],
+    "U19": {
+      "min": 869,
+      "max": 869,
+      "median": 869,
+      "n": 1
+    },
+    "U20": {
+      "min": 195,
+      "max": 195,
+      "median": 195,
+      "n": 1
+    },
+    "U21": {
+      "min": 324,
+      "max": 324,
+      "median": 324,
+      "n": 1
+    },
+    "U21additionalScans": 1,
+    "U29": {
+      "samples": {
+        "min": 32,
+        "max": 40,
+        "median": 33.5,
+        "n": 6
+      },
+      "totalSamples": 207,
+      "intervalsAtMost20": 0,
+      "intervalsBelow30": 0,
+      "stale": 0,
+      "returns": 4,
+      "hiddenThenVisible": 4,
+      "timeouts": 1,
+      "unsure": 1
+    },
+    "U30": [
+      1
+    ]
+  },
+  "navrat": {
+    "runs": 1,
+    "startFailures": 0,
+    "repeatedClicks": 0,
+    "passOfTotal": {
+      "U11": [
+        0,
+        0
+      ],
+      "U19": [
+        0,
+        0
+      ],
+      "U20": [
+        0,
+        0
+      ],
+      "U21": [
+        0,
+        0
+      ],
+      "U28": [
+        0,
+        0
+      ],
+      "U29": [
+        1,
+        1
+      ],
+      "U30": [
+        0,
+        0
+      ]
+    },
+    "failures": [],
+    "U19": null,
+    "U20": null,
+    "U21": null,
+    "U21additionalScans": 0,
+    "U29": {
+      "samples": {
+        "min": 57,
+        "max": 124,
+        "median": 75.5,
+        "n": 6
+      },
+      "totalSamples": 478,
+      "intervalsAtMost20": 0,
+      "intervalsBelow30": 0,
+      "stale": 0,
+      "returns": 4,
+      "hiddenThenVisible": 4,
+      "timeouts": 1,
+      "unsure": 1
+    },
+    "U30": []
+  },
+  "alone-full": {
+    "runs": 1,
+    "startFailures": 0,
+    "repeatedClicks": 0,
+    "passOfTotal": {
+      "U11": [
+        1,
+        1
+      ],
+      "U19": [
+        1,
+        1
+      ],
+      "U20": [
+        1,
+        1
+      ],
+      "U21": [
+        1,
+        1
+      ],
+      "U28": [
+        1,
+        1
+      ],
+      "U29": [
+        1,
+        1
+      ],
+      "U30": [
+        1,
+        1
+      ]
+    },
+    "failures": [],
+    "U19": {
+      "min": 705,
+      "max": 705,
+      "median": 705,
+      "n": 1
+    },
+    "U20": {
+      "min": 20,
+      "max": 20,
+      "median": 20,
+      "n": 1
+    },
+    "U21": {
+      "min": 57,
+      "max": 57,
+      "median": 57,
+      "n": 1
+    },
+    "U21additionalScans": 0,
+    "U29": {
+      "samples": {
+        "min": 32,
+        "max": 116,
+        "median": 60.0,
+        "n": 6
+      },
+      "totalSamples": 402,
+      "intervalsAtMost20": 0,
+      "intervalsBelow30": 0,
+      "stale": 0,
+      "returns": 4,
+      "hiddenThenVisible": 4,
+      "timeouts": 1,
+      "unsure": 1
+    },
+    "U30": [
+      1
+    ]
+  },
+  "isolated": {
+    "runs": 5,
+    "startFailures": 0,
+    "repeatedClicks": 0,
+    "passOfTotal": {
+      "U11": [
+        3,
+        3
+      ],
+      "U19": [
+        3,
+        3
+      ],
+      "U20": [
+        3,
+        3
+      ],
+      "U21": [
+        3,
+        3
+      ],
+      "U28": [
+        3,
+        3
+      ],
+      "U29": [
+        5,
+        5
+      ],
+      "U30": [
+        3,
+        3
+      ]
+    },
+    "failures": [],
+    "U19": {
+      "min": 824,
+      "max": 855,
+      "median": 834,
+      "n": 3
+    },
+    "U20": {
+      "min": 20,
+      "max": 32,
+      "median": 23,
+      "n": 3
+    },
+    "U21": {
+      "min": 18,
+      "max": 110,
+      "median": 36,
+      "n": 3
+    },
+    "U21additionalScans": 0,
+    "U29": {
+      "samples": {
+        "min": 55,
+        "max": 129,
+        "median": 77.0,
+        "n": 30
+      },
+      "totalSamples": 2473,
+      "intervalsAtMost20": 0,
+      "intervalsBelow30": 0,
+      "stale": 0,
+      "returns": 20,
+      "hiddenThenVisible": 20,
+      "timeouts": 5,
+      "unsure": 5
+    },
+    "U30": [
+      1,
+      1,
+      1
+    ]
+  },
+  "single": {
+    "runs": 12,
+    "startFailures": 0,
+    "repeatedClicks": 0,
+    "passOfTotal": {
+      "U11": [
+        3,
+        3
+      ],
+      "U19": [
+        3,
+        3
+      ],
+      "U20": [
+        0,
+        0
+      ],
+      "U21": [
+        3,
+        3
+      ],
+      "U28": [
+        0,
+        0
+      ],
+      "U29": [
+        3,
+        3
+      ],
+      "U30": [
+        0,
+        0
+      ]
+    },
+    "failures": [],
+    "U19": {
+      "min": 922,
+      "max": 956,
+      "median": 927,
+      "n": 3
+    },
+    "U20": null,
+    "U21": {
+      "min": 26,
+      "max": 43,
+      "median": 31,
+      "n": 3
+    },
+    "U21additionalScans": 0,
+    "U29": {
+      "samples": {
+        "min": 56,
+        "max": 125,
+        "median": 75.5,
+        "n": 18
+      },
+      "totalSamples": 1474,
+      "intervalsAtMost20": 0,
+      "intervalsBelow30": 0,
+      "stale": 0,
+      "returns": 12,
+      "hiddenThenVisible": 12,
+      "timeouts": 3,
+      "unsure": 3
+    },
+    "U30": []
+  }
+}

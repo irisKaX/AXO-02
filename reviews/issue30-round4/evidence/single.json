@@ -1,0 +1,1052 @@
+{
+  "sha256": "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19",
+  "runs": [
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:37:25.267Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U11",
+          "name": "výběr karty a vlastní adresa nespustí sken",
+          "ok": true,
+          "ms": 5498
+        }
+      ],
+      "name": "single-U11-1",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:37:33.409Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U11",
+          "name": "výběr karty a vlastní adresa nespustí sken",
+          "ok": true,
+          "ms": 5110
+        }
+      ],
+      "name": "single-U11-2",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:37:41.375Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U11",
+          "name": "výběr karty a vlastní adresa nespustí sken",
+          "ok": true,
+          "ms": 5248
+        }
+      ],
+      "name": "single-U11-3",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:37:49.154Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U19",
+          "name": "výměna ceny jen přes CSSOM se pozná sama, bez zásahu a bez nového skenu",
+          "ok": true,
+          "ms": 4211,
+          "detail": {
+            "delayMs": 956
+          }
+        }
+      ],
+      "name": "single-U19-1",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:37:56.622Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U19",
+          "name": "výměna ceny jen přes CSSOM se pozná sama, bez zásahu a bez nového skenu",
+          "ok": true,
+          "ms": 4251,
+          "detail": {
+            "delayMs": 927
+          }
+        }
+      ],
+      "name": "single-U19-2",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:38:03.887Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U19",
+          "name": "výměna ceny jen přes CSSOM se pozná sama, bez zásahu a bez nového skenu",
+          "ok": true,
+          "ms": 4341,
+          "detail": {
+            "delayMs": 922
+          }
+        }
+      ],
+      "name": "single-U19-3",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:38:11.196Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U21",
+          "name": "konec validThrough stáhne hodnocení sám, bez změny stránky",
+          "ok": true,
+          "ms": 12943,
+          "detail": {
+            "marginMs": 9982,
+            "leftMs": 9009,
+            "lateMs": 43,
+            "attempts": 1
+          }
+        }
+      ],
+      "name": "single-U21-1",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:38:24.264Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U21",
+          "name": "konec validThrough stáhne hodnocení sám, bez změny stránky",
+          "ok": true,
+          "ms": 13522,
+          "detail": {
+            "marginMs": 9976,
+            "leftMs": 8746,
+            "lateMs": 31,
+            "attempts": 1
+          }
+        }
+      ],
+      "name": "single-U21-2",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:38:37.899Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U21",
+          "name": "konec validThrough stáhne hodnocení sám, bez změny stránky",
+          "ok": true,
+          "ms": 13644,
+          "detail": {
+            "marginMs": 9968,
+            "leftMs": 8952,
+            "lateMs": 26,
+            "attempts": 1
+          }
+        }
+      ],
+      "name": "single-U21-3",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:38:51.690Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U29",
+          "name": "Zobrazit a skutečný návrat ze skryté karty: ani jeden vzorek staré shody před odpovědí stránky",
+          "ok": true,
+          "ms": 31165,
+          "detail": {
+            "zobrazit": {
+              "samples": 72,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  73,
+                  "checking"
+                ],
+                [
+                  566,
+                  "checking"
+                ],
+                [
+                  1365,
+                  "old"
+                ],
+                [
+                  1365,
+                  "old"
+                ],
+                [
+                  1470,
+                  "old"
+                ]
+              ]
+            },
+            "zobrazit-beze-zmeny": {
+              "samples": 72,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  76,
+                  "checking"
+                ],
+                [
+                  577,
+                  "checking"
+                ],
+                [
+                  1385,
+                  "checking"
+                ],
+                [
+                  1391,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat": {
+              "samples": 75,
+              "stale": 0,
+              "turns": [
+                [
+                  -362,
+                  "hidden"
+                ],
+                [
+                  62,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  59,
+                  "checking"
+                ],
+                [
+                  61,
+                  "checking"
+                ],
+                [
+                  68,
+                  "checking"
+                ],
+                [
+                  584,
+                  "checking"
+                ],
+                [
+                  706,
+                  "checking"
+                ],
+                [
+                  1374,
+                  "old"
+                ],
+                [
+                  1375,
+                  "old"
+                ],
+                [
+                  1506,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-beze-zmeny": {
+              "samples": 72,
+              "stale": 0,
+              "turns": [
+                [
+                  -358,
+                  "hidden"
+                ],
+                [
+                  220,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  218,
+                  "checking"
+                ],
+                [
+                  220,
+                  "checking"
+                ],
+                [
+                  247,
+                  "checking"
+                ],
+                [
+                  734,
+                  "checking"
+                ],
+                [
+                  780,
+                  "checking"
+                ],
+                [
+                  1339,
+                  "checking"
+                ],
+                [
+                  1352,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat-po-case": {
+              "samples": 80,
+              "stale": 0,
+              "turns": [
+                [
+                  -4230,
+                  "hidden"
+                ],
+                [
+                  61,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  59,
+                  "checking"
+                ],
+                [
+                  60,
+                  "checking"
+                ],
+                [
+                  63,
+                  "checking"
+                ],
+                [
+                  572,
+                  "checking"
+                ],
+                [
+                  634,
+                  "checking"
+                ],
+                [
+                  1349,
+                  "old"
+                ],
+                [
+                  1351,
+                  "old"
+                ],
+                [
+                  1411,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-nedostupna": {
+              "samples": 125,
+              "stale": 0,
+              "turns": [
+                [
+                  -365,
+                  "hidden"
+                ],
+                [
+                  102,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  97,
+                  "checking"
+                ],
+                [
+                  100,
+                  "checking"
+                ],
+                [
+                  115,
+                  "checking"
+                ],
+                [
+                  611,
+                  "checking"
+                ],
+                [
+                  678,
+                  "checking"
+                ],
+                [
+                  2118,
+                  "unsure"
+                ],
+                [
+                  2120,
+                  "unsure"
+                ],
+                [
+                  2209,
+                  "old"
+                ],
+                [
+                  2256,
+                  "old"
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "name": "single-U29-1",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:39:22.991Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U29",
+          "name": "Zobrazit a skutečný návrat ze skryté karty: ani jeden vzorek staré shody před odpovědí stránky",
+          "ok": true,
+          "ms": 30520,
+          "detail": {
+            "zobrazit": {
+              "samples": 72,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  78,
+                  "checking"
+                ],
+                [
+                  576,
+                  "checking"
+                ],
+                [
+                  1355,
+                  "old"
+                ],
+                [
+                  1356,
+                  "old"
+                ],
+                [
+                  1430,
+                  "old"
+                ]
+              ]
+            },
+            "zobrazit-beze-zmeny": {
+              "samples": 72,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  66,
+                  "checking"
+                ],
+                [
+                  562,
+                  "checking"
+                ],
+                [
+                  1333,
+                  "checking"
+                ],
+                [
+                  1341,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat": {
+              "samples": 77,
+              "stale": 0,
+              "turns": [
+                [
+                  -405,
+                  "hidden"
+                ],
+                [
+                  59,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  51,
+                  "checking"
+                ],
+                [
+                  58,
+                  "checking"
+                ],
+                [
+                  63,
+                  "checking"
+                ],
+                [
+                  570,
+                  "checking"
+                ],
+                [
+                  656,
+                  "checking"
+                ],
+                [
+                  1341,
+                  "old"
+                ],
+                [
+                  1341,
+                  "old"
+                ],
+                [
+                  1401,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-beze-zmeny": {
+              "samples": 56,
+              "stale": 0,
+              "turns": [
+                [
+                  -357,
+                  "hidden"
+                ],
+                [
+                  388,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  386,
+                  "checking"
+                ],
+                [
+                  388,
+                  "checking"
+                ],
+                [
+                  436,
+                  "checking"
+                ],
+                [
+                  920,
+                  "checking"
+                ],
+                [
+                  1020,
+                  "checking"
+                ],
+                [
+                  1328,
+                  "checking"
+                ],
+                [
+                  1359,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat-po-case": {
+              "samples": 82,
+              "stale": 0,
+              "turns": [
+                [
+                  -4224,
+                  "hidden"
+                ],
+                [
+                  65,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  64,
+                  "checking"
+                ],
+                [
+                  65,
+                  "checking"
+                ],
+                [
+                  74,
+                  "checking"
+                ],
+                [
+                  577,
+                  "checking"
+                ],
+                [
+                  617,
+                  "checking"
+                ],
+                [
+                  1358,
+                  "old"
+                ],
+                [
+                  1359,
+                  "old"
+                ],
+                [
+                  1398,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-nedostupna": {
+              "samples": 124,
+              "stale": 0,
+              "turns": [
+                [
+                  -370,
+                  "hidden"
+                ],
+                [
+                  66,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  65,
+                  "checking"
+                ],
+                [
+                  66,
+                  "checking"
+                ],
+                [
+                  78,
+                  "checking"
+                ],
+                [
+                  580,
+                  "checking"
+                ],
+                [
+                  632,
+                  "checking"
+                ],
+                [
+                  2077,
+                  "unsure"
+                ],
+                [
+                  2078,
+                  "unsure"
+                ],
+                [
+                  2155,
+                  "old"
+                ],
+                [
+                  2210,
+                  "old"
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "name": "single-U29-2",
+      "exit": 0
+    },
+    {
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.22.3"
+      },
+      "when": "2027-01-02T16:39:53.803Z",
+      "pages": "vymyšlené, podstrčené na adresu www.o2.cz",
+      "passed": 1,
+      "total": 1,
+      "repeatedClicks": 0,
+      "failedStarts": [],
+      "results": [
+        {
+          "id": "U29",
+          "name": "Zobrazit a skutečný návrat ze skryté karty: ani jeden vzorek staré shody před odpovědí stránky",
+          "ok": true,
+          "ms": 28179,
+          "detail": {
+            "zobrazit": {
+              "samples": 77,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  64,
+                  "checking"
+                ],
+                [
+                  566,
+                  "checking"
+                ],
+                [
+                  1408,
+                  "old"
+                ],
+                [
+                  1410,
+                  "old"
+                ],
+                [
+                  1475,
+                  "old"
+                ]
+              ]
+            },
+            "zobrazit-beze-zmeny": {
+              "samples": 76,
+              "stale": 0,
+              "turns": [],
+              "states": [
+                [
+                  59,
+                  "checking"
+                ],
+                [
+                  559,
+                  "checking"
+                ],
+                [
+                  1341,
+                  "checking"
+                ],
+                [
+                  1345,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat": {
+              "samples": 78,
+              "stale": 0,
+              "turns": [
+                [
+                  -365,
+                  "hidden"
+                ],
+                [
+                  56,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  55,
+                  "checking"
+                ],
+                [
+                  56,
+                  "checking"
+                ],
+                [
+                  59,
+                  "checking"
+                ],
+                [
+                  569,
+                  "checking"
+                ],
+                [
+                  642,
+                  "checking"
+                ],
+                [
+                  1327,
+                  "old"
+                ],
+                [
+                  1327,
+                  "old"
+                ],
+                [
+                  1397,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-beze-zmeny": {
+              "samples": 74,
+              "stale": 0,
+              "turns": [
+                [
+                  -358,
+                  "hidden"
+                ],
+                [
+                  80,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  78,
+                  "checking"
+                ],
+                [
+                  79,
+                  "checking"
+                ],
+                [
+                  169,
+                  "checking"
+                ],
+                [
+                  591,
+                  "checking"
+                ],
+                [
+                  645,
+                  "checking"
+                ],
+                [
+                  1308,
+                  "checking"
+                ],
+                [
+                  1320,
+                  "ready"
+                ]
+              ]
+            },
+            "navrat-po-case": {
+              "samples": 66,
+              "stale": 0,
+              "turns": [
+                [
+                  -4211,
+                  "hidden"
+                ],
+                [
+                  64,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  62,
+                  "checking"
+                ],
+                [
+                  63,
+                  "checking"
+                ],
+                [
+                  66,
+                  "checking"
+                ],
+                [
+                  576,
+                  "checking"
+                ],
+                [
+                  730,
+                  "checking"
+                ],
+                [
+                  1336,
+                  "old"
+                ],
+                [
+                  1337,
+                  "old"
+                ],
+                [
+                  1376,
+                  "old"
+                ]
+              ]
+            },
+            "navrat-nedostupna": {
+              "samples": 124,
+              "stale": 0,
+              "turns": [
+                [
+                  -358,
+                  "hidden"
+                ],
+                [
+                  141,
+                  "visible"
+                ]
+              ],
+              "states": [
+                [
+                  139,
+                  "checking"
+                ],
+                [
+                  141,
+                  "checking"
+                ],
+                [
+                  171,
+                  "checking"
+                ],
+                [
+                  654,
+                  "checking"
+                ],
+                [
+                  714,
+                  "checking"
+                ],
+                [
+                  2159,
+                  "unsure"
+                ],
+                [
+                  2160,
+                  "unsure"
+                ],
+                [
+                  2246,
+                  "old"
+                ],
+                [
+                  2317,
+                  "old"
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "name": "single-U29-3",
+      "exit": 0
+    }
+  ]
+}

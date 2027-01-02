@@ -1,0 +1,1387 @@
+{
+  "offline": {
+    "commit": "d3133821531b74f0ccdd594cfc8d6940152a8722",
+    "clean": true,
+    "sha256": {
+      "zip": "04934af9c2d76114c8e0bc02dc88b5ae7af6a3de3b224d3d63932d2466fc96f3",
+      "collect": "3b2a41a22f0d2d8dce9622fa0ba13dc97c9b3c2fab15df3177849b7541af4db7",
+      "src": "9de0c13b704cc71e84c9caa4440c372beeebe6a0",
+      "tests": "761dea25de88dec837973919bbfdebb7d0d4e850"
+    },
+    "zip": "AXO-1.1.9.zip",
+    "node": "v24.22.3",
+    "at": "2027-01-02T16:27:26.158Z",
+    "code": 0,
+    "results": [
+      {
+        "name": "build",
+        "exit": 0,
+        "seconds": 1,
+        "skipLines": 0
+      },
+      {
+        "name": "package",
+        "exit": 0,
+        "seconds": 1,
+        "skipLines": 0
+      },
+      {
+        "name": "same-zip",
+        "exit": 0,
+        "seconds": 0,
+        "skipLines": 0
+      },
+      {
+        "name": "zip-equals-sources",
+        "exit": 0,
+        "seconds": 154,
+        "python": [
+          44
+        ],
+        "skipLines": 0
+      },
+      {
+        "name": "analyzer",
+        "exit": 0,
+        "seconds": 1176,
+        "node": [
+          {
+            "tests": 234,
+            "pass": 234,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          {
+            "tests": 120,
+            "pass": 120,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          {
+            "tests": 279,
+            "pass": 279,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          {
+            "tests": 243,
+            "pass": 243,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          {
+            "tests": 137,
+            "pass": 137,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          {
+            "tests": 436,
+            "pass": 436,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        ],
+        "python": [
+          44
+        ],
+        "unchangedUnproven": 3,
+        "confirmedEnds": 4,
+        "totals": [
+          [
+            "32",
+            "60",
+            "32",
+            "68"
+          ],
+          [
+            "56",
+            "60",
+            "56",
+            "56"
+          ],
+          [
+            "56",
+            "60",
+            "56",
+            "56"
+          ],
+          [
+            "56",
+            "60",
+            "56",
+            "56"
+          ],
+          [
+            "56",
+            "60",
+            "56",
+            "56"
+          ]
+        ],
+        "replay": [
+          {
+            "version": "1.3.0",
+            "commit": "4bf61ec",
+            "numbers": {
+              "správné": 1198,
+              "falešné shody": 26,
+              "falešné rozdíly": 32,
+              "zmeškané rozdíly": 42,
+              "nadbytečné nejistoty": 88,
+              "jiné chyby": 22
+            }
+          },
+          {
+            "version": "1.4.8",
+            "commit": "d313382",
+            "numbers": {
+              "správné": 1366,
+              "falešné shody": 0,
+              "falešné rozdíly": 0,
+              "zmeškané rozdíly": 0,
+              "nadbytečné nejistoty": 0,
+              "jiné chyby": 0
+            }
+          }
+        ],
+        "skipLines": 0,
+        "referenceCounts": {
+          "claims": 111,
+          "correct": 56,
+          "falseMatch": 0,
+          "falseError": 0,
+          "needlessUnknown": 4,
+          "omitted": 0,
+          "justifiedUnknown": 51,
+          "silent": 0,
+          "notApplicable": 0,
+          "pageChanged": 0,
+          "duplicates": 0
+        },
+        "acceptanceOK": 34
+      },
+      {
+        "name": "python-security",
+        "exit": 0,
+        "seconds": 5,
+        "skipLines": 0,
+        "passLines": 2
+      },
+      {
+        "name": "python-dom",
+        "exit": 0,
+        "seconds": 11,
+        "python": [
+          6
+        ],
+        "skipLines": 0,
+        "passLines": 0
+      },
+      {
+        "name": "python-context",
+        "exit": 0,
+        "seconds": 57,
+        "python": [
+          10
+        ],
+        "skipLines": 0,
+        "passLines": 0
+      },
+      {
+        "name": "python-collector",
+        "exit": 0,
+        "seconds": 4,
+        "passLines": 4,
+        "skipLines": 0
+      },
+      {
+        "name": "python-prices",
+        "exit": 0,
+        "seconds": 15,
+        "python": [
+          12
+        ],
+        "skipLines": 0,
+        "passLines": 0
+      },
+      {
+        "name": "python-images",
+        "exit": 0,
+        "seconds": 3,
+        "passLines": 4,
+        "skipLines": 0
+      },
+      {
+        "name": "python-live_guard",
+        "exit": 0,
+        "seconds": 8,
+        "skipLines": 0,
+        "passLines": 3
+      },
+      {
+        "name": "python-run",
+        "exit": 0,
+        "seconds": 4,
+        "passLines": 1,
+        "skipLines": 0
+      },
+      {
+        "name": "python-compare",
+        "exit": 0,
+        "seconds": 130,
+        "collectorMeasurements": [
+          "table | 1.1.7 | verified 1800 | median 633.8 ms | p95 838.7 | IQR 569.0-690.1 | min 527.4 max 862",
+          "table | 1.1.9 | verified 1800 | median 623.5 ms | p95 808.4 | IQR 569.8-693.1 | min 552.3 max 825.5",
+          "cards | 1.1.7 | verified 2000 | median 909.0 ms | p95 1422.7 | IQR 858.7-1246.3 | min 752.3 max 1601.4",
+          "cards | 1.1.9 | verified 2000 | median 923.0 ms | p95 1595.6 | IQR 866.5-1191.3 | min 803.5 max 2066.4",
+          "2000 ranges in one paragraph | 1.1.7 | verified 2000 | median 619.5 ms | p95 851.1 | IQR 579.1-663.9 | min 552.2 max 855.9",
+          "2000 ranges in one paragraph | 1.1.9 | verified 2000 | median 632.0 ms | p95 776.0 | IQR 601.9-697.0 | min 556.4 max 926.7",
+          "500 ranges split by markup | 1.1.7 | verified 500 | median 235.1 ms | p95 259.0 | IQR 214.2-243.3 | min 199.9 max 316.6",
+          "500 ranges split by markup | 1.1.9 | verified 500 | median 245.7 ms | p95 291.4 | IQR 225.7-276.9 | min 204.6 max 309.8"
+        ],
+        "skipLines": 0,
+        "passLines": 0
+      },
+      {
+        "name": "performance",
+        "exit": 0,
+        "seconds": 44,
+        "performance": [
+          {
+            "size": 200,
+            "batch": 1,
+            "version": "1.0.2",
+            "median": 47.4,
+            "p95": 80.79
+          },
+          {
+            "size": 200,
+            "batch": 1,
+            "version": "1.4.8",
+            "median": 82.08,
+            "p95": 167.61
+          },
+          {
+            "size": 200,
+            "batch": 2,
+            "version": "1.0.2",
+            "median": 44.38,
+            "p95": 91.08
+          },
+          {
+            "size": 200,
+            "batch": 2,
+            "version": "1.4.8",
+            "median": 63.28,
+            "p95": 82.91
+          },
+          {
+            "size": 200,
+            "batch": 3,
+            "version": "1.0.2",
+            "median": 39.16,
+            "p95": 67.2
+          },
+          {
+            "size": 200,
+            "batch": 3,
+            "version": "1.4.8",
+            "median": 70.26,
+            "p95": 84.21
+          },
+          {
+            "size": 800,
+            "batch": 1,
+            "version": "1.0.2",
+            "median": 151.59,
+            "p95": 212.96
+          },
+          {
+            "size": 800,
+            "batch": 1,
+            "version": "1.4.8",
+            "median": 263.02,
+            "p95": 301.87
+          },
+          {
+            "size": 800,
+            "batch": 2,
+            "version": "1.0.2",
+            "median": 206.9,
+            "p95": 273.19
+          },
+          {
+            "size": 800,
+            "batch": 2,
+            "version": "1.4.8",
+            "median": 338.07,
+            "p95": 536.28
+          },
+          {
+            "size": 800,
+            "batch": 3,
+            "version": "1.0.2",
+            "median": 139.16,
+            "p95": 221.43
+          },
+          {
+            "size": 800,
+            "batch": 3,
+            "version": "1.4.8",
+            "median": 239.82,
+            "p95": 325.49
+          }
+        ],
+        "skipLines": 0
+      },
+      {
+        "name": "native",
+        "exit": 0,
+        "seconds": 6,
+        "browser": [
+          "N0 PASS",
+          "N1 PASS",
+          "N2 PASS",
+          "N3 PASS"
+        ],
+        "skipLines": 0
+      },
+      {
+        "name": "reference-offline",
+        "exit": 0,
+        "seconds": 25,
+        "offlineReference": "Běhy: 76, selhání nástroje: 0, falešné shody: 0, falešné chyby: 0, nové chyby: 0, ztracené: 0, doložené změny: 0, opravené: 0",
+        "skipLines": 0
+      }
+    ]
+  },
+  "initial": {
+    "commit": "d3133821531b74f0ccdd594cfc8d6940152a8722",
+    "clean": true,
+    "sha256": {
+      "zip": "04934af9c2d76114c8e0bc02dc88b5ae7af6a3de3b224d3d63932d2466fc96f3",
+      "collect": "3b2a41a22f0d2d8dce9622fa0ba13dc97c9b3c2fab15df3177849b7541af4db7",
+      "src": "9de0c13b704cc71e84c9caa4440c372beeebe6a0",
+      "tests": "761dea25de88dec837973919bbfdebb7d0d4e850"
+    },
+    "zip": "AXO-1.1.9.zip",
+    "node": "v24.22.3",
+    "at": "2027-01-02T15:59:49.799Z",
+    "code": 1,
+    "results": [
+      {
+        "name": "build",
+        "exit": 0,
+        "seconds": 1,
+        "skipLines": 0
+      },
+      {
+        "name": "package",
+        "exit": 0,
+        "seconds": 0,
+        "skipLines": 0
+      },
+      {
+        "name": "same-zip",
+        "exit": 0,
+        "seconds": 0,
+        "skipLines": 0
+      },
+      {
+        "name": "zip-equals-sources",
+        "exit": 0,
+        "seconds": 502,
+        "python": [
+          44
+        ],
+        "skipLines": 0
+      },
+      {
+        "name": "analyzer",
+        "exit": 1,
+        "seconds": 44,
+        "node": [
+          {
+            "tests": 234,
+            "pass": 233,
+            "fail": 1,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        ],
+        "failedTests": [
+          "adversarial repetitions stay fast"
+        ],
+        "timesOfFailedTestsMs": [
+          2210.699224
+        ],
+        "skipLines": 0,
+        "referenceCounts": {},
+        "acceptanceOK": 0
+      },
+      {
+        "name": "python-security",
+        "exit": 0,
+        "seconds": 42,
+        "skipLines": 0,
+        "passLines": 2
+      },
+      {
+        "name": "python-dom",
+        "exit": 0,
+        "seconds": 85,
+        "python": [
+          6
+        ],
+        "skipLines": 0,
+        "passLines": 0
+      },
+      {
+        "name": "python-context",
+        "exit": 0,
+        "seconds": 397,
+        "python": [
+          10
+        ],
+        "skipLines": 0,
+        "passLines": 0
+      },
+      {
+        "name": "python-collector",
+        "exit": 0,
+        "seconds": 29,
+        "passLines": 4,
+        "skipLines": 0
+      },
+      {
+        "name": "python-prices",
+        "exit": 0,
+        "seconds": 92,
+        "python": [
+          12
+        ],
+        "skipLines": 0,
+        "passLines": 0
+      },
+      {
+        "name": "python-images",
+        "exit": 0,
+        "seconds": 22,
+        "passLines": 4,
+        "skipLines": 0
+      },
+      {
+        "name": "python-live_guard",
+        "exit": 0,
+        "seconds": 29,
+        "skipLines": 0,
+        "passLines": 3
+      },
+      {
+        "name": "python-run",
+        "exit": 0,
+        "seconds": 34,
+        "passLines": 1,
+        "skipLines": 0
+      },
+      {
+        "name": "python-compare",
+        "exit": 0,
+        "seconds": 1339,
+        "collectorMeasurements": [
+          "table | 1.1.7 | verified 1800 | median 8401.2 ms | p95 11543.8 | IQR 7225.7-9211.9 | min 5704.2 max 12204",
+          "table | 1.1.9 | verified 1800 | median 9089.8 ms | p95 13788.8 | IQR 8497.9-11596.1 | min 6239.3 max 17012.5",
+          "cards | 1.1.7 | verified 2000 | median 11136.5 ms | p95 19937.1 | IQR 8544.6-14249.9 | min 6528.4 max 25765.6",
+          "cards | 1.1.9 | verified 2000 | median 12394.9 ms | p95 20925.2 | IQR 10534.4-16838.6 | min 5796.3 max 22542.7",
+          "2000 ranges in one paragraph | 1.1.7 | verified 2000 | median 4039.8 ms | p95 6541.2 | IQR 3683.4-5499.3 | min 2220.5 max 7642.3",
+          "2000 ranges in one paragraph | 1.1.9 | verified 2000 | median 3816.4 ms | p95 5691.3 | IQR 3108.1-4615.0 | min 2296.2 max 7805.3",
+          "500 ranges split by markup | 1.1.7 | verified 500 | median 819.5 ms | p95 1428.2 | IQR 636.9-1033.0 | min 509.8 max 3100.2",
+          "500 ranges split by markup | 1.1.9 | verified 500 | median 576.5 ms | p95 1061.1 | IQR 516.0-765.0 | min 363.4 max 1219"
+        ],
+        "skipLines": 0,
+        "passLines": 0
+      },
+      {
+        "name": "performance",
+        "exit": 0,
+        "seconds": 224,
+        "performance": [
+          {
+            "size": 200,
+            "batch": 1,
+            "version": "1.0.2",
+            "median": 101.19,
+            "p95": 216.18
+          },
+          {
+            "size": 200,
+            "batch": 1,
+            "version": "1.4.8",
+            "median": 210.22,
+            "p95": 469.01
+          },
+          {
+            "size": 200,
+            "batch": 2,
+            "version": "1.0.2",
+            "median": 93.75,
+            "p95": 131.32
+          },
+          {
+            "size": 200,
+            "batch": 2,
+            "version": "1.4.8",
+            "median": 154.8,
+            "p95": 395.85
+          },
+          {
+            "size": 200,
+            "batch": 3,
+            "version": "1.0.2",
+            "median": 103.52,
+            "p95": 163.51
+          },
+          {
+            "size": 200,
+            "batch": 3,
+            "version": "1.4.8",
+            "median": 181.74,
+            "p95": 325.57
+          },
+          {
+            "size": 800,
+            "batch": 1,
+            "version": "1.0.2",
+            "median": 437.34,
+            "p95": 671.59
+          },
+          {
+            "size": 800,
+            "batch": 1,
+            "version": "1.4.8",
+            "median": 850.87,
+            "p95": 1474.41
+          },
+          {
+            "size": 800,
+            "batch": 2,
+            "version": "1.0.2",
+            "median": 1130.37,
+            "p95": 1713.7
+          },
+          {
+            "size": 800,
+            "batch": 2,
+            "version": "1.4.8",
+            "median": 2123.39,
+            "p95": 3575.6
+          },
+          {
+            "size": 800,
+            "batch": 3,
+            "version": "1.0.2",
+            "median": 1111.25,
+            "p95": 1828.65
+          },
+          {
+            "size": 800,
+            "batch": 3,
+            "version": "1.4.8",
+            "median": 2140.29,
+            "p95": 4179.71
+          }
+        ],
+        "skipLines": 0
+      },
+      {
+        "name": "native",
+        "exit": 0,
+        "seconds": 26,
+        "browser": [
+          "N0 PASS",
+          "N1 PASS",
+          "N2 PASS",
+          "N3 PASS"
+        ],
+        "skipLines": 0
+      },
+      {
+        "name": "reference-offline",
+        "exit": 0,
+        "seconds": 86,
+        "offlineReference": "Běhy: 76, selhání nástroje: 0, falešné shody: 0, falešné chyby: 0, nové chyby: 0, ztracené: 0, doložené změny: 0, opravené: 0",
+        "skipLines": 0
+      }
+    ]
+  },
+  "component": {
+    "access1": {
+      "exit": 1
+    },
+    "access2": {
+      "exit": 1
+    },
+    "access3": {
+      "exit": 0
+    },
+    "access4": {
+      "exit": 1
+    },
+    "additional": {
+      "exit": 0
+    },
+    "again-access": {
+      "exit": 5,
+      "xvfbCleanupError": true,
+      "notes": [
+        "problem while cleaning up temporary directory"
+      ]
+    },
+    "again-account": {
+      "exit": 0
+    },
+    "again-done": {
+      "exit": 0
+    },
+    "again-en2": {
+      "exit": 1
+    },
+    "again-ordinal": {
+      "exit": 1
+    },
+    "again-reverse": {
+      "exit": 1
+    },
+    "again-sms": {
+      "exit": 1
+    },
+    "alone-1": {
+      "exit": 0
+    },
+    "alone-2": {
+      "exit": 0
+    },
+    "alone-3": {
+      "exit": 0
+    },
+    "alone-4": {
+      "exit": 0
+    },
+    "alone-5": {
+      "exit": 0
+    },
+    "alone-full": {
+      "exit": 0
+    },
+    "background": {
+      "exit": 0
+    },
+    "benign4": {
+      "exit": 0
+    },
+    "compare": {
+      "exit": 0
+    },
+    "compile-core": {
+      "exit": 0
+    },
+    "compile-ui": {
+      "exit": 0
+    },
+    "compile": {
+      "exit": 0
+    },
+    "confirm": {
+      "exit": 0
+    },
+    "contract": {
+      "exit": 0
+    },
+    "control": {
+      "exit": 0
+    },
+    "counters": {
+      "exit": 0
+    },
+    "dates": {
+      "exit": 0
+    },
+    "diagnose": {
+      "exit": 0
+    },
+    "diff": {
+      "exit": 0
+    },
+    "direct": {
+      "exit": 0
+    },
+    "early": {
+      "exit": 0
+    },
+    "editor": {
+      "exit": 0
+    },
+    "expected": {
+      "exit": 0,
+      "node": [
+        {
+          "tests": 150,
+          "pass": 150,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ]
+    },
+    "explain": {
+      "exit": 0
+    },
+    "extra-ui": {
+      "exit": 0
+    },
+    "fault": {
+      "exit": 0
+    },
+    "first4": {
+      "exit": 0
+    },
+    "focus": {
+      "exit": 0
+    },
+    "follow": {
+      "exit": 1
+    },
+    "independent": {
+      "exit": 0
+    },
+    "interface": {
+      "exit": 0,
+      "node": [
+        {
+          "tests": 147,
+          "pass": 147,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ]
+    },
+    "isolated": {
+      "exit": 0
+    },
+    "k": {
+      "exit": 1,
+      "browser": [
+        "K00 PASS",
+        "K01 PASS",
+        "K02 PASS",
+        "K03 PASS",
+        "K04 PASS",
+        "K05 PASS",
+        "K06 PASS",
+        "K07 PASS",
+        "K08 PASS",
+        "K09 PASS",
+        "K10 PASS",
+        "K11 PASS",
+        "K12 PASS",
+        "K13 PASS",
+        "K14 PASS",
+        "K15 PASS",
+        "K16 PASS",
+        "K17 PASS",
+        "K18 PASS",
+        "K19 PASS",
+        "K20 PRODUCT",
+        "K21 PASS",
+        "K22 PASS",
+        "K23 PASS",
+        "K24 PASS"
+      ]
+    },
+    "logic-pre": {
+      "exit": 1,
+      "notes": [
+        "Cannot find module"
+      ]
+    },
+    "logic-ui": {
+      "exit": 0
+    },
+    "logic": {
+      "exit": 1
+    },
+    "low-load": {
+      "exit": 0,
+      "notes": []
+    },
+    "matrix": {
+      "exit": 0
+    },
+    "more-privacy": {
+      "exit": 0
+    },
+    "more": {
+      "exit": 0
+    },
+    "multi-ui": {
+      "exit": 0
+    },
+    "multiple": {
+      "exit": 1
+    },
+    "n": {
+      "exit": 0,
+      "browser": [
+        "N00 PASS",
+        "N01 PASS",
+        "N02 PASS",
+        "N03 PASS",
+        "N04 PASS",
+        "N05 PASS",
+        "N09 PASS",
+        "N10 PASS",
+        "N11 PASS",
+        "N06 PASS",
+        "N07 PASS",
+        "N08 PASS"
+      ]
+    },
+    "net": {
+      "exit": 0
+    },
+    "newprivacy": {
+      "exit": 1
+    },
+    "novel": {
+      "exit": 0
+    },
+    "offline": {
+      "exit": 1
+    },
+    "ordinary": {
+      "exit": 0
+    },
+    "otp": {
+      "exit": 0
+    },
+    "package": {
+      "exit": 0,
+      "verifiedZips": [
+        "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19"
+      ]
+    },
+    "phase": {
+      "exit": 0,
+      "node": [
+        {
+          "tests": 160,
+          "pass": 160,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ],
+      "subcommands": {
+        "oneplay": {
+          "exit": 0,
+          "seconds": 48
+        },
+        "display": {
+          "exit": 0,
+          "seconds": 74
+        },
+        "freshness": {
+          "exit": 0,
+          "seconds": 29
+        },
+        "prices25": {
+          "exit": 0,
+          "seconds": 167
+        },
+        "headers": {
+          "exit": 0,
+          "seconds": 40
+        },
+        "history": {
+          "exit": 0,
+          "seconds": 244
+        },
+        "dates": {
+          "exit": 0,
+          "seconds": 6
+        },
+        "privacy": {
+          "exit": 0,
+          "seconds": 34
+        },
+        "split": {
+          "exit": 0,
+          "seconds": 50
+        },
+        "matrix": {
+          "exit": 0,
+          "seconds": 115
+        },
+        "more-privacy": {
+          "exit": 0,
+          "seconds": 119
+        },
+        "u11": {
+          "exit": 0,
+          "seconds": 50
+        },
+        "editor": {
+          "exit": 0,
+          "seconds": 277
+        },
+        "background": {
+          "exit": 0,
+          "seconds": 61
+        },
+        "otp": {
+          "exit": 0,
+          "seconds": 166
+        },
+        "check-ui": {
+          "exit": 0,
+          "seconds": 190
+        },
+        "focus": {
+          "exit": 0,
+          "seconds": 16
+        },
+        "novel": {
+          "exit": 0,
+          "seconds": 403
+        },
+        "titles": {
+          "exit": 0,
+          "seconds": 269
+        },
+        "visibility": {
+          "exit": 0,
+          "seconds": 62
+        },
+        "shield-1": {
+          "exit": 0,
+          "seconds": 210
+        },
+        "shield-2": {
+          "exit": 0,
+          "seconds": 212
+        },
+        "independent": {
+          "exit": 0,
+          "seconds": 306
+        },
+        "ordinary": {
+          "exit": 0,
+          "seconds": 132
+        },
+        "shield-3": {
+          "exit": 0,
+          "seconds": 141
+        },
+        "confirm": {
+          "exit": 0,
+          "seconds": 95
+        },
+        "proof": {
+          "exit": 0,
+          "seconds": 68
+        }
+      },
+      "summary": [
+        {
+          "name": "testy",
+          "code": 0,
+          "seconds": 1300
+        },
+        {
+          "name": "25",
+          "code": 0,
+          "seconds": 247
+        },
+        {
+          "name": "30-1",
+          "code": 0,
+          "seconds": 414
+        },
+        {
+          "name": "30-2",
+          "code": 0,
+          "seconds": 722
+        },
+        {
+          "name": "30-3",
+          "code": 0,
+          "seconds": 413
+        },
+        {
+          "name": "navrat",
+          "code": 0,
+          "seconds": 33
+        }
+      ]
+    },
+    "pilot4": {
+      "exit": 0
+    },
+    "privacy": {
+      "exit": 0
+    },
+    "probe-outer": {
+      "exit": 0
+    },
+    "probe": {
+      "exit": 134,
+      "notes": [
+        "SUID sandbox"
+      ]
+    },
+    "proof": {
+      "exit": 0
+    },
+    "quiet-k": {
+      "exit": 0,
+      "browser": [
+        "K00 PASS",
+        "K01 PASS",
+        "K02 PASS",
+        "K03 PASS",
+        "K04 PASS",
+        "K05 PASS",
+        "K06 PASS",
+        "K07 PASS",
+        "K08 PASS",
+        "K09 PASS",
+        "K10 PASS",
+        "K11 PASS",
+        "K12 PASS",
+        "K13 PASS",
+        "K14 PASS",
+        "K15 PASS",
+        "K16 PASS",
+        "K17 PASS",
+        "K18 PASS",
+        "K19 PASS",
+        "K20 PASS",
+        "K21 PASS",
+        "K22 PASS",
+        "K23 PASS",
+        "K24 PASS"
+      ]
+    },
+    "quiet-n": {
+      "exit": 0,
+      "browser": [
+        "N00 PASS",
+        "N01 PASS",
+        "N02 PASS",
+        "N03 PASS",
+        "N04 PASS",
+        "N05 PASS",
+        "N09 PASS",
+        "N10 PASS",
+        "N11 PASS",
+        "N06 PASS",
+        "N07 PASS",
+        "N08 PASS"
+      ]
+    },
+    "quiet": {
+      "exit": 0
+    },
+    "r-boundary": {
+      "exit": 0
+    },
+    "r-capture": {
+      "exit": 0
+    },
+    "r-confidential": {
+      "exit": 0
+    },
+    "r-display": {
+      "exit": 0
+    },
+    "r-freshness": {
+      "exit": 0
+    },
+    "r-headers": {
+      "exit": 0
+    },
+    "r-history": {
+      "exit": 0
+    },
+    "r-navigation": {
+      "exit": 0
+    },
+    "r-oneplay": {
+      "exit": 0
+    },
+    "r-original-u11": {
+      "exit": 0
+    },
+    "r-prices25": {
+      "exit": 0
+    },
+    "r-seo": {
+      "exit": 0
+    },
+    "r-transitions": {
+      "exit": 0
+    },
+    "recheck": {
+      "exit": 0
+    },
+    "redaction-1": {
+      "exit": 0,
+      "node": [
+        {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ]
+    },
+    "redaction-2": {
+      "exit": 0,
+      "node": [
+        {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ]
+    },
+    "redaction-3": {
+      "exit": 0,
+      "node": [
+        {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ]
+    },
+    "regress": {
+      "exit": 0
+    },
+    "return-quiet": {
+      "exit": 5,
+      "xvfbCleanupError": true,
+      "notes": [
+        "problem while cleaning up temporary directory"
+      ]
+    },
+    "return": {
+      "exit": 5,
+      "xvfbCleanupError": true,
+      "notes": [
+        "problem while cleaning up temporary directory"
+      ]
+    },
+    "second-offline": {
+      "exit": 0,
+      "notes": []
+    },
+    "sessions": {
+      "exit": 0
+    },
+    "shield1": {
+      "exit": 0
+    },
+    "shield2": {
+      "exit": 0
+    },
+    "shield3": {
+      "exit": 0
+    },
+    "single-U11-1": {
+      "exit": 0
+    },
+    "single-U11-2": {
+      "exit": 0
+    },
+    "single-U11-3": {
+      "exit": 0
+    },
+    "single-U19-1": {
+      "exit": 0
+    },
+    "single-U19-2": {
+      "exit": 0
+    },
+    "single-U19-3": {
+      "exit": 0
+    },
+    "single-U21-1": {
+      "exit": 0
+    },
+    "single-U21-2": {
+      "exit": 0
+    },
+    "single-U21-3": {
+      "exit": 0
+    },
+    "single-U29-1": {
+      "exit": 0
+    },
+    "single-U29-2": {
+      "exit": 0
+    },
+    "single-U29-3": {
+      "exit": 0
+    },
+    "source-core": {
+      "exit": 0
+    },
+    "source-ui": {
+      "exit": 0
+    },
+    "split": {
+      "exit": 0
+    },
+    "titles": {
+      "exit": 0
+    },
+    "titles4": {
+      "exit": 0
+    },
+    "trial-1": {
+      "exit": 0
+    },
+    "trial-10": {
+      "exit": 0
+    },
+    "trial-2": {
+      "exit": 0
+    },
+    "trial-3": {
+      "exit": 0
+    },
+    "trial-4": {
+      "exit": 0
+    },
+    "trial-5": {
+      "exit": 0
+    },
+    "trial-6": {
+      "exit": 0
+    },
+    "trial-7": {
+      "exit": 0
+    },
+    "trial-8": {
+      "exit": 0
+    },
+    "trial-9": {
+      "exit": 0
+    },
+    "ui": {
+      "exit": 0,
+      "node": [
+        {
+          "tests": 172,
+          "pass": 172,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      ],
+      "verifiedZips": [
+        "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19"
+      ]
+    },
+    "variants": {
+      "exit": 0
+    },
+    "viewport": {
+      "exit": 0
+    },
+    "visibility": {
+      "exit": 0
+    },
+    "watch-again": {
+      "exit": 0
+    },
+    "watch-initial": {
+      "exit": 1,
+      "notes": [
+        "Timeout 35000ms exceeded"
+      ]
+    },
+    "watch": {
+      "exit": 1,
+      "notes": [
+        "Timeout 35000ms exceeded"
+      ]
+    }
+  },
+  "timeline": [
+    "2027-01-02T15:09:32Z source-core start",
+    "2027-01-02T15:09:33Z source-core exit 0",
+    "2027-01-02T15:09:33Z source-ui start",
+    "2027-01-02T15:09:33Z source-ui exit 0",
+    "2027-01-02T15:09:33Z compile start",
+    "2027-01-02T15:09:33Z compile exit 0",
+    "2027-01-02T15:09:33Z compile-core start",
+    "2027-01-02T15:09:34Z compile-core exit 0",
+    "2027-01-02T15:09:34Z compile-ui start",
+    "2027-01-02T15:09:35Z compile-ui exit 0",
+    "2027-01-02T15:09:35Z package start",
+    "2027-01-02T15:09:36Z package exit 0",
+    "2027-01-02T15:09:36Z compare start",
+    "2027-01-02T15:09:36Z compare exit 0",
+    "2027-01-02T15:09:36Z diff start",
+    "2027-01-02T15:09:36Z diff exit 0",
+    "2027-01-02T15:10:36Z phase start",
+    "2027-01-02T15:15:38Z stress start",
+    "2027-01-02T15:22:44Z interface start",
+    "2027-01-02T15:23:55Z interface exit 0",
+    "2027-01-02T15:23:55Z k start",
+    "2027-01-02T15:28:44Z k exit 1",
+    "2027-01-02T15:28:44Z n start",
+    "2027-01-02T15:30:59Z n exit 0",
+    "2027-01-02T15:32:20Z ui start",
+    "2027-01-02T15:40:47Z stress end",
+    "2027-01-02T15:40:54Z direct start",
+    "2027-01-02T15:49:46Z direct end",
+    "2027-01-02T16:00:00Z second-offline start",
+    "2027-01-02T16:00:18Z ui exit 0",
+    "2027-01-02T16:02:45Z phase exit 0",
+    "2027-01-02T16:27:26Z second-offline end",
+    "2027-01-02T16:27:28Z low-load start",
+    "2027-01-02T16:31:09Z low-load end",
+    "2027-01-02T16:31:22Z isolated start",
+    "2027-01-02T16:40:21Z isolated end"
+  ]
+}
