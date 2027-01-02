@@ -12,11 +12,13 @@
 :root,:host{
  --ax-ink:#161617;--ax-secondary:#585568;--ax-brand:#6D29D9;--ax-hover:#4B13BF;
  --ax-blue:#0050FF;--ax-line:#dedee5;--ax-ok:#1EE308;--ax-warn:#FAA307;--ax-error:#EF233C;
+ --ax-soft:cubic-bezier(.32,.02,.2,1);
+ --ax-control-motion:background-color .26s var(--ax-soft),color .26s var(--ax-soft),border-color .26s var(--ax-soft),box-shadow .26s var(--ax-soft),text-decoration-color .26s var(--ax-soft),opacity .24s var(--ax-soft),scale .18s var(--ax-soft);
  --ax-ease:cubic-bezier(.22,1,.36,1);--ax-button:44px;--ax-compact:38px;--ax-icon:36px;
  --ax-card:16px;--ax-control:11px;--ax-gap:16px;--ax-heading:clamp(36px,3.2vw,42px)
 }
-:where(button,a,summary,[role="button"]){transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s,scale 90ms}
-:is(button:enabled,summary,a[href]):active:not(.source,.nav-item,.dock-item,.picthumb){scale:.98;transition-duration:90ms}
+:where(button,a,summary,[role="button"]){transition:var(--ax-control-motion)}
+:is(button:enabled,summary,a[href]):active:not(.source,.nav-item,.dock-item,.picthumb){scale:.98}
 :is(button,a,summary,[tabindex]):focus-visible{outline:2px solid var(--ax-brand);outline-offset:2px}
 :is(button:disabled,[aria-disabled=true]){cursor:not-allowed}
 :where(input,textarea){caret-color:var(--ax-brand)}
@@ -169,7 +171,7 @@
  display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;flex:none!important;
  width:var(--ax-box)!important;height:var(--ax-box)!important;min-width:0!important;min-height:0!important;padding:0!important;
  color:var(--ax-idle)!important;background:transparent!important;box-shadow:none!important;border:none!important;border-radius:var(--ax-round)!important;
- transition:background-color .15s,color .15s,scale 90ms,box-shadow .15s!important;cursor:pointer;text-decoration:none!important;opacity:1!important
+ transition:var(--ax-control-motion)!important;cursor:pointer;text-decoration:none!important;opacity:1!important
 }
 [data-ax=icon] svg{width:var(--ax-glyph)!important;height:var(--ax-glyph)!important;flex:none;color:inherit!important;stroke-width:1.8}
 [data-ax=icon]:not(:disabled,[aria-disabled=true]):is(:hover,:focus-visible,[aria-expanded=true],[aria-pressed=true],.active,.sel,.selected){
@@ -194,7 +196,7 @@
 #ax-hint[popover]{
  position:fixed;inset:auto;margin:0;padding:6px 10px;border:none;border-radius:7px;box-shadow:none;box-sizing:border-box;
  width:max-content;max-width:min(230px,95vw);background:#161617;color:white;pointer-events:none;overflow-wrap:anywhere;white-space:normal;
- font:500 12px/1.4 AxInter,Inter,Arial,sans-serif;letter-spacing:normal;text-align:center;opacity:0;translate:0 3px;transition:opacity .12s,translate .12s
+ font:500 12px/1.4 AxInter,Inter,Arial,sans-serif;letter-spacing:normal;text-align:center;opacity:0;translate:0 4px;transition:opacity .2s var(--ax-soft),translate .22s var(--ax-soft),display .22s allow-discrete,overlay .22s allow-discrete
 }
 #ax-hint.ax-show{opacity:1;translate:0}
 #lk-filters .lk-pair{justify-items:center;align-items:center}
@@ -2668,11 +2670,13 @@ ${document.getElementById("axo-scrollbars").textContent}
 :root,:host{
  --ax-ink:#161617;--ax-secondary:#585568;--ax-brand:#6D29D9;--ax-hover:#4B13BF;
  --ax-blue:#0050FF;--ax-line:#dedee5;--ax-ok:#1EE308;--ax-warn:#FAA307;--ax-error:#EF233C;
+ --ax-soft:cubic-bezier(.32,.02,.2,1);
+ --ax-control-motion:background-color .26s var(--ax-soft),color .26s var(--ax-soft),border-color .26s var(--ax-soft),box-shadow .26s var(--ax-soft),text-decoration-color .26s var(--ax-soft),opacity .24s var(--ax-soft),scale .18s var(--ax-soft);
  --ax-ease:cubic-bezier(.22,1,.36,1);--ax-button:44px;--ax-compact:38px;--ax-icon:36px;
  --ax-card:16px;--ax-control:11px;--ax-gap:16px;--ax-heading:clamp(36px,3.2vw,42px)
 }
-:where(button,a,summary,[role="button"]){transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s,scale 90ms}
-:is(button:enabled,summary,a[href]):active:not(.source,.nav-item,.dock-item,.picthumb){scale:.98;transition-duration:90ms}
+:where(button,a,summary,[role="button"]){transition:var(--ax-control-motion)}
+:is(button:enabled,summary,a[href]):active:not(.source,.nav-item,.dock-item,.picthumb){scale:.98}
 :is(button,a,summary,[tabindex]):focus-visible{outline:2px solid var(--ax-brand);outline-offset:2px}
 :is(button:disabled,[aria-disabled=true]){cursor:not-allowed}
 :where(input,textarea){caret-color:var(--ax-brand)}
@@ -3036,7 +3040,7 @@ ${document.getElementById("axo-scrollbars").textContent}
  display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;flex:none!important;
  width:var(--ax-box)!important;height:var(--ax-box)!important;min-width:0!important;min-height:0!important;padding:0!important;
  color:var(--ax-idle)!important;background:transparent!important;box-shadow:none!important;border:none!important;border-radius:var(--ax-round)!important;
- transition:background-color .15s,color .15s,scale 90ms,box-shadow .15s!important;cursor:pointer;text-decoration:none!important;opacity:1!important
+ transition:var(--ax-control-motion)!important;cursor:pointer;text-decoration:none!important;opacity:1!important
 }
 [data-ax=icon] svg{width:var(--ax-glyph)!important;height:var(--ax-glyph)!important;flex:none;color:inherit!important;stroke-width:1.8}
 [data-ax=icon]:not(:disabled,[aria-disabled=true]):is(:hover,:focus-visible,[aria-expanded=true],[aria-pressed=true],.active,.sel,.selected){
@@ -3061,7 +3065,7 @@ ${document.getElementById("axo-scrollbars").textContent}
 #ax-hint[popover]{
  position:fixed;inset:auto;margin:0;padding:6px 10px;border:none;border-radius:7px;box-shadow:none;box-sizing:border-box;
  width:max-content;max-width:min(230px,95vw);background:#161617;color:white;pointer-events:none;overflow-wrap:anywhere;white-space:normal;
- font:500 12px/1.4 AxInter,Inter,Arial,sans-serif;letter-spacing:normal;text-align:center;opacity:0;translate:0 3px;transition:opacity .12s,translate .12s
+ font:500 12px/1.4 AxInter,Inter,Arial,sans-serif;letter-spacing:normal;text-align:center;opacity:0;translate:0 4px;transition:opacity .2s var(--ax-soft),translate .22s var(--ax-soft),display .22s allow-discrete,overlay .22s allow-discrete
 }
 #ax-hint.ax-show{opacity:1;translate:0}
 #lk-filters .lk-pair{justify-items:center;align-items:center}
@@ -3305,6 +3309,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 :host(#shot) input[type=checkbox]:active{scale:.91}
 :host(#shot) input[type=checkbox]:focus-visible{outline:2px solid var(--ax-brand);outline-offset:2px}
 :host(#shot) input[type=checkbox]:disabled{opacity:.5;cursor:not-allowed}
+:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp,:host(#pdf-tool)) .cv-dl-frame{position:relative;display:grid;align-items:center;width:100%;height:100%;overflow:hidden;color:inherit}
+:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp,:host(#pdf-tool)) .cv-dl-label,:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp,:host(#pdf-tool)) .cv-dl-icon{display:flex;align-items:center;justify-content:center;top:0;width:100%;height:100%;position:relative;transition:transform .36s var(--ax-soft),opacity .32s var(--ax-soft);pointer-events:none;white-space:nowrap}
+:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp,:host(#pdf-tool)) .cv-dl-icon{opacity:0;transform:translateY(68%);position:absolute;left:0}
+:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp,:host(#pdf-tool)) .cv-dl-icon svg{width:20px;height:20px;stroke-width:1.8}
+:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp,:host(#pdf-tool)) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-label{opacity:0;transform:translateY(-68%)}
+:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp,:host(#pdf-tool)) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-icon{opacity:1;transform:translateY(0)}
 </style>
 <style id="pi4">
 /* PI4.1–2. Katalog 14, 18, 36, 44 a 55. */
@@ -5267,20 +5277,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
  position:relative;overflow:hidden;text-align:center;border-radius:11px;
  background:#6d29d9;color:#fff;border:0;box-shadow:none;
  font-weight:650;font-family:AxInter,Inter,Arial,sans-serif;
- transition:background-color .15s,box-shadow .15s,scale 90ms
+ transition:var(--ax-control-motion)
 }
 #app :is(#cv,.pi8,.pi9,.pi10,#qrapp) button.cv-download:enabled:hover{background:#4b13bf}
 #app :is(#cv,.pi8,.pi9,.pi10,#qrapp) button.cv-download:enabled:active{scale:.98}
 #app :is(#cv,.pi8,.pi9,.pi10,#qrapp) button.cv-download:focus-visible{outline:2px solid white;outline-offset:-4px;box-shadow:0 0 0 2px #6d29d9}
-:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) .cv-dl-frame{position:relative;display:grid;align-items:center;width:100%;height:100%;overflow:hidden;color:inherit}
-:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) .cv-dl-label,:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) .cv-dl-icon{display:flex;align-items:center;justify-content:center;top:0;width:100%;height:100%;position:relative;transition:transform .26s var(--ax-ease);white-space:nowrap}
-:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) .cv-dl-icon{transform:translateY(100%);position:absolute;left:0}
-:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) .cv-dl-icon svg{width:20px;height:20px;stroke-width:1.8}
-:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-label{transform:translateY(-100%)}
-:is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-icon{transform:translateY(0)}
+#app :is(#cv,.pi6,.pi8,.pi9,.pi10,#qrapp) button.cv-download{transition:var(--ax-control-motion)}
 #app .pi6 #lk-bulk button.cv-download{height:36px;padding-block:0}
-#app .pi6 #lk-export button.cv-download{height:42px;padding-block:0}
-#app .pi6 #lk-export .cv-dl-label{justify-content:flex-start}
 #cv #cmpsave.cv-download{height:40px;padding-inline:16px}
 /* QT1.1 • příjem obrázků a výchozí nastavení */
 #app #cv #cvleft{border:none;background:none;box-shadow:none;padding:0}
@@ -7675,7 +7678,7 @@ function select(label,options,change,start=0,counts){
  }
  function open(){
   if(counts){options=counts();paint()}
-  const r=button.getBoundingClientRect(),area=box.closest('.ovmain,.ar-list,.ar-details,.ab-fields,#cv.multi').getBoundingClientRect();
+  const r=button.getBoundingClientRect(),area=box.closest('.ovmain,.ar-list,.ar-details,.ab-fields,#cv.multi,[data-pdf-results]').getBoundingClientRect();
   const below=area.bottom-r.bottom-12,above=r.top-area.top-12,up=below<list.scrollHeight+2&&above>below;
   list.classList.toggle('atEnd',r.left+list.offsetWidth>area.right);
   list.style.setProperty('--shift',Math.max(0,area.left-(r.right-list.offsetWidth))+'px');
@@ -8736,11 +8739,6 @@ const makeLinks = saved => {
    if(cmd==='save-chosen'){exportLinks(chosen6(),'vyber');return true}
    if(cmd==='export'){
     el.innerHTML='<small>Stáhnout CSV po jednotlivých výskytech</small>'+exportLists6().map(([id,label,list])=>\`<button data-action="download" data-kind="\${id}" \${!list.length?'disabled':''}>\${label}<b>\${list.length}</b></button>\`).join('');
-    for(const [id,label,rows] of exportLists6()){
-     if(!rows.length)continue;
-     const item=el.querySelector('[data-kind="'+id+'"]');
-     axoDownloadButton(item,label+' ('+rows.length+')',linkCsv(rows).size);
-    }
     el.showPopover();popup6(el,b);el.querySelector('button').focus({preventScroll:true});return true;
    }
    if(cmd==='download'){
@@ -23430,8 +23428,8 @@ function axoPdf(){
  const root=host.attachShadow({mode:'open'})
  app.replaceChildren(host);app.scrollTop=0
  const base=new URL('./qt3/',parent.location.href)
- const start=()=>import(new URL('pdf-tool.js?v=3.2',base).href).then(({mount})=>{
-  if(host.isConnected)mount({app,host,root,base,core:axoPDFCore,zip:picZip,format:axoDownloadSize,downloadButton:axoDownloadButton,downloadBytes:axoDownloadBytes,
+ const start=()=>import(new URL('pdf-tool.js?v=3.3',base).href).then(({mount})=>{
+  if(host.isConnected)mount({app,host,root,base,core:axoPDFCore,zip:picZip,mountFilter:axoFilter,format:axoDownloadSize,downloadButton:axoDownloadButton,downloadBytes:axoDownloadBytes,
     active:()=>axoDashboard.currentAddress(),select:p=>window.axoModules.selectPage(p),
     explorer:value=>axoDashboard.findPDFAsset(value)})
  }).catch(error=>{

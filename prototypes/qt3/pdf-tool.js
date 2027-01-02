@@ -9,7 +9,7 @@ const statusNames=['Neověřeno','Dostupné PDF','Nedostupné nebo neplatné','N
 const statuses=['Všechny stavy',...statusNames],sizes=['Všechny velikosti','Do 1 MB','1 až 5 MB','Od 5 MB','Neznámá velikost']
 const orders=['Pořadí na stránce','Název A–Z','Název Z–A','Největší první','Nejmenší první']
 const dots='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>'
-const iconBtn=(action,k,label)=>'<button type="button" class="sq" data-go="'+action+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+glyph(k)+'</button>'
+const iconBtn=(action,k,label)=>'<button type="button" class="sq" '+(['actions','more','sort'].includes(action)?'aria-haspopup="menu" aria-controls="menu" aria-expanded="false" ':'')+'data-go="'+action+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+glyph(k)+'</button>'
 const catalog='https://www.o2.cz/osobni/ceniky-a-dokumenty'
 const demoMap={'/osobni/oneplay':[3,8],'/osobni/oneplay/tarify':[3,8],'/osobni/oneplay/hbo-max':[],'/osobni/oneplay/sport':[],'/osobni/mobilni-tarify':[0,1,4,34],'/osobni/internet':[5,46,47]}
 const pathName=u=>{try{return decodeURIComponent(new URL(u).pathname.split('/').pop())}catch{return ''}}
@@ -30,7 +30,7 @@ async function renderer(base){
  })
  return pdfModule
 }
-export function mount({app,host,root,base,core,zip,format,downloadButton,downloadBytes,active,select,explorer}){
+export function mount({app,host,root,base,core,zip,mountFilter,format,downloadButton,downloadBytes,active,select,explorer}){
  const {fileLimit,archiveLimit,pdfName,sizeBytes,pdfTargets}=core
  const sample=new URL('ukazka.html',base).href
  const sampleBytes=new Map([["kontrola.pdf", 25223], ["obrazky.pdf", 23986], ["odkazy.pdf", 24024]].map(([name,n])=>[new URL(name,base).href,n]))
@@ -59,13 +59,21 @@ export function mount({app,host,root,base,core,zip,format,downloadButton,downloa
  <div id="notice" role="status"></div>
  <div class="examples"><button id="prices" class="link">Prohlédnout 51 dokumentů O2</button><button class="link" id="samples">Vyzkoušet na vzorových PDF</button></div>
  </article>
- <article id="results" hidden>
+ <article id="results" data-pdf-results hidden>
  <div class="tools">
  <div class="heading"><b id="count" aria-live="polite"></b><small id="source"></small></div>
  ${iconBtn('refresh','RotateCw','Načíst dokumenty znovu')}
  <label id="find">${glyph("Search")}<input type="search" placeholder="Název, URL nebo Asset ID" aria-label="Vyhledat dokument"></label>
- <button id="filters" data-go="filters">${glyph('ListFilter')}<span>Filtry</span></button>
+ <button id="filters" data-go="filters" aria-expanded="false" aria-controls="pdfFields">${glyph('ListFilter')}<span>Filtry</span></button>
  ${iconBtn('sort','ArrowUpDown','Seřadit dokumenty')}${iconBtn('actions','Ellipsis','Další akce')}
+ </div>
+ <div id="pdfFields" role="group" aria-label="Filtry dokumentů" inert>
+  <div class="acFilters">
+   <div class="acField" id="field-state"><b>Stav</b></div>
+   <div class="acField" id="field-size"><b>Velikost</b></div>
+   <div class="acField" id="field-place"><b>Umístění</b></div>
+   <div class="resetBox"><button type="button" class="sq" data-go="resetFilters" aria-label="Zrušit filtry" title="Zrušit filtry">${glyph('RotateCw')}</button></div>
+  </div>
  </div>
  <div class="selection">
  <label><input id="all" type="checkbox"><b id="alltext">Vybrat vše</b></label>
@@ -75,29 +83,33 @@ export function mount({app,host,root,base,core,zip,format,downloadButton,downloa
  </div>
  <div class="grid cap"><span></span><b>Dokument</b><b>Velikost</b><b>Výskyty</b><b>Stav</b><b>Akce</b></div>
  <div id="list" aria-label="Seznam PDF"></div>
- <div id="progress" hidden><div id="message" role="status"></div><div id="recovery"></div><progress id="meter" aria-label="Průběh zpracování" hidden></progress></div>
+ <div id="progress" hidden><div id="message" role="status"></div><div id="recovery"></div><span id="percent"></span><div id="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Průběh zpracování" hidden><i></i></div></div>
  <div class="foot"><button class="link" id="verify">Ověřit dostupnost</button><span id="verified"></span><span class="limits">Jedno PDF může mít až 32 MiB a celý ZIP až 96 MiB.</span></div>
  </article>
  </main>
  <dialog id="detail" aria-labelledby="dTitle"></dialog>
  <dialog id="confirm" aria-labelledby="confirmTitle"></dialog>
- <div id="menu" popover="auto"></div><div id="toast" role="status" hidden></div>`
+ <div id="menu" role="menu" popover="auto"></div><div id="toast" role="status" hidden>${glyph('Check')}<span></span></div>`
  root.append(...['quick-layout','axo-controls'].map(id=>document.getElementById(id).cloneNode(true)))
  const style=document.createElement('style');style.textContent=`:host{display:block;height:100dvh;overflow:hidden;--purple:#6d29d9;--line:#dedee3;--dim:#585861;--blue:#0050ff;font:14px/1.4 AxInter,Arial,sans-serif;color:#161617}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 h2,h3,p,dl,dd{margin:0}
-main.quick-intro{height:100%;min-height:0;gap:14px}
+main.quick-intro{height:100%;min-height:0}
 button,input,.button,#menu,dialog{font:inherit;color:inherit}
-button,.button,.sq{display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;background:white;text-decoration:none;padding:0 14px;border:1px solid var(--line);border-radius:11px;min-height:40px;font-weight:600;transition:background .16s,color .16s,border-color .16s}
+button,.button,.sq{display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;background:white;text-decoration:none;padding:0 14px;border:1px solid var(--line);border-radius:11px;min-height:40px;font-weight:600;transition:var(--ax-control-motion)}
 button:hover:enabled,.button:hover,.sq:hover,button.on{color:var(--purple);background:#f5f5f7;border-color:var(--purple)}
-button:disabled{cursor:default;opacity:.5}
-button:active:enabled{transform:scale(.98)}
-button.primary{background:var(--purple);color:white;border:0;padding:0 18px;min-height:44px}
+button:disabled{cursor:not-allowed;opacity:.5}
+:host(#pdf-tool) :is(button,.button,.sq,.link){transition:var(--ax-control-motion)}
+:host(#pdf-tool) :is(button:enabled,.button,.sq,.link):active{scale:.98}
+:host(#pdf-tool) .row{transition:background-color .26s var(--ax-soft)}
+:host(#pdf-tool) input[type=checkbox]{transition:var(--ax-control-motion)}
+:host(#pdf-tool) input[type=checkbox]::before{transition:scale .22s var(--ax-soft)}
+button.primary{font-size:14px;background:var(--purple);color:white;border:0;padding:0 18px;min-height:44px}
 button.primary:enabled:hover{background:#4b13bf;color:white}
 :focus-visible{outline:2px solid var(--purple);outline-offset:2px}
-.link,button.link{border:none;background:none;min-height:30px;color:var(--purple);text-decoration:none;font-weight:600;cursor:pointer;padding:0}
-.link:hover,button.link:enabled:hover{background:none;color:#4b13bf;text-decoration:underline}
+.link,button.link{border:none;background:none;min-height:30px;border-radius:6px;color:var(--purple);text-decoration:underline transparent;text-underline-offset:3px;font-weight:600;cursor:pointer;padding:0}
+.link:hover,button.link:enabled:hover{background:none;color:#4b13bf;text-decoration-color:currentColor}
 .sq,.statusdot,.occ,#scale{background:none;padding:0;width:36px;height:36px;min-height:36px;flex:none;border:0;color:#464650}
 .sq:hover,.sq:enabled:hover,.sq.on{background:var(--purple);color:white}
 .sq svg{width:18px;height:18px}
@@ -139,7 +151,7 @@ button.primary:enabled:hover{background:#4b13bf;color:white}
 .row:last-child{border-bottom:0}
 :host(#pdf-tool) #list .row.chosen{box-shadow:none}
 #list .row.chosen .doc strong{font-weight:700}
-#list .row .doc strong{transition:color .15s}
+#list .row .doc strong{text-decoration:underline transparent;text-underline-offset:2px;transition:text-decoration-color .26s var(--ax-soft)}
 .row input,.selection input{margin:0}
 .doc{background:none;border:none;justify-content:flex-start;padding:0;gap:12px;min-width:0;height:52px;font-weight:400;border-radius:6px}
 .doc:enabled:hover{background:none}
@@ -149,9 +161,9 @@ button.primary:enabled:hover{background:#4b13bf;color:white}
 .doc small{color:var(--dim);font-size:12px}
 .doc small:empty{display:none}
 .row:has(.s2,.s3) small{color:#ae1631}
-.doc:hover strong{text-decoration:underline}
+#list .row .doc:hover strong{text-decoration-color:currentColor}
 .paper{width:26px;height:32px;flex:none;color:#ef233c}
-.actions{gap:2px}
+.actions{gap:4px}
 .size,.occ{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px}
 .occ,.statusdot{justify-self:center}
 .statusdot i{display:block;border-radius:100%;width:11px;height:11px;background:#a0a0a9;box-shadow:inset 0 0 0 1px #0001}
@@ -164,25 +176,36 @@ button.primary:enabled:hover{background:#4b13bf;color:white}
 #progress.warn #message{color:#aa1632}
 #message{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #recovery{flex:none;gap:12px}
-progress{accent-color:var(--purple);position:absolute;height:5px;width:100%;bottom:0}
-#menu{margin:0;position:fixed;inset:auto;min-width:235px;max-width:min(360px,92vw);max-height:calc(100vh - 16px);border:1px solid var(--line);border-radius:16px;padding:7px;box-shadow:0 12px 40px #18143324;background:white;font-size:14px}
-#menu:popover-open{animation:appear .14s ease-out}
-@keyframes appear{from{opacity:0;transform:translateY(-4px)}}
-#menu b{display:block;padding:9px 10px 5px;color:var(--dim);font-size:12px}
-#menu button{width:100%;text-align:left;justify-content:space-between;min-height:35px;font-weight:400;border:none;border-radius:9px;padding:6px 10px;overflow-wrap:anywhere}
-#menu [aria-pressed=true]{color:var(--purple);font-weight:700}
-#menu svg{width:16px;height:16px;flex:none}
-dialog{background:white;border:0;box-shadow:0 15px 40px #15102a26}
-dialog::backdrop{background:#110d243b}
+#meter{height:7px;flex-basis:100%;border-radius:8px;overflow:hidden;background:#e8e8ec;margin-bottom:8px}
+#meter i{height:100%;display:block;background:var(--blue);border-radius:inherit;transition:width .2s linear}
+#percent{font-weight:600;font-variant-numeric:tabular-nums}
+#percent:empty{display:none}
+#recovery{flex-wrap:wrap}
+#menu{margin:0;position:fixed;inset:auto;width:max-content;min-width:225px;max-width:min(360px,92vw);border:1px solid #e6e4ee;border-radius:15px;padding:6px;box-shadow:0 10px 32px #21154d22;background:white;font-size:14px;overflow:auto;overscroll-behavior:contain;transform-origin:top right;--offset:-4px;opacity:0;transform:scale(.978) translateY(var(--offset));transition:opacity .2s var(--ax-soft),transform .23s var(--ax-soft),display .23s allow-discrete,overlay .23s allow-discrete}
+#menu.up{transform-origin:bottom right;--offset:4px}
+#menu:popover-open{opacity:1;transform:none}
+@starting-style{#menu:popover-open{opacity:0;transform:scale(.978) translateY(var(--offset))}}
+#menu button{display:flex;width:100%;text-align:left;justify-content:flex-start;gap:11px;min-height:42px;font-weight:600;border:none;border-radius:9px;padding:8px 12px;overflow-wrap:anywhere}
+#menu.order button{font-weight:400}
+#menu button[aria-checked=true]{color:var(--blue);font-weight:600}
+#menu [aria-checked=true] svg:last-child{margin-left:auto}
+#menu button:enabled:is(:hover,:focus-visible){background:var(--purple);color:white;outline:none}
+#menu [role=separator]{margin:5px 8px;border-top:1px solid #e6e4ee}
+#menu svg{width:18px;height:18px;flex:none}
+[data-go=actions],[data-go=more]{--ax-round:50%}
+dialog{background:white;color:#161617;border:0;box-shadow:0 20px 70px #16161738;overscroll-behavior:contain}
+dialog::backdrop{background:#10101869;backdrop-filter:blur(3px);opacity:0;transition:opacity .23s var(--ax-soft),display .23s allow-discrete,overlay .23s allow-discrete}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]::backdrop{opacity:0}}
 #detail{padding:0;border-left:1px solid var(--line);height:100%;max-height:100%;width:clamp(435px,43vw,680px);margin:0 0 0 auto;overflow:hidden}
-#detail[open]{display:flex;flex-direction:column;animation:slide .2s ease-out}
-@keyframes slide{from{transform:translateX(40px);opacity:0}}
+#detail[open]{display:flex;flex-direction:column;animation:slide .3s var(--ax-soft)}
+@keyframes slide{from{transform:translateX(36px);opacity:0}}
 #detail.large{width:85vw}
 .large #viewer{height:calc(100vh - 190px)}
 .dh,.df,.place{justify-content:space-between}
 .dh,.df{padding:14px 20px;flex:none}
 .dh{border-bottom:1px solid var(--line)}
-.dh h2{font-size:18px;letter-spacing:-.025em;max-height:76px;overflow:auto;overflow-wrap:anywhere}
+.dh h2{font-size:19px;letter-spacing:-.025em;max-height:76px;overflow:auto;overflow-wrap:anywhere}
 .df{border-top:1px solid var(--line);justify-content:flex-end}
 .df .button{min-height:44px}
 #body{position:relative;overflow:auto;overscroll-behavior:contain;padding:18px 20px;flex:1}
@@ -201,17 +224,42 @@ dd .sq{height:30px;min-height:30px;width:30px}
 #where{font-size:16px;border-top:1px solid var(--line);padding-top:16px}
 .place{margin:10px 0;flex-wrap:wrap;font-size:13px}
 .place b{overflow-wrap:anywhere}
-summary{cursor:pointer;color:var(--purple);font-weight:600}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;padding:14px;border-radius:12px}
-#confirm{border-radius:18px;padding:24px;width:420px}
-#confirm p{margin:14px 0;max-height:36vh;overflow:auto}
-#confirm input{width:100%;padding:10px;border:1px solid var(--line);border-radius:11px}
-#confirm div{justify-content:flex-end;margin-top:20px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#19191e;color:white;border-radius:14px;padding:12px 18px;z-index:100}
-.dots{display:inline-flex;gap:4px;align-items:center}
-.dots i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:bop .65s infinite alternate}
-.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
-@keyframes bop{to{transform:translateY(-4px);opacity:.5}}
+summary{cursor:pointer;color:var(--purple);font-weight:600;list-style:none;padding:9px 0;width:fit-content}
+details[open] summary span:first-child,details:not([open]) summary span:last-child{display:none}
+summary:hover{color:#4b13bf;text-decoration:underline;text-underline-offset:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9eaff;padding:16px;margin:0;font:13px/1.65 ui-monospace,Menlo,monospace;text-align:left;background:#1b1b20;border-radius:12px}
+#confirm{border-radius:18px;padding:24px 26px;width:min(500px,calc(100vw - 40px));max-height:calc(100dvh - 40px);opacity:0;transform:translateY(8px) scale(.985);transition:opacity .22s var(--ax-soft),transform .26s var(--ax-soft),display .26s allow-discrete,overlay .26s allow-discrete}
+#confirm[open]{opacity:1;transform:none}
+@starting-style{#confirm[open]{opacity:0;transform:translateY(8px) scale(.985)}}
+#confirm h2{font:700 32px/1.15 AxBig,sans-serif;letter-spacing:-.02em}
+#confirm p{margin:8px 0 0;color:var(--dim);max-height:36vh;overflow:auto;overflow-wrap:anywhere}
+#confirm label{display:block;font-weight:600;margin:18px 0 7px}
+#confirm input{width:100%;padding:0 13px;height:44px;border:1px solid #bcb9c9;border-radius:11px;transition:var(--ax-control-motion)}
+#confirm input:hover{border-color:var(--purple)}
+#confirm input:focus{border-color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple),0 0 0 4px #6d29d91a;outline:none}
+#confirm div{justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:24px}
+#confirm #no,.df .button,#filters{box-shadow:inset 0 0 0 1.5px currentColor;border:none;background:white;color:var(--purple);min-height:44px;padding-inline:18px}
+#confirm #no:hover,.df .button:hover,#filters:is(:hover,[aria-expanded=true]){color:#4b13bf}
+#filters{min-height:40px;height:40px;padding-inline:12px;border-radius:10px}
+#toast{position:fixed;bottom:22px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:12px;background:#161617;color:white;box-shadow:0 7px 20px #16161730;font-weight:500;animation:confirmIn .24s var(--ax-soft);z-index:100}
+@keyframes confirmIn{from{opacity:0;transform:translateY(12px)}}
+.dots{display:inline-flex;gap:4px;align-items:center;height:16px}
+.dots i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:axoDot 1s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.13s}.dots i:nth-child(3){animation-delay:.26s}
+@keyframes axoDot{0%,44%,100%{opacity:.6;transform:translateY(1px)}22%{opacity:1;transform:translateY(-3px)}}
+#notice.error,#hint.error,#progress.warn #message{color:#c61836}
+.empty{text-align:center;padding:16px}
+.empty h3{font-size:20px;letter-spacing:-.02em}
+.empty p{color:var(--dim);max-width:430px}
+#intro #start{min-height:44px;min-width:194px}
+#find{transition:var(--ax-control-motion)}
+#results .cap{background:#f4f4f6;color:#4f4f59;font-size:12px;border-radius:8px}
+#results .cap b{font-weight:600}
+#list .actions{gap:4px}
+:host(#pdf-tool) #list .row.chosen:focus-within:not(:hover){background:white}
+#list .row{border-color:#e8e8ed}
+#list .row .doc{font-size:14px}
+#results :is(.foot,.selection) .link,.examples .link{min-height:38px;font-size:14px}
 @media(max-height:590px){.tools,.selection{padding-block:6px;min-height:0}.foot{padding:3px 0}.row{height:54px}.cap{min-height:33px}#intro{gap:3px;padding:10px}.examples{margin-top:6px}#start{margin-top:8px}main.quick-intro{gap:9px}}
 @media(max-width:930px){#results{padding:0 10px}.selection{gap:9px;font-size:13px}.grid{grid-template-columns:32px minmax(0,1fr) 83px 68px 48px 165px;padding-inline:7px}#batch{font-size:13px;padding:0 11px}.actions{gap:0}.heading b{font-size:15px}#bytes{display:none}}
 @media(max-width:755px){.selection,.tools,.foot,#progress{flex-wrap:wrap}.tools{gap:4px}#find{width:225px}.heading small{font-size:11px}.grid{grid-template-columns:32px minmax(0,1fr) 77px 45px 165px}.grid>:nth-child(4){display:none}#results{overflow:auto}#list{min-height:125px}.limits{font-size:11px}}
@@ -234,30 +282,62 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
 button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px;border-radius:11px}
 #results #batch.cv-download{min-width:152px}
 #list .quickSave{background:transparent;min-width:0;width:94px;font-size:13px;font-weight:600;min-height:36px;height:36px;border:none;padding:0 6px;color:var(--purple)}
-#list .quickSave:enabled:is(:hover,:focus-visible),#menu button.cv-download:enabled:is(:hover,:focus-visible){background:var(--purple);color:white}
-#menu button.cv-download{height:36px;padding:0 10px}
-#menu button.cv-download .cv-dl-label{justify-content:flex-start}
-#list .actions{gap:0}
+#list .quickSave:enabled:is(:hover,:focus-visible){background:var(--purple);color:white}
+#list .actions{gap:4px}
 #list .actions .sq{width:34px}
 @media(max-width:930px){#list .quickSave{width:82px;padding:0 2px}}
-:host(#pdf-tool) .cv-dl-frame{position:relative;display:grid;align-items:center;width:100%;height:100%;overflow:hidden;color:inherit}
-:host(#pdf-tool) .cv-dl-label,:host(#pdf-tool) .cv-dl-icon{display:flex;align-items:center;justify-content:center;top:0;width:100%;height:100%;position:relative;transition:transform .26s var(--ax-ease);white-space:nowrap}
-:host(#pdf-tool) .cv-dl-icon{transform:translateY(100%);position:absolute;left:0}
-:host(#pdf-tool) .cv-dl-icon svg{width:20px;height:20px;stroke-width:1.8}
-:host(#pdf-tool) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-label{transform:translateY(-100%)}
-:host(#pdf-tool) .cv-download:enabled:is(:hover,:focus-visible) .cv-dl-icon{transform:translateY(0)}
+
+/* The compact filter row uses the same AXO controls as Odkazy a CTA. */
+
+#pdfFields{flex:none;display:grid;grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .29s var(--ax-soft),opacity .24s var(--ax-soft),visibility 0s}
+#pdfFields[inert]{grid-template-rows:0fr;opacity:0;visibility:hidden;overflow:clip;transition:grid-template-rows .29s var(--ax-soft),opacity .17s var(--ax-soft),visibility 0s .29s}
+.acFilters{display:grid;min-height:0;align-items:end;grid-template-columns:repeat(3,minmax(0,1fr)) 40px;gap:10px}
+.acField{display:grid;gap:5px;min-width:0;grid-template-columns:minmax(0,1fr);padding-top:10px}
+.acField>b{font-size:12px;color:#595961}
+.acField .axoSelect{width:100%}
+.acField button[role=combobox]{height:40px;min-height:40px;padding:0 10px;gap:4px;font-size:13px;border-radius:10px;border-color:#d5d5dc;font-weight:400;text-align:left;color:#161617;background:white}
+.acField button[role=combobox]:is(:hover,:focus-visible,[aria-expanded=true]){border-color:#6d29d9;background:white;color:#161617;outline:none}
+.acField [role=combobox] svg{width:16px;transition:transform .28s var(--ax-soft),color .23s var(--ax-soft)}
+.acField [role=combobox] span{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.acField [role=listbox]{min-width:185px;transition:opacity .2s var(--ax-soft),transform .25s var(--ax-soft),visibility 0s}
+.acField [role=listbox].atEnd{left:auto;right:calc(-1 * var(--shift,0px))}
+.acField [role=listbox][inert]{transition:opacity .17s var(--ax-soft),transform .2s var(--ax-soft),visibility 0s .2s}
+.acField [role=option]{transition:color .2s var(--ax-soft),background-color .2s var(--ax-soft)}
+.resetBox{width:40px;height:40px;border-radius:10px;box-shadow:inset 0 0 0 1px #d5d5dc}
+.resetBox .sq{--ax-box:40px}
+.resetBox svg{transform:scaleX(-1)}
+@media(max-width:680px){.acFilters{grid-template-columns:repeat(2,minmax(0,1fr))}.acField:nth-child(3){padding-top:0}}
 `;root.append(style)
  const search=$('find').querySelector('input'),list=$('list'),menu=$('menu'),panel=$('detail'),modal=$('confirm')
  let source='',mode='',docs=[],shown=[],selected=new Set(),places=[],filters={},sort=0,only=false,failedOnly=false,failed=[],busy=null,scanJob=null,preview=null,token=0,toastTimer,opener
  const chosen=()=>docs.filter(d=>selected.has(d))
  const targets=()=>selected.size?chosen():shown
  const stop=()=>{scanJob?.abort();scanJob=null;busy?.abort();busy=null;closeDetail();modal.close();menu.hidePopover();clearTimeout(toastTimer);$('toast').hidden=true}
- const observer=new MutationObserver(()=>{if(!host.isConnected){observer.disconnect();stop()}})
+ const observer=new MutationObserver(()=>{if(!host.isConnected){observer.disconnect();resize.disconnect();stop()}})
  observer.observe(app,{childList:true})
- function toast(s){if(panel.open)panel.append($('toast'));else root.append($('toast'));clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3200)}
+ function toast(s){if(panel.open)panel.append($('toast'));else root.append($('toast'));clearTimeout(toastTimer);$('toast').querySelector('span').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,2600)}
  async function copy(value){try{await navigator.clipboard.writeText(value);toast('Zkopírováno')}catch{promptCopy(value)}}
  function promptCopy(value){ask('Zkopírovat ručně','Kopírování není dostupné. Označ text a stiskni ⌘C nebo Ctrl+C.','Zavřít',()=>{},value,true)}
- function reset(){filters={state:0,size:0,place:0};search.value='';only=false;failedOnly=false;sort=0;list.scrollTop=0}
+ function toggleFields(open){
+  $('pdfFields').inert=!open
+  $('filters').setAttribute('aria-expanded',String(open))
+ }
+ function clearFilters(){
+  filters={state:0,size:0,place:0};failedOnly=false;only=false
+  for(const field of $('pdfFields').querySelectorAll('.axoSelect'))field.set(0)
+ }
+ function reset(){clearFilters();search.value='';sort=0;list.scrollTop=0}
+ function mountFields(){
+  for(const [key,labels] of [['state',statuses],['size',sizes],['place',places]]){
+   const slot=$('field-'+key),name=slot.firstElementChild.textContent
+   slot.querySelector('.axoSelect')?.remove()
+   mountFilter(slot,'pdf-'+key,name,labels.map((v,i)=>[i,v]),filters[key],()=>null,i=>{filters[key]=i;redraw()})
+   slot.querySelector('button').removeAttribute('title')
+  }
+ }
+ $('pdfFields').onkeydown=e=>{
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();toggleFields(false);$('filters').focus({preventScroll:true})}
+ }
  function demoFor(url){
   const u=new URL(url)
   if(u.origin!=='https://www.o2.cz'||u.search)return
@@ -271,7 +351,7 @@ button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px
   const url=new URL(source),demo=demoFor(source)
   $('pageName').textContent=source===sample?'Ukázkové dokumenty':source===catalog?'Ceníky a dokumenty':demo?({'/osobni/oneplay':'Oneplay','/osobni/oneplay/sport':'Sport','/osobni/oneplay/tarify':'Tarify Oneplay','/osobni/oneplay/hbo-max':'HBO Max','/osobni/mobilni-tarify':'NEO+','/osobni/internet':'Internet'}[url.pathname.replace(/\/$/,'')]||'Ceníky a dokumenty'):url.hostname
   $('page').textContent=source;$('page').title=source
-  $('notice').textContent=demo===snapshot?'Snímek stránky z 29. 12. 2026':demo?'Ukázka pro vybranou stránku':source===sample?'Tři vzorové dokumenty pro náhled a stažení.':'Dokumenty se zobrazí, pokud web povolí přístup.'
+  $('notice').classList.remove('error');$('notice').textContent=demo===snapshot?'Snímek stránky z 29. 12. 2026':demo?'Ukázka pro vybranou stránku':source===sample?'Tři vzorové dokumenty pro náhled a stažení.':'Dokumenty se zobrazí, pokud web povolí přístup.'
   $('prices').disabled=source===catalog;$('samples').disabled=source===sample
   $('start').disabled=false;$('start').textContent='Najít PDF dokumenty';$('intro').removeAttribute('aria-busy')
  }
@@ -283,7 +363,7 @@ button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px
  async function scan(live=false){
   if(busy||scanJob)return
   const job=scanJob=new AbortController(),initial=$('results').hidden,from=source
-  $('notice').textContent='';$('start').disabled=true;$('intro').setAttribute('aria-busy','true');$('start').innerHTML='Hledám PDF '+dots
+  $('notice').classList.remove('error');$('notice').textContent='';$('start').disabled=true;$('intro').setAttribute('aria-busy','true');$('start').innerHTML='Hledám PDF '+dots
   if(!initial){message('Hledám PDF dokumenty…');controls()}
   try{
    const example=!live&&demoFor(from)
@@ -320,13 +400,14 @@ button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px
    })
    if(!selected.size)only=false
    places=['Celá stránka',...new Set(docs.flatMap(d=>d.places.map(p=>p.place)))]
-   if(initial)reset();else filters.place=0
+   if(initial){reset();toggleFields(false)}else filters.place=0
+   mountFields()
    mode=description;$('source').textContent=mode;$('intro').hidden=true;$('results').hidden=false
    message('');list.scrollTop=0
   }catch(e){
    if(job.signal.aborted)return
    const msg=e.name==='TimeoutError'?'Načtení stránky trvalo příliš dlouho.':e.name==='TypeError'?'Web se nepodařilo načíst. Přístup může být omezený.':e.message
-   if(initial)$('notice').textContent=msg
+   if(initial){$('notice').classList.add('error');$('notice').textContent=msg}
    else message(msg+' Zůstávají předchozí výsledky.',[['Zkusit znovu',()=>scan(true)]],true)
   }finally{
    if(job===scanJob){
@@ -352,7 +433,7 @@ button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px
   })
   if(sort)shown.sort((a,b)=>sort<=2?(sort===1?1:-1)*nameOf(a).localeCompare(nameOf(b),'cs',{numeric:true}):a.bytes==null?b.bytes==null?0:1:b.bytes==null?-1:(sort===3?-1:1)*(a.bytes-b.bytes))
   const y=list.scrollTop
-  list.innerHTML=shown.map(rowHTML).join('')||`<div class="empty">${glyph('FolderSearch')}<b>${docs.length?'Žádný dokument neodpovídá výběru.':'Na stránce jsme nenašli žádné PDF.'}</b><button class="link" data-go="${docs.length?'reset':'back'}">${docs.length?'Zrušit hledání a filtry':'Vybrat jinou stránku'}</button></div>`
+  list.innerHTML=shown.map(rowHTML).join('')||`<div class="empty" role="status">${glyph('FolderSearch')}<h3>${docs.length?'Žádná shoda':'Na stránce nejsou žádná PDF'}</h3><p>${docs.length?'Zkus jiný název nebo uprav filtry.':'Vyber jinou stránku s odkazy na dokumenty.'}</p><button class="link" data-go="${docs.length?'reset':'back'}">${docs.length?'Zrušit hledání a filtry':'Vybrat jinou stránku'}</button></div>`
   for(const row of list.querySelectorAll('.row'))attachDownload(row.querySelector('.quickSave'),'Stáhnout',[docs[row.dataset.i]])
   list.scrollTop=y;controls()
  }
@@ -368,7 +449,7 @@ button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px
   $('chosen').hidden=$('clear').hidden=!n;$('chosen').textContent=(only?'Zobrazit všechny':'Vybráno '+n)+(n>m?', z toho '+(n-m)+' mimo filtr':'')
   $('chosen').setAttribute('aria-pressed',String(only));$('chosen').title=only?'Zobrazit všechny':'Pouze vybrané'
   $('bytes').textContent=n&&items.every(d=>Number.isFinite(d.bytes))?'Celkem '+format(items.reduce((sum,d)=>sum+d.bytes,0)):''
-  const label=items.length<=1?'Stáhnout PDF':n?'Stáhnout výběr v ZIPu':filtered?'Stáhnout zobrazené v ZIPu':'Stáhnout vše v ZIPu'
+  const label=items.length===docs.length||!items.length?'Stáhnout vše':items.length===1?'Stáhnout PDF':n?'Stáhnout výběr':'Stáhnout zobrazené'
   attachDownload($('batch'),label,items)
   $('verify').textContent=n?'Ověřit vybrané':'Ověřit dostupnost'
   const checked=docs.filter(d=>d.state).length
@@ -386,44 +467,72 @@ button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px
  $('clear').onclick=()=>{selected.clear();only=false;redraw()}
  list.onchange=e=>{const d=docs[e.target.closest('.row').dataset.i];e.target.checked?selected.add(d):selected.delete(d);if(only){if(!selected.size)only=false;draw()}else controls()}
  function message(txt,actions=[],error=false){
-  $('progress').hidden=!txt;$('progress').classList.toggle('warn',error);$('message').textContent=txt;$('recovery').replaceChildren();$('meter').hidden=true
+  $('progress').hidden=!txt;$('progress').classList.toggle('warn',error);$('message').textContent=txt;$('recovery').replaceChildren();$('meter').hidden=true;$('percent').textContent=''
   for(const [label,run] of actions){
    const b=document.createElement('button');b.textContent=label;b.className='link';b.onclick=run;$('recovery').append(b)
   }
  }
  function ask(title,text,yes,run,initial=null,readonly=false,item=null){
-  modal.innerHTML=`<h2 id="confirmTitle">${esc(title)}</h2><p>${esc(text)}</p>${initial!==null?'<input aria-label="Hodnota" maxlength="160">':''}<div><button id="no">Zrušit</button><button id="ok" class="primary">${esc(yes)}</button></div>`
+  modal.innerHTML=`<h2 id="confirmTitle">${esc(title)}</h2><p id="fieldHelp">${esc(text)}</p>${initial!==null?'<label for="fieldValue">Hodnota</label><input id="fieldValue" maxlength="160" aria-describedby="fieldHelp">':''}<div><button id="no" class="button">Zrušit</button><button id="ok" class="primary">${esc(yes)}</button></div>`
   const field=modal.querySelector('input')
   $('no').onclick=()=>modal.close()
   $('ok').onclick=()=>{modal.close();run(field?.value.trim())}
   if(item)attachDownload($('ok'),yes,[item])
+  if(field)modal.querySelector('label').textContent=readonly?'Text ke zkopírování':'Název souboru'
+  $('no').hidden=readonly
   modal.showModal()
   if(field){field.value=initial;field.readOnly=readonly;field.select();field.onkeydown=e=>{if(e.key==='Enter')$('ok').click()}}
  }
- function popup(anchor,groups){
-  menu.hidePopover();opener=anchor;menu.replaceChildren()
-  for(const [heading,entries] of groups){
-   if(heading){const h=document.createElement('b');h.textContent=heading;menu.append(h)}
-   for(const [label,fn,checked,disabled,bytes] of entries){
-    const b=document.createElement('button');b.textContent=label;b.disabled=!!disabled
-    if(Number.isFinite(bytes))downloadButton(b,label,bytes)
-    if(checked!=null){b.setAttribute('aria-pressed',String(checked));if(checked)b.insertAdjacentHTML('beforeend',glyph('Check'))}
-    b.onclick=()=>{menu.hidePopover();anchor.focus({preventScroll:true});fn()}
-    menu.append(b)
-   }
-  }
-  menu.showPopover()
-  const a=anchor.getBoundingClientRect(),h=menu.offsetHeight
-  menu.style.left=Math.max(8,Math.min(innerWidth-menu.offsetWidth-9,a.right-menu.offsetWidth))+'px'
-  menu.style.top=Math.max(6,Math.min(innerHeight-h-8,a.bottom+h+8<innerHeight?a.bottom+6:a.top-h-6))+'px'
-  menu.querySelector('button:enabled')?.focus({preventScroll:true})
+ function closeMenu(focus=false){
+  if(!menu.matches(':popover-open'))return
+  menu.hidePopover()
+  if(focus)opener?.focus({preventScroll:true})
  }
+ menu.addEventListener('beforetoggle',e=>opener?.setAttribute('aria-expanded',String(e.newState==='open')))
+ function popup(anchor,name,entries){
+  if(opener===anchor&&menu.matches(':popover-open'))return closeMenu(true)
+  closeMenu();opener=anchor;menu.replaceChildren()
+  menu.setAttribute('aria-label',name)
+  menu.classList.toggle('order',anchor.dataset.go==='sort')
+  for(const entry of entries){
+   if(!entry){const line=document.createElement('div');line.setAttribute('role','separator');menu.append(line);continue}
+   const [key,label,fn,checked,disabled]=entry
+   const b=document.createElement('button')
+   b.tabIndex=-1;b.disabled=!!disabled
+   b.setAttribute('role',checked==null?'menuitem':key?'menuitemcheckbox':'menuitemradio')
+   if(key)b.innerHTML=glyph(key)
+   b.append(label)
+   if(checked!=null){
+    b.setAttribute('aria-checked',String(checked))
+    if(checked)b.insertAdjacentHTML('beforeend',glyph('Check'))
+   }
+   b.onclick=()=>{closeMenu(true);fn()}
+   menu.append(b)
+  }
+  menu.style.maxHeight='none';menu.showPopover()
+  const a=anchor.getBoundingClientRect(),below=innerHeight-a.bottom-16,above=a.top-16
+  const up=below<menu.offsetHeight&&above>below
+  menu.classList.toggle('up',up)
+  menu.style.maxHeight=Math.max(50,up?above:below)+'px'
+  menu.style.left=Math.max(8,Math.min(innerWidth-menu.offsetWidth-8,a.right-menu.offsetWidth))+'px'
+  menu.style.top=(up?a.top-menu.offsetHeight-8:a.bottom+8)+'px'
+  menu.scrollTop=0;menu.querySelector('button:enabled')?.focus({preventScroll:true})
+ }
+ root.addEventListener('keydown',e=>{
+  const trigger=e.target.closest('button[aria-haspopup=menu]')
+  if(!trigger||!['ArrowDown','ArrowUp'].includes(e.key))return
+  e.preventDefault();trigger.click()
+  if(e.key==='ArrowUp')[...menu.querySelectorAll('button:enabled')].at(-1)?.focus()
+ })
  menu.onkeydown=e=>{
   const buttons=[...menu.querySelectorAll('button:enabled')]
-  if(e.key==='Escape'){menu.hidePopover();opener.focus();e.preventDefault();e.stopPropagation()}
+  if(e.key==='Tab'){closeMenu(true);return}
+  if(e.key==='Escape'){closeMenu(true);e.preventDefault();e.stopPropagation()}
   if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();buttons[e.key==='Home'?0:e.key==='End'?buttons.length-1:(buttons.indexOf(root.activeElement)+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus()}
  }
- list.addEventListener('scroll',()=>menu.hidePopover())
+ list.addEventListener('scroll',()=>closeMenu())
+ const resize=new ResizeObserver(()=>closeMenu())
+ resize.observe(host)
  function csvBlob(items){
   const cell=v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
   const rows=[['Dokument','Soubor','URL','Asset ID','Velikost','Stav','Počet výskytů','Umístění','Zdrojová stránka','Původ dat'],...items.map(d=>[nameOf(d),d.file,d.url,d.asset,d.size,stateOf(d),d.places[0].example?"":d.places.length,d.places.map(p=>p.place).join(' | '),source,mode])]
@@ -443,27 +552,26 @@ button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px
    case 'back': change();$('start').focus();break
    case 'reset':reset();redraw();search.focus();break
    case 'refresh':scan(true);break
-   case 'sort':popup(b,[['Řadit podle',orders.map((v,i)=>[v,()=>{sort=i;redraw()},sort===i])]]);break
-   case 'filters':{
-    const options=(k,arr)=>arr.map((v,i)=>[v,()=>{filters[k]=i;redraw()},filters[k]===i])
-    popup(b,[['Stav',options('state',statuses)],['Velikost',options('size',sizes)],['Umístění',options('place',places)],['',[['Zrušit filtry',()=>{filters={state:0,size:0,place:0};failedOnly=only=false;redraw()}]]]])
-    break
-   }
+   case 'sort':popup(b,'Řadit podle',orders.map((v,i)=>[null,v,()=>{sort=i;redraw()},sort===i]));break
+   case 'filters':toggleFields($('pdfFields').inert);break
+   case 'resetFilters':clearFilters();redraw();break
    case 'actions':{
-    const items=targets(),csv=csvBlob(items)
-    popup(b,[['Dokumenty',[
-     ['Pouze vybrané',()=>$('chosen').click(),only,!selected.size],
-     ['Exportovat '+(selected.size?'výběr':'seznam')+' do CSV',()=>download(csv,'AXO-dokumenty.csv'),null,!items.length,csv.size],
-     ['Kopírovat URL ('+items.length+')',()=>copy(items.map(d=>d.url).join('\n')),null,!items.length],
-     ['Změnit zdroj',()=>change()]
-    ]]]);break
+    const items=targets()
+    popup(b,'Dokumenty',[
+     ['ListFilter','Pouze vybrané',()=>$('chosen').click(),only,!selected.size],
+     null,
+     ['Download',selected.size?'Exportovat výběr do CSV':'Exportovat seznam do CSV',()=>download(csvBlob(items),'AXO-dokumenty.csv'),null,!items.length],
+     ['Copy','Kopírovat URL ('+items.length+')',()=>copy(items.map(d=>d.url).join('\n')),null,!items.length],
+     null,['Link','Změnit zdroj',()=>change()]
+    ]);break
    }
-   case 'more':popup(b,[['Dokument',[
-    ['Kopírovat URL',()=>copy(d.url)],
-    ...(d.asset?[['Kopírovat Asset ID',()=>copy(d.asset)],['Najít výskyty na webu',()=>explorer(d.asset)]]:[]),
-    ['Stáhnout jako…',()=>ask('Stáhnout PDF','Přípona .pdf se doplní automaticky.','Stáhnout',v=>prepare([d],false,v||nameOf(d)),pdfName(d.url,nameOf(d)),false,d)],
-    ['Zobrazit na stránce',()=>locate(d)],['Zobrazit HTML odkazu',()=>detail(d,'html')],['Ověřit dostupnost',()=>prepare([d],true)]
-   ]]]);break
+   case 'more':popup(b,'Akce dokumentu',[
+    ['Copy','Kopírovat URL',()=>copy(d.url)],
+    ...(d.asset?[['ScanLine','Kopírovat Asset ID',()=>copy(d.asset)],['Search','Najít výskyty na webu',()=>explorer(d.asset)]]:[]),
+    ['Download','Stáhnout jako…',()=>ask('Stáhnout PDF','Přípona .pdf se doplní automaticky.','Stáhnout',v=>prepare([d],false,v||nameOf(d)),pdfName(d.url,nameOf(d)),false,d)],
+    null,['MapPin','Zobrazit na stránce',()=>locate(d)],...(d.places.some(p=>p.html)?[['Code','Zobrazit HTML odkazu',()=>detail(d,'html')]]:[]),
+    ['CircleCheck','Ověřit dostupnost',()=>prepare([d],true)]
+   ]);break
    case 'detail':case 'places':case 'status':detail(d,b.dataset.go);break
    case 'single':prepare([d]);break
   }
@@ -505,7 +613,7 @@ button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px
  function prepare(items,verify=false,rename=''){
   if(busy||scanJob||!items.length)return
   const big=items.filter(d=>d.bytes>fileLimit),rest=items.filter(d=>!big.includes(d))
-  const split=rest.reduce((n,d)=>n+(d.bytes||0)+100+2*new TextEncoder().encode(nameOf(d)).length,22)>archiveLimit
+  const split=!verify&&rest.reduce((n,d)=>n+(d.bytes||0)+100+2*new TextEncoder().encode(nameOf(d)).length,22)>archiveLimit
   if(big.length||split){
    const t=[big.length?'Limit 32 MiB překračují následující soubory. '+big.map(nameOf).join(', ')+'. Otevři je samostatně.':'',split&&!verify?'Výběr překračuje 96 MiB. Rozdělím jej do více ZIPů.':''].filter(Boolean).join(' ')
    if(!rest.length){message(t,[['Otevřít PDF',()=>window.open(items[0].url,'_blank','noopener,noreferrer')],['Zavřít',()=>message('')]],true);return}
@@ -523,14 +631,20 @@ button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px
   }
   controls()
   message('Příprava…',[['Zastavit',()=>job.abort()]])
-  $('meter').hidden=false;$('meter').max=items.length;$('meter').value=0
+  function progress(value){
+   const percent=Math.round(100*value/items.length)
+   $('meter').setAttribute('aria-valuenow',percent)
+   $('meter').firstElementChild.style.width=percent+'%'
+   $('percent').textContent=percent+' %'
+  }
+  $('meter').hidden=false;progress(0)
   try{
    for(const [index,d] of items.entries()){
     if(job.signal.aborted)break
     const info=(verify?'Ověřuji dokument ':'Stahuji dokument ')+(index+1)+' z '+items.length+' („'+nameOf(d)+'“)'
     $('message').textContent=info
     try{
-     const blob=await read(d,job.signal,(n,total)=>{$('meter').value=index+(total?Math.min(1,n/total):0);$('message').textContent=info+', '+format(n)})
+     const blob=await read(d,job.signal,(n,total)=>{progress(index+(total?Math.min(1,n/total):0));$('message').textContent=info+', '+format(n)})
      if(job.signal.aborted)break
      if(!verify){
       const key=uniqueName(names,d,rename)
@@ -544,7 +658,7 @@ button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px
      }
      done++
     }catch(error){if(job.signal.aborted)break;d.note=d.reason||'Stažení selhalo.';errors.push(d)}
-    $('meter').value=index+1
+    progress(index+1)
     const row=list.querySelector('[data-i="'+d.i+'"]')
     if(row){row.querySelector('small').textContent=d.note||'';row.querySelector('.statusdot').outerHTML=statusDot(d)}
    }
@@ -576,7 +690,6 @@ button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px
   token++;preview?.controller.abort();preview?.loading?.destroy().catch(()=>{});preview=null
   if(panel.contains($('toast')))root.append($('toast'));panel.close();panel.replaceChildren()
  }
- panel.oncancel=e=>{e.preventDefault();closeDetail();draw()}
  panel.addEventListener('click',e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left){closeDetail();draw()}})
  function detail(d,focus){
   const id=++token
@@ -594,20 +707,20 @@ button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px
    ${d.places.map((p,i)=>`<div class="place"><b>${i+1}. ${esc(p.place)}</b>
     <a class="link" href="${esc(locationLink(p))}" target="_blank" rel="noopener noreferrer">${p.example?'Otevřít zdrojovou stránku':'Zobrazit na stránce'}</a></div>
     ${p.example?'<p class="muted">Ukázkový seznam neobsahuje původní HTML ani přesnou polohu odkazu.</p>':''}
-    ${p.html?'<details '+(focus==='html'?'open':'')+'><summary>Zobrazit HTML odkazu</summary><pre>'+esc(p.html)+'</pre></details>':''}`).join('')}
+    ${p.html?'<details '+(focus==='html'?'open':'')+'><summary><span>Zobrazit HTML</span><span>Skrýt HTML</span></summary><pre tabindex="0">'+esc(p.html)+'</pre></details>':''}`).join('')}
    </div>
    <div class="df"><a class="button" target="_blank" rel="noopener noreferrer" href="${esc(d.url)}">Otevřít PDF</a><button class="primary" id="save">Stáhnout PDF</button></div>`
   const key=k=>panel.querySelector('[data-go="'+k+'"]')
   function fields(){
    attachDownload($('save'),'Stáhnout PDF',[d]);$('state').textContent=stateOf(d);$('filename').textContent=d.file||'Název souboru není dostupný';$('weight').textContent=d.size||'Neuvedena'
   }
-  fields();panel.showModal()
+  fields();panel.classList.remove('large');panel.showModal();panel.oncancel=e=>{e.preventDefault();out()}
   key('close').onclick=out;key('copy').onclick=()=>copy(d.url)
   if(d.asset){key('asset').onclick=()=>copy(d.asset);$('explore').onclick=()=>{out();explorer(d.asset)}}
   $('save').onclick=()=>{const blob=p.blob;out();if(blob&&d.state===1){download(blob,pdfName(d.url,d.file||nameOf(d)));message('Stahování PDF začalo.',[['Zavřít',()=>message('')]])}else prepare([d])}
   if(focus==='places'||focus==='html')$('body').scrollTop=$('where').offsetTop
   const canvas=panel.querySelector('canvas')
-  function error(msg){$('hint').textContent=msg;$('hint').hidden=false;canvas.hidden=true}
+  function error(msg){$('hint').classList.add('error');$('hint').textContent=msg;$('hint').hidden=false;canvas.hidden=true}
   async function paint(){
    const stamp=++p.render
    p.task?.cancel()
@@ -634,8 +747,7 @@ button.cv-download{position:relative;overflow:hidden;height:44px;min-width:105px
   key('prev').onclick=()=>{p.page--;paint()};key('next').onclick=()=>{p.page++;paint()}
   key('minus').onclick=()=>{p.scale-=.25;paint()};key('plus').onclick=()=>{p.scale+=.25;paint()}
   $('scale').onclick=()=>{p.scale=1;paint()}
-  key('large').onclick=()=>{const big=panel.classList.toggle('large');key('large').innerHTML=glyph(big?'Shrink':'Expand');key('large').setAttribute('aria-label',big?'Zmenšit náhled':'Zvětšit náhled');$('body').scrollTop=0;paint()}
-  panel.classList.remove('large')
+  key('large').onclick=()=>{const big=panel.classList.toggle('large');key('large').innerHTML=glyph(big?'Shrink':'Expand');key('large').setAttribute('aria-label',key('large').dataset.axTip=big?'Zmenšit náhled':'Zvětšit náhled');$('body').scrollTop=0;paint()}
   ;(async()=>{
    try{
     p.blob=await read(d,p.controller.signal)
