@@ -1,0 +1,1444 @@
+{
+  "info": {
+    "sha": "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19",
+    "chrome": "159.0.8154.112",
+    "width": 1366,
+    "height": 768,
+    "headless": false,
+    "fixture": true,
+    "manifest": "1.5.3-test.1",
+    "granted": {
+      "origins": [],
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ]
+    },
+    "clicks": [
+      [
+        1,
+        7572
+      ],
+      [
+        1,
+        3095
+      ],
+      [
+        1,
+        4920
+      ],
+      [
+        1,
+        4268
+      ],
+      [
+        1,
+        5555
+      ],
+      [
+        1,
+        7117
+      ],
+      [
+        1,
+        6265
+      ],
+      [
+        1,
+        4953
+      ],
+      [
+        1,
+        3183
+      ],
+      [
+        1,
+        9230
+      ]
+    ],
+    "requestsFromPanel": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "id": "before",
+      "label": "@ je váš přihlašovací kód pro účet č. 21",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": false,
+          "label": false
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": false,
+          "label": false
+        },
+        "scanned": {
+          "count": 102,
+          "seen": false,
+          "label": false
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": false,
+          "label": false
+        },
+        "overview": {
+          "count": 189,
+          "seen": false,
+          "label": false
+        },
+        "metadata": {
+          "count": 271,
+          "seen": false,
+          "label": false
+        },
+        "h1": {
+          "count": 247,
+          "seen": false,
+          "label": false
+        },
+        "closed": {
+          "count": 189,
+          "seen": false,
+          "label": false
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": false,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "model": false,
+        "copy": false
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "before",
+      "label": "@ je váš přihlašovací kód pro účet č. 21",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": false,
+          "label": false
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": false,
+          "label": false
+        },
+        "scanned": {
+          "count": 102,
+          "seen": false,
+          "label": false
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": false,
+          "label": false
+        },
+        "overview": {
+          "count": 189,
+          "seen": false,
+          "label": false
+        },
+        "metadata": {
+          "count": 271,
+          "seen": false,
+          "label": false
+        },
+        "h1": {
+          "count": 247,
+          "seen": false,
+          "label": false
+        },
+        "closed": {
+          "count": 189,
+          "seen": false,
+          "label": false
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": false,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "model": false,
+        "copy": false
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "reply",
+      "label": "Váš ověřovací kód? @ | SMS",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": false,
+          "label": false
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": false,
+          "label": false
+        },
+        "scanned": {
+          "count": 100,
+          "seen": false,
+          "label": false
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": false,
+          "label": false
+        },
+        "overview": {
+          "count": 187,
+          "seen": false,
+          "label": false
+        },
+        "metadata": {
+          "count": 269,
+          "seen": false,
+          "label": false
+        },
+        "h1": {
+          "count": 245,
+          "seen": false,
+          "label": false
+        },
+        "closed": {
+          "count": 187,
+          "seen": false,
+          "label": false
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": false,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "model": false,
+        "copy": false
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "reply",
+      "label": "Váš ověřovací kód? @ | SMS",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": false,
+          "label": false
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": false,
+          "label": false
+        },
+        "scanned": {
+          "count": 100,
+          "seen": false,
+          "label": false
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": false,
+          "label": false
+        },
+        "overview": {
+          "count": 187,
+          "seen": false,
+          "label": false
+        },
+        "metadata": {
+          "count": 269,
+          "seen": false,
+          "label": false
+        },
+        "h1": {
+          "count": 245,
+          "seen": false,
+          "label": false
+        },
+        "closed": {
+          "count": 187,
+          "seen": false,
+          "label": false
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": false,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "model": false,
+        "copy": false
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "bar",
+      "label": "Přihlašovací kód | @ | Platí pět minut",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": false,
+          "label": false
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": false,
+          "label": false
+        },
+        "scanned": {
+          "count": 102,
+          "seen": false,
+          "label": false
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": false,
+          "label": false
+        },
+        "overview": {
+          "count": 187,
+          "seen": false,
+          "label": false
+        },
+        "metadata": {
+          "count": 269,
+          "seen": false,
+          "label": false
+        },
+        "h1": {
+          "count": 245,
+          "seen": false,
+          "label": false
+        },
+        "closed": {
+          "count": 187,
+          "seen": false,
+          "label": false
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": false,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "model": false,
+        "copy": false
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "bar",
+      "label": "Přihlašovací kód | @ | Platí pět minut",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": false,
+          "label": false
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": false,
+          "label": false
+        },
+        "scanned": {
+          "count": 102,
+          "seen": false,
+          "label": false
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": false,
+          "label": false
+        },
+        "overview": {
+          "count": 187,
+          "seen": false,
+          "label": false
+        },
+        "metadata": {
+          "count": 269,
+          "seen": false,
+          "label": false
+        },
+        "h1": {
+          "count": 245,
+          "seen": false,
+          "label": false
+        },
+        "closed": {
+          "count": 187,
+          "seen": false,
+          "label": false
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": false,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "model": false,
+        "copy": false
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "en",
+      "label": "Your one-time PIN is @",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": false,
+          "label": false
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": false,
+          "label": false
+        },
+        "scanned": {
+          "count": 100,
+          "seen": false,
+          "label": false
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": false,
+          "label": false
+        },
+        "overview": {
+          "count": 187,
+          "seen": false,
+          "label": false
+        },
+        "metadata": {
+          "count": 269,
+          "seen": false,
+          "label": false
+        },
+        "h1": {
+          "count": 245,
+          "seen": false,
+          "label": false
+        },
+        "closed": {
+          "count": 190,
+          "seen": false,
+          "label": false
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": false,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "model": false,
+        "copy": false
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "en",
+      "label": "Your one-time PIN is @",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 101,
+          "seen": false,
+          "label": false
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": false,
+          "label": false
+        },
+        "scanned": {
+          "count": 100,
+          "seen": false,
+          "label": false
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": false,
+          "label": false
+        },
+        "overview": {
+          "count": 187,
+          "seen": false,
+          "label": false
+        },
+        "metadata": {
+          "count": 269,
+          "seen": false,
+          "label": false
+        },
+        "h1": {
+          "count": 245,
+          "seen": false,
+          "label": false
+        },
+        "closed": {
+          "count": 187,
+          "seen": false,
+          "label": false
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": false,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "model": false,
+        "copy": false
+      },
+      "transport": false,
+      "ok": true
+    },
+    {
+      "id": "en2",
+      "label": "To sign in, enter @ from the text message",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 103,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 102,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": false
+    },
+    {
+      "id": "en2",
+      "label": "To sign in, enter @ from the text message",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listBefore": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "scanned": {
+          "text": true,
+          "full": false,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "listAfter": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "overview": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "metadata": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "h1": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        },
+        "closed": {
+          "text": true,
+          "full": true,
+          "html": true,
+          "storage": false,
+          "heading": true
+        }
+      },
+      "ax": {
+        "before": {
+          "count": 103,
+          "seen": true,
+          "label": true
+        },
+        "listBefore": {
+          "count": 120,
+          "seen": true,
+          "label": true
+        },
+        "scanned": {
+          "count": 102,
+          "seen": true,
+          "label": true
+        },
+        "listAfter": {
+          "count": 117,
+          "seen": true,
+          "label": true
+        },
+        "overview": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        },
+        "metadata": {
+          "count": 269,
+          "seen": true,
+          "label": true
+        },
+        "h1": {
+          "count": 245,
+          "seen": true,
+          "label": true
+        },
+        "closed": {
+          "count": 187,
+          "seen": true,
+          "label": true
+        }
+      },
+      "url": {
+        "equal": true,
+        "has": false,
+        "nonempty": true
+      },
+      "clip": {
+        "equal": true,
+        "has": true,
+        "nonempty": true,
+        "selected": true
+      },
+      "title": {
+        "present": true,
+        "valueExact": true,
+        "valueContains": true,
+        "sectionExact": true,
+        "sectionContains": true,
+        "hasQuote": true,
+        "quoteContains": true
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": true,
+        "valueContains": true,
+        "model": true,
+        "copy": true
+      },
+      "transport": false,
+      "ok": false
+    }
+  ]
+}

@@ -1,0 +1,1068 @@
+{
+  "info": {
+    "sha": "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19",
+    "chrome": "159.0.8154.112",
+    "width": 1366,
+    "height": 768,
+    "headless": false,
+    "fixture": true,
+    "manifest": "1.5.3-test.1",
+    "granted": {
+      "origins": [],
+      "permissions": [
+        "activeTab",
+        "scripting"
+      ]
+    },
+    "clicks": [
+      [
+        1,
+        4979
+      ],
+      [
+        1,
+        3573
+      ],
+      [
+        1,
+        4104
+      ],
+      [
+        1,
+        3291
+      ],
+      [
+        1,
+        4022
+      ],
+      [
+        1,
+        4329
+      ],
+      [
+        1,
+        4296
+      ],
+      [
+        1,
+        3844
+      ],
+      [
+        1,
+        12900
+      ],
+      [
+        1,
+        3840
+      ],
+      [
+        1,
+        13004
+      ],
+      [
+        1,
+        9634
+      ]
+    ],
+    "requestsFromPanel": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "id": "after",
+      "label": "@ je váš přihlašovací kód",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "copy": false
+      },
+      "ok": true
+    },
+    {
+      "id": "after",
+      "label": "@ je váš přihlašovací kód",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "copy": false
+      },
+      "ok": true
+    },
+    {
+      "id": "before",
+      "label": "@ – SMS kód pro přihlášení",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "copy": false
+      },
+      "ok": true
+    },
+    {
+      "id": "before",
+      "label": "@ – SMS kód pro přihlášení",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "copy": false
+      },
+      "ok": true
+    },
+    {
+      "id": "question",
+      "label": "Chcete se přihlásit? Přihlašovací kód je @",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "copy": false
+      },
+      "ok": true
+    },
+    {
+      "id": "question",
+      "label": "Chcete se přihlásit? Přihlašovací kód je @",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "copy": false
+      },
+      "ok": true
+    },
+    {
+      "id": "diacritics",
+      "label": "Vas prihlasovaci kod je @",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "copy": false
+      },
+      "ok": true
+    },
+    {
+      "id": "diacritics",
+      "label": "Vas prihlasovaci kod je @",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "copy": false
+      },
+      "ok": true
+    },
+    {
+      "id": "english",
+      "label": "Your login code is @",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "copy": false
+      },
+      "ok": true
+    },
+    {
+      "id": "english",
+      "label": "Your login code is @",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "copy": false
+      },
+      "ok": true
+    },
+    {
+      "id": "mobile",
+      "label": "Přihlašovací SMS kód: @",
+      "secret": true,
+      "copies": false,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "copy": false
+      },
+      "ok": true
+    },
+    {
+      "id": "mobile",
+      "label": "Přihlašovací SMS kód: @",
+      "secret": true,
+      "copies": true,
+      "sameTitle": true,
+      "observed": {
+        "before": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listBefore": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "scanned": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "listAfter": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "overview": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "metadata": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "h1": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        },
+        "closed": {
+          "text": false,
+          "full": false,
+          "html": false,
+          "storage": false,
+          "heading": false
+        }
+      },
+      "title": {
+        "present": true,
+        "valueExact": false,
+        "valueContains": false,
+        "sectionExact": false,
+        "sectionContains": false,
+        "hasQuote": true,
+        "quoteContains": false
+      },
+      "price": true,
+      "request": 1,
+      "api": {
+        "ready": true,
+        "valueExact": false,
+        "valueContains": false,
+        "copy": false
+      },
+      "ok": true
+    }
+  ]
+}
