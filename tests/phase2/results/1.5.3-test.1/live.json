@@ -1,0 +1,428 @@
+{
+ "from": "AXO-1.5.3-test.1.zip",
+ "sha256": "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19",
+ "when": "2027-01-02T02:41:49.442Z",
+ "note": "Skutečný web www.o2.cz. Část cizích serverů (měření, souhlas s cookies) je v tomhle prostředí blokovaná.",
+ "results": [
+  {
+   "name": "oneplay",
+   "width": 1440,
+   "url": "https://www.o2.cz/osobni/oneplay",
+   "status": 200,
+   "at": "2027-01-02T02:41:30.530Z",
+   "scanMs": 1497,
+   "firstResult": "ready",
+   "head": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 2. 1. 2027 03:41",
+   "prices": "Ceny a nabídky Stejná částka i v jiném zdroji: 13. Správnost cen tím není potvrzená. 13 Nalezené ceny 0 Možné rozpory 0 Bez závěru",
+   "found": [
+    [
+     "Komfort",
+     "199 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Zábava",
+     "399 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Zábava",
+     "349 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Sport",
+     "599 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Sport",
+     "499 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Maximum",
+     "799 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Maximum",
+     "699 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Zábava",
+     "399 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Zábava",
+     "349 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Sport",
+     "599 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Sport",
+     "499 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Maximum",
+     "799 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Maximum",
+     "699 Kč · Stejná částka i v jiném zdroji"
+    ]
+   ],
+   "amountsNotDrawn": [],
+   "titleMatches": true,
+   "returnWithoutScan": true,
+   "refreshIsNewScan": true,
+   "repeatedClicks": 0,
+   "log": [],
+   "environment": {
+    "browser": "Google Chrome 159.0.8154.112",
+    "headless": true,
+    "system": "linux x64",
+    "node": "v22.24.0"
+   }
+  },
+  {
+   "name": "hbo-max",
+   "width": 1440,
+   "url": "https://www.o2.cz/osobni/oneplay/hbo-a-max",
+   "status": 200,
+   "at": "2027-01-02T02:41:29.522Z",
+   "scanMs": 1688,
+   "firstResult": "ready",
+   "head": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 2. 1. 2027 03:41",
+   "prices": "Ceny a nabídky Stejná částka i v jiném zdroji: 7. Správnost cen tím není potvrzená. 7 Nalezené ceny 0 Možné rozpory 0 Bez závěru",
+   "found": [
+    [
+     "Komfort + HBO Max",
+     "399 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Zábava + HBO Max",
+     "599 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Zábava + HBO Max",
+     "549 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Sport + HBO Max",
+     "799 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Sport + HBO Max",
+     "699 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Maximum + HBO Max",
+     "999 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Maximum + HBO Max",
+     "899 Kč · Stejná částka i v jiném zdroji"
+    ]
+   ],
+   "amountsNotDrawn": [],
+   "titleMatches": true,
+   "returnWithoutScan": true,
+   "refreshIsNewScan": true,
+   "repeatedClicks": 0,
+   "log": [],
+   "environment": {
+    "browser": "Google Chrome 159.0.8154.112",
+    "headless": true,
+    "system": "linux x64",
+    "node": "v22.24.0"
+   }
+  },
+  {
+   "name": "mobilni-tarify",
+   "width": 1440,
+   "url": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+   "status": 200,
+   "at": "2027-01-02T02:41:25.141Z",
+   "scanMs": 1230,
+   "firstResult": "ready",
+   "head": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 2. 1. 2027 03:41",
+   "prices": "Ceny a nabídky Stejná částka i v jiném zdroji: 6. Správnost cen tím není potvrzená. 7 Nalezené ceny 0 Možné rozpory 1 Bez závěru",
+   "found": [
+    [
+     "10 GB dat",
+     "349 Kč na 12 měsíců · Bez závěru"
+    ],
+    [
+     "6 GB dat",
+     "529 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "6 GB dat",
+     "629 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Neomezeně s 15 Mb/s",
+     "799 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Neomezeně s 15 Mb/s",
+     "999 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Neomezeně s MAX 5G",
+     "1 199 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Neomezeně s MAX 5G",
+     "1 399 Kč · Stejná částka i v jiném zdroji"
+    ]
+   ],
+   "amountsNotDrawn": [],
+   "titleMatches": true,
+   "returnWithoutScan": true,
+   "refreshIsNewScan": true,
+   "repeatedClicks": 0,
+   "log": [],
+   "environment": {
+    "browser": "Google Chrome 159.0.8154.112",
+    "headless": true,
+    "system": "linux x64",
+    "node": "v22.24.0"
+   }
+  },
+  {
+   "name": "internet",
+   "width": 1440,
+   "url": "https://www.o2.cz/osobni/internet",
+   "status": 200,
+   "at": "2027-01-02T02:41:27.453Z",
+   "scanMs": 1277,
+   "firstResult": "ready",
+   "head": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 2. 1. 2027 03:41",
+   "prices": "Ceny a nabídky Správnost žádné z nalezených cen není ověřená. 2 Nalezené ceny 0 Možné rozpory 2 Bez závěru",
+   "found": [
+    [
+     "Rychlost až 2000 Mb/s",
+     "299 Kč sleva platí na prvních 6 měsíců · Bez závěru"
+    ],
+    [
+     "Rychlost až 2000 Mb/s",
+     "399 Kč sleva platí na prvních 6 měsíců · Bez závěru"
+    ]
+   ],
+   "amountsNotDrawn": [],
+   "titleMatches": true,
+   "returnWithoutScan": true,
+   "refreshIsNewScan": true,
+   "repeatedClicks": 0,
+   "log": [],
+   "environment": {
+    "browser": "Google Chrome 159.0.8154.112",
+    "headless": true,
+    "system": "linux x64",
+    "node": "v22.24.0"
+   }
+  },
+  {
+   "name": "oneplay",
+   "width": 390,
+   "url": "https://www.o2.cz/osobni/oneplay",
+   "status": 200,
+   "at": "2027-01-02T02:41:49.325Z",
+   "scanMs": 1686,
+   "firstResult": "ready",
+   "head": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 2. 1. 2027 03:41",
+   "prices": "Ceny a nabídky Stejná částka i v jiném zdroji: 10. Správnost cen tím není potvrzená. 10 Nalezené ceny 0 Možné rozpory 0 Bez závěru",
+   "found": [
+    [
+     "Komfort",
+     "199 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Zábava",
+     "399 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Zábava",
+     "349 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Sport",
+     "599 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Sport",
+     "499 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Maximum",
+     "799 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Maximum",
+     "699 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Zábava",
+     "399 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Sport",
+     "599 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Maximum",
+     "799 Kč · Stejná částka i v jiném zdroji"
+    ]
+   ],
+   "amountsNotDrawn": [],
+   "titleMatches": true,
+   "returnWithoutScan": true,
+   "refreshIsNewScan": true,
+   "repeatedClicks": 0,
+   "log": [],
+   "environment": {
+    "browser": "Google Chrome 159.0.8154.112",
+    "headless": true,
+    "system": "linux x64",
+    "node": "v22.24.0"
+   }
+  },
+  {
+   "name": "hbo-max",
+   "width": 390,
+   "url": "https://www.o2.cz/osobni/oneplay/hbo-a-max",
+   "status": 200,
+   "at": "2027-01-02T02:41:48.827Z",
+   "scanMs": 1426,
+   "firstResult": "ready",
+   "head": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 2. 1. 2027 03:41",
+   "prices": "Ceny a nabídky Stejná částka i v jiném zdroji: 7. Správnost cen tím není potvrzená. 7 Nalezené ceny 0 Možné rozpory 0 Bez závěru",
+   "found": [
+    [
+     "Komfort + HBO Max",
+     "399 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Zábava + HBO Max",
+     "599 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Zábava + HBO Max",
+     "549 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Sport + HBO Max",
+     "799 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Extra Sport + HBO Max",
+     "699 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Maximum + HBO Max",
+     "999 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Maximum + HBO Max",
+     "899 Kč · Stejná částka i v jiném zdroji"
+    ]
+   ],
+   "amountsNotDrawn": [],
+   "titleMatches": true,
+   "returnWithoutScan": true,
+   "refreshIsNewScan": true,
+   "repeatedClicks": 0,
+   "log": [],
+   "environment": {
+    "browser": "Google Chrome 159.0.8154.112",
+    "headless": true,
+    "system": "linux x64",
+    "node": "v22.24.0"
+   }
+  },
+  {
+   "name": "mobilni-tarify",
+   "width": 390,
+   "url": "https://www.o2.cz/osobni/volani/mobilni-tarify",
+   "status": 200,
+   "at": "2027-01-02T02:41:44.058Z",
+   "scanMs": 1217,
+   "firstResult": "ready",
+   "head": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 2. 1. 2027 03:41",
+   "prices": "Ceny a nabídky Stejná částka i v jiném zdroji: 6. Správnost cen tím není potvrzená. 7 Nalezené ceny 0 Možné rozpory 1 Bez závěru",
+   "found": [
+    [
+     "10 GB dat",
+     "349 Kč na 12 měsíců · Bez závěru"
+    ],
+    [
+     "6 GB dat",
+     "529 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "6 GB dat",
+     "629 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Neomezeně s 15 Mb/s",
+     "799 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Neomezeně s 15 Mb/s",
+     "999 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Neomezeně s MAX 5G",
+     "1 199 Kč · Stejná částka i v jiném zdroji"
+    ],
+    [
+     "Neomezeně s MAX 5G",
+     "1 399 Kč · Stejná částka i v jiném zdroji"
+    ]
+   ],
+   "amountsNotDrawn": [],
+   "titleMatches": true,
+   "returnWithoutScan": true,
+   "refreshIsNewScan": true,
+   "repeatedClicks": 0,
+   "log": [],
+   "environment": {
+    "browser": "Google Chrome 159.0.8154.112",
+    "headless": true,
+    "system": "linux x64",
+    "node": "v22.24.0"
+   }
+  },
+  {
+   "name": "internet",
+   "width": 390,
+   "url": "https://www.o2.cz/osobni/internet",
+   "status": 200,
+   "at": "2027-01-02T02:41:46.683Z",
+   "scanMs": 1213,
+   "firstResult": "ready",
+   "head": "Přehled analýzy Sken přečetl celou stránku. Správnost údajů tím není potvrzená. Rozsah kontroly Čas skenu 2. 1. 2027 03:41",
+   "prices": "Ceny a nabídky Správnost žádné z nalezených cen není ověřená. 2 Nalezené ceny 0 Možné rozpory 2 Bez závěru",
+   "found": [
+    [
+     "Rychlost až 2000 Mb/s",
+     "299 Kč sleva platí na prvních 6 měsíců · Bez závěru"
+    ],
+    [
+     "Rychlost až 2000 Mb/s",
+     "399 Kč sleva platí na prvních 6 měsíců · Bez závěru"
+    ]
+   ],
+   "amountsNotDrawn": [],
+   "titleMatches": true,
+   "returnWithoutScan": true,
+   "refreshIsNewScan": true,
+   "repeatedClicks": 0,
+   "log": [],
+   "environment": {
+    "browser": "Google Chrome 159.0.8154.112",
+    "headless": true,
+    "system": "linux x64",
+    "node": "v22.24.0"
+   }
+  }
+ ]
+}

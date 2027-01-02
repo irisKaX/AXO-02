@@ -1,0 +1,71 @@
+{
+ "browser": "Chromium 159 bez okna",
+ "rows": [
+  {
+   "page": "/osobni/oneplay",
+   "build": "before",
+   "elements": 2473,
+   "answers": 12,
+   "costMs": {
+    "median": 21.5,
+    "max": 25
+   },
+   "everyMs": 1022.8
+  },
+  {
+   "page": "/osobni/oneplay",
+   "build": "now",
+   "elements": 2473,
+   "answers": 12,
+   "costMs": {
+    "median": 21.4,
+    "max": 24.5
+   },
+   "everyMs": 1022.8
+  },
+  {
+   "page": "/osobni/oneplay/smart-tv",
+   "build": "before",
+   "elements": 2701,
+   "answers": 12,
+   "costMs": {
+    "median": 23.1,
+    "max": 34.5
+   },
+   "everyMs": 1024.2
+  },
+  {
+   "page": "/osobni/oneplay/smart-tv",
+   "build": "now",
+   "elements": 2701,
+   "answers": 12,
+   "costMs": {
+    "median": 22.8,
+    "max": 27.1
+   },
+   "everyMs": 1023.9
+  },
+  {
+   "page": "/osobni/volani/mobilni-tarify",
+   "build": "before",
+   "elements": 2130,
+   "answers": 12,
+   "costMs": {
+    "median": 18.2,
+    "max": 20.2
+   },
+   "everyMs": 1019.9
+  },
+  {
+   "page": "/osobni/volani/mobilni-tarify",
+   "build": "now",
+   "elements": 2130,
+   "answers": 12,
+   "costMs": {
+    "median": 18.7,
+    "max": 19.8
+   },
+   "everyMs": 1019.9
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "set": "kontrolni-2",
+ "frozen": "2026-12-29",
+ "rule": "Stránky pro závěrečné měření, vybrané před laděním podle URL a pouhého počtu výskytů „Kč“ v HTML. Očekávání se přepíše ze snímků obrazovky až po zmrazení oprav a před spuštěním AXO. Kdyby se podle nich pravidla měnila, přestávají být nezávislé.",
+ "urls": [
+  "https://www.o2.cz/osobni/vanoce",
+  "https://www.o2.cz/osobni/oneplay/chance-liga",
+  "https://www.o2.cz/osobni/oneplay/rodinne-sledovani",
+  "https://www.o2.cz/osobni/volani/nase-sit",
+  "https://www.o2.cz/osobni/volani/mobilni-tarify/tarif-14gb",
+  "https://www.o2.cz/osobni/volani/roaming/egypt",
+  "https://www.o2.cz/osobni/internet/prevod-internetu",
+  "https://www.o2.cz/osobni/internet/5g-na-doma",
+  "https://www.o2.cz/osobni/internet/praha",
+  "https://www.o2.cz/podnikatele-a-firmy/internet/internet-do-kancelare",
+  "https://www.o2.cz/podnikatele-a-firmy/internet/internet-v-notebooku",
+  "https://www.o2.cz/podnikatele-a-firmy/internet/pevna-ip-adresa",
+  "https://www.o2.cz/podnikatele-a-firmy/oneplay",
+  "https://www.o2.cz/podnikatele-a-firmy/volani/roaming",
+  "https://www.o2.cz/podnikatele-a-firmy/volani/prejdete-k-nam",
+  "https://www.o2.cz/podnikatele-a-firmy/cloud/office-365"
+ ]
+}

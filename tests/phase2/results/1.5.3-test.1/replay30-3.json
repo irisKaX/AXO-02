@@ -1,0 +1,338 @@
+{
+ "independent": {
+  "all": 1024,
+  "right": 1024,
+  "want": {
+   "PASS": 304,
+   "FAIL": 304,
+   "NONE": 416
+  },
+  "wrongRole": 0,
+  "missingPrice": 0,
+  "addedPrice": 0,
+  "lostComparison": 0,
+  "wrongVerdict": 0,
+  "bad": []
+ },
+ "shield-1": {
+  "all": 12,
+  "right": 12,
+  "kept741": 12,
+  "bad": []
+ },
+ "shield-2": {
+  "all": 12,
+  "right": 12,
+  "kept741": 12,
+  "bad": []
+ },
+ "shield-3": {
+  "all": 12,
+  "right": 12,
+  "kept741": 12,
+  "bad": []
+ },
+ "ordinary": {
+  "all": 12,
+  "right": 12,
+  "kept741": 12,
+  "bad": []
+ },
+ "confirm": {
+  "all": 12,
+  "right": 12,
+  "kept741": 12,
+  "bad": []
+ },
+ "proof": [
+  [
+   "parentheses",
+   "plain",
+   "structured",
+   731,
+   "PASS",
+   [
+    [
+     731,
+     "current",
+     true,
+     "match",
+     "OFFER_MATCH"
+    ]
+   ],
+   null
+  ],
+  [
+   "colon",
+   "plain",
+   "faq",
+   769,
+   "FAIL",
+   [
+    [
+     731,
+     "current",
+     true,
+     "mismatch",
+     "STATED_PRICE"
+    ]
+   ],
+   null
+  ],
+  [
+   "join-same",
+   "plain",
+   "structured",
+   731,
+   "PASS",
+   [
+    [
+     731,
+     "current",
+     true,
+     "match",
+     "OFFER_MATCH"
+    ]
+   ],
+   null
+  ],
+  [
+   "parentheses",
+   "pieces",
+   "faq",
+   769,
+   "FAIL",
+   [
+    [
+     731,
+     "current",
+     true,
+     "mismatch",
+     "STATED_PRICE"
+    ]
+   ],
+   null
+  ],
+  [
+   "colon",
+   "label",
+   "structured",
+   731,
+   "PASS",
+   [
+    [
+     731,
+     "current",
+     true,
+     "match",
+     "OFFER_MATCH"
+    ]
+   ],
+   null
+  ],
+  [
+   "parentheses",
+   "first",
+   "structured",
+   769,
+   "FAIL",
+   [
+    [
+     731,
+     "current",
+     true,
+     "mismatch",
+     "OFFER_MISMATCH"
+    ]
+   ],
+   null
+  ],
+  [
+   "colon",
+   "pieces",
+   "faq",
+   731,
+   "PASS",
+   [
+    [
+     731,
+     "current",
+     true,
+     "match",
+     "STATED_PRICE"
+    ]
+   ],
+   null
+  ],
+  [
+   "plus",
+   "first",
+   "structured",
+   731,
+   "PASS",
+   [
+    [
+     731,
+     "current",
+     true,
+     "match",
+     "OFFER_MATCH"
+    ]
+   ],
+   null
+  ],
+  [
+   "plus",
+   "label",
+   "faq",
+   769,
+   "FAIL",
+   [
+    [
+     731,
+     "current",
+     true,
+     "mismatch",
+     "STATED_PRICE"
+    ]
+   ],
+   null
+  ],
+  [
+   "vat-excluded",
+   "pieces",
+   "structured",
+   769,
+   "FAIL",
+   [
+    [
+     731,
+     "current",
+     true,
+     "mismatch",
+     "OFFER_MISMATCH"
+    ]
+   ],
+   null
+  ],
+  [
+   "vat-excluded",
+   "plain",
+   "faq",
+   731,
+   "PASS",
+   [
+    [
+     731,
+     "current",
+     true,
+     "match",
+     "STATED_PRICE"
+    ]
+   ],
+   null
+  ],
+  [
+   "join-value",
+   "label",
+   "faq",
+   769,
+   "NONE",
+   [
+    [
+     731,
+     "current",
+     true,
+     "unverified",
+     "DIFFERENT_QUALIFICATION"
+    ]
+   ],
+   [
+    "Bez závěru Odpověď uvádí cenu jen za podmínky („Cena platí jen při odběru služeb za 385 Kč a 956 Kč."
+   ]
+  ],
+  [
+   "two-joined",
+   "label",
+   "structured",
+   769,
+   "FAIL",
+   [
+    [
+     731,
+     "current",
+     true,
+     "mismatch",
+     "OFFER_MISMATCH"
+    ]
+   ],
+   null
+  ],
+  [
+   "period-in-code",
+   "pieces",
+   "structured",
+   731,
+   "PASS",
+   [
+    [
+     731,
+     "current",
+     true,
+     "match",
+     "OFFER_MATCH"
+    ]
+   ],
+   null
+  ],
+  [
+   "budget",
+   "plain",
+   "structured",
+   769,
+   "FAIL",
+   [
+    [
+     731,
+     "current",
+     true,
+     "mismatch",
+     "OFFER_MISMATCH"
+    ]
+   ],
+   null
+  ],
+  [
+   "budget-change",
+   "first",
+   "faq",
+   731,
+   "NONE",
+   [
+    [
+     731,
+     "current",
+     true,
+     "unverified",
+     "DIFFERENT_QUALIFICATION"
+    ]
+   ],
+   [
+    "Bez závěru Odpověď uvádí cenu jen za podmínky („Cena platí jen při měsíční útratě nejméně 850 Kč a nejvýše 2 200 Kč."
+   ]
+  ]
+ ],
+ "from": "AXO-1.5.3-test.1.zip",
+ "sha256": "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19",
+ "version": "1.5.3-test.1",
+ "review": "c5da6db07d6953cd4287a7ec7dbc4f0658d89db8",
+ "exits": {
+  "independent": 0,
+  "shield-1": 0,
+  "shield-2": 0,
+  "shield-3": 0,
+  "ordinary": 0,
+  "confirm": 0,
+  "proof": 0
+ }
+}

@@ -1,0 +1,1519 @@
+{
+ "interfaceVersion": "1.1",
+ "example": true,
+ "sequence": 0,
+ "requestId": 1,
+ "status": "done",
+ "display": "current",
+ "reason": null,
+ "can": {
+  "refresh": true,
+  "reopenFromIcon": false,
+  "capture": true,
+  "checkHeaders": true
+ },
+ "freshness": {
+  "state": "current",
+  "reason": null,
+  "areas": [],
+  "checkedAt": "2027-01-15T09:00:00.000Z",
+  "since": null
+ },
+ "source": {
+  "tabId": 1,
+  "url": "https://www.o2.cz/osobni/povolena",
+  "title": "Povolená ukázka",
+  "collectedAt": "2027-01-15T09:00:00.000Z"
+ },
+ "identity": {
+  "snapshotId": "ukazkovysnimekaaaaaa",
+  "documentId": "ukazkovydokumentaaaa",
+  "chromeDocumentId": "UKAZKA"
+ },
+ "versions": {
+  "collector": "1.1.9",
+  "analyzer": "1.4.8",
+  "output": "1.0",
+  "ruleset": "1.0",
+  "policy": "1.0"
+ },
+ "data": {
+  "completeness": "full",
+  "page": {
+   "url": "https://www.o2.cz/osobni/povolena",
+   "title": "Povolená ukázka",
+   "collectedAt": "2027-01-15T09:00:00.000Z",
+   "source": "live-dom",
+   "readyState": "complete",
+   "viewportCssPx": {
+    "width": 1048,
+    "height": 900,
+    "dpr": 1
+   },
+   "scrollCssPx": {
+    "x": 0,
+    "y": 0
+   },
+   "response": {
+    "status": 200,
+    "contentType": "text/html",
+    "redirectCount": 0,
+    "own": true,
+    "source": "navigation-timing"
+   }
+  },
+  "limits": {
+   "never": [
+    "ORIGINAL_HTML",
+    "CLOSED_SHADOW_ROOTS",
+    "CONTENT_NOT_LOADED_YET"
+   ],
+   "skippedFrames": 0,
+   "collectorErrors": 0,
+   "protected": {
+    "applied": false,
+    "marker": "⟦AXO-skryto⟧",
+    "omitted": 0
+   }
+  },
+  "totals": {
+   "PASS": 14,
+   "FAIL": 1,
+   "UNKNOWN": 1,
+   "NOT_APPLICABLE": 5
+  },
+  "diagnostics": [],
+  "sections": {
+   "metadata": {
+    "state": "ready",
+    "count": 2,
+    "items": [
+     {
+      "id": "meta:1",
+      "nodeId": "ukazkovydokumentaaaa-n4",
+      "path": "> html:nth-child(1) > head:nth-child(1) > title:nth-child(2)",
+      "visibility": "hidden",
+      "collapsed": null,
+      "key": "title",
+      "value": "Povolená ukázka",
+      "lengthUtf16": 15,
+      "findingIds": [
+       "r3",
+       "r4",
+       "r1",
+       "r2",
+       "r20"
+      ]
+     },
+     {
+      "id": "meta:2",
+      "nodeId": "ukazkovydokumentaaaa-n5",
+      "path": "> html:nth-child(1) > head:nth-child(1) > meta:nth-child(3)",
+      "visibility": "hidden",
+      "collapsed": null,
+      "key": "description",
+      "value": "Malá stránka pro vývoj rozhraní.",
+      "lengthUtf16": 32,
+      "findingIds": [
+       "r7",
+       "r8",
+       "r5",
+       "r6",
+       "r21"
+      ]
+     }
+    ],
+    "findingIds": [
+     "r1",
+     "r2",
+     "r3",
+     "r4",
+     "r5",
+     "r6",
+     "r7",
+     "r8",
+     "r20",
+     "r21"
+    ],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "meta": {
+       "status": "complete",
+       "observed": 2,
+       "eligible": 0,
+       "excluded": 2,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "unavailable": [
+     {
+      "key": "keywords",
+      "state": "unavailable",
+      "reason": "NOT_COLLECTED"
+     },
+     {
+      "key": "twitter",
+      "state": "unavailable",
+      "reason": "NOT_COLLECTED"
+     }
+    ],
+    "missing": [],
+    "canonical": {
+     "state": "single",
+     "count": 1,
+     "declaredId": "canonical:1",
+     "relation": "same",
+     "differs": [],
+     "problems": [
+      "RELATIVE"
+     ],
+     "reason": null,
+     "message": "Stránka uvádí jednu adresu canonical.",
+     "baseOverridden": false,
+     "items": [
+      {
+       "id": "canonical:1",
+       "rel": [
+        "canonical"
+       ],
+       "inHead": true,
+       "qualifiers": [],
+       "state": "valid",
+       "relative": true,
+       "differs": [],
+       "nodeId": "ukazkovydokumentaaaa-n7",
+       "raw": "/osobni/povolena",
+       "url": "https://www.o2.cz/osobni/povolena",
+       "masked": false
+      }
+     ]
+    },
+    "viewport": {
+     "state": "valid",
+     "count": 1,
+     "deviceWidth": true,
+     "invalid": [],
+     "reason": null,
+     "message": "Stránka má platnou značku viewport.",
+     "items": [
+      {
+       "id": "viewport:1",
+       "inHead": true,
+       "state": "valid",
+       "values": {
+        "width": "device-width",
+        "initial-scale": "1"
+       },
+       "invalid": [],
+       "nodeId": "ukazkovydokumentaaaa-n6",
+       "content": "width=device-width, initial-scale=1"
+      }
+     ]
+    },
+    "headLinks": [
+     {
+      "id": "head-link:1",
+      "rel": [
+       "alternate"
+      ],
+      "hreflang": "cs",
+      "media": null,
+      "type": null,
+      "state": "valid",
+      "relative": false,
+      "differs": [],
+      "nodeId": "ukazkovydokumentaaaa-n8",
+      "raw": "https://www.o2.cz/osobni/povolena",
+      "url": "https://www.o2.cz/osobni/povolena",
+      "masked": false
+     }
+    ]
+   },
+   "openGraph": {
+    "state": "empty",
+    "count": 0,
+    "items": [],
+    "findingIds": [],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "blocks": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "unavailable": [
+     {
+      "key": "renderedPreview",
+      "state": "unavailable",
+      "reason": "REQUIRES_EXTERNAL_SERVICE"
+     },
+     {
+      "key": "remoteImage",
+      "state": "unavailable",
+      "reason": "REQUIRES_EXTERNAL_SERVICE"
+     }
+    ],
+    "missing": [
+     "og:title",
+     "og:description",
+     "og:image",
+     "og:url",
+     "og:type"
+    ]
+   },
+   "robots": {
+    "state": "empty",
+    "count": 0,
+    "items": [],
+    "findingIds": [],
+    "coverage": null,
+    "directive": {
+     "state": "ready",
+     "reason": "NO_TAG",
+     "index": true,
+     "follow": true
+    },
+    "indexed": {
+     "state": "unavailable",
+     "reason": "REQUIRES_SEARCH_ENGINE",
+     "value": null
+    },
+    "effective": [
+     {
+      "agent": "robots",
+      "declared": [],
+      "index": true,
+      "follow": true,
+      "byDefault": true,
+      "indexDecidedBy": [],
+      "followDecidedBy": [],
+      "unclear": [],
+      "conflict": false,
+      "expired": false
+     },
+     {
+      "agent": "googlebot",
+      "declared": [],
+      "index": true,
+      "follow": true,
+      "byDefault": true,
+      "indexDecidedBy": [],
+      "followDecidedBy": [],
+      "unclear": [],
+      "conflict": false,
+      "expired": false
+     }
+    ],
+    "headers": {
+     "state": "not-observed",
+     "reason": "NOT_OBSERVED",
+     "message": "Hlavičky původní odpovědi rozšíření nevidí. Ověřit je jde samostatným dotazem.",
+     "checkedAt": null,
+     "status": null,
+     "redirected": null,
+     "url": null,
+     "robots": [],
+     "canonical": []
+    },
+    "signal": {
+     "color": "orange",
+     "code": "HEADERS_NOT_CHECKED",
+     "message": "V HTML zákaz indexace není. Hlavičky odpovědi nejsou ověřené, mohou indexaci zakázat.",
+     "agent": "googlebot",
+     "decidedBy": [],
+     "scope": [
+      {
+       "source": "live-document",
+       "state": "checked"
+      },
+      {
+       "source": "response-headers",
+       "state": "not-checked"
+      },
+      {
+       "source": "original-html",
+       "state": "not-checked"
+      },
+      {
+       "source": "robots-txt",
+       "state": "not-checked"
+      }
+     ]
+    }
+   },
+   "headings": {
+    "state": "ready",
+    "count": 1,
+    "items": [
+     {
+      "id": "headings:1",
+      "nodeId": "ukazkovydokumentaaaa-n11",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > h1:nth-child(1)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "level": 1,
+      "text": "Povolená ukázka",
+      "findingIds": [
+       "r10",
+       "r11",
+       "r9"
+      ]
+     }
+    ],
+    "findingIds": [
+     "r9",
+     "r10",
+     "r11"
+    ],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "headings": {
+       "status": "complete",
+       "observed": 1,
+       "eligible": 1,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "missingH1": false
+   },
+   "links": {
+    "state": "empty",
+    "count": 0,
+    "items": [],
+    "findingIds": [],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "links": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "uniqueAddresses": 0
+   },
+   "actions": {
+    "state": "empty",
+    "count": 0,
+    "items": [],
+    "findingIds": [],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "links": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      },
+      "additionalTexts": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "limits": [
+     "BUTTONS_WITH_TEXT_ONLY"
+    ]
+   },
+   "images": {
+    "state": "ready",
+    "count": 3,
+    "items": [
+     {
+      "id": "images:1",
+      "nodeId": "ukazkovydokumentaaaa-n12",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(2)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "kind": "currentSrc",
+      "url": "https://www.o2.cz/ukazka/signal.png",
+      "declared": "/ukazka/signal.png",
+      "selected": true,
+      "descriptor": null,
+      "media": null,
+      "alt": {
+       "state": "present",
+       "value": "Signál"
+      },
+      "format": {
+       "value": "png",
+       "basis": "url"
+      },
+      "availability": "loaded",
+      "loading": null,
+      "naturalSizePx": {
+       "width": 1,
+       "height": 1
+      },
+      "renderedSizeCssPx": {
+       "width": 96,
+       "height": 48
+      },
+      "findingIds": [
+       "r12",
+       "r13"
+      ],
+      "file": {
+       "state": "measured",
+       "reason": null,
+       "message": null,
+       "bytes": 68,
+       "fileId": "file:1"
+      }
+     },
+     {
+      "id": "images:2",
+      "nodeId": "ukazkovydokumentaaaa-n13",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(3)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "kind": "currentSrc",
+      "url": "https://www.o2.cz/ukazka/signal.png",
+      "declared": "/ukazka/signal.png",
+      "selected": true,
+      "descriptor": null,
+      "media": null,
+      "alt": {
+       "state": "present",
+       "value": "Signál malý"
+      },
+      "format": {
+       "value": "png",
+       "basis": "url"
+      },
+      "availability": "loaded",
+      "loading": null,
+      "naturalSizePx": {
+       "width": 1,
+       "height": 1
+      },
+      "renderedSizeCssPx": {
+       "width": 48,
+       "height": 24
+      },
+      "findingIds": [
+       "r14",
+       "r15"
+      ],
+      "file": {
+       "state": "measured",
+       "reason": null,
+       "message": null,
+       "bytes": 68,
+       "fileId": "file:1"
+      }
+     },
+     {
+      "id": "images:3",
+      "nodeId": "ukazkovydokumentaaaa-n14",
+      "path": "> html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(4)",
+      "visibility": "in-viewport",
+      "collapsed": null,
+      "kind": "currentSrc",
+      "url": "https://www.o2.cz/ukazka/chybi.png",
+      "declared": "/ukazka/chybi.png",
+      "selected": true,
+      "descriptor": null,
+      "media": null,
+      "alt": {
+       "state": "present",
+       "value": "Chybí"
+      },
+      "format": {
+       "value": "png",
+       "basis": "url"
+      },
+      "availability": "failed",
+      "loading": null,
+      "naturalSizePx": null,
+      "renderedSizeCssPx": {
+       "width": 55,
+       "height": 18
+      },
+      "findingIds": [
+       "r16",
+       "r17"
+      ],
+      "file": {
+       "state": "unavailable",
+       "reason": "LOAD_FAILED",
+       "message": "Obrázek se nepodařilo načíst.",
+       "bytes": null,
+       "fileId": null
+      }
+     }
+    ],
+    "findingIds": [
+     "r12",
+     "r13",
+     "r14",
+     "r15",
+     "r16",
+     "r17"
+    ],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "images": {
+       "status": "complete",
+       "observed": 3,
+       "eligible": 3,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "elements": 3,
+    "files": [
+     {
+      "id": "file:1",
+      "bytes": 68,
+      "method": "resource-timing",
+      "encodedBytes": 68,
+      "transferredBytes": 0,
+      "type": "image/png",
+      "loadedAt": "2027-01-15T09:00:00.000Z",
+      "measuredAt": "2027-01-15T09:00:00.000Z",
+      "usedBy": [
+       "images:1",
+       "images:2"
+      ]
+     }
+    ],
+    "fileSummary": {
+     "state": "ready",
+     "measured": 2,
+     "unavailable": 1,
+     "notApplicable": 0,
+     "shown": 3,
+     "shownMeasured": 2,
+     "files": 1,
+     "totalBytes": 68,
+     "reasons": {
+      "LOAD_FAILED": 1
+     }
+    }
+   },
+   "structuredData": {
+    "state": "empty",
+    "count": 0,
+    "items": [],
+    "findingIds": [
+     "r18",
+     "r19"
+    ],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "blocks": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "entities": [],
+    "relations": []
+   },
+   "prices": {
+    "state": "empty",
+    "count": 0,
+    "items": [],
+    "findingIds": [],
+    "coverage": {
+     "status": "complete",
+     "groups": {
+      "priceSources": {
+       "status": "complete",
+       "observed": 0,
+       "eligible": 0,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      },
+      "visible": {
+       "status": "complete",
+       "observed": 1,
+       "eligible": 1,
+       "excluded": 0,
+       "unknown": 0,
+       "skipped": 0
+      }
+     },
+     "reasons": []
+    },
+    "declared": [],
+    "withoutAmount": [],
+    "summary": {
+     "version": "1.0",
+     "visible": 0,
+     "current": 0,
+     "read": 0,
+     "compared": 0,
+     "confirmed": 0,
+     "contradicted": 0,
+     "contradictions": [],
+     "bySource": {
+      "structured": 0,
+      "faq": 0
+     }
+    }
+   }
+  },
+  "findings": {
+   "r1": {
+    "id": "r1",
+    "ruleId": "META.PRESENT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "html",
+    "reasonCode": "HAS_META",
+    "explanation": "Hlavička dokumentu obsahuje title.",
+    "property": "title",
+    "expected": {
+     "min": 1
+    },
+    "actual": {
+     "state": "present",
+     "count": 1
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e1"
+    ]
+   },
+   "r2": {
+    "id": "r2",
+    "ruleId": "META.UNIQUE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "html",
+    "reasonCode": "UNIQUE_META",
+    "explanation": "Prvek title se v hlavičce vyskytuje jednou.",
+    "property": "title",
+    "expected": {
+     "max": 1
+    },
+    "actual": {
+     "state": "present",
+     "count": 1
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e1"
+    ]
+   },
+   "r3": {
+    "id": "r3",
+    "ruleId": "META.TEXT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "html",
+    "reasonCode": "HAS_TEXT",
+    "explanation": "Prvek obsahuje neprázdný text.",
+    "property": "title",
+    "expected": {
+     "state": "present",
+     "nonEmpty": true
+    },
+    "actual": {
+     "state": "present",
+     "original": "Povolená ukázka",
+     "normalized": "Povolená ukázka"
+    },
+    "context": {},
+    "subjectId": "ukazkovydokumentaaaa-n4",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e1"
+    ]
+   },
+   "r4": {
+    "id": "r4",
+    "ruleId": "META.LENGTH",
+    "status": "UNKNOWN",
+    "severity": "info",
+    "basis": "recommendation",
+    "reasonCode": "WIDTH_UNKNOWN",
+    "explanation": "Pro titulek chybí jednoznačné měření šířky v daném profilu.",
+    "property": "title",
+    "expected": {
+     "max": 600,
+     "unit": "CSS px"
+    },
+    "actual": {
+     "state": "present",
+     "original": "Povolená ukázka",
+     "unit": "UTF-16",
+     "length": 15
+    },
+    "context": {
+     "profile": "AXO-editorial-1"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n4",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e1"
+    ]
+   },
+   "r5": {
+    "id": "r5",
+    "ruleId": "META.PRESENT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_META",
+    "explanation": "Hlavička dokumentu obsahuje description.",
+    "property": "description",
+    "expected": {
+     "min": 1
+    },
+    "actual": {
+     "state": "present",
+     "count": 1
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e2"
+    ]
+   },
+   "r6": {
+    "id": "r6",
+    "ruleId": "META.UNIQUE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "html",
+    "reasonCode": "UNIQUE_META",
+    "explanation": "Prvek description se v hlavičce vyskytuje jednou.",
+    "property": "description",
+    "expected": {
+     "max": 1
+    },
+    "actual": {
+     "state": "present",
+     "count": 1
+    },
+    "context": {
+     "complete": true
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e2"
+    ]
+   },
+   "r7": {
+    "id": "r7",
+    "ruleId": "META.TEXT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_TEXT",
+    "explanation": "Prvek obsahuje neprázdný text.",
+    "property": "description",
+    "expected": {
+     "state": "present",
+     "nonEmpty": true
+    },
+    "actual": {
+     "state": "present",
+     "original": "Malá stránka pro vývoj rozhraní.",
+     "normalized": "Malá stránka pro vývoj rozhraní."
+    },
+    "context": {},
+    "subjectId": "ukazkovydokumentaaaa-n5",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e2"
+    ]
+   },
+   "r8": {
+    "id": "r8",
+    "ruleId": "META.LENGTH",
+    "status": "FAIL",
+    "severity": "info",
+    "basis": "recommendation",
+    "reasonCode": "SHORT_DESCRIPTION",
+    "explanation": "Délka popisu v jednotkách UTF-16 je 32. Doporučené rozmezí je 121–156. Zvažte doplnění popisu.",
+    "property": "description",
+    "expected": {
+     "min": 121,
+     "max": 156,
+     "unit": "UTF-16"
+    },
+    "actual": {
+     "state": "present",
+     "original": "Malá stránka pro vývoj rozhraní.",
+     "unit": "UTF-16",
+     "length": 32
+    },
+    "context": {
+     "profile": "AXO-editorial-1"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n5",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e2"
+    ]
+   },
+   "r9": {
+    "id": "r9",
+    "ruleId": "H1.PRESENT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_H1",
+    "explanation": "Ve snímku je nadpis H1.",
+    "property": "h1",
+    "expected": {
+     "min": 1
+    },
+    "actual": {
+     "state": "present",
+     "count": 1
+    },
+    "context": {
+     "complete": true,
+     "states": [
+      "in-viewport"
+     ]
+    },
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e3"
+    ]
+   },
+   "r10": {
+    "id": "r10",
+    "ruleId": "H1.TEXT",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_TEXT",
+    "explanation": "Prvek obsahuje neprázdný text.",
+    "property": "text",
+    "expected": {
+     "state": "present",
+     "nonEmpty": true
+    },
+    "actual": {
+     "state": "present",
+     "original": "Povolená ukázka",
+     "normalized": "Povolená ukázka"
+    },
+    "context": {
+     "level": 1,
+     "state": "in-viewport",
+     "accessibleName": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n11",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e4"
+    ]
+   },
+   "r11": {
+    "id": "r11",
+    "ruleId": "HEADING.ORDER",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "recommendation",
+    "reasonCode": "FIRST_HEADING",
+    "explanation": "První nadpis v tomto stromu nemá předchůdce.",
+    "property": "level",
+    "expected": null,
+    "actual": 1,
+    "context": {
+     "tree": "document",
+     "previous": null,
+     "states": [
+      "in-viewport"
+     ]
+    },
+    "subjectId": "ukazkovydokumentaaaa-n11",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "headings"
+    ],
+    "evidenceIds": [
+     "e3"
+    ]
+   },
+   "r12": {
+    "id": "r12",
+    "ruleId": "IMG.ALT_ATTRIBUTE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_ALT",
+    "explanation": "Prvek IMG má atribut alt.",
+    "property": "alt",
+    "expected": {
+     "state": "present"
+    },
+    "actual": {
+     "state": "present",
+     "original": "Signál",
+     "normalized": "Signál"
+    },
+    "context": {
+     "role": null,
+     "interactive": null,
+     "purpose": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n12",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "images"
+    ],
+    "evidenceIds": [
+     "e5"
+    ]
+   },
+   "r13": {
+    "id": "r13",
+    "ruleId": "IMG.ALT_USE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_ALT_TEXT",
+    "explanation": "Atribut alt obsahuje text. Jeho výstižnost vyžaduje ruční kontrolu.",
+    "property": "alt",
+    "expected": {
+     "nonEmptyUnlessDecorative": true
+    },
+    "actual": {
+     "state": "present",
+     "original": "Signál",
+     "normalized": "Signál"
+    },
+    "context": {
+     "role": null,
+     "interactive": null,
+     "purpose": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n12",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "images"
+    ],
+    "evidenceIds": [
+     "e5"
+    ]
+   },
+   "r14": {
+    "id": "r14",
+    "ruleId": "IMG.ALT_ATTRIBUTE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_ALT",
+    "explanation": "Prvek IMG má atribut alt.",
+    "property": "alt",
+    "expected": {
+     "state": "present"
+    },
+    "actual": {
+     "state": "present",
+     "original": "Signál malý",
+     "normalized": "Signál malý"
+    },
+    "context": {
+     "role": null,
+     "interactive": null,
+     "purpose": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n13",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "images"
+    ],
+    "evidenceIds": [
+     "e6"
+    ]
+   },
+   "r15": {
+    "id": "r15",
+    "ruleId": "IMG.ALT_USE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_ALT_TEXT",
+    "explanation": "Atribut alt obsahuje text. Jeho výstižnost vyžaduje ruční kontrolu.",
+    "property": "alt",
+    "expected": {
+     "nonEmptyUnlessDecorative": true
+    },
+    "actual": {
+     "state": "present",
+     "original": "Signál malý",
+     "normalized": "Signál malý"
+    },
+    "context": {
+     "role": null,
+     "interactive": null,
+     "purpose": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n13",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "images"
+    ],
+    "evidenceIds": [
+     "e6"
+    ]
+   },
+   "r16": {
+    "id": "r16",
+    "ruleId": "IMG.ALT_ATTRIBUTE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_ALT",
+    "explanation": "Prvek IMG má atribut alt.",
+    "property": "alt",
+    "expected": {
+     "state": "present"
+    },
+    "actual": {
+     "state": "present",
+     "original": "Chybí",
+     "normalized": "Chybí"
+    },
+    "context": {
+     "role": null,
+     "interactive": null,
+     "purpose": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n14",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "images"
+    ],
+    "evidenceIds": [
+     "e7"
+    ]
+   },
+   "r17": {
+    "id": "r17",
+    "ruleId": "IMG.ALT_USE",
+    "status": "PASS",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "HAS_ALT_TEXT",
+    "explanation": "Atribut alt obsahuje text. Jeho výstižnost vyžaduje ruční kontrolu.",
+    "property": "alt",
+    "expected": {
+     "nonEmptyUnlessDecorative": true
+    },
+    "actual": {
+     "state": "present",
+     "original": "Chybí",
+     "normalized": "Chybí"
+    },
+    "context": {
+     "role": null,
+     "interactive": null,
+     "purpose": "unknown"
+    },
+    "subjectId": "ukazkovydokumentaaaa-n14",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "images"
+    ],
+    "evidenceIds": [
+     "e7"
+    ]
+   },
+   "r18": {
+    "id": "r18",
+    "ruleId": "SD.READABLE",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "NO_DECLARATION",
+    "explanation": "V kontrolovaném rozsahu není taková deklarace.",
+    "property": null,
+    "expected": null,
+    "actual": null,
+    "context": {},
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e8"
+    ]
+   },
+   "r19": {
+    "id": "r19",
+    "ruleId": "SD.RELATION",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "axo",
+    "reasonCode": "NO_DECLARATION",
+    "explanation": "V kontrolovaném rozsahu není taková deklarace.",
+    "property": null,
+    "expected": null,
+    "actual": null,
+    "context": {},
+    "subjectId": null,
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "structuredData"
+    ],
+    "evidenceIds": [
+     "e8"
+    ]
+   },
+   "r20": {
+    "id": "r20",
+    "ruleId": "META.MATCH",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "NO_SUPPORTED_CLAIM",
+    "explanation": "Text neobsahuje rozpoznané tvrzení pro porovnání.",
+    "property": "title",
+    "expected": null,
+    "actual": null,
+    "context": {
+     "metadataKey": "title"
+    },
+    "subjectId": "meta:1",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e1"
+    ]
+   },
+   "r21": {
+    "id": "r21",
+    "ruleId": "META.MATCH",
+    "status": "NOT_APPLICABLE",
+    "severity": "info",
+    "basis": "consistency",
+    "reasonCode": "NO_SUPPORTED_CLAIM",
+    "explanation": "Text neobsahuje rozpoznané tvrzení pro porovnání.",
+    "property": "description",
+    "expected": null,
+    "actual": null,
+    "context": {
+     "metadataKey": "description"
+    },
+    "subjectId": "meta:2",
+    "productId": null,
+    "offerId": null,
+    "sections": [
+     "metadata"
+    ],
+    "evidenceIds": [
+     "e2"
+    ]
+   }
+  },
+  "evidence": {
+   "e1": {
+    "id": "e1",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "meta",
+    "sourceKind": "metadata",
+    "occurrenceId": "meta:1",
+    "nodeId": "ukazkovydokumentaaaa-n4",
+    "path": " > html:nth-child(1) > head:nth-child(1) > title:nth-child(2)",
+    "visibility": "hidden",
+    "field": "value",
+    "excerpt": "Povolená ukázka",
+    "redacted": false
+   },
+   "e2": {
+    "id": "e2",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "meta",
+    "sourceKind": "metadata",
+    "occurrenceId": "meta:2",
+    "nodeId": "ukazkovydokumentaaaa-n5",
+    "path": " > html:nth-child(1) > head:nth-child(1) > meta:nth-child(3)",
+    "visibility": "hidden",
+    "field": "value",
+    "excerpt": "Malá stránka pro vývoj rozhraní.",
+    "redacted": false
+   },
+   "e3": {
+    "id": "e3",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "headings",
+    "sourceKind": "html",
+    "occurrenceId": "headings:1",
+    "nodeId": "ukazkovydokumentaaaa-n11",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > h1:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "level",
+    "redacted": false
+   },
+   "e4": {
+    "id": "e4",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "headings",
+    "sourceKind": "html",
+    "occurrenceId": "headings:1",
+    "nodeId": "ukazkovydokumentaaaa-n11",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > h1:nth-child(1)",
+    "visibility": "in-viewport",
+    "field": "text",
+    "excerpt": "Povolená ukázka",
+    "redacted": false
+   },
+   "e5": {
+    "id": "e5",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "images",
+    "sourceKind": "html",
+    "occurrenceId": "images:1",
+    "nodeId": "ukazkovydokumentaaaa-n12",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(2)",
+    "visibility": "in-viewport",
+    "field": "alt",
+    "excerpt": "Signál",
+    "redacted": false
+   },
+   "e6": {
+    "id": "e6",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "images",
+    "sourceKind": "html",
+    "occurrenceId": "images:2",
+    "nodeId": "ukazkovydokumentaaaa-n13",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(3)",
+    "visibility": "in-viewport",
+    "field": "alt",
+    "excerpt": "Signál malý",
+    "redacted": false
+   },
+   "e7": {
+    "id": "e7",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "images",
+    "sourceKind": "html",
+    "occurrenceId": "images:3",
+    "nodeId": "ukazkovydokumentaaaa-n14",
+    "path": " > html:nth-child(1) > body:nth-child(2) > main:nth-child(1) > img:nth-child(4)",
+    "visibility": "in-viewport",
+    "field": "alt",
+    "excerpt": "Chybí",
+    "redacted": false
+   },
+   "e8": {
+    "id": "e8",
+    "snapshotId": "ukazkovysnimekaaaaaa",
+    "collection": "blocks",
+    "sourceKind": "structured",
+    "observed": 0,
+    "field": "blocks",
+    "redacted": false
+   }
+  }
+ },
+ "previews": {
+  "available": true,
+  "state": "error",
+  "reason": null,
+  "runId": 1,
+  "snapshotId": "ukazkovysnimekaaaaaa",
+  "profiles": {
+   "desktop": {
+    "profile": "desktop",
+    "viewport": {
+     "width": 1440,
+     "height": 810
+    },
+    "state": "error",
+    "step": null,
+    "progress": null,
+    "reason": {
+     "code": "TIMEOUT",
+     "message": "Snímek se nepodařilo pořídit včas."
+    },
+    "run": null,
+    "image": null,
+    "limits": []
+   },
+   "tablet": {
+    "profile": "tablet",
+    "viewport": {
+     "width": 768,
+     "height": 1024
+    },
+    "state": "cancelled",
+    "step": null,
+    "progress": null,
+    "reason": {
+     "code": "CANCELLED",
+     "message": "Snímání bylo zrušené."
+    },
+    "run": null,
+    "image": null,
+    "limits": []
+   },
+   "mobile": {
+    "profile": "mobile",
+    "viewport": {
+     "width": 390,
+     "height": 844
+    },
+    "state": "partial",
+    "step": null,
+    "progress": null,
+    "reason": null,
+    "run": {
+     "requestedUrl": "https://www.o2.cz/osobni/povolena",
+     "finalUrl": "https://www.o2.cz/osobni/povolena",
+     "redirected": false,
+     "redirects": 0,
+     "status": 200,
+     "startedAt": "2027-01-15T09:00:00.000Z",
+     "capturedAt": "2027-01-15T09:05:00.000Z",
+     "durationMs": 4200,
+     "load": "new-load",
+     "session": "anonymous",
+     "mode": {
+      "mobile": true,
+      "touch": true,
+      "userAgent": "desktop"
+     },
+     "measured": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "layoutWidth": 390,
+      "dpr": 1,
+      "pageWidth": 390,
+      "pageHeight": 42000,
+      "coarsePointer": true
+     }
+    },
+    "image": {
+     "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYYAAAu4CAIAAABq4oghAAAmNklEQVR4nO3UMREAIBDAsJeDCHSilw0LdMhdBHTqnL0AIuZ7AcBjSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASGWBIRYEhBiSUCIJQEhlgSEWBIQYklAiCUBIZYEhFgSEGJJQIglASEXjjU3sX5XNnUAAAAASUVORK5CYII=",
+     "type": "image/png",
+     "bytes": 9839,
+     "width": 390,
+     "height": 3000,
+     "complete": false,
+     "pageHeightCssPx": 42000,
+     "capturedHeightCssPx": 3000,
+     "thumbnail": {
+      "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAAIHCAIAAAAuP0ZNAAAFc0lEQVR4nO3SUQkAIBTAwBfHEOY0ryUEYRxcgH1szl6QMd8L4CFDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQpFxy+RHYWmt59AAAAAElFTkSuQmCC",
+      "width": 240,
+      "height": 519
+     }
+    },
+    "limits": [
+     {
+      "code": "HEIGHT_LIMIT",
+      "message": "Stránka je delší než limit, snímek ukazuje jen její začátek."
+     }
+    ]
+   }
+  }
+ }
+}

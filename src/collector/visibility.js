@@ -1,4 +1,24 @@
 import { attr, hasAttr, matches, parent, read } from "./dom.js";
+import { alphaOf, occlusion } from "./occlusion.js";
+
+// Letters without a colour of their own can still be painted: by an outline, by
+// a shadow, or by the background of the text or of an ancestor cut to its shape
+// (O2 writes its highlighted prices as a gradient this way).
+function otherInk(el, css) {
+  if (parseFloat(css.webkitTextStrokeWidth) > 0 && alphaOf(css.webkitTextStrokeColor) >= 0.05)
+    return true;
+  if (css.textShadow && css.textShadow !== "none") return true;
+  for (let n = el; n; n = parent(n)) {
+    if (read(n, "nodeType") !== 1) continue;
+    const s = n === el ? css : getComputedStyle(n);
+    if (
+      /\btext\b/.test(s.webkitBackgroundClip || s.backgroundClip) &&
+      (s.backgroundImage !== "none" || alphaOf(s.backgroundColor) >= 0.05)
+    )
+      return true;
+  }
+  return false;
+}
 
 // CSS 2 §11.1.1: overflow does not clip a descendant whose containing
 // block is the viewport or a more distant ancestor. A transformed ancestor
@@ -48,7 +68,20 @@ export function visibility(index) {
       boxes.set(el, Element.prototype.getBoundingClientRect.call(el));
     return boxes.get(el);
   };
+  const covered = occlusion(index, style, rect);
   const clips = (v) => ["hidden", "clip", "auto", "scroll"].includes(v);
+  function wordsInside(el, left, top, right, bottom) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const r = range.getBoundingClientRect();
+    return (
+      r.width > 0 &&
+      r.left >= left - 1 &&
+      r.right <= right + 1 &&
+      r.top >= top - 1 &&
+      r.bottom <= bottom + 1
+    );
+  }
   function inspect(el) {
     if (states.has(el)) return states.get(el);
     const b = rect(el);
@@ -63,6 +96,7 @@ export function visibility(index) {
       ariaHidden = false,
       inert = false,
       complexClip = false,
+      alpha = 1,
       zeroClip = false;
     const css = style(el);
     if (["hidden", "collapse"].includes(css.visibility))
@@ -84,6 +118,7 @@ export function visibility(index) {
         (clips(s.overflowY) || clips(s.overflowX)) &&
         Element.prototype.getClientRects.call(n).length > 0;
       if (box) {
+        alpha *= Number(s.opacity);
         if (s.opacity === "0") reasons.push("opacity:0");
         if (s.contentVisibility === "hidden" && n !== el)
           reasons.push("content-visibility:hidden");
@@ -148,6 +183,11 @@ export function visibility(index) {
       if (right - left < oldWidth || bottom - top < oldHeight)
         clippers.push(nodeId);
     }
+    if (alpha < 0.05 && !reasons.includes("opacity:0")) reasons.push("opacity");
+    // Text painted with no ink: a transparent colour or no size.
+    if (alphaOf(css.webkitTextFillColor || css.color) < 0.05 && !otherInk(el, css))
+      reasons.push("transparent-text");
+    if (parseFloat(css.fontSize) < 1) reasons.push("font-size:0");
     const check = rendered(el);
     const hasBox = b.width > 0 && b.height > 0;
     const viewport = hasBox
@@ -180,7 +220,7 @@ export function visibility(index) {
           ? false
           : null;
     const hidden = reasons.length > 0;
-    // Only classify geometry. No claim about occlusion by other layers.
+    // Only classify geometry. What is painted over the text is a separate axis.
     const state = collapsed
       ? "collapsed"
       : hidden
@@ -209,7 +249,11 @@ export function visibility(index) {
       viewport,
       ariaHidden,
       inert,
-      occlusion: "unknown",
+      occlusion: hidden || clip === "full" ? "unknown" : covered(el),
+      // The padding of a cell can be cut while its words are whole.
+      ...(clip === "partial" && read(el, "textContent").length < 60
+        ? { textClip: wordsInside(el, left, top, right, bottom) ? "none" : "partial" }
+        : {}),
       rect: [b.x, b.y, b.width, b.height].map(Math.round),
     };
     states.set(el, result);

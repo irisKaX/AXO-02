@@ -1,0 +1,32 @@
+{
+  "page": "reklamace",
+  "url": "https://www.o2.cz/podpora/vyuctovani/reklamace",
+  "kind": "stránka podpory bez nabídek",
+  "holdout": false,
+  "observed": {
+    "date": "2026-12-29",
+    "time": "10:25–10:27",
+    "timezone": "Europe/Prague",
+    "viewports": [
+      "desktop 1048/2",
+      "mobile 390/1"
+    ],
+    "states": [
+      "initial",
+      "settled",
+      "faq-open"
+    ],
+    "method": "Přepsáno ručně z vykresleného textu karet a z JSON-LD čisté nepřihlášené stránky. Verdikty AXO nebyly použity.",
+    "limits": [
+      "Načteny jen zdroje z www.o2.cz. Ostatní domény, měření a chat byly blokované."
+    ]
+  },
+  "products": [],
+  "claims": [
+    {"id": "reklamace.deklarace", "kind": "declaration", "html": null, "sd": null, "expected": "not-applicable", "difficulty": "direct", "reason": "Stránka podpory bez nabídky."},
+    {"id": "reklamace.meta.title", "kind": "text", "meta": "title", "sd": {"field": "title", "text": "O2 | Podpora | Reklamace služby, částky nebo položky"}, "expected": "match", "difficulty": "direct", "reason": "Přesný text title v hlavičce."},
+    {"id": "reklamace.meta.description", "kind": "text", "meta": "description", "sd": {"field": "description", "text": "Ve vašem vyúčtování nebo u poskytované služby není něco v pořádku? Co dělat a jak podat reklamaci?"}, "expected": "match", "difficulty": "direct", "reason": "Přesný text description v hlavičce."},
+    {"id": "reklamace.h1", "kind": "h1", "html": {"text": "Reklamace vyúčtování od O₂", "value": "1"}, "expected": "match", "difficulty": "direct", "reason": "Viditelný hlavní nadpis. AXO má vydat stejný text a stejný počet."},
+    {"id": "reklamace.alt.eva", "kind": "alt", "html": {"text": "virtuální asistentka Eva"}, "expected": "match", "difficulty": "direct", "reason": "Obrázek má výstižný neprázdný alt."}
+  ]
+}

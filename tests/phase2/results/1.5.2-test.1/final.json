@@ -1,0 +1,126 @@
+{
+ "commit": "e6fb81921a9bfe120aad1fa3f4f897c5fae19d81",
+ "clean": true,
+ "sha256": {
+  "zip": "509800e9100d736d73e809b99c4745945041cbaf1eeabd05f885c3eb9be3d874",
+  "collect": "b0d41238c4f8b29dd99444bbd7e268e7130914a2ce3980684d4af4fdd6f6731e",
+  "src": "8d7caca2d030dca3e49c7fe00abaa13d290af1d1",
+  "tests": "31848babad683d77e0c79f309e0ddf3cdb4b36bf"
+ },
+ "zip": "AXO-1.1.8.zip",
+ "node": "v22.24.0",
+ "at": "2027-01-01T20:22:40.654Z",
+ "code": 1,
+ "results": [
+  {
+   "name": "build",
+   "command": "npm run build",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "name": "package",
+   "command": "python -B tests/package.py",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "name": "same-zip",
+   "command": "sestavený ZIP a collect.js mají stejný SHA-256 jako v commitu",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "name": "zip-equals-sources",
+   "command": "python -B tests/check.py --zip",
+   "exit": 0,
+   "seconds": 62
+  },
+  {
+   "name": "analyzer",
+   "command": "npm run check:analyzer",
+   "exit": 1,
+   "seconds": 702
+  },
+  {
+   "name": "python-security",
+   "command": "python -B tests/security.py",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "name": "python-dom",
+   "command": "python -B tests/dom.py",
+   "exit": 0,
+   "seconds": 4
+  },
+  {
+   "name": "python-context",
+   "command": "python -B tests/context.py",
+   "exit": 0,
+   "seconds": 20
+  },
+  {
+   "name": "python-collector",
+   "command": "python -B tests/collector.py",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "name": "python-prices",
+   "command": "python -B tests/prices.py",
+   "exit": 0,
+   "seconds": 6
+  },
+  {
+   "name": "python-images",
+   "command": "python -B tests/images.py",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "name": "python-live_guard",
+   "command": "python -B tests/live_guard.py",
+   "exit": 0,
+   "seconds": 6
+  },
+  {
+   "name": "python-run",
+   "command": "python -B tests/run.py",
+   "exit": 0,
+   "seconds": 3
+  },
+  {
+   "name": "python-compare",
+   "command": "python -B tests/compare.py",
+   "exit": 0,
+   "seconds": 98
+  },
+  {
+   "name": "performance",
+   "command": "node tests/reference/performance.mjs",
+   "exit": 0,
+   "seconds": 37
+  },
+  {
+   "name": "native",
+   "command": "node tests/native/run.mjs --zip AXO-1.1.8.zip --out <výstup>/native.json",
+   "exit": 0,
+   "seconds": 6
+  },
+  {
+   "name": "reference-offline",
+   "command": "node tests/reference/run.mjs offline --base git:c1fea316 --candidate . --out <výstup>/reference",
+   "exit": 0,
+   "seconds": 17
+  }
+ ],
+ "note": "První krok analyzer skončil po 1 013 úspěšných testech na tests/issue15/replay.mjs: srovnávací Analyzer z přejímky #15 neznal číslo Collectoru 1.1.8. Po úpravě skriptu (jen číslo pro starý Analyzer) 1 366 z 1 366 bez zhoršení. Navazující tests/issue17 prošly samostatně nad stejnými zdroji, 438 z 438.",
+ "afterRepair": {
+  "issue15 replay": "1366/1366",
+  "issue17": "438/438",
+  "phase2 (thresholds, review30, review30b)": "110/110",
+  "původních 150 zkoušek z 0829c9d": "150/150",
+  "vlastní obměny podmínek (jednorázový skript, 1 720 řádků)": "první běh 86 bez očekávaného závěru, 0 falešných; nad konečným kódem 1 718 podle očekávání, 2 bez závěru, 0 falešných"
+ }
+}

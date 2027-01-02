@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AXO</title>
+    <link rel="stylesheet" href="shell.css" />
+    <link rel="stylesheet" href="inspector.css" />
+  </head>
+  <body>
+    <div class="shell" id="shell">
+      <div class="board" id="board" data-view="home">
+        <!-- First in the document: the keyboard reaches Skenovat at once. The grid keeps its place on the right. -->
+        <aside id="modules">
+          <article class="panel module" id="scan-card">
+            <div><h2>Sken</h2><p id="scan-text" role="status"></p></div>
+            <div class="art"><img alt="" src="img/scan.webp" /></div>
+            <button type="button" class="primary" id="scan-action"></button>
+          </article>
+          <article class="panel module">
+            <div><h2>Kancelář</h2><p>Prostor pro poznámky, tabulky a plánování projektů.</p></div>
+            <div class="art"><img alt="" src="img/workspace.webp" /></div>
+            <button type="button" class="primary" data-off="Kancelář">Otevřít</button>
+          </article>
+        </aside>
+
+        <nav class="panel side-menu" aria-label="Hlavní navigace">
+          <button type="button" class="logo-mark" data-view-to="home" aria-label="AXO – domů"><img alt="" src="img/logo.png" /></button>
+          <hr />
+          <button type="button" class="nav-item" data-view-to="home" aria-current="page" aria-label="Plocha"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#layout-grid"/></svg><b>Plocha</b></span></button>
+          <button type="button" class="nav-item" data-view-to="inspector" aria-label="Sken"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#scan-line"/></svg><b>Sken</b></span></button>
+          <button type="button" class="nav-item" data-off="Průzkumník" aria-label="Průzkumník"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#compass"/></svg><b>Průzkumník</b></span></button>
+          <button type="button" class="nav-item" data-off="Kancelář" aria-label="Kancelář"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#folder-open"/></svg><b>Kancelář</b></span></button>
+          <span class="space"></span>
+          <button type="button" class="nav-item" id="help-open" aria-label="Nápověda"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#circle-question-mark"/></svg><b>Nápověda</b></span></button>
+          <hr />
+          <button type="button" class="theme" id="theme" aria-label="Tmavý režim" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#sun"/></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#moon"/></svg></button>
+        </nav>
+
+        <main id="home">
+          <section class="panel context context-v2" aria-label="Aktivní stránka a dnešní den">
+            <div class="address-row" id="address">
+              <div class="page-head" id="head">
+                <button type="button" class="source" id="source" aria-haspopup="dialog">
+                  <span class="globe"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#globe"/></svg><i id="signal"></i></span>
+                  <span class="title-url"><span class="head-name"><strong class="display" id="source-title"></strong><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#chevron-down"/></svg></span><span class="actual-url" id="source-url"></span></span>
+                </button>
+                <div class="address-actions">
+                  <button type="button" class="icon copy-address" id="copy" aria-label="Kopírovat URL" data-tip="Kopírovat URL"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><use href="icons.svg#copy"/></svg></button>
+                  <button type="button" class="custom-address" id="custom"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="icons.svg#link2"/></svg>Vlastní URL</button>
+                </div>
+              </div>
+              <form class="url-form" id="picker" hidden novalidate>
+                <div class="address-input"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="icons.svg#search"/></svg><input id="address-input" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="address-list" aria-autocomplete="list" /></div>
+                <button type="submit" class="primary use-url" id="use" disabled>Otevřít<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></button>
+                <button type="button" class="icon" id="picker-close" aria-label="Zavřít výběr"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="icons.svg#x"/></svg></button>
+              </form>
+              <div class="url-list" id="address-list" role="listbox" aria-label="Stránky ke skenování" hidden></div>
+            </div>
+            <div class="today-strip">
+              <button type="button" class="numbers" id="clock" data-off="Časovač"></button>
+              <div class="rule"></div>
+              <button type="button" class="sheet-date" id="date" data-off="Kalendář"></button>
+              <div class="rule"></div>
+              <button type="button" class="local-weather" data-off="Počasí" aria-label="Počasí zatím není k dispozici"><img alt="" src="img/weather.webp" /><span class="daily-text"><b>Počasí</b><small>Připravujeme</small></span></button>
+            </div>
+          </section>
+          <figure class="scene"><img alt="Axolotl pracuje u notebooku v kanceláři s výhledem na Brumlovku" draggable="false" src="img/office.webp" /></figure>
+          <div class="explore">
+            <button type="button" class="panel jot" data-off="Rychlá poznámka"><img alt="" src="img/note.webp" /><span>Rychlá poznámka</span></button>
+            <section class="panel finder revised" aria-label="Průzkumník">
+              <img class="explorer-art" alt="" src="img/explorer.webp" />
+              <div class="find-controls">
+                <div class="find-heading">
+                  <h2>Průzkumník</h2>
+                  <div class="segments" role="group" aria-label="Co hledat"><button type="button" data-off="Průzkumník" aria-pressed="true">Stránky</button><button type="button" data-off="Průzkumník" aria-pressed="false">Assety</button></div>
+                </div>
+                <form class="searchbox" data-off="Průzkumník"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#search"/></svg><input aria-label="Hledat na webu, zatím není k dispozici" placeholder="Hledat slovo nebo frázi na webu O2…" readonly /><button type="submit" class="submit" aria-label="Vyhledat"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#arrow-right"/></svg></button></form>
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <section class="panel work-area" id="work" aria-label="Page Inspector" hidden>
+          <section class="panel context context-v2 compact-context" id="work-head" aria-label="Aktivní stránka"></section>
+          <div class="pane-box"><div class="pane" id="pane"><div id="overview"></div><section class="detail" id="detail" role="dialog" aria-modal="false" aria-labelledby="detail-title" hidden></section></div></div>
+        </section>
+
+        <footer class="panel dock-bar">
+          <div class="label"><strong>AXO</strong> rychlé nástroje</div>
+          <hr />
+          <nav class="dock-group" aria-label="AXO rychlé nástroje">
+            <span class="dock-slot"><button type="button" class="dock-item" data-off="Konvertor" aria-label="Konvertor"><span class="dock-tile"><span class="dock-symbol"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#arrow-right-left"/></svg></span><span class="dock-shine"></span></span><span class="dock-caption" aria-hidden="true">Konvertor</span><span class="dock-indicator"></span></button></span>
+            <span class="dock-slot"><button type="button" class="dock-item" data-off="QR" aria-label="QR"><span class="dock-tile"><span class="dock-symbol"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#qr-code"/></svg></span><span class="dock-shine"></span></span><span class="dock-caption" aria-hidden="true">QR</span><span class="dock-indicator"></span></button></span>
+            <span class="dock-slot"><button type="button" class="dock-item" data-off="PDF" aria-label="PDF"><span class="dock-tile"><span class="dock-symbol"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#file-text"/></svg></span><span class="dock-shine"></span></span><span class="dock-caption" aria-hidden="true">PDF</span><span class="dock-indicator"></span></button></span>
+            <span class="dock-slot"><button type="button" class="dock-item" data-off="Screenshot" aria-label="Screenshot"><span class="dock-tile"><span class="dock-symbol"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#scan"/></svg></span><span class="dock-shine"></span></span><span class="dock-caption" aria-hidden="true">Screenshot</span><span class="dock-indicator"></span></button></span>
+            <span class="dock-slot"><button type="button" class="dock-item" data-off="Editor" aria-label="Editor"><span class="dock-tile"><span class="dock-symbol"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#pencil"/></svg></span><span class="dock-shine"></span></span><span class="dock-caption" aria-hidden="true">Editor</span><span class="dock-indicator"></span></button></span>
+            <span class="dock-slot"><button type="button" class="dock-item" data-off="Počítadlo znaků" aria-label="Počítadlo znaků"><span class="dock-tile"><span class="dock-symbol"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#type"/></svg></span><span class="dock-shine"></span></span><span class="dock-caption" aria-hidden="true">Počítadlo znaků</span><span class="dock-indicator"></span></button></span>
+            <span class="dock-slot"><button type="button" class="dock-item" data-off="Čištění URL" aria-label="Čištění URL"><span class="dock-tile"><span class="dock-symbol"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#link"/></svg></span><span class="dock-shine"></span></span><span class="dock-caption" aria-hidden="true">Čištění URL</span><span class="dock-indicator"></span></button></span>
+            <span class="dock-slot"><button type="button" class="dock-item" data-off="Časovač" aria-label="Časovač"><span class="dock-tile"><span class="dock-symbol"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#timer"/></svg></span><span class="dock-shine"></span></span><span class="dock-caption" aria-hidden="true">Časovač</span><span class="dock-indicator"></span></button></span>
+          </nav>
+          <hr />
+          <span class="space"></span>
+          <nav class="dock-group" aria-label="Aplikace">
+            <span class="dock-slot"><button type="button" class="dock-item" data-off="Historie skenů" aria-label="Historie skenů"><span class="dock-tile"><span class="dock-symbol"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#history"/></svg></span><span class="dock-shine"></span></span><span class="dock-caption" aria-hidden="true">Historie skenů</span><span class="dock-indicator"></span></button></span>
+            <span class="dock-slot"><button type="button" class="dock-item" data-off="Upozornění" aria-label="Upozornění"><span class="dock-tile"><span class="dock-symbol"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#bell"/></svg></span><span class="dock-shine"></span></span><span class="dock-caption" aria-hidden="true">Upozornění</span><span class="dock-indicator"></span></button></span>
+            <span class="dock-slot"><button type="button" class="dock-item" data-off="Nastavení" aria-label="Nastavení"><span class="dock-tile"><span class="dock-symbol"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#settings"/></svg></span><span class="dock-shine"></span></span><span class="dock-caption" aria-hidden="true">Nastavení</span><span class="dock-indicator"></span></button></span>
+            <span class="dock-slot"><button type="button" class="dock-item" data-off="Slovníček pojmů" aria-label="Slovníček pojmů"><span class="dock-tile"><span class="dock-symbol"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#book-open"/></svg></span><span class="dock-shine"></span></span><span class="dock-caption" aria-hidden="true">Slovníček pojmů</span><span class="dock-indicator"></span></button></span>
+          </nav>
+        </footer>
+      </div>
+      <dialog id="help" aria-labelledby="help-title">
+        <div class="inner">
+          <header><h2 id="help-title">Nápověda</h2><button type="button" class="icon" id="help-close" aria-label="Zavřít"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons.svg#x"/></svg></button></header>
+          <div class="body">
+            <ol class="steps">
+              <li>Otevři v Chromu stránku na <b>www.o2.cz</b> a klikni na ikonu AXO.</li>
+              <li>Na Ploše zvol <b>Skenovat</b>. AXO přečte stránku tak, jak je právě vykreslená.</li>
+              <li>Přes <b>Zobrazit</b> otevřeš Přehled. Kliknutím na kartu uvidíš hodnoty, zjištění a místo na stránce.</li>
+              <li>Když se stránka změní, výsledek přestane být aktuální a AXO nabídne <b>Obnovit sken</b>.</li>
+            </ol>
+            <p class="muted">Ke každé kartě dává Chrome přístup zvlášť, vždy až po kliknutí na ikonu AXO přímo v ní. Data neopouštějí tento prohlížeč.</p>
+            <p class="muted" id="version"></p>
+          </div>
+        </div>
+      </dialog>
+      <div class="notice" id="notice" role="status" hidden></div>
+    </div>
+    <template id="scan-art"><svg viewBox="0 0 460 300" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="pi-halo">
+        <stop stop-color="#bca0ff" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#efe7ff" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="pi-ray">
+        <stop stop-color="#a464ff" stop-opacity="0"/>
+        <stop offset=".09" stop-color="#8947fa"/>
+        <stop offset=".5" stop-color="#6230ea"/>
+        <stop offset=".91" stop-color="#8947fa"/>
+        <stop offset="1" stop-color="#a464ff" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="pi-trail" x2="0" y2="1">
+        <stop stop-color="#9254ff" stop-opacity="0"/>
+        <stop offset=".8" stop-color="#9254ff" stop-opacity=".12"/>
+        <stop offset="1" stop-color="#8241ff" stop-opacity=".32"/>
+      </linearGradient>
+      <filter id="pi-shadow" x="-25%" y="-30%" width="150%" height="170%">
+        <feDropShadow dy="6" stdDeviation="8" flood-color="#4f21bb" flood-opacity=".11"/>
+      </filter>
+      <filter id="pi-soft" x="-25%" y="-100%" width="150%" height="300%">
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
+      <clipPath id="pi-read-area">
+        <rect class="pi-scan-travel" x="125" y="-174" width="282" height="220"/>
+      </clipPath>
+      <g id="pi-page" fill="currentColor">
+        <circle cx="151" cy="73" r="3.3"/>
+        <circle cx="162" cy="73" r="3.3" opacity=".72"/>
+        <circle cx="173" cy="73" r="3.3" opacity=".48"/>
+        <rect x="200" y="69" width="132" height="8" rx="4" opacity=".15"/>
+        <path d="M134 88H398" stroke="currentColor" opacity=".26"/>
+        <rect x="150" y="103" width="232" height="57" rx="7" opacity=".125"/>
+        <rect x="163" y="116" width="87" height="7" rx="3.5" opacity=".78"/>
+        <rect x="163" y="130" width="119" height="4" rx="2" opacity=".36"/>
+        <rect x="163" y="139" width="94" height="4" rx="2" opacity=".36"/>
+        <circle cx="326" cy="120" r="5" opacity=".56"/>
+        <path d="M309 148l17-18q3-3 6 0l6 6 13-15q3-3 6 0l15 19v8z" opacity=".47"/>
+        <g id="pi-tile">
+          <rect x="150" y="171" width="111" height="54" rx="7" opacity=".115"/>
+          <rect x="161" y="182" width="24" height="24" rx="5" opacity=".39"/>
+          <rect x="193" y="185" width="53" height="5" rx="2.5" opacity=".6"/>
+          <rect x="193" y="196" width="38" height="4" rx="2" opacity=".33"/>
+          <rect x="161" y="212" width="87" height="3" rx="1.5" opacity=".25"/>
+        </g>
+        <use href="#pi-tile" x="121"/>
+      </g>
+    </defs>
+    <circle cx="266" cy="150" r="226" fill="url(#pi-halo)"/>
+    <g fill="none" stroke="currentColor" stroke-width="1">
+      <circle cx="266" cy="150" r="165" opacity=".12"/>
+      <circle cx="266" cy="150" r="211" opacity=".085"/>
+      <circle cx="266" cy="150" r="259" opacity=".06"/>
+    </g>
+    <rect x="134" y="58" width="264" height="184" rx="15" fill="white" stroke="#dacff8" stroke-width="1.4" filter="url(#pi-shadow)"/>
+    <use href="#pi-page" color="#9d9aad"/>
+    <g class="pi-scan-tint" clip-path="url(#pi-read-area)">
+      <rect x="134" y="58" width="264" height="184" rx="15" fill="#fff" stroke="#b899ff" stroke-width="1.4"/>
+      <use href="#pi-page"/>
+    </g>
+    <path d="M120 79V51Q120 44 127 44H155 M377 44H405Q412 44 412 51V79
+             M120 221V249Q120 256 127 256H155 M377 256H405Q412 256 412 249V221" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <g class="pi-scan-travel pi-scan-beam">
+      <rect x="120" y="3" width="292" height="43" fill="url(#pi-trail)"/>
+      <rect x="110" y="43" width="312" height="6" rx="3" fill="url(#pi-ray)" opacity=".55" filter="url(#pi-soft)"/>
+      <rect x="101" y="44.9" width="330" height="2.2" rx="1.1" fill="url(#pi-ray)"/>
+      <g fill="white" stroke="currentColor" stroke-width="1.6">
+        <circle cx="120" cy="46" r="3.2"/><circle cx="412" cy="46" r="3.2"/>
+      </g>
+    </g>
+  </svg></template>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "page": "internet",
+  "url": "https://www.o2.cz/osobni/internet",
+  "kind": "ceny bez deklarace produktu",
+  "holdout": false,
+  "observed": {
+    "date": "2026-12-29",
+    "time": "10:25–10:27",
+    "timezone": "Europe/Prague",
+    "viewports": [
+      "desktop 1048/2",
+      "mobile 390/1"
+    ],
+    "states": [
+      "initial",
+      "settled",
+      "faq-open"
+    ],
+    "method": "Přepsáno ručně z vykresleného textu karet a z JSON-LD čisté nepřihlášené stránky. Verdikty AXO nebyly použity.",
+    "limits": [
+      "Načteny jen zdroje z www.o2.cz. Ostatní domény, měření a chat byly blokované."
+    ]
+  },
+  "products": [],
+  "claims": [
+    {"id": "internet.deklarace", "kind": "declaration", "html": {"text": "299 Kč v balíčku O₂ Spolu"}, "sd": null, "expected": "not-applicable", "difficulty": "direct", "reason": "Stránka zobrazuje čtyři ceny a nemá žádnou deklaraci produktu. Chybějící nepovinná deklarace není chyba."},
+    {"id": "internet.meta.title", "kind": "text", "meta": "title", "sd": {"field": "title", "text": "O2 | O₂ Internet na doma se silnou Wi-Fi"}, "expected": "match", "difficulty": "direct", "reason": "Přesný text title v hlavičce."},
+    {"id": "internet.meta.description", "kind": "text", "meta": "description", "sd": {"field": "description", "text": "Získejte stabilní internet od O2 ✓ Optika, 5G i DSL s Oneplay a silnou Wi-Fi přes O2 Mesh ✓ Ověřte si dostupnost podle adresy »"}, "expected": "match", "difficulty": "direct", "reason": "Přesný text description v hlavičce."},
+    {"id": "internet.h1", "kind": "h1", "html": {"text": "Ověřte si, že internet se silnou Wi‑Fi můžete mít i vy", "value": "1"}, "expected": "match", "difficulty": "direct", "reason": "Viditelný hlavní nadpis. AXO má vydat stejný text a stejný počet."},
+    {"id": "internet.alt.mini", "kind": "alt", "html": {"text": "Oneplay Mini jako bonus k O2 Internetu"}, "expected": "match", "difficulty": "direct", "reason": "Obrázek má výstižný neprázdný alt."}
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "page": "roaming",
+  "url": "https://www.o2.cz/osobni/volani/roaming",
+  "kind": "jednorázové balíčky s dobou platnosti v názvu",
+  "holdout": false,
+  "observed": {
+    "date": "2026-12-29",
+    "time": "10:25–10:27",
+    "timezone": "Europe/Prague",
+    "viewports": [
+      "desktop 1048/2",
+      "mobile 390/1"
+    ],
+    "states": [
+      "initial",
+      "settled",
+      "faq-open"
+    ],
+    "method": "Přepsáno ručně z vykresleného textu karet a z JSON-LD čisté nepřihlášené stránky. Verdikty AXO nebyly použity.",
+    "limits": [
+      "Načteny jen zdroje z www.o2.cz. Ostatní domény, měření a chat byly blokované."
+    ]
+  },
+  "products": [
+    {
+      "id": "3dny",
+      "html": "Data Pas 3 dny",
+      "sd": "Data Pas 3 dny",
+      "cardText": "Data Pas 3 dny První 1 GB nejvyšší",
+      "identity": "Jméno balíčku včetně počtu dnů nebo objemu je na obou stranách."
+    },
+    {
+      "id": "14dni",
+      "html": "Data Pas 14 dní",
+      "sd": "Data Pas 14 dní",
+      "cardText": "Data Pas 14 dní Prvních 5 GB nejvyšší",
+      "identity": "Jméno balíčku včetně počtu dnů nebo objemu je na obou stranách."
+    },
+    {
+      "id": "30dni",
+      "html": "Data Pas 30 dní",
+      "sd": "Data Pas 30 dní",
+      "cardText": "Data Pas 30 dní Prvních 10 GB nejvyšší",
+      "identity": "Jméno balíčku včetně počtu dnů nebo objemu je na obou stranách."
+    },
+    {
+      "id": "svet",
+      "html": "Svět Ostatní 1 GB",
+      "sd": "Svět Ostatní 1 GB",
+      "cardText": "Svět Ostatní 1 GB 1 GB s nejvyšší",
+      "identity": "Jméno balíčku včetně počtu dnů nebo objemu je na obou stranách."
+    }
+  ],
+  "claims": [
+    {"id": "roaming.3dny.cena.amount", "product": "3dny", "kind": "amount", "html": {"text": "199 Kč / na 3 dny", "value": "199", "unit": "CZK"}, "sd": {"offer": "Data Pas 3 dny - běžná cena na 3 dny", "field": "price", "value": "199"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "roaming.3dny.cena.currency", "product": "3dny", "kind": "currency", "html": {"text": "199 Kč / na 3 dny", "value": "CZK"}, "sd": {"offer": "Data Pas 3 dny - běžná cena na 3 dny", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "roaming.3dny.cena.period", "product": "3dny", "kind": "period", "html": {"text": "/ na 3 dny"}, "sd": {"offer": "Data Pas 3 dny - běžná cena na 3 dny", "field": "name", "text": "na 3 dny"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí stejnou dobu platnosti balíčku."},
+    {"id": "roaming.3dny.data", "product": "3dny", "kind": "property", "key": "data.unknown", "html": {"text": "První 1 GB", "value": "1", "unit": "gb"}, "sd": {"field": "additionalProperty", "text": "1 GB", "value": "1"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "roaming.14dni.cena.amount", "product": "14dni", "kind": "amount", "html": {"text": "399 Kč / na 14 dní", "value": "399", "unit": "CZK"}, "sd": {"offer": "Data Pas 14 dní - běžná cena na 14 dní", "field": "price", "value": "399"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "roaming.14dni.cena.currency", "product": "14dni", "kind": "currency", "html": {"text": "399 Kč / na 14 dní", "value": "CZK"}, "sd": {"offer": "Data Pas 14 dní - běžná cena na 14 dní", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "roaming.14dni.cena.period", "product": "14dni", "kind": "period", "html": {"text": "/ na 14 dní"}, "sd": {"offer": "Data Pas 14 dní - běžná cena na 14 dní", "field": "name", "text": "na 14 dní"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí stejnou dobu platnosti balíčku."},
+    {"id": "roaming.14dni.data", "product": "14dni", "kind": "property", "key": "data.unknown", "html": {"text": "Prvních 5 GB", "value": "5", "unit": "gb"}, "sd": {"field": "additionalProperty", "text": "5 GB", "value": "5"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "roaming.30dni.cena.amount", "product": "30dni", "kind": "amount", "html": {"text": "499 Kč / na 30 dní", "value": "499", "unit": "CZK"}, "sd": {"offer": "Data Pas 30 dní - běžná cena na 30 dní", "field": "price", "value": "499"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "roaming.30dni.cena.currency", "product": "30dni", "kind": "currency", "html": {"text": "499 Kč / na 30 dní", "value": "CZK"}, "sd": {"offer": "Data Pas 30 dní - běžná cena na 30 dní", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "roaming.30dni.cena.period", "product": "30dni", "kind": "period", "html": {"text": "/ na 30 dní"}, "sd": {"offer": "Data Pas 30 dní - běžná cena na 30 dní", "field": "name", "text": "na 30 dní"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí stejnou dobu platnosti balíčku."},
+    {"id": "roaming.30dni.data", "product": "30dni", "kind": "property", "key": "data.unknown", "html": {"text": "Prvních 10 GB", "value": "10", "unit": "gb"}, "sd": {"field": "additionalProperty", "text": "10 GB", "value": "10"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "roaming.svet.cena.amount", "product": "svet", "kind": "amount", "html": {"text": "999 Kč / na 30 dní", "value": "999", "unit": "CZK"}, "sd": {"offer": "Svět Ostatní 1 GB - běžná cena na 30 dní", "field": "price", "value": "999"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "roaming.svet.cena.currency", "product": "svet", "kind": "currency", "html": {"text": "999 Kč / na 30 dní", "value": "CZK"}, "sd": {"offer": "Svět Ostatní 1 GB - běžná cena na 30 dní", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "roaming.svet.cena.period", "product": "svet", "kind": "period", "html": {"text": "/ na 30 dní"}, "sd": {"offer": "Svět Ostatní 1 GB - běžná cena na 30 dní", "field": "name", "text": "na 30 dní"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí stejnou dobu platnosti balíčku."},
+    {"id": "roaming.svet.data", "product": "svet", "kind": "property", "key": "data.unknown", "html": {"text": "1 GB s", "value": "1", "unit": "gb"}, "sd": {"field": "additionalProperty", "text": "1 GB", "value": "1"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "roaming.meta.title", "kind": "text", "meta": "title", "sd": {"field": "title", "text": "O2 | Roaming, Data Pas a volání do zahraničí | Osobní"}, "expected": "match", "difficulty": "direct", "reason": "Přesný text title v hlavičce."},
+    {"id": "roaming.meta.description", "kind": "text", "meta": "description", "sd": {"field": "description", "text": "O2 má nejlepší datový roaming pro cesty do zahraničí - v balíčcích Data Pas čerpáte neomezená data. Podívejte se na aktuální ceny roamingu, volání, dat a SMS."}, "expected": "match", "difficulty": "direct", "reason": "Přesný text description v hlavičce."},
+    {"id": "roaming.h1", "kind": "h1", "html": {"text": "Datový roaming a volání do zahraničí", "value": "1"}, "expected": "match", "difficulty": "direct", "reason": "Viditelný hlavní nadpis. AXO má vydat stejný text a stejný počet."}
+  ]
+}

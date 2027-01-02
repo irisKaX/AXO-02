@@ -1,0 +1,35 @@
+{
+ "before": "Analyzer 1.4.7 (930c31f)",
+ "after": "Analyzer 1.4.8",
+ "note": "Skutečné stránky www.o2.cz, obě verze četly tutéž stránku ve stejném stavu.",
+ "differentRows": 0,
+ "sets": {
+  "puvodni-15": {
+   "states": 120,
+   "measured": 120,
+   "errors": 0,
+   "code": 0,
+   "expectedRows": 840,
+   "readAndAssigned": 834,
+   "differentStates": 0
+  },
+  "kontrolni-1": {
+   "states": 130,
+   "measured": 130,
+   "errors": 0,
+   "code": 0,
+   "expectedRows": 660,
+   "readAndAssigned": 650,
+   "differentStates": 0
+  },
+  "kontrolni-2": {
+   "states": 160,
+   "measured": 148,
+   "errors": 0,
+   "code": 0,
+   "expectedRows": 810,
+   "readAndAssigned": 792,
+   "differentStates": 0
+  }
+ }
+}

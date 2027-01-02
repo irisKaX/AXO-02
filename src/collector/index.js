@@ -1,4 +1,5 @@
 import { compact } from "./compact.js";
+import { observeCounters } from "./counters.js";
 import { indexDOM, content, heading, closest, matches } from "./dom.js";
 import { visibility } from "./visibility.js";
 import { privacy } from "./privacy.js";
@@ -8,7 +9,7 @@ import { textEvidence } from "./prices.js";
 
 function collect() {
   const data = {
-    version: "1.1.1",
+    version: "1.1.9",
     url: location.href,
     time: new Date().toISOString(),
     source: "Živý DOM",
@@ -25,11 +26,15 @@ function collect() {
     frames: 0,
   };
   const guard = privacy();
-  const index = indexDOM(data);
+  const index = indexDOM(data, guard);
   const layout = visibility(index);
-  const evidence = textEvidence(data, index);
+  const evidence = textEvidence(data, index, layout);
+  const counters = observeCounters();
+  if (counters.unwatched) data.snapshot.counters = { found: counters.found, unwatched: counters.unwatched };
   for (const entry of index.entries) {
     const { el, nodeId, path } = entry;
+    const proof = counters.found ? counters.proof(el) : null;
+    if (proof) data.nodes[nodeId].counter = proof;
     const add = (group, values) => {
       const row = {
         ...values,
@@ -68,7 +73,7 @@ function collect() {
     }
   }
   evidence.resolve();
-  const sealed = guard.seal(data);
+  const sealed = guard.seal(data, index.omitted);
   index.markChanges(sealed);
   return compact(sealed);
 }

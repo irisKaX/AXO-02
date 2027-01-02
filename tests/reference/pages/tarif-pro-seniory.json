@@ -1,0 +1,42 @@
+{
+  "page": "tarif-pro-seniory",
+  "url": "https://www.o2.cz/osobni/volani/tarif-pro-seniory",
+  "kind": "jediný Product bez skupiny, nadpis karty není jméno tarifu",
+  "holdout": true,
+  "observed": {
+    "date": "2026-12-29",
+    "time": "10:25–10:27",
+    "timezone": "Europe/Prague",
+    "viewports": [
+      "desktop 1048/2",
+      "mobile 390/1"
+    ],
+    "states": [
+      "initial",
+      "settled",
+      "faq-open"
+    ],
+    "method": "Přepsáno ručně z vykresleného textu karet a z JSON-LD čisté nepřihlášené stránky. Verdikty AXO nebyly použity.",
+    "limits": [
+      "Načteny jen zdroje z www.o2.cz. Ostatní domény, měření a chat byly blokované."
+    ]
+  },
+  "products": [
+    {
+      "id": "seniori",
+      "html": "Co získáte v tarifu pro seniory",
+      "sd": "Tarif pro seniory",
+      "cardText": "Co získáte v tarifu pro seniory",
+      "identity": "Jediná karta i jediný Product na stránce, shodné téma v H1."
+    }
+  ],
+  "claims": [
+    {"id": "tarif-pro-seniory.seniori.cena.amount", "product": "seniori", "kind": "amount", "html": {"text": "499 Kč / měsíčně", "value": "499", "unit": "CZK"}, "sd": {"offer": "Tarif pro seniory – běžná cena", "field": "price", "value": "499"}, "expected": "match", "difficulty": "inference", "reason": "Jediná cena jediného tarifu. Měsíční účtování uvádí jen HTML, u měsíčního tarifu částku nemění."},
+    {"id": "tarif-pro-seniory.seniori.cena.currency", "product": "seniori", "kind": "currency", "html": {"text": "499 Kč / měsíčně", "value": "CZK"}, "sd": {"offer": "Tarif pro seniory – běžná cena", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "inference", "reason": "Jediná cena jediného tarifu. Měsíční účtování uvádí jen HTML, u měsíčního tarifu částku nemění."},
+    {"id": "tarif-pro-seniory.seniori.cena.period", "product": "seniori", "kind": "period", "html": {"text": "/ měsíčně"}, "sd": {"offer": "Tarif pro seniory – běžná cena", "field": "name", "text": "běžná cena"}, "expected": "uncertain", "difficulty": "direct", "reason": "Deklarace frekvenci účtování neuvádí."},
+    {"id": "tarif-pro-seniory.seniori.data", "product": "seniori", "kind": "property", "key": "data.domestic", "html": {"text": "mobilní internet s 10 GB dat", "value": "10", "unit": "gb"}, "sd": {"field": "additionalProperty", "text": "mobilní internet s 10 GB dat", "value": "10"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "tarif-pro-seniory.meta.title", "kind": "text", "meta": "title", "sd": {"field": "title", "text": "O2 | Tarif pro seniory a důchodce – neomezené volání od O2"}, "expected": "match", "difficulty": "direct", "reason": "Přesný text title v hlavičce."},
+    {"id": "tarif-pro-seniory.meta.description", "kind": "text", "meta": "description", "sd": {"field": "description", "text": "Výhodný mobilní tarif pro seniory od O₂ s neomezeným voláním i balíčkem dat"}, "expected": "match", "difficulty": "direct", "reason": "Přesný text description v hlavičce."},
+    {"id": "tarif-pro-seniory.h1", "kind": "h1", "html": {"text": "Mobilní tarif pro seniory", "value": "1"}, "expected": "match", "difficulty": "direct", "reason": "Viditelný hlavní nadpis. AXO má vydat stejný text a stejný počet."}
+  ]
+}

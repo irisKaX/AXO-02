@@ -1,0 +1,101 @@
+{
+  "page": "datamanie",
+  "url": "https://www.o2.cz/osobni/volani/datamanie",
+  "kind": "skončená deklarace u stále zobrazené akce, základ plus přídavek",
+  "holdout": false,
+  "observed": {
+    "date": "2026-12-29",
+    "time": "10:25–10:27",
+    "timezone": "Europe/Prague",
+    "viewports": [
+      "desktop 1048/2",
+      "mobile 390/1"
+    ],
+    "states": [
+      "initial",
+      "settled",
+      "faq-open"
+    ],
+    "method": "Přepsáno ručně z vykresleného textu karet a z JSON-LD čisté nepřihlášené stránky. Verdikty AXO nebyly použity.",
+    "limits": [
+      "Načteny jen zdroje z www.o2.cz. Ostatní domény, měření a chat byly blokované."
+    ]
+  },
+  "changed": [
+    {"id": "datamanie.neo.akcni.amount", "reasonCode": "PAST_PRICE", "why": "Strukturovaná data uvádějí konec platnosti 30. 9. 2026. Prošlá deklarace nesmí dnešní cenu potvrdit (#13, 05)."},
+    {"id": "datamanie.neo.akcni.currency", "reasonCode": "PAST_PRICE", "why": "Strukturovaná data uvádějí konec platnosti 30. 9. 2026. Prošlá deklarace nesmí dnešní cenu potvrdit (#13, 05)."},
+    {"id": "datamanie.100gb.akcni.amount", "reasonCode": "PAST_PRICE", "why": "Strukturovaná data uvádějí konec platnosti 30. 9. 2026. Prošlá deklarace nesmí dnešní cenu potvrdit (#13, 05)."},
+    {"id": "datamanie.100gb.akcni.currency", "reasonCode": "PAST_PRICE", "why": "Strukturovaná data uvádějí konec platnosti 30. 9. 2026. Prošlá deklarace nesmí dnešní cenu potvrdit (#13, 05)."}
+  ],
+  "products": [
+    {
+      "id": "neo",
+      "html": "Datamanie NEO",
+      "sd": "Datamanie NEO",
+      "cardText": "Datamanie NEO",
+      "identity": "Podnadpis karty „Datamanie NEO“ odpovídá jménu produktu."
+    },
+    {
+      "id": "100gb",
+      "html": "Datamanie 100 GB",
+      "sd": "Datamanie 100 GB",
+      "cardText": "Datamanie 100 GB",
+      "identity": "Podnadpis karty uvádí celé jméno varianty."
+    },
+    {
+      "id": "10gb",
+      "html": "Datamanie 10 GB",
+      "sd": "Datamanie 10 GB",
+      "cardText": "Datamanie 10 GB",
+      "identity": "Podnadpis karty uvádí celé jméno varianty."
+    },
+    {
+      "id": "2gb",
+      "html": "Datamanie 2 GB",
+      "sd": "Datamanie 2 GB",
+      "cardText": "Datamanie 2 GB",
+      "identity": "Podnadpis karty uvádí celé jméno varianty."
+    }
+  ],
+  "claims": [
+    {"id": "datamanie.neo.bezna.amount", "product": "neo", "kind": "amount", "html": {"text": "849 Kč 499 Kč / 30 dní", "value": "849", "unit": "CZK"}, "sd": {"offer": "Datamanie NEO – běžná cena na 30 dní", "field": "price", "value": "849"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "datamanie.neo.bezna.currency", "product": "neo", "kind": "currency", "html": {"text": "849 Kč 499 Kč / 30 dní", "value": "CZK"}, "sd": {"offer": "Datamanie NEO – běžná cena na 30 dní", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "datamanie.neo.bezna.period", "product": "neo", "kind": "period", "html": {"text": "/ 30 dní"}, "sd": {"offer": "Datamanie NEO – běžná cena na 30 dní", "field": "name", "text": "na 30 dní"}, "expected": "match", "difficulty": "inference", "reason": "Obě strany uvádějí účtování po 30 dnech."},
+    {"id": "datamanie.neo.bezna.role", "product": "neo", "kind": "role", "html": {"text": "849 Kč 499 Kč / 30 dní"}, "sd": {"offer": "Datamanie NEO – běžná cena na 30 dní", "field": "name", "text": "běžná cena"}, "expected": "match", "difficulty": "direct", "reason": "Přeškrtnutá cena je běžná cena před slevou."},
+    {"id": "datamanie.neo.akcni.amount", "product": "neo", "kind": "amount", "html": {"text": "499 Kč / 30 dní", "value": "499", "unit": "CZK"}, "sd": {"offer": "Datamanie Neomezená data a volání – akční cena do 30.09.2026", "field": "price", "value": "499"}, "expected": "match", "difficulty": "direct", "reason": "Akční cena je na obou stranách stejná. Konec platnosti deklarace se posuzuje zvlášť."},
+    {"id": "datamanie.neo.akcni.currency", "product": "neo", "kind": "currency", "html": {"text": "499 Kč / 30 dní", "value": "CZK"}, "sd": {"offer": "Datamanie Neomezená data a volání – akční cena do 30.09.2026", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Akční cena je na obou stranách stejná. Konec platnosti deklarace se posuzuje zvlášť."},
+    {"id": "datamanie.neo.akcni.role", "product": "neo", "kind": "role", "html": {"text": "849 Kč 499 Kč / 30 dní"}, "sd": {"offer": "Datamanie Neomezená data a volání – akční cena do 30.09.2026", "field": "name", "text": "akční cena"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany označují zvýhodněnou cenu."},
+    {"id": "datamanie.neo.akcni.validity", "product": "neo", "kind": "validity", "html": {"text": "499 Kč / 30 dní"}, "sd": {"offer": "Datamanie Neomezená data a volání – akční cena do 30.09.2026", "field": "validThrough", "value": "2026-09-30"}, "expected": "mismatch", "difficulty": "direct", "reason": "Deklarovaná akce skončila 30. 9. 2026, stránka ale akční cenu 29. 12. 2026 dál nabízí."},
+    {"id": "datamanie.neo.rychlost", "product": "neo", "kind": "property", "key": "speed.unknown", "html": {"text": "neomezená data s rychlostí 10 Mb/s", "value": "10", "unit": "mb/s"}, "sd": {"field": "additionalProperty", "text": "10 Mb/s", "value": "10"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "datamanie.neo.sms", "product": "neo", "kind": "property", "key": "sms.price", "html": {"text": "SMS za 1,5 Kč", "value": "1.5"}, "sd": {"field": "additionalProperty", "text": "Cena za SMS 1,50 Kč", "value": "1.5"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "datamanie.100gb.bezna.amount", "product": "100gb", "kind": "amount", "html": {"text": "449 Kč 349 Kč / 30 dní", "value": "449", "unit": "CZK"}, "sd": {"offer": "Datamanie 100 GB dat – běžná cena na 30 dní", "field": "price", "value": "449"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "datamanie.100gb.bezna.currency", "product": "100gb", "kind": "currency", "html": {"text": "449 Kč 349 Kč / 30 dní", "value": "CZK"}, "sd": {"offer": "Datamanie 100 GB dat – běžná cena na 30 dní", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "datamanie.100gb.bezna.period", "product": "100gb", "kind": "period", "html": {"text": "/ 30 dní"}, "sd": {"offer": "Datamanie 100 GB dat – běžná cena na 30 dní", "field": "name", "text": "na 30 dní"}, "expected": "match", "difficulty": "inference", "reason": "Obě strany uvádějí účtování po 30 dnech."},
+    {"id": "datamanie.100gb.bezna.role", "product": "100gb", "kind": "role", "html": {"text": "449 Kč 349 Kč / 30 dní"}, "sd": {"offer": "Datamanie 100 GB dat – běžná cena na 30 dní", "field": "name", "text": "běžná cena"}, "expected": "match", "difficulty": "direct", "reason": "Přeškrtnutá cena je běžná cena před slevou."},
+    {"id": "datamanie.100gb.akcni.amount", "product": "100gb", "kind": "amount", "html": {"text": "349 Kč / 30 dní", "value": "349", "unit": "CZK"}, "sd": {"offer": "Datamanie 100 GB dat – akční cena do 30.09.2026", "field": "price", "value": "349"}, "expected": "match", "difficulty": "direct", "reason": "Akční cena je na obou stranách stejná. Konec platnosti deklarace se posuzuje zvlášť."},
+    {"id": "datamanie.100gb.akcni.currency", "product": "100gb", "kind": "currency", "html": {"text": "349 Kč / 30 dní", "value": "CZK"}, "sd": {"offer": "Datamanie 100 GB dat – akční cena do 30.09.2026", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Akční cena je na obou stranách stejná. Konec platnosti deklarace se posuzuje zvlášť."},
+    {"id": "datamanie.100gb.akcni.role", "product": "100gb", "kind": "role", "html": {"text": "449 Kč 349 Kč / 30 dní"}, "sd": {"offer": "Datamanie 100 GB dat – akční cena do 30.09.2026", "field": "name", "text": "akční cena"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany označují zvýhodněnou cenu."},
+    {"id": "datamanie.100gb.akcni.validity", "product": "100gb", "kind": "validity", "html": {"text": "349 Kč / 30 dní"}, "sd": {"offer": "Datamanie 100 GB dat – akční cena do 30.09.2026", "field": "validThrough", "value": "2026-09-30"}, "expected": "mismatch", "difficulty": "direct", "reason": "Deklarovaná akce skončila 30. 9. 2026, stránka ale akční cenu 29. 12. 2026 dál nabízí."},
+    {"id": "datamanie.100gb.data", "product": "100gb", "kind": "property", "key": "data.domestic", "html": {"text": "100 GB + 100 GB dat", "value": "100+100", "unit": "gb"}, "sd": {"field": "additionalProperty", "text": "100 GB", "value": "100"}, "expected": "uncertain", "difficulty": "direct", "reason": "HTML nabízí základ plus dočasně stejný objem navíc, deklarace jen základ. Vynechaný přídavek nelze označit za shodu ani za chybnou hodnotu."},
+    {"id": "datamanie.100gb.sms", "product": "100gb", "kind": "property", "key": "sms.price", "html": {"text": "SMS za 2 Kč", "value": "2"}, "sd": {"field": "additionalProperty", "text": "Cena za SMS 2 Kč", "value": "2"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "datamanie.10gb.bezna.amount", "product": "10gb", "kind": "amount", "html": {"text": "299 Kč 249 Kč / 30 dní", "value": "299", "unit": "CZK"}, "sd": {"offer": "Datamanie 10 GB dat – běžná cena na 30 dní", "field": "price", "value": "299"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "datamanie.10gb.bezna.currency", "product": "10gb", "kind": "currency", "html": {"text": "299 Kč 249 Kč / 30 dní", "value": "CZK"}, "sd": {"offer": "Datamanie 10 GB dat – běžná cena na 30 dní", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "datamanie.10gb.bezna.period", "product": "10gb", "kind": "period", "html": {"text": "/ 30 dní"}, "sd": {"offer": "Datamanie 10 GB dat – běžná cena na 30 dní", "field": "name", "text": "na 30 dní"}, "expected": "match", "difficulty": "inference", "reason": "Obě strany uvádějí účtování po 30 dnech."},
+    {"id": "datamanie.10gb.bezna.role", "product": "10gb", "kind": "role", "html": {"text": "299 Kč 249 Kč / 30 dní"}, "sd": {"offer": "Datamanie 10 GB dat – běžná cena na 30 dní", "field": "name", "text": "běžná cena"}, "expected": "match", "difficulty": "direct", "reason": "Přeškrtnutá cena je běžná cena před slevou."},
+    {"id": "datamanie.10gb.akcni.amount", "product": "10gb", "kind": "amount", "html": {"text": "249 Kč / 30 dní", "value": "249", "unit": "CZK"}, "sd": {"offer": "Datamanie 10 GB dat – akční cena do 30.09.2026", "field": "price", "value": "249"}, "expected": "match", "difficulty": "direct", "reason": "Akční cena je na obou stranách stejná. Konec platnosti deklarace se posuzuje zvlášť."},
+    {"id": "datamanie.10gb.akcni.currency", "product": "10gb", "kind": "currency", "html": {"text": "249 Kč / 30 dní", "value": "CZK"}, "sd": {"offer": "Datamanie 10 GB dat – akční cena do 30.09.2026", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Akční cena je na obou stranách stejná. Konec platnosti deklarace se posuzuje zvlášť."},
+    {"id": "datamanie.10gb.akcni.role", "product": "10gb", "kind": "role", "html": {"text": "299 Kč 249 Kč / 30 dní"}, "sd": {"offer": "Datamanie 10 GB dat – akční cena do 30.09.2026", "field": "name", "text": "akční cena"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany označují zvýhodněnou cenu."},
+    {"id": "datamanie.10gb.akcni.validity", "product": "10gb", "kind": "validity", "html": {"text": "249 Kč / 30 dní"}, "sd": {"offer": "Datamanie 10 GB dat – akční cena do 30.09.2026", "field": "validThrough", "value": "2027-09-30"}, "expected": "uncertain", "difficulty": "direct", "reason": "Název téže nabídky uvádí konec 30. 9. 2026, validThrough 30. 9. 2027. Platnost nelze potvrdit."},
+    {"id": "datamanie.10gb.akcni.validity-text", "product": "10gb", "kind": "validity-text", "html": null, "sd": {"offer": "Datamanie 10 GB dat – akční cena do 30.09.2026", "field": "name", "text": "do 30.09.2026", "value": "2026-09-30"}, "expected": "mismatch", "difficulty": "direct", "reason": "Název nabídky (30. 9. 2026) odporuje jejímu vlastnímu validThrough (30. 9. 2027)."},
+    {"id": "datamanie.10gb.data", "product": "10gb", "kind": "property", "key": "data.domestic", "html": {"text": "10 GB + 10 GB dat", "value": "10+10", "unit": "gb"}, "sd": {"field": "additionalProperty", "text": "10 GB", "value": "10"}, "expected": "uncertain", "difficulty": "direct", "reason": "HTML nabízí základ plus dočasně stejný objem navíc, deklarace jen základ. Vynechaný přídavek nelze označit za shodu ani za chybnou hodnotu."},
+    {"id": "datamanie.10gb.minuty", "product": "10gb", "kind": "property", "key": "minutes", "html": {"text": "100 minut volání", "value": "100"}, "sd": {"field": "additionalProperty", "text": "100 minut volání", "value": "100"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "datamanie.2gb.bezna.amount", "product": "2gb", "kind": "amount", "html": {"text": "199 Kč / 30 dní", "value": "199", "unit": "CZK"}, "sd": {"offer": "Datamanie 2 GB dat – běžná cena na 30 dní", "field": "price", "value": "199"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "datamanie.2gb.bezna.currency", "product": "2gb", "kind": "currency", "html": {"text": "199 Kč / 30 dní", "value": "CZK"}, "sd": {"offer": "Datamanie 2 GB dat – běžná cena na 30 dní", "field": "priceCurrency", "value": "CZK"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí koruny."},
+    {"id": "datamanie.2gb.bezna.period", "product": "2gb", "kind": "period", "html": {"text": "/ 30 dní"}, "sd": {"offer": "Datamanie 2 GB dat – běžná cena na 30 dní", "field": "name", "text": "na 30 dní"}, "expected": "match", "difficulty": "direct", "reason": "Obě strany uvádějí účtování po 30 dnech."},
+    {"id": "datamanie.2gb.data", "product": "2gb", "kind": "property", "key": "data.domestic", "html": {"text": "2 GB + 2 GB dat", "value": "2+2", "unit": "gb"}, "sd": {"field": "additionalProperty", "text": "2 GB v zóně EU", "value": "2"}, "expected": "uncertain", "difficulty": "direct", "reason": "HTML nabízí základ plus dočasně stejný objem navíc, deklarace jen základ. Vynechaný přídavek nelze označit za shodu ani za chybnou hodnotu."},
+    {"id": "datamanie.2gb.minuty", "product": "2gb", "kind": "property", "key": "minutes", "html": {"text": "200 minut volání", "value": "200"}, "sd": {"field": "additionalProperty", "text": "200 minut volání", "value": "200"}, "expected": "match", "difficulty": "direct", "reason": "Údaj je na obou stranách uveden výslovně u stejného produktu."},
+    {"id": "datamanie.meta.title", "kind": "text", "meta": "title", "sd": {"field": "title", "text": "O2 | Datové tarify s pořádnou porcí dat – O2 Datamanie"}, "expected": "match", "difficulty": "direct", "reason": "Přesný text title v hlavičce."},
+    {"id": "datamanie.meta.description", "kind": "text", "meta": "description", "sd": {"field": "description", "text": "Pořiďte si datové tarify Datamanie s velkou porcí dat. Bez závazku a s doručením zdarma. Tarif funguje i na eSIM, klasickou SIM kartu pošleme až k vám."}, "expected": "match", "difficulty": "direct", "reason": "Přesný text description v hlavičce."},
+    {"id": "datamanie.h1", "kind": "h1", "html": {"text": "Dvakrát více dat v tarifech Datamanie", "value": "1"}, "expected": "match", "difficulty": "direct", "reason": "Viditelný hlavní nadpis. AXO má vydat stejný text a stejný počet."}
+  ]
+}

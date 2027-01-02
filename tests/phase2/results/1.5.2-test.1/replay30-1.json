@@ -1,0 +1,545 @@
+{
+ "from": "AXO-1.5.2-test.1.zip",
+ "sha256": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+ "version": "1.5.2-test.1",
+ "review": "016a732823bb37d891da1cc08bb782844b8137c8",
+ "exits": {
+  "dates": 0,
+  "split": 0,
+  "privacy": 0,
+  "matrix": 0,
+  "u11": 0,
+  "more-privacy": 0,
+  "editor": 0,
+  "background": 0,
+  "return": 1
+ },
+ "matrix": {
+  "all": 152,
+  "right": 152,
+  "falseMatch": 0,
+  "falseMismatch": 0,
+  "lost": 0,
+  "extraPrices": 0,
+  "limits": {
+   "all": 24,
+   "right": 24,
+   "open": 20
+  },
+  "bad": []
+ },
+ "split": {
+  "all": 32,
+  "right": 32,
+  "falseMatch": 0,
+  "falseMismatch": 0,
+  "lost": 0,
+  "extraPrices": 0,
+  "bad": []
+ },
+ "privacy": {
+  "leaks": [
+   [
+    "idle",
+    []
+   ],
+   [
+    "scanned",
+    []
+   ],
+   [
+    "choices",
+    []
+   ],
+   [
+    "overview",
+    []
+   ],
+   [
+    "manual",
+    []
+   ],
+   [
+    "closed",
+    []
+   ]
+  ],
+  "console": 0
+ },
+ "morePrivacy": {
+  "info": {
+   "sha": "de41bac80ed69afe71c25c4b0a67bc17ca846f50a36c7c9a31c987e3e16f99a3",
+   "chrome": "159.0.8154.112",
+   "width": 1366,
+   "height": 768,
+   "headless": false,
+   "fixture": true,
+   "manifest": "1.5.2-test.1",
+   "granted": {
+    "origins": [],
+    "permissions": [
+     "activeTab",
+     "scripting"
+    ]
+   },
+   "clicks": [
+    [
+     1,
+     861
+    ]
+   ],
+   "requestsFromPanel": 0,
+   "errors": 0
+  },
+  "output": {
+   "split": {
+    "hits": [],
+    "retained": true,
+    "request": 1
+   },
+   "meta": {
+    "hits": [],
+    "retained": true,
+    "request": 2
+   },
+   "ld": {
+    "hits": [],
+    "retained": true,
+    "request": 3
+   },
+   "hidden": {
+    "hits": [],
+    "retained": true,
+    "request": 4
+   },
+   "control": {
+    "hits": [],
+    "retained": true,
+    "request": 5
+   },
+   "login": {
+    "hits": [],
+    "retained": true,
+    "request": 6
+   },
+   "alt": {
+    "hits": [],
+    "retained": true,
+    "request": 7
+   },
+   "aria": {
+    "hits": [],
+    "retained": true,
+    "request": 8
+   },
+   "instructions": {
+    "hits": [],
+    "retained": true,
+    "request": 9
+   }
+  }
+ },
+ "return": [
+  {
+   "mode": "click",
+   "sourceBusy": [
+    7,
+    1257
+   ],
+   "staleSamples": [],
+   "after": "old"
+  },
+  {
+   "mode": "click-repeat",
+   "sourceBusy": [
+    10,
+    1260
+   ],
+   "staleSamples": [],
+   "after": "old"
+  },
+  {
+   "mode": "return",
+   "sourceBusy": [
+    5,
+    1255
+   ],
+   "staleSamples": [
+    100,
+    111,
+    121,
+    139,
+    155,
+    172,
+    188,
+    204,
+    222,
+    242,
+    257,
+    272,
+    288,
+    304,
+    320,
+    337,
+    354,
+    370,
+    391,
+    404,
+    421,
+    437,
+    454,
+    470,
+    487,
+    504,
+    520,
+    537,
+    554,
+    570,
+    588,
+    604,
+    620,
+    637,
+    653,
+    671,
+    687,
+    704,
+    721,
+    737,
+    754,
+    771,
+    787,
+    804,
+    820,
+    837,
+    855,
+    871,
+    889,
+    905,
+    920,
+    937,
+    956,
+    971,
+    989,
+    1004,
+    1021,
+    1037,
+    1054,
+    1070,
+    1088,
+    1105,
+    1121,
+    1137,
+    1154,
+    1171,
+    1191,
+    1204,
+    1220,
+    1237,
+    1254
+   ],
+   "after": "old"
+  },
+  {
+   "mode": "return-same",
+   "sourceBusy": [
+    3,
+    1253
+   ],
+   "staleSamples": [
+    94,
+    104,
+    109,
+    121,
+    140,
+    155,
+    176,
+    189,
+    206,
+    224,
+    238,
+    258,
+    273,
+    289,
+    306,
+    321,
+    339,
+    355,
+    371,
+    387,
+    404,
+    422,
+    438,
+    455,
+    471,
+    487,
+    507,
+    521,
+    539,
+    555,
+    571,
+    589,
+    605,
+    628,
+    642,
+    656,
+    671,
+    694,
+    708,
+    726,
+    743,
+    838,
+    843,
+    860,
+    871,
+    887,
+    905,
+    921,
+    937,
+    955,
+    971,
+    989,
+    1010,
+    1021,
+    1038,
+    1055,
+    1072,
+    1087,
+    1104,
+    1122,
+    1138,
+    1157,
+    1171,
+    1188,
+    1205,
+    1220,
+    1237
+   ],
+   "after": "ready"
+  },
+  {
+   "mode": "timeout",
+   "sourceBusy": [
+    1,
+    3601
+   ],
+   "staleSamples": [],
+   "after": "old"
+  }
+ ],
+ "background": [
+  {
+   "mode": "return-short",
+   "staleSamples": [],
+   "samples": 149,
+   "after": [
+    "visible",
+    "old"
+   ]
+  },
+  {
+   "mode": "return-long",
+   "staleSamples": [],
+   "samples": 143,
+   "after": [
+    "visible",
+    "old"
+   ]
+  },
+  {
+   "mode": "return-control",
+   "staleSamples": [
+    1558,
+    1564,
+    1575,
+    1590,
+    1609,
+    1624,
+    1641,
+    1658,
+    1673,
+    1690,
+    1707,
+    1724,
+    1740,
+    1757,
+    1774,
+    1790,
+    1807,
+    1824,
+    1840,
+    1857,
+    1873,
+    1890,
+    1907,
+    1924,
+    1940,
+    1957,
+    1976,
+    1991,
+    2007,
+    2024,
+    2040,
+    2057,
+    2074,
+    2090,
+    2107,
+    2125,
+    2141,
+    2158,
+    2174,
+    2192,
+    2207,
+    2224,
+    2241,
+    2257,
+    2276,
+    2291,
+    2307,
+    2324,
+    2341,
+    2357,
+    2374,
+    2391,
+    2409,
+    2424,
+    2441,
+    2457,
+    2475,
+    2490,
+    2507,
+    2523,
+    2541,
+    2557,
+    2574,
+    2590,
+    2607,
+    2623,
+    2640,
+    2658
+   ],
+   "samples": 144,
+   "after": [
+    "visible",
+    "ready"
+   ]
+  },
+  {
+   "mode": "api-same",
+   "elapsed": 763,
+   "reply": [
+    "done",
+    "current",
+    null
+   ]
+  },
+  {
+   "mode": "api-change",
+   "elapsed": 788,
+   "reply": [
+    "stale",
+    "outdated",
+    "CONTENT_CHANGED"
+   ]
+  },
+  {
+   "mode": "api-timeout",
+   "elapsed": 2936,
+   "reply": [
+    "done",
+    "unconfirmed",
+    "SOURCE_NOT_RESPONDING"
+   ]
+  }
+ ],
+ "editor": [
+  {
+   "id": "seven",
+   "tabToScan": 19,
+   "tabToShow": 0,
+   "folds": [
+    "533 Kč / měsíc · Bez závěru",
+    "544 Kč / měsíc · Bez závěru",
+    "555 Kč / měsíc · Bez závěru",
+    "566 Kč / měsíc · Bez závěru",
+    "577 Kč / měsíc · Bez závěru",
+    "588 Kč / měsíc · Bez závěru",
+    "599 Kč / měsíc · Bez závěru"
+   ]
+  },
+  {
+   "id": "coupon-swapnum",
+   "q": 583,
+   "source": "structured",
+   "folds": [
+    "583 Kč / měsíc · Bez závěru"
+   ]
+  },
+  {
+   "id": "coupon-swapnum",
+   "q": 617,
+   "source": "faq",
+   "folds": [
+    "583 Kč / měsíc · Bez závěru"
+   ]
+  },
+  {
+   "id": "coupon-punct",
+   "q": 583,
+   "source": "faq",
+   "folds": [
+    "583 Kč / měsíc · Bez závěru"
+   ]
+  },
+  {
+   "id": "coupon-punct",
+   "q": 617,
+   "source": "structured",
+   "folds": [
+    "583 Kč / měsíc · Bez závěru"
+   ]
+  },
+  {
+   "id": "label-two",
+   "q": 583,
+   "source": "faq",
+   "folds": [
+    "583 Kč / měsíc · Stejná částka i v jiném zdroji"
+   ]
+  },
+  {
+   "id": "label-two",
+   "q": 617,
+   "source": "structured",
+   "folds": [
+    "583 Kč / měsíc · Možný rozpor"
+   ]
+  },
+  {
+   "id": "two",
+   "q": 583,
+   "source": "faq",
+   "folds": [
+    "583 Kč / měsíc · Stejná částka i v jiném zdroji"
+   ]
+  },
+  {
+   "id": "two",
+   "q": 617,
+   "source": "structured",
+   "folds": [
+    "583 Kč / měsíc · Možný rozpor"
+   ]
+  },
+  {
+   "id": "threshold",
+   "q": 583,
+   "source": "structured",
+   "folds": [
+    "583 Kč / měsíc · Stejná částka i v jiném zdroji"
+   ]
+  }
+ ],
+ "dates": {
+  "all": 48
+ }
+}

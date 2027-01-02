@@ -1,0 +1,64 @@
+{
+ "before": "Analyzer 1.4.5 (d27a503)",
+ "after": "Analyzer 1.4.6",
+ "note": "Skutečné stránky www.o2.cz. U shod s FAQ sada pravdu neuvádí, kontroluje se jen ok.",
+ "differentRows": 0,
+ "sets": {
+  "puvodni-15": {
+   "states": 120,
+   "measured": 120,
+   "before": {
+    "read": 834,
+    "structured:match": 770,
+    "wrong": 0,
+    "lost": 6,
+    "faq:match": 106
+   },
+   "after": {
+    "read": 834,
+    "structured:match": 770,
+    "wrong": 0,
+    "lost": 6,
+    "faq:match": 106
+   }
+  },
+  "kontrolni-1": {
+   "states": 130,
+   "measured": 130,
+   "before": {
+    "read": 650,
+    "structured:match": 20,
+    "wrong": 0,
+    "lost": 8,
+    "unknown": 2
+   },
+   "after": {
+    "read": 650,
+    "structured:match": 20,
+    "wrong": 0,
+    "lost": 8,
+    "unknown": 2
+   }
+  },
+  "kontrolni-2": {
+   "states": 160,
+   "measured": 148,
+   "before": {
+    "read": 792,
+    "structured:match": 140,
+    "wrong": 0,
+    "structured:difference": 10,
+    "unknown": 12,
+    "lost": 6
+   },
+   "after": {
+    "read": 792,
+    "structured:match": 140,
+    "wrong": 0,
+    "structured:difference": 10,
+    "unknown": 12,
+    "lost": 6
+   }
+  }
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "commit": "37d6de98108c6dce936a5a1db794102fc7c9d36c",
+ "clean": true,
+ "sha256": {
+  "zip": "04934af9c2d76114c8e0bc02dc88b5ae7af6a3de3b224d3d63932d2466fc96f3",
+  "collect": "3b2a41a22f0d2d8dce9622fa0ba13dc97c9b3c2fab15df3177849b7541af4db7",
+  "src": "9de0c13b704cc71e84c9caa4440c372beeebe6a0",
+  "tests": "9e641834b546a672f499e8765a5a48861de4f9e6"
+ },
+ "zip": "AXO-1.1.9.zip",
+ "node": "v22.24.0",
+ "at": "2027-01-02T03:13:13.704Z",
+ "code": 1,
+ "results": [
+  {
+   "name": "build",
+   "command": "npm run build",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "name": "package",
+   "command": "python -B tests/package.py",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "name": "same-zip",
+   "command": "sestavený ZIP a collect.js mají stejný SHA-256 jako v commitu",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "name": "zip-equals-sources",
+   "command": "python -B tests/check.py --zip",
+   "exit": 0,
+   "seconds": 68
+  },
+  {
+   "name": "analyzer",
+   "command": "npm run check:analyzer",
+   "exit": 0,
+   "seconds": 888
+  },
+  {
+   "name": "python-security",
+   "command": "python -B tests/security.py",
+   "exit": 0,
+   "seconds": 3
+  },
+  {
+   "name": "python-dom",
+   "command": "python -B tests/dom.py",
+   "exit": 0,
+   "seconds": 4
+  },
+  {
+   "name": "python-context",
+   "command": "python -B tests/context.py",
+   "exit": 0,
+   "seconds": 17
+  },
+  {
+   "name": "python-collector",
+   "command": "python -B tests/collector.py",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "name": "python-prices",
+   "command": "python -B tests/prices.py",
+   "exit": 0,
+   "seconds": 5
+  },
+  {
+   "name": "python-images",
+   "command": "python -B tests/images.py",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "name": "python-live_guard",
+   "command": "python -B tests/live_guard.py",
+   "exit": 0,
+   "seconds": 6
+  },
+  {
+   "name": "python-run",
+   "command": "python -B tests/run.py",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "name": "python-compare",
+   "command": "python -B tests/compare.py",
+   "exit": 1,
+   "seconds": 0
+  },
+  {
+   "name": "performance",
+   "command": "node tests/reference/performance.mjs",
+   "exit": 0,
+   "seconds": 27
+  },
+  {
+   "name": "native",
+   "command": "node tests/native/run.mjs --zip AXO-1.1.9.zip --out VYSTUP/native.json",
+   "exit": 0,
+   "seconds": 5
+  },
+  {
+   "name": "reference-offline",
+   "command": "node tests/reference/run.mjs offline --base git:c1fea316 --candidate . --out VYSTUP/reference",
+   "exit": 0,
+   "seconds": 14
+  }
+ ],
+ "note": "python-compare hledal balíček AXO-1.1.8.zip, který v repozitáři není. Po opravě výchozí verze (1.1.7 proti 1.1.9) prošel samostatně s kódem 0, celá sada se neopakovala.",
+ "separately": {
+  "původních 150 zkoušek z 0829c9d": "150/150",
+  "issue15 replay": "1366/1366",
+  "python-compare 1.1.7 proti 1.1.9": "kód 0",
+  "check:interface": "147/147",
+  "ZIP 1.5.3-test.1 sestavený z čistého klonu": "bajt po bajtu stejný"
+ }
+}

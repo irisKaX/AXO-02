@@ -1,0 +1,7 @@
+540 snímků, 0 BLOCKED
+1.3.0 4bf61ec {"structured shoda":330,"faq shoda":113,"structured neověřeno":881,"faq bez zdroje":1098}
+1.4.0 c00e27c {"structured shoda":342,"faq shoda":113,"structured neověřeno":869,"faq bez zdroje":1098}
+Změny:
+  6× osobni_volani_tarif-a-mobil-pro-mlade | Neomezená data |  | 749 CZK | structured: NO_CONFIRMED_COUNTERPART → PASS
+  6× podnikatele-a-firmy_cloud_office-365_microsoft-copilot | Microsoft Copilot Základní |  | 0 CZK | structured: UNCERTAIN_OFFER → PASS
+Rozdíly na kartách:
