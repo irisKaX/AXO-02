@@ -1,0 +1,174 @@
+{
+  "sha256": "a39a63bbf196282b535eeebb23f3d18035ea4ab63aace3db167216e8d37a2c19",
+  "when": "2027-01-02T15:13:42.072Z",
+  "results": [
+    {
+      "name": "oneplay",
+      "status": 200,
+      "at": "2027-01-02T15:13:22.067Z",
+      "scanMs": 3582,
+      "firstResult": "ready",
+      "total": 13,
+      "unseen": 0,
+      "titleMatches": true,
+      "returnWithoutScan": true,
+      "refreshIsNewScan": true,
+      "repeatedClicks": 0,
+      "logCount": 0,
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.24.0"
+      },
+      "error": []
+    },
+    {
+      "name": "hbo-max",
+      "status": 200,
+      "at": "2027-01-02T15:13:21.392Z",
+      "scanMs": 3335,
+      "firstResult": "ready",
+      "total": 7,
+      "unseen": 0,
+      "titleMatches": true,
+      "returnWithoutScan": true,
+      "refreshIsNewScan": true,
+      "repeatedClicks": 0,
+      "logCount": 0,
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.24.0"
+      },
+      "error": []
+    },
+    {
+      "name": "mobilni-tarify",
+      "status": 200,
+      "at": "2027-01-02T15:13:19.162Z",
+      "scanMs": 2416,
+      "firstResult": "ready",
+      "total": 7,
+      "unseen": 0,
+      "titleMatches": true,
+      "returnWithoutScan": true,
+      "refreshIsNewScan": true,
+      "repeatedClicks": 0,
+      "logCount": 0,
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.24.0"
+      },
+      "error": []
+    },
+    {
+      "name": "internet",
+      "status": 200,
+      "at": "2027-01-02T15:13:18.072Z",
+      "scanMs": 2364,
+      "firstResult": "ready",
+      "total": 2,
+      "unseen": 0,
+      "titleMatches": true,
+      "returnWithoutScan": true,
+      "refreshIsNewScan": true,
+      "repeatedClicks": 0,
+      "logCount": 0,
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.24.0"
+      },
+      "error": []
+    },
+    {
+      "name": "oneplay",
+      "status": 200,
+      "at": "2027-01-02T15:13:41.955Z",
+      "scanMs": 3313,
+      "firstResult": "ready",
+      "total": 10,
+      "unseen": 0,
+      "titleMatches": true,
+      "returnWithoutScan": true,
+      "refreshIsNewScan": true,
+      "repeatedClicks": 0,
+      "logCount": 0,
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.24.0"
+      },
+      "error": []
+    },
+    {
+      "name": "hbo-max",
+      "status": 200,
+      "at": "2027-01-02T15:13:41.065Z",
+      "scanMs": 3357,
+      "firstResult": "ready",
+      "total": 7,
+      "unseen": 0,
+      "titleMatches": true,
+      "returnWithoutScan": true,
+      "refreshIsNewScan": true,
+      "repeatedClicks": 0,
+      "logCount": 0,
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.24.0"
+      },
+      "error": []
+    },
+    {
+      "name": "mobilni-tarify",
+      "status": 200,
+      "at": "2027-01-02T15:13:38.379Z",
+      "scanMs": 1952,
+      "firstResult": "ready",
+      "total": 7,
+      "unseen": 0,
+      "titleMatches": true,
+      "returnWithoutScan": true,
+      "refreshIsNewScan": true,
+      "repeatedClicks": 0,
+      "logCount": 0,
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.24.0"
+      },
+      "error": []
+    },
+    {
+      "name": "internet",
+      "status": 200,
+      "at": "2027-01-02T15:13:37.848Z",
+      "scanMs": 2085,
+      "firstResult": "ready",
+      "total": 2,
+      "unseen": 0,
+      "titleMatches": true,
+      "returnWithoutScan": true,
+      "refreshIsNewScan": true,
+      "repeatedClicks": 0,
+      "logCount": 0,
+      "environment": {
+        "browser": "Google Chrome 159.0.8154.112",
+        "headless": true,
+        "system": "linux x64",
+        "node": "v24.24.0"
+      },
+      "error": []
+    }
+  ]
+}
