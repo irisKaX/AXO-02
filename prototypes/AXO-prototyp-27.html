@@ -23418,7 +23418,7 @@ function axoPdf(){
  const root=host.attachShadow({mode:'open'})
  app.replaceChildren(host);app.scrollTop=0
  const base=new URL('./qt3/',parent.location.href)
- const start=()=>import(new URL('pdf-tool.js?v=3',base).href).then(({mount})=>{
+ const start=()=>import(new URL('pdf-tool.js?v=3.1',base).href).then(({mount})=>{
   if(host.isConnected)mount({app,host,root,base,core:axoPDFCore,zip:picZip,format:axoDownloadSize,
     active:()=>axoDashboard.currentAddress(),select:p=>window.axoModules.selectPage(p),
     explorer:value=>axoDashboard.findPDFAsset(value)})

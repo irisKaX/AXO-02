@@ -18,8 +18,9 @@ const nameOf=d=>d.title||d.file||'PDF bez názvu'
 const stateOf=d=>d.reason||statusNames[d.state]
 const statusDot=d=>'<button class="statusdot s'+d.state+'" data-go="status" aria-label="'+esc(stateOf(d))+'" title="'+esc(stateOf(d))+'"><i></i></button>'
 const download=(blob,file)=>{
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;a.click()
- setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ const a=parent.document.createElement('a');a.href=parent.URL.createObjectURL(blob);a.download=file
+ a.hidden=true;parent.document.body.append(a);a.click();a.remove()
+ parent.setTimeout(()=>parent.URL.revokeObjectURL(a.href),60000)
 }
 let pdfModule
 async function renderer(base){
@@ -197,6 +198,18 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
 @media(max-width:755px){.selection,.tools,.foot,#progress{flex-wrap:wrap}.tools{gap:4px}#find{width:225px}.heading small{font-size:11px}.grid{grid-template-columns:32px minmax(0,1fr) 77px 45px 113px}.grid>:nth-child(4){display:none}#results{overflow:auto}#list{min-height:125px}.limits{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 :host([data-static]) *{animation:none!important;transition:none!important}
+:host(#pdf-tool) main.quick-intro > article:is(#intro,#results){flex:1 1 0;min-height:0}
+#sheet canvas{display:block}
+#sheet canvas[hidden]{display:none}
+#message{white-space:normal;overflow-wrap:anywhere;max-height:68px;overflow:auto}
+#progress{flex-wrap:wrap;gap:4px 14px}
+#progress #message{flex:1 1 240px}
+#recovery{flex-wrap:wrap}
+#detail.large #sheet canvas{margin:auto}
+#list{scrollbar-gutter:stable}
+#list .grid{padding-right:2px}
+#results .selection{flex-wrap:wrap;row-gap:2px}
+#list .grid .doc:focus-visible{outline-offset:-1px}
 `;root.append(style)
  const search=$('find').querySelector('input'),list=$('list'),menu=$('menu'),panel=$('detail'),modal=$('confirm')
  let source='',mode='',docs=[],shown=[],selected=new Set(),places=[],filters={},sort=0,only=false,failedOnly=false,failed=[],busy=null,scanJob=null,preview=null,token=0,toastTimer,opener
@@ -205,7 +218,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
  const stop=()=>{scanJob?.abort();scanJob=null;busy?.abort();busy=null;closeDetail();modal.close();menu.hidePopover();clearTimeout(toastTimer);$('toast').hidden=true}
  const observer=new MutationObserver(()=>{if(!host.isConnected){observer.disconnect();stop()}})
  observer.observe(app,{childList:true})
- function toast(s){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3200)}
+ function toast(s){if(panel.open)panel.append($('toast'));else root.append($('toast'));clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3200)}
  async function copy(value){try{await navigator.clipboard.writeText(value);toast('Zkopírováno')}catch{promptCopy(value)}}
  function promptCopy(value){ask('Zkopírovat ručně','Kopírování není dostupné. Vyber text a použij ⌘C nebo Ctrl+C.','Zavřít',()=>{},value,true)}
  function reset(){filters={state:0,size:0,place:0};search.value='';only=false;failedOnly=false;sort=0;list.scrollTop=0}
@@ -289,7 +302,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
   return `<div class="grid row" data-i="${d.i}"><input type="checkbox" aria-label="Vybrat ${name}"><button data-go="detail" class="doc">
    <svg class="paper" viewBox="0 0 30 34" aria-hidden="true"><path d="M4 23V2h14l8 8v13M18 2v8h8M4 28v4h22v-4" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round"/><rect y="14" width="30" height="14" rx="3" fill="currentColor"/><text x="15" y="24.6" font-size="11" font-weight="700" text-anchor="middle" fill="white">PDF</text></svg>
    <span><strong data-raw>${name}</strong><small>${esc(d.note||'')}</small></span></button>
-   <span class="size">${esc(d.size||'—')}</span><button class="occ" data-go="places" title="Umístění na stránce">${d.places.length}×</button>
+   <span class="size">${esc(d.size||'—')}</span><button class="occ" data-go="places" title="Umístění na stránce">${d.places[0].example?"—":d.places.length+"×"}</button>
    ${statusDot(d)}<div class="actions"><a class="sq" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" aria-label="Otevřít ${name}" title="Otevřít PDF">${glyph('ExternalLink')}</a>${iconBtn('single','Download','Stáhnout PDF')}${iconBtn('more','Ellipsis','Akce dokumentu')}</div></div>`
  }
  function draw(){
@@ -371,7 +384,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
  list.addEventListener('scroll',()=>menu.hidePopover())
  function exportRows(items){
   const cell=v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
-  const rows=[['Dokument','Soubor','URL','Asset ID','Velikost','Stav','Počet výskytů','Umístění','Zdrojová stránka','Původ dat'],...items.map(d=>[nameOf(d),d.file,d.url,d.asset,d.size,stateOf(d),d.places.length,d.places.map(p=>p.place).join(' | '),source,mode])]
+  const rows=[['Dokument','Soubor','URL','Asset ID','Velikost','Stav','Počet výskytů','Umístění','Zdrojová stránka','Původ dat'],...items.map(d=>[nameOf(d),d.file,d.url,d.asset,d.size,stateOf(d),d.places[0].example?"":d.places.length,d.places.map(p=>p.place).join(' | '),source,mode])]
   download(new Blob(['\ufeff'+rows.map(row=>row.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'AXO-dokumenty.csv')
  }
  function locationLink(p){
@@ -453,7 +466,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
   const split=rest.reduce((n,d)=>n+(d.bytes||0)+100+2*new TextEncoder().encode(nameOf(d)).length,22)>archiveLimit
   if(big.length||split){
    const t=[big.length?'Nad limit 32 MiB jsou tyto soubory: '+big.map(nameOf).join(', ')+'. Otevři je samostatně.':'',split&&!verify?'Výběr překračuje 96 MiB. Rozdělím jej do více ZIPů.':''].filter(Boolean).join(' ')
-   if(!rest.length){message(t,[['Otevřít PDF',()=>window.open(items[0].url,'_blank','noopener,noreferrer')]],true);return}
+   if(!rest.length){message(t,[['Otevřít PDF',()=>window.open(items[0].url,'_blank','noopener,noreferrer')],['Zavřít',()=>message('')]],true);return}
    ask('Velikost souborů',t,big.length?'Pokračovat bez nich':'Rozdělit do ZIPů',()=>run(rest,verify,rename))
   }else run(items,verify,rename)
  }
@@ -516,7 +529,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
  $('verify').onclick=()=>prepare(targets(),true)
  function closeDetail(){
   token++;preview?.controller.abort();preview?.loading?.destroy().catch(()=>{});preview=null
-  panel.close();panel.replaceChildren()
+  if(panel.contains($('toast')))root.append($('toast'));panel.close();panel.replaceChildren()
  }
  panel.oncancel=e=>{e.preventDefault();closeDetail();draw()}
  panel.addEventListener('click',e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left){closeDetail();draw()}})
@@ -527,12 +540,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
   panel.innerHTML=`<div class="dh"><h2 id="dTitle">${esc(nameOf(d))}</h2>${iconBtn('close','X','Zavřít detail')}</div>
   <div id="body">
    <div id="viewer"><div id="sheet"><span id="hint" role="status">${dots} Načítám náhled</span><canvas hidden aria-label="Náhled PDF"></canvas></div>
-    <div id="paging" hidden>${iconBtn('prev','ChevronLeft','Předchozí strana')}<span id="position"></span>${iconBtn('next','ChevronRight','Další strana')}<i></i>${iconBtn('minus','ZoomOut','Oddálit')}<button id="scale" title="Přizpůsobit šířce">100 %</button>${iconBtn('plus','ZoomIn','Přiblížit')}${iconBtn('large','Expand','Zvětšit náhled')}</div>
+    <div id="paging" hidden>${iconBtn('prev','ChevronLeft','Předchozí strana')}<span id="position"></span>${iconBtn('next','ChevronRight','Další strana')}<i></i>${iconBtn('minus','ZoomOut','Oddálit')}<button id="scale" title="Zobrazit celou stranu">100 %</button>${iconBtn('plus','ZoomIn','Přiblížit')}${iconBtn('large','Expand','Zvětšit náhled')}</div>
    </div>
    <dl><dt>Stav</dt><dd id="state"></dd><dt>Soubor</dt><dd id="filename" data-raw></dd><dt>Velikost</dt><dd id="weight"></dd>
    <dt>URL</dt><dd><span data-raw>${esc(d.url)}</span>${iconBtn('copy','Copy','Kopírovat URL')}</dd>
    ${d.asset?'<dt>Asset ID</dt><dd>'+esc(d.asset)+iconBtn('asset','Copy','Kopírovat Asset ID')+'<button id="explore" class="link">Najít výskyty na webu</button></dd>':''}</dl>
-   <h3 id="where">Umístění na stránce (${d.places.length})</h3>
+   <h3 id="where">Umístění na stránce ${d.places[0].example?"":"("+d.places.length+")"}</h3>
    ${d.places.map((p,i)=>`<div class="place"><b>${i+1}. ${esc(p.place)}</b>
     <a class="link" href="${esc(locationLink(p))}" target="_blank" rel="noopener noreferrer">${p.example?'Otevřít zdrojovou stránku':'Zobrazit na stránce'}</a></div>
     ${p.example?'<p class="muted">Ukázkový seznam neobsahuje původní HTML ani přesnou polohu odkazu.</p>':''}
@@ -560,7 +573,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191e;color:#fff;pa
    try{
     const page=await p.pdf.getPage(p.page)
     if(token!==id||stamp!==p.render)return
-    const width=Math.max(150,$('sheet').clientWidth-34)*p.scale
+    const normal=page.getViewport({scale:1})
+    const width=Math.max(80,Math.min($('sheet').clientWidth-32,($('sheet').clientHeight-30)*normal.width/normal.height))*p.scale
     const viewport=page.getViewport({scale:width/page.getViewport({scale:1}).width})
     const ratio=Math.min(2,Math.sqrt(10000000/(viewport.width*viewport.height)),10000/viewport.height)
     const tmp=document.createElement('canvas');tmp.width=viewport.width*ratio;tmp.height=viewport.height*ratio
