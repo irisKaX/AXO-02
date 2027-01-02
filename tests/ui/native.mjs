@@ -376,12 +376,19 @@ const TESTS = {
     await scan(p); await overview(p); await home(p);
     const before = await p.evaluate(() => document.querySelector("#signal").className);
     expect(before === "red", "před zaseknutím " + before);
-    const stuck = tab.evaluate(() => { const end = performance.now() + 6000; while (performance.now() < end); });
+    // The panel writes down its own two moments: the click and the first state without the old verdict.
+    await p.evaluate(() => {
+      const b = document.querySelector("#board");
+      document.querySelector(".nav-item[data-view-to=inspector]").addEventListener("click", () => { window.clickedAt = Date.now(); }, { capture: true, once: true });
+      new MutationObserver(() => { if (window.clickedAt && /^(checking|unsure)$/.test(b.dataset.phase)) window.goneAt ??= Date.now(); }).observe(b, { attributes: true });
+    });
+    const stuck = tab.evaluate(() => { const end = Date.now() + 10000; while (Date.now() < end); return Date.now(); });
+    // A failure below closes Chrome while the page still waits. It must not hide the reason (#30).
+    stuck.catch(() => {});
     await p.waitForTimeout(250);
-    const began = Date.now();
     await overview(p);
     await phase(p, "checking", "unsure");
-    const delayMs = Date.now() - began;
+    const delayMs = await p.evaluate(() => window.goneAt - window.clickedAt);
     const marks = await p.evaluate(() => ({ dots: document.querySelectorAll("#pane .dot, #pane .findings").length, signal: document.querySelector("#signal").className, prices: document.querySelector("[data-card=prices]").innerText }));
     expect(delayMs < 1000, "hodnocení zůstalo " + delayMs + " ms");
     expect(!marks.dots && !marks.signal && !/Stejná částka/.test(marks.prices), JSON.stringify(marks));
