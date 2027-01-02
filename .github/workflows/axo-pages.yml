@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - prototypes/AXO-prototyp-27.html
+      - 'prototypes/qt3/**'
       - katalog/index.html
       - .github/workflows/axo-pages.yml
   workflow_dispatch:
@@ -40,6 +41,12 @@ jobs:
           mkdir -p "$RUNNER_TEMP/site/prototypes"
           cp "$file" "$RUNNER_TEMP/site/index.html"
           cp "$file" "$RUNNER_TEMP/site/$file"
+          for asset in pdf-tool.js pdf.min.mjs pdf.worker.min.mjs ukazka.html kontrola.pdf obrazky.pdf odkazy.pdf PDFJS-LICENSE.txt INTER-OFL.txt LUCIDE-LICENSE.txt; do
+            src="prototypes/qt3/$asset"
+            test -s "$src" && test ! -L "$src" || exit 1
+            install -Dm644 "$src" "$RUNNER_TEMP/site/$src"
+            install -Dm644 "$src" "$RUNNER_TEMP/site/qt3/$asset"
+          done
           test -s "qt-preview/$file" && test ! -L "qt-preview/$file" || exit 1
           cp "qt-preview/$file" "$RUNNER_TEMP/site/prototypes/AXO-prototyp-27-QT.html"
           test -s katalog/index.html && test ! -L katalog/index.html || exit 1
